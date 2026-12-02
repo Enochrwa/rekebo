@@ -1,1 +1,48 @@
-# rekebo
+# Rekebo
+
+**Fix it. Prove it. Renew it.** — the Repair, Reuse and Device-Life Network for Rwanda (and, in time, Africa).
+
+Rekebo gives every repair shop, technician, parts seller and second-hand dealer a professional digital identity (**Duka**), and every device owner a permanent, honest record of what they own (**Passport**), with a trust layer (verification, evidence, Truth Labels, disputes) underneath.
+
+> Status: **planning complete, Sprint 0 next.** Business source of truth: *Rekebo Business Description and Demonstration v1.0 (Dec 2026)*. Engineering source of truth: this repo's `docs/`.
+
+## Repository layout
+
+| Path | What lives here | Stack |
+|---|---|---|
+| `backend/` | Core API, workers, WhatsApp/SMS bots, integrations | Python, FastAPI, PostgreSQL + PostGIS |
+| `frontend/` | Website: public Duka pages (SEO), customer web app, shop dashboard, admin console (PWA) | Next.js, React, TypeScript |
+| `mobile/` | Android-first native app for customers and shops | Expo, React Native, TypeScript |
+| `packages/` | Code shared by web and mobile: API client (generated), design tokens, i18n strings, validators, lint/TS config | TypeScript |
+| `infra/` | Docker, reverse proxy, observability, IaC, ops scripts | Docker, Caddy, OpenTofu, Ansible |
+| `docs/` | Product, architecture, ADRs, sprint plan, delivery rules | Markdown |
+
+## Start here
+
+1. [`docs/README.md`](docs/README.md) — index of every document.
+2. [`docs/00-document-review.md`](docs/00-document-review.md) — what the business document leaves open or contradicts, and how this plan resolves it.
+3. [`docs/architecture/tech-stack.md`](docs/architecture/tech-stack.md) — technology choices and why.
+4. [`docs/delivery/sprint-plan.md`](docs/delivery/sprint-plan.md) — calendar and sprint-by-sprint backlog.
+5. [`docs/adr/`](docs/adr/) — architecture decision records (the "one-way doors").
+
+## Principles that shape the code
+
+1. **Truth over theatre** — every health score, price or rating carries a Truth Label (Measured / Inspected / Reported / Manufacturer / Estimated).
+2. **Consent is a feature** — personal data moves only with purpose-specific, revocable consent.
+3. **Local first** — Kinyarwanda, English, French; WhatsApp and SMS as first-class channels; light pages; works offline.
+4. **Rwanda data residency** by default (Law No. 058/2021).
+5. **One workflow, many categories** — Discover → Request → Quote → Agree → Deliver → Verify → Review → Pay is category-neutral; categories are data, not code.
+
+## Quick start (after Sprint 0)
+
+```bash
+cp backend/.env.example backend/.env
+docker compose -f infra/docker/compose.dev.yml up -d   # Postgres+PostGIS, Redis, Mailpit
+# backend:   cd backend && uv sync && uv run fastapi dev app/main.py
+# web:       pnpm install && pnpm --filter frontend dev
+# mobile:    pnpm --filter mobile start
+```
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md). Never commit secrets; a secret scan runs on every push.

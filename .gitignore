@@ -1,0 +1,50 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.age
+secrets/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+# Node
+node_modules/
+.pnpm-store/
+.next/
+.turbo/
+out/
+coverage/
+*.tsbuildinfo
+# Expo / React Native
+mobile/.expo/
+mobile/ios/
+mobile/android/
+*.apk
+*.aab
+*.ipa
+# Infra
+.terraform/
+*.tfstate*
+*.tfvars
+# Local data
+*.sqlite
+*.dump
+/tmp/

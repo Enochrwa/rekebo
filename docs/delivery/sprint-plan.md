@@ -1,0 +1,231 @@
+# Sprint plan
+
+## 1. Assumptions (edit after Sprint 0 calibration)
+
+| Item | Assumption |
+|---|---|
+| Team | Founder as the only engineer at start; second engineer from ~Sprint 9 (business doc: month 6); field operations lead from the validation phase; contract designer from S0; native Kinyarwanda copywriter from S2 |
+| Cadence | 2-week sprints, Monday start. Planning (Mon, 1 h), mid-sprint check (Wed wk 2, 15 min), demo + retro (Fri wk 2, 1.5 h) |
+| Capacity | ~20 productive hours/week ⇒ ~40 h/sprint. **1 point ≈ 2 focused hours** ⇒ **~20–22 points per sprint**. Sprint 1 is half capacity (holidays). Sprint 0 is the calibration sprint; velocity is re-measured at its end |
+| Buffer | Sprints 7–10 carry a 5–6 point reserve for pilot support. Never plan above 100% of measured velocity |
+| Parallel track | Non-code work with waiting time is tracked in [`long-lead-items.md`](long-lead-items.md) and reviewed every planning |
+| Scope control | If velocity < 85% of plan for two sprints, apply the cut ladder in §5 before adding hours |
+
+## 2. Calendar and milestones
+
+| Sprint | Dates | Theme | Milestone at end |
+|---|---|---|---|
+| S0 | Dec 7 – Dec 18, 2026 | Foundations | **M0** Repo, CI, scaffolds, hosting chosen |
+| S1 | Dec 21 – Jan 1 (half capacity) | Identity I | OTP login works end-to-end (dev channel) |
+| S2 | Jan 4 – Jan 15, 2027 | Identity II, businesses, Duka v1 | Shop wizard + public page |
+| S3 | Jan 18 – Jan 29 | Catalogue, search, admin, agent | **M1** Internal alpha: shops can be onboarded, found, verified |
+| S4 | Feb 1 – Feb 12 | Notifications, requests | Guest request fans out to shops |
+| S5 | Feb 15 – Feb 26 | Honest Quote | Request → 3 quotes → approve |
+| S6 | Mar 1 – Mar 12 | Tickets, reviews, pilot readiness | **M2** Pilot beta: 30 shops onboarded by hand begins (the "learn and prove" phase of the business plan starts here) |
+| S7 | Mar 15 – Mar 26 | Passport (manual) + pilot support | Device registry, hash chain, QR page |
+| S8 | Mar 29 – Apr 9 | Passport completion, Technician Passport, disputes, data rights | **M3** Stage 3 complete |
+| S9 | Apr 12 – Apr 23 | Mobile app I | Customer flows on Android |
+| S10 | Apr 26 – May 7 | Mobile app II (shop mode) | **M4** Android beta (Play internal track) |
+| S11 | May 10 – May 21 | Hardening and launch gate | **M5** Public launch in Kigali |
+| S12 | May 24 – Jun 4 | Intelligence v1; dependency upgrade slot | Stage 4 begins; retro on first 12 sprints |
+| S13–S24 | Jun 7 – Nov 19 | See §4 | **M6** subscriptions charging (S13); **M7** payments pilot (S18); Fleet/Cheki (S21–S22) |
+
+Honest comparison with the business plan: its 90-day plan reaches 30 live shops by week 10; this plan reaches the **start** of pilot onboarding at week 14 (end of S6) because a solo part-time builder cannot ship requests, quotes, tickets, notifications, and QR documents in four weeks. Validation interviews and field onboarding of the first shops (on Duka pages only, from S3) proceed in parallel, so learning starts earlier than software completeness.
+
+## 3. Sprints 0–12 in detail
+
+Task format: `ID — task (points)`. Every task's acceptance = Definition of Done (`working-agreements.md`) plus the criteria in the exit line.
+
+### Sprint 0 — Foundations (Dec 7–18) ~24 pts
+
+Goal: any change can be built, tested, deployed to staging, and rendered in three languages.
+
+- S0-01 — Repo hygiene: branch protection on `main`, conventional-commit lint, pre-commit (gitleaks, ruff, eslint, prettier), Dependabot config (2)
+- S0-02 — Verify and **pin versions** (Python, PostgreSQL/PostGIS, Node, Next.js, Tailwind, Expo SDK, Redis) and record in ADR-0001 addendum; decide PG 17 vs 18 (2)
+- S0-03 — Monorepo scaffold: pnpm + Turborepo, `packages/config`, Expo-in-monorepo smoke test (Metro resolution, hoisting) (3)
+- S0-04 — Backend scaffold: uv, FastAPI app factory, settings, structlog + PII scrubber, problem+json errors, `/v1/meta/health`, import-linter contracts, pytest + Testcontainers (PostGIS) (3)
+- S0-05 — DB foundation: async engine/session, UUIDv7 type, base model, Alembic, roles (`migrator`, `app`, `admin`), RLS helper (`SET LOCAL`), **isolation-test generator** skeleton (3)
+- S0-06 — CI: `backend-ci`, `web-ci`, `mobile-ci` skeletons, OpenAPI export + oasdiff gate (3)
+- S0-07 — Frontend scaffold: Next.js, Tailwind v4, `next-intl`, token import, "hello" in rw/en/fr; Mobile scaffold: Expo Router, same "hello" (3)
+- S0-08 — Packages: `design-tokens` v0 (placeholder palette), `i18n` with key-parity linter, `api-client` generation pipeline (3)
+- S0-09 — Hosting decision memo: quotes from TrAC My.cloud, PAIX, ADC, MTN/Liquid; order staging VPS; confirm private object storage option (2)
+
+Non-code: start the 60 validation interviews; run name-clearance checklist (domains, handles, trademark searches); designer brief; book call with a Rwandan technology lawyer.
+
+Exit: `git push` → CI green → staging health endpoint reachable → three-language hello on web and Expo dev build.
+
+### Sprint 1 — Identity I (Dec 21–Jan 1) ~11 pts (half capacity)
+
+- S1-01 — Users, identifiers, OTP challenge models + migrations (2)
+- S1-02 — OTP request/verify endpoints; throttles (phone, IP, daily budget); `NotificationChannel` interface with dev/console adapter (3)
+- S1-03 — Sessions, JWT (EdDSA, `kid`), refresh rotation with reuse detection, logout, session list (3)
+- S1-04 — Consent ledger model + endpoints; privacy-notice versioning (1)
+- S1-05 — **Spike**: WhatsApp Cloud API vs SMS aggregators for Rwanda: sender ID rules, template approval, pricing, delivery rates; recommendation memo (2)
+
+Non-code: Meta business verification started; SMS sender-ID registration started; threat-model workshop (1 h) with security-and-privacy.md.
+
+Exit: sign in via OTP using dev channel on API; tests cover throttles and refresh-reuse revocation.
+
+### Sprint 2 — Identity II, businesses, Duka v1 (Jan 4–15) ~23 pts
+
+- S2-01 — Memberships/roles, invite-by-phone, `require_membership`, RLS on business tables, generated isolation tests (4)
+- S2-02 — Plans/capabilities tables + Free plan seed + `entitlements.can()` (2)
+- S2-03 — Import Rwanda admin areas; category tree v0 (phones, computers, TV, appliances, solar, parts) (3)
+- S2-04 — Media module: signed upload, EXIF strip, variants worker, classification, storage adapters (local + R2) (4)
+- S2-05 — Business creation API: slug rules + reserved list (DB CHECK + app), hours, location (3)
+- S2-06 — Web: OTP login, shop wizard (mobile-first, <10 min), i18n strings v1 (4)
+- S2-07 — Public Duka page (SSR, OpenGraph card for WhatsApp, call/WhatsApp buttons, hours) (3)
+
+Non-code: hire Kinyarwanda copywriter; designer delivers tokens + wizard + Duka page screens.
+
+Exit: a stranger creates a shop on a mid-range Android browser in <10 min and shares the link on WhatsApp with a proper preview.
+
+### Sprint 3 — Catalogue, search, admin, agent (Jan 18–29) ~22 pts — **M1 Internal alpha**
+
+- S3-01 — Catalogue items API; template-based "photo to listing" (no AI) (3)
+- S3-02 — Search (pg_trgm + unaccent + synonyms), PostGIS nearest, district filter (4)
+- S3-03 — Find page (list default, filters, lazy MapLibre) (3)
+- S3-04 — Shop dashboard shell + catalogue UI (3)
+- S3-05 — Verification tiers, admin verification queue API + UI (4)
+- S3-06 — Field-agent mode (web): onboard on behalf of an owner, premises checklist, photos, QR-kit assignment (3)
+- S3-07 — Audit log module + admin RBAC (2)
+
+Non-code: field operations lead engaged; first 5 pilot shops commit; QR stand design.
+
+Exit: an agent can onboard and verify a shop in the field; the shop appears in search ranked by distance and tier.
+
+### Sprint 4 — Notifications and requests (Feb 1–12) ~21 pts
+
+- S4-01 — Notification module: templates, preferences, log, WhatsApp + SMS adapters (sandbox) (5)
+- S4-02 — Outbox dispatcher + Dramatiq workers + dead letters (3)
+- S4-03 — Requests API (guest + registered), guest token, OTP at value moment, guest→account merge (4)
+- S4-04 — Eligibility + fan-out to nearby shops; shop notified by WhatsApp/in-app (3)
+- S4-05 — Web: request form (photo, fault chips, district), shop inbox (4)
+- S4-06 — Opt-in records, quiet hours, one-tap stop (2)
+
+Exit: a guest in a pilot district describes a cracked screen; three shops are notified within a minute.
+
+### Sprint 5 — Honest Quote (Feb 15–26) ~22 pts
+
+- S5-01 — Quote domain: lines, part grade, warranty, validity, states (4)
+- S5-02 — Snapshot immutability (DB privileges + trigger), attribution flags, sha256 (3)
+- S5-03 — Quote builder (shop, phone-first; templates from catalogue) (4)
+- S5-04 — Customer compare view (five factors) + approve/decline + notifications (4)
+- S5-05 — Walk-in flow: shop creates request + quote on behalf of customer (3)
+- S5-06 — `Idempotency-Key` + `ETag/If-Match` on quote endpoints (2)
+- S5-07 — Playwright e2e: request → 3 quotes → approve (2)
+
+Exit: median first-quote time measurable; approved quote is immutable (verified by test attempting UPDATE).
+
+### Sprint 6 — Tickets, reviews, pilot readiness (Mar 1–12) ~22 pts — **M2 Pilot beta**
+
+- S6-01 — Ticket state machine + events + RLS (4)
+- S6-02 — Evidence photos by stage (private bucket, signed URLs) (3)
+- S6-03 — Status notifications via customer's chosen channel (2)
+- S6-04 — Collection confirmation; job summary + warranty card with QR (image/PDF), labelled "job summary" until accountant confirms receipt rules (4)
+- S6-05 — Reviews (gate rules), replies, report flow (3)
+- S6-06 — Dashboard home (new requests, active repairs, ready) + insights v0 (counts) (2)
+- S6-07 — Pilot kit: onboarding script, QR kits, baseline events for metrics (2)
+- S6-08 — Staging load smoke (k6), backups configured to second provider (2)
+
+Non-code: PSP onboarding paperwork submitted (long lead); NCSA registration filed; Meta templates approved.
+
+Exit: end-to-end repair of a real phone at a pilot shop, with evidence and a review.
+
+### Sprint 7 — Passport (manual) + pilot support (Mar 15–26) ~22 pts
+
+- S7-01 — Device models seed, devices registry, ownership history, **encrypted IMEI/serial + blind index** (4)
+- S7-02 — Passport events: canonical JSON, hash chain, platform signature, nightly verify, `public_code` (4)
+- S7-03 — Register-device flow (receipt photo, guided battery/storage questions → labelled Reported) (3)
+- S7-04 — Closing a ticket automatically records a verified service event (2)
+- S7-05 — Public QR page (redacted) + share grants (3)
+- S7-R — Pilot support and bug-fix reserve (6)
+
+Exit: scan a QR on a warranty card and see a redacted, verifiable history.
+
+### Sprint 8 — Passport completion, Technician Passport, disputes, data rights (Mar 29–Apr 9) ~22 pts — **M3**
+
+- S8-01 — Ownership transfer (new owner accepts; previous owner's personal data never transfers) (3)
+- S8-02 — Technician profile + Technician Passport page (3)
+- S8-03 — Disputes workflow + admin mediation UI (4)
+- S8-04 — Weekly shop value summary via WhatsApp + attribution view (3)
+- S8-05 — Data-subject rights: export + delete/anonymise pipeline v1 (4)
+- S8-R — Pilot reserve (5)
+
+Gate check (business doc Stage 1–3): 30 shops weekly active; quote response median < 2 h; progress toward 500 devices.
+
+### Sprint 9 — Mobile app I (Apr 12–23) ~22 pts
+
+- S9-01 — App shell, OTP auth, SecureStore tokens, generated client, i18n, theme (5)
+- S9-02 — Find a fix + request flow (camera, compression, offline outbox) (5)
+- S9-03 — Quote compare/approve, ticket tracking (4)
+- S9-04 — Push (FCM) + App Links deep links (3)
+- S9-05 — CI dev builds + Maestro smoke (2)
+- S9-R — Pilot reserve (3)
+
+Hiring trigger: second engineer onboarded (backend/mobile).
+
+### Sprint 10 — Mobile app II, shop mode (Apr 26–May 7) ~22 pts — **M4 Android beta**
+
+- S10-01 — My Devices, Passport view, register device (4)
+- S10-02 — Shop mode: inbox, quote builder, ticket transitions (6)
+- S10-03 — Offline robustness: queue replay, resumable uploads, conflict UX (4)
+- S10-04 — Low-end device perf pass (startup, memory, bundle) (3)
+- S10-05 — Play Console internal track, listing in three languages (2)
+- S10-R — Pilot reserve (3)
+
+### Sprint 11 — Hardening and launch gate (May 10–21) ~22 pts — **M5 Public launch (Kigali)**
+
+- S11-01 — Pen-test prep and fixes: auth, isolation, media, public Passport (5)
+- S11-02 — MFA (TOTP/passkey) for staff and admins (3)
+- S11-03 — Observability: dashboards, alerts, GlitchTip, scrubbing tests (3)
+- S11-04 — Backup restore drill + runbooks (deploy, rollback, breach) (3)
+- S11-05 — Perf and a11y budgets in CI; fix findings (3)
+- S11-06 — Production on Rwanda hosting; migration rehearsal (3)
+- S11-07 — Launch checklist: NCSA registration, privacy notice, terms, support playbook (2)
+
+Launch gate: all items in `security-and-privacy.md` §5 satisfied.
+
+### Sprint 12 — Intelligence v1; upgrade slot (May 24–Jun 4) ~22 pts
+
+- S12-01 — Model profiles (Know Your Device) + admin curation (4)
+- S12-02 — Truth Label component library enforced across API fields, web, mobile (4)
+- S12-03 — Guided health checks (Q&A + screenshot as Reported) (3)
+- S12-04 — Reminders (warranty/battery) scheduler with opt-in (3)
+- S12-05 — Impact Ledger v0 (labelled estimates) (2)
+- S12-06 — Dependency/SDK upgrade slot (Expo, Next, Tailwind, Python deps) (3)
+- S12-07 — Retro on S0–S12; recalibrate velocity and the plan (1)
+- S12-R — Slack/overflow (2)
+
+## 4. Sprints 13–24 (epics; detailed in planning after S12 retro)
+
+| Sprint | Dates | Epic | Outcome |
+|---|---|---|---|
+| S13 | Jun 7–18 | Billing and entitlements live | Plans UI, manual mobile-money invoicing, Rekebo Proof guarantee, premium subdomain, ledger tables created (**M6**) |
+| S14 | Jun 21–Jul 2 | Parts Radar I | Supplier onboarding, parts catalogue with compatible models, last-confirmed timestamps |
+| S15 | Jul 5–16 | Parts Radar II + recommendations | Reserve/request to several suppliers; Repair Recommendation Engine (six factors); Repair-or-Replace Advisor v1 |
+| S16 | Jul 19–30 | Payments I | PSP adapter (sandbox), webhooks, payment intents, ledger postings |
+| S17 | Aug 2–13 | Payments II | Milestone deposits ("Hold" via PSP), reconciliation, refunds tied to disputes |
+| S18 | Aug 16–27 | Payments III + commission | Commission switch-on with attribution audit, payout reports, Stage 6 gate (**M7**), upgrade slot |
+| S19 | Aug 30–Sep 10 | Second-Life I | Graded A–D listings, seller-declared vs inspected |
+| S20 | Sep 13–24 | Second-Life II | Trade-in/upgrade flow, Device Value Tracker (ranges + confidence + date), resale share view |
+| S21 | Sep 27–Oct 8 | Fleet | Organizations, bulk import, group quotes, department reports |
+| S22 | Oct 11–22 | Cheki | Inspector onboarding, checklists, fee split in ledger |
+| S23 | Oct 25–Nov 5 | Secondary cities and scale | Agent payout automation, city ops dashboards, read replica, Kiswahili locale prep |
+| S24 | Nov 8–19 | Voice and companion spike | Sauti pilot, Android companion-agent feasibility, upgrade slot, Stage 8 plan, regional pilot readiness review |
+
+## 5. Scope-cut ladder (apply in this order if behind)
+
+1. French copy after launch (keep rw + en).
+2. Technician Passport page → profile data only.
+3. WhatsApp menu bot → templated notifications only.
+4. Disputes workflow → admin-handled via ticket notes.
+5. Map view → list only.
+6. Mobile shop mode → shops use PWA; mobile stays customer-only until after launch.
+7. Weekly shop summary → manual export for pilot.
+
+Never cut: tenant isolation tests, consent ledger, backups, idempotency, Truth Labels, evidence rules for reviews.
+
+## 6. Stage gates → what we measure
+
+Baseline analytics events are added in S6 so every gate in `01-product-requirements.md` §4 is measurable by SQL: weekly active shops, quotes per request, time to first quote, acceptance rate, devices registered, verified service events, 90-day owner retention, dispute rate.

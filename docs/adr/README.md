@@ -1,0 +1,22 @@
+# Architecture Decision Records
+
+Format: Context → Decision → Consequences. Never edit an accepted ADR's decision; supersede it with a new ADR that links back.
+
+| ADR | Title |
+|---|---|
+| [0001](0001-monorepo-layout.md) | Monorepo with backend, frontend, mobile and shared packages |
+| [0002](0002-modular-monolith.md) | Modular monolith in FastAPI |
+| [0003](0003-postgres-postgis-rls.md) | PostgreSQL + PostGIS, shared schema, row-level security |
+| [0004](0004-nextjs-web.md) | Next.js App Router for web |
+| [0005](0005-expo-react-native.md) | Expo (New Architecture) for mobile |
+| [0006](0006-identity-phone-otp.md) | Own phone-OTP identity |
+| [0007](0007-storage-tiering.md) | Object-storage tiering |
+| [0008](0008-data-residency-hosting.md) | Rwanda-hosted production |
+| [0009](0009-tenant-urls-reserved-slugs.md) | Tenant URLs and reserved slugs |
+| [0010](0010-conventions-ids-money-time.md) | IDs, money, time, phone conventions |
+| [0011](0011-passport-events.md) | Hash-chained Passport events |
+| [0012](0012-i18n.md) | Kinyarwanda-first i18n |
+| [0013](0013-payments-ledger-entitlements.md) | PSP, ledger, entitlements |
+| [0014](0014-jobs-outbox.md) | Outbox and jobs |
+| [0015](0015-api-contract-versioning.md) | API contract and versioning |
+| [0016](0016-maps-geo.md) | Maps and geo |

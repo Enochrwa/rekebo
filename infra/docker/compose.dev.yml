@@ -1,0 +1,24 @@
+# Local development services. Synthetic data only. Pin/verify image tags in S0-02.
+name: rekebo-dev
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: rekebo
+      POSTGRES_PASSWORD: rekebo_dev_only
+      POSTGRES_DB: rekebo
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rekebo -d rekebo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  mailpit:
+    image: axllent/mailpit
+    ports: ["8025:8025", "1025:1025"]
+volumes:
+  pgdata:

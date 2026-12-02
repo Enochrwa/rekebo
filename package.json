@@ -1,0 +1,10 @@
+{
+  "name": "rekebo",
+  "private": true,
+  "packageManager": "pnpm@10",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "lint": "echo 'wired in Sprint 0 (S0-04)'",
+    "test": "echo 'wired in Sprint 0 (S0-04)'"
+  }
+}

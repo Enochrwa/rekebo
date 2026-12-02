@@ -1,0 +1,92 @@
+# Data model
+
+Supersedes business-doc Appendix B (starter). Names are `snake_case`, tables plural. Every table has `id uuid pk (v7)`, `created_at`, `updated_at timestamptz`; soft-delete tables add `deleted_at`.
+
+## 1. Conventions (one-way doors — see ADR-0010)
+
+| Topic | Rule |
+|---|---|
+| IDs | UUIDv7 primary keys. Anything printed, scanned or shared (QR, links, warranty cards) uses a separate `public_code` (12-char Crockford base32, ≥60 bits, unique). Never expose sequential ids. |
+| Money | `amount BIGINT` whole currency units + `currency CHAR(3)`; no floats; RWF today, UGX/KES/TZS ready. |
+| Time | `timestamptz` UTC. Opening hours stored as local times + IANA timezone. |
+| Phone | `E.164` normalised in `user_identifiers`. A user can have several identifiers (phone, WhatsApp id, email). Shared phones are allowed only through staff accounts, never shared logins. |
+| Country | `country_code CHAR(2)` on users, businesses, organizations, admin_areas; default `RW`. |
+| Languages | `lang` on user, business and request; user-generated text has `lang` plus optional `translations jsonb`. |
+| Enums | Postgres `text` + CHECK constraint (not native enums) so values can be added without painful migrations; Python enums mirror them. |
+| Tenancy | Business-owned rows carry `business_id`; RLS policy `business_id = current_setting('app.business_id')::uuid` (see §3). |
+| PII | Only in mutable tables (users, user_identifiers, addresses, customers' names). **Never in `passport_events` payloads, logs or analytics.** |
+| Schema changes | Expand → migrate → contract. Never rename/drop in the same release that stops using a column. |
+
+## 2. Entity groups
+
+**Identity** — `users(id, display_name, lang, country_code, status)`, `user_identifiers(user_id, kind[phone|whatsapp|email], value_normalised, verified_at, is_primary)`, `sessions(user_id, refresh_hash, family_id, device_label, last_seen, revoked_at)`, `otp_challenges(identifier, code_hash, channel, attempts, expires_at)`, `consents(subject_user_id, purpose, version, granted_at, revoked_at, evidence)`, `roles_platform(user_id, role)` for admin/agent/moderator.
+
+**Providers** — `businesses(id, slug, name, category_id, country_code, location geography(Point), admin_area_id, lang, verification_tier, status, plan_id, public_code)`, `memberships(user_id, business_id, role)`, `business_hours`, `business_domains(business_id, host, kind[path|subdomain|custom], verified_at)`, `verification_events(business_id, tier, by_user_id, evidence_media_ids, at)`.
+
+**Customers-side orgs** — `organizations(id, name, kind[school|clinic|ngo|office], country_code)`, `organization_members`. Used by Fleet (Stage 7) but exists now so device ownership is future-proof.
+
+**Catalogue** — `categories(id, parent_id, kind[service|product|part|device], slug, names jsonb)`, `catalog_items(business_id, type, category_id, title, lang, price_min, price_max, currency, grade, stock, last_confirmed_at, compatible_model_ids[])`, `checklists`, `grading_scales` (category-neutral data; new categories need rows, not code).
+
+**Geo** — `admin_areas(id, country_code, level, parent_id, name_rw, name_en, name_fr, geom, code)`.
+
+**Requests & quotes** — `requests(id, requester_user_id, device_id?, category_id, fault_code?, description, lang, location, admin_area_id, urgency, status, created_by_business_id?)`, `request_recipients(request_id, business_id, notified_at, viewed_at, status)`, `quotes(request_id, business_id, status, valid_until)`, `quote_lines(quote_id, kind[labour|part|other], description, part_grade, amount, currency)`, `quote_snapshots(quote_id, body jsonb, attribution[platform|shop_owned], approved_by, approved_at, sha256)` — immutable (no UPDATE/DELETE grant).
+
+**Tickets** — `tickets(quote_snapshot_id, business_id, customer_user_id, device_id, status, technician_user_id)`, `ticket_events(ticket_id, from_status, to_status, actor, note, at)`, `ticket_media(ticket_id, media_id, stage)`.
+
+**Devices & Passport** — `device_models(id, brand, name, specs jsonb, support_until, strengths, limits)`, `devices(id, public_code, model_id, category_id, serial_enc, serial_blind_idx, imei_enc, imei_blind_idx, purchase jsonb, status)`, `device_ownerships(device_id, owner_type[user|organization], owner_id, valid_from, valid_to, transfer_id?)`, `share_grants(device_id, grantee_type, grantee_id, scope[], expires_at, revoked_at)`, `passport_events` (see §4), `technician_profiles(user_id, skills, certifications)` (owned by the user, portable across businesses).
+
+**Trust** — `reviews(ticket_id, rating, text, lang, verified, reply_text)`, `reports(subject_type, subject_id, reason, reporter_user_id, status)`, `disputes(ticket_id, reason, status, mediator_user_id, resolution)`, `audit_log(actor, action, entity_type, entity_id, at, ip_hash, meta jsonb)`.
+
+**Notifications** — `notification_prefs(user_id, channel_order[], quiet_hours, topics_off[])`, `templates(key, lang, channel, body, meta_template_id?)`, `notification_log(user_id, channel, template_key, status, provider_ref, at)` (no message bodies stored for C2 content beyond template key + variables hash).
+
+**Billing & money** — `plans(id, code, price, currency, interval)`, `plan_capabilities(plan_id, capability, value jsonb)`, `subscriptions(business_id, plan_id, status, period_start, period_end)`, `invoices`, `ledger_accounts(id, owner_type, owner_id, kind[asset|liability|revenue|expense|clearing], currency)`, `ledger_entries(txn_id, account_id, direction[debit|credit], amount, currency, ref_type, ref_id, at)` with a constraint trigger: every `txn_id` balances to zero per currency. `payment_intents(business_id?, customer?, amount, status, provider, provider_ref, idempotency_key)`.
+
+**Platform** — `outbox(id, topic, payload jsonb, created_at, processed_at, attempts)`, `dead_letters`, `idempotency_keys(key, principal, request_hash, response, expires_at)`, `feature_flags(key, rules jsonb)`, `media_assets(id, classification, bucket, key, sha256, owner_ref, variants jsonb, scanned_at)`.
+
+## 3. Row-level security
+
+- Application connects as role `rekebo_app` (**not** owner, no `BYPASSRLS`). Migrations run as `rekebo_migrator`. Back-office jobs use `rekebo_admin` via an explicit, audited code path.
+- Per request/transaction: `SET LOCAL app.user_id = '…'; SET LOCAL app.business_id = '…';`
+- Policies: business-scoped tables `USING (business_id = current_setting('app.business_id', true)::uuid)`; customer-scoped tables `USING (customer_user_id = current_setting('app.user_id', true)::uuid OR …membership clause…)`.
+- **Test rule:** for every business-scoped table a generated test inserts rows for two businesses and proves each principal sees only its own, for SELECT/UPDATE/DELETE. CI fails if a table with a `business_id` column lacks a policy.
+
+## 4. Passport events: append-only, tamper-evident, erasure-safe
+
+```
+passport_events(
+  id uuid, subject_type text, subject_id uuid,         -- 'device' now; others later
+  seq bigint,                                           -- per-subject sequence (unique with subject)
+  type text, schema_version int,
+  payload jsonb,                                        -- NO direct personal data; pseudonymous refs only
+  truth_label text,                                     -- measured|inspected|reported|manufacturer|estimated
+  recorded_by_type text, recorded_by_id uuid,           -- business | user | system
+  signer_type text,                                     -- 'platform_on_behalf' now; 'tenant_key' later
+  prev_hash bytea, hash bytea, signature bytea, key_id text,
+  occurred_at timestamptz, recorded_at timestamptz
+)
+```
+
+- `hash = SHA-256(prev_hash || canonical_json(event_without_hash_and_signature))` using RFC 8785 canonical JSON; verified by a nightly job and on public QR view.
+- `UPDATE`/`DELETE` revoked from `rekebo_app`; corrections are new events of type `correction` referencing the old one.
+- **Erasure strategy:** payloads reference `device_id`, `business_id` and pseudonymous `actor_ref` only. A deletion request removes/anonymises rows in `users`, `user_identifiers`, owner names and media; events remain valid because they never contained that data. Owner-added free-text notes live in a separate mutable `device_notes` table and are linked, not embedded.
+- Event types (versioned): `registered`, `assessed`, `inspected`, `repaired`, `part_replaced`, `upgraded`, `transferred`, `warranty_added`, `correction`, `disposed`.
+
+## 5. Sensitive-field encryption
+
+IMEI/serial: AES-256-GCM, per-record data key wrapped by a key-encryption key (KEK) from the secret store (`key_id` stored for rotation). A **blind index** (`HMAC-SHA256(pepper, normalised value)`) enables exact-match lookups (duplicate/stolen checks) without decrypting. Neither the KEK nor the pepper lives in the database.
+
+## 6. Search model
+
+`catalog_items` and `businesses` feed a denormalised `search_documents` view (title, category path, synonyms, admin area, geohash, verification tier). v1 uses `pg_trgm` + `unaccent` + synonyms; the `SearchBackend` interface lets Meilisearch/Typesense replace it at Stage 5 without changing callers.
+
+## 7. Data retention (defaults; confirm with counsel)
+
+| Data | Retention |
+|---|---|
+| OTP challenges | 24 h |
+| Sessions | 90 days after last use |
+| Guest requests with no signup | 12 months then anonymised |
+| Tickets, quotes, reviews | 7 years (tax/consumer disputes) — personal fields anonymised on erasure where law allows |
+| Evidence photos | 24 months after ticket close |
+| Audit log | 5 years |
+| Logs | 30 days (scrubbed) |
