@@ -1,0 +1,50 @@
+"""Identity public facade. Other modules (and `app.api.deps`) import from here only."""
+
+from app.modules.identity.service.consents import (
+    ConsentRequest,
+    ConsentStatus,
+    current_purposes,
+    pending_required,
+    status_for,
+)
+from app.modules.identity.service.consents import apply as apply_consents
+from app.modules.identity.service.context import IdentityContext
+from app.modules.identity.service.otp import LoginResult, parse_phone, request_otp, verify_otp
+from app.modules.identity.service.profile import Profile, get_profile, update_profile
+from app.modules.identity.service.sessions import (
+    Principal,
+    TokenPair,
+    authenticate_access_token,
+    list_sessions,
+    logout_by_refresh_token,
+    logout_family,
+    revoke_other_sessions,
+    revoke_session,
+)
+from app.modules.identity.service.sessions import refresh as refresh_session
+
+__all__ = [
+    "ConsentRequest",
+    "ConsentStatus",
+    "IdentityContext",
+    "LoginResult",
+    "Principal",
+    "Profile",
+    "TokenPair",
+    "apply_consents",
+    "authenticate_access_token",
+    "current_purposes",
+    "get_profile",
+    "list_sessions",
+    "logout_by_refresh_token",
+    "logout_family",
+    "parse_phone",
+    "pending_required",
+    "refresh_session",
+    "request_otp",
+    "revoke_other_sessions",
+    "revoke_session",
+    "status_for",
+    "update_profile",
+    "verify_otp",
+]
