@@ -138,5 +138,9 @@
       "title": "Confidentialité et consentements",
       "intro": "Vous contrôlez la façon dont nous vous contactons et utilisons vos données."
     }
+  },
+  "nav": {
+    "signIn": "Se connecter",
+    "account": "Mon compte"
   }
 }

@@ -138,5 +138,9 @@
       "title": "[rw-todo] Privacy & consent",
       "intro": "[rw-todo] You control how we contact you and use your data."
     }
+  },
+  "nav": {
+    "signIn": "[rw-todo] Sign in",
+    "account": "[rw-todo] My account"
   }
 }

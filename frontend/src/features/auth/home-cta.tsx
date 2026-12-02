@@ -1,0 +1,20 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useAuthState } from './auth-provider';
+
+export function HomeCta() {
+  const t = useTranslations();
+  const { status } = useAuthState();
+  if (status === 'loading') return <div aria-hidden className="min-h-12" />;
+  const authed = status === 'authenticated';
+  return (
+    <Link
+      href={authed ? '/account' : '/login'}
+      className="inline-flex min-h-12 items-center justify-center rounded-lg bg-teal-600 px-4 font-semibold text-white hover:bg-teal-700"
+    >
+      {authed ? t('nav.account') : t('nav.signIn')}
+    </Link>
+  );
+}

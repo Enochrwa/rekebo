@@ -257,6 +257,12 @@ export class AuthManager {
   }
 }
 
+/** Turn an openapi-fetch result into its data, or throw `ApiError` / `NetworkError`-free ApiError. */
+export function unwrap<T>(result: { data?: T; error?: unknown; response: Response }): T {
+  if (!result.response.ok) throw toApiError(result.error, result.response);
+  return result.data as T;
+}
+
 export function createAuthManager(opts: AuthManagerOptions): AuthManager {
   return new AuthManager(opts);
 }

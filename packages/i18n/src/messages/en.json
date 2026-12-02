@@ -138,5 +138,9 @@
       "title": "Privacy & consent",
       "intro": "You control how we contact you and use your data."
     }
+  },
+  "nav": {
+    "signIn": "Sign in",
+    "account": "My account"
   }
 }
