@@ -1,0 +1,21 @@
+# Install: pipx install pre-commit && pre-commit install   (gitleaks binary must be on PATH)
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks (staged)
+        entry: gitleaks protect --staged --redact
+        language: system
+        pass_filenames: false
+      - id: ruff
+        name: ruff
+        entry: bash -c 'cd backend && uv run ruff check --fix . && uv run ruff format .'
+        language: system
+        files: ^backend/
+        pass_filenames: false
+      - id: prettier
+        name: prettier
+        entry: pnpm exec prettier --write
+        language: system
+        files: \.(ts|tsx|mjs|json|md|yml)$
+        exclude: ^(backend/|pnpm-lock.yaml|packages/api-client/src/schema.d.ts)

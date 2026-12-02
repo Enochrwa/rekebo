@@ -1,0 +1,24 @@
+name: web-ci
+on:
+  push: { branches: [main], paths: ['frontend/**', 'packages/**', 'backend/openapi/**', 'pnpm-lock.yaml', '.github/workflows/web-ci.yml'] }
+  pull_request: { paths: ['frontend/**', 'packages/**', 'backend/openapi/**', 'pnpm-lock.yaml', '.github/workflows/web-ci.yml'] }
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: API client matches the OpenAPI contract
+        run: pnpm --filter @rekebo/api-client check
+      - name: Design tokens CSS is generated
+        run: pnpm --filter @rekebo/design-tokens build:css && git diff --exit-code -- packages/design-tokens/theme.css
+      - name: Reserved slugs in sync with backend list
+        run: pnpm --filter @rekebo/validators sync:reserved && git diff --exit-code -- packages/validators/src/reserved-slugs.json
+      - run: pnpm --filter @rekebo/i18n check
+      - run: pnpm --filter frontend... --filter @rekebo/validators --filter @rekebo/i18n --filter @rekebo/design-tokens --filter @rekebo/api-client lint
+      - run: pnpm -r typecheck
+      - run: pnpm -r test
+      - run: pnpm --filter frontend build

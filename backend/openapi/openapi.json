@@ -1,0 +1,141 @@
+{
+  "components": {
+    "schemas": {
+      "ClientConfig": {
+        "properties": {
+          "flags": {
+            "additionalProperties": true,
+            "title": "Flags",
+            "type": "object"
+          },
+          "maintenance_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maintenance Message"
+          },
+          "min_supported_version": {
+            "$ref": "#/components/schemas/MinVersions"
+          }
+        },
+        "required": [
+          "min_supported_version",
+          "flags"
+        ],
+        "title": "ClientConfig",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "version"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "MinVersions": {
+        "properties": {
+          "mobile": {
+            "title": "Mobile",
+            "type": "string"
+          },
+          "web": {
+            "title": "Web",
+            "type": "string"
+          }
+        },
+        "required": [
+          "web",
+          "mobile"
+        ],
+        "title": "MinVersions",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Rekebo API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/v1/meta/client-config": {
+      "get": {
+        "operationId": "client_config_v1_meta_client_config_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientConfig"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Client compatibility and flags",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/v1/meta/health": {
+      "get": {
+        "operationId": "health_v1_meta_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Liveness",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/v1/meta/ready": {
+      "get": {
+        "operationId": "ready_v1_meta_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Readiness (checks the database)",
+        "tags": [
+          "meta"
+        ]
+      }
+    }
+  }
+}

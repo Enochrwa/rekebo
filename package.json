@@ -1,10 +1,19 @@
 {
   "name": "rekebo",
   "private": true,
-  "packageManager": "pnpm@10",
-  "engines": { "node": ">=24" },
+  "packageManager": "pnpm@10.34.9",
+  "engines": { "node": ">=22" },
   "scripts": {
-    "lint": "echo 'wired in Sprint 0 (S0-04)'",
-    "test": "echo 'wired in Sprint 0 (S0-04)'"
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,yml}\" --ignore-path .gitignore",
+    "api:generate": "pnpm --filter @rekebo/api-client generate"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1",
+    "turbo": "2.11.13",
+    "typescript": "5.9.3"
   }
 }

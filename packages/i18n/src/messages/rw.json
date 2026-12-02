@@ -1,0 +1,7 @@
+{
+  "app": { "name": "Rekebo", "tagline": "[rw-todo] Fix it. Prove it. Renew it." },
+  "common": { "hello": "Muraho", "continue": "[rw-todo] Continue", "cancel": "[rw-todo] Cancel", "retry": "[rw-todo] Try again", "offline": "[rw-todo] No connection — your actions are saved." },
+  "home": { "title": "[rw-todo] What needs fixing?", "subtitle": "[rw-todo] Three honest quotes, near you, today." },
+  "truth": { "measured": "[rw-todo] Measured", "inspected": "[rw-todo] Inspected", "reported": "[rw-todo] Reported", "manufacturer": "[rw-todo] Manufacturer", "estimated": "[rw-todo] Estimated" },
+  "errors": { "generic": "[rw-todo] Something went wrong. Please try again.", "validation": { "failed": "[rw-todo] Please check the highlighted fields." } }
+}

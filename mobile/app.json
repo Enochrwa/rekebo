@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Rekebo",
+    "slug": "rekebo",
+    "scheme": "rekebo",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.rekebo.app",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [{ "scheme": "https", "host": "rekebo.com", "pathPrefix": "/p" }],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "ios": { "bundleIdentifier": "com.rekebo.app", "supportsTablet": false },
+    "plugins": ["expo-router", "expo-secure-store", "expo-localization"],
+    "experiments": { "typedRoutes": true }
+  }
+}

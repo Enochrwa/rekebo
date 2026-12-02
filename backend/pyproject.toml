@@ -1,0 +1,92 @@
+[project]
+name = "rekebo-backend"
+version = "0.1.0"
+description = "Rekebo core API and workers"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "sqlalchemy[asyncio]>=2.0.35",
+  "asyncpg>=0.30",
+  "alembic>=1.13",
+  "geoalchemy2>=0.15",
+  "structlog>=24.4",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "httpx>=0.27",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "import-linter>=2.0",
+  "pip-audit>=2.7",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "ASYNC", "SIM", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106"]
+"migrations/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["app"]
+exclude = ["migrations"]
+
+[[tool.mypy.overrides]]
+module = ["geoalchemy2.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests", "app"]
+python_files = ["test_*.py"]
+markers = ["db: requires PostgreSQL (TEST_DATABASE_URL)"]
+
+[tool.importlinter]
+root_package = "app"
+include_external_packages = false
+
+[[tool.importlinter.contracts]]
+name = "Layers inside a module: api -> service -> repo -> models"
+type = "layers"
+layers = ["api", "service", "repo", "models"]
+containers = [
+  "app.modules.identity", "app.modules.businesses", "app.modules.catalog",
+  "app.modules.requests", "app.modules.quotes", "app.modules.tickets",
+  "app.modules.devices", "app.modules.passport", "app.modules.notifications",
+  "app.modules.media", "app.modules.audit",
+]
+
+[[tool.importlinter.contracts]]
+name = "Core never depends on modules or integrations"
+type = "forbidden"
+source_modules = ["app.core", "app.db"]
+forbidden_modules = ["app.modules", "app.integrations"]
+
+[[tool.importlinter.contracts]]
+name = "Integrations never import modules"
+type = "forbidden"
+source_modules = ["app.integrations"]
+forbidden_modules = ["app.modules"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header"]

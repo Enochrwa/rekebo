@@ -1,0 +1,12 @@
+{
+  "extends": "@rekebo/config/tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-native",
+    "lib": ["ES2023"],
+    "types": ["react-native", "jest"],
+    "paths": { "@/*": ["./src/*"] },
+    "allowJs": false
+  },
+  "include": ["app", "src", "tests", "*.d.ts"],
+  "exclude": ["node_modules"]
+}

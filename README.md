@@ -4,7 +4,7 @@
 
 Rekebo gives every repair shop, technician, parts seller and second-hand dealer a professional digital identity (**Duka**), and every device owner a permanent, honest record of what they own (**Passport**), with a trust layer (verification, evidence, Truth Labels, disputes) underneath.
 
-> Status: **planning complete, Sprint 0 next.** Business source of truth: *Rekebo Business Description and Demonstration v1.0 (Dec 2026)*. Engineering source of truth: this repo's `docs/`.
+> Status: **Sprint 0 (foundations) implemented — see [`docs/delivery/sprint-0-report.md`](docs/delivery/sprint-0-report.md).** Business source of truth: *Rekebo Business Description and Demonstration v1.0 (Dec 2026)*. Engineering source of truth: this repo's `docs/`.
 
 ## Repository layout
 
@@ -33,14 +33,14 @@ Rekebo gives every repair shop, technician, parts seller and second-hand dealer 
 4. **Rwanda data residency** by default (Law No. 058/2021).
 5. **One workflow, many categories** — Discover → Request → Quote → Agree → Deliver → Verify → Review → Pay is category-neutral; categories are data, not code.
 
-## Quick start (after Sprint 0)
+## Quick start
 
 ```bash
 cp backend/.env.example backend/.env
 docker compose -f infra/docker/compose.dev.yml up -d   # Postgres+PostGIS, Redis, Mailpit
-# backend:   cd backend && uv sync && uv run fastapi dev app/main.py
-# web:       pnpm install && pnpm --filter frontend dev
-# mobile:    pnpm --filter mobile start
+cd backend && uv sync && uv run alembic upgrade head && uv run fastapi dev app/main.py   # API on :8000
+pnpm install && pnpm --filter frontend dev                                              # web on :3000
+pnpm --filter mobile start                                                              # Expo
 ```
 
 ## Contributing

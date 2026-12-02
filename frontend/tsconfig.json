@@ -1,0 +1,10 @@
+{
+  "extends": "@rekebo/config/tsconfig.next.json",
+  "compilerOptions": {
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["./src/*"] },
+    "allowImportingTsExtensions": false
+  },
+  "include": ["next-env.d.ts", "src/**/*.ts", "src/**/*.tsx", ".next/types/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["node_modules"]
+}

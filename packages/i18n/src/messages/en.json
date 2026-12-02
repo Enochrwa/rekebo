@@ -1,0 +1,7 @@
+{
+  "app": { "name": "Rekebo", "tagline": "Fix it. Prove it. Renew it." },
+  "common": { "hello": "Hello", "continue": "Continue", "cancel": "Cancel", "retry": "Try again", "offline": "No connection — your actions are saved." },
+  "home": { "title": "What needs fixing?", "subtitle": "Three honest quotes, near you, today." },
+  "truth": { "measured": "Measured", "inspected": "Inspected", "reported": "Reported", "manufacturer": "Manufacturer", "estimated": "Estimated" },
+  "errors": { "generic": "Something went wrong. Please try again.", "validation": { "failed": "Please check the highlighted fields." } }
+}

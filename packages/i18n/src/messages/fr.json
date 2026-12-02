@@ -1,0 +1,7 @@
+{
+  "app": { "name": "Rekebo", "tagline": "Réparer. Prouver. Renaître." },
+  "common": { "hello": "Bonjour", "continue": "Continuer", "cancel": "Annuler", "retry": "Réessayer", "offline": "Pas de connexion — vos actions sont enregistrées." },
+  "home": { "title": "Qu'est-ce qui est à réparer ?", "subtitle": "Trois devis honnêtes, près de chez vous, aujourd'hui." },
+  "truth": { "measured": "Mesuré", "inspected": "Inspecté", "reported": "Déclaré", "manufacturer": "Fabricant", "estimated": "Estimé" },
+  "errors": { "generic": "Une erreur s'est produite. Veuillez réessayer.", "validation": { "failed": "Veuillez vérifier les champs signalés." } }
+}

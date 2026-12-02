@@ -1,0 +1,22 @@
+import { locales, messages } from '@rekebo/i18n';
+import { getTranslations } from 'next-intl/server';
+
+export default async function Home() {
+  const t = await getTranslations();
+  return (
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-6">
+      <h1 className="text-3xl font-bold text-teal-600">{t('app.name')}</h1>
+      <p className="text-lg">{t('app.tagline')}</p>
+      <section aria-label="Languages" className="rounded-lg border border-gray-200 p-4">
+        <ul className="space-y-1">
+          {locales.map((l) => (
+            <li key={l}>
+              <span className="font-mono text-sm text-gray-500">{l}</span>{' '}
+              {messages[l].common.hello}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  );
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@rekebo/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "generate": "openapi-typescript ../../backend/openapi/openapi.json -o src/schema.d.ts",
+    "check": "openapi-typescript ../../backend/openapi/openapi.json -o /tmp/schema.check.d.ts && diff -q /tmp/schema.check.d.ts src/schema.d.ts",
+    "test": "node --experimental-strip-types --test src/client.test.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint ."
+  },
+  "dependencies": { "openapi-fetch": "0.17.0" },
+  "devDependencies": {
+    "@rekebo/config": "workspace:*", "eslint": "10.16.0", "openapi-typescript": "7.13.0", "@types/node": "22.20.7", "typescript": "5.9.3"
+  }
+}

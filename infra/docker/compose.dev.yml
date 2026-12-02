@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: rekebo_dev_only
       POSTGRES_DB: rekebo
     ports: ["5432:5432"]
-    volumes: ["pgdata:/var/lib/postgresql/data"]
+    volumes: ["pgdata:/var/lib/postgresql/data", "./initdb:/docker-entrypoint-initdb.d:ro"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U rekebo -d rekebo"]
       interval: 5s

@@ -1,0 +1,19 @@
+name: mobile-ci
+on:
+  push: { branches: [main], paths: ['mobile/**', 'packages/**', 'pnpm-lock.yaml', '.github/workflows/mobile-ci.yml'] }
+  pull_request: { paths: ['mobile/**', 'packages/**', 'pnpm-lock.yaml', '.github/workflows/mobile-ci.yml'] }
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter mobile lint
+      - run: pnpm --filter mobile typecheck
+      - run: pnpm --filter mobile test
+      - name: Metro bundles the app (monorepo resolution smoke test)
+        run: pnpm --filter mobile export:check
+        env: { CI: '1', EXPO_NO_TELEMETRY: '1', EXPO_OFFLINE: '1' }

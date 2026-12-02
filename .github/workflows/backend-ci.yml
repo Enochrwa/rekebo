@@ -1,0 +1,42 @@
+name: backend-ci
+on:
+  push: { branches: [main], paths: ['backend/**', 'infra/scripts/db-setup-test.sh', '.github/workflows/backend-ci.yml'] }
+  pull_request: { paths: ['backend/**', 'infra/scripts/db-setup-test.sh', '.github/workflows/backend-ci.yml'] }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      TEST_DATABASE_URL: postgresql+asyncpg://rekebo_app:rekebo_dev_only@localhost:5432/rekebo_test
+      TEST_MIGRATOR_DATABASE_URL: postgresql+asyncpg://rekebo_migrator:rekebo_dev_only@localhost:5432/rekebo_test
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: ../infra/scripts/db-setup-test.sh
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run lint-imports
+      - run: PATH="$PWD/.venv/bin:$PATH" uv run pytest -q
+      - name: OpenAPI contract is committed and up to date
+        run: |
+          uv run python scripts/export_openapi.py
+          git diff --exit-code -- openapi/openapi.json
+      - name: Breaking-change check against base branch
+        if: github.event_name == 'pull_request'
+        run: |
+          git show origin/${{ github.base_ref }}:backend/openapi/openapi.json > /tmp/base.json 2>/dev/null || { echo "no base spec yet"; exit 0; }
+          docker run --rm -v /tmp:/tmp -v "$PWD/openapi:/spec" tufin/oasdiff breaking /tmp/base.json /spec/openapi.json --fail-on ERR
+      - run: uv run pip-audit
+        continue-on-error: true   # advisory until S11; becomes blocking at the launch gate
