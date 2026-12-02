@@ -4,6 +4,181 @@
  */
 
 export interface paths {
+    "/v1/auth/csrf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recover the CSRF token after a page reload (web)
+         * @description Returns the token matching the httpOnly `rekebo_csrf` cookie so a reloaded SPA can call `/auth/refresh`. Safe: CORS only lets the configured web origin read the response.
+         */
+        get: operations["csrf_v1_auth_csrf_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sign out this device
+         * @description Works with only a refresh token (the access token may have expired) or with a valid
+         *     access token; always clears the web cookies.
+         */
+        post: operations["logout_v1_auth_logout_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/otp/request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Request a one-time code
+         * @description Always answers 202 for a well-formed number, whether or not an account exists (no enumeration). Throttled per phone, per IP and by a daily channel budget (429).
+         */
+        post: operations["request_otp_v1_auth_otp_request_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/otp/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Verify the code and sign in (creates the account on first use)
+         * @description First sign-in requires `age_confirmed` and the required consents at their current version (see `GET /v1/meta/consent-purposes`); otherwise 422 `consent.required` and the code stays valid. Web clients (`X-Client: web/…`) receive the refresh token as an httpOnly cookie; mobile receives it in the body.
+         */
+        post: operations["verify_otp_v1_auth_otp_verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rotate the refresh token
+         * @description Each refresh token works once. Replaying an already-used token revokes the whole session family (`401 auth.refresh_reused`). A replay within a few seconds of the first use answers `409 auth.refresh_in_flight` — retry with the newest token.
+         */
+        post: operations["refresh_v1_auth_refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Current user */
+        get: operations["get_me_v1_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update display name / language */
+        patch: operations["patch_me_v1_me_patch"];
+        trace?: never;
+    };
+    "/v1/me/consents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consent ledger status */
+        get: operations["get_consents_v1_me_consents_get"];
+        /**
+         * Grant or withdraw consents (idempotent)
+         * @description Granting requires the *current* version (409 `consent.version_stale` otherwise). Required purposes (terms, privacy) cannot be withdrawn here.
+         */
+        put: operations["put_consents_v1_me_consents_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Signed-in devices */
+        get: operations["list_my_sessions_v1_me_sessions_get"];
+        put?: never;
+        post?: never;
+        /** Sign out all other devices */
+        delete: operations["revoke_other_sessions_v1_me_sessions_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Sign out one device */
+        delete: operations["revoke_my_session_v1_me_sessions__session_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/meta/client-config": {
         parameters: {
             query?: never;
@@ -13,6 +188,23 @@ export interface paths {
         };
         /** Client compatibility and flags */
         get: operations["client_config_v1_meta_client_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/meta/consent-purposes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Current consent purposes and versions (public) */
+        get: operations["consent_purposes_v1_meta_consent_purposes_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -59,6 +251,40 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AuthTokensOut */
+        AuthTokensOut: {
+            /** Access Token */
+            access_token: string;
+            /**
+             * Csrf Token
+             * @description Web only: echo in X-CSRF-Token on refresh/logout
+             */
+            csrf_token?: string | null;
+            /** Expires In */
+            expires_in: number;
+            /**
+             * Is New User
+             * @default false
+             */
+            is_new_user: boolean;
+            /**
+             * Refresh Token
+             * @description Omitted for web clients: the refresh token is an httpOnly cookie
+             */
+            refresh_token?: string | null;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Token Type
+             * @default Bearer
+             * @constant
+             */
+            token_type: "Bearer";
+            user: components["schemas"]["MeOut"];
+        };
         /** ClientConfig */
         ClientConfig: {
             /** Flags */
@@ -69,6 +295,64 @@ export interface components {
             maintenance_message?: string | null;
             min_supported_version: components["schemas"]["MinVersions"];
         };
+        /** ConsentGrantIn */
+        ConsentGrantIn: {
+            /**
+             * Granted
+             * @default true
+             */
+            granted: boolean;
+            /** Purpose */
+            purpose: string;
+            /** Version */
+            version: number;
+        };
+        /** ConsentPurposeOut */
+        ConsentPurposeOut: {
+            /**
+             * Effective From
+             * Format: date-time
+             */
+            effective_from: string;
+            /** Purpose */
+            purpose: string;
+            /** Required */
+            required: boolean;
+            /** Version */
+            version: number;
+        };
+        /** ConsentStatusOut */
+        ConsentStatusOut: {
+            /** Current Version */
+            current_version: number;
+            /** Granted */
+            granted: boolean;
+            /** Granted At */
+            granted_at: string | null;
+            /** Granted Version */
+            granted_version: number | null;
+            /** Purpose */
+            purpose: string;
+            /** Required */
+            required: boolean;
+            /** Up To Date */
+            up_to_date: boolean;
+        };
+        /** ConsentsUpdateIn */
+        ConsentsUpdateIn: {
+            /** Items */
+            items: components["schemas"]["ConsentGrantIn"][];
+        };
+        /** CsrfOut */
+        CsrfOut: {
+            /** Csrf Token */
+            csrf_token: string | null;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
         /** Health */
         Health: {
             /** Status */
@@ -76,12 +360,179 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** IdentifierOut */
+        IdentifierOut: {
+            /** Kind */
+            kind: string;
+            /** Masked */
+            masked: string;
+            /** Primary */
+            primary: boolean;
+            /** Verified */
+            verified: boolean;
+        };
+        /** MeOut */
+        MeOut: {
+            /** Country Code */
+            country_code: string;
+            /** Display Name */
+            display_name: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Identifiers */
+            identifiers: components["schemas"]["IdentifierOut"][];
+            /**
+             * Lang
+             * @enum {string}
+             */
+            lang: "rw" | "en" | "fr" | "sw";
+            /**
+             * Pending Consents
+             * @description Required consents the user must (re-)accept before continuing
+             */
+            pending_consents: components["schemas"]["PendingConsentOut"][];
+            /**
+             * Roles
+             * @description Platform roles (agent/moderator/admin)
+             */
+            roles: string[];
+            /** Status */
+            status: string;
+        };
+        /** MeUpdateIn */
+        MeUpdateIn: {
+            /** Display Name */
+            display_name?: string | null;
+            /** Lang */
+            lang?: ("rw" | "en" | "fr" | "sw") | null;
+        };
         /** MinVersions */
         MinVersions: {
             /** Mobile */
             mobile: string;
             /** Web */
             web: string;
+        };
+        /** OtpRequestIn */
+        OtpRequestIn: {
+            /**
+             * Channel
+             * @default whatsapp
+             * @enum {string}
+             */
+            channel: "whatsapp" | "sms";
+            /**
+             * Phone
+             * @example 0788 123 456
+             */
+            phone: string;
+            /**
+             * Purpose
+             * @default login
+             * @constant
+             */
+            purpose: "login";
+        };
+        /** OtpRequestOut */
+        OtpRequestOut: {
+            /**
+             * Expires In
+             * @description Seconds until the code expires
+             */
+            expires_in: number;
+            /**
+             * Resend After
+             * @description Seconds before another code may be requested
+             */
+            resend_after: number;
+            /**
+             * Status
+             * @default accepted
+             * @constant
+             */
+            status: "accepted";
+        };
+        /** OtpVerifyIn */
+        OtpVerifyIn: {
+            /**
+             * Age Confirmed
+             * @default false
+             */
+            age_confirmed: boolean;
+            /**
+             * Code
+             * @example 123456
+             */
+            code: string;
+            /** Consents */
+            consents?: components["schemas"]["ConsentGrantIn"][];
+            /**
+             * Device Label
+             * @example Tecno Spark 10
+             */
+            device_label?: string | null;
+            /** Phone */
+            phone: string;
+        };
+        /** PendingConsentOut */
+        PendingConsentOut: {
+            /** Purpose */
+            purpose: string;
+            /** Version */
+            version: number;
+        };
+        /**
+         * RefreshIn
+         * @description Mobile sends the token in the body; web relies on the httpOnly cookie (+ CSRF header).
+         */
+        RefreshIn: {
+            /** Refresh Token */
+            refresh_token?: string | null;
+        };
+        /** RevokedOut */
+        RevokedOut: {
+            /** Revoked */
+            revoked: number;
+        };
+        /** SessionOut */
+        SessionOut: {
+            /** Client */
+            client: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Current */
+            current: boolean;
+            /** Device Label */
+            device_label: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Last Seen At
+             * Format: date-time
+             */
+            last_seen_at: string;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Context */
+            ctx?: Record<string, never>;
+            /** Input */
+            input?: unknown;
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
         };
     };
     responses: never;
@@ -92,6 +543,342 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    csrf_v1_auth_csrf_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsrfOut"];
+                };
+            };
+        };
+    };
+    logout_v1_auth_logout_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RefreshIn"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    request_otp_v1_auth_otp_request_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+                "accept-language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OtpRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OtpRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    verify_otp_v1_auth_otp_verify_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-client"?: string | null;
+                "accept-language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OtpVerifyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthTokensOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_v1_auth_refresh_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-client"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RefreshIn"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthTokensOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_me_v1_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeOut"];
+                };
+            };
+        };
+    };
+    patch_me_v1_me_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MeUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_consents_v1_me_consents_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentStatusOut"][];
+                };
+            };
+        };
+    };
+    put_consents_v1_me_consents_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-client"?: string | null;
+                "accept-language"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsentsUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentStatusOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_my_sessions_v1_me_sessions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"][];
+                };
+            };
+        };
+    };
+    revoke_other_sessions_v1_me_sessions_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RevokedOut"];
+                };
+            };
+        };
+    };
+    revoke_my_session_v1_me_sessions__session_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     client_config_v1_meta_client_config_get: {
         parameters: {
             query?: never;
@@ -108,6 +895,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClientConfig"];
+                };
+            };
+        };
+    };
+    consent_purposes_v1_meta_consent_purposes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentPurposeOut"][];
                 };
             };
         };

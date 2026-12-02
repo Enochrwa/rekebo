@@ -1,7 +1,142 @@
 {
-  "app": { "name": "Rekebo", "tagline": "[rw-todo] Fix it. Prove it. Renew it." },
-  "common": { "hello": "Muraho", "continue": "[rw-todo] Continue", "cancel": "[rw-todo] Cancel", "retry": "[rw-todo] Try again", "offline": "[rw-todo] No connection — your actions are saved." },
-  "home": { "title": "[rw-todo] What needs fixing?", "subtitle": "[rw-todo] Three honest quotes, near you, today." },
-  "truth": { "measured": "[rw-todo] Measured", "inspected": "[rw-todo] Inspected", "reported": "[rw-todo] Reported", "manufacturer": "[rw-todo] Manufacturer", "estimated": "[rw-todo] Estimated" },
-  "errors": { "generic": "[rw-todo] Something went wrong. Please try again.", "validation": { "failed": "[rw-todo] Please check the highlighted fields." } }
+  "app": {
+    "name": "Rekebo",
+    "tagline": "[rw-todo] Fix it. Prove it. Renew it."
+  },
+  "common": {
+    "hello": "Muraho",
+    "continue": "[rw-todo] Continue",
+    "cancel": "[rw-todo] Cancel",
+    "retry": "[rw-todo] Try again",
+    "offline": "[rw-todo] No connection — your actions are saved."
+  },
+  "home": {
+    "title": "[rw-todo] What needs fixing?",
+    "subtitle": "[rw-todo] Three honest quotes, near you, today."
+  },
+  "truth": {
+    "measured": "[rw-todo] Measured",
+    "inspected": "[rw-todo] Inspected",
+    "reported": "[rw-todo] Reported",
+    "manufacturer": "[rw-todo] Manufacturer",
+    "estimated": "[rw-todo] Estimated"
+  },
+  "errors": {
+    "generic": "[rw-todo] Something went wrong. Please try again.",
+    "validation": {
+      "failed": "[rw-todo] Please check the highlighted fields."
+    }
+  },
+  "auth": {
+    "signIn": {
+      "title": "[rw-todo] Sign in or create your account",
+      "subtitle": "[rw-todo] We'll send a one-time code to your phone.",
+      "phoneLabel": "[rw-todo] Phone number",
+      "phonePlaceholder": "07X XXX XXXX",
+      "phoneHint": "[rw-todo] We'll send a 6-digit code. Standard rates may apply.",
+      "channelLabel": "[rw-todo] Send the code by",
+      "whatsapp": "WhatsApp",
+      "sms": "SMS",
+      "submit": "[rw-todo] Send code"
+    },
+    "verify": {
+      "title": "[rw-todo] Enter your code",
+      "subtitle": "[rw-todo] We sent a 6-digit code to {phone}.",
+      "codeLabel": "[rw-todo] 6-digit code",
+      "submit": "[rw-todo] Verify and continue",
+      "resend": "[rw-todo] Send a new code",
+      "resendIn": "[rw-todo] Send a new code in {seconds}s",
+      "changeNumber": "[rw-todo] Use a different number"
+    },
+    "consent": {
+      "title": "[rw-todo] One last step",
+      "intro": "[rw-todo] To create your account, please confirm:",
+      "terms": "[rw-todo] I accept the Terms of Service",
+      "privacy": "[rw-todo] I have read the Privacy Notice",
+      "age": "[rw-todo] I meet the minimum age to use Rekebo (see the Terms)",
+      "optionalTitle": "[rw-todo] Optional",
+      "submit": "[rw-todo] Create my account"
+    },
+    "signOut": "[rw-todo] Sign out",
+    "signedOutEverywhere": "[rw-todo] You were signed out. Please sign in again.",
+    "errors": {
+      "phoneInvalid": "[rw-todo] Enter a valid phone number.",
+      "codeFormat": "[rw-todo] Enter the 6-digit code.",
+      "otpInvalid": "[rw-todo] That code is not correct. Attempts left: {remaining}.",
+      "otpExpired": "[rw-todo] That code has expired or was not requested. Send a new code.",
+      "tooSoon": "[rw-todo] Please wait a moment before asking for another code.",
+      "limited": "[rw-todo] Too many attempts. Please try again later.",
+      "budget": "[rw-todo] Sign-in is temporarily unavailable. Please try again later.",
+      "deliveryFailed": "[rw-todo] We couldn't send the code. Please try again.",
+      "consentRequired": "[rw-todo] Please accept the terms to continue.",
+      "accountUnavailable": "[rw-todo] This account is not available.",
+      "network": "[rw-todo] No connection. Check your internet and try again."
+    }
+  },
+  "consent": {
+    "purposes": {
+      "terms": {
+        "title": "[rw-todo] Terms of Service",
+        "description": "[rw-todo] The rules for using Rekebo."
+      },
+      "privacy": {
+        "title": "[rw-todo] Privacy Notice",
+        "description": "[rw-todo] How we collect and use your data."
+      },
+      "messaging_whatsapp": {
+        "title": "[rw-todo] WhatsApp updates",
+        "description": "[rw-todo] Quotes, appointments and repair updates on WhatsApp."
+      },
+      "messaging_sms": {
+        "title": "[rw-todo] SMS updates",
+        "description": "[rw-todo] Quotes, appointments and repair updates by SMS."
+      },
+      "marketing": {
+        "title": "[rw-todo] Offers and news",
+        "description": "[rw-todo] Occasional promotions. Never shared with third parties."
+      },
+      "analytics": {
+        "title": "[rw-todo] Help us improve",
+        "description": "[rw-todo] Anonymous usage statistics."
+      }
+    },
+    "required": "[rw-todo] Required",
+    "reprompt": {
+      "title": "[rw-todo] We updated our terms",
+      "body": "[rw-todo] Please review and accept the latest version to keep using Rekebo.",
+      "accept": "[rw-todo] Accept and continue"
+    },
+    "saved": "[rw-todo] Preferences saved.",
+    "staleVersion": "[rw-todo] The text changed while you were reading. Please review it again."
+  },
+  "account": {
+    "title": "[rw-todo] Account",
+    "profileTitle": "[rw-todo] Profile",
+    "phone": "[rw-todo] Phone",
+    "displayName": "[rw-todo] Display name",
+    "displayNamePlaceholder": "[rw-todo] How should we call you?",
+    "language": "[rw-todo] Language",
+    "save": "[rw-todo] Save",
+    "saved": "[rw-todo] Saved.",
+    "languages": {
+      "rw": "Kinyarwanda",
+      "en": "English",
+      "fr": "Français"
+    },
+    "sessions": {
+      "title": "[rw-todo] Signed-in devices",
+      "intro": "[rw-todo] Sign out any device you don't recognise.",
+      "current": "[rw-todo] This device",
+      "lastActive": "[rw-todo] Last active {when}",
+      "unknownDevice": "[rw-todo] Unknown device",
+      "signOut": "[rw-todo] Sign out",
+      "signOutOthers": "[rw-todo] Sign out all other devices",
+      "signedOutCount": "[rw-todo] Signed out {count} devices.",
+      "empty": "[rw-todo] No other devices."
+    },
+    "privacy": {
+      "title": "[rw-todo] Privacy & consent",
+      "intro": "[rw-todo] You control how we contact you and use your data."
+    }
+  }
 }

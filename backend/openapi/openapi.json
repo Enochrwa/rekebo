@@ -224,6 +224,26 @@
         "title": "ConsentsUpdateIn",
         "type": "object"
       },
+      "CsrfOut": {
+        "properties": {
+          "csrf_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Csrf Token"
+          }
+        },
+        "required": [
+          "csrf_token"
+        ],
+        "title": "CsrfOut",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -675,6 +695,28 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/v1/auth/csrf": {
+      "get": {
+        "description": "Returns the token matching the httpOnly `rekebo_csrf` cookie so a reloaded SPA can call `/auth/refresh`. Safe: CORS only lets the configured web origin read the response.",
+        "operationId": "csrf_v1_auth_csrf_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsrfOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Recover the CSRF token after a page reload (web)",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/v1/auth/logout": {
       "post": {
         "description": "Works with only a refresh token (the access token may have expired) or with a valid\naccess token; always clears the web cookies.",

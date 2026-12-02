@@ -15,6 +15,7 @@ from app.modules.identity.api import cookies
 from app.modules.identity.api.mappers import me_out
 from app.modules.identity.schemas import (
     AuthTokensOut,
+    CsrfOut,
     OtpRequestIn,
     OtpRequestOut,
     OtpVerifyIn,
@@ -158,6 +159,20 @@ def _refresh_token_from(request: Request, body: RefreshIn | None) -> tuple[str, 
         cookies.require_csrf(request)
         return cookie, True
     raise Unauthorized("auth.refresh_missing")
+
+
+@router.get(
+    "/csrf",
+    response_model=CsrfOut,
+    summary="Recover the CSRF token after a page reload (web)",
+    description=(
+        "Returns the token matching the httpOnly `rekebo_csrf` cookie so a reloaded SPA can call "
+        "`/auth/refresh`. Safe: CORS only lets the configured web origin read the response."
+    ),
+)
+async def csrf(request: Request, response: Response) -> CsrfOut:
+    response.headers["Cache-Control"] = "no-store"
+    return CsrfOut(csrf_token=request.cookies.get(cookies.CSRF_COOKIE))
 
 
 @router.post(

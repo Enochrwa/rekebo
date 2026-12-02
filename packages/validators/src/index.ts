@@ -59,3 +59,15 @@ export function isValidImei(imei: string): boolean {
   }
   return sum % 10 === 0;
 }
+
+/** Six digits; tolerates the spaces/hyphens people paste from SMS ("123 456"). */
+export function normaliseOtpCode(input: string): string | null {
+  const digits = input.replace(/[\s-]/g, '');
+  return /^\d{6}$/.test(digits) ? digits : null;
+}
+
+export const otpCodeSchema = z.string().transform((v, ctx) => {
+  const n = normaliseOtpCode(v);
+  if (!n) ctx.addIssue({ code: 'custom', message: 'otp.format' });
+  return n ?? z.NEVER;
+});

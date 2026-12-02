@@ -126,3 +126,7 @@ class ConsentPurposeOut(BaseModel):
 
 class RevokedOut(BaseModel):
     revoked: int
+
+
+class CsrfOut(BaseModel):
+    csrf_token: str | None

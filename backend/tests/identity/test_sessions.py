@@ -270,3 +270,17 @@ async def test_suspended_user_is_locked_out(make_env, migrated: AsyncEngine) -> 
         "/v1/auth/otp/verify", json={"phone": t["phone"], "code": env.channel.last_code()}
     )
     assert r.status_code == 403
+
+
+async def test_csrf_endpoint_restores_token_after_reload(make_env) -> None:  # type: ignore[no-untyped-def]
+    env = await make_env()
+    assert (await env.client.get("/v1/auth/csrf")).json() == {"csrf_token": None}
+    t = await sign_in(env, client_id="web/0.1.0")
+    r = await env.client.get("/v1/auth/csrf")
+    assert r.json() == {"csrf_token": t["csrf_token"]} and r.headers["cache-control"] == "no-store"
+    # a reloaded SPA (token lost from memory) can now refresh using only cookies + this token
+    r2 = await env.client.post(
+        "/v1/auth/refresh",
+        headers={"X-CSRF-Token": r.json()["csrf_token"], "X-Client": "web/0.1.0"},
+    )
+    assert r2.status_code == 200
