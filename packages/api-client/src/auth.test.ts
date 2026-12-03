@@ -187,3 +187,17 @@ test('subscribers are notified on state changes', async () => {
   await auth.logout().catch(() => {});
   assert.equal(n, 1);
 });
+
+import { messageFor } from './index.ts';
+test('messageFor maps codes to i18n keys and never exposes server detail', () => {
+  const e = (code: string, body = {}) => new ApiError(400, code, { code, detail: 'SECRET', ...body });
+  assert.deepEqual(messageFor(e('otp.invalid', { attempts_remaining: 2 })), {
+    key: 'auth.errors.otpInvalid',
+    values: { remaining: 2 },
+  });
+  assert.equal(messageFor(e('otp.ip_limited')).key, 'auth.errors.limited');
+  assert.equal(messageFor(e('validation.failed', { errors: [{ field: 'phone', code: 'x' }] })).key, 'auth.errors.phoneInvalid');
+  assert.equal(messageFor(new NetworkError()).key, 'auth.errors.network');
+  assert.equal(messageFor(new Error('x')).key, 'errors.generic');
+  assert.equal(messageFor(e('brand.new.code')).key, 'errors.generic');
+});
