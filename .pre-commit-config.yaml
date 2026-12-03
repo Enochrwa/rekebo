@@ -1,4 +1,5 @@
-# Install: pipx install pre-commit && pre-commit install   (gitleaks binary must be on PATH)
+# Install: pipx install pre-commit && pre-commit install --install-hooks   (gitleaks binary must be on PATH)
+default_install_hook_types: [pre-commit, commit-msg]
 repos:
   - repo: local
     hooks:
@@ -7,6 +8,11 @@ repos:
         entry: gitleaks protect --staged --redact
         language: system
         pass_filenames: false
+      - id: conventional-commit
+        name: conventional commit message
+        entry: node tools/check-commit-msg.mjs
+        language: system
+        stages: [commit-msg]
       - id: ruff
         name: ruff
         entry: bash -c 'cd backend && uv run ruff check --fix . && uv run ruff format .'

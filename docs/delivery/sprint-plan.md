@@ -56,6 +56,8 @@ Exit: `git push` → CI green → staging health endpoint reachable → three-la
 
 ### Sprint 1 — Identity I (Dec 21–Jan 1) ~11 pts (half capacity)
 
+> **Status 2026-12-03:** S1-01…S1-05 delivered, plus web and mobile sign-in/account screens and several Sprint 2–3 foundations — see [`sprint-1-report.md`](sprint-1-report.md).
+
 - S1-01 — Users, identifiers, OTP challenge models + migrations (2)
 - S1-02 — OTP request/verify endpoints; throttles (phone, IP, daily budget); `NotificationChannel` interface with dev/console adapter (3)
 - S1-03 — Sessions, JWT (EdDSA, `kid`), refresh rotation with reuse detection, logout, session list (3)

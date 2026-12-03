@@ -1,7 +1,7 @@
 name: backend-ci
 on:
-  push: { branches: [main], paths: ['backend/**', 'infra/scripts/db-setup-test.sh', '.github/workflows/backend-ci.yml'] }
-  pull_request: { paths: ['backend/**', 'infra/scripts/db-setup-test.sh', '.github/workflows/backend-ci.yml'] }
+  push: { branches: [main], paths: ['backend/**', 'packages/validators/fixtures/**', 'infra/scripts/db-setup-test.sh', '.github/workflows/backend-ci.yml'] }
+  pull_request: { paths: ['backend/**', 'packages/validators/fixtures/**', 'infra/scripts/db-setup-test.sh', '.github/workflows/backend-ci.yml'] }
 jobs:
   test:
     runs-on: ubuntu-latest

@@ -20,3 +20,4 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0014](0014-jobs-outbox.md) | Outbox and jobs |
 | [0015](0015-api-contract-versioning.md) | API contract and versioning |
 | [0016](0016-maps-geo.md) | Maps and geo |
+| [0017](0017-identity-implementation.md) | Identity implementation: sessions, OTP throttling, CSRF, transactions |

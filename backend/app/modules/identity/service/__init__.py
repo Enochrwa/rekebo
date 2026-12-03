@@ -11,6 +11,7 @@ from app.modules.identity.service.consents import apply as apply_consents
 from app.modules.identity.service.context import IdentityContext
 from app.modules.identity.service.otp import LoginResult, parse_phone, request_otp, verify_otp
 from app.modules.identity.service.profile import Profile, get_profile, update_profile
+from app.modules.identity.service.retention import purge_expired as purge_expired_identity
 from app.modules.identity.service.sessions import (
     Principal,
     TokenPair,
@@ -40,6 +41,7 @@ __all__ = [
     "logout_family",
     "parse_phone",
     "pending_required",
+    "purge_expired_identity",
     "refresh_session",
     "request_otp",
     "revoke_other_sessions",

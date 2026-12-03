@@ -13,6 +13,7 @@ import hashlib
 import json
 import re
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import select, text
@@ -98,3 +99,11 @@ async def begin_idempotent(
         raise AppError("idempotency.in_progress", status=409, title="Request still in progress")
     handle.replay = Replay(existing.status_code, existing.response)
     return handle
+
+
+async def purge_expired(session: AsyncSession, *, now: datetime) -> int:
+    """Retention: keys live 24 h (data-model §7)."""
+    result = await session.execute(
+        text("DELETE FROM idempotency_keys WHERE expires_at < :now"), {"now": now}
+    )
+    return int(result.rowcount or 0)  # type: ignore[attr-defined]

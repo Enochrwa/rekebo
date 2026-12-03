@@ -1,0 +1,96 @@
+"""Schema-wide tenancy guards (the S0-05 'isolation test generator', as a ratchet).
+
+Every table either carries `business_id` — in which case RLS must be enabled, FORCED and have a
+policy — or is listed in TENANCY_EXEMPT with the reason it is not tenant data. Adding a table
+without making that decision fails CI, so a tenant table can never ship without RLS.
+"""
+
+import pytest
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncEngine
+
+pytestmark = pytest.mark.db
+
+TENANCY_EXEMPT: dict[str, str] = {
+    "users": "identity: a person, not a business",
+    "user_identifiers": "identity",
+    "roles_platform": "platform staff roles",
+    "otp_challenges": "pre-auth, no user yet; 24 h retention",
+    "sessions": "identity; owner = user",
+    "privacy_notice_versions": "global catalogue",
+    "consents": "identity: owner = user",
+    "audit_log": "append-only platform log (carries ids only)",
+    "idempotency_keys": "request ledger keyed by principal",
+}
+IGNORED = {"alembic_version", "spatial_ref_sys", "rls_probe"}
+
+
+async def _tables(conn) -> dict[str, bool]:  # type: ignore[no-untyped-def]
+    rows = await conn.execute(
+        text(
+            """
+            SELECT c.relname,
+                   EXISTS (SELECT 1 FROM pg_attribute a
+                           WHERE a.attrelid = c.oid AND a.attname = 'business_id'
+                             AND NOT a.attisdropped) AS has_business_id
+            FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+            WHERE n.nspname = 'public' AND c.relkind = 'r'
+            """
+        )
+    )
+    return {r[0]: r[1] for r in rows if r[0] not in IGNORED}
+
+
+async def test_every_business_table_has_forced_rls_and_a_policy(migrated: AsyncEngine) -> None:
+    async with migrated.connect() as conn:
+        tables = await _tables(conn)
+        tenant = [t for t, has in tables.items() if has]
+        for table in tenant:
+            flags = (
+                await conn.execute(
+                    text(
+                        "SELECT relrowsecurity, relforcerowsecurity FROM pg_class WHERE relname = :t"
+                    ),
+                    {"t": table},
+                )
+            ).one()
+            policies = (
+                await conn.execute(
+                    text("SELECT count(*) FROM pg_policies WHERE tablename = :t"), {"t": table}
+                )
+            ).scalar_one()
+            assert flags == (True, True), f"{table}: RLS must be ENABLED and FORCED"
+            assert policies >= 1, f"{table}: needs at least one policy"
+
+
+async def test_every_table_has_a_tenancy_decision(migrated: AsyncEngine) -> None:
+    async with migrated.connect() as conn:
+        tables = await _tables(conn)
+    undecided = sorted(t for t, has in tables.items() if not has and t not in TENANCY_EXEMPT)
+    assert not undecided, (
+        f"Tables without business_id must be added to TENANCY_EXEMPT with a reason: {undecided}"
+    )
+    stale = sorted(t for t in TENANCY_EXEMPT if t not in tables)
+    assert not stale, f"TENANCY_EXEMPT lists tables that no longer exist: {stale}"
+
+
+async def test_app_role_is_unprivileged(migrated: AsyncEngine) -> None:
+    async with migrated.connect() as conn:
+        role = (
+            await conn.execute(
+                text(
+                    "SELECT rolsuper, rolbypassrls, rolcreaterole, rolcreatedb FROM pg_roles WHERE rolname='rekebo_app'"
+                )
+            )
+        ).one()
+        assert tuple(role) == (False, False, False, False)
+        ddl = (
+            await conn.execute(
+                text(
+                    "SELECT count(*) FROM information_schema.role_table_grants "
+                    "WHERE grantee = 'rekebo_app' AND table_schema = 'public' "
+                    "AND privilege_type IN ('TRUNCATE', 'REFERENCES', 'TRIGGER')"
+                )
+            )
+        ).scalar_one()
+        assert ddl == 0
