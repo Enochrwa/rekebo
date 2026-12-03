@@ -32,11 +32,13 @@
   },
   "devDependencies": {
     "@rekebo/config": "workspace:*",
+    "@testing-library/react-native": "14.0.1",
     "@types/jest": "30.0.0",
     "@types/react": "19.3.3",
     "eslint": "10.16.0",
     "jest": "30.5.2",
     "jest-expo": "~58.0.16",
+    "test-renderer": "1.3.1",
     "typescript": "5.9.3"
   }
 }

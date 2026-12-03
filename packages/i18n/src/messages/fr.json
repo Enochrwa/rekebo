@@ -1,7 +1,146 @@
 {
-  "app": { "name": "Rekebo", "tagline": "Réparer. Prouver. Renaître." },
-  "common": { "hello": "Bonjour", "continue": "Continuer", "cancel": "Annuler", "retry": "Réessayer", "offline": "Pas de connexion — vos actions sont enregistrées." },
-  "home": { "title": "Qu'est-ce qui est à réparer ?", "subtitle": "Trois devis honnêtes, près de chez vous, aujourd'hui." },
-  "truth": { "measured": "Mesuré", "inspected": "Inspecté", "reported": "Déclaré", "manufacturer": "Fabricant", "estimated": "Estimé" },
-  "errors": { "generic": "Une erreur s'est produite. Veuillez réessayer.", "validation": { "failed": "Veuillez vérifier les champs signalés." } }
+  "app": {
+    "name": "Rekebo",
+    "tagline": "Réparer. Prouver. Renaître."
+  },
+  "common": {
+    "hello": "Bonjour",
+    "continue": "Continuer",
+    "cancel": "Annuler",
+    "retry": "Réessayer",
+    "offline": "Pas de connexion — vos actions sont enregistrées."
+  },
+  "home": {
+    "title": "Qu'est-ce qui est à réparer ?",
+    "subtitle": "Trois devis honnêtes, près de chez vous, aujourd'hui."
+  },
+  "truth": {
+    "measured": "Mesuré",
+    "inspected": "Inspecté",
+    "reported": "Déclaré",
+    "manufacturer": "Fabricant",
+    "estimated": "Estimé"
+  },
+  "errors": {
+    "generic": "Une erreur s'est produite. Veuillez réessayer.",
+    "validation": {
+      "failed": "Veuillez vérifier les champs signalés."
+    }
+  },
+  "auth": {
+    "signIn": {
+      "title": "Connectez-vous ou créez votre compte",
+      "subtitle": "Nous enverrons un code à usage unique sur votre téléphone.",
+      "phoneLabel": "Numéro de téléphone",
+      "phonePlaceholder": "07X XXX XXXX",
+      "phoneHint": "Nous enverrons un code à 6 chiffres. Des frais standard peuvent s'appliquer.",
+      "channelLabel": "Envoyer le code par",
+      "whatsapp": "WhatsApp",
+      "sms": "SMS",
+      "submit": "Envoyer le code"
+    },
+    "verify": {
+      "title": "Saisissez votre code",
+      "subtitle": "Nous avons envoyé un code à 6 chiffres au {phone}.",
+      "codeLabel": "Code à 6 chiffres",
+      "submit": "Vérifier et continuer",
+      "resend": "Envoyer un nouveau code",
+      "resendIn": "Nouveau code dans {seconds} s",
+      "changeNumber": "Utiliser un autre numéro"
+    },
+    "consent": {
+      "title": "Dernière étape",
+      "intro": "Pour créer votre compte, veuillez confirmer :",
+      "terms": "J'accepte les Conditions d'utilisation",
+      "privacy": "J'ai lu l'Avis de confidentialité",
+      "age": "J'ai l'âge minimum pour utiliser Rekebo (voir les Conditions)",
+      "optionalTitle": "Facultatif",
+      "submit": "Créer mon compte"
+    },
+    "signOut": "Se déconnecter",
+    "signedOutEverywhere": "Vous avez été déconnecté. Veuillez vous reconnecter.",
+    "errors": {
+      "phoneInvalid": "Saisissez un numéro de téléphone valide.",
+      "codeFormat": "Saisissez le code à 6 chiffres.",
+      "otpInvalid": "Ce code est incorrect. Tentatives restantes : {remaining}.",
+      "otpExpired": "Ce code a expiré ou n'a pas été demandé. Envoyez un nouveau code.",
+      "tooSoon": "Patientez un instant avant de demander un nouveau code.",
+      "limited": "Trop de tentatives. Veuillez réessayer plus tard.",
+      "budget": "La connexion est temporairement indisponible. Veuillez réessayer plus tard.",
+      "deliveryFailed": "Nous n'avons pas pu envoyer le code. Veuillez réessayer.",
+      "consentRequired": "Veuillez accepter les conditions pour continuer.",
+      "accountUnavailable": "Ce compte n'est pas disponible.",
+      "network": "Pas de connexion. Vérifiez votre internet et réessayez."
+    }
+  },
+  "consent": {
+    "purposes": {
+      "terms": {
+        "title": "Conditions d'utilisation",
+        "description": "Les règles d'utilisation de Rekebo."
+      },
+      "privacy": {
+        "title": "Avis de confidentialité",
+        "description": "Comment nous collectons et utilisons vos données."
+      },
+      "messaging_whatsapp": {
+        "title": "Messages WhatsApp",
+        "description": "Devis, rendez-vous et suivi de réparation sur WhatsApp."
+      },
+      "messaging_sms": {
+        "title": "Messages SMS",
+        "description": "Devis, rendez-vous et suivi de réparation par SMS."
+      },
+      "marketing": {
+        "title": "Offres et actualités",
+        "description": "Promotions occasionnelles. Jamais partagées avec des tiers."
+      },
+      "analytics": {
+        "title": "Aidez-nous à nous améliorer",
+        "description": "Statistiques d'usage anonymes."
+      }
+    },
+    "required": "Obligatoire",
+    "reprompt": {
+      "title": "Nous avons mis à jour nos conditions",
+      "body": "Veuillez consulter et accepter la dernière version pour continuer à utiliser Rekebo.",
+      "accept": "Accepter et continuer"
+    },
+    "saved": "Préférences enregistrées.",
+    "staleVersion": "Le texte a changé pendant votre lecture. Veuillez le relire."
+  },
+  "account": {
+    "title": "Compte",
+    "profileTitle": "Profil",
+    "phone": "Téléphone",
+    "displayName": "Nom affiché",
+    "displayNamePlaceholder": "Comment devons-nous vous appeler ?",
+    "language": "Langue",
+    "save": "Enregistrer",
+    "saved": "Enregistré.",
+    "languages": {
+      "rw": "Kinyarwanda",
+      "en": "English",
+      "fr": "Français"
+    },
+    "sessions": {
+      "title": "Appareils connectés",
+      "intro": "Déconnectez tout appareil que vous ne reconnaissez pas.",
+      "current": "Cet appareil",
+      "lastActive": "Dernière activité {when}",
+      "unknownDevice": "Appareil inconnu",
+      "signOut": "Déconnecter",
+      "signOutOthers": "Déconnecter tous les autres appareils",
+      "signedOutCount": "{count} appareils déconnectés.",
+      "empty": "Aucun autre appareil."
+    },
+    "privacy": {
+      "title": "Confidentialité et consentements",
+      "intro": "Vous contrôlez la façon dont nous vous contactons et utilisons vos données."
+    }
+  },
+  "nav": {
+    "signIn": "Se connecter",
+    "account": "Mon compte"
+  }
 }

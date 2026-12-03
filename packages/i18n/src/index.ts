@@ -27,3 +27,5 @@ export function negotiateLocale(acceptLanguage: string | null | undefined): Loca
   const wanted = ranked.map((x) => (x.lang === 'kin' ? 'rw' : x.lang));
   return wanted.find(isLocale) ?? defaultLocale;
 }
+
+export { relativeTime } from './format.ts';

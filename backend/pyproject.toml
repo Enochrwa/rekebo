@@ -13,6 +13,9 @@ dependencies = [
   "alembic>=1.13",
   "geoalchemy2>=0.15",
   "structlog>=24.4",
+  "pyjwt>=2.15.1,<3",
+  "cryptography>=50.0.2,<51",
+  "phonenumbers==9.0.43",
 ]
 
 [dependency-groups]
@@ -39,7 +42,7 @@ select = ["E", "F", "I", "UP", "B", "S", "ASYNC", "SIM", "RUF"]
 ignore = ["S101"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S105", "S106"]
+"tests/**" = ["S105", "S106", "S311", "E402", "E501", "PLC0415"]
 "migrations/**" = ["E501"]
 
 [tool.mypy]
@@ -81,6 +84,31 @@ name = "Core never depends on modules or integrations"
 type = "forbidden"
 source_modules = ["app.core", "app.db"]
 forbidden_modules = ["app.modules", "app.integrations"]
+
+[[tool.importlinter.contracts]]
+name = "Other modules reach identity only through its service facade"
+type = "forbidden"
+source_modules = [
+  "app.modules.audit", "app.modules.notifications", "app.modules.businesses",
+  "app.modules.catalog", "app.modules.requests", "app.modules.quotes", "app.modules.tickets",
+  "app.modules.devices", "app.modules.passport", "app.modules.media", "app.modules.admin",
+  "app.api",
+]
+forbidden_modules = [
+  "app.modules.identity.repo", "app.modules.identity.models", "app.modules.identity.api",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Other modules reach audit only through its service facade"
+type = "forbidden"
+source_modules = [
+  "app.modules.identity", "app.modules.notifications", "app.modules.businesses",
+  "app.modules.catalog", "app.modules.requests", "app.modules.quotes", "app.modules.tickets",
+  "app.modules.devices", "app.modules.passport", "app.modules.media", "app.modules.admin",
+]
+forbidden_modules = ["app.modules.audit.repo", "app.modules.audit.models", "app.modules.audit.api"]
+allow_indirect_imports = true
 
 [[tool.importlinter.contracts]]
 name = "Integrations never import modules"

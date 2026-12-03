@@ -7,7 +7,8 @@ rekebo/
 │  ├─ app/
 │  │  ├─ main.py                 App factory, router registration, middleware
 │  │  ├─ core/                   config (pydantic-settings), security, logging, errors (problem+json),
-│  │  │                          jobs.py (queue facade), outbox.py, idempotency.py, pagination.py, i18n.py
+│  │  │                          jobs.py (queue facade), outbox.py, idempotency.py, pagination.py, i18n.py,
+│  │  │                          channels.py (NotificationChannel port), clock.py, phone.py, client_ip.py
 │  │  ├─ db/                     engine/session, RLS helpers (SET LOCAL), base model, UUIDv7, types
 │  │  ├─ modules/<name>/         api · schemas · service · repo · models · events · tests  (see overview §2)
 │  │  ├─ integrations/           whatsapp · sms · payments · maps · storage · asr · push · email

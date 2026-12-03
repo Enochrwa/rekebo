@@ -3,16 +3,25 @@
 import asyncio
 import os
 
+# Import every module's models here so autogenerate sees them (one line per module).
+import app.db.platform
+import app.modules.audit.models
+import app.modules.identity.models  # noqa: F401
 from alembic import context
 from app.core.config import get_settings
 from app.db.base import Base
 from sqlalchemy.ext.asyncio import create_async_engine
 
-# Import every module's models here so autogenerate sees them (one line per module).
-# from app.modules.identity.models import *
-
 config = context.config
 target_metadata = Base.metadata
+
+
+POSTGIS_SYSTEM_TABLES = {"spatial_ref_sys"}
+
+
+def include_object(obj, name, type_, reflected, compare_to) -> bool:  # type: ignore[no-untyped-def]
+    """Autogenerate must never touch extension-owned tables."""
+    return not (type_ == "table" and reflected and name in POSTGIS_SYSTEM_TABLES)
 
 
 def _url() -> str:
@@ -20,13 +29,23 @@ def _url() -> str:
 
 
 def run_migrations_offline() -> None:
-    context.configure(url=_url(), target_metadata=target_metadata, literal_binds=True)
+    context.configure(
+        url=_url(),
+        target_metadata=target_metadata,
+        literal_binds=True,
+        include_object=include_object,
+    )
     with context.begin_transaction():
         context.run_migrations()
 
 
 def _do_run(connection) -> None:  # type: ignore[no-untyped-def]
-    context.configure(connection=connection, target_metadata=target_metadata, compare_type=True)
+    context.configure(
+        connection=connection,
+        target_metadata=target_metadata,
+        compare_type=True,
+        include_object=include_object,
+    )
     with context.begin_transaction():
         context.run_migrations()
 

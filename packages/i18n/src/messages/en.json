@@ -1,7 +1,146 @@
 {
-  "app": { "name": "Rekebo", "tagline": "Fix it. Prove it. Renew it." },
-  "common": { "hello": "Hello", "continue": "Continue", "cancel": "Cancel", "retry": "Try again", "offline": "No connection — your actions are saved." },
-  "home": { "title": "What needs fixing?", "subtitle": "Three honest quotes, near you, today." },
-  "truth": { "measured": "Measured", "inspected": "Inspected", "reported": "Reported", "manufacturer": "Manufacturer", "estimated": "Estimated" },
-  "errors": { "generic": "Something went wrong. Please try again.", "validation": { "failed": "Please check the highlighted fields." } }
+  "app": {
+    "name": "Rekebo",
+    "tagline": "Fix it. Prove it. Renew it."
+  },
+  "common": {
+    "hello": "Hello",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "offline": "No connection — your actions are saved."
+  },
+  "home": {
+    "title": "What needs fixing?",
+    "subtitle": "Three honest quotes, near you, today."
+  },
+  "truth": {
+    "measured": "Measured",
+    "inspected": "Inspected",
+    "reported": "Reported",
+    "manufacturer": "Manufacturer",
+    "estimated": "Estimated"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "validation": {
+      "failed": "Please check the highlighted fields."
+    }
+  },
+  "auth": {
+    "signIn": {
+      "title": "Sign in or create your account",
+      "subtitle": "We'll send a one-time code to your phone.",
+      "phoneLabel": "Phone number",
+      "phonePlaceholder": "07X XXX XXXX",
+      "phoneHint": "We'll send a 6-digit code. Standard rates may apply.",
+      "channelLabel": "Send the code by",
+      "whatsapp": "WhatsApp",
+      "sms": "SMS",
+      "submit": "Send code"
+    },
+    "verify": {
+      "title": "Enter your code",
+      "subtitle": "We sent a 6-digit code to {phone}.",
+      "codeLabel": "6-digit code",
+      "submit": "Verify and continue",
+      "resend": "Send a new code",
+      "resendIn": "Send a new code in {seconds}s",
+      "changeNumber": "Use a different number"
+    },
+    "consent": {
+      "title": "One last step",
+      "intro": "To create your account, please confirm:",
+      "terms": "I accept the Terms of Service",
+      "privacy": "I have read the Privacy Notice",
+      "age": "I meet the minimum age to use Rekebo (see the Terms)",
+      "optionalTitle": "Optional",
+      "submit": "Create my account"
+    },
+    "signOut": "Sign out",
+    "signedOutEverywhere": "You were signed out. Please sign in again.",
+    "errors": {
+      "phoneInvalid": "Enter a valid phone number.",
+      "codeFormat": "Enter the 6-digit code.",
+      "otpInvalid": "That code is not correct. Attempts left: {remaining}.",
+      "otpExpired": "That code has expired or was not requested. Send a new code.",
+      "tooSoon": "Please wait a moment before asking for another code.",
+      "limited": "Too many attempts. Please try again later.",
+      "budget": "Sign-in is temporarily unavailable. Please try again later.",
+      "deliveryFailed": "We couldn't send the code. Please try again.",
+      "consentRequired": "Please accept the terms to continue.",
+      "accountUnavailable": "This account is not available.",
+      "network": "No connection. Check your internet and try again."
+    }
+  },
+  "consent": {
+    "purposes": {
+      "terms": {
+        "title": "Terms of Service",
+        "description": "The rules for using Rekebo."
+      },
+      "privacy": {
+        "title": "Privacy Notice",
+        "description": "How we collect and use your data."
+      },
+      "messaging_whatsapp": {
+        "title": "WhatsApp updates",
+        "description": "Quotes, appointments and repair updates on WhatsApp."
+      },
+      "messaging_sms": {
+        "title": "SMS updates",
+        "description": "Quotes, appointments and repair updates by SMS."
+      },
+      "marketing": {
+        "title": "Offers and news",
+        "description": "Occasional promotions. Never shared with third parties."
+      },
+      "analytics": {
+        "title": "Help us improve",
+        "description": "Anonymous usage statistics."
+      }
+    },
+    "required": "Required",
+    "reprompt": {
+      "title": "We updated our terms",
+      "body": "Please review and accept the latest version to keep using Rekebo.",
+      "accept": "Accept and continue"
+    },
+    "saved": "Preferences saved.",
+    "staleVersion": "The text changed while you were reading. Please review it again."
+  },
+  "account": {
+    "title": "Account",
+    "profileTitle": "Profile",
+    "phone": "Phone",
+    "displayName": "Display name",
+    "displayNamePlaceholder": "How should we call you?",
+    "language": "Language",
+    "save": "Save",
+    "saved": "Saved.",
+    "languages": {
+      "rw": "Kinyarwanda",
+      "en": "English",
+      "fr": "Français"
+    },
+    "sessions": {
+      "title": "Signed-in devices",
+      "intro": "Sign out any device you don't recognise.",
+      "current": "This device",
+      "lastActive": "Last active {when}",
+      "unknownDevice": "Unknown device",
+      "signOut": "Sign out",
+      "signOutOthers": "Sign out all other devices",
+      "signedOutCount": "Signed out {count} devices.",
+      "empty": "No other devices."
+    },
+    "privacy": {
+      "title": "Privacy & consent",
+      "intro": "You control how we contact you and use your data."
+    }
+  },
+  "nav": {
+    "signIn": "Sign in",
+    "account": "My account"
+  }
 }

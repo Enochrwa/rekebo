@@ -1,5 +1,6 @@
 """RFC 9457 problem+json errors with stable machine codes (clients translate by `code`)."""
 
+import math
 from typing import Any
 
 import structlog
@@ -23,6 +24,8 @@ class AppError(Exception):
         title: str | None = None,
         detail: str | None = None,
         extra: dict[str, Any] | None = None,
+        headers: dict[str, str] | None = None,
+        persist: bool = False,
     ) -> None:
         super().__init__(code)
         self.code = code
@@ -30,6 +33,10 @@ class AppError(Exception):
         self.title = title or code
         self.detail = detail
         self.extra = extra or {}
+        self.headers = headers or {}
+        # True ⇒ the request's DB transaction is COMMITTED even though an error is returned
+        # (failed-OTP counters, refresh-reuse family revocation must not be rolled back).
+        self.persist = persist
 
 
 class NotFound(AppError):
@@ -43,8 +50,45 @@ class Forbidden(AppError):
 
 
 class Unauthorized(AppError):
-    def __init__(self, code: str = "auth.unauthorized", detail: str | None = None) -> None:
-        super().__init__(code, status=401, title="Unauthorized", detail=detail)
+    def __init__(
+        self,
+        code: str = "auth.unauthorized",
+        detail: str | None = None,
+        *,
+        persist: bool = False,
+        extra: dict[str, Any] | None = None,
+    ) -> None:
+        super().__init__(
+            code,
+            status=401,
+            title="Unauthorized",
+            detail=detail,
+            persist=persist,
+            extra=extra,
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+
+class Conflict(AppError):
+    def __init__(self, code: str = "resource.conflict", detail: str | None = None) -> None:
+        super().__init__(code, status=409, title="Conflict", detail=detail)
+
+
+class TooManyRequests(AppError):
+    """429 with `Retry-After` (api-design §1 rate limiting)."""
+
+    def __init__(
+        self, code: str = "rate_limited", *, retry_after: float, detail: str | None = None
+    ) -> None:
+        retry_after = max(1, math.ceil(retry_after))
+        super().__init__(
+            code,
+            status=429,
+            title="Too many requests",
+            detail=detail,
+            headers={"Retry-After": str(retry_after)},
+            extra={"retry_after": retry_after},
+        )
 
 
 def problem(
@@ -55,6 +99,7 @@ def problem(
     title: str,
     detail: str | None = None,
     extra: dict[str, Any] | None = None,
+    headers: dict[str, str] | None = None,
 ) -> JSONResponse:
     body: dict[str, Any] = {
         "type": f"https://rekebo.com/problems/{code}",
@@ -69,7 +114,7 @@ def problem(
     request_id = getattr(request.state, "request_id", None)
     if request_id:
         body["request_id"] = request_id
-    return JSONResponse(body, status_code=status, media_type=PROBLEM_JSON)
+    return JSONResponse(body, status_code=status, media_type=PROBLEM_JSON, headers=headers)
 
 
 def register_error_handlers(app: FastAPI) -> None:
@@ -82,6 +127,7 @@ def register_error_handlers(app: FastAPI) -> None:
             title=exc.title,
             detail=exc.detail,
             extra=exc.extra,
+            headers=exc.headers,
         )
 
     @app.exception_handler(RequestValidationError)

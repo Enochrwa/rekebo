@@ -28,3 +28,20 @@ test('imei luhn', () => {
   assert.equal(isValidImei('356938035643809'), true);
   assert.equal(isValidImei('356938035643808'), false);
 });
+
+import { readFileSync } from 'node:fs';
+import { normaliseOtpCode } from './index.ts';
+
+test('phone normalisation agrees with the shared fixture used by the backend tests', () => {
+  const cases = JSON.parse(
+    readFileSync(new URL('../fixtures/phone-cases.json', import.meta.url), 'utf8'),
+  ) as { input: string; e164: string | null }[];
+  for (const c of cases) assert.equal(normalisePhone(c.input), c.e164, c.input);
+});
+
+test('otp codes tolerate pasted separators but nothing else', () => {
+  assert.equal(normaliseOtpCode('123 456'), '123456');
+  assert.equal(normaliseOtpCode('123-456'), '123456');
+  assert.equal(normaliseOtpCode('12345'), null);
+  assert.equal(normaliseOtpCode('12345a'), null);
+});

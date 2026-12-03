@@ -1,0 +1,13 @@
+name: commits
+on: { pull_request: {} }
+jobs:
+  conventional:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test tools/check-commit-msg.test.mjs
+      - name: Every commit subject follows Conventional Commits
+        run: node tools/check-commit-msg.mjs --subjects "$(git log --format=%s origin/${{ github.base_ref }}..HEAD)"

@@ -3,11 +3,10 @@ from typing import Any
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings, get_settings
 from app.core.errors import AppError
-from app.db.session import get_session
+from app.db.session import DbSession
 
 router = APIRouter(prefix="/meta", tags=["meta"])
 
@@ -34,9 +33,7 @@ async def health(settings: Settings = Depends(get_settings)) -> Health:
 
 
 @router.get("/ready", response_model=Health, summary="Readiness (checks the database)")
-async def ready(
-    session: AsyncSession = Depends(get_session), settings: Settings = Depends(get_settings)
-) -> Health:
+async def ready(session: DbSession, settings: Settings = Depends(get_settings)) -> Health:
     try:
         await session.execute(text("SELECT 1"))
     except Exception as exc:

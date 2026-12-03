@@ -3,8 +3,10 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+DEV_ENVS = ("local", "test")
 
 
 class Settings(BaseSettings):
@@ -27,9 +29,65 @@ class Settings(BaseSettings):
 
     cors_allow_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
 
+    # --- Identity (ADR-0006) -------------------------------------------------------------
+    jwt_issuer: str = "rekebo"
+    jwt_audience: str = "rekebo-api"
+    jwt_active_kid: str = "dev-1"
+    # PEM text or a path to a PEM file holding the Ed25519 signing key. In local/test a key is
+    # generated when none is configured; staging/production refuse to start without one.
+    jwt_private_key_pem: str | None = None
+    jwt_private_key_path: str | None = None
+    # Rotation: previous public keys that are still accepted for verification, `{kid: pem}`.
+    jwt_verify_keys: dict[str, str] = Field(default_factory=dict)
+    access_token_ttl_seconds: int = 15 * 60
+    refresh_token_ttl_days: int = 90  # data-model §7: sessions kept 90 days after last use
+    # A rotated refresh token presented again within this window is a benign race (two tabs),
+    # not theft: the caller is told to retry and the family is NOT revoked.
+    refresh_reuse_grace_seconds: int = 10
+
+    # Secret for HMACs (OTP codes, IP hashes). Required outside local/test.
+    auth_hmac_key_base64: str | None = None
+
+    otp_channel: Literal["console", "whatsapp", "sms"] = "console"
+    otp_ttl_seconds: int = 5 * 60
+    otp_max_attempts: int = 5
+    otp_phone_limit: int = 3  # requests per phone per window
+    otp_phone_window_seconds: int = 10 * 60
+    otp_ip_limit: int = 10  # requests per IP per window
+    otp_ip_window_seconds: int = 60 * 60
+    otp_daily_budget_per_channel: int = 2000  # SMS-pumping defence (security-and-privacy §3)
+    # Deterministic code for demos/e2e. Honoured ONLY in local/test.
+    otp_dev_fixed_code: str | None = None
+    default_country_code: str = "RW"
+
+    # Number of trusted reverse proxies in front of the API (Caddy = 1). 0 ⇒ ignore
+    # X-Forwarded-For entirely.
+    trusted_proxy_count: int = 0
+
     @property
     def is_production(self) -> bool:
         return self.app_env == "production"
+
+    @property
+    def is_dev(self) -> bool:
+        return self.app_env in DEV_ENVS
+
+    @property
+    def cookie_secure(self) -> bool:
+        return not self.is_dev
+
+    @model_validator(mode="after")
+    def _guard_dev_only_features(self) -> "Settings":
+        if not self.is_dev:
+            if self.otp_dev_fixed_code:
+                raise ValueError("OTP_DEV_FIXED_CODE is only allowed in local/test")
+            if self.otp_channel == "console":
+                raise ValueError("OTP_CHANNEL=console is only allowed in local/test")
+            if not self.auth_hmac_key_base64:
+                raise ValueError("AUTH_HMAC_KEY_BASE64 is required outside local/test")
+            if not (self.jwt_private_key_pem or self.jwt_private_key_path):
+                raise ValueError("JWT_PRIVATE_KEY_PEM or JWT_PRIVATE_KEY_PATH is required")
+        return self
 
 
 @lru_cache
