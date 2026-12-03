@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with: { node-version: 22 }
       - run: node --test tools/check-commit-msg.test.mjs
       - name: Every commit subject follows Conventional Commits
