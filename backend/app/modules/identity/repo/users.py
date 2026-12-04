@@ -56,3 +56,25 @@ async def identifiers_of(session: AsyncSession, user_id: UUID) -> list[UserIdent
 async def platform_roles_of(session: AsyncSession, user_id: UUID) -> frozenset[str]:
     rows = await session.execute(select(PlatformRole.role).where(PlatformRole.user_id == user_id))
     return frozenset(rows.scalars())
+
+
+async def labels_for(
+    session: AsyncSession, user_ids: list[UUID]
+) -> dict[UUID, tuple[str | None, str | None]]:
+    """user_id -> (display_name, primary phone E.164)."""
+    if not user_ids:
+        return {}
+    rows = await session.execute(
+        select(User.id, User.display_name, UserIdentifier.value_normalised)
+        .outerjoin(
+            UserIdentifier,
+            (UserIdentifier.user_id == User.id) & (UserIdentifier.kind == "phone"),
+        )
+        .where(User.id.in_(user_ids))
+    )
+    return {uid: (name, phone) for uid, name, phone in rows.all()}
+
+
+async def user_id_by_phone(session: AsyncSession, e164: str) -> UUID | None:
+    found = await find_by_identifier(session, kind="phone", value=e164)
+    return found[0].id if found else None

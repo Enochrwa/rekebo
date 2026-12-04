@@ -67,3 +67,22 @@ async def update_profile(
     if lang is not None:
         user.lang = lang
     return await get_profile(session, user_id, now=now)
+
+
+@dataclass(frozen=True)
+class UserLabel:
+    display_name: str | None
+    phone_masked: str | None
+
+
+async def labels_for(session: AsyncSession, user_ids: list[UUID]) -> dict[UUID, UserLabel]:
+    """Safe-to-show labels for other users (name + masked phone), e.g. in a team list."""
+    raw = await repo.labels_for(session, user_ids)
+    return {
+        uid: UserLabel(name, mask_phone(phone) if phone else None)
+        for uid, (name, phone) in raw.items()
+    }
+
+
+async def user_id_by_phone(session: AsyncSession, e164: str) -> UUID | None:
+    return await repo.user_id_by_phone(session, e164)

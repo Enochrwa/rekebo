@@ -18,6 +18,8 @@ from app.core import clock
 from app.core.channels import ChannelRegistry
 from app.core.config import Settings
 from app.integrations.console import MemoryChannel
+from app.integrations.scanner import FlaggingScanner
+from app.integrations.storage.local import LocalStorage
 from app.main import create_app
 
 
@@ -55,6 +57,19 @@ async def app_engine() -> AsyncIterator[AsyncEngine]:
 
 
 @pytest.fixture
+async def admin_engine(migrated: AsyncEngine) -> AsyncIterator[AsyncEngine]:
+    """`rekebo_admin` (BYPASSRLS): the identity ops/admin tooling uses. The migrator is the table
+    owner but FORCE RLS applies to it, so tests that poke tenant rows directly use this role."""
+    assert TEST_APP_URL
+    url = os.environ.get("TEST_ADMIN_DATABASE_URL") or TEST_APP_URL.replace(
+        "rekebo_app", "rekebo_admin"
+    )
+    engine = create_async_engine(url)
+    yield engine
+    await engine.dispose()
+
+
+@pytest.fixture
 async def migrated(migrator_engine: AsyncEngine) -> AsyncEngine:
     """Run alembic upgrade head against the test database (idempotent)."""
     import asyncio
@@ -80,6 +95,7 @@ class Env:
     client: httpx.AsyncClient
     channel: MemoryChannel
     settings: Settings
+    storage: LocalStorage
 
     def new_phone(self) -> str:
         return f"+25078{random.randint(1000000, 9999999)}"
@@ -89,22 +105,26 @@ ConsentBody = [{"purpose": "terms", "version": 1}, {"purpose": "privacy", "versi
 
 
 @pytest.fixture
-async def make_env(migrated: AsyncEngine) -> AsyncIterator[Callable[..., Awaitable[Env]]]:
+async def make_env(
+    migrated: AsyncEngine, tmp_path_factory: pytest.TempPathFactory
+) -> AsyncIterator[Callable[..., Awaitable[Env]]]:
     """Factory: an app wired to the test DB with an in-memory OTP channel and a unique client IP
     (so per-IP throttles never leak between tests). Pass Settings overrides as kwargs."""
     opened: list[httpx.AsyncClient] = []
 
     async def factory(**overrides: object) -> Env:
+        overrides.setdefault("storage_local_dir", str(tmp_path_factory.mktemp("storage")))
         settings = Settings(app_env="test", **overrides)  # type: ignore[arg-type]
         channel = MemoryChannel()
         registry = ChannelRegistry()
         registry.register(channel)
-        app = create_app(settings, channels=registry)
+        app = create_app(settings, channels=registry, scanner=FlaggingScanner())
+        storage = app.state.media.storage
         ip = f"10.{random.randint(0, 255)}.{random.randint(0, 255)}.{random.randint(1, 254)}"
         transport = httpx.ASGITransport(app=app, client=(ip, 50000))
         c = httpx.AsyncClient(transport=transport, base_url="http://test")
         opened.append(c)
-        return Env(client=c, channel=channel, settings=settings)
+        return Env(client=c, channel=channel, settings=settings, storage=storage)
 
     yield factory
     for c in opened:
@@ -130,3 +150,97 @@ async def sign_in(env: Env, phone: str | None = None, *, client_id: str = "mobil
     body = r.json()
     body["phone"] = phone
     return body  # type: ignore[no-any-return]
+
+
+# ---- images & shops -------------------------------------------------------------------------
+
+
+def make_image(
+    size: tuple[int, int] = (1600, 1200),
+    fmt: str = "JPEG",
+    *,
+    gps: bool = False,
+    orientation: int | None = None,
+    color: tuple[int, ...] = (200, 40, 40),
+    mode: str = "RGB",
+) -> bytes:
+    """A real image; with `gps=True` it carries GPS coordinates + camera make in EXIF."""
+    import io
+
+    from PIL import Image
+
+    img = Image.new(mode, size, color)
+    buf = io.BytesIO()
+    kwargs: dict[str, object] = {}
+    if fmt == "JPEG" and (gps or orientation):
+        exif = Image.Exif()
+        if gps:
+            ifd = exif.get_ifd(0x8825)
+            ifd[1], ifd[2], ifd[3], ifd[4] = "S", (1.0, 56.0, 0.0), "E", (30.0, 3.0, 0.0)
+            exif[0x010F] = "TestCam"
+        if orientation:
+            exif[0x0112] = orientation
+        kwargs["exif"] = exif
+    img.save(buf, format=fmt, **kwargs)
+    return buf.getvalue()
+
+
+def auth(tokens: dict) -> dict[str, str]:  # type: ignore[type-arg]
+    return {"Authorization": f"Bearer {tokens['access_token']}"}
+
+
+async def upload(
+    env: Env,
+    tokens: dict,  # type: ignore[type-arg]
+    *,
+    purpose: str = "shop_photo",
+    data: bytes | None = None,
+    content_type: str = "image/jpeg",
+) -> dict:  # type: ignore[type-arg]
+    """create -> PUT to the presigned URL -> complete. Returns the MediaOut JSON."""
+    data = data if data is not None else make_image(gps=True)
+    r = await env.client.post(
+        "/v1/media",
+        json={"purpose": purpose, "content_type": content_type, "size_bytes": len(data)},
+        headers=auth(tokens),
+    )
+    assert r.status_code == 201, r.text
+    target = r.json()["upload"]
+    put = await env.client.put(target["url"], content=data, headers=target["headers"])
+    assert put.status_code == 200, put.text
+    done = await env.client.post(f"/v1/media/{r.json()['id']}/complete", headers=auth(tokens))
+    assert done.status_code == 200, done.text
+    return done.json()  # type: ignore[no-any-return]
+
+
+async def lookups(env: Env) -> dict:  # type: ignore[type-arg]
+    areas = (
+        await env.client.get("/v1/admin-areas", params={"level": "district", "lang": "en"})
+    ).json()
+    cats = (await env.client.get("/v1/categories", params={"lang": "en"})).json()
+    return {
+        "district": next(a for a in areas if a["code"].endswith("GASABO")),
+        "areas": areas,
+        "cats": cats,
+    }
+
+
+def new_slug() -> str:
+    return "shop-" + "".join(random.choices("abcdefghjkmnpqrstvwxyz23456789", k=10))
+
+
+async def create_shop(env: Env, tokens: dict, **over: object) -> dict:  # type: ignore[type-arg]
+    lk = await lookups(env)
+    body: dict[str, object] = {
+        "name": "Mugisha Phone Repair",
+        "slug": new_slug(),
+        "lang": "rw",
+        "admin_area_id": lk["district"]["id"],
+        "category_ids": [lk["cats"][0]["id"]],
+        "contact_phone": "0788123456",
+        "location": {"lat": -1.9441, "lng": 30.0619},
+        **over,
+    }
+    r = await env.client.post("/v1/businesses", json=body, headers=auth(tokens))
+    assert r.status_code == 201, r.text
+    return r.json()  # type: ignore[no-any-return]

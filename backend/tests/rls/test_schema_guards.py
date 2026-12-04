@@ -21,6 +21,12 @@ TENANCY_EXEMPT: dict[str, str] = {
     "consents": "identity: owner = user",
     "audit_log": "append-only platform log (carries ids only)",
     "idempotency_keys": "request ledger keyed by principal",
+    "admin_areas": "global reference data",
+    "categories": "global reference data",
+    "plans": "global catalogue",
+    "plan_capabilities": "global catalogue",
+    "media_assets": "owned by the uploading user; access checked in the service; C0 variants are public by design",
+    "business_slugs": "global permanent registry of claimed shop addresses",
 }
 IGNORED = {"alembic_version", "spatial_ref_sys", "rls_probe"}
 

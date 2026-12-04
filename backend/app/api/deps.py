@@ -1,16 +1,19 @@
 """Shared FastAPI dependencies (composition layer). Modules' routers import from here; this file
 depends on module *service facades* only."""
 
+from dataclasses import dataclass
 from typing import Annotated
+from uuid import UUID
 
 from fastapi import Depends, Request
 
 from app.core.client_ip import client_ip
 from app.core.clock import utcnow
 from app.core.config import Settings
-from app.core.errors import Forbidden, Unauthorized
+from app.core.errors import Forbidden, NotFound, Unauthorized
 from app.db.rls import set_rls_context
 from app.db.session import DbSession
+from app.modules.businesses import service as businesses
 from app.modules.identity.service import IdentityContext, Principal, authenticate_access_token
 
 
@@ -70,5 +73,45 @@ def require_platform_role(*allowed: str):  # type: ignore[no-untyped-def]
         if not principal.roles.intersection(allowed):
             raise Forbidden("auth.role_required")
         return principal
+
+    return _dep
+
+
+def get_business_context(request: Request) -> businesses.BusinessContext:
+    ctx: businesses.BusinessContext = request.app.state.business
+    return ctx
+
+
+BusinessCtx = Annotated[businesses.BusinessContext, Depends(get_business_context)]
+
+
+@dataclass(frozen=True)
+class BusinessPrincipal:
+    """A signed-in user acting inside ONE business, with their role there."""
+
+    user_id: UUID
+    business_id: UUID
+    role: str
+
+
+def require_membership(*roles: str):  # type: ignore[no-untyped-def]
+    """`Depends(require_membership("owner", "manager"))` on a route with `{business_id}`.
+
+    Non-members get 404 (never confirm that a business exists). On success the transaction's RLS
+    context switches to this business — the database now enforces tenancy too (ADR-0003).
+    """
+
+    async def _dep(
+        business_id: UUID, principal: CurrentPrincipal, session: DbSession
+    ) -> BusinessPrincipal:
+        membership = await businesses.get_membership(
+            session, user_id=principal.user_id, business_id=business_id
+        )
+        if membership is None:
+            raise NotFound("business.not_found")
+        if roles and membership.role not in roles:
+            raise Forbidden("business.role_required")
+        await set_rls_context(session, user_id=principal.user_id, business_id=business_id)
+        return BusinessPrincipal(principal.user_id, business_id, membership.role)
 
     return _dep

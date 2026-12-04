@@ -19,9 +19,7 @@ class AdminArea(IdMixin, TimestampMixin, Base):
 
     __tablename__ = "admin_areas"
     __table_args__ = (
-        CheckConstraint(
-            "level IN ('province','district','sector','cell','village')", name="level"
-        ),
+        CheckConstraint("level IN ('province','district','sector','cell','village')", name="level"),
         CheckConstraint("country_code ~ '^[A-Z]{2}$'", name="country_code"),
         Index("uq_admin_areas_code", "code", unique=True),
         Index("ix_admin_areas_parent", "parent_id"),

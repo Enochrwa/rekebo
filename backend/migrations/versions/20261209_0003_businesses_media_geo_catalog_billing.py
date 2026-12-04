@@ -558,6 +558,24 @@ def upgrade() -> None:
         "uq_memberships_business_user", "memberships", ["business_id", "user_id"], unique=True
     )
 
+    op.create_table(
+        "business_slugs",
+        sa.Column("slug", sa.String(length=32), nullable=False),
+        sa.Column("holder_id", sa.UUID(), nullable=False),
+        sa.Column(
+            "claimed_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("now()"),
+            nullable=False,
+        ),
+        sa.ForeignKeyConstraint(
+            ["holder_id"],
+            ["businesses.id"],
+            name=op.f("fk_business_slugs_holder_id_businesses"),
+            ondelete="RESTRICT",
+        ),
+        sa.PrimaryKeyConstraint("slug", name=op.f("pk_business_slugs")),
+    )
     _rls()
     _grants()
     _seed()
@@ -627,6 +645,8 @@ def _grants() -> None:
     for table in ("admin_areas", "categories", "plans", "plan_capabilities"):
         op.execute(f"REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {table} FROM rekebo_app")
     op.execute("REVOKE DELETE, TRUNCATE ON businesses FROM rekebo_app")
+    # Slugs are claimed forever: append-only for the application role.
+    op.execute("REVOKE UPDATE, DELETE, TRUNCATE ON business_slugs FROM rekebo_app")
 
 
 PROVINCES = [
@@ -838,6 +858,7 @@ def _seed() -> None:
 def downgrade() -> None:
     op.execute("DROP FUNCTION IF EXISTS app_business_id() CASCADE")
     op.execute("DROP FUNCTION IF EXISTS app_user_id() CASCADE")
+    op.execute("DROP TABLE IF EXISTS business_slugs")
     op.drop_index("uq_memberships_business_user", table_name="memberships")
     op.drop_index("ix_memberships_user", table_name="memberships")
     op.drop_table("memberships")

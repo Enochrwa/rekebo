@@ -60,6 +60,26 @@ class Settings(BaseSettings):
     otp_dev_fixed_code: str | None = None
     default_country_code: str = "RW"
 
+    # --- Media / object storage (ADR-0007) ---------------------------------------------------
+    api_public_url: str = "http://localhost:8000"
+    storage_backend: Literal["local", "s3"] = "local"
+    storage_local_dir: str = ".data/storage"
+    # Where the PUBLIC bucket is served from (CDN / R2 public domain). Local default points at the
+    # dev file route of this API.
+    storage_public_base_url: str | None = None
+    s3_endpoint_url: str | None = None  # Cloudflare R2: https://<account>.r2.cloudflarestorage.com
+    s3_region: str = "auto"
+    s3_access_key_id: str | None = None
+    s3_secret_access_key: str | None = None
+    s3_public_bucket: str = "rekebo-public"
+    s3_private_bucket: str = "rekebo-private"
+    media_max_upload_bytes: int = 8 * 1024 * 1024
+    media_max_pixels: int = 50_000_000
+    media_upload_url_ttl_seconds: int = 10 * 60
+    media_pending_ttl_seconds: int = 60 * 60
+    media_max_pending_per_user: int = 20
+    max_businesses_per_user: int = 5
+
     # Number of trusted reverse proxies in front of the API (Caddy = 1). 0 ⇒ ignore
     # X-Forwarded-For entirely.
     trusted_proxy_count: int = 0
@@ -87,6 +107,14 @@ class Settings(BaseSettings):
                 raise ValueError("AUTH_HMAC_KEY_BASE64 is required outside local/test")
             if not (self.jwt_private_key_pem or self.jwt_private_key_path):
                 raise ValueError("JWT_PRIVATE_KEY_PEM or JWT_PRIVATE_KEY_PATH is required")
+            if self.storage_backend != "s3":
+                raise ValueError("STORAGE_BACKEND=local is only allowed in local/test")
+            if not (
+                self.s3_access_key_id and self.s3_secret_access_key and self.storage_public_base_url
+            ):
+                raise ValueError(
+                    "S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY and STORAGE_PUBLIC_BASE_URL are required"
+                )
         return self
 
 
