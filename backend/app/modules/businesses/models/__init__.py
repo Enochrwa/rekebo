@@ -45,7 +45,9 @@ class Business(IdMixin, TimestampMixin, Base):
             "AND slug !~ '^[0-9]+$'",
             name="slug_format",
         ),
-        CheckConstraint(f"slug <> ALL (ARRAY[{_RESERVED_SQL}]) AND {_PREFIX_SQL}", name="slug_reserved"),
+        CheckConstraint(
+            f"slug <> ALL (ARRAY[{_RESERVED_SQL}]) AND {_PREFIX_SQL}", name="slug_reserved"
+        ),
         CheckConstraint("char_length(name) BETWEEN 2 AND 80", name="name_length"),
         CheckConstraint("char_length(public_code) = 12", name="public_code_length"),
         CheckConstraint(_in("lang", ("rw", "en", "fr", "sw")), name="lang"),
@@ -55,8 +57,13 @@ class Business(IdMixin, TimestampMixin, Base):
         CheckConstraint("lat IS NULL OR lat BETWEEN -90 AND 90", name="lat"),
         CheckConstraint("lng IS NULL OR lng BETWEEN -180 AND 180", name="lng"),
         CheckConstraint("(lat IS NULL) = (lng IS NULL)", name="lat_lng_together"),
-        CheckConstraint("contact_phone IS NULL OR contact_phone ~ '^\\+[1-9][0-9]{7,14}$'", name="contact_phone"),
-        CheckConstraint("whatsapp_phone IS NULL OR whatsapp_phone ~ '^\\+[1-9][0-9]{7,14}$'", name="whatsapp_phone"),
+        CheckConstraint(
+            "contact_phone IS NULL OR contact_phone ~ '^\\+[1-9][0-9]{7,14}$'", name="contact_phone"
+        ),
+        CheckConstraint(
+            "whatsapp_phone IS NULL OR whatsapp_phone ~ '^\\+[1-9][0-9]{7,14}$'",
+            name="whatsapp_phone",
+        ),
         Index("uq_businesses_slug", "slug", unique=True),
         Index("uq_businesses_public_code", "public_code", unique=True),
         Index("ix_businesses_admin_area", "admin_area_id"),
@@ -84,10 +91,14 @@ class Business(IdMixin, TimestampMixin, Base):
             persisted=True,
         ),
     )
-    timezone: Mapped[str] = mapped_column(String(40), nullable=False, server_default="Africa/Kigali")
+    timezone: Mapped[str] = mapped_column(
+        String(40), nullable=False, server_default="Africa/Kigali"
+    )
     contact_phone: Mapped[str | None] = mapped_column(String(16))
     whatsapp_phone: Mapped[str | None] = mapped_column(String(16))
-    verification_tier: Mapped[str] = mapped_column(String(10), nullable=False, server_default="none")
+    verification_tier: Mapped[str] = mapped_column(
+        String(10), nullable=False, server_default="none"
+    )
     status: Mapped[str] = mapped_column(String(10), nullable=False, server_default="active")
     plan_id: Mapped[UUID] = mapped_column(
         PG_UUID(as_uuid=True), ForeignKey("plans.id", ondelete="RESTRICT"), nullable=False
@@ -198,3 +209,21 @@ class BusinessPhoto(IdMixin, TimestampMixin, Base):
         PG_UUID(as_uuid=True), ForeignKey("media_assets.id", ondelete="RESTRICT"), nullable=False
     )
     position: Mapped[int] = mapped_column(SmallInteger, nullable=False, server_default="0")
+
+
+class BusinessSlug(Base):
+    """Permanent slug registry (no RLS, never updated or deleted).
+
+    Shop URLs are printed on QR kits, so a slug is claimed forever: even a suspended or closed shop
+    keeps its address, and nobody can re-register it. This also lets `slug-check` answer truthfully
+    for shops the public cannot see (RLS hides non-active businesses)."""
+
+    __tablename__ = "business_slugs"
+
+    slug: Mapped[str] = mapped_column(String(32), primary_key=True)
+    holder_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("businesses.id", ondelete="RESTRICT"), nullable=False
+    )
+    claimed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("now()"), nullable=False
+    )
