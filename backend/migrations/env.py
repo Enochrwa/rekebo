@@ -6,7 +6,12 @@ import os
 # Import every module's models here so autogenerate sees them (one line per module).
 import app.db.platform
 import app.modules.audit.models
-import app.modules.identity.models  # noqa: F401
+import app.modules.billing.models
+import app.modules.businesses.models
+import app.modules.catalog.models
+import app.modules.geo.models
+import app.modules.identity.models
+import app.modules.media.models  # noqa: F401
 from alembic import context
 from app.core.config import get_settings
 from app.db.base import Base
