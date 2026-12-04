@@ -113,7 +113,8 @@ class Settings(BaseSettings):
                 self.s3_access_key_id and self.s3_secret_access_key and self.storage_public_base_url
             ):
                 raise ValueError(
-                    "S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY and STORAGE_PUBLIC_BASE_URL are required"
+                    "S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY and STORAGE_PUBLIC_BASE_URL "
+                    "are required"
                 )
         return self
 

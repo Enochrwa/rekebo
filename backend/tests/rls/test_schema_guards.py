@@ -28,6 +28,9 @@ TENANCY_EXEMPT: dict[str, str] = {
     "media_assets": "owned by the uploading user; access checked in the service; C0 variants are public by design",
     "business_slugs": "global permanent registry of claimed shop addresses",
 }
+# Tenant roots: the tenant IS the row (`id`), so they have no business_id column but must still
+# have forced RLS and policies.
+TENANT_ROOTS = {"businesses"}
 IGNORED = {"alembic_version", "spatial_ref_sys", "rls_probe"}
 
 
@@ -72,7 +75,11 @@ async def test_every_business_table_has_forced_rls_and_a_policy(migrated: AsyncE
 async def test_every_table_has_a_tenancy_decision(migrated: AsyncEngine) -> None:
     async with migrated.connect() as conn:
         tables = await _tables(conn)
-    undecided = sorted(t for t, has in tables.items() if not has and t not in TENANCY_EXEMPT)
+    undecided = sorted(
+        t
+        for t, has in tables.items()
+        if not has and t not in TENANCY_EXEMPT and t not in TENANT_ROOTS
+    )
     assert not undecided, (
         f"Tables without business_id must be added to TENANCY_EXEMPT with a reason: {undecided}"
     )
@@ -100,3 +107,22 @@ async def test_app_role_is_unprivileged(migrated: AsyncEngine) -> None:
             )
         ).scalar_one()
         assert ddl == 0
+
+
+async def test_tenant_roots_have_forced_rls_and_policies(migrated: AsyncEngine) -> None:
+    async with migrated.connect() as conn:
+        for table in TENANT_ROOTS:
+            flags = (
+                await conn.execute(
+                    text(
+                        "SELECT relrowsecurity, relforcerowsecurity FROM pg_class WHERE relname = :t"
+                    ),
+                    {"t": table},
+                )
+            ).one()
+            policies = (
+                await conn.execute(
+                    text("SELECT count(*) FROM pg_policies WHERE tablename = :t"), {"t": table}
+                )
+            ).scalar_one()
+            assert tuple(flags) == (True, True) and policies >= 3, table
