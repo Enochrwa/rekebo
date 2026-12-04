@@ -54,7 +54,7 @@ async def slug_check(
     response_model=BusinessOut,
     summary="Create a shop (the caller becomes its owner)",
     description=(
-        "Slug rules: 3–32 chars, a–z 0–9 and single hyphens, not all digits, not reserved "
+        "Slug rules: 3-32 chars, a-z 0-9 and single hyphens, not all digits, not reserved "
         "(`slug.reserved`). Media ids must be READY uploads of the caller with the matching "
         "purpose. Send an `Idempotency-Key` so a retry on a flaky network cannot create two shops."
     ),
@@ -236,7 +236,7 @@ async def delete_invitation(
     "/businesses/{slug}",
     response_model=PublicBusinessOut,
     summary="Public Duka page data",
-    description="Anonymous. Only active shops; contact numbers are published by the owner's choice.",
+    description="Anonymous. Only active shops; contact numbers are the owner's choice.",
 )
 async def public_business(
     slug: str, session: DbSession, ctx: BusinessCtx, response: Response, lang: LangQ = "rw"

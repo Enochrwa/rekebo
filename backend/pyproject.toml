@@ -45,7 +45,7 @@ select = ["E", "F", "I", "UP", "B", "S", "ASYNC", "SIM", "RUF"]
 ignore = ["S101"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S105", "S106", "S311", "E402", "E501", "PLC0415"]
+"tests/**" = ["S105", "S106", "S311", "S608", "E402", "E501", "PLC0415"]
 "migrations/**" = ["E501", "S608"]
 
 [tool.mypy]
@@ -111,6 +111,111 @@ source_modules = [
   "app.modules.devices", "app.modules.passport", "app.modules.media", "app.modules.admin",
 ]
 forbidden_modules = ["app.modules.audit.repo", "app.modules.audit.models", "app.modules.audit.api"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Other modules reach businesses only through its service facade"
+type = "forbidden"
+source_modules = [
+  "app.modules.audit",
+  "app.modules.notifications",
+  "app.modules.catalog",
+  "app.modules.requests",
+  "app.modules.quotes",
+  "app.modules.tickets",
+  "app.modules.devices",
+  "app.modules.passport",
+  "app.modules.media",
+  "app.modules.admin",
+  "app.modules.identity",
+  "app.modules.billing",
+  "app.modules.geo",
+]
+forbidden_modules = ["app.modules.businesses.repo", "app.modules.businesses.models", "app.modules.businesses.api"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Other modules reach media only through its service facade"
+type = "forbidden"
+source_modules = [
+  "app.modules.audit",
+  "app.modules.notifications",
+  "app.modules.businesses",
+  "app.modules.catalog",
+  "app.modules.requests",
+  "app.modules.quotes",
+  "app.modules.tickets",
+  "app.modules.devices",
+  "app.modules.passport",
+  "app.modules.admin",
+  "app.modules.identity",
+  "app.modules.billing",
+  "app.modules.geo",
+]
+forbidden_modules = ["app.modules.media.repo", "app.modules.media.models", "app.modules.media.api"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Other modules reach billing only through its service facade"
+type = "forbidden"
+source_modules = [
+  "app.modules.audit",
+  "app.modules.notifications",
+  "app.modules.businesses",
+  "app.modules.catalog",
+  "app.modules.requests",
+  "app.modules.quotes",
+  "app.modules.tickets",
+  "app.modules.devices",
+  "app.modules.passport",
+  "app.modules.media",
+  "app.modules.admin",
+  "app.modules.identity",
+  "app.modules.geo",
+]
+forbidden_modules = ["app.modules.billing.repo", "app.modules.billing.models", "app.modules.billing.api"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Other modules reach geo only through its service facade"
+type = "forbidden"
+source_modules = [
+  "app.modules.audit",
+  "app.modules.notifications",
+  "app.modules.businesses",
+  "app.modules.catalog",
+  "app.modules.requests",
+  "app.modules.quotes",
+  "app.modules.tickets",
+  "app.modules.devices",
+  "app.modules.passport",
+  "app.modules.media",
+  "app.modules.admin",
+  "app.modules.identity",
+  "app.modules.billing",
+]
+forbidden_modules = ["app.modules.geo.repo", "app.modules.geo.models", "app.modules.geo.api"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Other modules reach catalog only through its service facade"
+type = "forbidden"
+source_modules = [
+  "app.modules.audit",
+  "app.modules.notifications",
+  "app.modules.businesses",
+  "app.modules.requests",
+  "app.modules.quotes",
+  "app.modules.tickets",
+  "app.modules.devices",
+  "app.modules.passport",
+  "app.modules.media",
+  "app.modules.admin",
+  "app.modules.identity",
+  "app.modules.billing",
+  "app.modules.geo",
+]
+forbidden_modules = ["app.modules.catalog.repo", "app.modules.catalog.models", "app.modules.catalog.api"]
 allow_indirect_imports = true
 
 [[tool.importlinter.contracts]]
