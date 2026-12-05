@@ -142,5 +142,164 @@
   "nav": {
     "signIn": "Sign in",
     "account": "My account"
+  },
+  "wizard": {
+    "title": "Open your shop on Rekebo",
+    "stepOf": "Step {current} of {total}",
+    "back": "Back",
+    "next": "Continue",
+    "publish": "Publish my shop",
+    "steps": {
+      "basics": "Your shop",
+      "where": "Where you are",
+      "services": "What you do",
+      "look": "Photos",
+      "contact": "Contact and hours",
+      "review": "Review"
+    },
+    "basics": {
+      "nameLabel": "Shop name",
+      "namePlaceholder": "e.g. Mugisha Phone Repair",
+      "slugLabel": "Your shop link",
+      "slugHint": "This link goes on your QR sticker and can never be changed.",
+      "slugChecking": "Checking…",
+      "slugAvailable": "Available",
+      "slugErrors": {
+        "length": "Use 3 to 32 characters.",
+        "format": "Use only letters a-z, numbers and single hyphens.",
+        "numeric": "Add some letters too.",
+        "reserved": "This name is reserved. Try another.",
+        "taken": "Already taken. Try another."
+      },
+      "storyLabel": "Tell customers about your shop (optional)",
+      "storyPlaceholder": "What you fix or sell, how long you have been open…",
+      "langLabel": "Shop language"
+    },
+    "where": {
+      "provinceLabel": "Province",
+      "districtLabel": "District",
+      "choose": "Choose…",
+      "hintLabel": "Landmark (optional)",
+      "hintPlaceholder": "e.g. next to the Total station",
+      "locate": "Use my location",
+      "locating": "Finding you…",
+      "located": "Location saved",
+      "locateDenied": "We could not get your location. You can skip this.",
+      "clearLocation": "Remove"
+    },
+    "services": {
+      "intro": "Choose up to {max} things you repair or sell.",
+      "selected": "{count} selected",
+      "limit": "You can choose up to {max}."
+    },
+    "look": {
+      "intro": "Good photos bring customers. Photos are shrunk before upload to save your data.",
+      "logo": "Logo",
+      "cover": "Cover photo",
+      "photos": "Shop photos (up to {max})",
+      "add": "Add photo",
+      "replace": "Change",
+      "remove": "Remove",
+      "uploading": "Uploading…",
+      "failed": "Upload failed. Try again.",
+      "rejected": "We cannot use this file. Use a JPEG, PNG or WebP photo."
+    },
+    "contact": {
+      "phoneLabel": "Phone number customers can call",
+      "whatsappLabel": "WhatsApp number",
+      "sameAsPhone": "Same as phone",
+      "publicNote": "These numbers are shown on your public page.",
+      "hoursTitle": "Opening hours",
+      "preset": "Quick setup",
+      "presetWeek": "Mon–Sat, 08:00–18:00",
+      "presetEvery": "Every day, 08:00–20:00",
+      "closed": "Closed",
+      "opens": "Opens",
+      "closes": "Closes"
+    },
+    "review": {
+      "intro": "Check everything, then publish. You can change most details later.",
+      "edit": "Edit"
+    },
+    "done": {
+      "title": "Your shop is live!",
+      "subtitle": "Share your link so customers can find you.",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "whatsapp": "Share on WhatsApp",
+      "shareText": "Visit {name} on Rekebo: {url}",
+      "view": "View my page",
+      "dashboard": "Go to my shops"
+    },
+    "errors": {
+      "slugTaken": "That link was just taken. Choose another.",
+      "limitReached": "You have reached the maximum number of shops for one account.",
+      "locationOutside": "That location is outside Rwanda.",
+      "mediaInvalid": "One of your photos is not ready. Upload it again."
+    }
+  },
+  "shop": {
+    "listTitle": "My shops",
+    "empty": "You do not have a shop yet.",
+    "create": "Open a shop",
+    "all": "All shops",
+    "view": "View public page",
+    "roles": {
+      "owner": "Owner",
+      "manager": "Manager",
+      "technician": "Technician",
+      "cashier": "Cashier"
+    },
+    "invitations": {
+      "title": "Invitations",
+      "from": "Join {name} as {role}",
+      "accept": "Accept",
+      "decline": "Decline"
+    },
+    "share": {
+      "title": "Your shop link"
+    },
+    "team": {
+      "title": "Team",
+      "invite": "Invite someone",
+      "phone": "Phone number",
+      "role": "Role",
+      "send": "Send invitation",
+      "pending": "Pending invitations",
+      "revoke": "Cancel",
+      "remove": "Remove",
+      "leave": "Leave shop",
+      "you": "You",
+      "seats": "{used} of {max} team seats used",
+      "limit": "Your plan has no free team seats left.",
+      "exists": "This person is already invited or on the team.",
+      "sent": "Invitation created. Tell them to sign in with this number.",
+      "lastOwner": "A shop needs at least one owner."
+    }
+  },
+  "duka": {
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "directions": "Directions",
+    "hours": "Opening hours",
+    "openNow": "Open now",
+    "closedNow": "Closed now",
+    "closesAt": "until {time}",
+    "opensAt": "opens {day} {time}",
+    "closedAllDay": "Closed",
+    "services": "What we do",
+    "about": "About",
+    "photos": "Photos",
+    "tier": {
+      "none": "Not yet verified by Rekebo",
+      "basic": "Basic verification",
+      "verified": "Verified by Rekebo",
+      "trusted": "Trusted by Rekebo"
+    },
+    "poweredBy": "Powered by Rekebo",
+    "greeting": "Hello {name}, I found you on Rekebo.",
+    "notFoundTitle": "Shop not found",
+    "notFoundBody": "This link does not match any shop. Check the address and try again.",
+    "backHome": "Go to Rekebo"
   }
 }

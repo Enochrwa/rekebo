@@ -18,3 +18,8 @@ export function safeNext(value: string | null | undefined, fallback = '/account'
   }
   return value;
 }
+
+/** Canonical public origin of the web app (links, Open Graph URLs). */
+export function siteUrl(): string {
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
+}
