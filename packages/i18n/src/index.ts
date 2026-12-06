@@ -29,3 +29,20 @@ export function negotiateLocale(acceptLanguage: string | null | undefined): Loca
 }
 
 export { relativeTime } from './format.ts';
+
+export type Values = Record<string, string | number>;
+
+/** `translate(messages.en, 'auth.verify.subtitle', { phone })` — dotted keys, `{name}` interpolation.
+ *  Never throws: an unknown key echoes the key, a missing value leaves `{name}` visible. */
+export function translate(msgs: unknown, key: string, values?: Values): string {
+  const raw = key.split('.').reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], msgs);
+  if (typeof raw !== 'string') return key;
+  return raw.replace(/\{(\w+)\}/g, (_, name: string) => String(values?.[name] ?? `{${name}}`));
+}
+
+/** Locale for a request: `NEXT_LOCALE` cookie → Accept-Language → default. Locale is never in shop URLs. */
+export function resolveLocale(cookieHeader: string | null | undefined, acceptLanguage: string | null | undefined): Locale {
+  const m = /(?:^|;\s*)NEXT_LOCALE=([^;]+)/.exec(cookieHeader ?? '');
+  const fromCookie = m?.[1] ? decodeURIComponent(m[1]) : undefined;
+  return isLocale(fromCookie) ? fromCookie : negotiateLocale(acceptLanguage);
+}

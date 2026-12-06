@@ -46,7 +46,7 @@ function ShopHome({ id }: { id: string }) {
 }
 
 export default function ShopPage() {
-  const { id } = useParams<{ id: string }>();
+  const id = useParams<{ id: string }>()?.id ?? '';
   return (
     <RequireAuth next={`/shop/${id}`}>
       <ShopHome id={id} />

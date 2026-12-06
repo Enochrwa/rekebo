@@ -9,7 +9,7 @@ import { useEffect } from 'react';
 
 function LoginInner() {
   const router = useRouter();
-  const next = safeNext(useSearchParams().get('next'));
+  const next = safeNext(useSearchParams()?.get('next'));
   const { status } = useAuthState();
   useEffect(() => {
     if (status === 'authenticated') router.replace(next);

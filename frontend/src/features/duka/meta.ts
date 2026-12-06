@@ -1,5 +1,4 @@
 import type { components } from '@rekebo/api-client';
-import type { Metadata } from 'next';
 import { weekdayName } from '../shop/hours';
 
 export type PublicBusiness = components['schemas']['PublicBusinessOut'];
@@ -9,7 +8,45 @@ function ogImage(b: PublicBusiness): { url: string; width: number; height: numbe
   return v(b.cover)['og'] ?? v(b.photos[0] ?? null)['og'] ?? v(b.logo)['sq256'] ?? null;
 }
 
-export function buildMetadata(b: PublicBusiness, siteUrl: string): Metadata {
+export interface PageMeta {
+  title: string;
+  description: string;
+  alternates: { canonical: string };
+  openGraph: {
+    type: string; url: string; title: string; description: string; siteName: string;
+    images?: { url: string; width: number; height: number; alt: string }[];
+  };
+  twitter: { card: 'summary' | 'summary_large_image'; title: string; description: string; images?: string[] };
+}
+
+export interface HeadTag {
+  tag: 'meta' | 'link';
+  attrs: Record<string, string>;
+}
+
+/** Flatten page metadata into <meta>/<link> tags (the Pages Router has no Metadata API). */
+export function headTags(m: PageMeta): HeadTag[] {
+  const meta = (key: 'name' | 'property', name: string, content: string): HeadTag => ({ tag: 'meta', attrs: { [key]: name, content } });
+  const img = m.openGraph.images?.[0];
+  return [
+    meta('name', 'description', m.description),
+    { tag: 'link', attrs: { rel: 'canonical', href: m.alternates.canonical } },
+    meta('property', 'og:type', m.openGraph.type),
+    meta('property', 'og:url', m.openGraph.url),
+    meta('property', 'og:title', m.openGraph.title),
+    meta('property', 'og:description', m.openGraph.description),
+    meta('property', 'og:site_name', m.openGraph.siteName),
+    ...(img
+      ? [meta('property', 'og:image', img.url), meta('property', 'og:image:width', String(img.width)), meta('property', 'og:image:height', String(img.height)), meta('property', 'og:image:alt', img.alt)]
+      : []),
+    meta('name', 'twitter:card', m.twitter.card),
+    meta('name', 'twitter:title', m.twitter.title),
+    meta('name', 'twitter:description', m.twitter.description),
+    ...(m.twitter.images?.[0] ? [meta('name', 'twitter:image', m.twitter.images[0])] : []),
+  ];
+}
+
+export function buildMetadata(b: PublicBusiness, siteUrl: string): PageMeta {
   const url = `${siteUrl.replace(/\/$/, '')}/${b.slug}`;
   const services = b.categories.map((c) => c.name).join(', ');
   const description = (b.description?.trim() || services || b.name).slice(0, 200);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildJsonLd, buildMetadata, jsonLdString, type PublicBusiness } from '@/features/duka/meta';
+import { buildJsonLd, buildMetadata, headTags, jsonLdString, type PublicBusiness } from '@/features/duka/meta';
 import { DAYS, PRESET_EVERY, PRESET_WEEK, openStatus, toHourPayload, weekdayName } from '@/features/shop/hours';
 import { fitWithin } from '@/features/shop/images';
 import { directionsUrl, shopUrl, telHref, whatsappChat, whatsappShare } from '@/features/shop/share';
@@ -145,6 +145,16 @@ describe('public page metadata', () => {
     expect(noCover.openGraph?.images).toEqual([{ url: 'https://cdn/l.webp', width: 256, height: 256, alt: 'Mugisha Repair' }]);
     expect(noCover.description).toBe('Phones');
     expect(buildMetadata({ ...biz, cover: null, logo: null }, 'https://rekebo.rw').twitter).toMatchObject({ card: 'summary' });
+  });
+  it('flattens to the <meta>/<link> tags a link-preview crawler reads', () => {
+    const tags = headTags(buildMetadata(biz, 'https://rekebo.rw'));
+    const find = (k: string, v: string) => tags.find((t) => t.attrs['name'] === v || t.attrs['property'] === v || (k === 'rel' && t.attrs['rel'] === v));
+    expect(find('p', 'og:image')?.attrs['content']).toBe('https://cdn/og.jpg');
+    expect(find('p', 'og:image:width')?.attrs['content']).toBe('1200');
+    expect(find('n', 'twitter:card')?.attrs['content']).toBe('summary_large_image');
+    expect(find('rel', 'canonical')?.attrs['href']).toBe('https://rekebo.rw/mugisha');
+    const textOnly = headTags(buildMetadata({ ...biz, cover: null, logo: null }, 'https://rekebo.rw'));
+    expect(textOnly.some((t) => t.attrs['property'] === 'og:image')).toBe(false);
   });
   it('JSON-LD describes the business and cannot break out of the script tag', () => {
     const ld = buildJsonLd(biz, 'https://rekebo.rw');

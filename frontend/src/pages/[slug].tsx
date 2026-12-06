@@ -1,0 +1,88 @@
+import { createApiClient } from '@rekebo/api-client';
+import { messages, resolveLocale, translate } from '@rekebo/i18n';
+import type { GetServerSideProps } from 'next';
+import Head from 'next/head';
+import Link from 'next/link';
+import { DukaView } from '@/features/duka/duka-view';
+import { buildJsonLd, buildMetadata, headTags, jsonLdString, type PublicBusiness } from '@/features/duka/meta';
+import { apiBaseUrl, siteUrl } from '@/lib/env';
+
+/**
+ * The public shop page ("Duka"). It is the only Pages Router route and ships NO JavaScript at all
+ * (`unstable_runtimeJS: false`): the PRD budget is ≤100 KB gzipped JS, and the App Router runtime
+ * alone is ~170 KB. Everything on it is a plain link or text, so nothing needs hydration — which
+ * also means it works with scripts blocked or failing on a bad 2G connection.
+ */
+// `maxDuration` is ignored when self-hosting; it only lets the generated route types (which
+// accept maxDuration/runtime/regions) tolerate the experimental flag.
+export const config = { maxDuration: 10, unstable_runtimeJS: false };
+
+interface Props {
+  locale: string;
+  siteUrl: string;
+  nowIso: string;
+  biz: PublicBusiness | null;
+}
+
+export const getServerSideProps: GetServerSideProps<Props> = async ({ params, req, res }) => {
+  const locale = resolveLocale(req.headers.cookie, req.headers['accept-language']);
+  const slug = String(params?.slug ?? '').toLowerCase();
+  const client = createApiClient({
+    baseUrl: apiBaseUrl(),
+    clientId: 'web-ssr/0.1.0',
+    fetch: ((r: Request) => fetch(r, { signal: AbortSignal.timeout(5000) })) as typeof fetch,
+  });
+  const result = await client.GET('/v1/public/businesses/{slug}', { params: { path: { slug }, query: { lang: locale as 'rw' } } });
+
+  // Language is chosen by cookie/Accept-Language, never by URL, so the cache must vary on both.
+  res.setHeader('Vary', 'Cookie, Accept-Language');
+  if (result.response.status === 404) {
+    res.statusCode = 404;
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30');
+    res.setHeader('X-Robots-Tag', 'noindex');
+    return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: null } };
+  }
+  if (!result.data) throw new Error(`public business fetch failed: ${result.response.status}`);
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+  return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: result.data } };
+};
+
+export default function DukaPage({ locale, siteUrl: origin, nowIso, biz }: Props) {
+  const m = messages[locale as keyof typeof messages] ?? messages.rw;
+  const t = (key: string, values?: Record<string, string | number>) => translate(m, key, values);
+
+  if (!biz) {
+    return (
+      <>
+        <Head>
+          <title>{t('duka.notFoundTitle')}</title>
+          <meta name="robots" content="noindex" />
+        </Head>
+        <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 p-6">
+          <h1 className="text-2xl font-bold">{t('duka.notFoundTitle')}</h1>
+          <p className="text-gray-700">{t('duka.notFoundBody')}</p>
+          <Link href="/" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-teal-600 px-4 font-semibold text-white">
+            {t('duka.backHome')}
+          </Link>
+        </main>
+      </>
+    );
+  }
+
+  const meta = buildMetadata(biz, origin);
+  return (
+    <>
+      <Head>
+        <title>{meta.title}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#0F5C63" />
+        {headTags(meta).map(({ tag, attrs }) => {
+          const key = `${tag}:${attrs['name'] ?? attrs['property'] ?? attrs['rel']}`;
+          return tag === 'meta' ? <meta key={key} {...attrs} /> : <link key={key} {...(attrs as { rel: string; href: string })} />;
+        })}
+      </Head>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(buildJsonLd(biz, origin)) }} />
+      <DukaView biz={biz} t={t} locale={locale} now={new Date(nowIso)} />
+    </>
+  );
+}
