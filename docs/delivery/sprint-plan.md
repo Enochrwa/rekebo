@@ -70,6 +70,8 @@ Exit: sign in via OTP using dev channel on API; tests cover throttles and refres
 
 ### Sprint 2 — Identity II, businesses, Duka v1 (Jan 4–15) ~23 pts
 
+> **Status 2026-12-03:** S2-01…S2-07 delivered on `feat/S2-businesses-media-duka` — see [`sprint-2-report.md`](sprint-2-report.md).
+
 - S2-01 — Memberships/roles, invite-by-phone, `require_membership`, RLS on business tables, generated isolation tests (4)
 - S2-02 — Plans/capabilities tables + Free plan seed + `entitlements.can()` (2)
 - S2-03 — Import Rwanda admin areas; category tree v0 (phones, computers, TV, appliances, solar, parts) (3)

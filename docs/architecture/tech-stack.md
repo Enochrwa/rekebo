@@ -79,3 +79,11 @@ Upload → media module → virus/size/type check → strip EXIF (GPS) → resiz
 ## 6. Dependency policy
 
 Pin everything; Dependabot weekly; `pip-audit`, `pnpm audit`, Trivy (images) in CI; no dependency added without checking licence, maintenance and size (web bundle budget: ≤100 KB gzipped JS on public pages).
+
+## Python version (re-validated 2026-12-03, ADR-0018)
+Backend runs on **Python 3.13**. Checked on PyPI that numpy, scipy, pandas, scikit-learn, PyTorch,
+TensorFlow, JAX, ONNX Runtime, XGBoost, LightGBM and transformers all publish Python 3.12–3.14 support,
+so 3.13 is not a blocker for any ML library on the roadmap (ML starts in Stage 4, ADR-0001). We stay on
+3.13 rather than 3.14: 3.14's ecosystem wheels are younger, and 3.12 is already the floor several of
+these libraries will drop first. Revisit when a library we actually adopt requires 3.14 or when 3.13
+nears end of security support; ML dependencies go into an optional `ml` dependency group, not the API image.
