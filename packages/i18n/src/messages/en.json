@@ -185,7 +185,9 @@
       "locating": "Finding you…",
       "located": "Location saved",
       "locateDenied": "We could not get your location. You can skip this.",
-      "clearLocation": "Remove"
+      "clearLocation": "Remove",
+      "sectorLabel": "Sector (optional)",
+      "sectorHint": "If you save your location, we fill this in for you."
     },
     "services": {
       "intro": "Choose up to {max} things you repair or sell.",
@@ -235,7 +237,8 @@
       "slugTaken": "That link was just taken. Choose another.",
       "limitReached": "You have reached the maximum number of shops for one account.",
       "locationOutside": "That location is outside Rwanda.",
-      "mediaInvalid": "One of your photos is not ready. Upload it again."
+      "mediaInvalid": "One of your photos is not ready. Upload it again.",
+      "areaMismatch": "Your location is in a different district than the one you chose. Check both."
     }
   },
   "shop": {
@@ -275,6 +278,16 @@
       "exists": "This person is already invited or on the team.",
       "sent": "Invitation created. Tell them to sign in with this number.",
       "lastOwner": "A shop needs at least one owner."
+    },
+    "slug": {
+      "title": "Shop link",
+      "change": "Change my link",
+      "changeHint": "You can change your link once, until your QR sticker is printed or 7 days after opening. The old link keeps working.",
+      "new": "New link",
+      "save": "Change link",
+      "locked": "Your link can no longer be changed here. Contact support if it is a mistake.",
+      "changed": "Link changed. The old link still works.",
+      "slugTaken": "That link is taken."
     }
   },
   "duka": {

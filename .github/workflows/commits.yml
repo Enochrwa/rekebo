@@ -10,4 +10,9 @@ jobs:
         with: { node-version: 22 }
       - run: node --test tools/check-commit-msg.test.mjs
       - name: Every commit subject follows Conventional Commits
-        run: node tools/check-commit-msg.mjs --subjects "$(git log --format=%s origin/${{ github.base_ref }}..HEAD)"
+        # pull_request runs check out a synthetic merge commit (HEAD). Check exactly the commits
+        # the PR adds (base..head), never the synthetic merge itself.
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node tools/check-commit-msg.mjs --subjects "$(git log --no-merges --format=%s "$BASE..$HEAD")"

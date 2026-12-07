@@ -62,3 +62,22 @@ Findings that changed the design during verification: (a) slug availability coul
 
 ## 6. Suggested next (Sprint 3 — Catalogue and discovery shell)
 Catalogue items, shop dashboard shell, MapLibre "Find" with PostGIS nearest search (the `location` column and GiST index already exist), verification tiers and the admin review queue (audit log, roles and `rekebo_admin` path are ready).
+
+---
+
+## 7. Follow-up (2026-12-06): your decisions, implemented
+You approved the proposals on plan limits, slug policy and boundary data. Details and rationale: [ADR-0019](../adr/0019-pilot-plan-slug-policy-boundaries.md).
+
+| Decision | Delivered |
+|---|---|
+| Pilot vs free plans | migration 0004: `pilot` (default; 10 seats, 10 photos, 10 categories, 100 items, 50 quotes/month) and `free` (PRD-based, 3 quotes/month, assigned to nobody); existing shops moved to `pilot`; tests exercise both |
+| Layered slug policy | hard-reserved names stay in the DB CHECK; brands/regulators/trust-badge/abusive terms live in the admin-editable `reserved_slug_terms` table with exact/prefix/contains modes and normalised matching (leet digits, hyphens); trust-badge words and regulators blocked, brands exact-only |
+| One free slug change | `POST /businesses/{id}/slug` (owner; until QR kit requested or 7 days; one change; failed attempts don't burn it); old slug stays claimed and **308-redirects** on the public page; `scripts/admin_change_slug.py` for support; UI on the shop page |
+| NISR boundaries (staged) | `scripts/import_admin_areas.py` (+ tested importer: district linking, hierarchy, simplification, CRS/bbox/duplicate/orphan reporting, `--dry-run`); pin-in-sector lookup refines a shop's area to **sector precision**; mismatching pin/district rejected; optional sector picker in the wizard |
+
+Verification for this follow-up: backend suite re-run (counts in the final summary), importer and refinement tested against synthetic polygons in PostGIS, web wizard/slug-change tests, migration 0004 up → down → up with `alembic check` clean.
+
+Still open (needs you): NISR licence confirmation (email); a reviewed abusive-terms list (English/French/Kinyarwanda); the first real boundary import must be a `--dry-run` read by a human — the importer could not be run against NISR's real files from the build sandbox.
+
+### CI fix (same day)
+`commits` job failed on `Merge <sha> into <sha>`: pull_request runs check out a synthetic merge commit and the job checked `origin/main..HEAD`, which includes it. Fixed twice over: the checker now recognises that exact synthetic subject, and the workflow checks only `base.sha..head.sha` with `--no-merges`. Verified by feeding the exact failing subject and the real PR range to the checker.

@@ -107,6 +107,11 @@ describe('wizard state', () => {
     expect(stepError('contact', { ...s, phone: '', sameWhatsapp: false, whatsapp: '0788123456' }, 'idle')).toBeNull();
     expect(stepError('look', s, 'idle')).toBeNull();
   });
+  it('sends the sector when one is chosen, else the district', () => {
+    const base = { ...initialState(), name: 'Mu', slug: 'mugisha', districtId: 'd1', categoryIds: ['c'], phone: '0788123456' };
+    expect(buildCreateBody(base).admin_area_id).toBe('d1');
+    expect(buildCreateBody({ ...base, sectorId: 's9' }).admin_area_id).toBe('s9');
+  });
   it('builds the API body with normalised phones and media ids', () => {
     const s = {
       ...initialState('fr'), name: ' Mugisha ', slug: 'mugisha', districtId: 'd1', categoryIds: ['c1'], phone: '0788 123 456',

@@ -38,7 +38,7 @@ Grouped by module; each line is a resource family, not every verb. The OpenAPI f
 | Module | Endpoints |
 |---|---|
 | auth | `POST /auth/otp/request`, `/auth/otp/verify`, `/auth/refresh`, `/auth/logout`; `GET /auth/csrf` |
-| businesses | `POST /businesses` (idempotent), `GET /businesses/slug-check`, `GET/PATCH /businesses/{id}`, `PUT /businesses/{id}/hours`, `GET /businesses/{id}/entitlements`, `GET/PATCH/DELETE /businesses/{id}/members[/{user_id}]`, `POST/GET/DELETE /businesses/{id}/invitations[/{id}]`; public `GET /public/businesses/{slug}` |
+| businesses | `POST /businesses` (idempotent), `GET /businesses/slug-check`, `GET/PATCH /businesses/{id}`, `PUT /businesses/{id}/hours`, `POST /businesses/{id}/slug` (owner, one free change; old slug redirects), `GET /businesses/{id}/entitlements`, `GET/PATCH/DELETE /businesses/{id}/members[/{user_id}]`, `POST/GET/DELETE /businesses/{id}/invitations[/{id}]`; public `GET /public/businesses/{slug}` |
 | invitations | `GET /me/invitations`, `POST /invitations/{id}/accept`, `POST /invitations/{id}/decline`; `GET /me/businesses` |
 | media | `POST /media`, `POST /media/{id}/complete`, `GET /media/{id}` (presigned PUT upload; metadata stripped on completion) |
 | reference | public `GET /admin-areas`, `GET /categories` |

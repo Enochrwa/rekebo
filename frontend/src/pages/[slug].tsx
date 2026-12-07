@@ -43,6 +43,11 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, re
     return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: null } };
   }
   if (!result.data) throw new Error(`public business fetch failed: ${result.response.status}`);
+  // A retired address (the owner used their one free change): send visitors, QR scans and search
+  // engines to the canonical one permanently — old links and printed kits never break.
+  if (result.data.slug !== slug) {
+    return { redirect: { destination: `/${result.data.slug}`, permanent: true } };
+  }
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
   return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: result.data } };
 };

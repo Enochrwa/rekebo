@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { RequireAuth } from '@/features/account/require-auth';
 import { useAuthManager } from '@/features/auth/auth-provider';
 import { shopUrl, whatsappShare } from '@/features/shop/share';
+import { SlugChange } from '@/features/shop/slug-change';
 import { Team } from '@/features/shop/team';
 import { siteUrl } from '@/lib/env';
 
@@ -40,6 +41,7 @@ function ShopHome({ id }: { id: string }) {
         <Link href={`/${b.slug}`} className="flex min-h-12 items-center justify-center rounded-lg border border-gray-300 font-semibold">{t('shop.view')}</Link>
         <Button variant="secondary" onClick={() => void navigator.clipboard?.writeText(url)}>{t('wizard.done.copy')}</Button>
       </section>
+      {b.slug_change_allowed ? <SlugChange businessId={id} current={b.slug} /> : null}
       {b.my_role ? <Team businessId={id} myRole={b.my_role} onLeft={() => router.replace('/shop')} /> : null}
     </main>
   );

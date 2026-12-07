@@ -185,7 +185,9 @@
       "locating": "[rw-todo] Finding you…",
       "located": "[rw-todo] Location saved",
       "locateDenied": "[rw-todo] We could not get your location. You can skip this.",
-      "clearLocation": "[rw-todo] Remove"
+      "clearLocation": "[rw-todo] Remove",
+      "sectorLabel": "[rw-todo] Sector (optional)",
+      "sectorHint": "[rw-todo] If you save your location, we fill this in for you."
     },
     "services": {
       "intro": "[rw-todo] Choose up to {max} things you repair or sell.",
@@ -235,7 +237,8 @@
       "slugTaken": "[rw-todo] That link was just taken. Choose another.",
       "limitReached": "[rw-todo] You have reached the maximum number of shops for one account.",
       "locationOutside": "[rw-todo] That location is outside Rwanda.",
-      "mediaInvalid": "[rw-todo] One of your photos is not ready. Upload it again."
+      "mediaInvalid": "[rw-todo] One of your photos is not ready. Upload it again.",
+      "areaMismatch": "[rw-todo] Your location is in a different district than the one you chose. Check both."
     }
   },
   "shop": {
@@ -275,6 +278,16 @@
       "exists": "[rw-todo] This person is already invited or on the team.",
       "sent": "[rw-todo] Invitation created. Tell them to sign in with this number.",
       "lastOwner": "[rw-todo] A shop needs at least one owner."
+    },
+    "slug": {
+      "title": "[rw-todo] Shop link",
+      "change": "[rw-todo] Change my link",
+      "changeHint": "[rw-todo] You can change your link once, until your QR sticker is printed or 7 days after opening. The old link keeps working.",
+      "new": "[rw-todo] New link",
+      "save": "[rw-todo] Change link",
+      "locked": "[rw-todo] Your link can no longer be changed here. Contact support if it is a mistake.",
+      "changed": "[rw-todo] Link changed. The old link still works.",
+      "slugTaken": "[rw-todo] That link is taken."
     }
   },
   "duka": {

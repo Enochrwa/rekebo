@@ -69,6 +69,12 @@ export function ShopWizard() {
     enabled: !!s.provinceId,
     staleTime: 3_600_000,
   });
+  const sectors = useQuery({
+    queryKey: ['areas', 'sectors', s.districtId, locale],
+    queryFn: async () => unwrap(await auth.client.GET('/v1/admin-areas', { params: { query: { parent_id: s.districtId, level: 'sector', lang: locale } } })),
+    enabled: !!s.districtId,
+    staleTime: 3_600_000,
+  });
   const categories = useQuery({
     queryKey: ['categories', locale],
     queryFn: async () => unwrap(await auth.client.GET('/v1/categories', { params: { query: { lang: locale } } })),
@@ -120,6 +126,7 @@ export function ShopWizard() {
         if (e.code === 'business.limit_reached') return setError(t('wizard.errors.limitReached'));
         if (e.code === 'media.invalid_reference') return setError(t('wizard.errors.mediaInvalid'));
         if (e.fieldErrors.some((f) => f.code === 'location.out_of_country')) return setError(t('wizard.errors.locationOutside'));
+        if (e.fieldErrors.some((f) => f.code === 'location.area_mismatch')) { dispatch({ type: 'goto', step: 1 }); return setError(t('wizard.errors.areaMismatch')); }
       }
       setError(t(messageFor(e).key, messageFor(e).values));
     } finally {
@@ -170,8 +177,11 @@ export function ShopWizard() {
 
       {step === 'where' ? (
         <section className="space-y-4">
-          <Select label={t('wizard.where.provinceLabel')} value={s.provinceId} placeholder={t('wizard.where.choose')} options={provinces.data?.map((p) => [p.id, p.name]) ?? []} onChange={(v) => set({ provinceId: v, districtId: '' })} />
-          <Select label={t('wizard.where.districtLabel')} value={s.districtId} placeholder={t('wizard.where.choose')} disabled={!s.provinceId} options={districts.data?.map((d) => [d.id, d.name]) ?? []} onChange={(v) => set({ districtId: v })} />
+          <Select label={t('wizard.where.provinceLabel')} value={s.provinceId} placeholder={t('wizard.where.choose')} options={provinces.data?.map((p) => [p.id, p.name]) ?? []} onChange={(v) => set({ provinceId: v, districtId: '', sectorId: '' })} />
+          <Select label={t('wizard.where.districtLabel')} value={s.districtId} placeholder={t('wizard.where.choose')} disabled={!s.provinceId} options={districts.data?.map((d) => [d.id, d.name]) ?? []} onChange={(v) => set({ districtId: v, sectorId: '' })} />
+          {(sectors.data ?? []).length > 0 ? (
+            <Select label={t('wizard.where.sectorLabel')} value={s.sectorId} placeholder={t('wizard.where.choose')} options={sectors.data!.map((x) => [x.id, x.name])} onChange={(v) => set({ sectorId: v })} />
+          ) : null}
           <Field label={t('wizard.where.hintLabel')} placeholder={t('wizard.where.hintPlaceholder')} maxLength={160} value={s.hint} onChange={(e) => set({ hint: e.target.value })} />
           <div className="space-y-2">
             {s.location ? (
@@ -244,7 +254,7 @@ export function ShopWizard() {
           <dl className="divide-y divide-gray-100 rounded-lg border border-gray-200 bg-white">
             <Row label={t('wizard.steps.basics')} step={0} onEdit={(n) => dispatch({ type: 'goto', step: n })} edit={t('wizard.review.edit')}>{s.name} · {shopUrl(siteUrl(), s.slug)}</Row>
             <Row label={t('wizard.steps.where')} step={1} onEdit={(n) => dispatch({ type: 'goto', step: n })} edit={t('wizard.review.edit')}>
-              {districts.data?.find((d) => d.id === s.districtId)?.name}{s.hint ? ` · ${s.hint}` : ''}{s.location ? ' · 📍' : ''}
+              {(sectors.data?.find((x) => x.id === s.sectorId) ?? districts.data?.find((d) => d.id === s.districtId))?.name}{s.hint ? ` · ${s.hint}` : ''}{s.location ? ' · 📍' : ''}
             </Row>
             <Row label={t('wizard.steps.services')} step={2} onEdit={(n) => dispatch({ type: 'goto', step: n })} edit={t('wizard.review.edit')}>{s.categoryIds.map((id) => categoryName.get(id)).filter(Boolean).join(', ')}</Row>
             <Row label={t('wizard.steps.look')} step={3} onEdit={(n) => dispatch({ type: 'goto', step: n })} edit={t('wizard.review.edit')}>{[s.logo, s.cover, ...s.photos].filter(Boolean).length}</Row>

@@ -185,7 +185,9 @@
       "locating": "Recherche de votre position…",
       "located": "Position enregistrée",
       "locateDenied": "Impossible d'obtenir votre position. Vous pouvez passer cette étape.",
-      "clearLocation": "Retirer"
+      "clearLocation": "Retirer",
+      "sectorLabel": "Secteur (facultatif)",
+      "sectorHint": "Si vous enregistrez votre position, nous le remplissons pour vous."
     },
     "services": {
       "intro": "Choisissez jusqu'à {max} choses que vous réparez ou vendez.",
@@ -235,7 +237,8 @@
       "slugTaken": "Ce lien vient d'être pris. Choisissez-en un autre.",
       "limitReached": "Vous avez atteint le nombre maximal de boutiques pour un compte.",
       "locationOutside": "Cette position est en dehors du Rwanda.",
-      "mediaInvalid": "Une de vos photos n'est pas prête. Envoyez-la à nouveau."
+      "mediaInvalid": "Une de vos photos n'est pas prête. Envoyez-la à nouveau.",
+      "areaMismatch": "Votre position est dans un autre district que celui choisi. Vérifiez les deux."
     }
   },
   "shop": {
@@ -275,6 +278,16 @@
       "exists": "Cette personne est déjà invitée ou dans l'équipe.",
       "sent": "Invitation créée. Dites à la personne de se connecter avec ce numéro.",
       "lastOwner": "Une boutique doit avoir au moins un propriétaire."
+    },
+    "slug": {
+      "title": "Lien de la boutique",
+      "change": "Changer mon lien",
+      "changeHint": "Vous pouvez changer votre lien une seule fois, jusqu'à l'impression de votre autocollant QR ou 7 jours après l'ouverture. L'ancien lien continue de fonctionner.",
+      "new": "Nouveau lien",
+      "save": "Changer le lien",
+      "locked": "Votre lien ne peut plus être modifié ici. Contactez le support en cas d'erreur.",
+      "changed": "Lien modifié. L'ancien lien fonctionne toujours.",
+      "slugTaken": "Ce lien est déjà pris."
     }
   },
   "duka": {

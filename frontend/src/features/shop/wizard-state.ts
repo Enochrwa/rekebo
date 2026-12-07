@@ -22,6 +22,8 @@ export interface WizardState {
   lang: 'rw' | 'en' | 'fr';
   provinceId: string;
   districtId: string;
+  /** Optional finer area; when set it is what we send as `admin_area_id`. */
+  sectorId: string;
   hint: string;
   location: { lat: number; lng: number } | null;
   categoryIds: string[];
@@ -35,7 +37,7 @@ export interface WizardState {
 }
 
 export const initialState = (lang: WizardState['lang'] = 'rw'): WizardState => ({
-  step: 0, name: '', slug: '', slugTouched: false, story: '', lang, provinceId: '', districtId: '', hint: '',
+  step: 0, name: '', slug: '', slugTouched: false, story: '', lang, provinceId: '', districtId: '', sectorId: '', hint: '',
   location: null, categoryIds: [], logo: null, cover: null, photos: [], phone: '', whatsapp: '',
   sameWhatsapp: true, schedule: PRESET_WEEK(),
 });
@@ -93,7 +95,7 @@ export function buildCreateBody(s: WizardState) {
     name: s.name.trim(),
     slug: s.slug,
     lang: s.lang,
-    admin_area_id: s.districtId,
+    admin_area_id: s.sectorId || s.districtId,
     address_hint: s.hint.trim() || null,
     description: s.story.trim() || null,
     location: s.location,

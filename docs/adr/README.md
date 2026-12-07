@@ -22,3 +22,4 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0016](0016-maps-geo.md) | Maps and geo |
 | [0017](0017-identity-implementation.md) | Identity implementation: sessions, OTP throttling, CSRF, transactions |
 | [0018](0018-businesses-media-public-page.md) | Businesses, media pipeline, public page; Python 3.13 |
+| [0019](0019-pilot-plan-slug-policy-boundaries.md) | Pilot vs free plan, layered slug policy, slug-change window, boundary import |

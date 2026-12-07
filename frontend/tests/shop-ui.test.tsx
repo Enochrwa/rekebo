@@ -11,6 +11,7 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), replace: 
 
 const provinces = [{ id: 'prov1', code: 'RW-KGL', level: 'province', parent_id: null, name: 'City of Kigali' }];
 const districts = [{ id: 'dist1', code: 'RW-KGL-GASABO', level: 'district', parent_id: 'prov1', name: 'Gasabo' }];
+const sectors = [{ id: 'sect1', code: 'NISR-1201', level: 'sector', parent_id: 'dist1', name: 'Remera' }];
 const tree = [{ id: 'cat-phones', slug: 'phones', kind: 'device', name: 'Phones', children: [{ id: 'cat-smart', slug: 'smartphones', kind: 'device', name: 'Smartphones', children: [] }] }];
 
 function wizardApi(overrides: Record<string, (path: string, init?: unknown) => unknown> = {}) {
@@ -18,7 +19,11 @@ function wizardApi(overrides: Record<string, (path: string, init?: unknown) => u
   auth.client.GET.mockImplementation(async (path: string, init?: { params?: { query?: Record<string, string> } }) => {
     if (overrides[path]) return overrides[path](path, init);
     if (path === '/v1/businesses/slug-check') return ok({ slug: init?.params?.query?.slug, available: true, reason: null });
-    if (path === '/v1/admin-areas') return ok(init?.params?.query?.parent_id ? districts : provinces);
+    if (path === '/v1/admin-areas') {
+      const q = init?.params?.query ?? {};
+      if (q.level === 'sector') return ok(sectors);
+      return ok(q.parent_id ? districts : provinces);
+    }
     if (path === '/v1/categories') return ok(tree);
     return ok([]);
   });
@@ -61,6 +66,40 @@ describe('ShopWizard', () => {
     expect((init.body['hours'] as unknown[]).length).toBe(6);
     expect(screen.getByRole('link', { name: 'Share on WhatsApp' })).toHaveAttribute('href', expect.stringContaining('https://wa.me/?text='));
     expect(screen.getByText('http://localhost:3000/mugisha-phone-repair')).toBeInTheDocument();
+  });
+
+  it('offers the optional sector once the district is known and sends it', async () => {
+    const auth = wizardApi();
+    auth.client.POST.mockResolvedValue(ok({ id: 'b', slug: 's', name: 'n' }, 201));
+    renderWith(<ShopWizard />, auth);
+    const user = userEvent.setup();
+    await user.type(screen.getByLabelText('Shop name'), 'Mugisha Phone Repair');
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Continue' })).toBeEnabled(), { timeout: 3000 });
+    await user.click(screen.getByRole('button', { name: 'Continue' }));
+    await user.selectOptions(await screen.findByLabelText('Province'), 'prov1');
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'District' }), 'dist1');
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Sector (optional)' }), 'sect1');
+    await user.click(screen.getByRole('button', { name: 'Continue' }));
+    await user.click(await screen.findByRole('button', { name: 'Smartphones' }));
+    await user.click(screen.getByRole('button', { name: 'Continue' }));
+    await user.click(await screen.findByRole('button', { name: 'Continue' }));
+    await user.type(await screen.findByLabelText('Phone number customers can call'), '0788123456');
+    await user.click(screen.getByRole('button', { name: 'Continue' }));
+    await user.click(await screen.findByRole('button', { name: 'Publish my shop' }));
+    await screen.findByText('Your shop is live!');
+    const body = (auth.client.POST.mock.calls[0] as [string, { body: Record<string, unknown> }])[1].body;
+    expect(body['admin_area_id']).toBe('sect1');
+  });
+
+  it('a pin that contradicts the district sends the user back to fix it', async () => {
+    const auth = wizardApi();
+    auth.client.POST.mockRejectedValue(new ApiError(422, 'validation.failed', { code: 'validation.failed', errors: [{ field: 'location', code: 'location.area_mismatch' }] }));
+    renderWith(<ShopWizard />, auth);
+    const user = userEvent.setup();
+    await walkToReview(user);
+    await user.click(screen.getByRole('button', { name: 'Publish my shop' }));
+    expect(await screen.findByText(/different district than the one you chose/)).toBeInTheDocument();
+    expect(screen.getByLabelText('Province')).toBeInTheDocument(); // back on the location step
   });
 
   it('blocks the first step on a taken or reserved link and shows why', async () => {
@@ -168,5 +207,35 @@ describe('MyShops', () => {
     await userEvent.setup().click(screen.getByRole('button', { name: 'Accept' }));
     await waitFor(() => expect(auth.client.POST).toHaveBeenCalledWith('/v1/invitations/{invitation_id}/accept', { params: { path: { invitation_id: 'inv1' } } }));
     expect(screen.getByRole('link', { name: 'Open a shop' })).toHaveAttribute('href', '/shop/new');
+  });
+});
+
+
+describe('SlugChange', () => {
+  it('changes the link once, with friendly errors for rules, conflicts and a closed window', async () => {
+    const { SlugChange } = await import('@/features/shop/slug-change');
+    const auth = fakeManager();
+    auth.client.POST
+      .mockRejectedValueOnce(new ApiError(422, 'validation.failed', { code: 'validation.failed', errors: [{ field: 'slug', code: 'slug.reserved' }] }))
+      .mockRejectedValueOnce(new ApiError(409, 'business.slug_taken', { code: 'business.slug_taken' }))
+      .mockRejectedValueOnce(new ApiError(403, 'business.slug_locked', { code: 'business.slug_locked' }))
+      .mockResolvedValueOnce(ok({ slug: 'better-link' }));
+    renderWith(<SlugChange businessId="b1" current="old-link" />, auth);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Change my link' }));
+    expect(screen.getByText(/can change your link once/)).toBeInTheDocument();
+    const field = screen.getByLabelText('New link');
+    await user.type(field, 'x');
+    expect(screen.getByRole('button', { name: 'Change link' })).toBeDisabled(); // too short, no API call
+    await user.type(field, 'yz-shop');
+    await user.click(screen.getByRole('button', { name: 'Change link' }));
+    expect(await screen.findByText('This name is reserved. Try another.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Change link' }));
+    expect(await screen.findByText('That link is taken.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Change link' }));
+    expect(await screen.findByText(/can no longer be changed here/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Change link' }));
+    expect(await screen.findByText(/The old link still works/)).toBeInTheDocument();
+    expect(auth.client.POST).toHaveBeenLastCalledWith('/v1/businesses/{business_id}/slug', { params: { path: { business_id: 'b1' } }, body: { slug: 'xyz-shop' } });
   });
 });
