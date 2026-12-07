@@ -19,7 +19,7 @@ from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, IdMixin, TimestampMixin
-from app.modules.businesses.reserved_slugs import ALL_RESERVED, RESERVED_PREFIXES
+from app.modules.businesses.reserved_slugs import HARD_RESERVED, RESERVED_PREFIXES
 
 ROLES = ("owner", "manager", "technician", "cashier")
 TIERS = ("none", "basic", "verified", "trusted")
@@ -31,7 +31,7 @@ def _in(column: str, values: tuple[str, ...]) -> str:
     return f"{column} IN ({', '.join(repr(v) for v in values)})"
 
 
-_RESERVED_SQL = ", ".join(f"'{s}'" for s in sorted(ALL_RESERVED))
+_RESERVED_SQL = ", ".join(f"'{s}'" for s in sorted(HARD_RESERVED))
 _PREFIX_SQL = " AND ".join(f"slug NOT LIKE '{p}%'" for p in RESERVED_PREFIXES)
 
 
@@ -112,6 +112,9 @@ class Business(IdMixin, TimestampMixin, Base):
     created_by_user_id: Mapped[UUID] = mapped_column(
         PG_UUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
     )
+    # Slug change window (ADR-0019): one free change until the QR kit is first requested or 7 days.
+    slug_changed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    qr_kit_requested_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Membership(IdMixin, TimestampMixin, Base):
@@ -227,3 +230,23 @@ class BusinessSlug(Base):
     claimed_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("now()"), nullable=False
     )
+
+
+class ReservedSlugTerm(IdMixin, TimestampMixin, Base):
+    """Admin-editable reserved terms (brands, regulators, trust-badge words, abusive words).
+    The application role can only read; admins edit through the admin role / admin tool."""
+
+    __tablename__ = "reserved_slug_terms"
+    __table_args__ = (
+        CheckConstraint("match IN ('exact','prefix','contains')", name="match"),
+        CheckConstraint(
+            "category IN ('brand','government','trust_badge','abusive','other')", name="category"
+        ),
+        CheckConstraint("term ~ '^[a-z0-9-]{2,32}$'", name="term"),
+        Index("uq_reserved_slug_terms_term_match", "term", "match", unique=True),
+    )
+
+    term: Mapped[str] = mapped_column(String(32), nullable=False)
+    match: Mapped[str] = mapped_column(String(10), nullable=False)
+    category: Mapped[str] = mapped_column(String(16), nullable=False)
+    note: Mapped[str | None] = mapped_column(Text)

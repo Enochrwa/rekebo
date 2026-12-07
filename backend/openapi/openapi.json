@@ -423,6 +423,12 @@
             "title": "Slug",
             "type": "string"
           },
+          "slug_change_allowed": {
+            "default": false,
+            "description": "Owner only: one free address change is still available",
+            "title": "Slug Change Allowed",
+            "type": "boolean"
+          },
           "status": {
             "title": "Status",
             "type": "string"
@@ -1965,6 +1971,21 @@
         "title": "SessionOut",
         "type": "object"
       },
+      "SlugChangeIn": {
+        "properties": {
+          "slug": {
+            "maxLength": 32,
+            "minLength": 3,
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "title": "SlugChangeIn",
+        "type": "object"
+      },
       "SlugCheckOut": {
         "properties": {
           "available": {
@@ -3069,6 +3090,73 @@
           }
         },
         "summary": "Change a role (owner)",
+        "tags": [
+          "businesses"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/slug": {
+      "post": {
+        "description": "Allowed once, until the QR kit is requested or 7 days after creation. The old address keeps redirecting forever. Afterwards: 403 `business.slug_locked` (contact support).",
+        "operationId": "post_slug_v1_businesses__business_id__slug_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Language for names",
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "description": "Language for names",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlugChangeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Change the shop address once (owner, while nothing is printed)",
         "tags": [
           "businesses"
         ]

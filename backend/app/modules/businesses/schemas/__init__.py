@@ -134,6 +134,9 @@ class BusinessOut(BaseModel):
     cover: MediaRef | None
     photos: list[MediaRef]
     my_role: Role | None = None
+    slug_change_allowed: bool = Field(
+        default=False, description="Owner only: one free address change is still available"
+    )
 
 
 class PublicBusinessOut(BaseModel):
@@ -199,3 +202,7 @@ class EntitlementsOut(BaseModel):
     plan_code: str
     capabilities: dict[str, object]
     usage: dict[str, int]
+
+
+class SlugChangeIn(BaseModel):
+    slug: str = Field(min_length=3, max_length=32)

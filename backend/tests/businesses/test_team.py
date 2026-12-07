@@ -2,7 +2,7 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from tests.conftest import auth, create_shop, sign_in
+from tests.conftest import auth, create_shop, set_plan, sign_in
 
 pytestmark = pytest.mark.db
 
@@ -128,10 +128,13 @@ async def test_decline_and_revoke_and_expiry(make_env, admin_engine: AsyncEngine
     assert r.status_code == 410 and r.json()["code"] == "invitation.expired"
 
 
-async def test_seat_limit_counts_members_and_pending_invitations(make_env) -> None:  # type: ignore[no-untyped-def]
-    env = await make_env()  # free plan: staff.members_max = 3 (owner + 2)
+async def test_seat_limit_counts_members_and_pending_invitations(
+    make_env, admin_engine: AsyncEngine
+) -> None:  # type: ignore[no-untyped-def]
+    env = await make_env()  # the eventual FREE plan: staff.members_max = 3 (owner + 2)
     owner = await sign_in(env)
     shop = await create_shop(env, owner)
+    await set_plan(admin_engine, shop["id"], "free")
     await _join(env, owner, shop)
     first_pending = (await _invite(env, owner, shop, env.new_phone(), "cashier")).json()
     r = await _invite(env, owner, shop, env.new_phone(), "cashier")

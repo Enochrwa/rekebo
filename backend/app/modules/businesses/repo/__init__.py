@@ -12,7 +12,9 @@ from app.modules.businesses.models import (
     BusinessSlug,
     Invitation,
     Membership,
+    ReservedSlugTerm,
 )
+from app.modules.businesses.reserved_slugs import Term
 
 
 async def get_business(
@@ -185,5 +187,20 @@ async def pending_for_phone(
         Invitation.phone_e164 == phone,
         Invitation.status == "pending",
         Invitation.expires_at > now,
+    )
+    return (await session.execute(stmt)).scalar_one_or_none()
+
+
+async def reserved_terms(session: AsyncSession) -> list["Term"]:
+    rows = await session.execute(select(ReservedSlugTerm.term, ReservedSlugTerm.match))
+    return [Term(t, m) for t, m in rows.all()]
+
+
+async def get_by_any_slug(session: AsyncSession, slug: str) -> Business | None:
+    """Resolve a slug that may be a RETIRED address: the permanent registry points at the owner."""
+    stmt = (
+        select(Business)
+        .join(BusinessSlug, BusinessSlug.holder_id == Business.id)
+        .where(BusinessSlug.slug == slug)
     )
     return (await session.execute(stmt)).scalar_one_or_none()

@@ -11,6 +11,8 @@ from app.modules.businesses import repo
 from app.modules.businesses.models import Business, Membership
 from app.modules.businesses.service.context import BusinessContext
 from app.modules.businesses.service.manage import (
+    admin_change_slug,
+    change_slug,
     create_business,
     replace_hours,
     slug_status,
@@ -55,7 +57,7 @@ async def member_view(
 async def public_view(
     session: AsyncSession, ctx: BusinessContext, *, slug: str, lang: str
 ) -> dict[str, Any]:
-    biz = await repo.get_by_slug(session, slug.lower())
+    biz = await repo.get_by_any_slug(session, slug.lower())  # old addresses resolve to the shop
     if biz is None or biz.status != "active":  # RLS already hides non-active; belt and braces
         raise NotFound("business.not_found")
     return await build_view(session, ctx, biz, lang=lang)
@@ -110,7 +112,9 @@ async def entitlements_view(session: AsyncSession, *, business_id: UUID) -> dict
 __all__ = [
     "BusinessContext",
     "accept_invitation",
+    "admin_change_slug",
     "change_role",
+    "change_slug",
     "create_business",
     "create_invitation",
     "decline_invitation",

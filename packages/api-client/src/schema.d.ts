@@ -281,6 +281,26 @@ export interface paths {
         patch: operations["patch_member_v1_businesses__business_id__members__user_id__patch"];
         trace?: never;
     };
+    "/v1/businesses/{business_id}/slug": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change the shop address once (owner, while nothing is printed)
+         * @description Allowed once, until the QR kit is requested or 7 days after creation. The old address keeps redirecting forever. Afterwards: 403 `business.slug_locked` (contact support).
+         */
+        post: operations["post_slug_v1_businesses__business_id__slug_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/categories": {
         parameters: {
             query?: never;
@@ -726,6 +746,12 @@ export interface components {
             public_code: string;
             /** Slug */
             slug: string;
+            /**
+             * Slug Change Allowed
+             * @description Owner only: one free address change is still available
+             * @default false
+             */
+            slug_change_allowed: boolean;
             /** Status */
             status: string;
             /** Timezone */
@@ -1296,6 +1322,11 @@ export interface components {
              * Format: date-time
              */
             last_seen_at: string;
+        };
+        /** SlugChangeIn */
+        SlugChangeIn: {
+            /** Slug */
+            slug: string;
         };
         /** SlugCheckOut */
         SlugCheckOut: {
@@ -1929,6 +1960,44 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_slug_v1_businesses__business_id__slug_post: {
+        parameters: {
+            query?: {
+                /** @description Language for names */
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SlugChangeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessOut"];
+                };
             };
             /** @description Validation Error */
             422: {

@@ -1,13 +1,16 @@
 """Read models: assemble a business with its categories, hours, area and media URLs."""
 
+from datetime import datetime
 from typing import Any
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.clock import utcnow
 from app.modules.businesses import repo
 from app.modules.businesses.models import Business
 from app.modules.businesses.service.context import BusinessContext
+from app.modules.businesses.service.manage import slug_change_allowed
 from app.modules.catalog import service as catalog
 from app.modules.geo import service as geo
 from app.modules.media import service as media
@@ -27,6 +30,7 @@ async def build_view(
     *,
     lang: str,
     my_role: str | None = None,
+    now: datetime | None = None,
 ) -> dict[str, Any]:
     photos = await repo.photos_of(session, biz.id)
     media_ids = [
@@ -76,4 +80,7 @@ async def build_view(
         "cover": _media_ref(assets, ctx, biz.cover_media_id),
         "photos": [r for p in photos if (r := _media_ref(assets, ctx, p.media_id))],
         "my_role": my_role,
+        "slug_change_allowed": bool(
+            my_role == "owner" and slug_change_allowed(biz, now or utcnow())
+        ),
     }

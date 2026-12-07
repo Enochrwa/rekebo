@@ -27,6 +27,7 @@ from app.modules.businesses.schemas import (
     MyBusinessOut,
     PublicBusinessOut,
     RoleChangeIn,
+    SlugChangeIn,
     SlugCheckOut,
 )
 
@@ -111,6 +112,37 @@ async def patch_business(
     return BusinessOut(
         **await service.member_view(session, ctx, business_id=p.business_id, role=p.role, lang=lang)
     )
+
+
+@router.post(
+    "/{business_id}/slug",
+    response_model=BusinessOut,
+    summary="Change the shop address once (owner, while nothing is printed)",
+    description=(
+        "Allowed once, until the QR kit is requested or 7 days after creation. The old address "
+        "keeps redirecting forever. Afterwards: 403 `business.slug_locked` (contact support)."
+    ),
+)
+async def post_slug(
+    body: SlugChangeIn,
+    p: Owners,
+    session: DbSession,
+    ctx: BusinessCtx,
+    ip_hash: IpHash,
+    lang: LangQ = "rw",
+) -> BusinessOut:
+    await service.change_slug(
+        session,
+        user_id=p.user_id,
+        business_id=p.business_id,
+        new_slug=body.slug,
+        now=utcnow(),
+        ip_hash=ip_hash,
+    )
+    view = await service.member_view(
+        session, ctx, business_id=p.business_id, role=p.role, lang=lang
+    )
+    return BusinessOut(**view)
 
 
 @router.put(

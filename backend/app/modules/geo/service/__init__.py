@@ -30,4 +30,18 @@ async def get_area(session: AsyncSession, area_id: UUID) -> AdminArea | None:
     return await repo.get(session, area_id)
 
 
-__all__ = ["area_name", "get_area", "list_areas"]
+async def locate_sector(session: AsyncSession, *, lat: float, lng: float) -> AdminArea | None:
+    return await repo.locate(session, lat=lat, lng=lng, level="sector")
+
+
+from app.modules.geo.service.importer import EXPECTED, Report, import_level  # noqa: E402
+
+__all__ = [
+    "EXPECTED",
+    "Report",
+    "area_name",
+    "get_area",
+    "import_level",
+    "list_areas",
+    "locate_sector",
+]

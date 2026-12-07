@@ -52,17 +52,48 @@ async def test_database_check_matches_the_python_reserved_list(
     assert RESERVED_PREFIXES == ("rekebo",)
 
 
-async def test_free_plan_capabilities_and_entitlement_helpers(app_engine: AsyncEngine) -> None:
+async def test_pilot_is_the_default_plan_and_free_is_the_eventual_tier(
+    app_engine: AsyncEngine,
+) -> None:
+    from app.modules.billing import repo as billing_repo
+
     async with AsyncSession(app_engine) as s:
-        plan = await billing.default_plan_id(s)
-        assert await billing.limit(s, plan_id=plan, capability="staff.members_max") == 3
+        pilot = await billing.default_plan_id(s)
+        free = (await billing_repo.plan_by_code(s, "free")).id  # type: ignore[union-attr]
+        assert pilot != free and await billing.plan_code(s, plan_id=pilot) == "pilot"
+        # pilot: generous on purpose (the pilot's job is to learn what shops use)
+        for cap, value in {
+            "staff.members_max": 10,
+            "shop.photos_max": 10,
+            "shop.categories_max": 10,
+            "catalog.items_max": 100,
+            "quotes.monthly_limit": 50,
+        }.items():
+            assert await billing.limit(s, plan_id=pilot, capability=cap) == value, cap
+        # free: the PRD-based eventual tier (3 quotes/month), defined but assigned to nobody yet
+        for cap, value in {
+            "staff.members_max": 3,
+            "shop.photos_max": 6,
+            "shop.categories_max": 8,
+            "catalog.items_max": 25,
+            "quotes.monthly_limit": 3,
+        }.items():
+            assert await billing.limit(s, plan_id=free, capability=cap) == value, cap
+        for plan in (pilot, free):  # ranking is not for sale before the trust system exists
+            assert await billing.can(s, plan_id=plan, capability="search.priority_boost") is False
+
+
+async def test_entitlement_helpers(app_engine: AsyncEngine) -> None:
+    from app.modules.billing import repo as billing_repo
+
+    async with AsyncSession(app_engine) as s:
+        plan = (await billing_repo.plan_by_code(s, "free")).id  # type: ignore[union-attr]
         assert (
             await billing.limit(s, plan_id=plan, capability="search.priority_boost") is None
         )  # bool is not a limit
         assert (
             await billing.limit(s, plan_id=plan, capability="unknown.cap") is None
         )  # absent = unlimited
-        assert await billing.can(s, plan_id=plan, capability="search.priority_boost") is False
         assert await billing.can(s, plan_id=plan, capability="unknown.cap") is False
         await billing.require_below(
             s, plan_id=plan, capability="staff.members_max", current=2

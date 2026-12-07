@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from geoalchemy2 import Geography, Geometry
-from sqlalchemy import CheckConstraint, ForeignKey, Index, String
+from sqlalchemy import CheckConstraint, ForeignKey, Index, String, text
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -22,6 +22,13 @@ class AdminArea(IdMixin, TimestampMixin, Base):
         CheckConstraint("level IN ('province','district','sector','cell','village')", name="level"),
         CheckConstraint("country_code ~ '^[A-Z]{2}$'", name="country_code"),
         Index("uq_admin_areas_code", "code", unique=True),
+        Index(
+            "uq_admin_areas_nisr_id",
+            "nisr_id",
+            unique=True,
+            postgresql_where=text("nisr_id IS NOT NULL"),
+        ),
+        Index("ix_admin_areas_geom", "geom", postgresql_using="gist"),
         Index("ix_admin_areas_parent", "parent_id"),
         Index("ix_admin_areas_country_level", "country_code", "level"),
     )
@@ -32,6 +39,8 @@ class AdminArea(IdMixin, TimestampMixin, Base):
         PG_UUID(as_uuid=True), ForeignKey("admin_areas.id", ondelete="RESTRICT")
     )
     code: Mapped[str] = mapped_column(String(40), nullable=False)
+    # Official identifier from the NISR boundary dataset (province 1 digit … village concatenated).
+    nisr_id: Mapped[str | None] = mapped_column(String(20))
     name_rw: Mapped[str] = mapped_column(String(120), nullable=False)
     name_en: Mapped[str] = mapped_column(String(120), nullable=False)
     name_fr: Mapped[str] = mapped_column(String(120), nullable=False)

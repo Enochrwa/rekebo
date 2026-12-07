@@ -1,7 +1,7 @@
 """Create and update businesses (S2-05)."""
 
 import secrets
-from datetime import datetime, time
+from datetime import datetime, time, timedelta
 from uuid import UUID
 
 from sqlalchemy.exc import IntegrityError
@@ -15,7 +15,7 @@ from app.modules.audit import service as audit
 from app.modules.billing import service as billing
 from app.modules.businesses import repo
 from app.modules.businesses.models import Business, BusinessHour, Membership
-from app.modules.businesses.reserved_slugs import normalise_slug, slug_problem
+from app.modules.businesses.reserved_slugs import normalise_slug, slug_problem, terms_problem
 from app.modules.businesses.schemas import BusinessCreateIn, BusinessUpdateIn, HourIn
 from app.modules.businesses.service.context import BusinessContext
 from app.modules.catalog import service as catalog
@@ -42,9 +42,14 @@ def new_public_code() -> str:
     return "".join(secrets.choice(CROCKFORD) for _ in range(12))  # 60 bits
 
 
+async def _slug_problem(session: AsyncSession, slug: str) -> str | None:
+    """Structure, hard-reserved names, then the admin-editable terms (normalised matching)."""
+    return slug_problem(slug) or terms_problem(slug, await repo.reserved_terms(session))
+
+
 async def slug_status(session: AsyncSession, raw: str) -> tuple[str, str | None]:
     slug = normalise_slug(raw)
-    problem = slug_problem(slug)
+    problem = await _slug_problem(session, slug)
     if problem:
         return slug, problem
     return slug, "slug.taken" if await repo.slug_taken(session, slug) else None
@@ -91,6 +96,29 @@ async def _validate_area(session: AsyncSession, area_id: UUID) -> None:
         raise _problems(("admin_area_id", "admin_area.invalid"))
 
 
+async def _resolve_area(
+    session: AsyncSession, area_id: UUID, lat: float | None, lng: float | None
+) -> UUID:
+    """Validate the chosen area and, when sector polygons are loaded, refine it from the GPS pin.
+
+    * pin inside a known sector of the chosen district → the shop is stored at SECTOR precision;
+    * pin inside a sector of a *different* district (or a different sector than the one picked)
+      → 422 `location.area_mismatch`: almost always a wrong district/pin, never silently stored;
+    * no polygons loaded / pin outside every polygon → keep what the owner chose."""
+    await _validate_area(session, area_id)
+    area = await geo.get_area(session, area_id)
+    assert area is not None
+    if lat is None or lng is None or area.level not in ("district", "sector"):
+        return area.id
+    sector = await geo.locate_sector(session, lat=lat, lng=lng)
+    if sector is None:
+        return area.id
+    district_id = area.id if area.level == "district" else area.parent_id
+    if sector.parent_id != district_id or (area.level == "sector" and sector.id != area.id):
+        raise _problems(("location", "location.area_mismatch"))
+    return sector.id
+
+
 async def create_business(
     session: AsyncSession,
     ctx: BusinessContext,
@@ -101,7 +129,7 @@ async def create_business(
     ip_hash: str | None,
 ) -> Business:
     slug = normalise_slug(data.slug)
-    if problem := slug_problem(slug):
+    if problem := await _slug_problem(session, slug):
         raise _problems(("slug", problem))
     if await repo.count_owned_by(session, user_id) >= ctx.settings.max_businesses_per_user:
         raise AppError("business.limit_reached", status=403, title="Too many shops for one account")
@@ -111,7 +139,12 @@ async def create_business(
     whatsapp = _phone(data.whatsapp_phone, "whatsapp_phone", country)
     if data.location:
         _check_location(data.location.lat, data.location.lng, country)
-    await _validate_area(session, data.admin_area_id)
+    area_id = await _resolve_area(
+        session,
+        data.admin_area_id,
+        data.location.lat if data.location else None,
+        data.location.lng if data.location else None,
+    )
     await catalog.require_active(session, data.category_ids)
 
     plan_id = await billing.default_plan_id(session)
@@ -148,7 +181,7 @@ async def create_business(
         description=data.description,
         lang=data.lang,
         country_code=country,
-        admin_area_id=data.admin_area_id,
+        admin_area_id=area_id,
         address_hint=data.address_hint,
         lat=data.location.lat if data.location else None,
         lng=data.location.lng if data.location else None,
@@ -226,6 +259,8 @@ async def update_business(
         else:
             _check_location(data.location.lat, data.location.lng, country)
             biz.lat, biz.lng = data.location.lat, data.location.lng
+    if "location" in sent or "admin_area_id" in sent:
+        biz.admin_area_id = await _resolve_area(session, biz.admin_area_id, biz.lat, biz.lng)
 
     plan_id = biz.plan_id
     if "category_ids" in sent and data.category_ids is not None:
@@ -303,3 +338,93 @@ async def replace_hours(
 def require_roles(role: str, *allowed: str) -> None:
     if role not in allowed:
         raise Forbidden("business.role_required")
+
+
+SLUG_CHANGE_WINDOW = timedelta(days=7)
+
+
+def slug_change_allowed(biz: Business, now: datetime) -> bool:
+    """One free change, only while nothing is printed yet: until the QR kit is first requested
+    or 7 days after creation, whichever comes first (ADR-0019)."""
+    return (
+        biz.slug_changed_at is None
+        and biz.qr_kit_requested_at is None
+        and now < biz.created_at + SLUG_CHANGE_WINDOW
+    )
+
+
+async def _claim_new_slug(session: AsyncSession, biz: Business, new_slug: str) -> None:
+    try:
+        async with session.begin_nested():
+            await repo.claim_slug(session, slug=new_slug, business_id=biz.id)
+            biz.slug = new_slug
+            await session.flush()
+    except IntegrityError as exc:
+        if "business_slugs" in str(exc.orig) or "uq_businesses_slug" in str(exc.orig):
+            raise AppError(
+                "business.slug_taken", status=409, title="That address is already taken"
+            ) from exc
+        raise
+
+
+async def change_slug(
+    session: AsyncSession,
+    *,
+    user_id: UUID,
+    business_id: UUID,
+    new_slug: str,
+    now: datetime,
+    ip_hash: str | None,
+) -> Business:
+    """Owner-initiated change inside the window. The OLD address stays claimed forever and keeps
+    redirecting to the shop, so nothing already shared or printed breaks."""
+    biz = await repo.get_business(session, business_id, lock=True)
+    if biz is None:
+        raise NotFound("business.not_found")
+    if not slug_change_allowed(biz, now):
+        raise AppError(
+            "business.slug_locked", status=403, title="The address can no longer be changed here"
+        )
+    slug = normalise_slug(new_slug)
+    if slug == biz.slug:
+        raise _problems(("slug", "slug.unchanged"))
+    if problem := await _slug_problem(session, slug):
+        raise _problems(("slug", problem))
+    old = biz.slug
+    await _claim_new_slug(session, biz, slug)
+    biz.slug_changed_at = now
+    await audit.record(
+        session,
+        action="business.slug_changed",
+        entity_type="business",
+        entity_id=biz.id,
+        actor_user_id=user_id,
+        ip_hash=ip_hash,
+        meta={"from": old, "to": slug, "by": "owner"},
+    )
+    return biz
+
+
+async def admin_change_slug(
+    session: AsyncSession, *, business_id: UUID, new_slug: str, actor_note: str, now: datetime
+) -> Business:
+    """Support/admin change outside the window (runs with the admin DB role; the old address keeps
+    redirecting). Skips eligibility but NOT the slug rules."""
+    biz = await repo.get_business(session, business_id, lock=True)
+    if biz is None:
+        raise NotFound("business.not_found")
+    slug = normalise_slug(new_slug)
+    if problem := await _slug_problem(session, slug):
+        raise _problems(("slug", problem))
+    old = biz.slug
+    await _claim_new_slug(session, biz, slug)
+    biz.slug_changed_at = now
+    await audit.record(
+        session,
+        action="business.slug_changed",
+        entity_type="business",
+        entity_id=biz.id,
+        actor_type="admin",
+        meta={"from": old, "to": slug, "by": "admin", "note": actor_note[:200]},
+    )
+    return biz

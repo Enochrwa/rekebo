@@ -244,3 +244,16 @@ async def create_shop(env: Env, tokens: dict, **over: object) -> dict:  # type: 
     r = await env.client.post("/v1/businesses", json=body, headers=auth(tokens))
     assert r.status_code == 201, r.text
     return r.json()  # type: ignore[no-any-return]
+
+
+async def set_plan(admin_engine, business_id: str, code: str) -> None:  # type: ignore[no-untyped-def]
+    """Put a shop on a named plan (ops action; the app role cannot do this)."""
+    from sqlalchemy import text
+
+    async with admin_engine.begin() as conn:
+        await conn.execute(
+            text(
+                "UPDATE businesses SET plan_id = (SELECT id FROM plans WHERE code = :c) WHERE id = :b"
+            ),
+            {"c": code, "b": business_id},
+        )

@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.geo.models import AdminArea
@@ -19,3 +19,19 @@ async def list_areas(
 
 async def get(session: AsyncSession, area_id: UUID) -> AdminArea | None:
     return await session.get(AdminArea, area_id)
+
+
+async def locate(session: AsyncSession, *, lat: float, lng: float, level: str) -> AdminArea | None:
+    """The area of `level` whose boundary polygon contains the point (None if no polygons are
+    loaded or the point is outside every polygon)."""
+    point = func.ST_SetSRID(func.ST_MakePoint(lng, lat), 4326)
+    stmt = (
+        select(AdminArea)
+        .where(
+            AdminArea.level == level,
+            AdminArea.geom.is_not(None),
+            func.ST_Contains(AdminArea.geom, point),
+        )
+        .limit(1)
+    )
+    return (await session.execute(stmt)).scalar_one_or_none()

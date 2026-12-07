@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.errors import AppError
 from app.modules.billing import repo
 
-DEFAULT_PLAN_CODE = "free"
+DEFAULT_PLAN_CODE = "pilot"
 
 
 async def default_plan_id(session: AsyncSession) -> UUID:

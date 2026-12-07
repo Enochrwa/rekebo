@@ -4,7 +4,16 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from tests.conftest import auth, create_shop, lookups, make_image, new_slug, sign_in, upload
+from tests.conftest import (
+    auth,
+    create_shop,
+    lookups,
+    make_image,
+    new_slug,
+    set_plan,
+    sign_in,
+    upload,
+)
 
 pytestmark = pytest.mark.db
 
@@ -272,7 +281,7 @@ async def test_idempotency_key_prevents_duplicate_shops(make_env) -> None:  # ty
     assert r3.status_code == 422 and r3.json()["code"] == "idempotency.key_reuse"
 
 
-async def test_limits_per_account_and_per_plan(make_env) -> None:  # type: ignore[no-untyped-def]
+async def test_limits_per_account_and_per_plan(make_env, admin_engine: AsyncEngine) -> None:  # type: ignore[no-untyped-def]
     env = await make_env(max_businesses_per_user=2)
     t = await sign_in(env)
     await create_shop(env, t)
@@ -290,25 +299,26 @@ async def test_limits_per_account_and_per_plan(make_env) -> None:  # type: ignor
     )
     assert r.status_code == 403 and r.json()["code"] == "business.limit_reached"
 
+    # Pilot plan (the default) allows 7 gallery photos; the eventual FREE plan caps at 6.
     env2 = await make_env()
     t2 = await sign_in(env2)
     photos = [
         await upload(env2, t2, purpose="shop_photo", data=make_image((64, 64), color=(i, 5, 5)))
         for i in range(7)
     ]
-    r = await env2.client.post(
-        "/v1/businesses",
-        json={
-            "name": "Photo Heavy",
-            "slug": new_slug(),
-            "admin_area_id": lk["district"]["id"],
-            "category_ids": [lk["cats"][0]["id"]],
-            "photo_media_ids": [p["id"] for p in photos],
-        },
-        headers=auth(t2),
+    ids = [p["id"] for p in photos]
+    shop = await create_shop(env2, t2, photo_media_ids=ids)
+    assert len(shop["photos"]) == 7
+    await set_plan(admin_engine, shop["id"], "free")
+    r = await env2.client.patch(
+        f"/v1/businesses/{shop['id']}", json={"photo_media_ids": ids}, headers=auth(t2)
     )
     assert r.status_code == 403 and r.json()["code"] == "entitlement.limit_reached"
-    assert r.json()["capability"] == "shop.photos_max" and r.json()["limit"] == 6
+    assert (r.json()["capability"], r.json()["limit"]) == ("shop.photos_max", 6)
+    ok = await env2.client.patch(
+        f"/v1/businesses/{shop['id']}", json={"photo_media_ids": ids[:6]}, headers=auth(t2)
+    )
+    assert ok.status_code == 200 and len(ok.json()["photos"]) == 6
 
 
 async def test_update_permissions_and_semantics(make_env) -> None:  # type: ignore[no-untyped-def]
