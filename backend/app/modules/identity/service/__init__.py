@@ -10,7 +10,14 @@ from app.modules.identity.service.consents import (
 from app.modules.identity.service.consents import apply as apply_consents
 from app.modules.identity.service.context import IdentityContext
 from app.modules.identity.service.otp import LoginResult, parse_phone, request_otp, verify_otp
-from app.modules.identity.service.profile import Profile, get_profile, update_profile
+from app.modules.identity.service.profile import (
+    Profile,
+    UserLabel,
+    get_profile,
+    labels_for,
+    update_profile,
+    user_id_by_phone,
+)
 from app.modules.identity.service.retention import purge_expired as purge_expired_identity
 from app.modules.identity.service.sessions import (
     Principal,
@@ -32,10 +39,12 @@ __all__ = [
     "Principal",
     "Profile",
     "TokenPair",
+    "UserLabel",
     "apply_consents",
     "authenticate_access_token",
     "current_purposes",
     "get_profile",
+    "labels_for",
     "list_sessions",
     "logout_by_refresh_token",
     "logout_family",
@@ -48,5 +57,6 @@ __all__ = [
     "revoke_session",
     "status_for",
     "update_profile",
+    "user_id_by_phone",
     "verify_otp",
 ]

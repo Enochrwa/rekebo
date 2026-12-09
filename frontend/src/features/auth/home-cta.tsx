@@ -10,11 +10,18 @@ export function HomeCta() {
   if (status === 'loading') return <div aria-hidden className="min-h-12" />;
   const authed = status === 'authenticated';
   return (
-    <Link
-      href={authed ? '/account' : '/login'}
-      className="inline-flex min-h-12 items-center justify-center rounded-lg bg-teal-600 px-4 font-semibold text-white hover:bg-teal-700"
-    >
-      {authed ? t('nav.account') : t('nav.signIn')}
-    </Link>
+    <div className="flex flex-col gap-3">
+      <Link
+        href={authed ? '/shop' : '/login'}
+        className="inline-flex min-h-12 items-center justify-center rounded-lg bg-teal-600 px-4 font-semibold text-white hover:bg-teal-700"
+      >
+        {authed ? t('shop.listTitle') : t('nav.signIn')}
+      </Link>
+      {authed ? (
+        <Link href="/account" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-gray-300 px-4 font-semibold">
+          {t('nav.account')}
+        </Link>
+      ) : null}
+    </div>
   );
 }

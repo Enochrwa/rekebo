@@ -142,5 +142,177 @@
   "nav": {
     "signIn": "Se connecter",
     "account": "Mon compte"
+  },
+  "wizard": {
+    "title": "Ouvrez votre boutique sur Rekebo",
+    "stepOf": "Étape {current} sur {total}",
+    "back": "Retour",
+    "next": "Continuer",
+    "publish": "Publier ma boutique",
+    "steps": {
+      "basics": "Votre boutique",
+      "where": "Où vous êtes",
+      "services": "Ce que vous faites",
+      "look": "Photos",
+      "contact": "Contact et horaires",
+      "review": "Vérification"
+    },
+    "basics": {
+      "nameLabel": "Nom de la boutique",
+      "namePlaceholder": "ex. Mugisha Réparation Téléphones",
+      "slugLabel": "Le lien de votre boutique",
+      "slugHint": "Ce lien figure sur votre autocollant QR et ne pourra jamais être modifié.",
+      "slugChecking": "Vérification…",
+      "slugAvailable": "Disponible",
+      "slugErrors": {
+        "length": "Utilisez de 3 à 32 caractères.",
+        "format": "Utilisez seulement des lettres a-z, des chiffres et des tirets simples.",
+        "numeric": "Ajoutez aussi des lettres.",
+        "reserved": "Ce nom est réservé. Essayez-en un autre.",
+        "taken": "Déjà pris. Essayez-en un autre."
+      },
+      "storyLabel": "Présentez votre boutique aux clients (facultatif)",
+      "storyPlaceholder": "Ce que vous réparez ou vendez, depuis quand vous êtes ouvert…",
+      "langLabel": "Langue de la boutique"
+    },
+    "where": {
+      "provinceLabel": "Province",
+      "districtLabel": "District",
+      "choose": "Choisir…",
+      "hintLabel": "Point de repère (facultatif)",
+      "hintPlaceholder": "ex. à côté de la station Total",
+      "locate": "Utiliser ma position",
+      "locating": "Recherche de votre position…",
+      "located": "Position enregistrée",
+      "locateDenied": "Impossible d'obtenir votre position. Vous pouvez passer cette étape.",
+      "clearLocation": "Retirer",
+      "sectorLabel": "Secteur (facultatif)",
+      "sectorHint": "Si vous enregistrez votre position, nous le remplissons pour vous."
+    },
+    "services": {
+      "intro": "Choisissez jusqu'à {max} choses que vous réparez ou vendez.",
+      "selected": "{count} sélectionné(s)",
+      "limit": "Vous pouvez en choisir jusqu'à {max}."
+    },
+    "look": {
+      "intro": "De bonnes photos attirent les clients. Les photos sont réduites avant l'envoi pour économiser vos données.",
+      "logo": "Logo",
+      "cover": "Photo de couverture",
+      "photos": "Photos de la boutique (jusqu'à {max})",
+      "add": "Ajouter une photo",
+      "replace": "Changer",
+      "remove": "Retirer",
+      "uploading": "Envoi en cours…",
+      "failed": "Échec de l'envoi. Réessayez.",
+      "rejected": "Nous ne pouvons pas utiliser ce fichier. Utilisez une photo JPEG, PNG ou WebP."
+    },
+    "contact": {
+      "phoneLabel": "Numéro de téléphone que les clients peuvent appeler",
+      "whatsappLabel": "Numéro WhatsApp",
+      "sameAsPhone": "Identique au téléphone",
+      "publicNote": "Ces numéros sont affichés sur votre page publique.",
+      "hoursTitle": "Horaires d'ouverture",
+      "preset": "Configuration rapide",
+      "presetWeek": "Lun–Sam, 08:00–18:00",
+      "presetEvery": "Tous les jours, 08:00–20:00",
+      "closed": "Fermé",
+      "opens": "Ouvre",
+      "closes": "Ferme"
+    },
+    "review": {
+      "intro": "Vérifiez tout, puis publiez. Vous pourrez modifier la plupart des détails plus tard.",
+      "edit": "Modifier"
+    },
+    "done": {
+      "title": "Votre boutique est en ligne !",
+      "subtitle": "Partagez votre lien pour que les clients vous trouvent.",
+      "copy": "Copier le lien",
+      "copied": "Copié",
+      "whatsapp": "Partager sur WhatsApp",
+      "shareText": "Découvrez {name} sur Rekebo : {url}",
+      "view": "Voir ma page",
+      "dashboard": "Aller à mes boutiques"
+    },
+    "errors": {
+      "slugTaken": "Ce lien vient d'être pris. Choisissez-en un autre.",
+      "limitReached": "Vous avez atteint le nombre maximal de boutiques pour un compte.",
+      "locationOutside": "Cette position est en dehors du Rwanda.",
+      "mediaInvalid": "Une de vos photos n'est pas prête. Envoyez-la à nouveau.",
+      "areaMismatch": "Votre position est dans un autre district que celui choisi. Vérifiez les deux."
+    }
+  },
+  "shop": {
+    "listTitle": "Mes boutiques",
+    "empty": "Vous n'avez pas encore de boutique.",
+    "create": "Ouvrir une boutique",
+    "all": "Toutes les boutiques",
+    "view": "Voir la page publique",
+    "roles": {
+      "owner": "Propriétaire",
+      "manager": "Gérant",
+      "technician": "Technicien",
+      "cashier": "Caissier"
+    },
+    "invitations": {
+      "title": "Invitations",
+      "from": "Rejoindre {name} en tant que {role}",
+      "accept": "Accepter",
+      "decline": "Refuser"
+    },
+    "share": {
+      "title": "Le lien de votre boutique"
+    },
+    "team": {
+      "title": "Équipe",
+      "invite": "Inviter quelqu'un",
+      "phone": "Numéro de téléphone",
+      "role": "Rôle",
+      "send": "Envoyer l'invitation",
+      "pending": "Invitations en attente",
+      "revoke": "Annuler",
+      "remove": "Retirer",
+      "leave": "Quitter la boutique",
+      "you": "Vous",
+      "seats": "{used} places sur {max} utilisées",
+      "limit": "Votre offre n'a plus de place libre dans l'équipe.",
+      "exists": "Cette personne est déjà invitée ou dans l'équipe.",
+      "sent": "Invitation créée. Dites à la personne de se connecter avec ce numéro.",
+      "lastOwner": "Une boutique doit avoir au moins un propriétaire."
+    },
+    "slug": {
+      "title": "Lien de la boutique",
+      "change": "Changer mon lien",
+      "changeHint": "Vous pouvez changer votre lien une seule fois, jusqu'à l'impression de votre autocollant QR ou 7 jours après l'ouverture. L'ancien lien continue de fonctionner.",
+      "new": "Nouveau lien",
+      "save": "Changer le lien",
+      "locked": "Votre lien ne peut plus être modifié ici. Contactez le support en cas d'erreur.",
+      "changed": "Lien modifié. L'ancien lien fonctionne toujours.",
+      "slugTaken": "Ce lien est déjà pris."
+    }
+  },
+  "duka": {
+    "call": "Appeler",
+    "whatsapp": "WhatsApp",
+    "directions": "Itinéraire",
+    "hours": "Horaires d'ouverture",
+    "openNow": "Ouvert",
+    "closedNow": "Fermé",
+    "closesAt": "jusqu'à {time}",
+    "opensAt": "ouvre {day} à {time}",
+    "closedAllDay": "Fermé",
+    "services": "Ce que nous faisons",
+    "about": "À propos",
+    "photos": "Photos",
+    "tier": {
+      "none": "Pas encore vérifié par Rekebo",
+      "basic": "Vérification de base",
+      "verified": "Vérifié par Rekebo",
+      "trusted": "De confiance selon Rekebo"
+    },
+    "poweredBy": "Propulsé par Rekebo",
+    "greeting": "Bonjour {name}, je vous ai trouvé sur Rekebo.",
+    "notFoundTitle": "Boutique introuvable",
+    "notFoundBody": "Ce lien ne correspond à aucune boutique. Vérifiez l'adresse et réessayez.",
+    "backHome": "Aller sur Rekebo"
   }
 }

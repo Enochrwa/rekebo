@@ -68,3 +68,7 @@ rekebo/
 6. **Integrations never import modules**; modules define the interface (`Protocol`) and the integration implements it, injected at startup.
 7. **Country and category specifics are data** (rows, JSON), not folders or branches of code.
 8. **Top-level names are frozen**: `backend`, `frontend`, `mobile`, `packages`, `infra`, `docs`.
+
+> **Exception (ADR-0018):** `frontend/src/pages/` exists for exactly one route, the public shop page
+> `pages/[slug].tsx`, which uses the Pages Router so it can ship **zero client JavaScript**. Everything
+> interactive stays in `src/app/` (App Router). Do not add other Pages Router routes.

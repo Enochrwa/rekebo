@@ -142,5 +142,177 @@
   "nav": {
     "signIn": "[rw-todo] Sign in",
     "account": "[rw-todo] My account"
+  },
+  "wizard": {
+    "title": "[rw-todo] Open your shop on Rekebo",
+    "stepOf": "[rw-todo] Step {current} of {total}",
+    "back": "[rw-todo] Back",
+    "next": "[rw-todo] Continue",
+    "publish": "[rw-todo] Publish my shop",
+    "steps": {
+      "basics": "[rw-todo] Your shop",
+      "where": "[rw-todo] Where you are",
+      "services": "[rw-todo] What you do",
+      "look": "[rw-todo] Photos",
+      "contact": "[rw-todo] Contact and hours",
+      "review": "[rw-todo] Review"
+    },
+    "basics": {
+      "nameLabel": "[rw-todo] Shop name",
+      "namePlaceholder": "[rw-todo] e.g. Mugisha Phone Repair",
+      "slugLabel": "[rw-todo] Your shop link",
+      "slugHint": "[rw-todo] This link goes on your QR sticker and can never be changed.",
+      "slugChecking": "[rw-todo] Checking…",
+      "slugAvailable": "[rw-todo] Available",
+      "slugErrors": {
+        "length": "[rw-todo] Use 3 to 32 characters.",
+        "format": "[rw-todo] Use only letters a-z, numbers and single hyphens.",
+        "numeric": "[rw-todo] Add some letters too.",
+        "reserved": "[rw-todo] This name is reserved. Try another.",
+        "taken": "[rw-todo] Already taken. Try another."
+      },
+      "storyLabel": "[rw-todo] Tell customers about your shop (optional)",
+      "storyPlaceholder": "[rw-todo] What you fix or sell, how long you have been open…",
+      "langLabel": "[rw-todo] Shop language"
+    },
+    "where": {
+      "provinceLabel": "[rw-todo] Province",
+      "districtLabel": "[rw-todo] District",
+      "choose": "[rw-todo] Choose…",
+      "hintLabel": "[rw-todo] Landmark (optional)",
+      "hintPlaceholder": "[rw-todo] e.g. next to the Total station",
+      "locate": "[rw-todo] Use my location",
+      "locating": "[rw-todo] Finding you…",
+      "located": "[rw-todo] Location saved",
+      "locateDenied": "[rw-todo] We could not get your location. You can skip this.",
+      "clearLocation": "[rw-todo] Remove",
+      "sectorLabel": "[rw-todo] Sector (optional)",
+      "sectorHint": "[rw-todo] If you save your location, we fill this in for you."
+    },
+    "services": {
+      "intro": "[rw-todo] Choose up to {max} things you repair or sell.",
+      "selected": "[rw-todo] {count} selected",
+      "limit": "[rw-todo] You can choose up to {max}."
+    },
+    "look": {
+      "intro": "[rw-todo] Good photos bring customers. Photos are shrunk before upload to save your data.",
+      "logo": "[rw-todo] Logo",
+      "cover": "[rw-todo] Cover photo",
+      "photos": "[rw-todo] Shop photos (up to {max})",
+      "add": "[rw-todo] Add photo",
+      "replace": "[rw-todo] Change",
+      "remove": "[rw-todo] Remove",
+      "uploading": "[rw-todo] Uploading…",
+      "failed": "[rw-todo] Upload failed. Try again.",
+      "rejected": "[rw-todo] We cannot use this file. Use a JPEG, PNG or WebP photo."
+    },
+    "contact": {
+      "phoneLabel": "[rw-todo] Phone number customers can call",
+      "whatsappLabel": "[rw-todo] WhatsApp number",
+      "sameAsPhone": "[rw-todo] Same as phone",
+      "publicNote": "[rw-todo] These numbers are shown on your public page.",
+      "hoursTitle": "[rw-todo] Opening hours",
+      "preset": "[rw-todo] Quick setup",
+      "presetWeek": "[rw-todo] Mon–Sat, 08:00–18:00",
+      "presetEvery": "[rw-todo] Every day, 08:00–20:00",
+      "closed": "[rw-todo] Closed",
+      "opens": "[rw-todo] Opens",
+      "closes": "[rw-todo] Closes"
+    },
+    "review": {
+      "intro": "[rw-todo] Check everything, then publish. You can change most details later.",
+      "edit": "[rw-todo] Edit"
+    },
+    "done": {
+      "title": "[rw-todo] Your shop is live!",
+      "subtitle": "[rw-todo] Share your link so customers can find you.",
+      "copy": "[rw-todo] Copy link",
+      "copied": "[rw-todo] Copied",
+      "whatsapp": "[rw-todo] Share on WhatsApp",
+      "shareText": "[rw-todo] Visit {name} on Rekebo: {url}",
+      "view": "[rw-todo] View my page",
+      "dashboard": "[rw-todo] Go to my shops"
+    },
+    "errors": {
+      "slugTaken": "[rw-todo] That link was just taken. Choose another.",
+      "limitReached": "[rw-todo] You have reached the maximum number of shops for one account.",
+      "locationOutside": "[rw-todo] That location is outside Rwanda.",
+      "mediaInvalid": "[rw-todo] One of your photos is not ready. Upload it again.",
+      "areaMismatch": "[rw-todo] Your location is in a different district than the one you chose. Check both."
+    }
+  },
+  "shop": {
+    "listTitle": "[rw-todo] My shops",
+    "empty": "[rw-todo] You do not have a shop yet.",
+    "create": "[rw-todo] Open a shop",
+    "all": "[rw-todo] All shops",
+    "view": "[rw-todo] View public page",
+    "roles": {
+      "owner": "[rw-todo] Owner",
+      "manager": "[rw-todo] Manager",
+      "technician": "[rw-todo] Technician",
+      "cashier": "[rw-todo] Cashier"
+    },
+    "invitations": {
+      "title": "[rw-todo] Invitations",
+      "from": "[rw-todo] Join {name} as {role}",
+      "accept": "[rw-todo] Accept",
+      "decline": "[rw-todo] Decline"
+    },
+    "share": {
+      "title": "[rw-todo] Your shop link"
+    },
+    "team": {
+      "title": "[rw-todo] Team",
+      "invite": "[rw-todo] Invite someone",
+      "phone": "[rw-todo] Phone number",
+      "role": "[rw-todo] Role",
+      "send": "[rw-todo] Send invitation",
+      "pending": "[rw-todo] Pending invitations",
+      "revoke": "[rw-todo] Cancel",
+      "remove": "[rw-todo] Remove",
+      "leave": "[rw-todo] Leave shop",
+      "you": "[rw-todo] You",
+      "seats": "[rw-todo] {used} of {max} team seats used",
+      "limit": "[rw-todo] Your plan has no free team seats left.",
+      "exists": "[rw-todo] This person is already invited or on the team.",
+      "sent": "[rw-todo] Invitation created. Tell them to sign in with this number.",
+      "lastOwner": "[rw-todo] A shop needs at least one owner."
+    },
+    "slug": {
+      "title": "[rw-todo] Shop link",
+      "change": "[rw-todo] Change my link",
+      "changeHint": "[rw-todo] You can change your link once, until your QR sticker is printed or 7 days after opening. The old link keeps working.",
+      "new": "[rw-todo] New link",
+      "save": "[rw-todo] Change link",
+      "locked": "[rw-todo] Your link can no longer be changed here. Contact support if it is a mistake.",
+      "changed": "[rw-todo] Link changed. The old link still works.",
+      "slugTaken": "[rw-todo] That link is taken."
+    }
+  },
+  "duka": {
+    "call": "[rw-todo] Call",
+    "whatsapp": "[rw-todo] WhatsApp",
+    "directions": "[rw-todo] Directions",
+    "hours": "[rw-todo] Opening hours",
+    "openNow": "[rw-todo] Open now",
+    "closedNow": "[rw-todo] Closed now",
+    "closesAt": "[rw-todo] until {time}",
+    "opensAt": "[rw-todo] opens {day} {time}",
+    "closedAllDay": "[rw-todo] Closed",
+    "services": "[rw-todo] What we do",
+    "about": "[rw-todo] About",
+    "photos": "[rw-todo] Photos",
+    "tier": {
+      "none": "[rw-todo] Not yet verified by Rekebo",
+      "basic": "[rw-todo] Basic verification",
+      "verified": "[rw-todo] Verified by Rekebo",
+      "trusted": "[rw-todo] Trusted by Rekebo"
+    },
+    "poweredBy": "[rw-todo] Powered by Rekebo",
+    "greeting": "[rw-todo] Hello {name}, I found you on Rekebo.",
+    "notFoundTitle": "[rw-todo] Shop not found",
+    "notFoundBody": "[rw-todo] This link does not match any shop. Check the address and try again.",
+    "backHome": "[rw-todo] Go to Rekebo"
   }
 }

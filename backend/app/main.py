@@ -10,11 +10,22 @@ from app.core.config import Settings, get_settings
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
+from app.core.scanner import MalwareScanner
 from app.core.security import Hasher, build_keyring
+from app.core.storage import ObjectStorage
 from app.db.session import dispose_engine
 from app.integrations.console import ConsoleChannel
+from app.integrations.scanner import NoopScanner
+from app.integrations.storage import build_storage
+from app.integrations.storage.local import LocalStorage, build_local_storage_router
+from app.modules.businesses.api import root as businesses_router
+from app.modules.businesses.service import BusinessContext
+from app.modules.catalog.api import router as catalog_router
+from app.modules.geo.api import router as geo_router
 from app.modules.identity.api import router as identity_router
 from app.modules.identity.service import IdentityContext
+from app.modules.media.api import router as media_router
+from app.modules.media.service import MediaContext
 
 
 @asynccontextmanager
@@ -37,7 +48,11 @@ def build_channel_registry(settings: Settings) -> ChannelRegistry:
 
 
 def create_app(
-    settings: Settings | None = None, *, channels: ChannelRegistry | None = None
+    settings: Settings | None = None,
+    *,
+    channels: ChannelRegistry | None = None,
+    storage: ObjectStorage | None = None,
+    scanner: MalwareScanner | None = None,
 ) -> FastAPI:
     settings = settings or get_settings()
     configure_logging(settings.log_level, json_output=settings.app_env != "local")
@@ -50,12 +65,17 @@ def create_app(
         lifespan=lifespan,
     )
     app.state.settings = settings
+    hasher = Hasher.from_settings(settings)
     app.state.identity = IdentityContext(
         settings=settings,
         keyring=build_keyring(settings),
-        hasher=Hasher.from_settings(settings),
+        hasher=hasher,
         channels=channels or build_channel_registry(settings),
     )
+    storage = storage or build_storage(settings, hasher)
+    media_ctx = MediaContext(settings=settings, storage=storage, scanner=scanner or NoopScanner())
+    app.state.media = media_ctx
+    app.state.business = BusinessContext(settings=settings, media=media_ctx)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_allow_origins,
@@ -80,6 +100,12 @@ def create_app(
     v1.include_router(meta.router)
     # Module routers are registered here as modules come online (one line per module).
     v1.include_router(identity_router)
+    v1.include_router(geo_router)
+    v1.include_router(catalog_router)
+    v1.include_router(media_router)
+    v1.include_router(businesses_router)
+    if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
+        v1.include_router(build_local_storage_router(storage))
     app.include_router(v1)
     return app
 

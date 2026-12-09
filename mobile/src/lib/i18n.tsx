@@ -1,14 +1,12 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { messages, type Locale, type Messages } from '@rekebo/i18n';
+import { messages, translate as sharedTranslate, type Locale, type Messages, type Values } from '@rekebo/i18n';
 import { deviceLocale } from './locale';
 
-export type Values = Record<string, string | number>;
+export type { Values };
 
-/** `translate(m, 'auth.verify.subtitle', { phone })` — dotted keys, `{name}` interpolation. */
+/** Shared implementation (packages/i18n) so web and mobile resolve strings identically. */
 export function translate(msgs: Messages, key: string, values?: Values): string {
-  const raw = key.split('.').reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], msgs);
-  if (typeof raw !== 'string') return key; // visible in dev, never crashes a screen
-  return raw.replace(/\{(\w+)\}/g, (_, name: string) => String(values?.[name] ?? `{${name}}`));
+  return sharedTranslate(msgs, key, values);
 }
 
 let currentLocale: Locale = 'rw';
