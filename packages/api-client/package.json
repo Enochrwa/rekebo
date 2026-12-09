@@ -14,6 +14,6 @@
   },
   "dependencies": { "openapi-fetch": "0.17.0" },
   "devDependencies": {
-    "@rekebo/config": "workspace:*", "eslint": "10.16.0", "openapi-typescript": "7.13.0", "@types/node": "22.20.7", "typescript": "5.9.3"
+    "@rekebo/config": "workspace:*", "eslint": "10.16.0", "openapi-typescript": "7.13.0", "@types/node": "22.20.7", "typescript": "6.0.3"
   }
 }

@@ -12,5 +12,5 @@
     "lint": "eslint ."
   },
   "dependencies": { "zod": "4.6.7" },
-  "devDependencies": { "@rekebo/config": "workspace:*", "eslint": "10.16.0", "@types/node": "22.20.7", "typescript": "5.9.3" }
+  "devDependencies": { "@rekebo/config": "workspace:*", "eslint": "10.16.0", "@types/node": "22.20.7", "typescript": "6.0.3" }
 }
