@@ -15,7 +15,7 @@ dependencies = [
   "structlog>=24.4",
   "pyjwt>=2.15.1,<3",
   "cryptography>=50.0.2,<51",
-  "phonenumbers==9.0.43",
+  "phonenumbers==9.0.45",
   "pillow==13.0.0",
   "boto3==1.44.6",
   "botocore==1.44.6",
