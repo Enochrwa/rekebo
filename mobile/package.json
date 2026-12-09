@@ -16,7 +16,7 @@
     "@rekebo/design-tokens": "workspace:*",
     "@rekebo/i18n": "workspace:*",
     "@rekebo/validators": "workspace:*",
-    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-query": "5.108.5",
     "expo": "58.1.0",
     "expo-constants": "~58.0.16",
     "expo-linking": "~58.0.17",
