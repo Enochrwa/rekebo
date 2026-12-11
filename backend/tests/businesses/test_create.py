@@ -48,7 +48,9 @@ async def test_full_creation_and_public_page(make_env, admin_engine: AsyncEngine
         photo_media_ids=[p["id"] for p in photos],
     )
     assert shop["slug"] == slug and shop["my_role"] == "owner" and shop["status"] == "active"
-    assert len(shop["public_code"]) == 12 and shop["verification_tier"] == "none"
+    assert (
+        len(shop["public_code"]) == 12 and shop["verification_tier"] == "basic"
+    )  # complete profile -> automatic Basic (S3)
     assert shop["contact_phone"] == "+250788123456" and shop["whatsapp_phone"] == "+250788123456"
     assert shop["location"] == {"lat": -1.9441, "lng": 30.0619}
     assert shop["area"]["name"] == "Gasabo" and shop["area"]["parent_name"] == "Umujyi wa Kigali"

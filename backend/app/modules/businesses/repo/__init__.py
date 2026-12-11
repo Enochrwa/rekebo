@@ -26,6 +26,16 @@ async def get_business(
     return (await session.execute(stmt)).scalar_one_or_none()
 
 
+async def get_many(session: AsyncSession, ids: list[UUID]) -> list[Business]:
+    if not ids:
+        return []
+    return list((await session.execute(select(Business).where(Business.id.in_(ids)))).scalars())
+
+
+async def all_businesses(session: AsyncSession) -> list[Business]:
+    return list((await session.execute(select(Business).order_by(Business.id))).scalars())
+
+
 async def get_by_slug(session: AsyncSession, slug: str) -> Business | None:
     return (
         await session.execute(select(Business).where(Business.slug == slug))
@@ -204,3 +214,17 @@ async def get_by_any_slug(session: AsyncSession, slug: str) -> Business | None:
         .where(BusinessSlug.slug == slug)
     )
     return (await session.execute(stmt)).scalar_one_or_none()
+
+
+async def is_agent_unclaimed(session: AsyncSession, business_id: UUID) -> bool:
+    """True while a field-onboarded shop still waits for its owner (no basic tier before that)."""
+    from app.modules.businesses.models.verification import AgentOnboarding
+
+    return (
+        await session.execute(
+            select(AgentOnboarding.id).where(
+                AgentOnboarding.business_id == business_id,
+                AgentOnboarding.status == "pending_claim",
+            )
+        )
+    ).first() is not None

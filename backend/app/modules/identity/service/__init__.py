@@ -19,6 +19,7 @@ from app.modules.identity.service.profile import (
     user_id_by_phone,
 )
 from app.modules.identity.service.retention import purge_expired as purge_expired_identity
+from app.modules.identity.service.roles import grant_role, revoke_role, role_holders, roles_of
 from app.modules.identity.service.sessions import (
     Principal,
     TokenPair,
@@ -44,6 +45,7 @@ __all__ = [
     "authenticate_access_token",
     "current_purposes",
     "get_profile",
+    "grant_role",
     "labels_for",
     "list_sessions",
     "logout_by_refresh_token",
@@ -54,7 +56,10 @@ __all__ = [
     "refresh_session",
     "request_otp",
     "revoke_other_sessions",
+    "revoke_role",
     "revoke_session",
+    "role_holders",
+    "roles_of",
     "status_for",
     "update_profile",
     "user_id_by_phone",

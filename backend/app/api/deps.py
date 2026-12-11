@@ -13,6 +13,7 @@ from app.core.config import Settings
 from app.core.errors import Forbidden, NotFound, Unauthorized
 from app.db.rls import set_rls_context
 from app.db.session import DbSession
+from app.modules.admin.permissions import allows, permissions_of
 from app.modules.businesses import service as businesses
 from app.modules.identity.service import IdentityContext, Principal, authenticate_access_token
 
@@ -73,6 +74,58 @@ def require_platform_role(*allowed: str):  # type: ignore[no-untyped-def]
         if not principal.roles.intersection(allowed):
             raise Forbidden("auth.role_required")
         return principal
+
+    return _dep
+
+
+@dataclass(frozen=True)
+class StaffPrincipal:
+    """A platform-staff caller (admin, moderator or agent) with the permissions their roles give."""
+
+    user_id: UUID
+    roles: frozenset[str]
+    permissions: frozenset[str]
+
+
+def require_permission(*needed: str):  # type: ignore[no-untyped-def]
+    """`Depends(require_permission("verification.review"))` — ANY listed permission suffices.
+
+    On success the transaction's RLS context carries the caller's platform roles, which is what
+    lets the staff policies on verification/agent tables (and cross-shop reads) apply — and only
+    for this request (ADR-0020)."""
+
+    async def _dep(principal: CurrentPrincipal, session: DbSession) -> StaffPrincipal:
+        if not any(allows(principal.roles, n) for n in needed):
+            raise Forbidden("auth.role_required")
+        await set_rls_context(
+            session, user_id=principal.user_id, platform_roles=frozenset(principal.roles)
+        )
+        return StaffPrincipal(principal.user_id, principal.roles, permissions_of(principal.roles))
+
+    return _dep
+
+
+def require_agent_of(*, allow_staff: bool = False):  # type: ignore[no-untyped-def]
+    """Route with `{business_id}`: the caller must be the field agent who onboarded this shop
+    (or, with `allow_staff`, an admin/moderator). Switches RLS to the shop so the agent can edit
+    exactly that shop and nothing else. Anyone else gets 404 — never a hint the shop exists."""
+
+    async def _dep(
+        business_id: UUID, principal: CurrentPrincipal, session: DbSession
+    ) -> BusinessPrincipal:
+        is_agent = allows(principal.roles, "agent.onboard")
+        is_staff = allow_staff and allows(principal.roles, "business.moderate")
+        if not (is_agent or is_staff):
+            raise Forbidden("auth.role_required")
+        await set_rls_context(
+            session, user_id=principal.user_id, platform_roles=frozenset(principal.roles)
+        )
+        if not is_staff and not await businesses.is_onboarding_agent(
+            session, agent_id=principal.user_id, business_id=business_id
+        ):
+            raise NotFound("business.not_found")
+        await set_rls_context(session, user_id=principal.user_id, business_id=business_id)
+        return BusinessPrincipal(principal.user_id, business_id, "agent")
 
     return _dep
 

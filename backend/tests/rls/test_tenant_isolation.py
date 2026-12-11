@@ -5,6 +5,7 @@ attack set against it as the unprivileged application role. A new tenant table w
 here fails the 'every table has rows for both tenants' check, so isolation can never be forgotten.
 """
 
+import random
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from uuid import UUID
@@ -16,6 +17,7 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 
 from tests.conftest import auth, create_shop, lookups, make_image, sign_in, upload
+from tests.s3 import category_id
 
 pytestmark = pytest.mark.db
 
@@ -44,6 +46,18 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
             photo_media_ids=[photo["id"]],
             hours=[{"weekday": 0, "opens": "08:00", "closes": "17:00"}],
         )
+        ip = await upload(env, t, purpose="item_photo", data=make_image((200, 200)))
+        made = await env.client.post(
+            f"/v1/businesses/{shop['id']}/items",
+            json={
+                "type": "service",
+                "category_id": await category_id(env, "screens"),
+                "title": "Screen repair",
+                "photo_media_ids": [ip["id"]],
+            },
+            headers=auth(t),
+        )
+        assert made.status_code == 201, made.text
         inv = await env.client.post(
             f"/v1/businesses/{shop['id']}/invitations",
             json={"phone": env.new_phone(), "role": "cashier"},
@@ -53,6 +67,45 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
         shops.append(UUID(shop["id"]))
         users.append(UUID((await env.client.get("/v1/me", headers=auth(t))).json()["id"]))
     _ = lk
+    async with admin_engine.begin() as conn:  # Sprint 3 tables: seed both tenants
+        for biz, usr in zip(shops, users, strict=True):
+            p = {
+                "b": biz,
+                "u": usr,
+                "code": "".join(random.choices("0123456789ABCDEFGHJKMNPQRSTVWXYZ", k=8)),
+                "phone": f"+2507{random.randint(10_000_000, 99_999_999)}",
+            }
+            await conn.execute(
+                text(
+                    "INSERT INTO verification_requests (id, business_id, requested_tier, status, source, "
+                    "submitted_by_user_id, evidence_media_ids, created_at, updated_at) VALUES "
+                    "(gen_random_uuid(), :b, 'verified', 'pending', 'owner', :u, '{}', now(), now())"
+                ),
+                p,
+            )
+            await conn.execute(
+                text(
+                    "INSERT INTO premises_checks (id, business_id, agent_user_id, checklist, owner_consented, "
+                    "photo_media_ids, result, created_at, updated_at) VALUES "
+                    "(gen_random_uuid(), :b, :u, '{}'::jsonb, true, '{}', 'fail', now(), now())"
+                ),
+                p,
+            )
+            await conn.execute(
+                text(
+                    "INSERT INTO agent_onboardings (id, business_id, agent_user_id, owner_phone_e164, status, "
+                    "claim_expires_at, created_at, updated_at) VALUES "
+                    "(gen_random_uuid(), :b, :u, :phone, 'pending_claim', now() + interval '1 day', now(), now())"
+                ),
+                p,
+            )
+            await conn.execute(
+                text(
+                    "INSERT INTO qr_kits (id, code, status, business_id, created_at, updated_at) VALUES "
+                    "(gen_random_uuid(), :code, 'assigned', :b, now(), now())"
+                ),
+                p,
+            )
     async with admin_engine.connect() as conn:
         tables = (
             (
@@ -90,6 +143,17 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
     return World(users[0], users[1], shops[0], shops[1], list(tables), public)
 
 
+async def _delete(s: AsyncSession, sql: str, params: dict) -> int:  # type: ignore[type-arg]
+    """Rows changed. Append-only tables (DELETE revoked from the app role) count as 0: the
+    privilege error is a stronger guarantee than an RLS-filtered no-op."""
+    try:
+        async with s.begin_nested():  # a savepoint: the privilege error must not abort the rest
+            return (await s.execute(text(sql), params)).rowcount
+    except DBAPIError as exc:
+        assert "permission denied" in str(exc)
+        return 0
+
+
 @pytest.fixture
 async def as_a(world: World, app_engine: AsyncEngine) -> AsyncIterator[AsyncSession]:
     async with AsyncSession(app_engine) as s, s.begin():
@@ -105,7 +169,15 @@ async def test_discovery_finds_the_known_tenant_tables(world: World) -> None:
         "business_categories",
         "business_photos",
     } <= set(world.tables)
-    assert world.public_read == {"business_hours", "business_categories", "business_photos"}
+    assert world.public_read == {
+        "business_hours",
+        "business_categories",
+        "business_photos",
+        "catalog_items",
+        "catalog_item_photos",
+        "search_documents",
+        "qr_kits",
+    }
 
 
 async def test_cannot_read_write_or_move_other_tenants_rows(
@@ -129,21 +201,20 @@ async def test_cannot_read_write_or_move_other_tenants_rows(
                 assert theirs >= 1  # public shop data is readable by design…
             else:
                 assert theirs == 0, f"{table}: LEAK — tenant A reads tenant B"
-            upd = await s.execute(
-                text(f"UPDATE {table} SET business_id = business_id WHERE business_id = :b"),
+            upd = await _delete(
+                s,
+                f"UPDATE {table} SET business_id = business_id WHERE business_id = :b",
                 {"b": world.b},
             )
-            dele = await s.execute(
-                text(f"DELETE FROM {table} WHERE business_id = :b"), {"b": world.b}
-            )
-            assert (upd.rowcount, dele.rowcount) == (0, 0), (
+            dele = await _delete(s, f"DELETE FROM {table} WHERE business_id = :b", {"b": world.b})
+            assert (upd, dele) == (0, 0), (
                 f"{table}: tenant A modified tenant B"
             )  # …but never writable
         # moving one of your own rows INTO another tenant must be rejected by WITH CHECK
         async with AsyncSession(app_engine) as s:
             await s.begin()
             await set_rls_context(s, user_id=world.ua, business_id=world.a)
-            with pytest.raises(DBAPIError, match="row-level security"):
+            with pytest.raises(DBAPIError, match=r"row-level security|permission denied"):
                 await s.execute(
                     text(f"UPDATE {table} SET business_id = :b WHERE business_id = :a"),
                     {"a": world.a, "b": world.b},
@@ -161,8 +232,7 @@ async def test_no_context_means_no_tenant_data(world: World, app_engine: AsyncEn
             ).scalar_one()
             if table not in world.public_read:
                 assert n == 0, f"{table}: visible without any tenant context"
-            dele = await s.execute(text(f"DELETE FROM {table}"))
-            assert dele.rowcount == 0
+            assert await _delete(s, f"DELETE FROM {table}", {}) == 0
 
 
 async def test_user_context_sees_only_own_memberships(

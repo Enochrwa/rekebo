@@ -20,3 +20,11 @@ async def category_tree(
     session: DbSession, lang: Annotated[str, Query(pattern="^(rw|en|fr)$")] = "rw"
 ) -> list[CategoryOut]:
     return [_out(n) for n in await service.tree(session, lang=lang)]
+
+
+def routers() -> list[APIRouter]:
+    """Every router of this module, in registration order (items import lazily: they need
+    the businesses facade, which itself imports catalog)."""
+    from app.modules.catalog.api import items
+
+    return [router, items.templates_router, items.router, items.public_router, items.agent_router]

@@ -81,7 +81,7 @@ containers = [
   "app.modules.identity", "app.modules.businesses", "app.modules.catalog",
   "app.modules.requests", "app.modules.quotes", "app.modules.tickets",
   "app.modules.devices", "app.modules.passport", "app.modules.notifications",
-  "app.modules.media", "app.modules.audit",
+  "app.modules.media", "app.modules.audit", "app.modules.search", "app.modules.admin",
 ]
 
 [[tool.importlinter.contracts]]
@@ -96,7 +96,7 @@ type = "forbidden"
 source_modules = [
   "app.modules.audit", "app.modules.notifications", "app.modules.businesses",
   "app.modules.catalog", "app.modules.requests", "app.modules.quotes", "app.modules.tickets",
-  "app.modules.devices", "app.modules.passport", "app.modules.media", "app.modules.admin",
+  "app.modules.devices", "app.modules.passport", "app.modules.media", "app.modules.admin", "app.modules.search",
   "app.api",
 ]
 forbidden_modules = [
@@ -111,6 +111,7 @@ source_modules = [
   "app.modules.identity", "app.modules.notifications", "app.modules.businesses",
   "app.modules.catalog", "app.modules.requests", "app.modules.quotes", "app.modules.tickets",
   "app.modules.devices", "app.modules.passport", "app.modules.media", "app.modules.admin",
+  "app.modules.search",
 ]
 forbidden_modules = ["app.modules.audit.repo", "app.modules.audit.models", "app.modules.audit.api"]
 allow_indirect_imports = true
@@ -129,6 +130,7 @@ source_modules = [
   "app.modules.passport",
   "app.modules.media",
   "app.modules.admin",
+  "app.modules.search",
   "app.modules.identity",
   "app.modules.billing",
   "app.modules.geo",
@@ -150,6 +152,7 @@ source_modules = [
   "app.modules.devices",
   "app.modules.passport",
   "app.modules.admin",
+  "app.modules.search",
   "app.modules.identity",
   "app.modules.billing",
   "app.modules.geo",
@@ -172,6 +175,7 @@ source_modules = [
   "app.modules.passport",
   "app.modules.media",
   "app.modules.admin",
+  "app.modules.search",
   "app.modules.identity",
   "app.modules.geo",
 ]
@@ -193,6 +197,7 @@ source_modules = [
   "app.modules.passport",
   "app.modules.media",
   "app.modules.admin",
+  "app.modules.search",
   "app.modules.identity",
   "app.modules.billing",
 ]
@@ -213,6 +218,7 @@ source_modules = [
   "app.modules.passport",
   "app.modules.media",
   "app.modules.admin",
+  "app.modules.search",
   "app.modules.identity",
   "app.modules.billing",
   "app.modules.geo",
@@ -228,3 +234,35 @@ forbidden_modules = ["app.modules"]
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header"]
+
+[[tool.importlinter.contracts]]
+name = "Other modules reach search only through its service facade"
+type = "forbidden"
+source_modules = [
+  "app.modules.businesses", "app.modules.catalog", "app.modules.admin", "app.modules.identity",
+  "app.modules.audit", "app.modules.media", "app.modules.billing", "app.modules.geo", "app.api",
+]
+forbidden_modules = ["app.modules.search.repo", "app.modules.search.models", "app.modules.search.api"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Search is a leaf: it imports no other module (it takes plain data, so no cycles)"
+type = "forbidden"
+source_modules = ["app.modules.search"]
+forbidden_modules = [
+  "app.modules.businesses", "app.modules.catalog", "app.modules.admin", "app.modules.identity",
+  "app.modules.audit", "app.modules.media", "app.modules.billing", "app.modules.geo",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Admin reaches other modules only through their service facades"
+type = "forbidden"
+source_modules = ["app.modules.admin"]
+forbidden_modules = [
+  "app.modules.businesses.repo", "app.modules.businesses.models", "app.modules.businesses.api",
+  "app.modules.identity.repo", "app.modules.identity.models", "app.modules.identity.api",
+  "app.modules.audit.repo", "app.modules.audit.models", "app.modules.catalog.repo",
+  "app.modules.catalog.models",
+]
+allow_indirect_imports = true
