@@ -36,9 +36,10 @@ class VariantOut(BaseModel):
 
 class MediaOut(BaseModel):
     id: UUID
-    # Responses may gain purposes over time (item_photo arrived in Sprint 3), so the value set is
-    # declared extensible: a client must tolerate values it does not know (oasdiff-friendly).
-    purpose: str = Field(json_schema_extra={"x-extensible-enum": list(get_args(Purpose))})
+    # Responses may gain purposes over time (item_photo arrived in Sprint 3): clients must
+    # tolerate values they do not know. Declared as `enum` (typed clients) and as
+    # `x-extensible-enum` (what oasdiff reads to treat additions as non-breaking).
+    purpose: Purpose = Field(json_schema_extra={"x-extensible-enum": list(get_args(Purpose))})
     status: Literal["pending", "ready", "rejected"]
     width: int | None
     height: int | None
