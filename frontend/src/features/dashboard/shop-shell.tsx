@@ -1,0 +1,65 @@
+'use client';
+
+import { unwrap } from '@rekebo/api-client';
+import { useQuery } from '@tanstack/react-query';
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useParams, usePathname } from 'next/navigation';
+import type { ReactNode } from 'react';
+import { Alert } from '@/components/ui/alert';
+import { RequireAuth } from '@/features/account/require-auth';
+import { useAuthManager } from '@/features/auth/auth-provider';
+
+export const canManageCatalogue = (role: string | null | undefined) => role === 'owner' || role === 'manager';
+
+export function useShop(id: string) {
+  const auth = useAuthManager();
+  return useQuery({
+    queryKey: ['biz', id],
+    queryFn: async () => unwrap(await auth.client.GET('/v1/businesses/{business_id}', { params: { path: { business_id: id } } })),
+    retry: false,
+  });
+}
+
+/** Dashboard frame for one shop: sign-in gate, header and section tabs (role-aware). */
+export function ShopShell({ children }: { children: ReactNode }) {
+  const id = useParams<{ id: string }>()?.id ?? '';
+  return (
+    <RequireAuth next={`/shop/${id}`}>
+      <ShopFrame id={id}>{children}</ShopFrame>
+    </RequireAuth>
+  );
+}
+
+function ShopFrame({ id, children }: { id: string; children: ReactNode }) {
+  const t = useTranslations();
+  const path = usePathname() ?? '';
+  const shop = useShop(id);
+  if (shop.isError) return <main className="mx-auto max-w-md space-y-4 p-6"><Alert kind="error">{t('duka.notFoundBody')}</Alert><Link href="/shop" className="underline">{t('shop.all')}</Link></main>;
+  if (!shop.data) return <div role="status" aria-busy="true" className="p-6 text-gray-600">…</div>;
+  const b = shop.data;
+  const manage = canManageCatalogue(b.my_role);
+  const tabs = [
+    { key: 'overview', href: `/shop/${id}`, show: true },
+    { key: 'catalogue', href: `/shop/${id}/catalogue`, show: manage },
+    { key: 'verification', href: `/shop/${id}/verification`, show: manage },
+  ].filter((x) => x.show);
+  return (
+    <div className="mx-auto max-w-2xl">
+      <header className="space-y-1 px-6 pt-6">
+        <Link href="/shop" className="text-sm text-teal-700 underline">{t('shop.all')}</Link>
+        <h1 className="text-2xl font-bold">{b.name}</h1>
+        <p className="text-sm text-gray-600">{b.my_role ? t(`shop.roles.${b.my_role}`) : null} · {t(`duka.tier.${b.verification_tier}`)}</p>
+      </header>
+      {tabs.length > 1 ? (
+        <nav aria-label={t('dashboard.sections')} className="flex gap-1 overflow-x-auto px-4 pt-3">
+          {tabs.map((x) => {
+            const active = x.key === 'overview' ? path === x.href : path.startsWith(x.href);
+            return <Link key={x.key} href={x.href} aria-current={active ? 'page' : undefined} className={`flex min-h-12 shrink-0 items-center rounded-lg px-4 text-sm font-medium ${active ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-800'}`}>{t(`dashboard.tabs.${x.key}`)}</Link>;
+          })}
+        </nav>
+      ) : null}
+      {children}
+    </div>
+  );
+}

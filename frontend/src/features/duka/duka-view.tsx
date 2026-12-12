@@ -1,5 +1,6 @@
 import { directionsUrl, telHref, whatsappChat } from '../shop/share';
 import { openStatus, weekdayName } from '../shop/hours';
+import { Catalogue, type PublicItem } from './catalogue';
 import type { PublicBusiness } from './meta';
 
 type T = (key: string, values?: Record<string, string | number>) => string;
@@ -16,7 +17,7 @@ function srcSet(v: Variants, names: string[]): string | undefined {
  * The public Duka page. Deliberately a plain server component with no client JS: it must load fast
  * on a 3G phone (budget ≤ 150 KB first load) and be fully usable if scripts never arrive.
  */
-export function DukaView({ biz, t, locale, now }: { biz: PublicBusiness; t: T; locale: string; now: Date }) {
+export function DukaView({ biz, t, locale, now, items = [], nextCursor = null }: { biz: PublicBusiness; t: T; locale: string; now: Date; items?: PublicItem[]; nextCursor?: string | null }) {
   const cover = variants(biz.cover);
   const logo = variants(biz.logo);
   const status = openStatus(biz.hours, biz.timezone, now);
@@ -82,6 +83,8 @@ export function DukaView({ biz, t, locale, now }: { biz: PublicBusiness; t: T; l
           </ul>
         </section>
       ) : null}
+
+      <Catalogue items={items} nextCursor={nextCursor} slug={biz.slug} t={t} locale={locale} now={now} />
 
       {biz.description ? (
         <section aria-labelledby="duka-about" className="px-4 pt-6">

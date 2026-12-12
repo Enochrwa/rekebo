@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
+import { ClaimsBanner } from '@/features/claims/claims';
 import { useAuthManager } from '@/features/auth/auth-provider';
 
 export function MyShops() {
@@ -34,6 +35,7 @@ export function MyShops() {
   return (
     <div className="space-y-8">
       <h1 className="text-2xl font-bold">{t('shop.listTitle')}</h1>
+      <ClaimsBanner />
       {accept.isError ? <Alert kind="error">{t(messageFor(accept.error).key)}</Alert> : null}
 
       {(invites.data ?? []).length > 0 ? (

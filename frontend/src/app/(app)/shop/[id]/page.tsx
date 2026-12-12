@@ -1,39 +1,34 @@
 'use client';
 
-import { unwrap } from '@rekebo/api-client';
-import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
-import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { RequireAuth } from '@/features/account/require-auth';
-import { useAuthManager } from '@/features/auth/auth-provider';
+import { canManageCatalogue, useShop } from '@/features/dashboard/shop-shell';
 import { shopUrl, whatsappShare } from '@/features/shop/share';
 import { SlugChange } from '@/features/shop/slug-change';
 import { Team } from '@/features/shop/team';
 import { siteUrl } from '@/lib/env';
+import { ClaimsBanner } from '@/features/claims/claims';
 
-function ShopHome({ id }: { id: string }) {
+export default function ShopPage() {
+  const id = useParams<{ id: string }>()?.id ?? '';
   const t = useTranslations();
-  const auth = useAuthManager();
   const router = useRouter();
-  const shop = useQuery({
-    queryKey: ['biz', id],
-    queryFn: async () => unwrap(await auth.client.GET('/v1/businesses/{business_id}', { params: { path: { business_id: id } } })),
-    retry: false,
-  });
-  if (shop.isError) return <main className="mx-auto max-w-md space-y-4 p-6"><Alert kind="error">{t('duka.notFoundBody')}</Alert><Link href="/shop" className="underline">{t('shop.all')}</Link></main>;
-  if (!shop.data) return <div role="status" aria-busy="true" className="p-6 text-gray-600">…</div>;
+  const shop = useShop(id);
   const b = shop.data;
+  if (!b) return null;
   const url = shopUrl(siteUrl(), b.slug);
   return (
-    <main className="mx-auto max-w-md space-y-8 p-6 pb-16">
-      <header className="space-y-1">
-        <Link href="/shop" className="text-sm text-teal-700 underline">{t('shop.all')}</Link>
-        <h1 className="text-2xl font-bold">{b.name}</h1>
-        <p className="text-sm text-gray-600">{b.my_role ? t(`shop.roles.${b.my_role}`) : null}</p>
-      </header>
+    <main className="space-y-8 p-6 pb-16">
+      <ClaimsBanner />
+      {canManageCatalogue(b.my_role) ? (
+        <section aria-labelledby="quick-h" className="grid grid-cols-2 gap-2">
+          <h2 id="quick-h" className="sr-only">{t('dashboard.quick')}</h2>
+          <Link href={`/shop/${id}/catalogue`} className="flex min-h-14 items-center justify-center rounded-lg bg-teal-600 px-2 text-center font-semibold text-white">{t('dashboard.tabs.catalogue')}</Link>
+          <Link href={`/shop/${id}/verification`} className="flex min-h-14 items-center justify-center rounded-lg border border-gray-300 px-2 text-center font-semibold">{t('dashboard.tabs.verification')}</Link>
+        </section>
+      ) : null}
       <section aria-labelledby="share-h" className="space-y-3">
         <h2 id="share-h" className="text-lg font-semibold">{t('shop.share.title')}</h2>
         <p className="break-all rounded-lg bg-gray-50 p-3 font-mono">{url}</p>
@@ -44,14 +39,5 @@ function ShopHome({ id }: { id: string }) {
       {b.slug_change_allowed ? <SlugChange businessId={id} current={b.slug} /> : null}
       {b.my_role ? <Team businessId={id} myRole={b.my_role} onLeft={() => router.replace('/shop')} /> : null}
     </main>
-  );
-}
-
-export default function ShopPage() {
-  const id = useParams<{ id: string }>()?.id ?? '';
-  return (
-    <RequireAuth next={`/shop/${id}`}>
-      <ShopHome id={id} />
-    </RequireAuth>
   );
 }

@@ -141,7 +141,13 @@
   },
   "nav": {
     "signIn": "Sign in",
-    "account": "My account"
+    "account": "My account",
+    "main": "Main menu",
+    "find": "Find a shop",
+    "shops": "My shops",
+    "claims": "Shops for me",
+    "agent": "Field agent",
+    "admin": "Admin"
   },
   "wizard": {
     "title": "Open your shop on Rekebo",
@@ -313,6 +319,524 @@
     "greeting": "Hello {name}, I found you on Rekebo.",
     "notFoundTitle": "Shop not found",
     "notFoundBody": "This link does not match any shop. Check the address and try again.",
-    "backHome": "Go to Rekebo"
+    "backHome": "Go to Rekebo",
+    "catalogue": {
+      "title": "What we sell and fix",
+      "askPrice": "Ask for the price",
+      "inStock": "In stock",
+      "outOfStock": "Out of stock",
+      "more": "Show more",
+      "grade": {
+        "new": "New",
+        "like_new": "Like new",
+        "good": "Good",
+        "fair": "Fair",
+        "for_parts": "For parts"
+      }
+    },
+    "qrUnknownTitle": "QR code not recognised",
+    "qrUnknownBody": "This sticker is not linked to a shop yet. You can search for shops instead."
+  },
+  "freshness": {
+    "fresh": "Price confirmed {when}",
+    "ok": "Price confirmed {when}",
+    "stale": "Price last confirmed {when} — ask before you go",
+    "short": {
+      "fresh": "Recently confirmed",
+      "ok": "Confirmed",
+      "stale": "May be outdated"
+    }
+  },
+  "photos": {
+    "add": "Add photos",
+    "take": "Take a photo",
+    "uploading": "Uploading…",
+    "removeN": "Remove photo {n}",
+    "rejected": "That photo could not be used. Try another one.",
+    "failed": "Upload failed. Check your connection and try again."
+  },
+  "find": {
+    "title": "Find a repair shop",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Phone screen, laptop battery, shop name…",
+    "search": "Search",
+    "filters": "Filters",
+    "district": "District",
+    "anyDistrict": "All districts",
+    "category": "Category",
+    "anyCategory": "All categories",
+    "minTier": "Minimum verification",
+    "tiers": {
+      "none": "Any shop",
+      "basic": "Basic or higher",
+      "verified": "Verified or higher",
+      "trusted": "Trusted only"
+    },
+    "sort": "Sort by",
+    "sorts": {
+      "relevance": "Best match",
+      "distance": "Nearest first (needs your location)"
+    },
+    "near": {
+      "title": "Shops near me",
+      "explain": "If you allow it, your phone shares its position once so we can sort shops by distance. We do not store it or show it to shops.",
+      "button": "Use my location",
+      "asking": "Waiting for your phone…",
+      "on": "Showing shops near you",
+      "off": "Turn off",
+      "denied": "Location is blocked, so we cannot sort by distance. You can still search by district, or allow location in your browser settings.",
+      "unavailable": "We could not find your position. Search by district instead."
+    },
+    "count": "{count} shops shown",
+    "map": {
+      "show": "Show map",
+      "hide": "Hide map",
+      "loading": "Loading map…",
+      "label": "Map of shops"
+    },
+    "loading": "Searching…",
+    "error": "We could not load shops. Check your connection and try again.",
+    "empty": {
+      "title": "No shops found",
+      "body": "Try fewer words, another district, or lower the verification filter.",
+      "clear": "Clear search"
+    },
+    "loadMore": "Load more",
+    "card": {
+      "approx": "approx.",
+      "distance": {
+        "m": "{value} m away",
+        "km": "{value} km away"
+      },
+      "matched": "Matching items",
+      "askPrice": "Ask for price"
+    }
+  },
+  "dashboard": {
+    "sections": "Shop sections",
+    "tabs": {
+      "overview": "Overview",
+      "catalogue": "Catalogue",
+      "verification": "Verification"
+    },
+    "quick": "Shortcuts",
+    "ownersOnly": "Only owners and managers can use this section."
+  },
+  "catalogue": {
+    "add": "Add a listing",
+    "back": "← Catalogue",
+    "confirmAll": "All prices are still correct",
+    "confirmedAll": "Thank you — all prices are marked as confirmed today.",
+    "search": "Search my listings",
+    "filterStatus": "Filter by status",
+    "filterType": "Filter by type",
+    "allStatuses": "All statuses",
+    "allTypes": "All types",
+    "status": {
+      "active": "Live",
+      "draft": "Draft",
+      "hidden": "Hidden",
+      "archived": "Archived"
+    },
+    "types": {
+      "service": "Service",
+      "product": "Product",
+      "part": "Spare part",
+      "device": "Device"
+    },
+    "empty": "No listings yet. Add your first one — it takes a minute.",
+    "noPrice": "No price shown",
+    "stillCorrect": "Still correct",
+    "stock": "Stock",
+    "saveStock": "Save",
+    "edit": "Edit",
+    "archive": "Archive",
+    "archiveConfirm": "Archive this listing? Customers will no longer see it.",
+    "modes": {
+      "template": "From a template",
+      "custom": "Write my own"
+    },
+    "template": {
+      "pick": "What are you listing?",
+      "pickHint": "Pick the closest match. You only answer two or three questions.",
+      "change": "Choose another template",
+      "choose": "Choose…",
+      "titlePreview": "Customers will see",
+      "create": "Publish listing"
+    },
+    "type": "Type",
+    "category": "Category",
+    "titleLabel": "Title",
+    "titleShort": "Write at least 3 characters.",
+    "description": "Description (optional)",
+    "priceMin": "Price from (RWF)",
+    "priceMax": "Price up to (RWF)",
+    "priceInvalid": "Prices must be whole numbers in RWF.",
+    "priceOrder": "The first price cannot be higher than the second.",
+    "grade": "Condition",
+    "gradeNone": "Not stated",
+    "stockInvalid": "Enter a whole number.",
+    "attributes": "Details (brand, model…)",
+    "attrKey": "Name",
+    "attrValue": "Value",
+    "addAttr": "Add a detail",
+    "photos": "Photos",
+    "publishNow": "Show this listing to customers now",
+    "create": "Save listing",
+    "save": "Save changes",
+    "saved": "Saved.",
+    "managePhotos": "Photos",
+    "savePhotos": "Save photos"
+  },
+  "claims": {
+    "title": "Shops set up for you",
+    "intro": "A Rekebo field agent created a shop page using your phone number. Check that it is really yours before accepting.",
+    "empty": "Nothing is waiting for you.",
+    "explain": "{name} was set up for you by a field agent.",
+    "expires": "Answer by {date}",
+    "accept": "Yes, this is my shop",
+    "decline": "No, this is not my shop",
+    "banner": "Waiting for your answer: {count}",
+    "review": "Review now"
+  },
+  "verification": {
+    "currentTier": "Your current badge",
+    "since": "Since {date}",
+    "honest": "Badges are awarded by a real person at Rekebo after checking your documents and your shop. They cannot be bought, and paying never speeds up or changes a decision.",
+    "openRequest": "Your request",
+    "evidenceCount": "{count} files",
+    "status": {
+      "pending": "Waiting for review",
+      "needs_info": "More information needed",
+      "approved": "Approved",
+      "rejected": "Not approved",
+      "withdrawn": "Withdrawn"
+    },
+    "reviewerAsks": "The reviewer asks",
+    "needsInfoBody": "The reviewer needs more photos or documents.",
+    "moreEvidence": "More photos or documents",
+    "sendEvidence": "Send to reviewer",
+    "waiting": "A person will review your files. You will see the result here.",
+    "withdraw": "Withdraw my request",
+    "requestTitle": "Ask for the Verified badge",
+    "requestBody": "Send at least {min} clear photos: for example your ID and a photo of your shop front with its sign.",
+    "evidence": "Evidence photos",
+    "evidenceHint": "Only Rekebo reviewers can see these. They are never shown on your public page.",
+    "note": "Note for the reviewer (optional)",
+    "submit": "Send request",
+    "history": "History",
+    "pastRequests": "Earlier requests",
+    "by": {
+      "owner": "Owner",
+      "admin": "Rekebo admin",
+      "moderator": "Rekebo reviewer",
+      "agent": "Field agent",
+      "system": "System"
+    }
+  },
+  "admin": {
+    "title": "Admin",
+    "forbidden": "You do not have access to this area.",
+    "nav": {
+      "home": "Overview",
+      "queue": "Verification queue",
+      "shops": "Shops",
+      "audit": "Audit log",
+      "roles": "Roles",
+      "kits": "QR kits"
+    },
+    "stats": {
+      "shops": "Shops",
+      "queue": "Awaiting review",
+      "qa": "QA spot-checks",
+      "items": "Live listings",
+      "kitsAvailable": "QR kits available",
+      "kitsAssigned": "QR kits assigned",
+      "byTier": "Shops by badge"
+    },
+    "queue": {
+      "tabs": {
+        "open": "Requests",
+        "qa": "QA pending"
+      },
+      "status": "Status",
+      "allOpen": "Open requests",
+      "qaHint": "Agent-granted badges waiting for an admin spot-check.",
+      "empty": "Nothing here.",
+      "back": "← Queue",
+      "source": {
+        "owner": "Owner request",
+        "agent": "Agent visit",
+        "admin": "Admin"
+      }
+    },
+    "detail": {
+      "evidence": "Evidence",
+      "signedUrlNote": "Images are private links that expire. Do not share them.",
+      "noEvidence": "No evidence files.",
+      "evidenceN": "Evidence {n}",
+      "premises": "Premises check",
+      "noPremises": "No agent visit recorded.",
+      "distance": "{m} m from the pin",
+      "photos": "{count} photos",
+      "consented": "owner consented",
+      "qaTitle": "QA spot-check",
+      "qaBody": "An agent granted this badge. Confirm it, or overturn it if the evidence does not hold up.",
+      "qaConfirm": "Confirm badge",
+      "qaOverturn": "Overturn"
+    },
+    "decision": {
+      "title": "Decision",
+      "approve": "Approve",
+      "reject": "Reject",
+      "needs_info": "Ask for more",
+      "identityChecked": "I checked the owner's identity documents myself.",
+      "premisesChecked": "I checked that the premises exist and match (visit report or photos).",
+      "reason": "Reason",
+      "note": "Note to the owner",
+      "submit": "Send decision",
+      "done": "Decision recorded.",
+      "closed": "This request is closed: {status}.",
+      "reasons": {
+        "id_unreadable": "ID unreadable",
+        "id_mismatch": "ID does not match",
+        "premises_not_shown": "Premises not shown",
+        "duplicate": "Duplicate shop",
+        "incomplete": "Incomplete evidence",
+        "other": "Other (explain in the note)"
+      }
+    },
+    "tools": {
+      "title": "Shop tools",
+      "tier": "Change badge directly",
+      "newTier": "New badge",
+      "reason": "Reason code",
+      "reasonHint": "3–40 letters, digits or underscores, e.g. fraud_report. Saved in the audit log.",
+      "changeTier": "Change badge",
+      "moderation": "Moderation",
+      "status": "Shop status",
+      "statuses": {
+        "active": "Active",
+        "suspended": "Suspended",
+        "closed": "Closed"
+      },
+      "changeStatus": "Change status",
+      "done": "Done. The change is in the audit log.",
+      "shopId": "Shop ID",
+      "shopIdHint": "Copy it from a queue request or an audit entry.",
+      "open": "Open tools"
+    },
+    "audit": {
+      "action": "Action starts with",
+      "actionHint": "e.g. verification.",
+      "entityType": "Entity type",
+      "entityId": "Entity ID",
+      "actor": "Actor user ID",
+      "badId": "Not a valid ID",
+      "apply": "Apply filters",
+      "empty": "No entries match."
+    },
+    "roles": {
+      "grant": "Give a role",
+      "phone": "Phone number",
+      "role": "Role",
+      "hint": "The person must have signed in to Rekebo once.",
+      "grantBtn": "Give role",
+      "granted": "Role granted.",
+      "alreadyHad": "They already had this role.",
+      "holders": "Who has a role",
+      "revoke": "Revoke",
+      "revokeConfirm": "Revoke this role?",
+      "names": {
+        "admin": "Admin",
+        "moderator": "Moderator",
+        "agent": "Field agent"
+      }
+    },
+    "kits": {
+      "mint": "Create a batch of QR kits",
+      "count": "How many (1–200)",
+      "countHint": "Enter a number from 1 to 200.",
+      "batch": "Batch label (optional)",
+      "mintBtn": "Create kits",
+      "minted": "{count} kits created.",
+      "filter": "Show",
+      "all": "All kits",
+      "status": {
+        "available": "Available",
+        "assigned": "Assigned",
+        "void": "Void"
+      },
+      "void": "Void",
+      "voidConfirm": "Void kit {code}? It can no longer be used."
+    }
+  },
+  "agent": {
+    "title": "Field agent",
+    "forbidden": "This area is for Rekebo field agents.",
+    "back": "← My shops",
+    "empty": "You have not onboarded any shop yet.",
+    "claim": {
+      "pending_claim": "Waiting for owner",
+      "claimed": "Owner accepted",
+      "declined": "Owner declined",
+      "expired": "Claim expired",
+      "expires": "Owner must answer by {date}"
+    },
+    "onboard": {
+      "cta": "Onboard a new shop",
+      "title": "Onboard a shop",
+      "intro": "Create the shop page for an owner. They will confirm it with their phone number.",
+      "name": "Shop name",
+      "slug": "Shop link",
+      "slugHint": "Letters, digits and dashes. It cannot be changed freely later.",
+      "categories": "What the shop does",
+      "ownerPhone": "Owner's phone number",
+      "ownerPhoneHint": "The owner proves it is theirs with a code sent by SMS or WhatsApp.",
+      "submit": "Create shop",
+      "errors": {
+        "name": "Enter the shop name.",
+        "slug": "The link needs at least 3 characters.",
+        "district": "Choose the district.",
+        "categories": "Pick at least one service."
+      }
+    },
+    "gps": {
+      "capture": "Capture my GPS position",
+      "recapture": "Capture GPS again",
+      "captured": "Position saved: {lat}, {lng}",
+      "accuracy": "accuracy about {m} m",
+      "failed": "Could not get your position. Allow location for this site and stand outside or near a window."
+    },
+    "premises": {
+      "title": "Premises visit",
+      "checklist": "What you saw",
+      "consent": "The owner agreed to this visit and to the photos.",
+      "consentHint": "Required for a pass.",
+      "photos": "Visit photos",
+      "photosHint": "At least {min} photos: shop front, inside, and the sign.",
+      "result": "Result",
+      "notes": "Notes (optional)",
+      "submit": "Save visit",
+      "verified": "Visit saved. The shop is now Verified (an admin will spot-check it).",
+      "recorded": "Visit saved with result: {result}."
+    },
+    "checklist": {
+      "signage_visible": "Shop sign is visible",
+      "address_matches": "Address matches the listing",
+      "equipment_present": "Repair equipment is present",
+      "owner_present": "Owner is present",
+      "open_for_business": "Shop is open for business"
+    },
+    "result": {
+      "pass": "Pass",
+      "fail": "Fail",
+      "follow_up": "Follow up"
+    },
+    "kit": {
+      "title": "QR kit",
+      "code": "Code on the sticker",
+      "hint": "8 characters, letters and digits.",
+      "assign": "Assign kit to this shop",
+      "done": "Kit {code} is now linked to this shop."
+    },
+    "listing": {
+      "title": "Listings",
+      "add": "Add a listing from a template"
+    }
+  },
+  "problems": {
+    "forbidden": "You are not allowed to do that.",
+    "limits": {
+      "generic": "Your plan limit has been reached ({limit}). Contact Rekebo to raise it.",
+      "catalog_items_max": "Your plan allows {limit} listings and you have reached it. Archive an old listing or contact Rekebo.",
+      "shop_photos_max": "Your plan allows {limit} shop photos and you have reached it.",
+      "shop_categories_max": "Your plan allows {limit} service categories and you have reached it.",
+      "staff_members_max": "Your plan allows {limit} team members and you have reached it."
+    },
+    "auth": {
+      "role_required": "You are not allowed to do that."
+    },
+    "business": {
+      "role_required": "Only the shop owner or a manager can do that.",
+      "not_found": "Shop not found."
+    },
+    "item": {
+      "not_found": "That listing no longer exists.",
+      "attributes_invalid": "Some details are not valid. Shorten or remove them.",
+      "grade_not_for_service": "Services do not have a condition grade.",
+      "stock_not_for_service": "Services do not have stock."
+    },
+    "template": {
+      "not_found": "That template is no longer available.",
+      "title_too_short": "Answer a few more questions so the title makes sense."
+    },
+    "field": {
+      "required": "This is required.",
+      "invalid_option": "Pick one of the choices.",
+      "too_long": "This is too long.",
+      "unknown": "Unexpected field."
+    },
+    "verification": {
+      "already_verified": "This shop is already verified.",
+      "attestation_required": "Tick both boxes to confirm you checked identity and premises.",
+      "evidence_required": "Add at least 2 photos or documents.",
+      "not_open": "This request is no longer open.",
+      "not_waiting": "This request is not waiting for more information.",
+      "note_required": "Write a note explaining what is needed.",
+      "profile_incomplete": "Complete your shop page (area, services, contact) before asking for a badge.",
+      "reason_required": "Choose a reason.",
+      "request_open": "You already have a request being reviewed.",
+      "self_review": "You cannot review your own shop.",
+      "trusted_admin_only": "Only an admin can grant the Trusted badge.",
+      "trusted_too_early": "The shop must be Verified for longer before it can be Trusted.",
+      "no_change": "The shop already has that badge.",
+      "not_found": "Request not found.",
+      "bad_decision": "That decision is not allowed here."
+    },
+    "premises": {
+      "too_far": "You are too far from the shop's pinned location. Visit in person, or ask the owner to correct the pin.",
+      "photos_missing": "Add at least 3 photos of the visit.",
+      "consent_missing": "The owner's consent is required.",
+      "checklist_failed": "Every checklist item must be ticked for a pass.",
+      "no_pin": "Capture your GPS position first (and the shop needs a pin).",
+      "checklist_incomplete": "The checklist is incomplete."
+    },
+    "qr_kit": {
+      "in_use": "That kit is already linked to a shop.",
+      "not_available": "That kit cannot be used.",
+      "not_found": "No kit has that code. Check the sticker.",
+      "voided": "That kit was cancelled."
+    },
+    "claim": {
+      "expired": "This offer has expired. Ask the agent to onboard the shop again.",
+      "not_found": "This offer is no longer available."
+    },
+    "role": {
+      "unknown": "Unknown role."
+    },
+    "roles": {
+      "self_demotion": "You cannot remove your own admin role."
+    },
+    "agent": {
+      "daily_limit": "You reached today's onboarding limit. Try again tomorrow."
+    },
+    "search": {
+      "distance_needs_point": "Turn on 'Use my location' to sort by distance.",
+      "lat_lng_together": "Location is incomplete.",
+      "radius_needs_point": "A radius needs your location."
+    },
+    "phone": {
+      "invalid": "That phone number is not valid."
+    },
+    "media": {
+      "too_large": "That photo is too large.",
+      "too_many_pending": "Too many uploads at once. Wait a moment.",
+      "invalid_image": "That file is not a usable photo.",
+      "unsupported_type": "Use a JPEG, PNG or WebP photo.",
+      "malware": "That file was refused for safety.",
+      "too_many_pixels": "That photo is too large. Take a smaller one.",
+      "wrong_purpose": "That photo cannot be used here."
+    }
   }
 }

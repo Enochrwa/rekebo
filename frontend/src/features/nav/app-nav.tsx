@@ -1,0 +1,46 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useClaims } from '@/features/claims/claims';
+import { useAuthState } from '@/features/auth/auth-provider';
+import { can, isAgent } from '@/lib/permissions';
+
+export interface NavEntry { href: string; label: string; badge?: number }
+
+/** Role-aware entries (pure, so it can be tested): everyone gets Find; the rest follow the session. */
+export function navEntries(roles: readonly string[] | null, authed: boolean, claimCount: number): { key: string; href: string; badge?: number }[] {
+  const entries: { key: string; href: string; badge?: number }[] = [{ key: 'find', href: '/find' }];
+  if (!authed) return [...entries, { key: 'signIn', href: '/login' }];
+  entries.push({ key: 'shops', href: '/shop' });
+  if (claimCount > 0) entries.push({ key: 'claims', href: '/me/claims', badge: claimCount });
+  if (isAgent(roles)) entries.push({ key: 'agent', href: '/agent' });
+  if (can(roles, 'stats.read') || can(roles, 'verification.review')) entries.push({ key: 'admin', href: '/admin' });
+  entries.push({ key: 'account', href: '/account' });
+  return entries;
+}
+
+export function AppNav() {
+  const t = useTranslations();
+  const { status, user } = useAuthState();
+  const path = usePathname() ?? '';
+  const claims = useClaims();
+  const entries = navEntries(user?.roles ?? null, status === 'authenticated', claims.data?.length ?? 0);
+  return (
+    <header className="border-b border-gray-200 bg-white">
+      <nav aria-label={t('nav.main')} className="mx-auto flex max-w-4xl items-center gap-1 overflow-x-auto px-2">
+        <Link href="/" className="shrink-0 px-2 py-3 font-bold text-teal-600">{t('app.name')}</Link>
+        {entries.map((e) => {
+          const active = path === e.href || path.startsWith(`${e.href}/`);
+          return (
+            <Link key={e.key} href={e.href} aria-current={active ? 'page' : undefined} className={`flex min-h-12 shrink-0 items-center gap-1 rounded-lg px-3 text-sm font-medium ${active ? 'bg-teal-50 text-teal-900' : 'text-gray-700 hover:bg-gray-50'}`}>
+              {t(`nav.${e.key}`)}
+              {e.badge ? <span className="rounded-full bg-gold-500 px-1.5 text-xs font-bold text-gray-900">{e.badge}</span> : null}
+            </Link>
+          );
+        })}
+      </nav>
+    </header>
+  );
+}
