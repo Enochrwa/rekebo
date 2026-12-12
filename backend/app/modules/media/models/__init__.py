@@ -18,7 +18,13 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base, IdMixin, TimestampMixin
 
-PURPOSES = ("shop_logo", "shop_cover", "shop_photo", "request_photo", "evidence")
+PURPOSES = (
+    "shop_logo",
+    "shop_cover",
+    "shop_photo",
+    "request_photo",
+    "evidence",
+)
 STATUSES = ("pending", "ready", "rejected")
 
 

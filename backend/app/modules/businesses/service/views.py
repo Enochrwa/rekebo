@@ -84,3 +84,33 @@ async def build_view(
             my_role == "owner" and slug_change_allowed(biz, now or utcnow())
         ),
     }
+
+
+async def public_summaries(
+    session: AsyncSession, ctx: BusinessContext, ids: list[UUID], *, lang: str
+) -> dict[UUID, dict[str, Any]]:
+    """Compact cards for search results: only ACTIVE shops, in a stable shape."""
+    rows = {b.id: b for b in await repo.get_many(session, ids) if b.status == "active"}
+    assets = await media.public_assets(
+        session, [b.logo_media_id for b in rows.values() if b.logo_media_id]
+    )
+    out: dict[UUID, dict[str, Any]] = {}
+    for bid, biz in rows.items():
+        cats = await catalog.get_categories(session, (await repo.category_ids_of(session, bid))[:3])
+        area = await geo.get_area(session, biz.admin_area_id)
+        out[bid] = {
+            "id": biz.id,
+            "slug": biz.slug,
+            "name": biz.name,
+            "verification_tier": biz.verification_tier,
+            "area_name": geo.area_name(area, lang) if area else None,
+            "address_hint": biz.address_hint,
+            "categories": [catalog.category_name(c, lang) for c in cats],
+            "logo": _media_ref(assets, ctx, biz.logo_media_id),
+            "location": {"lat": biz.lat, "lng": biz.lng}
+            if biz.lat is not None and biz.lng is not None
+            else None,
+            "contact_phone": biz.contact_phone,
+            "whatsapp_phone": biz.whatsapp_phone,
+        }
+    return out

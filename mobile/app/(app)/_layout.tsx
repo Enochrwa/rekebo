@@ -5,8 +5,16 @@ export default function AppLayout() {
   const { t } = useI18n();
   return (
     <Stack>
-      <Stack.Screen name="index" options={{ headerShown: false }} />
-      <Stack.Screen name="account" options={{ title: t('account.title') }} />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="s/[slug]" options={{ title: t('mobile.detail.title') }} />
+      <Stack.Screen name="qr" options={{ title: t('mobile.qr.title') }} />
+      <Stack.Screen name="biz/[id]/index" options={{ title: t('mobile.catalogue.title') }} />
+      <Stack.Screen name="biz/[id]/item" options={{ title: t('mobile.item.screen') }} />
+      <Stack.Screen name="biz/[id]/template" options={{ title: t('mobile.template.title') }} />
+      <Stack.Screen name="biz/[id]/verification" options={{ title: t('mobile.verification.title') }} />
+      <Stack.Screen name="agent/onboard" options={{ title: t('mobile.agent.onboard') }} />
+      <Stack.Screen name="agent/[id]/index" options={{ title: t('mobile.agent.shopTitle') }} />
+      <Stack.Screen name="agent/[id]/template" options={{ title: t('mobile.template.title') }} />
     </Stack>
   );
 }

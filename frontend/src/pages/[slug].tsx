@@ -3,6 +3,7 @@ import { messages, resolveLocale, translate } from '@rekebo/i18n';
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
+import type { PublicItem } from '@/features/duka/catalogue';
 import { DukaView } from '@/features/duka/duka-view';
 import { buildJsonLd, buildMetadata, headTags, jsonLdString, type PublicBusiness } from '@/features/duka/meta';
 import { apiBaseUrl, siteUrl } from '@/lib/env';
@@ -22,9 +23,11 @@ interface Props {
   siteUrl: string;
   nowIso: string;
   biz: PublicBusiness | null;
+  items: PublicItem[];
+  nextCursor: string | null;
 }
 
-export const getServerSideProps: GetServerSideProps<Props> = async ({ params, req, res }) => {
+export const getServerSideProps: GetServerSideProps<Props> = async ({ params, query, req, res }) => {
   const locale = resolveLocale(req.headers.cookie, req.headers['accept-language']);
   const slug = String(params?.slug ?? '').toLowerCase();
   const client = createApiClient({
@@ -32,7 +35,14 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, re
     clientId: 'web-ssr/0.1.0',
     fetch: ((r: Request) => fetch(r, { signal: AbortSignal.timeout(5000) })) as typeof fetch,
   });
-  const result = await client.GET('/v1/public/businesses/{slug}', { params: { path: { slug }, query: { lang: locale as 'rw' } } });
+  const cursor = typeof query['cursor'] === 'string' ? query['cursor'] : undefined;
+  const [result, itemsResult] = await Promise.all([
+    client.GET('/v1/public/businesses/{slug}', { params: { path: { slug }, query: { lang: locale as 'rw' } } }),
+    // The catalogue is an extra: if it fails the shop page still renders without it.
+    client.GET('/v1/public/businesses/{slug}/items', { params: { path: { slug }, query: { lang: locale as 'rw', limit: 12, ...(cursor ? { cursor } : {}) } } }).catch(() => null),
+  ]);
+  const items = itemsResult?.data?.items ?? [];
+  const nextCursor = itemsResult?.data?.next_cursor ?? null;
 
   // Language is chosen by cookie/Accept-Language, never by URL, so the cache must vary on both.
   res.setHeader('Vary', 'Cookie, Accept-Language');
@@ -40,7 +50,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, re
     res.statusCode = 404;
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30');
     res.setHeader('X-Robots-Tag', 'noindex');
-    return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: null } };
+    return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: null, items: [], nextCursor: null } };
   }
   if (!result.data) throw new Error(`public business fetch failed: ${result.response.status}`);
   // A retired address (the owner used their one free change): send visitors, QR scans and search
@@ -49,10 +59,10 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, re
     return { redirect: { destination: `/${result.data.slug}`, permanent: true } };
   }
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
-  return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: result.data } };
+  return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: result.data, items, nextCursor } };
 };
 
-export default function DukaPage({ locale, siteUrl: origin, nowIso, biz }: Props) {
+export default function DukaPage({ locale, siteUrl: origin, nowIso, biz, items, nextCursor }: Props) {
   const m = messages[locale as keyof typeof messages] ?? messages.rw;
   const t = (key: string, values?: Record<string, string | number>) => translate(m, key, values);
 
@@ -87,7 +97,7 @@ export default function DukaPage({ locale, siteUrl: origin, nowIso, biz }: Props
         })}
       </Head>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(buildJsonLd(biz, origin)) }} />
-      <DukaView biz={biz} t={t} locale={locale} now={new Date(nowIso)} />
+      <DukaView biz={biz} t={t} locale={locale} now={new Date(nowIso)} items={items} nextCursor={nextCursor} />
     </>
   );
 }

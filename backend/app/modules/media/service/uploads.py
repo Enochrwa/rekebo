@@ -253,6 +253,25 @@ async def public_assets(session: AsyncSession, ids: list[UUID]) -> dict[UUID, Me
     }
 
 
+async def private_assets(
+    session: AsyncSession, ctx: MediaContext, ids: list[UUID], *, expires_in: int = 600
+) -> list[dict[str, object]]:
+    """READY assets of any bucket with short-lived signed URLs — for staff reviewing evidence
+    (callers must already have checked that the viewer may see them)."""
+    out: list[dict[str, object]] = []
+    for a in await repo.get_many(session, ids):
+        if a.status != "ready":
+            continue
+        out.append(
+            {
+                "id": a.id,
+                "purpose": a.purpose,
+                "variants": await signed_variants(ctx, a, expires_in=expires_in),
+            }
+        )
+    return out
+
+
 async def purge_expired(session: AsyncSession, ctx: MediaContext, *, now: datetime) -> int:
     """Pending uploads that were never completed + rejected rows, 24 h after expiry."""
     stale = await repo.expired(session, cutoff=now - timedelta(hours=24))

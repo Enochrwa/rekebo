@@ -1,0 +1,47 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import type { ReactNode } from 'react';
+import { Alert } from '@/components/ui/alert';
+import { RequireAuth } from '@/features/account/require-auth';
+import { useAuthState } from '@/features/auth/auth-provider';
+import { can, isStaff, type Permission } from '@/lib/permissions';
+
+const SECTIONS: { key: string; href: string; perm: Permission }[] = [
+  { key: 'home', href: '/admin', perm: 'stats.read' },
+  { key: 'queue', href: '/admin/queue', perm: 'verification.review' },
+  { key: 'shops', href: '/admin/shops', perm: 'business.moderate' },
+  { key: 'audit', href: '/admin/audit', perm: 'audit.read' },
+  { key: 'roles', href: '/admin/roles', perm: 'roles.manage' },
+  { key: 'kits', href: '/admin/kits', perm: 'qr_kits.manage' },
+];
+
+/** Platform roles come from GET /v1/me (`roles`). The UI only hides what the API would refuse (403). */
+export function AdminShell({ children }: { children: ReactNode }) {
+  return (
+    <RequireAuth next="/admin">
+      <AdminFrame>{children}</AdminFrame>
+    </RequireAuth>
+  );
+}
+
+function AdminFrame({ children }: { children: ReactNode }) {
+  const t = useTranslations();
+  const { user } = useAuthState();
+  const path = usePathname() ?? '';
+  if (!isStaff(user?.roles)) return <main className="mx-auto max-w-md p-6"><Alert kind="error">{t('admin.forbidden')}</Alert></main>;
+  const items = SECTIONS.filter((s) => can(user?.roles, s.perm));
+  return (
+    <div className="mx-auto max-w-4xl">
+      <nav aria-label={t('admin.title')} className="flex gap-1 overflow-x-auto px-4 pt-3">
+        {items.map((s) => {
+          const active = s.href === '/admin' ? path === s.href : path.startsWith(s.href);
+          return <Link key={s.key} href={s.href} aria-current={active ? 'page' : undefined} className={`flex min-h-12 shrink-0 items-center rounded-lg px-4 text-sm font-medium ${active ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-800'}`}>{t(`admin.nav.${s.key}`)}</Link>;
+        })}
+      </nav>
+      {children}
+    </div>
+  );
+}

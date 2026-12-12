@@ -250,3 +250,14 @@ class ReservedSlugTerm(IdMixin, TimestampMixin, Base):
     match: Mapped[str] = mapped_column(String(10), nullable=False)
     category: Mapped[str] = mapped_column(String(16), nullable=False)
     note: Mapped[str | None] = mapped_column(Text)
+
+
+from app.modules.businesses.models.verification import (  # noqa: E402
+    AgentOnboarding,
+    PremisesCheck,
+    QrKit,
+    VerificationEvent,
+    VerificationRequest,
+)
+
+__all_s3__ = (AgentOnboarding, PremisesCheck, QrKit, VerificationEvent, VerificationRequest)

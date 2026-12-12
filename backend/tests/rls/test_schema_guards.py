@@ -28,6 +28,8 @@ TENANCY_EXEMPT: dict[str, str] = {
     "media_assets": "owned by the uploading user; access checked in the service; C0 variants are public by design",
     "business_slugs": "global permanent registry of claimed shop addresses",
     "reserved_slug_terms": "global admin-managed policy data; read-only for the app role",
+    "listing_templates": "global catalogue of 'photo to listing' templates; read-only for the app role",
+    "search_synonyms": "global rw/en/fr synonym groups for search; read-only for the app role",
 }
 # Tenant roots: the tenant IS the row (`id`), so they have no business_id column but must still
 # have forced RLS and policies.

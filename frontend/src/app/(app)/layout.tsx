@@ -1,5 +1,6 @@
 import { NextIntlClientProvider } from 'next-intl';
 import type { ReactNode } from 'react';
+import { AppNav } from '@/features/nav/app-nav';
 import { Providers } from './providers';
 
 /**
@@ -10,7 +11,10 @@ import { Providers } from './providers';
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <NextIntlClientProvider>
-      <Providers>{children}</Providers>
+      <Providers>
+        <AppNav />
+        {children}
+      </Providers>
     </NextIntlClientProvider>
   );
 }

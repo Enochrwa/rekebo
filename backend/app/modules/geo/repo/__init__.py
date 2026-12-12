@@ -1,5 +1,6 @@
 from uuid import UUID
 
+from geoalchemy2 import Geometry
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -35,3 +36,15 @@ async def locate(session: AsyncSession, *, lat: float, lng: float, level: str) -
         .limit(1)
     )
     return (await session.execute(stmt)).scalar_one_or_none()
+
+
+async def centroid(session: AsyncSession, area_id: UUID) -> tuple[float, float] | None:
+    row = (
+        await session.execute(
+            select(
+                func.ST_Y(func.cast(AdminArea.centroid, Geometry())),
+                func.ST_X(func.cast(AdminArea.centroid, Geometry())),
+            ).where(AdminArea.id == area_id, AdminArea.centroid.is_not(None))
+        )
+    ).first()
+    return (float(row[0]), float(row[1])) if row else None

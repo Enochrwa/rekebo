@@ -1,0 +1,55 @@
+import { ApiError, messageFor, type MessageRef } from '@rekebo/api-client';
+
+/** Problem codes that have friendly copy under `problems.<code>` (dots are nesting). */
+export const KNOWN_PROBLEMS: ReadonlySet<string> = new Set([
+  'auth.role_required', 'business.role_required', 'business.not_found',
+  'item.not_found', 'item.attributes_invalid', 'item.grade_not_for_service', 'item.stock_not_for_service',
+  'template.not_found', 'template.title_too_short',
+  'field.required', 'field.invalid_option', 'field.too_long', 'field.unknown',
+  'verification.already_verified', 'verification.attestation_required', 'verification.evidence_required',
+  'verification.not_open', 'verification.not_waiting', 'verification.note_required', 'verification.profile_incomplete',
+  'verification.reason_required', 'verification.request_open', 'verification.self_review', 'verification.trusted_admin_only',
+  'verification.trusted_too_early', 'verification.no_change', 'verification.not_found', 'verification.bad_decision',
+  'premises.too_far', 'premises.photos_missing', 'premises.consent_missing', 'premises.checklist_failed',
+  'premises.no_pin', 'premises.checklist_incomplete',
+  'qr_kit.in_use', 'qr_kit.not_available', 'qr_kit.not_found', 'qr_kit.voided',
+  'claim.expired', 'claim.not_found', 'role.unknown', 'roles.self_demotion', 'agent.daily_limit',
+  'search.distance_needs_point', 'search.lat_lng_together', 'search.radius_needs_point',
+  'phone.invalid', 'media.too_large', 'media.too_many_pending', 'media.invalid_image', 'media.unsupported_type',
+  'media.malware', 'media.too_many_pixels', 'media.wrong_purpose',
+]);
+
+const LIMIT_CAPS = new Set(['catalog.items_max', 'shop.photos_max', 'shop.categories_max', 'staff.members_max']);
+
+/** Plan-limit problems name the capability and the ceiling: "Your plan allows 25 listings". */
+export function limitRef(body: Record<string, unknown>): MessageRef {
+  const cap = String(body['capability'] ?? '');
+  return {
+    key: LIMIT_CAPS.has(cap) ? `problems.limits.${cap.replace('.', '_')}` : 'problems.limits.generic',
+    values: { limit: Number(body['limit'] ?? 0) },
+  };
+}
+
+/** Friendly copy for any API failure. The server `detail` is never shown. */
+export function problemRef(error: unknown): MessageRef {
+  if (error instanceof ApiError) {
+    if (error.code === 'entitlement.limit_reached') return limitRef(error.body);
+    if (KNOWN_PROBLEMS.has(error.code)) return { key: `problems.${error.code}` };
+    if (error.code === 'validation.failed') {
+      const known = error.fieldErrors.find((e) => KNOWN_PROBLEMS.has(e.code));
+      if (known) return { key: `problems.${known.code}` };
+    }
+    if (error.status === 403) return { key: 'problems.forbidden' };
+  }
+  return messageFor(error);
+}
+
+/** Every distinct known per-field problem (the agent form lists all failed premises rules). */
+export function fieldProblemRefs(error: unknown): MessageRef[] {
+  if (!(error instanceof ApiError)) return [];
+  const codes = [...new Set(error.fieldErrors.map((e) => e.code).filter((c) => KNOWN_PROBLEMS.has(c)))];
+  return codes.map((c) => ({ key: `problems.${c}` }));
+}
+
+export const fieldCode = (error: unknown, field: string): string | null =>
+  error instanceof ApiError ? (error.fieldErrors.find((e) => e.field === field)?.code ?? null) : null;

@@ -34,12 +34,35 @@ async def locate_sector(session: AsyncSession, *, lat: float, lng: float) -> Adm
     return await repo.locate(session, lat=lat, lng=lng, level="sector")
 
 
+async def district_id_of(session: AsyncSession, area_id: UUID) -> UUID | None:
+    """The district an area belongs to (itself if it is one); search filters by district."""
+    area = await repo.get(session, area_id)
+    if area is None:
+        return None
+    if area.level == "district":
+        return area.id
+    cur = area
+    while cur.parent_id and cur.level != "district":
+        parent = await repo.get(session, cur.parent_id)
+        if parent is None:
+            return None
+        cur = parent
+    return cur.id if cur.level == "district" else None
+
+
+async def area_point(session: AsyncSession, area_id: UUID) -> tuple[float, float] | None:
+    """(lat, lng) of an area's centroid when one is loaded (NISR import), else None."""
+    return await repo.centroid(session, area_id)
+
+
 from app.modules.geo.service.importer import EXPECTED, Report, import_level  # noqa: E402
 
 __all__ = [
     "EXPECTED",
     "Report",
     "area_name",
+    "area_point",
+    "district_id_of",
     "get_area",
     "import_level",
     "list_areas",

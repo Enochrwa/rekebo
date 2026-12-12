@@ -86,6 +86,8 @@ Exit: a stranger creates a shop on a mid-range Android browser in <10 min and sh
 
 ### Sprint 3 — Catalogue, search, admin, agent (Jan 18–29) ~22 pts — **M1 Internal alpha**
 
+> **Status 2026-12-12:** S3-01…S3-07 delivered on `feat/S3-catalogue-search-admin-agent` (backend, web and mobile) — see [`sprint-3-report.md`](sprint-3-report.md).
+
 - S3-01 — Catalogue items API; template-based "photo to listing" (no AI) (3)
 - S3-02 — Search (pg_trgm + unaccent + synonyms), PostGIS nearest, district filter (4)
 - S3-03 — Find page (list default, filters, lazy MapLibre) (3)

@@ -79,6 +79,11 @@ class Settings(BaseSettings):
     media_pending_ttl_seconds: int = 60 * 60
     media_max_pending_per_user: int = 20
     max_businesses_per_user: int = 5
+    # Verification & field agents (S3)
+    trusted_min_verified_days: int = 30
+    agent_daily_onboard_limit: int = 15
+    agent_visit_max_distance_m: int = 150
+    agent_claim_ttl_days: int = 90
 
     # Number of trusted reverse proxies in front of the API (Caddy = 1). 0 ⇒ ignore
     # X-Forwarded-For entirely.

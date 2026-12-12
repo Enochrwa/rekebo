@@ -17,6 +17,7 @@ from app.modules.businesses import repo
 from app.modules.businesses.models import Business, BusinessHour, Membership
 from app.modules.businesses.reserved_slugs import normalise_slug, slug_problem, terms_problem
 from app.modules.businesses.schemas import BusinessCreateIn, BusinessUpdateIn, HourIn
+from app.modules.businesses.service import indexing, verification
 from app.modules.businesses.service.context import BusinessContext
 from app.modules.catalog import service as catalog
 from app.modules.geo import service as geo
@@ -127,11 +128,17 @@ async def create_business(
     data: BusinessCreateIn,
     now: datetime,
     ip_hash: str | None,
+    as_agent: bool = False,
 ) -> Business:
+    """`as_agent=True`: a field agent creates the shop for an owner who has not signed up yet —
+    no owner membership is created (the claim flow adds it) and the per-user shop cap is skipped."""
     slug = normalise_slug(data.slug)
     if problem := await _slug_problem(session, slug):
         raise _problems(("slug", problem))
-    if await repo.count_owned_by(session, user_id) >= ctx.settings.max_businesses_per_user:
+    if (
+        not as_agent
+        and await repo.count_owned_by(session, user_id) >= ctx.settings.max_businesses_per_user
+    ):
         raise AppError("business.limit_reached", status=403, title="Too many shops for one account")
 
     country = ctx.settings.default_country_code
@@ -206,11 +213,15 @@ async def create_business(
 
     # From here on we act *as the new business*: RLS now allows writing its child rows.
     await set_rls_context(session, user_id=user_id, business_id=biz.id)
-    session.add(Membership(business_id=biz.id, user_id=user_id, role="owner"))
+    if not as_agent:
+        session.add(Membership(business_id=biz.id, user_id=user_id, role="owner"))
     await session.flush()
     await repo.replace_categories(session, biz.id, data.category_ids)
     await repo.replace_hours(session, biz.id, _hours(biz.id, data.hours))
     await repo.replace_photos(session, biz.id, data.photo_media_ids)
+    await indexing.reindex(session, biz)
+    if not as_agent:
+        await verification.maybe_award_basic(session, biz)
     await audit.record(
         session,
         action="business.created",
@@ -237,6 +248,7 @@ async def update_business(
         raise NotFound("business.not_found")
     sent = data.model_fields_set
     country = biz.country_code
+    old_name = biz.name
 
     if "name" in sent and data.name is not None:
         biz.name = data.name.strip()
@@ -310,6 +322,11 @@ async def update_business(
         await repo.replace_photos(session, biz.id, data.photo_media_ids)
 
     await session.flush()
+    await indexing.reindex(session, biz)
+    if not await repo.is_agent_unclaimed(session, biz.id):
+        await verification.maybe_award_basic(session, biz)
+    if biz.name != old_name:  # item search text includes the shop name
+        await catalog.reindex_business_items(session, business_id=biz.id, shop_name=biz.name)
     await audit.record(
         session,
         action="business.updated",

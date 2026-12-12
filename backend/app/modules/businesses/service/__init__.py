@@ -9,6 +9,7 @@ from app.core.errors import NotFound
 from app.modules.billing import service as billing
 from app.modules.businesses import repo
 from app.modules.businesses.models import Business, Membership
+from app.modules.businesses.service import field, indexing, verification
 from app.modules.businesses.service.context import BusinessContext
 from app.modules.businesses.service.manage import (
     admin_change_slug,
@@ -29,7 +30,7 @@ from app.modules.businesses.service.team import (
     remove_member,
     revoke_invitation,
 )
-from app.modules.businesses.service.views import build_view
+from app.modules.businesses.service.views import build_view, public_summaries
 from app.modules.media import service as media
 
 
@@ -44,6 +45,23 @@ async def get_business(session: AsyncSession, business_id: UUID) -> Business:
     if biz is None:
         raise NotFound("business.not_found")
     return biz
+
+
+async def resolve_public(session: AsyncSession, slug: str) -> Business:
+    """An ACTIVE shop by its current or an old address (RLS hides the rest)."""
+    biz = await repo.get_by_any_slug(session, slug.lower())
+    if biz is None or biz.status != "active":
+        raise NotFound("business.not_found")
+    return biz
+
+
+async def is_onboarding_agent(session: AsyncSession, *, agent_id: UUID, business_id: UUID) -> bool:
+    """Whether this user onboarded the shop on an owner's behalf (field-agent mode, S3-06)."""
+    from app.modules.businesses.repo import verification as vrepo
+
+    return (
+        await vrepo.onboarding_for(session, business_id=business_id, agent_id=agent_id) is not None
+    )
 
 
 async def member_view(
@@ -119,17 +137,23 @@ __all__ = [
     "create_invitation",
     "decline_invitation",
     "entitlements_view",
+    "field",
     "get_business",
     "get_membership",
+    "indexing",
+    "is_onboarding_agent",
     "list_invitations",
     "list_members",
     "member_view",
     "my_businesses",
     "my_invitations",
+    "public_summaries",
     "public_view",
     "remove_member",
     "replace_hours",
+    "resolve_public",
     "revoke_invitation",
     "slug_status",
     "update_business",
+    "verification",
 ]

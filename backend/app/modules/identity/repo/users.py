@@ -78,3 +78,31 @@ async def labels_for(
 async def user_id_by_phone(session: AsyncSession, e164: str) -> UUID | None:
     found = await find_by_identifier(session, kind="phone", value=e164)
     return found[0].id if found else None
+
+
+async def grant_role(session: AsyncSession, *, user_id: UUID, role: str) -> bool:
+    """Returns False when the user already had the role."""
+    exists = await session.execute(
+        select(PlatformRole.id).where(PlatformRole.user_id == user_id, PlatformRole.role == role)
+    )
+    if exists.first():
+        return False
+    session.add(PlatformRole(user_id=user_id, role=role))
+    await session.flush()
+    return True
+
+
+async def revoke_role(session: AsyncSession, *, user_id: UUID, role: str) -> bool:
+    from sqlalchemy import delete
+
+    done = await session.execute(
+        delete(PlatformRole).where(PlatformRole.user_id == user_id, PlatformRole.role == role)
+    )
+    return bool(done.rowcount)  # type: ignore[attr-defined]
+
+
+async def role_holders(session: AsyncSession, *, role: str | None) -> list[tuple[UUID, str]]:
+    stmt = select(PlatformRole.user_id, PlatformRole.role).order_by(PlatformRole.created_at)
+    if role:
+        stmt = stmt.where(PlatformRole.role == role)
+    return [(u, r) for u, r in (await session.execute(stmt)).all()]

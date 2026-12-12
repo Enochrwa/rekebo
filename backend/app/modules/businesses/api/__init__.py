@@ -331,3 +331,8 @@ root = APIRouter()
 root.include_router(router)
 root.include_router(public_router)
 root.include_router(me_router)
+
+from app.modules.businesses.api import verification as _verification  # noqa: E402
+
+for _r in _verification.routers:
+    root.include_router(_r)
