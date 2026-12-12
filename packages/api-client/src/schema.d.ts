@@ -2151,11 +2151,8 @@ export interface components {
              * Format: uuid
              */
             id: string;
-            /**
-             * Purpose
-             * @enum {string}
-             */
-            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "item_photo" | "request_photo" | "evidence";
+            /** Purpose */
+            purpose: string;
             /** Reject Reason */
             reject_reason?: string | null;
             /**

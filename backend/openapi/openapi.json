@@ -2529,16 +2529,16 @@
             "type": "string"
           },
           "purpose": {
-            "enum": [
+            "title": "Purpose",
+            "type": "string",
+            "x-extensible-enum": [
               "shop_logo",
               "shop_cover",
               "shop_photo",
               "item_photo",
               "request_photo",
               "evidence"
-            ],
-            "title": "Purpose",
-            "type": "string"
+            ]
           },
           "reject_reason": {
             "anyOf": [

@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Literal, get_args
 from uuid import UUID
 
 from pydantic import BaseModel, Field
@@ -36,7 +36,9 @@ class VariantOut(BaseModel):
 
 class MediaOut(BaseModel):
     id: UUID
-    purpose: Purpose
+    # Responses may gain purposes over time (item_photo arrived in Sprint 3), so the value set is
+    # declared extensible: a client must tolerate values it does not know (oasdiff-friendly).
+    purpose: str = Field(json_schema_extra={"x-extensible-enum": list(get_args(Purpose))})
     status: Literal["pending", "ready", "rejected"]
     width: int | None
     height: int | None

@@ -64,7 +64,11 @@ def test_jwt_rejects_expired_tampered_foreign_and_alg_confusion() -> None:
     good = _issue(k)
     head, payload, sig = good.split(".")
     with pytest.raises(TokenError):
-        k.verify_access_token(f"{head}.{payload}.{sig[:-2]}AA")
+        # flip a character in the middle: the final base64 char carries padding bits, so altering
+        # only the tail is sometimes a no-op (this made the test flaky ~1 run in 100)
+        k.verify_access_token(
+            f"{head}.{payload}.{sig[:10]}{'A' if sig[10] != 'A' else 'B'}{sig[11:]}"
+        )
     with pytest.raises(TokenError):  # signed by a different key under the same kid
         k.verify_access_token(_issue(_keyring()))
     with pytest.raises(TokenError):  # alg=none / HS256 confusion
