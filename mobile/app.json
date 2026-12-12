@@ -13,13 +13,50 @@
         {
           "action": "VIEW",
           "autoVerify": true,
-          "data": [{ "scheme": "https", "host": "rekebo.com", "pathPrefix": "/p" }],
-          "category": ["BROWSABLE", "DEFAULT"]
+          "data": [
+            {
+              "scheme": "https",
+              "host": "rekebo.com",
+              "pathPrefix": "/p"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
       ]
     },
-    "ios": { "bundleIdentifier": "com.rekebo.app", "supportsTablet": false },
-    "plugins": ["expo-router", "expo-secure-store", "expo-localization"],
-    "experiments": { "typedRoutes": true }
+    "ios": {
+      "bundleIdentifier": "com.rekebo.app",
+      "supportsTablet": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-localization",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Rekebo uses your location to find shops near you and to record shop visits."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Rekebo uses the camera to photograph items and shop evidence.",
+          "photosPermission": "Rekebo lets you choose item photos from your gallery."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Rekebo uses the camera to scan shop QR codes."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
   }
 }

@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { ScrollView } from 'react-native';
 import { useAuthManager } from '@/auth/auth-provider';
+import { ClaimsCard } from '@/features/claims/ClaimsCard';
 import { ConsentsSection } from '@/account/ConsentsSection';
 import { ProfileSection } from '@/account/ProfileSection';
 import { SessionsSection } from '@/account/SessionsSection';
@@ -14,6 +15,7 @@ export default function Account() {
   const router = useRouter();
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 24, gap: 28, paddingBottom: 64 }} keyboardShouldPersistTaps="handled">
+      <ClaimsCard />
       <ProfileSection />
       <ConsentsSection />
       <SessionsSection />
