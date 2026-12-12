@@ -1187,7 +1187,6 @@
               "shop_logo",
               "shop_cover",
               "shop_photo",
-              "item_photo",
               "request_photo",
               "evidence"
             ],
@@ -2533,20 +2532,11 @@
               "shop_logo",
               "shop_cover",
               "shop_photo",
-              "item_photo",
               "request_photo",
               "evidence"
             ],
             "title": "Purpose",
-            "type": "string",
-            "x-extensible-enum": [
-              "shop_logo",
-              "shop_cover",
-              "shop_photo",
-              "item_photo",
-              "request_photo",
-              "evidence"
-            ]
+            "type": "string"
           },
           "reject_reason": {
             "anyOf": [

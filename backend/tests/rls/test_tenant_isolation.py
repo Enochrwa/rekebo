@@ -46,7 +46,7 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
             photo_media_ids=[photo["id"]],
             hours=[{"weekday": 0, "opens": "08:00", "closes": "17:00"}],
         )
-        ip = await upload(env, t, purpose="item_photo", data=make_image((200, 200)))
+        ip = await upload(env, t, purpose="shop_photo", data=make_image((200, 200)))
         made = await env.client.post(
             f"/v1/businesses/{shop['id']}/items",
             json={

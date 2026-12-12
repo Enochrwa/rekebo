@@ -708,16 +708,12 @@ def downgrade() -> None:
     op.drop_index("ix_search_synonyms_terms", table_name="search_synonyms", postgresql_using="gin")
     op.drop_table("search_synonyms")
     # ### end Alembic commands ###
-    _downgrade_media()
     _drop_functions()
 
 
 # ---------------------------------------------------------------------------------------------
 # Hand-written part: constraints autogenerate cannot see, RLS, grants, seed data.
 # ---------------------------------------------------------------------------------------------
-OLD_PURPOSES = "'shop_logo','shop_cover','shop_photo','request_photo','evidence'"
-NEW_PURPOSES = "'shop_logo','shop_cover','shop_photo','item_photo','request_photo','evidence'"
-
 NEW_TENANT_TABLES = (
     "catalog_items",
     "catalog_item_photos",
@@ -734,13 +730,6 @@ CLAIMANT = (
     "AND ui.kind = 'phone' AND ui.verified_at IS NOT NULL "
     "AND ui.value_normalised = agent_onboardings.owner_phone_e164)"
 )
-
-
-def _purposes(values: str) -> None:
-    op.drop_constraint(op.f("ck_media_assets_purpose"), "media_assets", type_="check")
-    op.create_check_constraint(
-        op.f("ck_media_assets_purpose"), "media_assets", f"purpose IN ({values})"
-    )
 
 
 def _functions() -> None:
@@ -1163,7 +1152,6 @@ def _seed() -> None:
 
 
 def _manual_upgrade() -> None:
-    _purposes(NEW_PURPOSES)
     _functions()
     _rls()
     _grants()
@@ -1178,11 +1166,6 @@ def _downgrade_policies() -> None:
         "SELECT 1 FROM memberships m WHERE m.business_id = businesses.id "
         "AND m.user_id = app_user_id()))"
     )
-
-
-def _downgrade_media() -> None:
-    op.execute("DELETE FROM media_assets WHERE purpose = 'item_photo'")
-    _purposes(OLD_PURPOSES)
 
 
 def _drop_functions() -> None:

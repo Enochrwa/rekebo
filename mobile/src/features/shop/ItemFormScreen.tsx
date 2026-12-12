@@ -134,7 +134,7 @@ function ItemForm({ businessId, itemId, initial }: { businessId: string; itemId?
         <Chip label={t('mobile.status.active')} selected={status === 'active'} onPress={() => setStatus('active')} />
         <Chip label={t('mobile.status.draft')} selected={status === 'draft'} onPress={() => setStatus('draft')} />
       </View>
-      {!itemId ? <PhotoStrip photos={photos} onChange={setPhotos} purpose="item_photo" max={5} label={t('mobile.item.photos')} /> : null}
+      {!itemId ? <PhotoStrip photos={photos} onChange={setPhotos} purpose="shop_photo" max={5} label={t('mobile.item.photos')} /> : null}
       {failure ? <ErrorBanner error={failure} /> : null}
       <Button title={t('mobile.item.save')} loading={saving} onPress={() => void save()} testID="item-save" />
     </ScrollView>

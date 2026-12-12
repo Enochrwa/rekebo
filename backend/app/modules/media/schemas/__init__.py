@@ -1,11 +1,9 @@
-from typing import Literal, get_args
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-Purpose = Literal[
-    "shop_logo", "shop_cover", "shop_photo", "item_photo", "request_photo", "evidence"
-]
+Purpose = Literal["shop_logo", "shop_cover", "shop_photo", "request_photo", "evidence"]
 ContentType = Literal["image/jpeg", "image/png", "image/webp"]
 
 
@@ -36,10 +34,7 @@ class VariantOut(BaseModel):
 
 class MediaOut(BaseModel):
     id: UUID
-    # Responses may gain purposes over time (item_photo arrived in Sprint 3): clients must
-    # tolerate values they do not know. Declared as `enum` (typed clients) and as
-    # `x-extensible-enum` (what oasdiff reads to treat additions as non-breaking).
-    purpose: Purpose = Field(json_schema_extra={"x-extensible-enum": list(get_args(Purpose))})
+    purpose: Purpose
     status: Literal["pending", "ready", "rejected"]
     width: int | None
     height: int | None

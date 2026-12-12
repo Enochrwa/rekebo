@@ -80,7 +80,7 @@ export function ItemForm({ initial, withPhotos, submitLabel, onSubmit, pending, 
         ))}
         {d.attributes.length < 6 ? <Button type="button" variant="secondary" onClick={() => set({ attributes: [...d.attributes, { key: '', value: '' }] })}>{t('catalogue.addAttr')}</Button> : null}
       </fieldset>
-      {withPhotos ? <MultiPhoto auth={auth} purpose="item_photo" value={photos} onChange={setPhotos} max={MAX_ITEM_PHOTOS} label={t('catalogue.photos')} /> : null}
+      {withPhotos ? <MultiPhoto auth={auth} purpose="shop_photo" value={photos} onChange={setPhotos} max={MAX_ITEM_PHOTOS} label={t('catalogue.photos')} /> : null}
       <label className="flex min-h-12 items-center gap-3 text-base">
         <input type="checkbox" className="size-5 accent-teal-600" checked={d.status === 'active'} onChange={(e) => set({ status: e.target.checked ? 'active' : 'draft' })} />
         {t('catalogue.publishNow')}

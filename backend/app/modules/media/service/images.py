@@ -51,7 +51,6 @@ RECIPES: dict[str, list[tuple[str, str, int, int]]] = {
     "shop_logo": [("sq128", "cover", 128, 128), ("sq256", "cover", 256, 256)],
     "shop_cover": _PHOTO,
     "shop_photo": _PHOTO,
-    "item_photo": [("w480", "w", 480, 0), ("w960", "w", 960, 0), ("og", "cover", 1200, 630)],
     "request_photo": [("w480", "w", 480, 0), ("w1600", "w", 1600, 0)],
     "evidence": [("w480", "w", 480, 0), ("w1600", "w", 1600, 0)],
 }

@@ -96,7 +96,7 @@ export function TemplateFlow({ submit, onDone }: { submit: (body: FromTemplateIn
         );
       })}
       <p className="rounded-lg bg-gray-50 p-3 text-sm"><span className="text-gray-600">{t('catalogue.template.titlePreview')}: </span><strong>{title || '…'}</strong></p>
-      <MultiPhoto auth={auth} purpose="item_photo" value={photos} onChange={setPhotos} max={MAX_ITEM_PHOTOS} label={t('catalogue.photos')} />
+      <MultiPhoto auth={auth} purpose="shop_photo" value={photos} onChange={setPhotos} max={MAX_ITEM_PHOTOS} label={t('catalogue.photos')} />
       <div className="grid grid-cols-2 gap-3">
         <Field label={t('catalogue.priceMin')} inputMode="numeric" value={price.min} onChange={(e) => setPrice({ ...price, min: e.target.value })} />
         <Field label={t('catalogue.priceMax')} inputMode="numeric" value={price.max} onChange={(e) => setPrice({ ...price, max: e.target.value })} />

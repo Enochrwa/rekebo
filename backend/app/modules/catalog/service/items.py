@@ -84,7 +84,7 @@ async def _validate_photos(
 ) -> None:
     fresh = [m for m in media_ids if not keep or m not in keep]
     if fresh:
-        await media.ready_owned_assets(session, ids=fresh, user_id=user_id, purposes={"item_photo"})
+        await media.ready_owned_assets(session, ids=fresh, user_id=user_id, purposes={"shop_photo"})
 
 
 async def _require_room(session: AsyncSession, shop: ShopRef) -> None:

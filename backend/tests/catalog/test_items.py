@@ -35,7 +35,7 @@ def _url(shop: dict, suffix: str = "") -> str:  # type: ignore[type-arg]
 
 async def test_create_edit_confirm_archive(make_env) -> None:  # type: ignore[no-untyped-def]
     env, t, shop, cat = await _setup(make_env)
-    photo = await upload(env, t, purpose="item_photo")
+    photo = await upload(env, t, purpose="shop_photo")
     r = await env.client.post(
         _url(shop),
         json={

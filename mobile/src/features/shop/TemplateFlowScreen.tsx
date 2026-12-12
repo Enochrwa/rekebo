@@ -113,7 +113,7 @@ export function TemplateFlowScreen({ businessId, agent }: { businessId: string; 
         ),
       )}
       <Card><Muted>{t('mobile.template.preview')}</Muted><Text style={{ color: th.text, fontWeight: '700' }} testID="title-preview">{title || '—'}</Text></Card>
-      <PhotoStrip photos={photos} onChange={setPhotos} purpose="item_photo" max={5} label={t('mobile.item.photos')} />
+      <PhotoStrip photos={photos} onChange={setPhotos} purpose="shop_photo" max={5} label={t('mobile.item.photos')} />
       <TextField label={t('mobile.item.priceMin')} hint={t('mobile.item.priceHint')} value={min} onChangeText={setMin} keyboardType="number-pad" error={problems['price_min'] ?? null} testID="tpl-min" />
       <TextField label={t('mobile.item.priceMax')} value={max} onChangeText={setMax} keyboardType="number-pad" error={problems['price_max'] ?? null} testID="tpl-max" />
       {goods ? <TextField label={t('mobile.item.stock')} value={stock} onChangeText={setStock} keyboardType="number-pad" error={problems['stock'] ?? null} /> : null}

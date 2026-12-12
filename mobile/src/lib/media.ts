@@ -1,7 +1,7 @@
 import type { AuthManager } from '@rekebo/api-client';
 import { call } from './call';
 
-export type PhotoPurpose = 'item_photo' | 'evidence';
+export type PhotoPurpose = 'shop_photo' | 'evidence';
 
 export interface Uploaded {
   id: string;

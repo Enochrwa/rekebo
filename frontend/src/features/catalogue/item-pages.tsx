@@ -93,7 +93,7 @@ export function EditItem({ businessId, itemId }: { businessId: string; itemId: s
       <ItemForm key={item.data.updated_at} initial={toDraft(item.data)} withPhotos={false} submitLabel={t('catalogue.save')} pending={patch.isPending} error={patch.error} onSubmit={(b) => patch.mutate(b)} />
       <section aria-labelledby="ph-h" className="space-y-3">
         <h3 id="ph-h" className="text-lg font-semibold">{t('catalogue.managePhotos')}</h3>
-        <MultiPhoto auth={auth} purpose="item_photo" value={current} onChange={setPhotos} max={MAX_ITEM_PHOTOS} label={t('catalogue.photos')} />
+        <MultiPhoto auth={auth} purpose="shop_photo" value={current} onChange={setPhotos} max={MAX_ITEM_PHOTOS} label={t('catalogue.photos')} />
         {pr ? <Alert kind="error">{t(pr.key, pr.values)}</Alert> : null}
         {photoMut.isSuccess ? <Alert kind="success">{t('catalogue.saved')}</Alert> : null}
         <Button variant="secondary" loading={photoMut.isPending} disabled={photos === null} onClick={() => photoMut.mutate(current.map((p) => p.id), { onSuccess: () => setPhotos(null) })}>{t('catalogue.savePhotos')}</Button>

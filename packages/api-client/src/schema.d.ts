@@ -1695,7 +1695,7 @@ export interface components {
              * Purpose
              * @enum {string}
              */
-            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "item_photo" | "request_photo" | "evidence";
+            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence";
             /**
              * Size Bytes
              * @description Exact size of the file
@@ -2155,7 +2155,7 @@ export interface components {
              * Purpose
              * @enum {string}
              */
-            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "item_photo" | "request_photo" | "evidence";
+            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence";
             /** Reject Reason */
             reject_reason?: string | null;
             /**
