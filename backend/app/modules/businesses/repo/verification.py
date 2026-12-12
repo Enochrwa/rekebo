@@ -97,12 +97,15 @@ async def queue(
     *,
     statuses: list[str],
     qa_pending: bool,
+    business_id: UUID | None,
     before: tuple[datetime, UUID] | None,
     limit: int,
 ) -> list[tuple[VerificationRequest, Business]]:
     stmt = select(VerificationRequest, Business).join(
         Business, Business.id == VerificationRequest.business_id
     )
+    if business_id:
+        stmt = stmt.where(VerificationRequest.business_id == business_id)
     if qa_pending:
         stmt = stmt.where(VerificationRequest.qa_state == "pending")
     else:

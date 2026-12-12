@@ -3329,6 +3329,7 @@ export interface operations {
             query?: {
                 status?: string[] | null;
                 qa_pending?: boolean;
+                business_id?: string | null;
                 cursor?: string | null;
                 limit?: number;
             };

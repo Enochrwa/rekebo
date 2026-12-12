@@ -170,7 +170,7 @@ async def create_item(
 def _render(pattern: str, answers: dict[str, str]) -> str:
     """Fill `{key}` placeholders; unanswered optional ones vanish and spaces are tidied."""
     text = _PLACEHOLDER.sub(lambda m: answers.get(m.group(1), "").strip(), pattern)
-    text = re.sub(r"\(\s*[^)\w]*\)", "", text)  # "()" / "( inch)" left behind by a blank answer
+    text = re.sub(r"\(\s*\)", "", text)  # "()" left behind by a blank answer
     return " ".join(text.split()).strip(" -—")
 
 

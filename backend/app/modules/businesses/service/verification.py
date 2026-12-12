@@ -221,11 +221,17 @@ async def queue_view(
     *,
     statuses: list[str],
     qa_pending: bool,
+    business_id: UUID | None = None,
     cursor: tuple[datetime, UUID] | None,
     limit: int,
 ) -> tuple[list[tuple[VerificationRequest, Business]], bool]:
     rows = await vrepo.queue(
-        session, statuses=statuses, qa_pending=qa_pending, before=cursor, limit=limit
+        session,
+        statuses=statuses,
+        qa_pending=qa_pending,
+        business_id=business_id,
+        before=cursor,
+        limit=limit,
     )
     return rows[:limit], len(rows) > limit
 

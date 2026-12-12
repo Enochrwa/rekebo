@@ -88,6 +88,7 @@ async def verification_queue(
     session: DbSession,
     status: Annotated[list[str] | None, Query()] = None,
     qa_pending: bool = False,
+    business_id: UUID | None = None,
     cursor: str | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 30,
 ) -> QueuePage:
@@ -95,6 +96,7 @@ async def verification_queue(
         session,
         statuses=status or ["pending", "needs_info"],
         qa_pending=qa_pending,
+        business_id=business_id,
         cursor=_time_cursor(cursor),
         limit=limit,
     )

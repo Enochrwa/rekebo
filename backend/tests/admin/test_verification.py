@@ -64,7 +64,11 @@ async def test_request_review_approve_revoke(make_env, admin_engine: AsyncEngine
     )
     assert again.status_code == 409
 
-    queue = (await env.client.get("/v1/admin/verification-queue", headers=auth(mod))).json()
+    queue = (
+        await env.client.get(
+            "/v1/admin/verification-queue", params={"business_id": shop["id"]}, headers=auth(mod)
+        )
+    ).json()
     assert req["id"] in [i["id"] for i in queue["items"]]
     detail = await env.client.get(f"/v1/admin/verification-requests/{req['id']}", headers=auth(mod))
     assert detail.status_code == 200 and len(detail.json()["evidence"]) == 2
