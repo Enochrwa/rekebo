@@ -21,6 +21,297 @@
     "manufacturer": "[rw-todo] Manufacturer",
     "estimated": "[rw-todo] Estimated"
   },
+  "mobile": {
+    "tabs": {
+      "home": "[rw-todo] Home",
+      "find": "[rw-todo] Find",
+      "shops": "[rw-todo] My shops",
+      "field": "[rw-todo] Field"
+    },
+    "common": {
+      "askPrice": "[rw-todo] Ask for price",
+      "showingSaved": "[rw-todo] Showing the last list we saved. Check your connection and try again."
+    },
+    "contact": {
+      "call": "[rw-todo] Call",
+      "whatsapp": "[rw-todo] WhatsApp"
+    },
+    "tier": {
+      "none": "[rw-todo] Not verified",
+      "basic": "[rw-todo] Basic",
+      "verified": "[rw-todo] Verified",
+      "trusted": "[rw-todo] Trusted"
+    },
+    "freshness": {
+      "fresh": "[rw-todo] Price confirmed recently",
+      "ok": "[rw-todo] Price confirmed a while ago",
+      "stale": "[rw-todo] Price may be out of date"
+    },
+    "itemType": {
+      "service": "[rw-todo] Service",
+      "product": "[rw-todo] Product",
+      "part": "[rw-todo] Part",
+      "device": "[rw-todo] Device"
+    },
+    "grade": {
+      "new": "[rw-todo] New",
+      "like_new": "[rw-todo] Like new",
+      "good": "[rw-todo] Good",
+      "fair": "[rw-todo] Fair",
+      "for_parts": "[rw-todo] For parts"
+    },
+    "status": {
+      "active": "[rw-todo] Active",
+      "draft": "[rw-todo] Draft",
+      "hidden": "[rw-todo] Hidden",
+      "archived": "[rw-todo] Archived"
+    },
+    "role": {
+      "owner": "[rw-todo] Owner",
+      "manager": "[rw-todo] Manager",
+      "technician": "[rw-todo] Technician",
+      "cashier": "[rw-todo] Cashier"
+    },
+    "find": {
+      "searchLabel": "[rw-todo] Search shops and items",
+      "searchPlaceholder": "[rw-todo] e.g. screen repair",
+      "search": "[rw-todo] Search",
+      "nearMe": "[rw-todo] Near me",
+      "nearMeOn": "[rw-todo] Near me: on",
+      "locationDenied": "[rw-todo] Location is off, so we cannot sort by distance. You can still search by district.",
+      "locationUnavailable": "[rw-todo] We could not get your position. Try again outside or search by district.",
+      "filters": "[rw-todo] Filters ({count})",
+      "district": "[rw-todo] District",
+      "category": "[rw-todo] Category",
+      "any": "[rw-todo] Any",
+      "minTier": "[rw-todo] Minimum badge",
+      "sort": "[rw-todo] Sort by",
+      "sortRelevance": "[rw-todo] Best match",
+      "sortDistance": "[rw-todo] Nearest",
+      "clear": "[rw-todo] Clear filters",
+      "emptyTitle": "[rw-todo] No shops found",
+      "emptyBody": "[rw-todo] Try another word, or remove some filters.",
+      "loadMore": "[rw-todo] Show more",
+      "end": "[rw-todo] That is everything.",
+      "approx": "[rw-todo] approx."
+    },
+    "detail": {
+      "title": "[rw-todo] Shop",
+      "catalogue": "[rw-todo] What this shop offers",
+      "noItems": "[rw-todo] No items listed yet.",
+      "outOfStock": "[rw-todo] Out of stock"
+    },
+    "qr": {
+      "title": "[rw-todo] Open by code",
+      "intro": "[rw-todo] Type the 8-character code printed on the shop sticker, or scan the QR code.",
+      "codeLabel": "[rw-todo] Shop code",
+      "codeHint": "[rw-todo] 8 letters and digits, for example K7M2Q9XA",
+      "badFormat": "[rw-todo] That code does not look right. Check the sticker.",
+      "open": "[rw-todo] Open shop",
+      "scan": "[rw-todo] Scan QR code",
+      "stopScan": "[rw-todo] Close camera",
+      "cameraDenied": "[rw-todo] Camera access is off. You can type the code instead."
+    },
+    "shops": {
+      "emptyTitle": "[rw-todo] You have no shops yet",
+      "emptyBody": "[rw-todo] Shops you own or manage appear here. If an agent registered your shop, accept it above.",
+      "managersOnly": "[rw-todo] Owners and managers only"
+    },
+    "catalogue": {
+      "title": "[rw-todo] Catalogue",
+      "fromTemplate": "[rw-todo] Quick add (template)",
+      "addItem": "[rw-todo] Add item",
+      "confirmAll": "[rw-todo] Everything is still correct",
+      "confirmedAll": "[rw-todo] Confirmed {count} items.",
+      "allStatuses": "[rw-todo] All",
+      "emptyTitle": "[rw-todo] Nothing here yet",
+      "emptyBody": "[rw-todo] Add your first item with a template. It takes under a minute.",
+      "stillCorrect": "[rw-todo] Still correct",
+      "saveStock": "[rw-todo] Save",
+      "edit": "[rw-todo] Edit",
+      "archive": "[rw-todo] Archive",
+      "archiveSure": "[rw-todo] Tap again to archive"
+    },
+    "item": {
+      "screen": "[rw-todo] Item",
+      "type": "[rw-todo] Type",
+      "category": "[rw-todo] Category",
+      "categoryRequired": "[rw-todo] Choose a category.",
+      "title": "[rw-todo] Title",
+      "titleShort": "[rw-todo] Use at least 3 characters.",
+      "description": "[rw-todo] Description (optional)",
+      "priceMin": "[rw-todo] Price from (RWF)",
+      "priceMax": "[rw-todo] Price up to (RWF, optional)",
+      "priceHint": "[rw-todo] Leave empty to show “Ask for price”.",
+      "grade": "[rw-todo] Condition",
+      "gradeNone": "[rw-todo] Not stated",
+      "stock": "[rw-todo] In stock",
+      "stockHint": "[rw-todo] Leave empty if you do not count stock.",
+      "photos": "[rw-todo] Photos",
+      "save": "[rw-todo] Save item"
+    },
+    "template": {
+      "title": "[rw-todo] Quick add",
+      "pick": "[rw-todo] What are you listing?",
+      "none": "[rw-todo] No templates available right now.",
+      "change": "[rw-todo] Choose another template",
+      "preview": "[rw-todo] Listing title",
+      "publish": "[rw-todo] Publish"
+    },
+    "photos": {
+      "take": "[rw-todo] Take photo",
+      "choose": "[rw-todo] Choose photo",
+      "remove": "[rw-todo] Remove",
+      "thumb": "[rw-todo] Photo {n}",
+      "uploading": "[rw-todo] Uploading photo…",
+      "denied": "[rw-todo] Camera or photo access is off. Turn it on in your phone settings."
+    },
+    "verification": {
+      "title": "[rw-todo] Verification",
+      "open": "[rw-todo] Verification badge",
+      "byPerson": "[rw-todo] The verification badge is awarded by a person at Rekebo after checks. It cannot be bought, and paying never changes it.",
+      "current": "[rw-todo] Current badge",
+      "since": "[rw-todo] Since {date}",
+      "openTitle": "[rw-todo] Request in progress",
+      "evidenceCount": "[rw-todo] {count} photos",
+      "withdraw": "[rw-todo] Withdraw request",
+      "requestTitle": "[rw-todo] Ask for verification",
+      "evidenceHelp": "[rw-todo] Send at least {min} clear photos: the shop front with its sign, and the inside.",
+      "evidence": "[rw-todo] Evidence photos",
+      "note": "[rw-todo] Note for the reviewer (optional)",
+      "needMore": "[rw-todo] Add {count} more photo(s) to continue.",
+      "submit": "[rw-todo] Send request",
+      "history": "[rw-todo] History",
+      "noHistory": "[rw-todo] Nothing yet.",
+      "status": {
+        "pending": "[rw-todo] Waiting for review",
+        "waiting": "[rw-todo] Waiting for you",
+        "approved": "[rw-todo] Approved",
+        "rejected": "[rw-todo] Not approved",
+        "withdrawn": "[rw-todo] Withdrawn",
+        "needs_info": "[rw-todo] More information needed"
+      }
+    },
+    "claims": {
+      "title": "[rw-todo] A shop is waiting for you",
+      "intro": "[rw-todo] A Rekebo agent registered these shops with your phone number. Accept only if the shop is yours.",
+      "daysLeft": "[rw-todo] {days} day(s) left to answer",
+      "accept": "[rw-todo] This is my shop",
+      "decline": "[rw-todo] Not mine"
+    },
+    "agent": {
+      "notAgent": "[rw-todo] This area is for Rekebo field agents.",
+      "onboard": "[rw-todo] Register a shop",
+      "empty": "[rw-todo] You have not registered any shop yet.",
+      "owner": "[rw-todo] Owner",
+      "claim": {
+        "pending": "[rw-todo] Waiting for the owner to accept",
+        "accepted": "[rw-todo] Owner accepted",
+        "declined": "[rw-todo] Owner declined",
+        "expired": "[rw-todo] Claim expired"
+      },
+      "claimExpires": "[rw-todo] expires {date}",
+      "shopTitle": "[rw-todo] Field visit",
+      "shopName": "[rw-todo] Shop name",
+      "slug": "[rw-todo] Shop link name",
+      "slugHint": "[rw-todo] Letters, digits and dashes. It cannot be changed freely later.",
+      "landmark": "[rw-todo] Landmark / address hint",
+      "shopPhone": "[rw-todo] Shop phone",
+      "ownerPhone": "[rw-todo] Owner phone",
+      "ownerPhoneHint": "[rw-todo] The owner receives the claim on this number.",
+      "pinCapture": "[rw-todo] Capture shop GPS pin",
+      "pinSet": "[rw-todo] GPS pin captured (tap to redo)",
+      "pinHelp": "[rw-todo] Stand at the shop entrance.",
+      "errName": "[rw-todo] Enter the shop name.",
+      "errDistrict": "[rw-todo] Choose a district.",
+      "errCategories": "[rw-todo] Choose at least one category.",
+      "create": "[rw-todo] Register shop",
+      "kitTitle": "[rw-todo] QR kit",
+      "kitAssign": "[rw-todo] Assign kit by code",
+      "kitDone": "[rw-todo] QR kit assigned to this shop.",
+      "addListing": "[rw-todo] Add a listing from a template"
+    },
+    "premises": {
+      "title": "[rw-todo] Premises check",
+      "check": {
+        "signage_visible": "[rw-todo] Shop sign is visible",
+        "address_matches": "[rw-todo] Address matches the listing",
+        "equipment_present": "[rw-todo] Tools and equipment are present",
+        "owner_present": "[rw-todo] Owner is present",
+        "open_for_business": "[rw-todo] Shop is open for business"
+      },
+      "consent": "[rw-todo] The owner agrees to this visit and the photos",
+      "consentHelp": "[rw-todo] Ask clearly before taking any photo.",
+      "photos": "[rw-todo] Camera photos (at least {min})",
+      "gps": "[rw-todo] Capture my GPS position",
+      "gpsDone": "[rw-todo] GPS captured (tap to redo)",
+      "result": "[rw-todo] Result",
+      "results": {
+        "pass": "[rw-todo] Pass",
+        "fail": "[rw-todo] Fail",
+        "follow_up": "[rw-todo] Follow up"
+      },
+      "notes": "[rw-todo] Notes (optional)",
+      "submit": "[rw-todo] Submit visit",
+      "verified": "[rw-todo] Visit recorded and the shop is now Verified.",
+      "recorded": "[rw-todo] Visit recorded.",
+      "failures": {
+        "tooFar": "[rw-todo] You are too far from the shop pin. Go to the shop and capture GPS again.",
+        "photosMissing": "[rw-todo] Take at least 3 photos with the camera.",
+        "consentMissing": "[rw-todo] The owner must agree before you can pass this shop.",
+        "checklistFailed": "[rw-todo] Every check must be ticked to pass. Choose Fail or Follow up otherwise.",
+        "checklistIncomplete": "[rw-todo] The checklist is incomplete. Update the app and try again.",
+        "noPin": "[rw-todo] This shop has no GPS pin yet. Edit the shop and add its location.",
+        "gpsNeeded": "[rw-todo] Capture your GPS position first."
+      }
+    },
+    "errors": {
+      "network": "[rw-todo] No connection. Check your network and try again.",
+      "server": "[rw-todo] Our server had a problem. Please try again in a moment.",
+      "forbidden": "[rw-todo] You do not have permission to do that.",
+      "notFound": "[rw-todo] We could not find that.",
+      "tooMany": "[rw-todo] Too many tries. Wait a little and try again.",
+      "planLimit": "[rw-todo] You have reached the limit of your plan. Remove something or contact Rekebo.",
+      "shopLimit": "[rw-todo] You have reached the maximum number of shops for one account.",
+      "agentDailyLimit": "[rw-todo] You reached today’s registration limit. Continue tomorrow.",
+      "itemArchived": "[rw-todo] This item is archived and cannot be edited.",
+      "qrNotFound": "[rw-todo] No shop found for that code.",
+      "qrNotAvailable": "[rw-todo] That kit is already used or not available.",
+      "claimExpired": "[rw-todo] This claim has expired. Ask the agent to register the shop again.",
+      "claimGone": "[rw-todo] This claim is no longer available.",
+      "requestOpen": "[rw-todo] A verification request is already open.",
+      "alreadyVerified": "[rw-todo] This shop is already verified.",
+      "profileIncomplete": "[rw-todo] Complete your shop profile first (contact, location, photos).",
+      "evidenceRequired": "[rw-todo] Add at least 2 evidence photos.",
+      "requestClosed": "[rw-todo] That request is already closed.",
+      "roleRequired": "[rw-todo] Only owners and managers can do this.",
+      "inProgress": "[rw-todo] Still working on your last tap. Wait a moment.",
+      "staleList": "[rw-todo] The list changed. Pull down to refresh.",
+      "photoRejected": "[rw-todo] That photo cannot be used here. Take a new one.",
+      "fields": {
+        "required": "[rw-todo] This answer is required.",
+        "invalidOption": "[rw-todo] Choose one of the options.",
+        "tooLong": "[rw-todo] Too long (60 characters at most).",
+        "unknown": "[rw-todo] Unknown field.",
+        "price_min_required": "[rw-todo] Enter the starting price.",
+        "price_max_below_min": "[rw-todo] The top price must not be below the starting price.",
+        "price_not_a_number": "[rw-todo] Use digits only, for example 5000.",
+        "priceMinRequired": "[rw-todo] Enter the starting price.",
+        "priceMaxBelowMin": "[rw-todo] The top price must not be below the starting price.",
+        "gradeNotForService": "[rw-todo] Services have no condition grade.",
+        "stockNotForService": "[rw-todo] Services have no stock count.",
+        "stockNumber": "[rw-todo] Use digits only.",
+        "attributesInvalid": "[rw-todo] Some details are not valid.",
+        "titleTooShort": "[rw-todo] The title is too short. Answer more questions.",
+        "phoneInvalid": "[rw-todo] Enter a valid phone number.",
+        "categoryInvalid": "[rw-todo] That category is not valid.",
+        "outOfCountry": "[rw-todo] The pin is outside Rwanda.",
+        "areaMismatch": "[rw-todo] The pin is not inside the chosen district.",
+        "slug": "[rw-todo] Link name: 3–32 letters, digits or dashes, not only digits.",
+        "slugTaken": "[rw-todo] That link name is taken or not allowed. Try another."
+      }
+    }
+  },
   "errors": {
     "generic": "[rw-todo] Something went wrong. Please try again.",
     "validation": {

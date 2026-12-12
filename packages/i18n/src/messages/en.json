@@ -21,6 +21,297 @@
     "manufacturer": "Manufacturer",
     "estimated": "Estimated"
   },
+  "mobile": {
+    "tabs": {
+      "home": "Home",
+      "find": "Find",
+      "shops": "My shops",
+      "field": "Field"
+    },
+    "common": {
+      "askPrice": "Ask for price",
+      "showingSaved": "Showing the last list we saved. Check your connection and try again."
+    },
+    "contact": {
+      "call": "Call",
+      "whatsapp": "WhatsApp"
+    },
+    "tier": {
+      "none": "Not verified",
+      "basic": "Basic",
+      "verified": "Verified",
+      "trusted": "Trusted"
+    },
+    "freshness": {
+      "fresh": "Price confirmed recently",
+      "ok": "Price confirmed a while ago",
+      "stale": "Price may be out of date"
+    },
+    "itemType": {
+      "service": "Service",
+      "product": "Product",
+      "part": "Part",
+      "device": "Device"
+    },
+    "grade": {
+      "new": "New",
+      "like_new": "Like new",
+      "good": "Good",
+      "fair": "Fair",
+      "for_parts": "For parts"
+    },
+    "status": {
+      "active": "Active",
+      "draft": "Draft",
+      "hidden": "Hidden",
+      "archived": "Archived"
+    },
+    "role": {
+      "owner": "Owner",
+      "manager": "Manager",
+      "technician": "Technician",
+      "cashier": "Cashier"
+    },
+    "find": {
+      "searchLabel": "Search shops and items",
+      "searchPlaceholder": "e.g. screen repair",
+      "search": "Search",
+      "nearMe": "Near me",
+      "nearMeOn": "Near me: on",
+      "locationDenied": "Location is off, so we cannot sort by distance. You can still search by district.",
+      "locationUnavailable": "We could not get your position. Try again outside or search by district.",
+      "filters": "Filters ({count})",
+      "district": "District",
+      "category": "Category",
+      "any": "Any",
+      "minTier": "Minimum badge",
+      "sort": "Sort by",
+      "sortRelevance": "Best match",
+      "sortDistance": "Nearest",
+      "clear": "Clear filters",
+      "emptyTitle": "No shops found",
+      "emptyBody": "Try another word, or remove some filters.",
+      "loadMore": "Show more",
+      "end": "That is everything.",
+      "approx": "approx."
+    },
+    "detail": {
+      "title": "Shop",
+      "catalogue": "What this shop offers",
+      "noItems": "No items listed yet.",
+      "outOfStock": "Out of stock"
+    },
+    "qr": {
+      "title": "Open by code",
+      "intro": "Type the 8-character code printed on the shop sticker, or scan the QR code.",
+      "codeLabel": "Shop code",
+      "codeHint": "8 letters and digits, for example K7M2Q9XA",
+      "badFormat": "That code does not look right. Check the sticker.",
+      "open": "Open shop",
+      "scan": "Scan QR code",
+      "stopScan": "Close camera",
+      "cameraDenied": "Camera access is off. You can type the code instead."
+    },
+    "shops": {
+      "emptyTitle": "You have no shops yet",
+      "emptyBody": "Shops you own or manage appear here. If an agent registered your shop, accept it above.",
+      "managersOnly": "Owners and managers only"
+    },
+    "catalogue": {
+      "title": "Catalogue",
+      "fromTemplate": "Quick add (template)",
+      "addItem": "Add item",
+      "confirmAll": "Everything is still correct",
+      "confirmedAll": "Confirmed {count} items.",
+      "allStatuses": "All",
+      "emptyTitle": "Nothing here yet",
+      "emptyBody": "Add your first item with a template. It takes under a minute.",
+      "stillCorrect": "Still correct",
+      "saveStock": "Save",
+      "edit": "Edit",
+      "archive": "Archive",
+      "archiveSure": "Tap again to archive"
+    },
+    "item": {
+      "screen": "Item",
+      "type": "Type",
+      "category": "Category",
+      "categoryRequired": "Choose a category.",
+      "title": "Title",
+      "titleShort": "Use at least 3 characters.",
+      "description": "Description (optional)",
+      "priceMin": "Price from (RWF)",
+      "priceMax": "Price up to (RWF, optional)",
+      "priceHint": "Leave empty to show “Ask for price”.",
+      "grade": "Condition",
+      "gradeNone": "Not stated",
+      "stock": "In stock",
+      "stockHint": "Leave empty if you do not count stock.",
+      "photos": "Photos",
+      "save": "Save item"
+    },
+    "template": {
+      "title": "Quick add",
+      "pick": "What are you listing?",
+      "none": "No templates available right now.",
+      "change": "Choose another template",
+      "preview": "Listing title",
+      "publish": "Publish"
+    },
+    "photos": {
+      "take": "Take photo",
+      "choose": "Choose photo",
+      "remove": "Remove",
+      "thumb": "Photo {n}",
+      "uploading": "Uploading photo…",
+      "denied": "Camera or photo access is off. Turn it on in your phone settings."
+    },
+    "verification": {
+      "title": "Verification",
+      "open": "Verification badge",
+      "byPerson": "The verification badge is awarded by a person at Rekebo after checks. It cannot be bought, and paying never changes it.",
+      "current": "Current badge",
+      "since": "Since {date}",
+      "openTitle": "Request in progress",
+      "evidenceCount": "{count} photos",
+      "withdraw": "Withdraw request",
+      "requestTitle": "Ask for verification",
+      "evidenceHelp": "Send at least {min} clear photos: the shop front with its sign, and the inside.",
+      "evidence": "Evidence photos",
+      "note": "Note for the reviewer (optional)",
+      "needMore": "Add {count} more photo(s) to continue.",
+      "submit": "Send request",
+      "history": "History",
+      "noHistory": "Nothing yet.",
+      "status": {
+        "pending": "Waiting for review",
+        "waiting": "Waiting for you",
+        "approved": "Approved",
+        "rejected": "Not approved",
+        "withdrawn": "Withdrawn",
+        "needs_info": "More information needed"
+      }
+    },
+    "claims": {
+      "title": "A shop is waiting for you",
+      "intro": "A Rekebo agent registered these shops with your phone number. Accept only if the shop is yours.",
+      "daysLeft": "{days} day(s) left to answer",
+      "accept": "This is my shop",
+      "decline": "Not mine"
+    },
+    "agent": {
+      "notAgent": "This area is for Rekebo field agents.",
+      "onboard": "Register a shop",
+      "empty": "You have not registered any shop yet.",
+      "owner": "Owner",
+      "claim": {
+        "pending": "Waiting for the owner to accept",
+        "accepted": "Owner accepted",
+        "declined": "Owner declined",
+        "expired": "Claim expired"
+      },
+      "claimExpires": "expires {date}",
+      "shopTitle": "Field visit",
+      "shopName": "Shop name",
+      "slug": "Shop link name",
+      "slugHint": "Letters, digits and dashes. It cannot be changed freely later.",
+      "landmark": "Landmark / address hint",
+      "shopPhone": "Shop phone",
+      "ownerPhone": "Owner phone",
+      "ownerPhoneHint": "The owner receives the claim on this number.",
+      "pinCapture": "Capture shop GPS pin",
+      "pinSet": "GPS pin captured (tap to redo)",
+      "pinHelp": "Stand at the shop entrance.",
+      "errName": "Enter the shop name.",
+      "errDistrict": "Choose a district.",
+      "errCategories": "Choose at least one category.",
+      "create": "Register shop",
+      "kitTitle": "QR kit",
+      "kitAssign": "Assign kit by code",
+      "kitDone": "QR kit assigned to this shop.",
+      "addListing": "Add a listing from a template"
+    },
+    "premises": {
+      "title": "Premises check",
+      "check": {
+        "signage_visible": "Shop sign is visible",
+        "address_matches": "Address matches the listing",
+        "equipment_present": "Tools and equipment are present",
+        "owner_present": "Owner is present",
+        "open_for_business": "Shop is open for business"
+      },
+      "consent": "The owner agrees to this visit and the photos",
+      "consentHelp": "Ask clearly before taking any photo.",
+      "photos": "Camera photos (at least {min})",
+      "gps": "Capture my GPS position",
+      "gpsDone": "GPS captured (tap to redo)",
+      "result": "Result",
+      "results": {
+        "pass": "Pass",
+        "fail": "Fail",
+        "follow_up": "Follow up"
+      },
+      "notes": "Notes (optional)",
+      "submit": "Submit visit",
+      "verified": "Visit recorded and the shop is now Verified.",
+      "recorded": "Visit recorded.",
+      "failures": {
+        "tooFar": "You are too far from the shop pin. Go to the shop and capture GPS again.",
+        "photosMissing": "Take at least 3 photos with the camera.",
+        "consentMissing": "The owner must agree before you can pass this shop.",
+        "checklistFailed": "Every check must be ticked to pass. Choose Fail or Follow up otherwise.",
+        "checklistIncomplete": "The checklist is incomplete. Update the app and try again.",
+        "noPin": "This shop has no GPS pin yet. Edit the shop and add its location.",
+        "gpsNeeded": "Capture your GPS position first."
+      }
+    },
+    "errors": {
+      "network": "No connection. Check your network and try again.",
+      "server": "Our server had a problem. Please try again in a moment.",
+      "forbidden": "You do not have permission to do that.",
+      "notFound": "We could not find that.",
+      "tooMany": "Too many tries. Wait a little and try again.",
+      "planLimit": "You have reached the limit of your plan. Remove something or contact Rekebo.",
+      "shopLimit": "You have reached the maximum number of shops for one account.",
+      "agentDailyLimit": "You reached today’s registration limit. Continue tomorrow.",
+      "itemArchived": "This item is archived and cannot be edited.",
+      "qrNotFound": "No shop found for that code.",
+      "qrNotAvailable": "That kit is already used or not available.",
+      "claimExpired": "This claim has expired. Ask the agent to register the shop again.",
+      "claimGone": "This claim is no longer available.",
+      "requestOpen": "A verification request is already open.",
+      "alreadyVerified": "This shop is already verified.",
+      "profileIncomplete": "Complete your shop profile first (contact, location, photos).",
+      "evidenceRequired": "Add at least 2 evidence photos.",
+      "requestClosed": "That request is already closed.",
+      "roleRequired": "Only owners and managers can do this.",
+      "inProgress": "Still working on your last tap. Wait a moment.",
+      "staleList": "The list changed. Pull down to refresh.",
+      "photoRejected": "That photo cannot be used here. Take a new one.",
+      "fields": {
+        "required": "This answer is required.",
+        "invalidOption": "Choose one of the options.",
+        "tooLong": "Too long (60 characters at most).",
+        "unknown": "Unknown field.",
+        "price_min_required": "Enter the starting price.",
+        "price_max_below_min": "The top price must not be below the starting price.",
+        "price_not_a_number": "Use digits only, for example 5000.",
+        "priceMinRequired": "Enter the starting price.",
+        "priceMaxBelowMin": "The top price must not be below the starting price.",
+        "gradeNotForService": "Services have no condition grade.",
+        "stockNotForService": "Services have no stock count.",
+        "stockNumber": "Use digits only.",
+        "attributesInvalid": "Some details are not valid.",
+        "titleTooShort": "The title is too short. Answer more questions.",
+        "phoneInvalid": "Enter a valid phone number.",
+        "categoryInvalid": "That category is not valid.",
+        "outOfCountry": "The pin is outside Rwanda.",
+        "areaMismatch": "The pin is not inside the chosen district.",
+        "slug": "Link name: 3–32 letters, digits or dashes, not only digits.",
+        "slugTaken": "That link name is taken or not allowed. Try another."
+      }
+    }
+  },
   "errors": {
     "generic": "Something went wrong. Please try again.",
     "validation": {

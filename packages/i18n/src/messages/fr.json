@@ -21,6 +21,297 @@
     "manufacturer": "Fabricant",
     "estimated": "Estimé"
   },
+  "mobile": {
+    "tabs": {
+      "home": "Accueil",
+      "find": "Chercher",
+      "shops": "Mes boutiques",
+      "field": "Terrain"
+    },
+    "common": {
+      "askPrice": "Prix sur demande",
+      "showingSaved": "Dernière liste enregistrée affichée. Vérifiez votre connexion et réessayez."
+    },
+    "contact": {
+      "call": "Appeler",
+      "whatsapp": "WhatsApp"
+    },
+    "tier": {
+      "none": "Non vérifié",
+      "basic": "Basique",
+      "verified": "Vérifié",
+      "trusted": "De confiance"
+    },
+    "freshness": {
+      "fresh": "Prix confirmé récemment",
+      "ok": "Prix confirmé il y a un moment",
+      "stale": "Prix peut-être périmé"
+    },
+    "itemType": {
+      "service": "Service",
+      "product": "Produit",
+      "part": "Pièce",
+      "device": "Appareil"
+    },
+    "grade": {
+      "new": "Neuf",
+      "like_new": "Comme neuf",
+      "good": "Bon état",
+      "fair": "Correct",
+      "for_parts": "Pour pièces"
+    },
+    "status": {
+      "active": "Actif",
+      "draft": "Brouillon",
+      "hidden": "Masqué",
+      "archived": "Archivé"
+    },
+    "role": {
+      "owner": "Propriétaire",
+      "manager": "Gérant",
+      "technician": "Technicien",
+      "cashier": "Caissier"
+    },
+    "find": {
+      "searchLabel": "Chercher boutiques et articles",
+      "searchPlaceholder": "ex. réparation d’écran",
+      "search": "Chercher",
+      "nearMe": "Près de moi",
+      "nearMeOn": "Près de moi : activé",
+      "locationDenied": "La localisation est désactivée : pas de tri par distance. Vous pouvez chercher par district.",
+      "locationUnavailable": "Position introuvable. Réessayez dehors ou cherchez par district.",
+      "filters": "Filtres ({count})",
+      "district": "District",
+      "category": "Catégorie",
+      "any": "Tous",
+      "minTier": "Badge minimum",
+      "sort": "Trier par",
+      "sortRelevance": "Meilleure correspondance",
+      "sortDistance": "Plus proche",
+      "clear": "Effacer les filtres",
+      "emptyTitle": "Aucune boutique trouvée",
+      "emptyBody": "Essayez un autre mot ou retirez des filtres.",
+      "loadMore": "Voir plus",
+      "end": "C’est tout.",
+      "approx": "approx."
+    },
+    "detail": {
+      "title": "Boutique",
+      "catalogue": "Ce que propose la boutique",
+      "noItems": "Aucun article pour l’instant.",
+      "outOfStock": "En rupture"
+    },
+    "qr": {
+      "title": "Ouvrir par code",
+      "intro": "Saisissez le code à 8 caractères du sticker de la boutique, ou scannez le QR.",
+      "codeLabel": "Code boutique",
+      "codeHint": "8 lettres et chiffres, par exemple K7M2Q9XA",
+      "badFormat": "Ce code semble incorrect. Vérifiez le sticker.",
+      "open": "Ouvrir la boutique",
+      "scan": "Scanner le QR",
+      "stopScan": "Fermer la caméra",
+      "cameraDenied": "Caméra désactivée. Vous pouvez saisir le code."
+    },
+    "shops": {
+      "emptyTitle": "Vous n’avez pas encore de boutique",
+      "emptyBody": "Les boutiques que vous possédez ou gérez apparaissent ici. Si un agent a enregistré votre boutique, acceptez-la ci-dessus.",
+      "managersOnly": "Propriétaires et gérants uniquement"
+    },
+    "catalogue": {
+      "title": "Catalogue",
+      "fromTemplate": "Ajout rapide (modèle)",
+      "addItem": "Ajouter",
+      "confirmAll": "Tout est toujours correct",
+      "confirmedAll": "{count} articles confirmés.",
+      "allStatuses": "Tous",
+      "emptyTitle": "Rien pour l’instant",
+      "emptyBody": "Ajoutez votre premier article avec un modèle. Moins d’une minute.",
+      "stillCorrect": "Toujours correct",
+      "saveStock": "Enregistrer",
+      "edit": "Modifier",
+      "archive": "Archiver",
+      "archiveSure": "Touchez pour archiver"
+    },
+    "item": {
+      "screen": "Article",
+      "type": "Type",
+      "category": "Catégorie",
+      "categoryRequired": "Choisissez une catégorie.",
+      "title": "Titre",
+      "titleShort": "Au moins 3 caractères.",
+      "description": "Description (facultatif)",
+      "priceMin": "Prix à partir de (RWF)",
+      "priceMax": "Prix jusqu’à (RWF, facultatif)",
+      "priceHint": "Laissez vide pour afficher « Prix sur demande ».",
+      "grade": "État",
+      "gradeNone": "Non précisé",
+      "stock": "En stock",
+      "stockHint": "Laissez vide si vous ne comptez pas le stock.",
+      "photos": "Photos",
+      "save": "Enregistrer"
+    },
+    "template": {
+      "title": "Ajout rapide",
+      "pick": "Que voulez-vous publier ?",
+      "none": "Aucun modèle disponible.",
+      "change": "Choisir un autre modèle",
+      "preview": "Titre de l’annonce",
+      "publish": "Publier"
+    },
+    "photos": {
+      "take": "Prendre une photo",
+      "choose": "Choisir une photo",
+      "remove": "Retirer",
+      "thumb": "Photo {n}",
+      "uploading": "Envoi de la photo…",
+      "denied": "Accès caméra/photos désactivé. Activez-le dans les réglages du téléphone."
+    },
+    "verification": {
+      "title": "Vérification",
+      "open": "Badge de vérification",
+      "byPerson": "Le badge de vérification est attribué par une personne chez Rekebo après contrôle. Il ne s’achète pas, et payer ne le change jamais.",
+      "current": "Badge actuel",
+      "since": "Depuis le {date}",
+      "openTitle": "Demande en cours",
+      "evidenceCount": "{count} photos",
+      "withdraw": "Retirer la demande",
+      "requestTitle": "Demander la vérification",
+      "evidenceHelp": "Envoyez au moins {min} photos nettes : la façade avec l’enseigne, et l’intérieur.",
+      "evidence": "Photos de preuve",
+      "note": "Note pour le vérificateur (facultatif)",
+      "needMore": "Ajoutez encore {count} photo(s).",
+      "submit": "Envoyer la demande",
+      "history": "Historique",
+      "noHistory": "Rien pour l’instant.",
+      "status": {
+        "pending": "En attente",
+        "waiting": "En attente de vous",
+        "approved": "Approuvée",
+        "rejected": "Refusée",
+        "withdrawn": "Retirée",
+        "needs_info": "Informations requises"
+      }
+    },
+    "claims": {
+      "title": "Une boutique vous attend",
+      "intro": "Un agent Rekebo a enregistré ces boutiques avec votre numéro. Acceptez seulement si la boutique est la vôtre.",
+      "daysLeft": "{days} jour(s) pour répondre",
+      "accept": "C’est ma boutique",
+      "decline": "Pas la mienne"
+    },
+    "agent": {
+      "notAgent": "Cette zone est réservée aux agents de terrain Rekebo.",
+      "onboard": "Enregistrer une boutique",
+      "empty": "Vous n’avez encore enregistré aucune boutique.",
+      "owner": "Propriétaire",
+      "claim": {
+        "pending": "En attente d’acceptation par le propriétaire",
+        "accepted": "Accepté par le propriétaire",
+        "declined": "Refusé par le propriétaire",
+        "expired": "Réclamation expirée"
+      },
+      "claimExpires": "expire le {date}",
+      "shopTitle": "Visite terrain",
+      "shopName": "Nom de la boutique",
+      "slug": "Nom du lien",
+      "slugHint": "Lettres, chiffres et tirets. Difficile à changer ensuite.",
+      "landmark": "Repère / adresse",
+      "shopPhone": "Téléphone de la boutique",
+      "ownerPhone": "Téléphone du propriétaire",
+      "ownerPhoneHint": "Le propriétaire reçoit la réclamation sur ce numéro.",
+      "pinCapture": "Enregistrer la position GPS",
+      "pinSet": "Position enregistrée (toucher pour refaire)",
+      "pinHelp": "Placez-vous à l’entrée de la boutique.",
+      "errName": "Saisissez le nom de la boutique.",
+      "errDistrict": "Choisissez un district.",
+      "errCategories": "Choisissez au moins une catégorie.",
+      "create": "Enregistrer la boutique",
+      "kitTitle": "Kit QR",
+      "kitAssign": "Associer le kit par code",
+      "kitDone": "Kit QR associé à cette boutique.",
+      "addListing": "Ajouter une annonce (modèle)"
+    },
+    "premises": {
+      "title": "Contrôle des locaux",
+      "check": {
+        "signage_visible": "Enseigne visible",
+        "address_matches": "Adresse conforme",
+        "equipment_present": "Outils et équipements présents",
+        "owner_present": "Propriétaire présent",
+        "open_for_business": "Boutique ouverte"
+      },
+      "consent": "Le propriétaire accepte la visite et les photos",
+      "consentHelp": "Demandez clairement avant toute photo.",
+      "photos": "Photos caméra (au moins {min})",
+      "gps": "Enregistrer ma position GPS",
+      "gpsDone": "GPS enregistré (toucher pour refaire)",
+      "result": "Résultat",
+      "results": {
+        "pass": "Réussi",
+        "fail": "Échec",
+        "follow_up": "À suivre"
+      },
+      "notes": "Notes (facultatif)",
+      "submit": "Envoyer la visite",
+      "verified": "Visite enregistrée : la boutique est Vérifiée.",
+      "recorded": "Visite enregistrée.",
+      "failures": {
+        "tooFar": "Vous êtes trop loin de la boutique. Rendez-vous sur place et refaites le GPS.",
+        "photosMissing": "Prenez au moins 3 photos avec la caméra.",
+        "consentMissing": "Le propriétaire doit accepter avant de valider.",
+        "checklistFailed": "Toutes les cases doivent être cochées. Sinon choisissez Échec ou À suivre.",
+        "checklistIncomplete": "Liste incomplète. Mettez l’app à jour et réessayez.",
+        "noPin": "Cette boutique n’a pas de position GPS. Ajoutez-la.",
+        "gpsNeeded": "Enregistrez d’abord votre position GPS."
+      }
+    },
+    "errors": {
+      "network": "Pas de connexion. Vérifiez votre réseau et réessayez.",
+      "server": "Problème de serveur. Réessayez dans un instant.",
+      "forbidden": "Vous n’avez pas l’autorisation.",
+      "notFound": "Introuvable.",
+      "tooMany": "Trop d’essais. Patientez un peu.",
+      "planLimit": "Limite de votre offre atteinte. Retirez quelque chose ou contactez Rekebo.",
+      "shopLimit": "Nombre maximum de boutiques atteint pour un compte.",
+      "agentDailyLimit": "Limite d’enregistrements du jour atteinte. Reprenez demain.",
+      "itemArchived": "Cet article est archivé et non modifiable.",
+      "qrNotFound": "Aucune boutique pour ce code.",
+      "qrNotAvailable": "Ce kit est déjà utilisé ou indisponible.",
+      "claimExpired": "Cette réclamation a expiré. Demandez à l’agent de recommencer.",
+      "claimGone": "Cette réclamation n’est plus disponible.",
+      "requestOpen": "Une demande est déjà en cours.",
+      "alreadyVerified": "Cette boutique est déjà vérifiée.",
+      "profileIncomplete": "Complétez d’abord le profil (contact, position, photos).",
+      "evidenceRequired": "Ajoutez au moins 2 photos de preuve.",
+      "requestClosed": "Cette demande est déjà close.",
+      "roleRequired": "Réservé aux propriétaires et gérants.",
+      "inProgress": "Votre dernière action est en cours. Patientez.",
+      "staleList": "La liste a changé. Tirez pour actualiser.",
+      "photoRejected": "Cette photo ne convient pas. Prenez-en une autre.",
+      "fields": {
+        "required": "Cette réponse est obligatoire.",
+        "invalidOption": "Choisissez une option.",
+        "tooLong": "Trop long (60 caractères maximum).",
+        "unknown": "Champ inconnu.",
+        "price_min_required": "Saisissez le prix de départ.",
+        "price_max_below_min": "Le prix maximum ne peut être inférieur au prix de départ.",
+        "price_not_a_number": "Chiffres uniquement, par exemple 5000.",
+        "priceMinRequired": "Saisissez le prix de départ.",
+        "priceMaxBelowMin": "Le prix maximum ne peut être inférieur au prix de départ.",
+        "gradeNotForService": "Un service n’a pas d’état.",
+        "stockNotForService": "Un service n’a pas de stock.",
+        "stockNumber": "Chiffres uniquement.",
+        "attributesInvalid": "Certains détails sont invalides.",
+        "titleTooShort": "Titre trop court. Répondez à plus de questions.",
+        "phoneInvalid": "Saisissez un numéro valide.",
+        "categoryInvalid": "Catégorie invalide.",
+        "outOfCountry": "La position est hors du Rwanda.",
+        "areaMismatch": "La position n’est pas dans le district choisi.",
+        "slug": "Nom du lien : 3–32 lettres, chiffres ou tirets, pas que des chiffres.",
+        "slugTaken": "Ce nom est pris ou interdit. Essayez-en un autre."
+      }
+    }
+  },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
     "validation": {
