@@ -142,6 +142,8 @@ class Settings(BaseSettings):
                 raise ValueError("WHATSAPP_ACCESS_TOKEN and WHATSAPP_PHONE_NUMBER_ID are required")
             if self.otp_channel == "sms" and not (self.sms_username and self.sms_api_key):
                 raise ValueError("SMS_USERNAME and SMS_API_KEY are required")
+            if not self.web_public_url.startswith("https://"):
+                raise ValueError("WEB_PUBLIC_URL must be the public https address (message links)")
             if self.storage_backend != "s3":
                 raise ValueError("STORAGE_BACKEND=local is only allowed in local/test")
             if not (

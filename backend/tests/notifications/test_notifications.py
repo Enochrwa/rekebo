@@ -10,6 +10,7 @@ import pytest
 from app.core import clock
 from app.core.channels import ChannelMessage
 from app.core.message_templates import TEMPLATES, render
+from app.core.middleware import loggable_path
 from app.integrations.console import MemoryChannel
 from app.integrations.sms import AfricasTalkingChannel
 from app.integrations.whatsapp import WhatsAppCloudChannel
@@ -184,3 +185,10 @@ async def test_webhooks_require_signature_and_stop_on_reply(make_env) -> None:  
     assert (
         await env.client.post("/v1/webhooks/sms-dlr?secret=dlr", content=b"id=1&status=Success")
     ).status_code == 200
+
+
+def test_tracking_tokens_are_redacted_from_request_logs() -> None:
+    assert loggable_path("/v1/public/requests/track/ABC-123/cancel") == (
+        "/v1/public/requests/track/[redacted]/cancel"
+    )
+    assert loggable_path("/v1/me/requests") == "/v1/me/requests"
