@@ -12,6 +12,7 @@ export default function TabsLayout() {
   return (
     <Tabs screenOptions={{ tabBarActiveTintColor: th.primary, tabBarLabelStyle: { fontSize: 13 }, tabBarStyle: { minHeight: 56 } }}>
       <Tabs.Screen name="index" options={{ title: t('mobile.tabs.home'), headerShown: false, tabBarIcon: () => null }} />
+      <Tabs.Screen name="request" options={{ title: t('mobile.tabs.request'), tabBarIcon: () => null }} />
       <Tabs.Screen name="find" options={{ title: t('mobile.tabs.find'), tabBarIcon: () => null }} />
       <Tabs.Screen name="dashboard" options={{ title: t('mobile.tabs.shops'), tabBarIcon: () => null }} />
       <Tabs.Screen name="field" options={{ title: t('mobile.tabs.field'), tabBarIcon: () => null, href: agent ? undefined : null }} />

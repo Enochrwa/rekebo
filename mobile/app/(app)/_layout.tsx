@@ -7,6 +7,11 @@ export default function AppLayout() {
     <Stack>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="s/[slug]" options={{ title: t('mobile.detail.title') }} />
+      <Stack.Screen name="requests/index" options={{ title: t('requests.mine') }} />
+      <Stack.Screen name="requests/[id]" options={{ title: t('requests.mine') }} />
+      <Stack.Screen name="notices" options={{ title: t('notices.title') }} />
+      <Stack.Screen name="biz/[id]/requests/index" options={{ title: t('requests.inbox') }} />
+      <Stack.Screen name="biz/[id]/requests/[rid]" options={{ title: t('requests.inbox') }} />
       <Stack.Screen name="qr" options={{ title: t('mobile.qr.title') }} />
       <Stack.Screen name="biz/[id]/index" options={{ title: t('mobile.catalogue.title') }} />
       <Stack.Screen name="biz/[id]/item" options={{ title: t('mobile.item.screen') }} />
