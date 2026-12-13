@@ -26,12 +26,16 @@ async def get_many(session: AsyncSession, ids: list[UUID]) -> list[MediaAsset]:
     return list((await session.execute(select(MediaAsset).where(MediaAsset.id.in_(ids)))).scalars())
 
 
-async def count_pending(session: AsyncSession, *, user_id: UUID, now: datetime) -> int:
+async def count_pending(
+    session: AsyncSession, *, user_id: UUID | None, guest_ref: str | None, now: datetime
+) -> int:
     stmt = (
         select(func.count())
         .select_from(MediaAsset)
         .where(
-            MediaAsset.owner_user_id == user_id,
+            MediaAsset.owner_user_id == user_id
+            if user_id is not None
+            else MediaAsset.guest_ref == guest_ref,
             MediaAsset.status == "pending",
             MediaAsset.expires_at > now,
         )

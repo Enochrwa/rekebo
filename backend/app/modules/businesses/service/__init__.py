@@ -1,5 +1,6 @@
 """Businesses public facade."""
 
+from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
 
@@ -45,6 +46,41 @@ async def get_business(session: AsyncSession, business_id: UUID) -> Business:
     if biz is None:
         raise NotFound("business.not_found")
     return biz
+
+
+@dataclass(frozen=True)
+class RequestCandidate:
+    business_id: UUID
+    name: str
+    verification_tier: str
+    distance_m: int | None
+
+
+async def request_candidates(
+    session: AsyncSession,
+    *,
+    category_ids: list[UUID],
+    area_ids: list[UUID],
+    point: tuple[float, float] | None,
+    radius_m: int,
+    limit: int,
+) -> list[RequestCandidate]:
+    rows = await repo.request_candidates(
+        session,
+        category_ids=category_ids,
+        area_ids=area_ids,
+        point=point,
+        radius_m=radius_m,
+        limit=limit,
+    )
+    return [RequestCandidate(b.id, b.name, b.verification_tier, d) for b, d in rows]
+
+
+async def member_ids(
+    session: AsyncSession, business_id: UUID, *, roles: tuple[str, ...]
+) -> list[UUID]:
+    """Caller must have set the RLS context to this business."""
+    return [m.user_id for m in await repo.members(session, business_id) if m.role in roles]
 
 
 async def resolve_public(session: AsyncSession, slug: str) -> Business:
@@ -129,6 +165,7 @@ async def entitlements_view(session: AsyncSession, *, business_id: UUID) -> dict
 
 __all__ = [
     "BusinessContext",
+    "RequestCandidate",
     "accept_invitation",
     "admin_change_slug",
     "change_role",
@@ -144,6 +181,7 @@ __all__ = [
     "is_onboarding_agent",
     "list_invitations",
     "list_members",
+    "member_ids",
     "member_view",
     "my_businesses",
     "my_invitations",
@@ -151,6 +189,7 @@ __all__ = [
     "public_view",
     "remove_member",
     "replace_hours",
+    "request_candidates",
     "resolve_public",
     "revoke_invitation",
     "slug_status",

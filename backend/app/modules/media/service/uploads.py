@@ -59,13 +59,18 @@ async def create_upload(
     session: AsyncSession,
     ctx: MediaContext,
     *,
-    user_id: UUID,
+    user_id: UUID | None,
     purpose: str,
     content_type: str,
     size_bytes: int,
     now: datetime,
+    guest_ref: str | None = None,
 ) -> CreatedUpload:
     s = ctx.settings
+    if (user_id is None) == (guest_ref is None):
+        raise ValueError("exactly one owner: user_id or guest_ref")
+    if guest_ref is not None and purpose != "request_photo":
+        raise AppError("media.invalid_purpose", status=422, title="Unknown upload purpose")
     if purpose not in PURPOSE_POLICY or purpose not in RECIPES:
         raise AppError("media.invalid_purpose", status=422, title="Unknown upload purpose")
     if content_type not in CONTENT_TYPES:
@@ -77,7 +82,8 @@ async def create_upload(
             title="File too large",
             extra={"max_bytes": s.media_max_upload_bytes},
         )
-    if await repo.count_pending(session, user_id=user_id, now=now) >= s.media_max_pending_per_user:
+    pending = await repo.count_pending(session, user_id=user_id, guest_ref=guest_ref, now=now)
+    if pending >= s.media_max_pending_per_user:
         raise TooManyRequests("media.too_many_pending", retry_after=60)
 
     classification, bucket = PURPOSE_POLICY[purpose]
@@ -86,6 +92,7 @@ async def create_upload(
         MediaAsset(
             id=uuid7(),
             owner_user_id=user_id,
+            guest_ref=guest_ref,
             purpose=purpose,
             classification=classification,
             bucket=bucket,
@@ -117,11 +124,23 @@ async def _reject(
     return AppError(code, status=status, title="Upload rejected", persist=True)
 
 
+def _owned(asset: MediaAsset, user_id: UUID | None, guest_ref: str | None) -> bool:
+    if user_id is not None:
+        return asset.owner_user_id == user_id
+    return guest_ref is not None and asset.guest_ref == guest_ref
+
+
 async def complete_upload(
-    session: AsyncSession, ctx: MediaContext, *, asset_id: UUID, user_id: UUID, now: datetime
+    session: AsyncSession,
+    ctx: MediaContext,
+    *,
+    asset_id: UUID,
+    user_id: UUID | None,
+    now: datetime,
+    guest_ref: str | None = None,
 ) -> MediaAsset:
     asset = await repo.get(session, asset_id, lock=True)
-    if asset is None or asset.owner_user_id != user_id:
+    if asset is None or not _owned(asset, user_id, guest_ref):
         raise NotFound("media.not_found")
     if asset.status == "ready":
         return asset  # idempotent
@@ -279,3 +298,31 @@ async def purge_expired(session: AsyncSession, ctx: MediaContext, *, now: dateti
         await ctx.storage.delete(bucket=PRIVATE, key=_incoming_key(asset.id))
     await repo.delete_ids(session, [a.id for a in stale])
     return len(stale)
+
+
+async def ready_request_photos(
+    session: AsyncSession, ids: list[UUID], *, user_id: UUID | None, guest_ref: str | None
+) -> list[MediaAsset]:
+    """The caller's own, processed request photos; anything else is a 422."""
+    out: list[MediaAsset] = []
+    for asset_id in ids:
+        asset = await repo.get(session, asset_id, lock=False)
+        if (
+            asset is None
+            or not _owned(asset, user_id, guest_ref)
+            or asset.purpose != "request_photo"
+            or asset.status != "ready"
+        ):
+            raise AppError("media.not_usable", status=422, title="Photo is not ready")
+        out.append(asset)
+    return out
+
+
+async def assets_by_id(session: AsyncSession, ids: list[UUID]) -> list[MediaAsset]:
+    """Ready assets for a caller that has ALREADY authorised access to the referencing record."""
+    out: list[MediaAsset] = []
+    for asset_id in ids:
+        asset = await repo.get(session, asset_id, lock=False)
+        if asset is not None and asset.status == "ready":
+            out.append(asset)
+    return out

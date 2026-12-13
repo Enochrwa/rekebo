@@ -17,7 +17,7 @@ class ConsentGrantIn(BaseModel):
 class OtpRequestIn(BaseModel):
     phone: str = Field(min_length=5, max_length=32, examples=["0788 123 456"])
     channel: Literal["whatsapp", "sms"] = "whatsapp"
-    purpose: Literal["login"] = "login"
+    purpose: Literal["login", "guest_request"] = "login"
 
 
 class OtpRequestOut(BaseModel):

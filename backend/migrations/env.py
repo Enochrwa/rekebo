@@ -12,6 +12,8 @@ import app.modules.catalog.models
 import app.modules.geo.models
 import app.modules.identity.models
 import app.modules.media.models
+import app.modules.notifications.models
+import app.modules.requests.models
 import app.modules.search.models  # noqa: F401
 from alembic import context
 from app.core.config import get_settings

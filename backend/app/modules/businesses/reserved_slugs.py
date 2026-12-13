@@ -20,6 +20,10 @@ SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 ROUTES = frozenset(
     [
         "about",
+        "notifications",
+        "stop",
+        "track",
+        "me",
         "account",
         "admin",
         "agent",

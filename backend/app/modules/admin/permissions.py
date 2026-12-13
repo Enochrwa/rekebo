@@ -17,6 +17,7 @@ PERMISSIONS: dict[str, frozenset[str]] = {
             "roles.manage",
             "qr_kits.manage",
             "stats.read",
+            "ops.manage",
         }
     ),
     "moderator": frozenset(

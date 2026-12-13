@@ -9,12 +9,19 @@ from app.modules.identity.service.consents import (
 )
 from app.modules.identity.service.consents import apply as apply_consents
 from app.modules.identity.service.context import IdentityContext
-from app.modules.identity.service.otp import LoginResult, parse_phone, request_otp, verify_otp
+from app.modules.identity.service.otp import (
+    LoginResult,
+    parse_phone,
+    request_otp,
+    verify_otp,
+    verify_phone,
+)
 from app.modules.identity.service.profile import (
     Profile,
     UserLabel,
     get_profile,
     labels_for,
+    phone_of,
     update_profile,
     user_id_by_phone,
 )
@@ -52,6 +59,7 @@ __all__ = [
     "logout_family",
     "parse_phone",
     "pending_required",
+    "phone_of",
     "purge_expired_identity",
     "refresh_session",
     "request_otp",
@@ -64,4 +72,5 @@ __all__ = [
     "update_profile",
     "user_id_by_phone",
     "verify_otp",
+    "verify_phone",
 ]

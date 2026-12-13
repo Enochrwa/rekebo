@@ -130,19 +130,80 @@ async def request_otp(
             created_at=now,
         ),
     )
-    result = await ctx.channels.get(channel_name).send(
-        ChannelMessage(
-            recipient=identifier,
-            template_key="auth.otp",
-            variables={"code": code, "ttl_minutes": str(ctx.settings.otp_ttl_seconds // 60)},
-            lang=lang if lang in SUPPORTED_LANGS else "rw",
-        )
+    message = ChannelMessage(
+        recipient=identifier,
+        template_key="auth.otp",
+        variables={"code": code, "ttl_minutes": str(ctx.settings.otp_ttl_seconds // 60)},
+        lang=lang if lang in SUPPORTED_LANGS else "rw",
     )
+    result = await ctx.channels.get(channel_name).send(message)
+    if not result.accepted:
+        for fallback in ("whatsapp", "sms"):
+            if fallback == channel_name or not ctx.channels.has(fallback):
+                continue
+            log.warning("otp_channel_fallback", failed=channel_name, using=fallback)
+            result = await ctx.channels.get(fallback).send(message)
+            if result.accepted:
+                break
     if not result.accepted:
         # Roll the challenge back (no throttle penalty for a provider outage) and tell the client.
         log.error("otp_delivery_failed", channel=channel_name, error_code=result.error_code)
         raise AppError("otp.delivery_failed", status=503, title="Could not send the code")
     return ctx.settings.otp_ttl_seconds
+
+
+async def _check_code(
+    session: AsyncSession,
+    ctx: IdentityContext,
+    *,
+    identifier: str,
+    code: str,
+    purpose: str,
+    now: datetime,
+) -> OtpChallenge:
+    challenge = await otp_repo.latest_open_challenge(
+        session, identifier=identifier, purpose=purpose, lock=True
+    )
+    if (
+        challenge is None
+        or challenge.expires_at <= now
+        or challenge.attempts >= challenge.max_attempts
+    ):
+        raise AppError("otp.expired", status=401, title="Code expired or not requested")
+
+    matches = constant_time_equals(
+        challenge.code_hash, _code_hash(ctx, challenge.id, identifier, code)
+    )
+    if not matches:
+        challenge.attempts += 1
+        remaining = max(challenge.max_attempts - challenge.attempts, 0)
+        # persist=True: the failed attempt is committed even though we return an error.
+        raise AppError(
+            "otp.invalid",
+            status=401,
+            title="Incorrect code",
+            persist=True,
+            extra={"attempts_remaining": remaining},
+        )
+    return challenge
+
+
+async def verify_phone(
+    session: AsyncSession,
+    ctx: IdentityContext,
+    *,
+    phone: str,
+    code: str,
+    purpose: str,
+    now: datetime,
+) -> str:
+    """Prove ownership of a number WITHOUT creating an account (guest flow, S4-03)."""
+    identifier = parse_phone(phone, ctx)
+    challenge = await _check_code(
+        session, ctx, identifier=identifier, code=code, purpose=purpose, now=now
+    )
+    challenge.consumed_at = now
+    return identifier
 
 
 @dataclass(frozen=True)
@@ -167,30 +228,9 @@ async def verify_otp(
     now: datetime,
 ) -> LoginResult:
     identifier = parse_phone(phone, ctx)
-    challenge = await otp_repo.latest_open_challenge(
-        session, identifier=identifier, purpose="login", lock=True
+    challenge = await _check_code(
+        session, ctx, identifier=identifier, code=code, purpose="login", now=now
     )
-    if (
-        challenge is None
-        or challenge.expires_at <= now
-        or challenge.attempts >= challenge.max_attempts
-    ):
-        raise AppError("otp.expired", status=401, title="Code expired or not requested")
-
-    matches = constant_time_equals(
-        challenge.code_hash, _code_hash(ctx, challenge.id, identifier, code)
-    )
-    if not matches:
-        challenge.attempts += 1
-        remaining = max(challenge.max_attempts - challenge.attempts, 0)
-        # persist=True: the failed attempt is committed even though we return an error.
-        raise AppError(
-            "otp.invalid",
-            status=401,
-            title="Incorrect code",
-            persist=True,
-            extra={"attempts_remaining": remaining},
-        )
 
     existing = await users_repo.find_by_identifier(session, kind="phone", value=identifier)
     is_new = existing is None
