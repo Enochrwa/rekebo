@@ -41,6 +41,7 @@ function ShopFrame({ id, children }: { id: string; children: ReactNode }) {
   const manage = canManageCatalogue(b.my_role);
   const tabs = [
     { key: 'overview', href: `/shop/${id}`, show: true },
+    { key: 'requests', href: `/shop/${id}/requests`, show: !!b.my_role },
     { key: 'catalogue', href: `/shop/${id}/catalogue`, show: manage },
     { key: 'verification', href: `/shop/${id}/verification`, show: manage },
   ].filter((x) => x.show);

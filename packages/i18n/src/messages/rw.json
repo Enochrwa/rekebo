@@ -26,7 +26,8 @@
       "home": "[rw-todo] Home",
       "find": "[rw-todo] Find",
       "shops": "[rw-todo] My shops",
-      "field": "[rw-todo] Field"
+      "field": "[rw-todo] Field",
+      "request": "[rw-todo] Repair"
     },
     "common": {
       "askPrice": "[rw-todo] Ask for price",
@@ -438,7 +439,10 @@
     "shops": "[rw-todo] My shops",
     "claims": "[rw-todo] Shops for me",
     "agent": "[rw-todo] Field agent",
-    "admin": "[rw-todo] Admin"
+    "admin": "[rw-todo] Admin",
+    "request": "[rw-todo] Ask for a repair",
+    "requests": "[rw-todo] My requests",
+    "notices": "[rw-todo] Alerts"
   },
   "wizard": {
     "title": "[rw-todo] Open your shop on Rekebo",
@@ -708,7 +712,8 @@
     "tabs": {
       "overview": "[rw-todo] Overview",
       "catalogue": "[rw-todo] Catalogue",
-      "verification": "[rw-todo] Verification"
+      "verification": "[rw-todo] Verification",
+      "requests": "[rw-todo] Requests"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -1128,6 +1133,160 @@
       "malware": "[rw-todo] That file was refused for safety.",
       "too_many_pixels": "[rw-todo] That photo is too large. Take a smaller one.",
       "wrong_purpose": "[rw-todo] That photo cannot be used here."
+    },
+    "request": {
+      "daily_limit": "[rw-todo] You have reached today’s limit of requests.",
+      "closed": "[rw-todo] This request is closed.",
+      "not_found": "[rw-todo] This request was not found.",
+      "fault_invalid": "[rw-todo] Choose a fault from the list.",
+      "district_invalid": "[rw-todo] Choose a district.",
+      "category_invalid": "[rw-todo] Choose a device.",
+      "phone_required": "[rw-todo] Add a verified phone number first."
+    },
+    "guest": {
+      "session_expired": "[rw-todo] Your code session ended. Ask for a new code."
     }
+  },
+  "requests": {
+    "title": "[rw-todo] What needs fixing?",
+    "intro": "[rw-todo] Tell us once. Nearby shops that do this work get your request.",
+    "device": "[rw-todo] Device",
+    "choose": "[rw-todo] Choose…",
+    "fault": "[rw-todo] What is wrong?",
+    "district": "[rw-todo] District",
+    "description": "[rw-todo] Describe the problem",
+    "descriptionHint": "[rw-todo] At least 10 characters. Do not write your name or passwords.",
+    "urgency": "[rw-todo] How soon?",
+    "urgencyOptions": {
+      "today": "[rw-todo] Today",
+      "this_week": "[rw-todo] This week",
+      "flexible": "[rw-todo] No rush"
+    },
+    "useLocation": "[rw-todo] Use my location to find closer shops",
+    "locationSet": "[rw-todo] Location added",
+    "locationDenied": "[rw-todo] Location not available. The district is enough.",
+    "photos": "[rw-todo] Photos (up to 3, optional)",
+    "addPhoto": "[rw-todo] Add photo",
+    "removePhoto": "[rw-todo] Remove photo {n}",
+    "sharePhone": "[rw-todo] Shops that can help may call or WhatsApp me",
+    "notifyWhatsapp": "[rw-todo] Send me updates on WhatsApp",
+    "notifySms": "[rw-todo] Send me updates by SMS",
+    "terms": "[rw-todo] I am 18 or older and accept the terms and privacy notice",
+    "phone": "[rw-todo] Your phone number",
+    "phoneHint": "[rw-todo] We send a code to confirm it. No account needed.",
+    "sendCode": "[rw-todo] Send me a code",
+    "code": "[rw-todo] 6-digit code",
+    "send": "[rw-todo] Send request",
+    "incomplete": "[rw-todo] Choose a device and district, describe the problem and accept the terms.",
+    "photoFailed": "[rw-todo] A photo could not be uploaded. Remove it or try again.",
+    "status": {
+      "open": "[rw-todo] Looking for shops",
+      "matched": "[rw-todo] Sent to shops",
+      "unmatched": "[rw-todo] No shop found yet",
+      "cancelled": "[rw-todo] Cancelled",
+      "expired": "[rw-todo] Expired"
+    },
+    "sentTo": "[rw-todo] Sent to {count} shop(s)",
+    "unmatchedHelp": "[rw-todo] No shop near you takes this yet. You can search the directory instead.",
+    "findShops": "[rw-todo] Find a shop",
+    "shops": "[rw-todo] Shops",
+    "shopStatus": {
+      "notified": "[rw-todo] Not seen yet",
+      "viewed": "[rw-todo] Seen",
+      "interested": "[rw-todo] Can help",
+      "declined": "[rw-todo] Cannot help"
+    },
+    "call": "[rw-todo] Call",
+    "whatsapp": "[rw-todo] WhatsApp",
+    "viewShop": "[rw-todo] View shop",
+    "cancel": "[rw-todo] Cancel request",
+    "cancelConfirm": "[rw-todo] Cancel this request? Shops will no longer see your number.",
+    "keep": "[rw-todo] Keep it",
+    "copyLink": "[rw-todo] Copy tracking link",
+    "copied": "[rw-todo] Copied",
+    "notFound": "[rw-todo] This request was not found. Check the link.",
+    "mine": "[rw-todo] My requests",
+    "empty": "[rw-todo] You have not asked for a repair yet.",
+    "new": "[rw-todo] Ask for a repair",
+    "loadMore": "[rw-todo] Load more",
+    "inbox": "[rw-todo] Requests",
+    "inboxEmpty": "[rw-todo] No requests yet. Keep your categories and location up to date.",
+    "interested": "[rw-todo] I can help",
+    "decline": "[rw-todo] Not for us",
+    "declineReason": "[rw-todo] Reason (optional)",
+    "reasons": {
+      "busy": "[rw-todo] Too busy",
+      "no_parts": "[rw-todo] No parts",
+      "not_my_service": "[rw-todo] We do not do this",
+      "too_far": "[rw-todo] Too far",
+      "other": "[rw-todo] Other"
+    },
+    "customerPhone": "[rw-todo] Customer’s number",
+    "phoneHidden": "[rw-todo] The number appears after you say you can help, if the customer allowed it.",
+    "distance": "[rw-todo] {km} km away",
+    "photoCount": "[rw-todo] {count} photo(s)",
+    "accepting": "[rw-todo] Receiving new requests",
+    "paused": "[rw-todo] New requests are paused",
+    "pause": "[rw-todo] Pause",
+    "resume": "[rw-todo] Resume",
+    "alertsHint": "[rw-todo] Turn on WhatsApp or SMS alerts so you do not miss a request.",
+    "alertsLink": "[rw-todo] Alert settings",
+    "faults": {
+      "screen_broken": "[rw-todo] Broken screen",
+      "battery": "[rw-todo] Battery",
+      "charging": "[rw-todo] Charging",
+      "water_damage": "[rw-todo] Water damage",
+      "software": "[rw-todo] Software",
+      "camera": "[rw-todo] Camera",
+      "sound": "[rw-todo] Speaker or microphone",
+      "no_power": "[rw-todo] Does not turn on",
+      "keyboard": "[rw-todo] Keyboard",
+      "slow": "[rw-todo] Very slow",
+      "overheating": "[rw-todo] Overheating",
+      "not_cooling": "[rw-todo] Not cooling",
+      "noise": "[rw-todo] Strange noise",
+      "leaking": "[rw-todo] Leaking",
+      "paper_jam": "[rw-todo] Paper jam",
+      "print_quality": "[rw-todo] Poor print quality",
+      "no_picture": "[rw-todo] No picture",
+      "no_sound": "[rw-todo] No sound",
+      "no_signal": "[rw-todo] No signal",
+      "installation": "[rw-todo] Installation",
+      "not_spinning": "[rw-todo] Not spinning",
+      "not_heating": "[rw-todo] Not heating",
+      "low_output": "[rw-todo] Low output",
+      "other": "[rw-todo] Something else"
+    }
+  },
+  "notices": {
+    "title": "[rw-todo] Alerts",
+    "empty": "[rw-todo] Nothing new.",
+    "markAll": "[rw-todo] Mark all read",
+    "unread": "[rw-todo] New",
+    "kinds": {
+      "request_new": "[rw-todo] New request: {item} in {district}",
+      "request_received": "[rw-todo] Your request was sent to {count} shop(s)",
+      "request_unmatched": "[rw-todo] No shop found yet for your request",
+      "request_shop_interested": "[rw-todo] {shop} can help with your request"
+    },
+    "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
+    "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
+    "whatsapp": "[rw-todo] WhatsApp",
+    "sms": "[rw-todo] SMS",
+    "first": "[rw-todo] Try first",
+    "quietFrom": "[rw-todo] Quiet from",
+    "quietTo": "[rw-todo] Until",
+    "quietHint": "[rw-todo] Messages wait until quiet hours end (Kigali time).",
+    "topics": {
+      "new_requests": "[rw-todo] New requests for my shop",
+      "request_updates": "[rw-todo] Updates on my requests"
+    },
+    "save": "[rw-todo] Save",
+    "saved": "[rw-todo] Saved",
+    "stopTitle": "[rw-todo] Stop messages",
+    "stopBody": "[rw-todo] Stop WhatsApp and SMS messages from Rekebo to this number. Sign-in codes are not affected.",
+    "stopButton": "[rw-todo] Stop messages",
+    "stopped": "[rw-todo] Done. We will not message this number again.",
+    "stopFailed": "[rw-todo] This stop link is not valid."
   }
 }

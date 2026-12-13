@@ -26,7 +26,8 @@
       "home": "Home",
       "find": "Find",
       "shops": "My shops",
-      "field": "Field"
+      "field": "Field",
+      "request": "Repair"
     },
     "common": {
       "askPrice": "Ask for price",
@@ -438,7 +439,10 @@
     "shops": "My shops",
     "claims": "Shops for me",
     "agent": "Field agent",
-    "admin": "Admin"
+    "admin": "Admin",
+    "request": "Ask for a repair",
+    "requests": "My requests",
+    "notices": "Alerts"
   },
   "wizard": {
     "title": "Open your shop on Rekebo",
@@ -708,7 +712,8 @@
     "tabs": {
       "overview": "Overview",
       "catalogue": "Catalogue",
-      "verification": "Verification"
+      "verification": "Verification",
+      "requests": "Requests"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -1128,6 +1133,160 @@
       "malware": "That file was refused for safety.",
       "too_many_pixels": "That photo is too large. Take a smaller one.",
       "wrong_purpose": "That photo cannot be used here."
+    },
+    "request": {
+      "daily_limit": "You have reached today’s limit of requests.",
+      "closed": "This request is closed.",
+      "not_found": "This request was not found.",
+      "fault_invalid": "Choose a fault from the list.",
+      "district_invalid": "Choose a district.",
+      "category_invalid": "Choose a device.",
+      "phone_required": "Add a verified phone number first."
+    },
+    "guest": {
+      "session_expired": "Your code session ended. Ask for a new code."
     }
+  },
+  "requests": {
+    "title": "What needs fixing?",
+    "intro": "Tell us once. Nearby shops that do this work get your request.",
+    "device": "Device",
+    "choose": "Choose…",
+    "fault": "What is wrong?",
+    "district": "District",
+    "description": "Describe the problem",
+    "descriptionHint": "At least 10 characters. Do not write your name or passwords.",
+    "urgency": "How soon?",
+    "urgencyOptions": {
+      "today": "Today",
+      "this_week": "This week",
+      "flexible": "No rush"
+    },
+    "useLocation": "Use my location to find closer shops",
+    "locationSet": "Location added",
+    "locationDenied": "Location not available. The district is enough.",
+    "photos": "Photos (up to 3, optional)",
+    "addPhoto": "Add photo",
+    "removePhoto": "Remove photo {n}",
+    "sharePhone": "Shops that can help may call or WhatsApp me",
+    "notifyWhatsapp": "Send me updates on WhatsApp",
+    "notifySms": "Send me updates by SMS",
+    "terms": "I am 18 or older and accept the terms and privacy notice",
+    "phone": "Your phone number",
+    "phoneHint": "We send a code to confirm it. No account needed.",
+    "sendCode": "Send me a code",
+    "code": "6-digit code",
+    "send": "Send request",
+    "incomplete": "Choose a device and district, describe the problem and accept the terms.",
+    "photoFailed": "A photo could not be uploaded. Remove it or try again.",
+    "status": {
+      "open": "Looking for shops",
+      "matched": "Sent to shops",
+      "unmatched": "No shop found yet",
+      "cancelled": "Cancelled",
+      "expired": "Expired"
+    },
+    "sentTo": "Sent to {count} shop(s)",
+    "unmatchedHelp": "No shop near you takes this yet. You can search the directory instead.",
+    "findShops": "Find a shop",
+    "shops": "Shops",
+    "shopStatus": {
+      "notified": "Not seen yet",
+      "viewed": "Seen",
+      "interested": "Can help",
+      "declined": "Cannot help"
+    },
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "viewShop": "View shop",
+    "cancel": "Cancel request",
+    "cancelConfirm": "Cancel this request? Shops will no longer see your number.",
+    "keep": "Keep it",
+    "copyLink": "Copy tracking link",
+    "copied": "Copied",
+    "notFound": "This request was not found. Check the link.",
+    "mine": "My requests",
+    "empty": "You have not asked for a repair yet.",
+    "new": "Ask for a repair",
+    "loadMore": "Load more",
+    "inbox": "Requests",
+    "inboxEmpty": "No requests yet. Keep your categories and location up to date.",
+    "interested": "I can help",
+    "decline": "Not for us",
+    "declineReason": "Reason (optional)",
+    "reasons": {
+      "busy": "Too busy",
+      "no_parts": "No parts",
+      "not_my_service": "We do not do this",
+      "too_far": "Too far",
+      "other": "Other"
+    },
+    "customerPhone": "Customer’s number",
+    "phoneHidden": "The number appears after you say you can help, if the customer allowed it.",
+    "distance": "{km} km away",
+    "photoCount": "{count} photo(s)",
+    "accepting": "Receiving new requests",
+    "paused": "New requests are paused",
+    "pause": "Pause",
+    "resume": "Resume",
+    "alertsHint": "Turn on WhatsApp or SMS alerts so you do not miss a request.",
+    "alertsLink": "Alert settings",
+    "faults": {
+      "screen_broken": "Broken screen",
+      "battery": "Battery",
+      "charging": "Charging",
+      "water_damage": "Water damage",
+      "software": "Software",
+      "camera": "Camera",
+      "sound": "Speaker or microphone",
+      "no_power": "Does not turn on",
+      "keyboard": "Keyboard",
+      "slow": "Very slow",
+      "overheating": "Overheating",
+      "not_cooling": "Not cooling",
+      "noise": "Strange noise",
+      "leaking": "Leaking",
+      "paper_jam": "Paper jam",
+      "print_quality": "Poor print quality",
+      "no_picture": "No picture",
+      "no_sound": "No sound",
+      "no_signal": "No signal",
+      "installation": "Installation",
+      "not_spinning": "Not spinning",
+      "not_heating": "Not heating",
+      "low_output": "Low output",
+      "other": "Something else"
+    }
+  },
+  "notices": {
+    "title": "Alerts",
+    "empty": "Nothing new.",
+    "markAll": "Mark all read",
+    "unread": "New",
+    "kinds": {
+      "request_new": "New request: {item} in {district}",
+      "request_received": "Your request was sent to {count} shop(s)",
+      "request_unmatched": "No shop found yet for your request",
+      "request_shop_interested": "{shop} can help with your request"
+    },
+    "prefsTitle": "WhatsApp and SMS alerts",
+    "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
+    "whatsapp": "WhatsApp",
+    "sms": "SMS",
+    "first": "Try first",
+    "quietFrom": "Quiet from",
+    "quietTo": "Until",
+    "quietHint": "Messages wait until quiet hours end (Kigali time).",
+    "topics": {
+      "new_requests": "New requests for my shop",
+      "request_updates": "Updates on my requests"
+    },
+    "save": "Save",
+    "saved": "Saved",
+    "stopTitle": "Stop messages",
+    "stopBody": "Stop WhatsApp and SMS messages from Rekebo to this number. Sign-in codes are not affected.",
+    "stopButton": "Stop messages",
+    "stopped": "Done. We will not message this number again.",
+    "stopFailed": "This stop link is not valid."
   }
 }

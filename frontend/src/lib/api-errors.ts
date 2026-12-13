@@ -15,6 +15,8 @@ export const KNOWN_PROBLEMS: ReadonlySet<string> = new Set([
   'qr_kit.in_use', 'qr_kit.not_available', 'qr_kit.not_found', 'qr_kit.voided',
   'claim.expired', 'claim.not_found', 'role.unknown', 'roles.self_demotion', 'agent.daily_limit',
   'search.distance_needs_point', 'search.lat_lng_together', 'search.radius_needs_point',
+  'request.daily_limit', 'request.closed', 'request.not_found', 'request.fault_invalid', 'request.district_invalid',
+  'request.category_invalid', 'request.phone_required', 'guest.session_expired',
   'phone.invalid', 'media.too_large', 'media.too_many_pending', 'media.invalid_image', 'media.unsupported_type',
   'media.malware', 'media.too_many_pixels', 'media.wrong_purpose',
 ]);

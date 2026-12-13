@@ -92,7 +92,7 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
                     variables={
                         "item": item,
                         "district": area,
-                        "link": f"{web}/dashboard/{business_id}/requests/{request.id}",
+                        "link": f"{web}/shop/{business_id}/requests/{request.id}",
                     },
                     dedupe_key=dedupe,
                     request_id=request.id,

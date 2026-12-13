@@ -26,7 +26,8 @@
       "home": "Accueil",
       "find": "Chercher",
       "shops": "Mes boutiques",
-      "field": "Terrain"
+      "field": "Terrain",
+      "request": "Réparer"
     },
     "common": {
       "askPrice": "Prix sur demande",
@@ -438,7 +439,10 @@
     "shops": "Mes boutiques",
     "claims": "Boutiques pour moi",
     "agent": "Agent de terrain",
-    "admin": "Administration"
+    "admin": "Administration",
+    "request": "Demander",
+    "requests": "Mes demandes",
+    "notices": "Alertes"
   },
   "wizard": {
     "title": "Ouvrez votre boutique sur Rekebo",
@@ -708,7 +712,8 @@
     "tabs": {
       "overview": "Aperçu",
       "catalogue": "Catalogue",
-      "verification": "Vérification"
+      "verification": "Vérification",
+      "requests": "Demandes"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -1128,6 +1133,160 @@
       "malware": "Ce fichier a été refusé par sécurité.",
       "too_many_pixels": "Cette photo est trop grande. Prenez-en une plus petite.",
       "wrong_purpose": "Cette photo ne peut pas être utilisée ici."
+    },
+    "request": {
+      "daily_limit": "Vous avez atteint la limite de demandes du jour.",
+      "closed": "Cette demande est fermée.",
+      "not_found": "Demande introuvable.",
+      "fault_invalid": "Choisissez un problème dans la liste.",
+      "district_invalid": "Choisissez un district.",
+      "category_invalid": "Choisissez un appareil.",
+      "phone_required": "Ajoutez d’abord un numéro vérifié."
+    },
+    "guest": {
+      "session_expired": "Votre session a expiré. Demandez un nouveau code."
     }
+  },
+  "requests": {
+    "title": "Qu’est-ce qui doit être réparé ?",
+    "intro": "Dites-le une fois. Les ateliers proches qui font ce travail reçoivent votre demande.",
+    "device": "Appareil",
+    "choose": "Choisir…",
+    "fault": "Quel est le problème ?",
+    "district": "District",
+    "description": "Décrivez le problème",
+    "descriptionHint": "Au moins 10 caractères. N’écrivez ni votre nom ni de mot de passe.",
+    "urgency": "Dans quel délai ?",
+    "urgencyOptions": {
+      "today": "Aujourd’hui",
+      "this_week": "Cette semaine",
+      "flexible": "Pas pressé"
+    },
+    "useLocation": "Utiliser ma position pour trouver plus près",
+    "locationSet": "Position ajoutée",
+    "locationDenied": "Position indisponible. Le district suffit.",
+    "photos": "Photos (3 maximum, facultatif)",
+    "addPhoto": "Ajouter une photo",
+    "removePhoto": "Retirer la photo {n}",
+    "sharePhone": "Les ateliers qui peuvent aider peuvent m’appeler ou m’écrire",
+    "notifyWhatsapp": "Envoyez-moi les nouvelles sur WhatsApp",
+    "notifySms": "Envoyez-moi les nouvelles par SMS",
+    "terms": "J’ai 18 ans ou plus et j’accepte les conditions et l’avis de confidentialité",
+    "phone": "Votre numéro de téléphone",
+    "phoneHint": "Nous envoyons un code de confirmation. Aucun compte requis.",
+    "sendCode": "Envoyez-moi un code",
+    "code": "Code à 6 chiffres",
+    "send": "Envoyer la demande",
+    "incomplete": "Choisissez l’appareil et le district, décrivez le problème et acceptez les conditions.",
+    "photoFailed": "Une photo n’a pas pu être envoyée. Retirez-la ou réessayez.",
+    "status": {
+      "open": "Recherche d’ateliers",
+      "matched": "Envoyée aux ateliers",
+      "unmatched": "Aucun atelier trouvé",
+      "cancelled": "Annulée",
+      "expired": "Expirée"
+    },
+    "sentTo": "Envoyée à {count} atelier(s)",
+    "unmatchedHelp": "Aucun atelier proche ne la prend encore. Vous pouvez chercher dans l’annuaire.",
+    "findShops": "Trouver un atelier",
+    "shops": "Ateliers",
+    "shopStatus": {
+      "notified": "Pas encore vue",
+      "viewed": "Vue",
+      "interested": "Peut aider",
+      "declined": "Ne peut pas aider"
+    },
+    "call": "Appeler",
+    "whatsapp": "WhatsApp",
+    "viewShop": "Voir l’atelier",
+    "cancel": "Annuler la demande",
+    "cancelConfirm": "Annuler cette demande ? Les ateliers ne verront plus votre numéro.",
+    "keep": "La garder",
+    "copyLink": "Copier le lien de suivi",
+    "copied": "Copié",
+    "notFound": "Demande introuvable. Vérifiez le lien.",
+    "mine": "Mes demandes",
+    "empty": "Vous n’avez pas encore fait de demande.",
+    "new": "Demander une réparation",
+    "loadMore": "Voir plus",
+    "inbox": "Demandes",
+    "inboxEmpty": "Pas encore de demandes. Gardez vos catégories et votre position à jour.",
+    "interested": "Je peux aider",
+    "decline": "Pas pour nous",
+    "declineReason": "Raison (facultatif)",
+    "reasons": {
+      "busy": "Trop occupés",
+      "no_parts": "Pas de pièces",
+      "not_my_service": "Nous ne faisons pas cela",
+      "too_far": "Trop loin",
+      "other": "Autre"
+    },
+    "customerPhone": "Numéro du client",
+    "phoneHidden": "Le numéro apparaît après votre réponse positive, si le client l’a permis.",
+    "distance": "à {km} km",
+    "photoCount": "{count} photo(s)",
+    "accepting": "Vous recevez des demandes",
+    "paused": "Les demandes sont en pause",
+    "pause": "Mettre en pause",
+    "resume": "Reprendre",
+    "alertsHint": "Activez les alertes WhatsApp ou SMS pour ne manquer aucune demande.",
+    "alertsLink": "Réglages des alertes",
+    "faults": {
+      "screen_broken": "Écran cassé",
+      "battery": "Batterie",
+      "charging": "Charge",
+      "water_damage": "Dégât des eaux",
+      "software": "Logiciel",
+      "camera": "Appareil photo",
+      "sound": "Haut-parleur ou micro",
+      "no_power": "Ne s’allume pas",
+      "keyboard": "Clavier",
+      "slow": "Très lent",
+      "overheating": "Surchauffe",
+      "not_cooling": "Ne refroidit pas",
+      "noise": "Bruit anormal",
+      "leaking": "Fuite",
+      "paper_jam": "Bourrage papier",
+      "print_quality": "Mauvaise impression",
+      "no_picture": "Pas d’image",
+      "no_sound": "Pas de son",
+      "no_signal": "Pas de signal",
+      "installation": "Installation",
+      "not_spinning": "N’essore pas",
+      "not_heating": "Ne chauffe pas",
+      "low_output": "Faible rendement",
+      "other": "Autre chose"
+    }
+  },
+  "notices": {
+    "title": "Alertes",
+    "empty": "Rien de nouveau.",
+    "markAll": "Tout marquer comme lu",
+    "unread": "Nouveau",
+    "kinds": {
+      "request_new": "Nouvelle demande : {item} à {district}",
+      "request_received": "Votre demande a été envoyée à {count} atelier(s)",
+      "request_unmatched": "Aucun atelier trouvé pour votre demande",
+      "request_shop_interested": "{shop} peut vous aider"
+    },
+    "prefsTitle": "Alertes WhatsApp et SMS",
+    "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
+    "whatsapp": "WhatsApp",
+    "sms": "SMS",
+    "first": "Essayer d’abord",
+    "quietFrom": "Silence à partir de",
+    "quietTo": "Jusqu’à",
+    "quietHint": "Les messages attendent la fin du silence (heure de Kigali).",
+    "topics": {
+      "new_requests": "Nouvelles demandes pour mon atelier",
+      "request_updates": "Nouvelles de mes demandes"
+    },
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "stopTitle": "Arrêter les messages",
+    "stopBody": "Arrêter les messages WhatsApp et SMS de Rekebo vers ce numéro. Les codes de connexion ne sont pas concernés.",
+    "stopButton": "Arrêter les messages",
+    "stopped": "C’est fait. Nous n’écrirons plus à ce numéro.",
+    "stopFailed": "Ce lien d’arrêt n’est pas valide."
   }
 }

@@ -1,5 +1,6 @@
 import { locales, messages } from '@rekebo/i18n';
 import { getTranslations } from 'next-intl/server';
+import Link from 'next/link';
 import { HomeCta } from '@/features/auth/home-cta';
 
 export default async function Home() {
@@ -8,6 +9,9 @@ export default async function Home() {
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-6">
       <h1 className="text-3xl font-bold text-teal-600">{t('app.name')}</h1>
       <p className="text-lg">{t('app.tagline')}</p>
+      <Link href="/request" className="flex min-h-14 items-center justify-center rounded-lg bg-teal-600 font-semibold text-white">
+        {t('requests.title')}
+      </Link>
       <HomeCta />
       <section aria-label="Languages" className="rounded-lg border border-gray-200 p-4">
         <ul className="space-y-1">
