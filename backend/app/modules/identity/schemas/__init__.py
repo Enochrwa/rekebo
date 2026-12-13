@@ -14,10 +14,13 @@ class ConsentGrantIn(BaseModel):
     granted: bool = True
 
 
+RESEND_AFTER = 30  # seconds; returned with every accepted code request
+
+
 class OtpRequestIn(BaseModel):
     phone: str = Field(min_length=5, max_length=32, examples=["0788 123 456"])
     channel: Literal["whatsapp", "sms"] = "whatsapp"
-    purpose: Literal["login", "guest_request"] = "login"
+    purpose: Literal["login"] = "login"
 
 
 class OtpRequestOut(BaseModel):

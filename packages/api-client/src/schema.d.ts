@@ -1011,6 +1011,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/guest/otp": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send a guest a one-time code
+         * @description Same throttles as sign-in codes. The code only works with `/guest/verify`.
+         */
+        post: operations["guest_otp_v1_guest_otp_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/guest/verify": {
         parameters: {
             query?: never;
@@ -1022,7 +1042,7 @@ export interface paths {
         put?: never;
         /**
          * Prove a phone number without creating an account
-         * @description Request the code with `POST /auth/otp/request` and `purpose=guest_request`.
+         * @description Request the code with `POST /guest/otp`.
          */
         post: operations["guest_verify_v1_guest_verify_post"];
         delete?: never;
@@ -2263,6 +2283,23 @@ export interface components {
              */
             template_id: string;
         };
+        /**
+         * GuestCodeIn
+         * @description Guests have their own endpoint so the sign-in contract stays unchanged.
+         */
+        GuestCodeIn: {
+            /**
+             * Channel
+             * @default whatsapp
+             * @enum {string}
+             */
+            channel: "whatsapp" | "sms";
+            /**
+             * Phone
+             * @example 0788 123 456
+             */
+            phone: string;
+        };
         /** GuestSessionOut */
         GuestSessionOut: {
             /** Expires In */
@@ -2795,9 +2832,9 @@ export interface components {
             /**
              * Purpose
              * @default login
-             * @enum {string}
+             * @constant
              */
-            purpose: "login" | "guest_request";
+            purpose: "login";
         };
         /** OtpRequestOut */
         OtpRequestOut: {
@@ -5945,6 +5982,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MediaOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    guest_otp_v1_guest_otp_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuestCodeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OtpRequestOut"];
                 };
             };
             /** @description Validation Error */

@@ -59,7 +59,7 @@ export function RequestForm({ client = publicClient() }: { client?: ApiClient })
   }
 
   async function sendCode(e164: string) {
-    const r = await client.POST('/v1/auth/otp/request', { body: { phone: e164, purpose: 'guest_request', channel: 'whatsapp' } });
+    const r = await client.POST('/v1/guest/otp', { params: { query: { lang: apiLang() } }, body: { phone: e164, channel: 'whatsapp' } });
     // "too soon" means an earlier code is still valid: let them type it.
     if (!r.response.ok && r.response.status !== 429) unwrap(r);
     setCodeSent(true);

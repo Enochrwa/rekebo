@@ -13,6 +13,7 @@ from app.api.deps import (
     BusinessPrincipal,
     CurrentPrincipal,
     IdentityCtx,
+    IpHash,
     OptionalPrincipal,
     require_membership,
 )
@@ -26,12 +27,14 @@ from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
 from app.modules.geo import service as geo
 from app.modules.identity import service as identity
+from app.modules.identity.schemas import RESEND_AFTER, OtpRequestOut
 from app.modules.media import service as media
 from app.modules.media.schemas import CreateMediaIn, CreateMediaOut, MediaOut, UploadTarget
 from app.modules.notifications import service as notifications
 from app.modules.requests import service
 from app.modules.requests.schemas import (
     FaultDeviceOut,
+    GuestCodeIn,
     GuestSessionOut,
     GuestVerifyIn,
     PhotoOut,
@@ -197,10 +200,49 @@ async def request_options(session: DbSession, lang: LangQ = "rw") -> list[FaultD
 
 
 @router.post(
+    "/guest/otp",
+    status_code=202,
+    response_model=OtpRequestOut,
+    summary="Send a guest a one-time code",
+    description="Same throttles as sign-in codes. The code only works with `/guest/verify`.",
+)
+async def guest_otp(
+    body: GuestCodeIn,
+    session: DbSession,
+    identity_ctx: IdentityCtx,
+    ip_hash: IpHash,
+    idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key")] = None,
+    lang: LangQ = "rw",
+) -> OtpRequestOut | JSONResponse:
+    e164 = identity.parse_phone(body.phone, identity_ctx)
+    handle = await begin_idempotent(
+        session,
+        key=idempotency_key,
+        principal=f"ip:{ip_hash or 'unknown'}",
+        fingerprint=f"POST /v1/guest/otp|{e164}|{body.channel}",
+    )
+    if handle.replay is not None:
+        return JSONResponse(handle.replay.body, status_code=handle.replay.status_code)
+    expires_in = await identity.request_otp(
+        session,
+        identity_ctx,
+        phone=body.phone,
+        requested_channel=body.channel,
+        purpose="guest_request",
+        ip_hash=ip_hash,
+        lang=lang,
+        now=utcnow(),
+    )
+    out = OtpRequestOut(expires_in=expires_in, resend_after=RESEND_AFTER)
+    await handle.complete(202, out.model_dump(mode="json"))
+    return out
+
+
+@router.post(
     "/guest/verify",
     response_model=GuestSessionOut,
     summary="Prove a phone number without creating an account",
-    description="Request the code with `POST /auth/otp/request` and `purpose=guest_request`.",
+    description="Request the code with `POST /guest/otp`.",
 )
 async def guest_verify(
     body: GuestVerifyIn, session: DbSession, ctx: Ctx, identity_ctx: IdentityCtx

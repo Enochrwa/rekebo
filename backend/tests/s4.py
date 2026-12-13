@@ -53,9 +53,7 @@ async def opted_in_shop(env: Env, *, district: str, lat: float, lng: float) -> t
 
 async def guest(env: Env, phone: str | None = None) -> tuple[str, str]:
     phone = phone or env.new_phone()
-    r = await env.client.post(
-        "/v1/auth/otp/request", json={"phone": phone, "purpose": "guest_request"}
-    )
+    r = await env.client.post("/v1/guest/otp", json={"phone": phone})
     assert r.status_code == 202, r.text
     r = await env.client.post(
         "/v1/guest/verify", json={"phone": phone, "code": env.channel.last_code()}

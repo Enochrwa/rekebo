@@ -1608,6 +1608,34 @@
         "title": "FromTemplateIn",
         "type": "object"
       },
+      "GuestCodeIn": {
+        "description": "Guests have their own endpoint so the sign-in contract stays unchanged.",
+        "properties": {
+          "channel": {
+            "default": "whatsapp",
+            "enum": [
+              "whatsapp",
+              "sms"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "phone": {
+            "examples": [
+              "0788 123 456"
+            ],
+            "maxLength": 32,
+            "minLength": 5,
+            "title": "Phone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone"
+        ],
+        "title": "GuestCodeIn",
+        "type": "object"
+      },
       "GuestSessionOut": {
         "properties": {
           "expires_in": {
@@ -3070,11 +3098,8 @@
             "type": "string"
           },
           "purpose": {
+            "const": "login",
             "default": "login",
-            "enum": [
-              "login",
-              "guest_request"
-            ],
             "title": "Purpose",
             "type": "string"
           }
@@ -9501,9 +9526,80 @@
         ]
       }
     },
+    "/v1/guest/otp": {
+      "post": {
+        "description": "Same throttles as sign-in codes. The code only works with `/guest/verify`.",
+        "operationId": "guest_otp_v1_guest_otp_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuestCodeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OtpRequestOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Send a guest a one-time code",
+        "tags": [
+          "requests"
+        ]
+      }
+    },
     "/v1/guest/verify": {
       "post": {
-        "description": "Request the code with `POST /auth/otp/request` and `purpose=guest_request`.",
+        "description": "Request the code with `POST /guest/otp`.",
         "operationId": "guest_verify_v1_guest_verify_post",
         "requestBody": {
           "content": {

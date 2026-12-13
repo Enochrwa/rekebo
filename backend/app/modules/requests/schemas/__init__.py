@@ -16,6 +16,13 @@ class FaultDeviceOut(BaseModel):
     faults: list[str]
 
 
+class GuestCodeIn(BaseModel):
+    """Guests have their own endpoint so the sign-in contract stays unchanged."""
+
+    phone: str = Field(min_length=5, max_length=32, examples=["0788 123 456"])
+    channel: Channel = "whatsapp"
+
+
 class GuestVerifyIn(BaseModel):
     phone: str = Field(min_length=5, max_length=32)
     code: str = Field(min_length=6, max_length=9)
