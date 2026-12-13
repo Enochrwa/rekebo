@@ -76,7 +76,9 @@ async def test_sms_adapter_maps_provider_status(status: int, accepted: bool) -> 
 async def _ask(env, district: str) -> tuple[dict, str]:  # type: ignore[no-untyped-def, type-arg]
     token, phone = await guest(env)
     body = await request_body(env, district=district, notify_channels=["whatsapp", "sms"])
-    r = await env.client.post("/v1/requests", json=body, headers=headers(**{"X-Guest-Token": token}))
+    r = await env.client.post(
+        "/v1/requests", json=body, headers=headers(**{"X-Guest-Token": token})
+    )
     assert r.status_code == 201, r.text
     return r.json(), phone
 
@@ -127,9 +129,7 @@ async def test_falls_back_to_sms_and_dead_letters_when_both_fail(make_env, admin
     dead = (await env.client.get("/v1/admin/dead-letters", headers=auth(admin))).json()
     assert dead and dead[0]["topic"] == "notification.send"
     sms.fail = False
-    r = await env.client.post(
-        f"/v1/admin/dead-letters/{dead[0]['id']}/replay", headers=auth(admin)
-    )
+    r = await env.client.post(f"/v1/admin/dead-letters/{dead[0]['id']}/replay", headers=auth(admin))
     assert r.status_code == 204, r.text
     await worker.drain()
     assert any(m.recipient == second for m in sms.sent)

@@ -22,7 +22,9 @@ async def test_guest_request_reaches_three_shops_within_a_minute(make_env) -> No
     body = await request_body(env, district="NYARUGENGE", lat=-1.95, lng=30.058, share_phone=True)
     start = clock.utcnow()
 
-    r = await env.client.post("/v1/requests", json=body, headers=headers(**{"X-Guest-Token": token}))
+    r = await env.client.post(
+        "/v1/requests", json=body, headers=headers(**{"X-Guest-Token": token})
+    )
     assert r.status_code == 201, r.text
     created = r.json()
     assert created["status"] == "open"
@@ -31,9 +33,7 @@ async def test_guest_request_reaches_three_shops_within_a_minute(make_env) -> No
     await worker.drain()
     assert clock.utcnow() - start < timedelta(minutes=1)
 
-    tracked = (
-        await env.client.get(f"/v1/public/requests/track/{created['track_token']}")
-    ).json()
+    tracked = (await env.client.get(f"/v1/public/requests/track/{created['track_token']}")).json()
     assert tracked["status"] == "matched" and tracked["recipient_count"] == 3
 
     to_shops = [m for m in worker.sent if m.template_key == "request.new_for_shop"]
@@ -73,9 +73,7 @@ async def test_guest_request_reaches_three_shops_within_a_minute(make_env) -> No
     feed = (await env.client.get("/v1/me/notifications", headers=auth(tokens))).json()
     assert feed["unread"] == 0
 
-    cancelled = await env.client.post(
-        f"/v1/public/requests/track/{created['track_token']}/cancel"
-    )
+    cancelled = await env.client.post(f"/v1/public/requests/track/{created['track_token']}/cancel")
     assert cancelled.json()["status"] == "cancelled"
     hidden = (await env.client.get(detail_url, headers=auth(tokens))).json()
     assert hidden["customer_phone"] is None
@@ -87,7 +85,9 @@ async def test_other_shops_and_bad_tokens_see_nothing(make_env) -> None:  # type
     await opted_in_shop(env, district="RUBAVU", lat=-1.68, lng=29.26)
     token, _ = await guest(env)
     body = await request_body(env, district="RUBAVU")
-    r = await env.client.post("/v1/requests", json=body, headers=headers(**{"X-Guest-Token": token}))
+    r = await env.client.post(
+        "/v1/requests", json=body, headers=headers(**{"X-Guest-Token": token})
+    )
     assert r.status_code == 201, r.text
     await Worker(env).drain()
 
@@ -107,7 +107,9 @@ async def test_guest_requests_merge_into_the_account(make_env) -> None:  # type:
     env = await make_env(otp_ip_limit=100)
     token, phone = await guest(env)
     body = await request_body(env, district="BURERA", notify_channels=[])
-    r = await env.client.post("/v1/requests", json=body, headers=headers(**{"X-Guest-Token": token}))
+    r = await env.client.post(
+        "/v1/requests", json=body, headers=headers(**{"X-Guest-Token": token})
+    )
     assert r.status_code == 201, r.text
     tokens = await sign_in(env, phone)
     mine = (await env.client.get("/v1/me/requests", headers=auth(tokens))).json()
@@ -119,12 +121,12 @@ async def test_no_shop_means_unmatched_and_no_opt_in_means_silence(make_env) -> 
     env = await make_env(otp_ip_limit=100)
     token, _ = await guest(env)
     body = await request_body(env, district="NYAGATARE", notify_channels=[])
-    r = await env.client.post("/v1/requests", json=body, headers=headers(**{"X-Guest-Token": token}))
+    r = await env.client.post(
+        "/v1/requests", json=body, headers=headers(**{"X-Guest-Token": token})
+    )
     worker = Worker(env)
     await worker.drain()
-    tracked = (
-        await env.client.get(f"/v1/public/requests/track/{r.json()['track_token']}")
-    ).json()
+    tracked = (await env.client.get(f"/v1/public/requests/track/{r.json()['track_token']}")).json()
     assert tracked["status"] == "unmatched"
     assert worker.sent == []
 

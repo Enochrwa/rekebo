@@ -41,9 +41,7 @@ class Worker:
 async def opted_in_shop(env: Env, *, district: str, lat: float, lng: float) -> tuple[dict, dict]:  # type: ignore[type-arg]
     tokens = await sign_in(env)
     phones = await category_id(env, "smartphones")
-    shop = await shop_at(
-        env, tokens, lat=lat, lng=lng, district=district, category_ids=[phones]
-    )
+    shop = await shop_at(env, tokens, lat=lat, lng=lng, district=district, category_ids=[phones])
     r = await env.client.put(
         "/v1/me/notification-preferences",
         json={"opted_in": ["whatsapp", "sms"]},
