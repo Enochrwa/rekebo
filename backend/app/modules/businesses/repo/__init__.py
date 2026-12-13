@@ -1,7 +1,9 @@
 from datetime import datetime
+from typing import Any
 from uuid import UUID
 
-from sqlalchemy import delete, func, select
+from geoalchemy2 import Geography
+from sqlalchemy import ColumnElement, delete, exists, func, null, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.businesses.models import (
@@ -228,3 +230,37 @@ async def is_agent_unclaimed(session: AsyncSession, business_id: UUID) -> bool:
             )
         )
     ).first() is not None
+
+
+async def request_candidates(
+    session: AsyncSession,
+    *,
+    category_ids: list[UUID],
+    area_ids: list[UUID],
+    point: tuple[float, float] | None,
+    radius_m: int,
+    limit: int,
+) -> list[tuple[Business, int | None]]:
+    """Active shops doing this kind of work, inside `area_ids` or within `radius_m` of `point`
+    (lat, lng). Returns (shop, distance in metres or None)."""
+    matches_category = exists().where(
+        BusinessCategory.business_id == Business.id,
+        BusinessCategory.category_id.in_(category_ids),
+    )
+    where: ColumnElement[bool] = Business.admin_area_id.in_(area_ids)
+    distance: ColumnElement[Any] = null()
+    order: list[Any] = [Business.id]  # Postgres rejects ORDER BY a NULL constant
+    if point is not None:
+        here = func.ST_SetSRID(func.ST_MakePoint(point[1], point[0]), 4326).cast(
+            Geography(srid=4326)
+        )
+        distance = func.ST_Distance(Business.location, here)
+        where = or_(where, func.ST_DWithin(Business.location, here, radius_m))
+        order.insert(0, distance.asc().nulls_last())
+    rows = await session.execute(
+        select(Business, distance.label("distance"))
+        .where(Business.status == "active", matches_category, where)
+        .order_by(*order)
+        .limit(limit)
+    )
+    return [(row[0], None if row[1] is None else round(row[1])) for row in rows.all()]

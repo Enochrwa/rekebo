@@ -30,6 +30,14 @@ TENANCY_EXEMPT: dict[str, str] = {
     "reserved_slug_terms": "global admin-managed policy data; read-only for the app role",
     "listing_templates": "global catalogue of 'photo to listing' templates; read-only for the app role",
     "search_synonyms": "global rw/en/fr synonym groups for search; read-only for the app role",
+    "requests": "customer-owned: FORCED RLS keyed on customer_ref (tests/requests)",
+    "guest_sessions": "pre-account proof of a phone; looked up only by token hash",
+    "notification_prefs": "identity: owner = user",
+    "notification_opt_ins": "consent evidence keyed by phone HMAC; DELETE revoked",
+    "notification_log": "delivery ledger: phone HMAC and codes only",
+    "notifications": "user-owned in-app inbox: FORCED RLS on user_id",
+    "outbox": "platform queue: ids and codes only",
+    "dead_letters": "platform queue: ids and codes only",
 }
 # Tenant roots: the tenant IS the row (`id`), so they have no business_id column but must still
 # have forced RLS and policies.

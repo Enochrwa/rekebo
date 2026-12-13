@@ -1,10 +1,11 @@
+import asyncio
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import discovery, meta
+from app.api.v1 import discovery, meta, notifications, requests
 from app.core.channels import ChannelRegistry
 from app.core.config import Settings, get_settings
 from app.core.errors import register_error_handlers
@@ -13,8 +14,8 @@ from app.core.middleware import RequestContextMiddleware
 from app.core.scanner import MalwareScanner
 from app.core.security import Hasher, build_keyring
 from app.core.storage import ObjectStorage
-from app.db.session import dispose_engine
-from app.integrations.console import ConsoleChannel
+from app.db.session import dispose_engine, get_sessionmaker
+from app.integrations.registry import build_channel_registry
 from app.integrations.scanner import NoopScanner
 from app.integrations.storage import build_storage
 from app.integrations.storage.local import LocalStorage, build_local_storage_router
@@ -27,25 +28,25 @@ from app.modules.identity.api import router as identity_router
 from app.modules.identity.service import IdentityContext
 from app.modules.media.api import router as media_router
 from app.modules.media.service import MediaContext
+from app.modules.notifications.service import NotificationContext
+from app.modules.requests.service import RequestsContext
+from app.workers.handlers import build_deps, build_registry
+from app.workers.runner import run as run_dispatcher
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    settings: Settings = app.state.settings
+    task: asyncio.Task[None] | None = None
+    if settings.jobs_inline_in_api and settings.is_dev:
+        registry = build_registry(build_deps(settings, app.state.identity.channels))
+        task = asyncio.create_task(run_dispatcher(settings, get_sessionmaker(), registry))
     yield
+    if task:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
     await dispose_engine()
-
-
-def build_channel_registry(settings: Settings) -> ChannelRegistry:
-    """Composition root for outbound channels (ADR-0006). WhatsApp/SMS adapters arrive in S4;
-    until then only the dev console channel exists, and Settings forbids it outside local/test."""
-    registry = ChannelRegistry()
-    if settings.otp_channel == "console":
-        registry.register(ConsoleChannel())
-    else:
-        raise RuntimeError(
-            f"OTP_CHANNEL={settings.otp_channel!r} has no adapter yet (lands in Sprint 4)"
-        )
-    return registry
 
 
 def create_app(
@@ -77,6 +78,8 @@ def create_app(
     media_ctx = MediaContext(settings=settings, storage=storage, scanner=scanner or NoopScanner())
     app.state.media = media_ctx
     app.state.business = BusinessContext(settings=settings, media=media_ctx)
+    app.state.requests = RequestsContext(settings, hasher, media_ctx)
+    app.state.notifications = NotificationContext(settings, hasher, app.state.identity.channels)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_allow_origins,
@@ -89,6 +92,7 @@ def create_app(
             "Accept-Language",
             "X-Client",
             "X-CSRF-Token",
+            "X-Guest-Token",
             "traceparent",
         ],
         expose_headers=["X-Request-Id", "ETag", "Retry-After"],
@@ -108,6 +112,8 @@ def create_app(
     v1.include_router(businesses_router)
     v1.include_router(discovery.router)
     v1.include_router(admin_router)
+    v1.include_router(requests.router)
+    v1.include_router(notifications.router)
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))
     app.include_router(v1)

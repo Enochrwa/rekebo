@@ -1,0 +1,101 @@
+"""Outbound message catalogue (S4-01).
+
+Code, not a table: every change is reviewed in a PR and must stay in step with the templates
+approved in Meta Business Manager (ADR-0021). `params` fixes the positional order WhatsApp
+needs; SMS renders the same text. Never put names, phone numbers or free text written by a
+person into a variable: variables travel to providers abroad (security-and-privacy §4).
+
+Kinyarwanda follows the repo convention: English copies tagged `[rw-todo]` are NOT shipped to
+providers; `render` falls back to English until the copywriter supplies the text.
+"""
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True, slots=True)
+class MessageTemplate:
+    key: str
+    whatsapp_name: str
+    params: tuple[str, ...]
+    bodies: Mapping[str, str]
+    category: str = "utility"  # 'authentication' | 'utility'
+    topic: str | None = None  # preference switch; None = cannot be switched off (auth)
+
+
+TEMPLATES: dict[str, MessageTemplate] = {
+    t.key: t
+    for t in (
+        MessageTemplate(
+            "auth.otp",
+            "rekebo_otp",
+            ("code", "ttl_minutes"),
+            {
+                "en": "{code} is your Rekebo code. It expires in {ttl_minutes} minutes.",
+                "fr": "{code} est votre code Rekebo. Il expire dans {ttl_minutes} minutes.",
+            },
+            category="authentication",
+        ),
+        MessageTemplate(
+            "request.new_for_shop",
+            "rekebo_new_request",
+            ("item", "district", "link", "stop_link"),
+            {
+                "en": "New repair request: {item} in {district}. See it: {link} Stop: {stop_link}",
+                "fr": "Nouvelle demande : {item} à {district}. Voir : {link} Stop : {stop_link}",
+            },
+            topic="new_requests",
+        ),
+        MessageTemplate(
+            "request.received",
+            "rekebo_request_sent",
+            ("count", "link", "stop_link"),
+            {
+                "en": "Your request was sent to {count} nearby shop(s). Follow it: {link} "
+                "Stop: {stop_link}",
+                "fr": "Votre demande a été envoyée à {count} atelier(s). Suivi : {link} "
+                "Stop : {stop_link}",
+            },
+            topic="request_updates",
+        ),
+        MessageTemplate(
+            "request.unmatched",
+            "rekebo_request_unmatched",
+            ("link", "stop_link"),
+            {
+                "en": "No shop near you can take this request yet. Details: {link} "
+                "Stop: {stop_link}",
+                "fr": "Aucun atelier proche ne peut encore la prendre. Détails : {link} "
+                "Stop : {stop_link}",
+            },
+            topic="request_updates",
+        ),
+        MessageTemplate(
+            "request.shop_interested",
+            "rekebo_shop_interested",
+            ("shop", "link", "stop_link"),
+            {
+                "en": "{shop} can help with your request. See: {link} Stop: {stop_link}",
+                "fr": "{shop} peut vous aider. Voir : {link} Stop : {stop_link}",
+            },
+            topic="request_updates",
+        ),
+    )
+}
+
+TOPICS = tuple(sorted({t.topic for t in TEMPLATES.values() if t.topic}))
+
+
+def body_language(key: str, lang: str) -> str:
+    return lang if lang in TEMPLATES[key].bodies else "en"
+
+
+def ordered_params(key: str, variables: Mapping[str, str]) -> list[str]:
+    return [variables[p] for p in TEMPLATES[key].params]
+
+
+def render(key: str, lang: str, variables: Mapping[str, str]) -> str:
+    template = TEMPLATES[key]
+    return template.bodies[body_language(key, lang)].format(
+        **{p: variables[p] for p in template.params}
+    )

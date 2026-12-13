@@ -16,6 +16,12 @@ export default function Home() {
         <Text style={{ fontSize: 18, color: th.text }}>{t('home.title')}</Text>
         <Text style={{ color: th.textMuted }}>{t('home.subtitle')}</Text>
         <TruthLabel kind="estimated" label={t('truth.estimated')} />
+        <Link href={'/request' as never} style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }}>
+          {t('requests.title')}
+        </Link>
+        <Link href={'/notices' as never} style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }}>
+          {t('notices.title')}
+        </Link>
         <Link href="/find" style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }}>
           {t('mobile.tabs.find')}
         </Link>

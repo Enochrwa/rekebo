@@ -123,9 +123,9 @@ describe('verification, nav and problems', () => {
   });
   it('navigation is role-aware', () => {
     const keys = (r: string[] | null, a: boolean, c = 0) => navEntries(r, a, c).map((e) => e.key);
-    expect(keys(null, false)).toEqual(['find', 'signIn']);
-    expect(keys([], true)).toEqual(['find', 'shops', 'account']);
-    expect(keys(['agent'], true, 2)).toEqual(['find', 'shops', 'claims', 'agent', 'account']);
+    expect(keys(null, false)).toEqual(['find', 'request', 'signIn']);
+    expect(keys([], true)).toEqual(['find', 'request', 'requests', 'shops', 'notices', 'account']);
+    expect(keys(['agent'], true, 2)).toEqual(['find', 'request', 'requests', 'shops', 'claims', 'agent', 'notices', 'account']);
     expect(keys(['moderator'], true)).toContain('admin');
   });
   it('plan limits become friendly copy with the number', () => {

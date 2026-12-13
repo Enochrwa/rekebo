@@ -26,6 +26,13 @@ def get_engine() -> AsyncEngine:
     return _engine
 
 
+def get_sessionmaker() -> async_sessionmaker[AsyncSession]:
+    """For background workers; requests use `DbSession`."""
+    get_engine()
+    assert _sessionmaker is not None
+    return _sessionmaker
+
+
 async def get_session() -> AsyncIterator[AsyncSession]:
     """FastAPI dependency: one transaction per request.
 

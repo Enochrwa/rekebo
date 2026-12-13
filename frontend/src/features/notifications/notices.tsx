@@ -1,0 +1,136 @@
+'use client';
+
+import { unwrap, type components } from '@rekebo/api-client';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useState } from 'react';
+import { Alert } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { useAuthManager, useAuthState } from '@/features/auth/auth-provider';
+
+type Notice = components['schemas']['NotificationOut'];
+type Prefs = components['schemas']['PreferencesOut'];
+type Channel = NonNullable<Prefs['channel_order']>[number];
+
+export const noticeHref = (n: Pick<Notice, 'kind' | 'params'>): string =>
+  n.kind === 'request.new'
+    ? `/shop/${String(n.params['business_id'])}/requests/${String(n.params['request_id'])}`
+    : `/me/requests/${String(n.params['request_id'])}`;
+
+export const toTime = (minutes: number): string =>
+  `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+export const toMinutes = (time: string): number => {
+  const [h = 0, m = 0] = time.split(':').map(Number);
+  return h * 60 + m;
+};
+
+export function useUnreadCount(): number {
+  const auth = useAuthManager();
+  const signedIn = useAuthState().status === 'authenticated';
+  const q = useQuery({
+    queryKey: ['me', 'notifications', 'unread'],
+    enabled: signedIn,
+    refetchInterval: 60_000,
+    queryFn: async () => unwrap(await auth.client.GET('/v1/me/notifications', { params: { query: { limit: 1 } } })),
+  });
+  return q.data?.unread ?? 0;
+}
+
+export function NoticeList() {
+  const t = useTranslations();
+  const auth = useAuthManager();
+  const qc = useQueryClient();
+  const list = useInfiniteQuery({
+    queryKey: ['me', 'notifications', 'list'],
+    initialPageParam: null as string | null,
+    queryFn: async ({ pageParam }) =>
+      unwrap(await auth.client.GET('/v1/me/notifications', { params: { query: pageParam ? { cursor: pageParam } : {} } })),
+    getNextPageParam: (last) => last.next_cursor ?? null,
+  });
+  const refresh = () => qc.invalidateQueries({ queryKey: ['me', 'notifications'] });
+  const readAll = useMutation({
+    mutationFn: async () => { await auth.client.POST('/v1/me/notifications/read-all'); },
+    onSuccess: refresh,
+  });
+  const readOne = useMutation({
+    mutationFn: async (id: string) => { await auth.client.POST('/v1/me/notifications/{notification_id}/read', { params: { path: { notification_id: id } } }); },
+    onSuccess: refresh,
+  });
+  const items = list.data?.pages.flatMap((p) => p.items) ?? [];
+  return (
+    <section aria-labelledby="notices-h" className="space-y-3">
+      <h1 id="notices-h" className="text-2xl font-bold">{t('notices.title')}</h1>
+      {list.isError ? <Alert kind="error">{t('errors.generic')}</Alert> : null}
+      {list.isSuccess && items.length === 0 ? <p className="text-gray-600">{t('notices.empty')}</p> : null}
+      {items.some((n) => !n.read) ? <Button variant="ghost" onClick={() => readAll.mutate()}>{t('notices.markAll')}</Button> : null}
+      <ul className="space-y-2">
+        {items.map((n) => (
+          <li key={n.id}>
+            <Link href={noticeHref(n)} onClick={() => { if (!n.read) readOne.mutate(n.id); }} className={`block rounded-lg border p-3 ${n.read ? 'border-gray-200' : 'border-teal-600 bg-teal-50 font-semibold'}`}>
+              {n.read ? null : <span className="sr-only">{t('notices.unread')}: </span>}
+              {t(`notices.kinds.${n.kind.replace('.', '_')}`, {
+                item: String(n.params['item'] ?? ''), district: String(n.params['district'] ?? ''),
+                count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''),
+              })}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {list.hasNextPage ? <Button variant="secondary" onClick={() => void list.fetchNextPage()}>{t('requests.loadMore')}</Button> : null}
+    </section>
+  );
+}
+
+export function PreferencesPanel() {
+  const auth = useAuthManager();
+  const prefs = useQuery({
+    queryKey: ['me', 'notification-preferences'],
+    queryFn: async () => unwrap(await auth.client.GET('/v1/me/notification-preferences')),
+  });
+  return prefs.data ? <PreferencesForm initial={prefs.data} /> : null;
+}
+
+function PreferencesForm({ initial }: { initial: Prefs }) {
+  const t = useTranslations();
+  const auth = useAuthManager();
+  const [value, setValue] = useState(initial);
+  const save = useMutation({
+    mutationFn: async () => {
+      // `topics` is read-only information from the server.
+      const body = { ...value, topics: undefined };
+      return unwrap(await auth.client.PUT('/v1/me/notification-preferences', { body }));
+    },
+  });
+  const set = (patch: Partial<Prefs>) => { save.reset(); setValue((v) => ({ ...v, ...patch })); };
+  const toggle = <T,>(list: T[], item: T, on: boolean): T[] => (on ? [...list.filter((x) => x !== item), item] : list.filter((x) => x !== item));
+  const timeClass = 'min-h-12 rounded-lg border border-gray-300 px-3';
+  return (
+    <section aria-labelledby="prefs-h" className="space-y-3">
+      <h2 id="prefs-h" className="text-lg font-semibold">{t('notices.prefsTitle')}</h2>
+      <p className="text-sm text-gray-600">{t('notices.prefsIntro')}</p>
+      {(['whatsapp', 'sms'] as const).map((c) => (
+        <Checkbox key={c} label={t(`notices.${c}`)} checked={value.opted_in?.includes(c) ?? false} onChange={(e) => set({ opted_in: toggle(value.opted_in ?? [], c, e.target.checked) })} />
+      ))}
+      <label className="block space-y-1 text-sm">
+        {t('notices.first')}
+        <select className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3" value={value.channel_order?.[0] ?? 'whatsapp'} onChange={(e) => { const first = e.target.value as Channel; set({ channel_order: [first, first === 'whatsapp' ? 'sms' : 'whatsapp'] }); }}>
+          <option value="whatsapp">{t('notices.whatsapp')}</option>
+          <option value="sms">{t('notices.sms')}</option>
+        </select>
+      </label>
+      {value.topics.map((topic) => (
+        <Checkbox key={topic} label={t(`notices.topics.${topic}`)} checked={!value.topics_off?.includes(topic)} onChange={(e) => set({ topics_off: toggle(value.topics_off ?? [], topic, !e.target.checked) })} />
+      ))}
+      <div className="flex gap-3 text-sm">
+        <label className="space-y-1">{t('notices.quietFrom')}<br /><input type="time" className={timeClass} value={toTime(value.quiet_start_min ?? 1260)} onChange={(e) => set({ quiet_start_min: toMinutes(e.target.value) })} /></label>
+        <label className="space-y-1">{t('notices.quietTo')}<br /><input type="time" className={timeClass} value={toTime(value.quiet_end_min ?? 420)} onChange={(e) => set({ quiet_end_min: toMinutes(e.target.value) })} /></label>
+      </div>
+      <p className="text-sm text-gray-600">{t('notices.quietHint')}</p>
+      {save.isError ? <Alert kind="error">{t('errors.generic')}</Alert> : null}
+      {save.isSuccess ? <Alert kind="success">{t('notices.saved')}</Alert> : null}
+      <Button loading={save.isPending} onClick={() => save.mutate()}>{t('notices.save')}</Button>
+    </section>
+  );
+}

@@ -41,13 +41,16 @@ class MediaAsset(IdMixin, TimestampMixin, Base):
         ),
         CheckConstraint("classification IN ('C0','C2')", name="classification"),
         CheckConstraint("status IN ('pending','ready','rejected')", name="status"),
+        CheckConstraint("num_nonnulls(owner_user_id, guest_ref) = 1", name="one_owner"),
         Index("ix_media_assets_owner_status", "owner_user_id", "status"),
         Index("ix_media_assets_expires", "expires_at"),
     )
 
-    owner_user_id: Mapped[UUID] = mapped_column(
-        PG_UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    owner_user_id: Mapped[UUID | None] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE")
     )
+    # A guest (phone verified, no account) may own request photos only (S4-03).
+    guest_ref: Mapped[str | None] = mapped_column(String(80))
     purpose: Mapped[str] = mapped_column(String(20), nullable=False)
     classification: Mapped[str] = mapped_column(String(2), nullable=False)
     bucket: Mapped[str] = mapped_column(String(10), nullable=False)  # 'public' | 'private'

@@ -47,6 +47,9 @@ class ChannelRegistry:
     def register(self, channel: NotificationChannel) -> None:
         self._channels[channel.name] = channel
 
+    def has(self, name: str) -> bool:
+        return name in self._channels
+
     def get(self, name: str) -> NotificationChannel:
         try:
             return self._channels[name]

@@ -14,6 +14,7 @@ from app.modules.identity import service
 from app.modules.identity.api import cookies
 from app.modules.identity.api.mappers import me_out
 from app.modules.identity.schemas import (
+    RESEND_AFTER,
     AuthTokensOut,
     CsrfOut,
     OtpRequestIn,
@@ -23,8 +24,6 @@ from app.modules.identity.schemas import (
 )
 
 router = APIRouter(prefix="/auth", tags=["auth"])
-
-RESEND_AFTER = 30
 
 
 def _accept_language(value: str | None) -> str:

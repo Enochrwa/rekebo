@@ -11,6 +11,12 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 _TRACEPARENT = re.compile(r"^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$")
 log = structlog.get_logger()
+# Path segments that act as bearer capabilities must never reach the logs.
+_CAPABILITY_PATH = re.compile(r"(/public/requests/track/)[^/]+")
+
+
+def loggable_path(path: str) -> str:
+    return _CAPABILITY_PATH.sub(r"\1[redacted]", path)
 
 
 class RequestContextMiddleware:
@@ -49,7 +55,7 @@ class RequestContextMiddleware:
             log.info(
                 "request",
                 method=scope["method"],
-                path=scope["path"],
+                path=loggable_path(scope["path"]),
                 status=status_holder["status"],
                 duration_ms=round((time.perf_counter() - started) * 1000, 1),
             )

@@ -106,6 +106,32 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 ),
                 p,
             )
+    async with admin_engine.begin() as conn:  # Sprint 4 tables: seed both tenants
+        for biz, usr in zip(shops, users, strict=True):
+            p = {
+                "b": biz,
+                "u": usr,
+                "code": "".join(random.choices("0123456789ABCDEFGHJKMNPQRSTVWXYZ", k=12)),
+            }
+            await conn.execute(
+                text(
+                    "WITH r AS (INSERT INTO requests (id, public_code, customer_ref, "
+                    "requester_user_id, category_id, description, district_id, expires_at, "
+                    "terms_accepted_at) SELECT gen_random_uuid(), CAST(:code AS text), 'u:' || CAST(:code AS text), :u, "
+                    "(SELECT id FROM categories LIMIT 1), 'isolation seed request', "
+                    "(SELECT id FROM admin_areas WHERE level = 'district' LIMIT 1), now(), now() "
+                    "RETURNING id) INSERT INTO request_recipients (id, request_id, business_id, "
+                    "customer_ref, rank) SELECT gen_random_uuid(), r.id, :b, 'u:' || CAST(:code AS text), 1 FROM r"
+                ),
+                p,
+            )
+            await conn.execute(
+                text(
+                    "INSERT INTO shop_request_settings (id, business_id, accepting) "
+                    "VALUES (gen_random_uuid(), :b, false)"
+                ),
+                p,
+            )
     async with admin_engine.connect() as conn:
         tables = (
             (

@@ -55,11 +55,30 @@ async def area_point(session: AsyncSession, area_id: UUID) -> tuple[float, float
     return await repo.centroid(session, area_id)
 
 
+async def area_ids_within(session: AsyncSession, area_id: UUID) -> list[UUID]:
+    """The area and everything below it (district → sectors → cells → villages)."""
+    out = [area_id]
+    frontier = [area_id]
+    while frontier:
+        next_level: list[UUID] = []
+        for parent_id in frontier:
+            next_level.extend(
+                a.id
+                for a in await repo.list_areas(
+                    session, country_code="RW", level=None, parent_id=parent_id
+                )
+            )
+        out.extend(next_level)
+        frontier = next_level
+    return out
+
+
 from app.modules.geo.service.importer import EXPECTED, Report, import_level  # noqa: E402
 
 __all__ = [
     "EXPECTED",
     "Report",
+    "area_ids_within",
     "area_name",
     "area_point",
     "district_id_of",

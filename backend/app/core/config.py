@@ -85,6 +85,30 @@ class Settings(BaseSettings):
     agent_visit_max_distance_m: int = 150
     agent_claim_ttl_days: int = 90
 
+    # --- Notifications (S4) --------------------------------------------------------------
+    web_public_url: str = "http://localhost:3000"
+    # Sandbox first: Meta test number / Africa's Talking sandbox. Real traffic needs L-04.
+    whatsapp_access_token: str | None = None
+    whatsapp_phone_number_id: str | None = None
+    whatsapp_api_base: str = "https://graph.facebook.com/v21.0"
+    whatsapp_app_secret: str | None = None  # verifies X-Hub-Signature-256
+    whatsapp_verify_token: str | None = None  # webhook subscription handshake
+    sms_username: str | None = None
+    sms_api_key: str | None = None
+    sms_sender_id: str | None = None
+    sms_api_base: str = "https://api.sandbox.africastalking.com"
+    sms_dlr_secret: str | None = None  # Africa's Talking does not sign delivery reports
+    # --- Jobs (ADR-0014). `inline` polls the outbox in-process; `dramatiq` needs Redis. ---
+    jobs_backend: Literal["inline", "dramatiq"] = "inline"
+    jobs_inline_in_api: bool = False  # dev convenience: no separate worker to start
+    jobs_poll_seconds: float = 1.0
+    # --- Requests (S4-03/04) -------------------------------------------------------------
+    request_fanout_size: int = 5
+    request_radius_m: int = 15_000
+    request_ttl_days: int = 7
+    request_daily_limit: int = 5  # per verified phone
+    guest_session_ttl_seconds: int = 60 * 60
+
     # Number of trusted reverse proxies in front of the API (Caddy = 1). 0 ⇒ ignore
     # X-Forwarded-For entirely.
     trusted_proxy_count: int = 0
@@ -112,6 +136,14 @@ class Settings(BaseSettings):
                 raise ValueError("AUTH_HMAC_KEY_BASE64 is required outside local/test")
             if not (self.jwt_private_key_pem or self.jwt_private_key_path):
                 raise ValueError("JWT_PRIVATE_KEY_PEM or JWT_PRIVATE_KEY_PATH is required")
+            if self.otp_channel == "whatsapp" and not (
+                self.whatsapp_access_token and self.whatsapp_phone_number_id
+            ):
+                raise ValueError("WHATSAPP_ACCESS_TOKEN and WHATSAPP_PHONE_NUMBER_ID are required")
+            if self.otp_channel == "sms" and not (self.sms_username and self.sms_api_key):
+                raise ValueError("SMS_USERNAME and SMS_API_KEY are required")
+            if not self.web_public_url.startswith("https://"):
+                raise ValueError("WEB_PUBLIC_URL must be the public https address (message links)")
             if self.storage_backend != "s3":
                 raise ValueError("STORAGE_BACKEND=local is only allowed in local/test")
             if not (

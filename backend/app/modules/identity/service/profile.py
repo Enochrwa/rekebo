@@ -86,3 +86,10 @@ async def labels_for(session: AsyncSession, user_ids: list[UUID]) -> dict[UUID, 
 
 async def user_id_by_phone(session: AsyncSession, e164: str) -> UUID | None:
     return await repo.user_id_by_phone(session, e164)
+
+
+async def phone_of(session: AsyncSession, user_id: UUID) -> str | None:
+    """The user's verified phone in E.164. For server-side delivery only: never return it in an
+    API response."""
+    found = (await repo.labels_for(session, [user_id])).get(user_id)
+    return found[1] if found else None
