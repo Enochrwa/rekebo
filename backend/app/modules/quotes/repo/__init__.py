@@ -12,7 +12,8 @@ LIVE = ("draft", "sent")
 async def get(session: AsyncSession, quote_id: UUID, *, lock: bool = False) -> Quote | None:
     query = select(Quote).where(Quote.id == quote_id)
     if lock:
-        query = query.with_for_update()
+        # populate_existing: a row read before the lock was taken must not be served stale.
+        query = query.with_for_update().execution_options(populate_existing=True)
     return (await session.execute(query)).scalar_one_or_none()
 
 

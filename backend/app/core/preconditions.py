@@ -11,7 +11,7 @@ def etag(value: str) -> str:
     return f'"{value}"'
 
 
-def require_match(if_match: str | None, current: str) -> None:
+def require_match(if_match: str | None, current: str, *, allow_wildcard: bool = True) -> None:
     """`current` is the bare tag (no quotes)."""
     if not if_match or not if_match.strip():
         raise AppError(
@@ -21,7 +21,7 @@ def require_match(if_match: str | None, current: str) -> None:
             extra={"etag": etag(current)},
         )
     offered = {part.strip().removeprefix("W/").strip('"') for part in if_match.split(",")}
-    if "*" in offered or current in offered:
+    if (allow_wildcard and "*" in offered) or current in offered:
         return
     raise AppError(
         "precondition.failed",

@@ -18,6 +18,7 @@ from app.core.config import Settings
 from app.core.errors import AppError, NotFound
 from app.core.preconditions import require_match
 from app.core.public_code import new_public_code
+from app.db.locks import lock_request
 from app.db.outbox import enqueue
 from app.db.rls import system_context
 from app.db.uuid7 import uuid7
@@ -273,6 +274,8 @@ async def send(
     if_match: str | None,
     now: datetime,
 ) -> tuple[Quote, list[QuoteLine]]:
+    seen = await _load_shop_quote(session, business_id=business_id, quote_id=quote_id)
+    await lock_request(session, seen.request_id)  # not while a customer is deciding
     quote = await _load_shop_quote(session, business_id=business_id, quote_id=quote_id, lock=True)
     if quote.status == "sent":  # a retry after the answer was lost
         require_match(if_match, etag_of(quote))
@@ -515,7 +518,8 @@ async def _guard_decision(
 ) -> None:
     if quote.status != "sent":
         raise _unavailable(quote)
-    require_match(if_match, etag_of(quote))
+    # "*" would mean "whatever it says now"; a customer decides on the content they were shown.
+    require_match(if_match, etag_of(quote), allow_wildcard=False)
     if quote.valid_until is not None and quote.valid_until <= now:
         async with system_context(session):
             quote.status = "expired"
@@ -533,9 +537,11 @@ async def approve(
     if_match: str | None,
     now: datetime,
 ) -> tuple[Quote, QuoteSnapshot]:
+    seen = await _customer_quote(session, customer_ref=customer_ref, quote_id=quote_id)
+    await lock_request(session, seen.request_id)  # one decision per request at a time
     quote = await _customer_quote(session, customer_ref=customer_ref, quote_id=quote_id, lock=True)
     if quote.status == "approved":  # retry after a lost answer: same quote, same answer
-        require_match(if_match, etag_of(quote))
+        require_match(if_match, etag_of(quote), allow_wildcard=False)
         snapshot = await repo.snapshot_for_quote(session, quote.id)
         assert snapshot is not None
         return quote, snapshot

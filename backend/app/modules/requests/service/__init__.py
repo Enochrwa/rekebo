@@ -15,6 +15,7 @@ from app.core.config import Settings
 from app.core.errors import AppError, NotFound, TooManyRequests, Unauthorized
 from app.core.public_code import new_public_code
 from app.core.security import Hasher
+from app.db.locks import lock_request
 from app.db.outbox import enqueue
 from app.db.rls import set_customer_ref, set_rls_context, system_context
 from app.db.uuid7 import uuid7
@@ -340,6 +341,8 @@ async def recipients_of(session: AsyncSession, request_id: UUID) -> list[Request
 
 
 async def cancel(session: AsyncSession, request: ServiceRequest) -> None:
+    await lock_request(session, request.id)  # an approval may be in flight
+    await session.refresh(request)
     if request.status == "expired":
         raise AppError("request.closed", status=409, title="Request already closed")
     if request.status == "approved":
