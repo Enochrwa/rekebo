@@ -15,7 +15,7 @@ export function check(subject) {
   if (SYNTHETIC_MERGE.test(subject)) return null;
   if (/^Merge (branch|pull request|remote-tracking)/.test(subject) || /^Revert "/.test(subject)) return null;
   if (HEADER.test(subject)) return null;
-  return `"${subject}" is not a Conventional Commit: type(scope)?: summary — types: ${TYPES.join(', ')}; summary ≤ 100 chars`;
+  return `"${subject}" is not a Conventional Commit: type(scope)?: summary — types: ${TYPES.join(', ')}; scope in lowercase; summary ≤ 100 chars`;
 }
 
 export function main(argv) {

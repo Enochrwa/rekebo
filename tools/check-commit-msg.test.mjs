@@ -16,3 +16,8 @@ test('ignores the synthetic merge commit GitHub checks out for pull_request runs
 test('rejects the rest', () => {
   for (const bad of ['update stuff', 'Feat: x', 'feat:x', 'feat(): x', 'wip', 'feat: ' + 'x'.repeat(120)]) assert.ok(check(bad), bad);
 });
+
+test('an uppercase scope is rejected and the message says why', () => {
+  assert.match(check('feat(S5): quotes'), /scope in lowercase/);
+  assert.equal(check('feat(s5): quotes'), null);
+});
