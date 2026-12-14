@@ -49,20 +49,17 @@ branch; the first group should be done **before any pilot shop sends a real quot
 2. French copy was written by me and should be read by a French speaker.
 
 ## D. Product gaps I knowingly left
-1. **Playwright end-to-end spec (S5-07).** The repository has no Playwright setup and a browser could not
-   be installed in my environment (the download host is blocked). The same journey, request → three
-   quotes → approve → immutability, is an automated backend test
-   (`backend/tests/quotes/test_quote_flow.py`) and the web/mobile screens have component tests. A
-   browser run should be added in CI.
-2. **Mobile walk-in** shows and shares the link; it does not draw a QR code (a native QR dependency is
-   a build decision for you). The web walk-in screen draws the QR.
+1. **End-to-end coverage is one happy path on the web** (`frontend/e2e/quotes.spec.ts`). Walk-in,
+   decline, revise and the mobile app have no browser or device run (Maestro is planned for S9).
+2. **Mobile walk-in QR** is drawn by the app. Scan it with a real phone camera before the pilot.
 3. **Mobile guest approval.** The app requires sign-in, so guests approve on the web through the
    tracking link.
 4. **Customer decline reasons**, quote chat, price-change requests and PDF receipts are not built.
 5. **Admin screen** for quote metrics: the API exists (`GET /v1/admin/metrics/quotes`), there is no UI.
 
 ## E. Housekeeping
-1. New web dependency: `qrcode` (MIT) and `@types/qrcode`. Approve or replace.
+1. New dependencies: `qrcode` (MIT, web and mobile), `@types/qrcode`, and `@playwright/test` (web, dev
+   only). Approve or replace. Add `web-e2e` to the required checks on `main` once it has run green.
 2. The backend test database is **not wiped between runs**. A Sprint 4 test
    (`test_guest_request_reaches_three_shops_within_a_minute`) fails on a reused database because older shops
    take the five fan-out slots; CI uses a fresh database so it is unaffected. Recreate the test DB

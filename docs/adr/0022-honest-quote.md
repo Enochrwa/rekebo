@@ -27,6 +27,9 @@ record, once, whether the job came from Rekebo (PRD §5.1 commission rules).
   content hash. Shop edits, send and withdraw require `If-Match` (428 if missing, 412 if stale).
   **Approve and decline also require it**, so the customer approves exactly the content they were
   shown. Every POST takes an `Idempotency-Key`; approval is additionally state-idempotent.
+- **One decision per request at a time**: approve, send and cancel first take a transaction-scoped
+  advisory lock keyed on the request, then re-read. Row locks alone let two approvals deadlock and let
+  a cancel overwrite an approval. Customer decisions refuse `If-Match: *`.
 - **Five factors, no score**: part quality (the *worst* part decides), time, warranty, distance and
   shop trust (verification tier and quotes approved in the last 12 months). The API returns the raw
   values and, per factor, which quotes win it (only when quotes differ). We deliberately publish no

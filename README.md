@@ -43,6 +43,10 @@ pnpm install && pnpm --filter frontend dev                                      
 pnpm --filter mobile start                                                              # Expo
 ```
 
+## End-to-end
+
+`pnpm --filter frontend e2e` runs the Honest Quote journey (guest request → three shops quote → compare → approve) in a browser against the real API and a production web build. It needs PostgreSQL + PostGIS with the test roles (`infra/scripts/db-setup-test.sh`, connecting with the `PG*` variables), ports 3000 and 8000 free, and once: `pnpm --filter frontend exec playwright install chromium`.
+
 ## Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md). Never commit secrets; a secret scan runs on every push.

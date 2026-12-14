@@ -19,12 +19,14 @@ WhatsApp templates, no Kinyarwanda) still stand and are carried in `sprint-5-att
 | S5-04 compare view (five factors) + approve/decline + notifications | yes | yes, guests approve via OTP | yes (signed in) |
 | S5-05 walk-in: shop creates request + quote for a customer | yes | yes, QR code | yes, share link |
 | S5-06 `Idempotency-Key` + `ETag`/`If-Match` | yes | used by every action | used by every action |
-| S5-07 request → 3 quotes → approve end-to-end | backend test | component tests | component tests |
+| S5-07 request → 3 quotes → approve end-to-end | backend test | Playwright (real API, DB and browser) | component tests |
 
 ## 3. Beyond the sprint
 - Quote expiry sweep and in-app alerts for the shop (approved, not chosen, declined, expired); cancelling a request withdraws open quotes.
 - `quotes.monthly_limit` plan capability enforced at send, in Kigali calendar months.
 - Revisions: "make a new version" replaces the live quote only when sent, so a customer never loses a quote mid-decision.
+- One lock per request, so approving, sending and cancelling at the same moment cannot collide (`tests/quotes/test_concurrency.py`).
+- Mobile walk-in draws the QR code.
 - Per-factor badges (lowest price, best parts, fastest, longest warranty, nearest, most trusted) with **no hidden overall score**.
 - Staff metrics endpoint: median and p90 time to first quote, share of requests with 3+ quotes, acceptance rate.
 - Guest quotes merge into the account on sign-in; request lists show quote counts.
@@ -41,15 +43,20 @@ WhatsApp templates, no Kinyarwanda) still stand and are carried in `sprint-5-att
 ## 5. Results
 | Suite | Result |
 |---|---|
-| Backend (fresh DB) | **258 passed** (241 + 17 new); ruff, mypy, 17 import contracts clean |
-| Web | **105 passed** (+16 new), eslint and tsc clean |
-| Mobile | **69 passed** (+6 new), eslint and tsc clean |
+| Backend | **262 passed** (241 + 21 new); ruff, mypy, 17 import contracts clean |
+| Web | **105 passed**, eslint and tsc clean, production build succeeds |
+| Web end-to-end | **1 passed** (Playwright, Chromium at phone size, PostgreSQL 16) |
+| Mobile | **70 passed**, eslint and tsc clean, Metro export succeeds |
 
 ## 6. Not verified
-1. **No browser run and no live server run.** There is no Playwright in the repo and a browser could not be installed here. The screens are tested as components with mocked APIs; the API is tested over real Postgres. Do a manual pass on a phone before the pilot.
-2. **No real provider.** Message adapters were not exercised; the three new WhatsApp templates are not approved.
-3. **Kinyarwanda** is `[rw-todo]`; French copy is unreviewed.
-4. The mobile app was type-checked and unit-tested, not run on a device or emulator.
+1. **No real provider.** Message adapters were not exercised; the three new WhatsApp templates are not approved.
+2. **Kinyarwanda** is `[rw-todo]`; French copy is unreviewed.
+3. The mobile app was type-checked, unit-tested and bundled, not run on a device or emulator. The QR code has not been scanned by a real camera.
+
+## 7. Follow-up fixes (review of the first push)
+- Two approvals at once could deadlock, and a revision sent during an approval failed with a server error.
+- A cancel racing an approval also succeeded, overwriting the `approved` request with `cancelled`.
+- `If-Match: *` let a customer approve content they had not seen.
 
 ## 7. Next (Sprint 6)
 Tickets, status flow and the customer timeline build on `quote_snapshots`; replace the "prior approval" proxy for repeat customers with completed jobs.
