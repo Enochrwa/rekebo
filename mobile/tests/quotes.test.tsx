@@ -6,6 +6,7 @@ import { AuthProvider } from '../src/auth/auth-provider';
 import { noticePath } from '../src/features/requests/model';
 import { QuoteBuilderScreen } from '../src/features/quotes/BuilderScreen';
 import { CompareSection } from '../src/features/quotes/CompareSection';
+import { qrRows } from '../src/features/quotes/QrCode';
 import { draftProblem, duration, emptyQuote, money, newLine, quoteTotal, toBody } from '../src/features/quotes/model';
 import { I18nProvider } from '../src/lib/i18n';
 
@@ -86,4 +87,12 @@ test('the shop saves a draft, then sends it with the ETag it received', async ()
   await waitFor(() => expect(client.POST).toHaveBeenCalledWith('/v1/businesses/{business_id}/quotes/{quote_id}/send', expect.anything()));
   const send = client.POST.mock.calls.find((c) => String(c[0]).endsWith('/send')) as unknown as [string, { params: { header: Record<string, string> } }];
   expect(send[1].params.header['If-Match']).toBe('"r1"');
+});
+
+test('the walk-in QR code has the finder pattern and covers every module', () => {
+  const { size, rows } = qrRows('https://rekebo.rw/track/ABCDEFGH2345-0123456789abcdef0123456789abcdef');
+  expect(rows).toHaveLength(size);
+  for (const runs of rows) expect(runs.reduce((n, r) => n + r.length, 0)).toBe(size);
+  // every QR starts with a 7-module finder square in the top-left corner
+  expect(rows[0]![0]).toEqual({ dark: true, length: 7 });
 });

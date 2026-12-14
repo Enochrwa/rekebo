@@ -8,8 +8,9 @@ import { useI18n } from '@/lib/i18n';
 import { Banner, Button, Chip, ErrorBanner, Heading, Muted, TextField, useTheme } from '@/ui';
 import { QuoteFields } from './BuilderScreen';
 import { draftProblem, emptyQuote, money, newKey, quoteTotal, toBody } from './model';
+import { QrCode } from './QrCode';
 
-/** A customer is at the counter. They approve on their own phone, so the shop shares a link. */
+/** A customer is at the counter. They approve on their own phone, so the shop shows a QR code or shares a link. */
 export function WalkInScreen({ businessId }: { businessId: string }) {
   const { t, locale } = useI18n();
   const th = useTheme();
@@ -34,6 +35,7 @@ export function WalkInScreen({ businessId }: { businessId: string }) {
         <Heading>{t('quotes.walkIn.showQr')}</Heading>
         <Text style={{ color: th.text, fontSize: 24, fontWeight: '800' }}>{money(out.quote.total_amount, out.quote.currency)}</Text>
         <Muted>{t('quotes.walkIn.qrHelp')}</Muted>
+        {out.track_url ? <QrCode value={out.track_url} label={t('quotes.walkIn.showQr')} /> : null}
         {out.track_url ? <Text selectable style={{ color: th.text }}>{out.track_url}</Text> : null}
         {out.track_url ? <Button title={t('quotes.walkIn.copyLink')} onPress={() => void Share.share({ message: out.track_url as string })} testID="share-link" /> : null}
         <Button title={t('quotes.walkIn.done')} variant="secondary" onPress={() => { create.reset(); setPhone(''); setDescription(''); setQuote(emptyQuote()); attempt.current = newKey(); }} />
