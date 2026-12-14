@@ -49,3 +49,5 @@ mobile/android/
 *.dump
 /tmp/
 .data/
+playwright-report/
+test-results/
