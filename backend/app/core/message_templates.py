@@ -80,6 +80,42 @@ TEMPLATES: dict[str, MessageTemplate] = {
             },
             topic="request_updates",
         ),
+        MessageTemplate(
+            "quote.received",
+            "rekebo_quote_received",
+            ("shop", "amount", "link", "stop_link"),
+            {
+                "en": "{shop} sent you a quote: RWF {amount}. Compare and approve: {link} "
+                "Stop: {stop_link}",
+                "fr": "{shop} vous a envoyé un devis : {amount} RWF. Comparer et approuver : "
+                "{link} Stop : {stop_link}",
+            },
+            topic="quote_updates",
+        ),
+        MessageTemplate(
+            "quote.approved_for_shop",
+            "rekebo_quote_approved_shop",
+            ("item", "link", "stop_link"),
+            {
+                "en": "A customer approved your quote for {item}. Open it: {link} "
+                "Stop: {stop_link}",
+                "fr": "Un client a approuvé votre devis pour {item}. Ouvrir : {link} "
+                "Stop : {stop_link}",
+            },
+            topic="quote_updates",
+        ),
+        MessageTemplate(
+            "quote.approved_for_customer",
+            "rekebo_quote_approved_customer",
+            ("shop", "amount", "link", "stop_link"),
+            {
+                "en": "You approved {shop}'s quote of RWF {amount}. Keep this link: {link} "
+                "Stop: {stop_link}",
+                "fr": "Vous avez approuvé le devis de {shop} : {amount} RWF. Gardez ce lien : "
+                "{link} Stop : {stop_link}",
+            },
+            topic="quote_updates",
+        ),
     )
 }
 

@@ -162,3 +162,29 @@ async def anonymise_guests_before(session: AsyncSession, cutoff: datetime) -> in
 
 async def purge_guest_sessions(session: AsyncSession, now: datetime) -> None:
     await session.execute(delete(GuestSession).where(GuestSession.expires_at <= now))
+
+
+async def walk_ins_since(session: AsyncSession, business_id: UUID, since: datetime) -> int:
+    rows = await session.execute(
+        select(func.count())
+        .select_from(ServiceRequest)
+        .where(
+            ServiceRequest.created_by_business_id == business_id,
+            ServiceRequest.created_at > since,
+        )
+    )
+    return int(rows.scalar_one())
+
+
+async def matched_since(session: AsyncSession, since: datetime) -> int:
+    """Requests that reached at least one shop (the denominator of the quote metrics)."""
+    rows = await session.execute(
+        select(func.count())
+        .select_from(ServiceRequest)
+        .where(
+            ServiceRequest.created_at >= since,
+            ServiceRequest.recipient_count > 0,
+            ServiceRequest.created_by_business_id.is_(None),
+        )
+    )
+    return int(rows.scalar_one())

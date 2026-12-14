@@ -1040,6 +1040,46 @@
         "title": "ClientConfig",
         "type": "object"
       },
+      "CompareOut": {
+        "properties": {
+          "approved_quote_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved Quote Id"
+          },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/CustomerQuoteOut"
+            },
+            "title": "Quotes",
+            "type": "array"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "request_status": {
+            "title": "Request Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "request_status",
+          "approved_quote_id",
+          "quotes"
+        ],
+        "title": "CompareOut",
+        "type": "object"
+      },
       "ConsentGrantIn": {
         "properties": {
           "granted": {
@@ -1255,6 +1295,156 @@
           "csrf_token"
         ],
         "title": "CsrfOut",
+        "type": "object"
+      },
+      "CustomerQuoteOut": {
+        "properties": {
+          "badges": {
+            "description": "Factors on which this quote is best (2+ quotes)",
+            "items": {
+              "enum": [
+                "lowest_price",
+                "best_parts",
+                "fastest",
+                "longest_warranty",
+                "nearest",
+                "most_trusted"
+              ],
+              "type": "string"
+            },
+            "title": "Badges",
+            "type": "array"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "etag": {
+            "description": "Send back in If-Match when approving or declining",
+            "title": "Etag",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/LineOut"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "part_quality": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PartQualityOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null when the quote has no parts"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "sent_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sent At"
+          },
+          "shop": {
+            "$ref": "#/components/schemas/QuoteShopOut"
+          },
+          "snapshot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SnapshotOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "sent",
+              "approved",
+              "declined",
+              "not_chosen",
+              "withdrawn",
+              "expired",
+              "superseded"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "total_amount": {
+            "title": "Total Amount",
+            "type": "integer"
+          },
+          "turnaround_hours": {
+            "title": "Turnaround Hours",
+            "type": "integer"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          },
+          "warranty_days": {
+            "title": "Warranty Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "request_id",
+          "status",
+          "shop",
+          "currency",
+          "total_amount",
+          "lines",
+          "warranty_days",
+          "turnaround_hours",
+          "valid_until",
+          "note",
+          "sent_at",
+          "etag",
+          "part_quality",
+          "badges"
+        ],
+        "title": "CustomerQuoteOut",
         "type": "object"
       },
       "DeadLetterOut": {
@@ -2510,6 +2700,160 @@
         "title": "KitPage",
         "type": "object"
       },
+      "LineIn": {
+        "properties": {
+          "catalog_item_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Catalog Item Id"
+          },
+          "description": {
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Description",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "labour",
+              "part",
+              "other"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "part_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "genuine",
+                  "oem",
+                  "aftermarket_a",
+                  "aftermarket_b",
+                  "refurbished",
+                  "used"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Required for a part, forbidden otherwise",
+            "title": "Part Grade"
+          },
+          "quantity": {
+            "default": 1,
+            "maximum": 99.0,
+            "minimum": 1.0,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "unit_amount": {
+            "description": "Whole RWF, no decimals",
+            "maximum": 50000000.0,
+            "minimum": 0.0,
+            "title": "Unit Amount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "description",
+          "unit_amount"
+        ],
+        "title": "LineIn",
+        "type": "object"
+      },
+      "LineOut": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "catalog_item_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Catalog Item Id"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "labour",
+              "part",
+              "other"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "part_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "genuine",
+                  "oem",
+                  "aftermarket_a",
+                  "aftermarket_b",
+                  "refurbished",
+                  "used"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Part Grade"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "unit_amount": {
+            "title": "Unit Amount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "position",
+          "kind",
+          "description",
+          "part_grade",
+          "quantity",
+          "unit_amount",
+          "amount",
+          "catalog_item_id"
+        ],
+        "title": "LineOut",
+        "type": "object"
+      },
       "LocationIn": {
         "properties": {
           "lat": {
@@ -3187,6 +3531,33 @@
           "code"
         ],
         "title": "OtpVerifyIn",
+        "type": "object"
+      },
+      "PartQualityOut": {
+        "properties": {
+          "grade": {
+            "enum": [
+              "genuine",
+              "oem",
+              "aftermarket_a",
+              "aftermarket_b",
+              "refurbished",
+              "used"
+            ],
+            "title": "Grade",
+            "type": "string"
+          },
+          "rank": {
+            "description": "1 (used) to 6 (genuine); the lowest grade among the parts",
+            "title": "Rank",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "grade",
+          "rank"
+        ],
+        "title": "PartQualityOut",
         "type": "object"
       },
       "PendingConsentOut": {
@@ -3998,6 +4369,445 @@
         "title": "QueuePage",
         "type": "object"
       },
+      "QuoteCreateIn": {
+        "properties": {
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/LineIn"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Lines",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 400,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "turnaround_hours": {
+            "description": "Honest estimate of the repair time",
+            "maximum": 720.0,
+            "minimum": 1.0,
+            "title": "Turnaround Hours",
+            "type": "integer"
+          },
+          "valid_days": {
+            "default": 3,
+            "maximum": 14.0,
+            "minimum": 1.0,
+            "title": "Valid Days",
+            "type": "integer"
+          },
+          "warranty_days": {
+            "description": "0 = no warranty, said plainly",
+            "maximum": 730.0,
+            "minimum": 0.0,
+            "title": "Warranty Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lines",
+          "warranty_days",
+          "turnaround_hours",
+          "request_id"
+        ],
+        "title": "QuoteCreateIn",
+        "type": "object"
+      },
+      "QuoteDraftIn": {
+        "properties": {
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/LineIn"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Lines",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 400,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "turnaround_hours": {
+            "description": "Honest estimate of the repair time",
+            "maximum": 720.0,
+            "minimum": 1.0,
+            "title": "Turnaround Hours",
+            "type": "integer"
+          },
+          "valid_days": {
+            "default": 3,
+            "maximum": 14.0,
+            "minimum": 1.0,
+            "title": "Valid Days",
+            "type": "integer"
+          },
+          "warranty_days": {
+            "description": "0 = no warranty, said plainly",
+            "maximum": 730.0,
+            "minimum": 0.0,
+            "title": "Warranty Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lines",
+          "warranty_days",
+          "turnaround_hours"
+        ],
+        "title": "QuoteDraftIn",
+        "type": "object"
+      },
+      "QuoteMetricsOut": {
+        "properties": {
+          "acceptance_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acceptance Rate"
+          },
+          "by_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "By Status",
+            "type": "object"
+          },
+          "matched_requests": {
+            "title": "Matched Requests",
+            "type": "integer"
+          },
+          "median_first_quote_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median First Quote Seconds"
+          },
+          "p90_first_quote_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P90 First Quote Seconds"
+          },
+          "quotes_sent": {
+            "title": "Quotes Sent",
+            "type": "integer"
+          },
+          "requests_with_quote": {
+            "title": "Requests With Quote",
+            "type": "integer"
+          },
+          "requests_with_three_or_more": {
+            "title": "Requests With Three Or More",
+            "type": "integer"
+          },
+          "share_with_three_or_more": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share With Three Or More"
+          },
+          "since": {
+            "format": "date-time",
+            "title": "Since",
+            "type": "string"
+          }
+        },
+        "required": [
+          "since",
+          "matched_requests",
+          "requests_with_quote",
+          "quotes_sent",
+          "median_first_quote_seconds",
+          "p90_first_quote_seconds",
+          "requests_with_three_or_more",
+          "share_with_three_or_more",
+          "by_status",
+          "acceptance_rate"
+        ],
+        "title": "QuoteMetricsOut",
+        "type": "object"
+      },
+      "QuoteShopOut": {
+        "properties": {
+          "approved_quotes_12m": {
+            "description": "Quotes customers approved in the last 12 months; not job completions",
+            "title": "Approved Quotes 12M",
+            "type": "integer"
+          },
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "contact_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Phone"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "verification_tier": {
+            "title": "Verification Tier",
+            "type": "string"
+          },
+          "whatsapp_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whatsapp Phone"
+          }
+        },
+        "required": [
+          "business_id",
+          "name",
+          "slug",
+          "verification_tier",
+          "distance_m",
+          "contact_phone",
+          "whatsapp_phone",
+          "approved_quotes_12m"
+        ],
+        "title": "QuoteShopOut",
+        "type": "object"
+      },
+      "QuoteSuggestionOut": {
+        "properties": {
+          "catalog_item_id": {
+            "format": "uuid",
+            "title": "Catalog Item Id",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "freshness": {
+            "title": "Freshness",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "labour",
+              "part",
+              "other"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "price_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Max"
+          },
+          "unit_amount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Amount"
+          }
+        },
+        "required": [
+          "catalog_item_id",
+          "kind",
+          "description",
+          "unit_amount",
+          "price_max",
+          "freshness"
+        ],
+        "title": "QuoteSuggestionOut",
+        "type": "object"
+      },
+      "QuoteSummaryOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "district_name": {
+            "title": "District Name",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "item": {
+            "description": "Category name of the request, for list screens",
+            "title": "Item",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "sent_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sent At"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "sent",
+              "approved",
+              "declined",
+              "not_chosen",
+              "withdrawn",
+              "expired",
+              "superseded"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "total_amount": {
+            "title": "Total Amount",
+            "type": "integer"
+          },
+          "turnaround_hours": {
+            "title": "Turnaround Hours",
+            "type": "integer"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          },
+          "walk_in": {
+            "title": "Walk In",
+            "type": "boolean"
+          },
+          "warranty_days": {
+            "title": "Warranty Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "request_id",
+          "status",
+          "revision",
+          "currency",
+          "total_amount",
+          "warranty_days",
+          "turnaround_hours",
+          "valid_until",
+          "walk_in",
+          "item",
+          "district_name",
+          "created_at",
+          "sent_at"
+        ],
+        "title": "QuoteSummaryOut",
+        "type": "object"
+      },
       "RefreshIn": {
         "description": "Mobile sends the token in the body; web relies on the httpOnly cookie (+ CSRF header).",
         "properties": {
@@ -4169,6 +4979,18 @@
       },
       "RequestOut": {
         "properties": {
+          "approved_quote_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved Quote Id"
+          },
           "category_name": {
             "title": "Category Name",
             "type": "string"
@@ -4213,6 +5035,11 @@
             },
             "title": "Photos",
             "type": "array"
+          },
+          "quote_count": {
+            "default": 0,
+            "title": "Quote Count",
+            "type": "integer"
           },
           "recipient_count": {
             "title": "Recipient Count",
@@ -4373,6 +5200,18 @@
       },
       "RequestSummaryOut": {
         "properties": {
+          "approved_quote_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved Quote Id"
+          },
           "category_name": {
             "title": "Category Name",
             "type": "string"
@@ -4410,6 +5249,11 @@
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "quote_count": {
+            "default": 0,
+            "title": "Quote Count",
+            "type": "integer"
           },
           "recipient_count": {
             "title": "Recipient Count",
@@ -4842,6 +5686,202 @@
         "title": "SessionOut",
         "type": "object"
       },
+      "ShopQuoteOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "decided_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided At"
+          },
+          "district_name": {
+            "title": "District Name",
+            "type": "string"
+          },
+          "etag": {
+            "title": "Etag",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "item": {
+            "description": "Category name of the request, for list screens",
+            "title": "Item",
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/LineOut"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "public_code": {
+            "title": "Public Code",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "sent_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sent At"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "sent",
+              "approved",
+              "declined",
+              "not_chosen",
+              "withdrawn",
+              "expired",
+              "superseded"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "supersedes_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supersedes Id"
+          },
+          "total_amount": {
+            "title": "Total Amount",
+            "type": "integer"
+          },
+          "turnaround_hours": {
+            "title": "Turnaround Hours",
+            "type": "integer"
+          },
+          "valid_days": {
+            "title": "Valid Days",
+            "type": "integer"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          },
+          "walk_in": {
+            "title": "Walk In",
+            "type": "boolean"
+          },
+          "warranty_days": {
+            "title": "Warranty Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "request_id",
+          "status",
+          "revision",
+          "currency",
+          "total_amount",
+          "warranty_days",
+          "turnaround_hours",
+          "valid_until",
+          "walk_in",
+          "item",
+          "district_name",
+          "created_at",
+          "sent_at",
+          "public_code",
+          "valid_days",
+          "note",
+          "lines",
+          "supersedes_id",
+          "decided_at",
+          "etag"
+        ],
+        "title": "ShopQuoteOut",
+        "type": "object"
+      },
+      "ShopQuotePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteSummaryOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ShopQuotePage",
+        "type": "object"
+      },
       "ShopRequestOut": {
         "properties": {
           "category_name": {
@@ -5112,6 +6152,25 @@
           "available"
         ],
         "title": "SlugCheckOut",
+        "type": "object"
+      },
+      "SnapshotOut": {
+        "properties": {
+          "approved_at": {
+            "format": "date-time",
+            "title": "Approved At",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "approved_at",
+          "sha256"
+        ],
+        "title": "SnapshotOut",
         "type": "object"
       },
       "StatsOut": {
@@ -5649,6 +6708,144 @@
         ],
         "title": "VerificationStatusOut",
         "type": "object"
+      },
+      "WalkInIn": {
+        "properties": {
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "customer_phone": {
+            "examples": [
+              "0788 123 456"
+            ],
+            "maxLength": 32,
+            "minLength": 5,
+            "title": "Customer Phone",
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 600,
+            "minLength": 10,
+            "title": "Description",
+            "type": "string"
+          },
+          "district_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Defaults to the shop's district",
+            "title": "District Id"
+          },
+          "fault_code": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fault Code"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/LineIn"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Lines",
+            "type": "array"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 400,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "send": {
+            "default": true,
+            "description": "Send now, or keep as a draft to finish later",
+            "title": "Send",
+            "type": "boolean"
+          },
+          "turnaround_hours": {
+            "description": "Honest estimate of the repair time",
+            "maximum": 720.0,
+            "minimum": 1.0,
+            "title": "Turnaround Hours",
+            "type": "integer"
+          },
+          "valid_days": {
+            "default": 3,
+            "maximum": 14.0,
+            "minimum": 1.0,
+            "title": "Valid Days",
+            "type": "integer"
+          },
+          "warranty_days": {
+            "description": "0 = no warranty, said plainly",
+            "maximum": 730.0,
+            "minimum": 0.0,
+            "title": "Warranty Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lines",
+          "warranty_days",
+          "turnaround_hours",
+          "customer_phone",
+          "category_id",
+          "description"
+        ],
+        "title": "WalkInIn",
+        "type": "object"
+      },
+      "WalkInOut": {
+        "properties": {
+          "quote": {
+            "$ref": "#/components/schemas/ShopQuoteOut"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "track_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Show as a QR code: the customer opens it on their own phone to approve",
+            "title": "Track Url"
+          }
+        },
+        "required": [
+          "request_id",
+          "quote",
+          "track_url"
+        ],
+        "title": "WalkInOut",
+        "type": "object"
       }
     }
   },
@@ -6103,6 +7300,51 @@
         "summary": "Replay",
         "tags": [
           "admin"
+        ]
+      }
+    },
+    "/v1/admin/metrics/quotes": {
+      "get": {
+        "operationId": "quote_metrics_v1_admin_metrics_quotes_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 365,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteMetricsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Time to first quote, quotes per request and acceptance (stage-2 gate)",
+        "tags": [
+          "quotes"
         ]
       }
     },
@@ -8732,6 +9974,596 @@
         ]
       }
     },
+    "/v1/businesses/{business_id}/quotes": {
+      "get": {
+        "operationId": "list_quotes_v1_businesses__business_id__quotes_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^(draft|sent|approved|declined|not_chosen|withdrawn|expired|superseded)$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "request_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Request Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopQuotePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "This shop's quotes",
+        "tags": [
+          "quotes"
+        ]
+      },
+      "post": {
+        "operationId": "create_quote_v1_businesses__business_id__quotes_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteCreateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopQuoteOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start a quote (draft) for a request this shop received",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/quotes/{quote_id}": {
+      "get": {
+        "operationId": "get_quote_v1_businesses__business_id__quotes__quote_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quote_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Quote Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopQuoteOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Quote",
+        "tags": [
+          "quotes"
+        ]
+      },
+      "put": {
+        "operationId": "update_quote_v1_businesses__business_id__quotes__quote_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quote_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Quote Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteDraftIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopQuoteOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Replace a draft (send the ETag you loaded in If-Match)",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/quotes/{quote_id}/revise": {
+      "post": {
+        "operationId": "revise_quote_v1_businesses__business_id__quotes__quote_id__revise_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quote_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Quote Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopQuoteOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Copy an earlier quote into a new draft",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/quotes/{quote_id}/send": {
+      "post": {
+        "operationId": "send_quote_v1_businesses__business_id__quotes__quote_id__send_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quote_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Quote Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopQuoteOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Send Quote",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/quotes/{quote_id}/withdraw": {
+      "post": {
+        "operationId": "withdraw_quote_v1_businesses__business_id__quotes__quote_id__withdraw_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quote_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Quote Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopQuoteOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Withdraw Quote",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
     "/v1/businesses/{business_id}/request-settings": {
       "put": {
         "operationId": "request_settings_v1_businesses__business_id__request_settings_put",
@@ -8806,7 +10638,7 @@
             "schema": {
               "anyOf": [
                 {
-                  "pattern": "^(notified|viewed|interested|declined)$",
+                  "pattern": "^(notified|viewed|interested|declined|selected)$",
                   "type": "string"
                 },
                 {
@@ -8945,6 +10777,63 @@
         "summary": "Shop Request",
         "tags": [
           "requests"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/requests/{request_id}/quote-suggestions": {
+      "get": {
+        "operationId": "suggestions_v1_businesses__business_id__requests__request_id__quote_suggestions_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/QuoteSuggestionOut"
+                  },
+                  "title": "Response Suggestions V1 Businesses  Business Id  Requests  Request Id  Quote Suggestions Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Lines from this shop's catalogue that fit the request",
+        "tags": [
+          "quotes"
         ]
       }
     },
@@ -9292,6 +11181,80 @@
         "summary": "Send more files when the team asked for them",
         "tags": [
           "verification"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/walk-ins": {
+      "post": {
+        "description": "Only this shop receives the request. Nothing is messaged to the customer: show `track_url` as a QR code and they approve on their own phone with a one-time code.",
+        "operationId": "walk_in_v1_businesses__business_id__walk_ins_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WalkInIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WalkInOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Open a request and quote for a customer at the counter",
+        "tags": [
+          "quotes"
         ]
       }
     },
@@ -10396,6 +12359,76 @@
         ]
       }
     },
+    "/v1/me/requests/{request_id}/quotes": {
+      "get": {
+        "operationId": "my_quotes_v1_me_requests__request_id__quotes_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompareOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compare the quotes you received",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
     "/v1/me/sessions": {
       "delete": {
         "operationId": "revoke_other_sessions_v1_me_sessions_delete",
@@ -11148,6 +13181,59 @@
         ]
       }
     },
+    "/v1/public/requests/track/{token}/quotes": {
+      "get": {
+        "operationId": "track_quotes_v1_public_requests_track__token__quotes_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompareOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compare quotes from a tracking link (no login)",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
     "/v1/public/search": {
       "get": {
         "description": "Typo-tolerant, accent-insensitive and synonym-aware (rw/en/fr). Without `q` it lists shops near `lat,lng` (or in the `district`) ranked by distance and verification tier. `distance_is_approximate` is true when the shop has no pin and its area centre was used.",
@@ -11421,6 +13507,197 @@
         "summary": "Shop name autocomplete",
         "tags": [
           "public"
+        ]
+      }
+    },
+    "/v1/quotes/{quote_id}/approve": {
+      "post": {
+        "description": "`If-Match` must carry the `etag` of the quote you looked at.",
+        "operationId": "approve_quote_v1_quotes__quote_id__approve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quote_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Quote Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompareOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Approve a quote (signed in, or with a guest token)",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/v1/quotes/{quote_id}/decline": {
+      "post": {
+        "operationId": "decline_quote_v1_quotes__quote_id__decline_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quote_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Quote Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompareOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Decline Quote",
+        "tags": [
+          "quotes"
         ]
       }
     },

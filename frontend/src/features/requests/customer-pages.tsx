@@ -8,6 +8,7 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useAuthManager } from '@/features/auth/auth-provider';
 import { apiLang, publicClient } from '@/lib/public-client';
+import { QuoteCompare } from '@/features/quotes/compare';
 import { isClosed, RequestView } from './request-view';
 
 /** Poll fast while matching, slowly while waiting for answers, not at all once closed. */
@@ -33,7 +34,8 @@ export function TrackPage({ token }: { token: string }) {
   });
   if (request.isError) return <main className="mx-auto max-w-md p-6"><Alert kind="error">{t('requests.notFound')}</Alert></main>;
   if (!request.data) return <Loading />;
-  return <RequestView data={request.data} onCancel={() => cancel.mutate()} cancelling={cancel.isPending} />;
+  const d = request.data;
+  return <RequestView data={d} onCancel={() => cancel.mutate()} cancelling={cancel.isPending} extra={<QuoteCompare requestId={d.id} who={{ kind: 'track', token }} enabled={d.status === 'matched' || d.status === 'approved'} />} />;
 }
 
 export function MyRequestPage({ id }: { id: string }) {
@@ -53,7 +55,8 @@ export function MyRequestPage({ id }: { id: string }) {
   });
   if (request.isError) return <main className="mx-auto max-w-md p-6"><Alert kind="error">{t('requests.notFound')}</Alert></main>;
   if (!request.data) return <Loading />;
-  return <RequestView data={request.data} onCancel={() => cancel.mutate()} cancelling={cancel.isPending} />;
+  const d = request.data;
+  return <RequestView data={d} onCancel={() => cancel.mutate()} cancelling={cancel.isPending} extra={<QuoteCompare requestId={d.id} who={{ kind: 'me' }} enabled={d.status === 'matched' || d.status === 'approved'} />} />;
 }
 
 export function MyRequests() {
@@ -78,7 +81,7 @@ export function MyRequests() {
             <Link href={`/me/requests/${r.id}`} className="block space-y-1 rounded-lg border border-gray-200 p-3 hover:bg-gray-50">
               <span className="block font-semibold">{r.category_name}</span>
               <span className="block truncate text-sm">{r.description}</span>
-              <span className="block text-sm text-teal-800">{t(`requests.status.${r.status}`)}</span>
+              <span className="block text-sm text-teal-800">{t(`requests.status.${r.status}`)}{r.quote_count > 0 ? ` · ${t('quotes.count', { count: r.quote_count })}` : ''}</span>
             </Link>
           </li>
         ))}

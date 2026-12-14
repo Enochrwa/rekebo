@@ -95,6 +95,8 @@ class RequestSummaryOut(BaseModel):
     urgency: str
     description: str
     recipient_count: int
+    quote_count: int = 0
+    approved_quote_id: UUID | None = None
     created_at: datetime
     expires_at: datetime
 

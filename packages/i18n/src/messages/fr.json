@@ -713,7 +713,9 @@
       "overview": "Aperçu",
       "catalogue": "Catalogue",
       "verification": "Vérification",
-      "requests": "Demandes"
+      "requests": "Demandes",
+      "quotes": "Devis",
+      "walkIn": "Au comptoir"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -1048,7 +1050,8 @@
       "catalog_items_max": "Votre offre permet {limit} annonces et vous l'avez atteint. Archivez une ancienne annonce ou contactez Rekebo.",
       "shop_photos_max": "Votre offre permet {limit} photos de boutique et vous l'avez atteint.",
       "shop_categories_max": "Votre offre permet {limit} catégories et vous l'avez atteint.",
-      "staff_members_max": "Votre offre permet {limit} membres d'équipe et vous l'avez atteint."
+      "staff_members_max": "Votre offre permet {limit} membres d'équipe et vous l'avez atteint.",
+      "quotes_monthly_limit": "Votre offre autorise {limit} devis par mois et vous l'avez atteinte."
     },
     "auth": {
       "role_required": "Vous n'avez pas le droit de faire cela."
@@ -1141,10 +1144,34 @@
       "fault_invalid": "Choisissez un problème dans la liste.",
       "district_invalid": "Choisissez un district.",
       "category_invalid": "Choisissez un appareil.",
-      "phone_required": "Ajoutez d’abord un numéro vérifié."
+      "phone_required": "Ajoutez d’abord un numéro vérifié.",
+      "has_approved_quote": "Un devis est déjà approuvé : cette demande ne peut plus être annulée.",
+      "walk_in_daily_limit": "Vous avez atteint la limite de clients au comptoir du jour."
     },
     "guest": {
       "session_expired": "Votre session a expiré. Demandez un nouveau code."
+    },
+    "quote": {
+      "not_found": "Ce devis n'est plus disponible.",
+      "not_editable": "Un devis envoyé ne peut pas être modifié. Faites une nouvelle version.",
+      "not_open": "Ce devis n'est plus ouvert.",
+      "expired": "Ce devis a expiré. Demandez-en un nouveau à la boutique.",
+      "withdrawn": "La boutique a retiré ce devis.",
+      "superseded": "La boutique a envoyé une version plus récente. Rechargez.",
+      "declined": "Vous avez refusé ce devis.",
+      "not_chosen": "Vous avez choisi un autre devis.",
+      "already_approved": "Ce devis est déjà approuvé.",
+      "request_closed": "Cette demande est fermée.",
+      "request_already_approved": "Un devis est déjà approuvé pour cette demande.",
+      "draft_exists": "Vous avez déjà un brouillon pour cette demande. Terminez-le ou retirez-le.",
+      "total_required": "Un devis doit avoir un prix supérieur à zéro.",
+      "total_too_large": "Le total est trop élevé.",
+      "line_item_invalid": "Un des articles du catalogue n'existe plus.",
+      "shop_inactive": "Votre boutique ne peut pas envoyer de devis pour le moment."
+    },
+    "precondition": {
+      "required": "Rechargez et réessayez.",
+      "failed": "Ceci a changé depuis son ouverture. Rechargez et réessayez."
     }
   },
   "requests": {
@@ -1184,7 +1211,8 @@
       "matched": "Envoyée aux ateliers",
       "unmatched": "Aucun atelier trouvé",
       "cancelled": "Annulée",
-      "expired": "Expirée"
+      "expired": "Expirée",
+      "approved": "Devis approuvé"
     },
     "sentTo": "Envoyée à {count} atelier(s)",
     "unmatchedHelp": "Aucun atelier proche ne la prend encore. Vous pouvez chercher dans l’annuaire.",
@@ -1194,7 +1222,8 @@
       "notified": "Pas encore vue",
       "viewed": "Vue",
       "interested": "Peut aider",
-      "declined": "Ne peut pas aider"
+      "declined": "Ne peut pas aider",
+      "selected": "Votre devis a été choisi"
     },
     "call": "Appeler",
     "whatsapp": "WhatsApp",
@@ -1267,7 +1296,13 @@
       "request_new": "Nouvelle demande : {item} à {district}",
       "request_received": "Votre demande a été envoyée à {count} atelier(s)",
       "request_unmatched": "Aucun atelier trouvé pour votre demande",
-      "request_shop_interested": "{shop} peut vous aider"
+      "request_shop_interested": "{shop} peut vous aider",
+      "quote_received": "{shop} vous a envoyé un devis : {amount} RWF",
+      "quote_approved": "Un client a approuvé votre devis pour {item}",
+      "quote_not_chosen": "Le client a choisi un autre devis pour {item}",
+      "quote_declined": "Un client a refusé votre devis pour {item}",
+      "quote_expired": "Votre devis pour {item} a expiré",
+      "quote_approved_for_customer": "Vous avez approuvé le devis de {shop} : {amount} RWF"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -1279,7 +1314,8 @@
     "quietHint": "Les messages attendent la fin du silence (heure de Kigali).",
     "topics": {
       "new_requests": "Nouvelles demandes pour mon atelier",
-      "request_updates": "Nouvelles de mes demandes"
+      "request_updates": "Nouvelles de mes demandes",
+      "quote_updates": "Devis et approbations"
     },
     "save": "Enregistrer",
     "saved": "Enregistré",
@@ -1288,5 +1324,124 @@
     "stopButton": "Arrêter les messages",
     "stopped": "C’est fait. Nous n’écrirons plus à ce numéro.",
     "stopFailed": "Ce lien d’arrêt n’est pas valide."
+  },
+  "quotes": {
+    "title": "Devis",
+    "compareTitle": "Devis reçus",
+    "none": "Pas encore de devis. Les boutiques répondront ici.",
+    "count": "{count} devis",
+    "total": "Total",
+    "validUntil": "Valable jusqu'au {date}",
+    "warranty": "Garantie",
+    "noWarranty": "Sans garantie",
+    "warrantyDays": "{days} jours",
+    "ready": "Prêt en",
+    "hours": "{hours} h",
+    "days": "{days} jours",
+    "parts": "Pièces",
+    "noParts": "Main-d'œuvre seulement",
+    "shopTrust": "Boutique",
+    "approvedQuotes": "{count} devis approuvés l'an dernier",
+    "away": "à {km} km",
+    "lines": "Ce que vous payez",
+    "note": "Note de la boutique",
+    "approve": "Approuver ce devis",
+    "decline": "Pas celui-ci",
+    "approveConfirm": "Approuver {shop} pour {amount} ? Les autres devis seront fermés.",
+    "approved": "Vous avez approuvé ce devis",
+    "approvedHelp": "La boutique est prévenue. Appelez-la pour convenir d'un moment.",
+    "proof": "Preuve de ce que vous avez approuvé",
+    "factorsHint": "Comparez ce qui compte pour vous. Il n'y a aucune note cachée.",
+    "verifyTitle": "Confirmez que c'est vous",
+    "verifyHelp": "Nous envoyons un code au téléphone utilisé pour cette demande.",
+    "phone": "Votre numéro de téléphone",
+    "sendCode": "Envoyer le code",
+    "code": "Code",
+    "confirmApprove": "Confirmer et approuver",
+    "badges": {
+      "lowest_price": "Prix le plus bas",
+      "best_parts": "Meilleures pièces",
+      "fastest": "Le plus rapide",
+      "longest_warranty": "Plus longue garantie",
+      "nearest": "Le plus proche",
+      "most_trusted": "Le plus fiable"
+    },
+    "grades": {
+      "genuine": "D'origine (fabricant)",
+      "oem": "OEM / qualité équivalente",
+      "aftermarket_a": "Compatible, bonne qualité",
+      "aftermarket_b": "Compatible, basique",
+      "refurbished": "Reconditionnée",
+      "used": "Occasion"
+    },
+    "gradeHint": "Dites honnêtement quelle pièce vous posez. Le client le voit.",
+    "kinds": {
+      "labour": "Main-d'œuvre",
+      "part": "Pièce",
+      "other": "Autre"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "sent": "Envoyé",
+      "approved": "Approuvé",
+      "declined": "Refusé",
+      "not_chosen": "Non retenu",
+      "withdrawn": "Retiré",
+      "expired": "Expiré",
+      "superseded": "Remplacé"
+    },
+    "mine": "Mes devis",
+    "empty": "Vous n'avez pas encore envoyé de devis.",
+    "sendQuote": "Envoyer un devis",
+    "editQuote": "Modifier votre devis",
+    "builder": {
+      "title": "Devis pour {item}",
+      "forWhom": "{district}",
+      "addLine": "Ajouter une ligne",
+      "remove": "Retirer",
+      "description": "Quoi",
+      "kind": "Type",
+      "grade": "Qualité de la pièce",
+      "qty": "Qté",
+      "unit": "Prix unitaire (RWF)",
+      "lineTotal": "Total de la ligne",
+      "suggestions": "Depuis votre catalogue",
+      "useSuggestion": "Ajouter",
+      "warranty": "Garantie (jours, 0 = aucune)",
+      "turnaround": "Durée nécessaire (heures)",
+      "validDays": "Devis valable (jours)",
+      "note": "Note pour le client (facultatif)",
+      "saveDraft": "Enregistrer le brouillon",
+      "send": "Envoyer le devis",
+      "sendConfirm": "Envoyer {amount} au client ? Vous ne pourrez plus le modifier ; vous pourrez envoyer une nouvelle version.",
+      "saved": "Brouillon enregistré",
+      "sent": "Devis envoyé",
+      "needLine": "Ajoutez au moins une ligne avec un prix",
+      "needGrade": "Choisissez la qualité de chaque pièce",
+      "stale": "Ce devis a changé ailleurs. Rechargez pour voir la dernière version.",
+      "reload": "Recharger"
+    },
+    "detail": {
+      "withdraw": "Retirer",
+      "revise": "Faire une nouvelle version",
+      "withdrawConfirm": "Retirer ce devis ? Le client ne le verra plus.",
+      "viewRequest": "Voir la demande",
+      "supersedes": "Remplace une version précédente",
+      "sentOn": "Envoyé le {date}"
+    },
+    "walkIn": {
+      "title": "Client au comptoir",
+      "intro": "Rédigez le devis pour un client qui est avec vous. Il approuve sur son propre téléphone : rien ne lui est envoyé.",
+      "phone": "Téléphone du client",
+      "describe": "Quel est le problème de l'appareil ?",
+      "device": "Appareil",
+      "district": "District",
+      "create": "Créer et envoyer le devis",
+      "showQr": "Montrez ceci au client",
+      "qrHelp": "Il le scanne, confirme son téléphone avec un code et approuve.",
+      "copyLink": "Copier le lien",
+      "done": "En créer un autre",
+      "limit": "Vous avez atteint la limite de clients au comptoir du jour."
+    }
   }
 }

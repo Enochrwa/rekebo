@@ -36,7 +36,10 @@ CREATED = "request.created"
 MATCHED = "request.matched"
 RECIPIENT_ADDED = "request.recipient_added"
 SHOP_INTERESTED = "request.shop_interested"
+CANCELLED = "request.cancelled"
 CLOSED = ("cancelled", "expired")
+# A request that stopped taking answers: closed, or settled by an approved quote.
+NOT_ANSWERABLE = (*CLOSED, "approved")
 # How much nearer a shop is treated as being, per verification tier (metres).
 TIER_BONUS_M = {"none": 0, "basic": 500, "verified": 2000, "trusted": 3000}
 GUEST_RETENTION = timedelta(days=365)
@@ -294,8 +297,12 @@ async def fan_out(
 # --- customer side ---------------------------------------------------------------------------
 
 
+def track_token_for(ctx: RequestsContext, public_code: str, request_id: UUID) -> str:
+    return f"{public_code}-{ctx.hasher.digest('track', str(request_id)).hex()[:32]}"
+
+
 def track_token(ctx: RequestsContext, request: ServiceRequest) -> str:
-    return f"{request.public_code}-{ctx.hasher.digest('track', str(request.id)).hex()[:32]}"
+    return track_token_for(ctx, request.public_code, request.id)
 
 
 async def by_track_token(
@@ -335,8 +342,14 @@ async def recipients_of(session: AsyncSession, request_id: UUID) -> list[Request
 async def cancel(session: AsyncSession, request: ServiceRequest) -> None:
     if request.status == "expired":
         raise AppError("request.closed", status=409, title="Request already closed")
-    request.status = "cancelled"
-    await session.flush()
+    if request.status == "approved":
+        raise AppError(
+            "request.has_approved_quote", status=409, title="A quote was already approved"
+        )
+    if request.status != "cancelled":
+        request.status = "cancelled"
+        await session.flush()
+        await enqueue(session, CANCELLED, {"request_id": str(request.id)})
 
 
 # --- shop side -------------------------------------------------------------------------------
@@ -385,8 +398,8 @@ async def respond(
     recipient, request = await shop_request(
         session, business_id=business_id, request_id=request_id, now=now
     )
-    if request.status in CLOSED:
-        raise AppError("request.closed", status=409, title="The customer closed this request")
+    if request.status in NOT_ANSWERABLE:
+        raise AppError("request.closed", status=409, title="This request is no longer open")
     if reason is not None and reason not in DECLINE_REASONS:
         raise AppError("validation.failed", status=422, title="Unknown reason")
     status = "interested" if interested else "declined"
@@ -406,7 +419,11 @@ async def respond(
 
 def phone_visible_to_shop(recipient: RequestRecipient, request: ServiceRequest) -> str | None:
     """Only with the customer's permission, and only to a shop that said it can help."""
-    if request.share_phone and recipient.status == "interested" and request.status not in CLOSED:
+    if (
+        request.share_phone
+        and recipient.status in ("interested", "selected")
+        and request.status not in CLOSED
+    ):
         return request.contact_phone
     return None
 
@@ -423,6 +440,175 @@ async def set_accepting(session: AsyncSession, *, business_id: UUID, value: bool
     else:
         row.accepting = value
     await session.flush()
+
+
+# --- facts for other modules (quotes) ---------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class RequestFacts:
+    """What the quotes module may know about a request, without importing its models."""
+
+    id: UUID
+    public_code: str
+    customer_ref: str
+    requester_user_id: UUID | None
+    contact_phone: str | None
+    status: str
+    category_id: UUID
+    district_id: UUID
+    fault_code: str | None
+    lang: str
+    created_at: datetime
+    expires_at: datetime
+    created_by_business_id: UUID | None
+
+
+@dataclass(frozen=True)
+class RecipientFacts:
+    status: str
+    distance_m: int | None
+
+
+def _facts(r: ServiceRequest) -> RequestFacts:
+    return RequestFacts(
+        id=r.id,
+        public_code=r.public_code,
+        customer_ref=r.customer_ref,
+        requester_user_id=r.requester_user_id,
+        contact_phone=r.contact_phone,
+        status=r.status,
+        category_id=r.category_id,
+        district_id=r.district_id,
+        fault_code=r.fault_code,
+        lang=r.lang,
+        created_at=r.created_at,
+        expires_at=r.expires_at,
+        created_by_business_id=r.created_by_business_id,
+    )
+
+
+async def facts(
+    session: AsyncSession, request_id: UUID, *, lock: bool = False
+) -> RequestFacts | None:
+    """Under the caller's RLS context (a shop sees what it was sent, a customer their own)."""
+    found = await repo.get(session, request_id, lock=lock)
+    return _facts(found) if found else None
+
+
+async def facts_as_system(session: AsyncSession, request_id: UUID) -> RequestFacts | None:
+    async with system_context(session):
+        found = await repo.get(session, request_id)
+    return _facts(found) if found else None
+
+
+async def shop_facts(
+    session: AsyncSession, *, business_id: UUID, request_id: UUID
+) -> tuple[RequestFacts, RecipientFacts]:
+    """The request as a recipient shop; anyone else gets the same 404 as for a missing id."""
+    recipient = await repo.recipient(session, request_id=request_id, business_id=business_id)
+    request = await repo.get(session, request_id) if recipient else None
+    if recipient is None or request is None:
+        raise NotFound("request.not_found")
+    return _facts(request), RecipientFacts(recipient.status, recipient.distance_m)
+
+
+async def distances_for(session: AsyncSession, request_id: UUID) -> dict[UUID, int | None]:
+    """Distance from the request to each recipient shop (for the compare view)."""
+    return {r.business_id: r.distance_m for r in await repo.recipients(session, request_id)}
+
+
+async def mark_approved(
+    session: AsyncSession, *, request_id: UUID, business_id: UUID, now: datetime
+) -> None:
+    """A quote of `business_id` was approved. Caller holds the system context."""
+    request = await repo.get(session, request_id, lock=True)
+    if request is None:
+        raise NotFound("request.not_found")
+    request.status = "approved"
+    request.updated_at = now
+    recipient = await repo.recipient(session, request_id=request_id, business_id=business_id)
+    if recipient is not None:
+        recipient.status = "selected"
+        recipient.responded_at = recipient.responded_at or now
+    await session.flush()
+
+
+async def create_walk_in(
+    session: AsyncSession,
+    ctx: RequestsContext,
+    *,
+    business_id: UUID,
+    customer_ref: str,
+    customer_user_id: UUID | None,
+    phone: str,
+    data: NewRequest,
+    now: datetime,
+) -> ServiceRequest:
+    """A shop opens a request for a customer standing at its counter (S5-05). Only this shop
+    receives it; nothing is sent to the customer unless they opted in themselves, and they
+    approve with their own phone (OTP) like any guest."""
+    slug = await _category_slug(session, data.category_id)
+    if data.fault_code and data.fault_code not in faults_for(slug):
+        raise AppError("request.fault_invalid", status=422, title="Unknown fault for this device")
+    district = await geo.get_area(session, data.district_id)
+    if district is None or district.level != "district":
+        raise AppError("request.district_invalid", status=422, title="Choose a district")
+    async with system_context(session):
+        if await repo.walk_ins_since(session, business_id, now - timedelta(days=1)) >= (
+            ctx.settings.walk_in_daily_limit
+        ):
+            raise TooManyRequests("request.walk_in_daily_limit", retry_after=3600)
+        recent = await repo.count_for_phone_since(session, phone, now - timedelta(days=1))
+        if recent >= ctx.settings.request_daily_limit:
+            raise TooManyRequests("request.daily_limit", retry_after=3600)
+        request = ServiceRequest(
+            id=uuid7(),
+            public_code=new_public_code(),
+            customer_ref=customer_ref,
+            requester_user_id=customer_user_id,
+            contact_phone=phone,
+            category_id=data.category_id,
+            fault_code=data.fault_code,
+            description=data.description,
+            lang=data.lang,
+            district_id=data.district_id,
+            lat=None,
+            lng=None,
+            urgency=data.urgency,
+            status="matched",
+            share_phone=True,  # the shop was given the number in person
+            photo_media_ids=[],
+            recipient_count=1,
+            expires_at=now + timedelta(days=ctx.settings.request_ttl_days),
+            terms_accepted_at=now,
+            created_by_business_id=business_id,
+            created_at=now,
+            updated_at=now,
+        )
+        session.add(request)
+        await session.flush()
+        session.add(
+            RequestRecipient(
+                id=uuid7(),
+                request_id=request.id,
+                business_id=business_id,
+                customer_ref=customer_ref,
+                rank=1,
+                distance_m=None,
+                status="interested",
+                responded_at=now,
+                created_at=now,
+                updated_at=now,
+            )
+        )
+        await session.flush()
+    return request
+
+
+async def matched_count_since(session: AsyncSession, *, since: datetime) -> int:
+    async with system_context(session):
+        return await repo.matched_since(session, since)
 
 
 # --- workers ---------------------------------------------------------------------------------
@@ -444,33 +630,45 @@ async def sweep(session: AsyncSession, *, now: datetime) -> tuple[int, int]:
 
 
 __all__ = [
+    "CANCELLED",
     "CREATED",
     "MATCHED",
+    "NOT_ANSWERABLE",
     "RECIPIENT_ADDED",
     "SHOP_INTERESTED",
     "Customer",
     "NewRequest",
+    "RecipientFacts",
+    "RequestFacts",
     "RequestsContext",
     "accepting",
     "by_track_token",
     "cancel",
     "claim_guest_requests",
     "create",
+    "create_walk_in",
+    "distances_for",
+    "facts",
+    "facts_as_system",
     "fan_out",
     "faults_for",
     "guest_from_token",
     "guest_ref",
     "load_for_worker",
+    "mark_approved",
+    "matched_count_since",
     "my_request",
     "my_requests",
     "phone_visible_to_shop",
     "recipients_of",
     "respond",
     "set_accepting",
+    "shop_facts",
     "shop_inbox",
     "shop_request",
     "start_guest_session",
     "sweep",
     "track_token",
+    "track_token_for",
     "user_ref",
 ]

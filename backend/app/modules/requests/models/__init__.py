@@ -28,8 +28,8 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.db.base import Base, IdMixin, TimestampMixin
 
 URGENCIES = ("today", "this_week", "flexible")
-REQUEST_STATUSES = ("open", "matched", "unmatched", "cancelled", "expired")
-RECIPIENT_STATUSES = ("notified", "viewed", "interested", "declined")
+REQUEST_STATUSES = ("open", "matched", "unmatched", "approved", "cancelled", "expired")
+RECIPIENT_STATUSES = ("notified", "viewed", "interested", "declined", "selected")
 DECLINE_REASONS = ("busy", "no_parts", "not_my_service", "too_far", "other")
 
 
@@ -78,6 +78,10 @@ class ServiceRequest(IdMixin, TimestampMixin, Base):
     recipient_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     terms_accepted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    # Set when a shop opened the request for a walk-in customer (S5-05).
+    created_by_business_id: Mapped[UUID | None] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("businesses.id", ondelete="SET NULL")
+    )
 
 
 class RequestRecipient(IdMixin, TimestampMixin, Base):

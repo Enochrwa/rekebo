@@ -713,7 +713,9 @@
       "overview": "Overview",
       "catalogue": "Catalogue",
       "verification": "Verification",
-      "requests": "Requests"
+      "requests": "Requests",
+      "quotes": "Quotes",
+      "walkIn": "Walk-in"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -1048,7 +1050,8 @@
       "catalog_items_max": "Your plan allows {limit} listings and you have reached it. Archive an old listing or contact Rekebo.",
       "shop_photos_max": "Your plan allows {limit} shop photos and you have reached it.",
       "shop_categories_max": "Your plan allows {limit} service categories and you have reached it.",
-      "staff_members_max": "Your plan allows {limit} team members and you have reached it."
+      "staff_members_max": "Your plan allows {limit} team members and you have reached it.",
+      "quotes_monthly_limit": "Your plan allows {limit} quotes a month and you have reached it."
     },
     "auth": {
       "role_required": "You are not allowed to do that."
@@ -1141,10 +1144,34 @@
       "fault_invalid": "Choose a fault from the list.",
       "district_invalid": "Choose a district.",
       "category_invalid": "Choose a device.",
-      "phone_required": "Add a verified phone number first."
+      "phone_required": "Add a verified phone number first.",
+      "has_approved_quote": "A quote was already approved, so this request cannot be cancelled.",
+      "walk_in_daily_limit": "You reached today's walk-in limit."
     },
     "guest": {
       "session_expired": "Your code session ended. Ask for a new code."
+    },
+    "quote": {
+      "not_found": "This quote is no longer available.",
+      "not_editable": "A sent quote cannot be edited. Make a new version instead.",
+      "not_open": "This quote is no longer open.",
+      "expired": "This quote has expired. Ask the shop for a new one.",
+      "withdrawn": "The shop withdrew this quote.",
+      "superseded": "The shop sent a newer version. Reload to see it.",
+      "declined": "You declined this quote.",
+      "not_chosen": "You chose another quote.",
+      "already_approved": "This quote was already approved.",
+      "request_closed": "This request is closed.",
+      "request_already_approved": "A quote was already approved for this request.",
+      "draft_exists": "You already have a draft for this request. Finish or withdraw it first.",
+      "total_required": "A quote needs a price above zero.",
+      "total_too_large": "The total is too large.",
+      "line_item_invalid": "One of the catalogue items no longer exists.",
+      "shop_inactive": "Your shop cannot send quotes right now."
+    },
+    "precondition": {
+      "required": "Reload and try again.",
+      "failed": "This changed since you opened it. Reload and try again."
     }
   },
   "requests": {
@@ -1184,7 +1211,8 @@
       "matched": "Sent to shops",
       "unmatched": "No shop found yet",
       "cancelled": "Cancelled",
-      "expired": "Expired"
+      "expired": "Expired",
+      "approved": "Quote approved"
     },
     "sentTo": "Sent to {count} shop(s)",
     "unmatchedHelp": "No shop near you takes this yet. You can search the directory instead.",
@@ -1194,7 +1222,8 @@
       "notified": "Not seen yet",
       "viewed": "Seen",
       "interested": "Can help",
-      "declined": "Cannot help"
+      "declined": "Cannot help",
+      "selected": "Your quote was chosen"
     },
     "call": "Call",
     "whatsapp": "WhatsApp",
@@ -1267,7 +1296,13 @@
       "request_new": "New request: {item} in {district}",
       "request_received": "Your request was sent to {count} shop(s)",
       "request_unmatched": "No shop found yet for your request",
-      "request_shop_interested": "{shop} can help with your request"
+      "request_shop_interested": "{shop} can help with your request",
+      "quote_received": "{shop} sent you a quote: {amount} RWF",
+      "quote_approved": "A customer approved your quote for {item}",
+      "quote_not_chosen": "The customer chose another quote for {item}",
+      "quote_declined": "A customer declined your quote for {item}",
+      "quote_expired": "Your quote for {item} expired",
+      "quote_approved_for_customer": "You approved {shop}'s quote of {amount} RWF"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -1279,7 +1314,8 @@
     "quietHint": "Messages wait until quiet hours end (Kigali time).",
     "topics": {
       "new_requests": "New requests for my shop",
-      "request_updates": "Updates on my requests"
+      "request_updates": "Updates on my requests",
+      "quote_updates": "Quotes and approvals"
     },
     "save": "Save",
     "saved": "Saved",
@@ -1288,5 +1324,124 @@
     "stopButton": "Stop messages",
     "stopped": "Done. We will not message this number again.",
     "stopFailed": "This stop link is not valid."
+  },
+  "quotes": {
+    "title": "Quotes",
+    "compareTitle": "Quotes you received",
+    "none": "No quotes yet. Shops will answer here.",
+    "count": "{count} quote(s)",
+    "total": "Total",
+    "validUntil": "Valid until {date}",
+    "warranty": "Warranty",
+    "noWarranty": "No warranty",
+    "warrantyDays": "{days} days",
+    "ready": "Ready in",
+    "hours": "{hours} h",
+    "days": "{days} days",
+    "parts": "Parts",
+    "noParts": "Labour only",
+    "shopTrust": "Shop",
+    "approvedQuotes": "{count} quotes approved in the last year",
+    "away": "{km} km away",
+    "lines": "What you pay for",
+    "note": "Note from the shop",
+    "approve": "Approve this quote",
+    "decline": "Not this one",
+    "approveConfirm": "Approve {shop} for {amount}? Other quotes will be closed.",
+    "approved": "You approved this quote",
+    "approvedHelp": "The shop has been told. Call or message them to agree on a time.",
+    "proof": "Proof of what you approved",
+    "factorsHint": "Compare what matters to you. There is no hidden score.",
+    "verifyTitle": "Confirm it is you",
+    "verifyHelp": "We send a code to the phone you used for this request.",
+    "phone": "Your phone number",
+    "sendCode": "Send code",
+    "code": "Code",
+    "confirmApprove": "Confirm and approve",
+    "badges": {
+      "lowest_price": "Lowest price",
+      "best_parts": "Best parts",
+      "fastest": "Fastest",
+      "longest_warranty": "Longest warranty",
+      "nearest": "Nearest",
+      "most_trusted": "Most trusted"
+    },
+    "grades": {
+      "genuine": "Genuine (original maker)",
+      "oem": "OEM / equivalent quality",
+      "aftermarket_a": "Aftermarket, good quality",
+      "aftermarket_b": "Aftermarket, basic",
+      "refurbished": "Refurbished",
+      "used": "Used"
+    },
+    "gradeHint": "Say honestly what part you will fit. Customers see it.",
+    "kinds": {
+      "labour": "Labour",
+      "part": "Part",
+      "other": "Other"
+    },
+    "status": {
+      "draft": "Draft",
+      "sent": "Sent",
+      "approved": "Approved",
+      "declined": "Declined",
+      "not_chosen": "Not chosen",
+      "withdrawn": "Withdrawn",
+      "expired": "Expired",
+      "superseded": "Replaced"
+    },
+    "mine": "My quotes",
+    "empty": "You have not sent any quote yet.",
+    "sendQuote": "Send a quote",
+    "editQuote": "Edit your quote",
+    "builder": {
+      "title": "Quote for {item}",
+      "forWhom": "{district}",
+      "addLine": "Add a line",
+      "remove": "Remove",
+      "description": "What",
+      "kind": "Type",
+      "grade": "Part quality",
+      "qty": "Qty",
+      "unit": "Price each (RWF)",
+      "lineTotal": "Line total",
+      "suggestions": "From your catalogue",
+      "useSuggestion": "Add",
+      "warranty": "Warranty (days, 0 = none)",
+      "turnaround": "Time needed (hours)",
+      "validDays": "Quote valid for (days)",
+      "note": "Note to the customer (optional)",
+      "saveDraft": "Save draft",
+      "send": "Send quote",
+      "sendConfirm": "Send {amount} to the customer? You cannot change it after sending; you can send a new version.",
+      "saved": "Draft saved",
+      "sent": "Quote sent",
+      "needLine": "Add at least one line with a price",
+      "needGrade": "Choose the quality of every part",
+      "stale": "This quote changed somewhere else. Reload to see the latest.",
+      "reload": "Reload"
+    },
+    "detail": {
+      "withdraw": "Withdraw",
+      "revise": "Make a new version",
+      "withdrawConfirm": "Withdraw this quote? The customer will no longer see it.",
+      "viewRequest": "View request",
+      "supersedes": "Replaces an earlier version",
+      "sentOn": "Sent {date}"
+    },
+    "walkIn": {
+      "title": "Customer at the counter",
+      "intro": "Write the quote for a customer who is with you. They approve on their own phone, so nothing is sent to them.",
+      "phone": "Customer phone",
+      "describe": "What is wrong with the device?",
+      "device": "Device",
+      "district": "District",
+      "create": "Create and send quote",
+      "showQr": "Show this to the customer",
+      "qrHelp": "They scan it, confirm their phone with a code and approve.",
+      "copyLink": "Copy link",
+      "done": "Create another",
+      "limit": "You reached today's walk-in limit."
+    }
   }
 }

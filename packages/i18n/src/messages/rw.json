@@ -713,7 +713,9 @@
       "overview": "[rw-todo] Overview",
       "catalogue": "[rw-todo] Catalogue",
       "verification": "[rw-todo] Verification",
-      "requests": "[rw-todo] Requests"
+      "requests": "[rw-todo] Requests",
+      "quotes": "[rw-todo] Quotes",
+      "walkIn": "[rw-todo] Walk-in"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -1048,7 +1050,8 @@
       "catalog_items_max": "[rw-todo] Your plan allows {limit} listings and you have reached it. Archive an old listing or contact Rekebo.",
       "shop_photos_max": "[rw-todo] Your plan allows {limit} shop photos and you have reached it.",
       "shop_categories_max": "[rw-todo] Your plan allows {limit} service categories and you have reached it.",
-      "staff_members_max": "[rw-todo] Your plan allows {limit} team members and you have reached it."
+      "staff_members_max": "[rw-todo] Your plan allows {limit} team members and you have reached it.",
+      "quotes_monthly_limit": "[rw-todo] Your plan allows {limit} quotes a month and you have reached it."
     },
     "auth": {
       "role_required": "[rw-todo] You are not allowed to do that."
@@ -1141,10 +1144,34 @@
       "fault_invalid": "[rw-todo] Choose a fault from the list.",
       "district_invalid": "[rw-todo] Choose a district.",
       "category_invalid": "[rw-todo] Choose a device.",
-      "phone_required": "[rw-todo] Add a verified phone number first."
+      "phone_required": "[rw-todo] Add a verified phone number first.",
+      "has_approved_quote": "[rw-todo] A quote was already approved, so this request cannot be cancelled.",
+      "walk_in_daily_limit": "[rw-todo] You reached today's walk-in limit."
     },
     "guest": {
       "session_expired": "[rw-todo] Your code session ended. Ask for a new code."
+    },
+    "quote": {
+      "not_found": "[rw-todo] This quote is no longer available.",
+      "not_editable": "[rw-todo] A sent quote cannot be edited. Make a new version instead.",
+      "not_open": "[rw-todo] This quote is no longer open.",
+      "expired": "[rw-todo] This quote has expired. Ask the shop for a new one.",
+      "withdrawn": "[rw-todo] The shop withdrew this quote.",
+      "superseded": "[rw-todo] The shop sent a newer version. Reload to see it.",
+      "declined": "[rw-todo] You declined this quote.",
+      "not_chosen": "[rw-todo] You chose another quote.",
+      "already_approved": "[rw-todo] This quote was already approved.",
+      "request_closed": "[rw-todo] This request is closed.",
+      "request_already_approved": "[rw-todo] A quote was already approved for this request.",
+      "draft_exists": "[rw-todo] You already have a draft for this request. Finish or withdraw it first.",
+      "total_required": "[rw-todo] A quote needs a price above zero.",
+      "total_too_large": "[rw-todo] The total is too large.",
+      "line_item_invalid": "[rw-todo] One of the catalogue items no longer exists.",
+      "shop_inactive": "[rw-todo] Your shop cannot send quotes right now."
+    },
+    "precondition": {
+      "required": "[rw-todo] Reload and try again.",
+      "failed": "[rw-todo] This changed since you opened it. Reload and try again."
     }
   },
   "requests": {
@@ -1184,7 +1211,8 @@
       "matched": "[rw-todo] Sent to shops",
       "unmatched": "[rw-todo] No shop found yet",
       "cancelled": "[rw-todo] Cancelled",
-      "expired": "[rw-todo] Expired"
+      "expired": "[rw-todo] Expired",
+      "approved": "[rw-todo] Quote approved"
     },
     "sentTo": "[rw-todo] Sent to {count} shop(s)",
     "unmatchedHelp": "[rw-todo] No shop near you takes this yet. You can search the directory instead.",
@@ -1194,7 +1222,8 @@
       "notified": "[rw-todo] Not seen yet",
       "viewed": "[rw-todo] Seen",
       "interested": "[rw-todo] Can help",
-      "declined": "[rw-todo] Cannot help"
+      "declined": "[rw-todo] Cannot help",
+      "selected": "[rw-todo] Your quote was chosen"
     },
     "call": "[rw-todo] Call",
     "whatsapp": "[rw-todo] WhatsApp",
@@ -1267,7 +1296,13 @@
       "request_new": "[rw-todo] New request: {item} in {district}",
       "request_received": "[rw-todo] Your request was sent to {count} shop(s)",
       "request_unmatched": "[rw-todo] No shop found yet for your request",
-      "request_shop_interested": "[rw-todo] {shop} can help with your request"
+      "request_shop_interested": "[rw-todo] {shop} can help with your request",
+      "quote_received": "[rw-todo] {shop} sent you a quote: {amount} RWF",
+      "quote_approved": "[rw-todo] A customer approved your quote for {item}",
+      "quote_not_chosen": "[rw-todo] The customer chose another quote for {item}",
+      "quote_declined": "[rw-todo] A customer declined your quote for {item}",
+      "quote_expired": "[rw-todo] Your quote for {item} expired",
+      "quote_approved_for_customer": "[rw-todo] You approved {shop}'s quote of {amount} RWF"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -1279,7 +1314,8 @@
     "quietHint": "[rw-todo] Messages wait until quiet hours end (Kigali time).",
     "topics": {
       "new_requests": "[rw-todo] New requests for my shop",
-      "request_updates": "[rw-todo] Updates on my requests"
+      "request_updates": "[rw-todo] Updates on my requests",
+      "quote_updates": "[rw-todo] Quotes and approvals"
     },
     "save": "[rw-todo] Save",
     "saved": "[rw-todo] Saved",
@@ -1288,5 +1324,124 @@
     "stopButton": "[rw-todo] Stop messages",
     "stopped": "[rw-todo] Done. We will not message this number again.",
     "stopFailed": "[rw-todo] This stop link is not valid."
+  },
+  "quotes": {
+    "title": "[rw-todo] Quotes",
+    "compareTitle": "[rw-todo] Quotes you received",
+    "none": "[rw-todo] No quotes yet. Shops will answer here.",
+    "count": "[rw-todo] {count} quote(s)",
+    "total": "[rw-todo] Total",
+    "validUntil": "[rw-todo] Valid until {date}",
+    "warranty": "[rw-todo] Warranty",
+    "noWarranty": "[rw-todo] No warranty",
+    "warrantyDays": "[rw-todo] {days} days",
+    "ready": "[rw-todo] Ready in",
+    "hours": "[rw-todo] {hours} h",
+    "days": "[rw-todo] {days} days",
+    "parts": "[rw-todo] Parts",
+    "noParts": "[rw-todo] Labour only",
+    "shopTrust": "[rw-todo] Shop",
+    "approvedQuotes": "[rw-todo] {count} quotes approved in the last year",
+    "away": "[rw-todo] {km} km away",
+    "lines": "[rw-todo] What you pay for",
+    "note": "[rw-todo] Note from the shop",
+    "approve": "[rw-todo] Approve this quote",
+    "decline": "[rw-todo] Not this one",
+    "approveConfirm": "[rw-todo] Approve {shop} for {amount}? Other quotes will be closed.",
+    "approved": "[rw-todo] You approved this quote",
+    "approvedHelp": "[rw-todo] The shop has been told. Call or message them to agree on a time.",
+    "proof": "[rw-todo] Proof of what you approved",
+    "factorsHint": "[rw-todo] Compare what matters to you. There is no hidden score.",
+    "verifyTitle": "[rw-todo] Confirm it is you",
+    "verifyHelp": "[rw-todo] We send a code to the phone you used for this request.",
+    "phone": "[rw-todo] Your phone number",
+    "sendCode": "[rw-todo] Send code",
+    "code": "[rw-todo] Code",
+    "confirmApprove": "[rw-todo] Confirm and approve",
+    "badges": {
+      "lowest_price": "[rw-todo] Lowest price",
+      "best_parts": "[rw-todo] Best parts",
+      "fastest": "[rw-todo] Fastest",
+      "longest_warranty": "[rw-todo] Longest warranty",
+      "nearest": "[rw-todo] Nearest",
+      "most_trusted": "[rw-todo] Most trusted"
+    },
+    "grades": {
+      "genuine": "[rw-todo] Genuine (original maker)",
+      "oem": "[rw-todo] OEM / equivalent quality",
+      "aftermarket_a": "[rw-todo] Aftermarket, good quality",
+      "aftermarket_b": "[rw-todo] Aftermarket, basic",
+      "refurbished": "[rw-todo] Refurbished",
+      "used": "[rw-todo] Used"
+    },
+    "gradeHint": "[rw-todo] Say honestly what part you will fit. Customers see it.",
+    "kinds": {
+      "labour": "[rw-todo] Labour",
+      "part": "[rw-todo] Part",
+      "other": "[rw-todo] Other"
+    },
+    "status": {
+      "draft": "[rw-todo] Draft",
+      "sent": "[rw-todo] Sent",
+      "approved": "[rw-todo] Approved",
+      "declined": "[rw-todo] Declined",
+      "not_chosen": "[rw-todo] Not chosen",
+      "withdrawn": "[rw-todo] Withdrawn",
+      "expired": "[rw-todo] Expired",
+      "superseded": "[rw-todo] Replaced"
+    },
+    "mine": "[rw-todo] My quotes",
+    "empty": "[rw-todo] You have not sent any quote yet.",
+    "sendQuote": "[rw-todo] Send a quote",
+    "editQuote": "[rw-todo] Edit your quote",
+    "builder": {
+      "title": "[rw-todo] Quote for {item}",
+      "forWhom": "[rw-todo] {district}",
+      "addLine": "[rw-todo] Add a line",
+      "remove": "[rw-todo] Remove",
+      "description": "[rw-todo] What",
+      "kind": "[rw-todo] Type",
+      "grade": "[rw-todo] Part quality",
+      "qty": "[rw-todo] Qty",
+      "unit": "[rw-todo] Price each (RWF)",
+      "lineTotal": "[rw-todo] Line total",
+      "suggestions": "[rw-todo] From your catalogue",
+      "useSuggestion": "[rw-todo] Add",
+      "warranty": "[rw-todo] Warranty (days, 0 = none)",
+      "turnaround": "[rw-todo] Time needed (hours)",
+      "validDays": "[rw-todo] Quote valid for (days)",
+      "note": "[rw-todo] Note to the customer (optional)",
+      "saveDraft": "[rw-todo] Save draft",
+      "send": "[rw-todo] Send quote",
+      "sendConfirm": "[rw-todo] Send {amount} to the customer? You cannot change it after sending; you can send a new version.",
+      "saved": "[rw-todo] Draft saved",
+      "sent": "[rw-todo] Quote sent",
+      "needLine": "[rw-todo] Add at least one line with a price",
+      "needGrade": "[rw-todo] Choose the quality of every part",
+      "stale": "[rw-todo] This quote changed somewhere else. Reload to see the latest.",
+      "reload": "[rw-todo] Reload"
+    },
+    "detail": {
+      "withdraw": "[rw-todo] Withdraw",
+      "revise": "[rw-todo] Make a new version",
+      "withdrawConfirm": "[rw-todo] Withdraw this quote? The customer will no longer see it.",
+      "viewRequest": "[rw-todo] View request",
+      "supersedes": "[rw-todo] Replaces an earlier version",
+      "sentOn": "[rw-todo] Sent {date}"
+    },
+    "walkIn": {
+      "title": "[rw-todo] Customer at the counter",
+      "intro": "[rw-todo] Write the quote for a customer who is with you. They approve on their own phone, so nothing is sent to them.",
+      "phone": "[rw-todo] Customer phone",
+      "describe": "[rw-todo] What is wrong with the device?",
+      "device": "[rw-todo] Device",
+      "district": "[rw-todo] District",
+      "create": "[rw-todo] Create and send quote",
+      "showQr": "[rw-todo] Show this to the customer",
+      "qrHelp": "[rw-todo] They scan it, confirm their phone with a code and approve.",
+      "copyLink": "[rw-todo] Copy link",
+      "done": "[rw-todo] Create another",
+      "limit": "[rw-todo] You reached today's walk-in limit."
+    }
   }
 }
