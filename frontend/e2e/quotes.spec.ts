@@ -87,12 +87,12 @@ test('request → three quotes → approve', async ({ browser, page }) => {
   const tracked = await page.request.get(`${API}/v1/public/requests/track/${token}`);
   const requestId: string = (await tracked.json()).id;
 
-  // Fan-out runs in the background worker; wait until the request is in the last shop's inbox.
+  // Fan-out runs in the background worker; the tracking page polls and lists each shop it reached.
+  await expect(page.getByText(shops[2].name)).toBeVisible({ timeout: 60_000 });
+  // Signed-in pages are opened once and never reloaded mid-load: cutting off the session refresh
+  // would lose the rotated cookie and sign the shop out.
   await shops[2].page.goto(`/shop/${shops[2].id}/requests`);
-  await expect(async () => {
-    await shops[2].page.reload();
-    await expect(shops[2].page.getByText('My phone screen is cracked').first()).toBeVisible({ timeout: 3_000 });
-  }).toPass({ timeout: 45_000 });
+  await expect(shops[2].page.getByText('My phone screen is cracked').first()).toBeVisible();
 
   for (const shop of shops) await sendQuote(shop, requestId);
 

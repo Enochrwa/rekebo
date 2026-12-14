@@ -16,7 +16,7 @@ export default defineConfig({
   forbidOnly: !!process.env['CI'],
   retries: 0,
   workers: 1,
-  reporter: process.env['CI'] ? [['list'], ['html', { open: 'never' }]] : 'list',
+  reporter: process.env['CI'] ? [['list'], ['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: `http://localhost:${WEB_PORT}`, locale: 'en-US', trace: 'retain-on-failure', ...devices['Pixel 7'] },
   webServer: [
     {
