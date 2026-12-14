@@ -25,3 +25,4 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0019](0019-pilot-plan-slug-policy-boundaries.md) | Pilot vs free plan, layered slug policy, slug-change window, boundary import |
 | [0020](0020-platform-roles-verification-search.md) | Platform roles in RLS, verification model, search design |
 | [0021](0021-notifications-requests-workers.md) | Notifications, outbox workers, guest requests and fan-out |
+| [0022](0022-honest-quote.md) | Honest Quote: quotes, immutable approval snapshot, attribution |

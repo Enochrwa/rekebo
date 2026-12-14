@@ -113,7 +113,7 @@ Exit: a guest in a pilot district describes a cracked screen; three shops are no
 
 > **Status 2026-12-13:** S4-01…S4-06 implemented on `feat/S4-notifications-requests`; providers not yet exercised with real sandbox credentials — see [`sprint-4-report.md`](sprint-4-report.md).
 
-### Sprint 5 — Honest Quote (Feb 15–26) ~22 pts
+### Sprint 5 (built — see [sprint-5-report.md](sprint-5-report.md)) — Honest Quote (Feb 15–26) ~22 pts
 
 - S5-01 — Quote domain: lines, part grade, warranty, validity, states (4)
 - S5-02 — Snapshot immutability (DB privileges + trigger), attribution flags, sha256 (3)

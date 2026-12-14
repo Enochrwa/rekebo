@@ -90,3 +90,10 @@ IMEI/serial: AES-256-GCM, per-record data key wrapped by a key-encryption key (K
 | Evidence photos | 24 months after ticket close |
 | Audit log | 5 years |
 | Logs | 30 days (scrubbed) |
+
+## Sprint 5 as built (quotes)
+Differences from the sketch above; see ADR-0022.
+- `quotes`: `status` adds `declined`, `not_chosen`, `withdrawn`, `superseded`; `customer_ref` (RLS key as on `requests`), `revision`, `content_hash`, `sent_after_seconds`, `walk_in`, `supersedes_id`. Content is frozen by trigger once sent.
+- `quote_lines`: `kind` labour/part/other, `part_grade` required exactly when `kind = part`, `amount = quantity × unit_amount` enforced by CHECK; editable only while the quote is a draft.
+- `quote_snapshots`: one per request and per quote; JSONB body + SHA-256 + `attribution` (`platform`/`shop_owned`) and `attribution_basis`; no UPDATE/DELETE/TRUNCATE for any role.
+- `requests.created_by_business_id` (walk-in), `requests.status` gains `approved`, `request_recipients.status` gains `selected`.

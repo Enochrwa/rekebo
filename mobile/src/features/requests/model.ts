@@ -1,7 +1,7 @@
 export type Urgency = 'today' | 'this_week' | 'flexible';
 export const URGENCIES: readonly Urgency[] = ['today', 'this_week', 'flexible'];
 export const DECLINE_REASONS = ['busy', 'no_parts', 'not_my_service', 'too_far', 'other'] as const;
-export const isClosed = (status: string): boolean => status === 'cancelled' || status === 'expired';
+export const isClosed = (status: string): boolean => status === 'cancelled' || status === 'expired' || status === 'approved';
 
 export interface Draft {
   categoryId: string;
@@ -39,6 +39,8 @@ export const toBody = (d: Draft, photoIds: string[]) => ({
 });
 
 export const noticePath = (kind: string, params: Record<string, unknown>): string =>
-  kind === 'request.new'
+  kind.startsWith('quote.') && kind !== 'quote.received' && kind !== 'quote.approved_for_customer' && params['business_id']
+    ? `/biz/${String(params['business_id'])}/quotes`
+    : kind === 'request.new'
     ? `/biz/${String(params['business_id'])}/requests/${String(params['request_id'])}`
     : `/requests/${String(params['request_id'])}`;

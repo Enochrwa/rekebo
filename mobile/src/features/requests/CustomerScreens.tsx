@@ -8,6 +8,7 @@ import { callShop, whatsappShop } from '@/lib/contact';
 import { useI18n } from '@/lib/i18n';
 import { push } from '@/lib/nav';
 import { Banner, Button, Card, EmptyState, ErrorBanner, Heading, Loading, Muted, RetryBlock, TierBadge, useTheme } from '@/ui';
+import { CompareSection } from '@/features/quotes/CompareSection';
 import { isClosed } from './model';
 
 type Lang = 'rw' | 'en' | 'fr';
@@ -77,12 +78,13 @@ export function RequestDetailScreen({ requestId }: { requestId: string }) {
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 48 }}>
       <Heading>{`${r.category_name} · ${r.district_name}`}</Heading>
-      <Banner kind={r.status === 'matched' ? 'success' : 'info'}>
+      <Banner kind={r.status === 'matched' || r.status === 'approved' ? 'success' : 'info'}>
         {r.status === 'matched' ? t('requests.sentTo', { count: r.recipient_count }) : t(`requests.status.${r.status}`)}
       </Banner>
       {r.status === 'unmatched' ? <Muted>{t('requests.unmatchedHelp')}</Muted> : null}
       <Text style={{ color: th.text }}>{r.description}</Text>
       <Photos photos={r.photos} />
+      <CompareSection requestId={requestId} enabled={r.status === 'matched' || r.status === 'approved'} />
       {r.shops.length ? <Heading>{t('requests.shops')}</Heading> : null}
       {r.shops.map((s) => (
         <Card key={s.business_id} testID={`shop-${s.business_id}`}>
