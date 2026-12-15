@@ -24,6 +24,7 @@ TENANCY_EXEMPT: dict[str, str] = {
     "admin_areas": "global reference data",
     "categories": "global reference data",
     "plans": "global catalogue",
+    "reports": "visible to the reporter and staff only (subject_business_id points at the shop)",
     "plan_capabilities": "global catalogue",
     "media_assets": "owned by the uploading user; access checked in the service; C0 variants are public by design",
     "business_slugs": "global permanent registry of claimed shop addresses",

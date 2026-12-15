@@ -675,3 +675,7 @@ __all__ = [
     "track_token_for",
     "user_ref",
 ]
+
+
+async def new_for_shop(session: AsyncSession, business_id: UUID) -> int:
+    return await repo.new_for_shop(session, business_id)

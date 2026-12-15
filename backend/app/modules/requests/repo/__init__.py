@@ -188,3 +188,18 @@ async def matched_since(session: AsyncSession, since: datetime) -> int:
         )
     )
     return int(rows.scalar_one())
+
+
+async def new_for_shop(session: AsyncSession, business_id: UUID) -> int:
+    """Open requests this shop was sent and has not answered yet."""
+    rows = await session.execute(
+        select(func.count())
+        .select_from(RequestRecipient)
+        .join(ServiceRequest, ServiceRequest.id == RequestRecipient.request_id)
+        .where(
+            RequestRecipient.business_id == business_id,
+            RequestRecipient.status.in_(("notified", "viewed")),
+            ServiceRequest.status == "matched",
+        )
+    )
+    return int(rows.scalar_one())

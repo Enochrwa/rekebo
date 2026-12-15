@@ -22,6 +22,7 @@ dependencies = [
   "httpx>=0.27",
   "dramatiq==2.2.1",
   "redis>=7.4,<8",
+  "segno==1.6.6",
 ]
 
 [dependency-groups]
@@ -81,7 +82,7 @@ type = "layers"
 layers = ["api", "service", "repo", "models"]
 containers = [
   "app.modules.identity", "app.modules.businesses", "app.modules.catalog",
-  "app.modules.requests", "app.modules.quotes", "app.modules.tickets",
+  "app.modules.requests", "app.modules.quotes", "app.modules.tickets", "app.modules.reviews",
   "app.modules.devices", "app.modules.passport", "app.modules.notifications",
   "app.modules.media", "app.modules.audit", "app.modules.search", "app.modules.admin",
 ]
@@ -97,7 +98,7 @@ name = "Other modules reach identity only through its service facade"
 type = "forbidden"
 source_modules = [
   "app.modules.audit", "app.modules.notifications", "app.modules.businesses",
-  "app.modules.catalog", "app.modules.requests", "app.modules.quotes", "app.modules.tickets",
+  "app.modules.catalog", "app.modules.requests", "app.modules.quotes", "app.modules.tickets", "app.modules.reviews",
   "app.modules.devices", "app.modules.passport", "app.modules.media", "app.modules.admin", "app.modules.search",
   "app.api",
 ]
@@ -111,7 +112,7 @@ name = "Other modules reach audit only through its service facade"
 type = "forbidden"
 source_modules = [
   "app.modules.identity", "app.modules.notifications", "app.modules.businesses",
-  "app.modules.catalog", "app.modules.requests", "app.modules.quotes", "app.modules.tickets",
+  "app.modules.catalog", "app.modules.requests", "app.modules.quotes", "app.modules.tickets", "app.modules.reviews",
   "app.modules.devices", "app.modules.passport", "app.modules.media", "app.modules.admin",
   "app.modules.search",
 ]
@@ -127,7 +128,7 @@ source_modules = [
   "app.modules.catalog",
   "app.modules.requests",
   "app.modules.quotes",
-  "app.modules.tickets",
+  "app.modules.tickets", "app.modules.reviews",
   "app.modules.devices",
   "app.modules.passport",
   "app.modules.media",
@@ -150,7 +151,7 @@ source_modules = [
   "app.modules.catalog",
   "app.modules.requests",
   "app.modules.quotes",
-  "app.modules.tickets",
+  "app.modules.tickets", "app.modules.reviews",
   "app.modules.devices",
   "app.modules.passport",
   "app.modules.admin",
@@ -172,7 +173,7 @@ source_modules = [
   "app.modules.catalog",
   "app.modules.requests",
   "app.modules.quotes",
-  "app.modules.tickets",
+  "app.modules.tickets", "app.modules.reviews",
   "app.modules.devices",
   "app.modules.passport",
   "app.modules.media",
@@ -194,7 +195,7 @@ source_modules = [
   "app.modules.catalog",
   "app.modules.requests",
   "app.modules.quotes",
-  "app.modules.tickets",
+  "app.modules.tickets", "app.modules.reviews",
   "app.modules.devices",
   "app.modules.passport",
   "app.modules.media",
@@ -215,7 +216,7 @@ source_modules = [
   "app.modules.businesses",
   "app.modules.requests",
   "app.modules.quotes",
-  "app.modules.tickets",
+  "app.modules.tickets", "app.modules.reviews",
   "app.modules.devices",
   "app.modules.passport",
   "app.modules.media",
