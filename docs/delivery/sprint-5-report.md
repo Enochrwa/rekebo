@@ -17,7 +17,7 @@ WhatsApp templates, no Kinyarwanda) still stand and are carried in `sprint-5-att
 | S5-02 snapshot immutability (privileges + trigger), attribution, sha256 | yes | proof hash shown | proof hash shown |
 | S5-03 quote builder, templates from the shop's catalogue | yes | yes | yes |
 | S5-04 compare view (five factors) + approve/decline + notifications | yes | yes, guests approve via OTP | yes (signed in) |
-| S5-05 walk-in: shop creates request + quote for a customer | yes | yes, QR code | yes, share link |
+| S5-05 walk-in: shop creates request + quote for a customer | yes | yes, QR code (browser-tested) | yes, QR code and share link |
 | S5-06 `Idempotency-Key` + `ETag`/`If-Match` | yes | used by every action | used by every action |
 | S5-07 request → 3 quotes → approve end-to-end | backend test | Playwright (real API, DB and browser) | component tests |
 
@@ -45,7 +45,7 @@ WhatsApp templates, no Kinyarwanda) still stand and are carried in `sprint-5-att
 |---|---|
 | Backend | **262 passed** (241 + 21 new); ruff, mypy, 17 import contracts clean |
 | Web | **105 passed**, eslint and tsc clean, production build succeeds |
-| Web end-to-end | **1 passed** (Playwright, Chromium at phone size, PostgreSQL 16) |
+| Web end-to-end | **2 passed** (Playwright, Chromium at phone size, PostgreSQL 16) |
 | Mobile | **70 passed**, eslint and tsc clean, Metro export succeeds |
 
 ## 6. Not verified

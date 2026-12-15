@@ -13,7 +13,7 @@ type Shop = { page: Page; id: string; name: string; price: number };
 
 /** An owner with a live shop. Signing in as a web client leaves the session cookie in the browser. */
 async function openShop(browser: Browser, n: number, price: number): Promise<Shop> {
-  const context = await browser.newContext({ locale: 'en-US' });
+  const context = await browser.newContext({ locale: 'en-US', permissions: ['clipboard-read', 'clipboard-write'] });
   const api = context.request;
   const web = { 'X-Client': 'web/1.0.0' };
 
@@ -120,4 +120,43 @@ test('request → three quotes → approve', async ({ browser, page }) => {
   // The chosen shop sees the outcome.
   await shops[1].page.reload();
   await expect(shops[1].page.getByText('Approved', { exact: true })).toBeVisible();
+});
+
+test('walk-in: the shop writes the quote, the customer approves on their own phone', async ({ browser }) => {
+  const shop = await openShop(browser, 4, 18_000);
+  const customer = phone(8);
+  const { page } = shop;
+
+  await page.goto(`/shop/${shop.id}/walk-in`);
+  await page.getByLabel('Customer phone').fill(customer);
+  await page.getByRole('combobox').first().selectOption({ label: 'Smartphones' }); // the Device select
+  await page.getByLabel('What is wrong with the device?').fill('Customer at the counter: charging port is loose');
+  const line = page.getByTestId('quote-line').first();
+  await line.getByLabel('What', { exact: true }).fill('Replace charging port');
+  await line.getByLabel('Price each (RWF)').fill(String(shop.price));
+  await page.getByRole('button', { name: /Create and send quote/ }).click();
+
+  await expect(page.getByRole('heading', { name: 'Show this to the customer' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Show this to the customer' })).toBeVisible();
+  await page.getByRole('button', { name: 'Copy link' }).click();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link).toMatch(/\/track\/[\w-]+$/);
+
+  // Nothing was messaged to the customer: they arrive by the link and prove the phone themselves.
+  const mine = await browser.newContext({ locale: 'en-US' });
+  const phoneScreen = await mine.newPage();
+  await phoneScreen.goto(new URL(new URL(link).pathname, 'http://localhost:3000').toString());
+  const card = phoneScreen.getByTestId('quote-card');
+  await expect(card).toContainText(shop.name);
+  await expect(card).toContainText('18,000 RWF');
+  await card.getByRole('button', { name: 'Approve this quote' }).click();
+  const dialog = phoneScreen.getByRole('dialog');
+  await dialog.getByLabel('Your phone number').fill(customer);
+  await dialog.getByRole('button', { name: 'Send code' }).click();
+  await dialog.getByLabel('Code', { exact: true }).fill(CODE);
+  await dialog.getByRole('button', { name: 'Confirm and approve' }).click();
+  await expect(card.getByText('You approved this quote')).toBeVisible();
+
+  await page.goto(`/shop/${shop.id}/quotes`);
+  await expect(page.getByText('Approved', { exact: true }).first()).toBeVisible();
 });

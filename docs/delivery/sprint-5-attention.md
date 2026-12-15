@@ -49,8 +49,8 @@ branch; the first group should be done **before any pilot shop sends a real quot
 2. French copy was written by me and should be read by a French speaker.
 
 ## D. Product gaps I knowingly left
-1. **End-to-end coverage is one happy path on the web** (`frontend/e2e/quotes.spec.ts`). Walk-in,
-   decline, revise and the mobile app have no browser or device run (Maestro is planned for S9).
+1. **End-to-end coverage is two web journeys** (`frontend/e2e/quotes.spec.ts`: request → three quotes →
+   approve, and walk-in → customer approves). Decline, revise and the mobile app have no browser or device run (Maestro is planned for S9).
 2. **Mobile walk-in QR** is drawn by the app. Scan it with a real phone camera before the pilot.
 3. **Mobile guest approval.** The app requires sign-in, so guests approve on the web through the
    tracking link.

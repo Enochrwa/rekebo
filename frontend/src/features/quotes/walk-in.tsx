@@ -18,14 +18,14 @@ import { draftProblem, emptyQuote, money, quoteTotal, toBody } from './lib';
 
 const select = 'min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3';
 
-function Qr({ url }: { url: string }) {
+function Qr({ url, label }: { url: string; label: string }) {
   const [src, setSrc] = useState('');
   useEffect(() => {
     let alive = true;
     void QRCode.toDataURL(url, { margin: 2, width: 280, errorCorrectionLevel: 'M' }).then((s) => { if (alive) setSrc(s); });
     return () => { alive = false; };
   }, [url]);
-  return src ? <img src={src} alt="" width={280} height={280} className="mx-auto" /> : null;
+  return src ? <img src={src} alt={label} width={280} height={280} className="mx-auto" /> : null;
 }
 
 /** A customer is standing at the counter: write the quote, they approve on their own phone. */
@@ -65,7 +65,7 @@ export function WalkIn({ businessId }: { businessId: string }) {
       <main className="space-y-4 p-6 pb-16 text-center">
         <h2 className="text-xl font-semibold">{tq('walkIn.showQr')}</h2>
         <p className="text-2xl font-bold">{money(out.quote.total_amount, out.quote.currency)}</p>
-        {out.track_url ? <Qr url={out.track_url} /> : null}
+        {out.track_url ? <Qr url={out.track_url} label={tq('walkIn.showQr')} /> : null}
         <p className="text-sm text-gray-600">{tq('walkIn.qrHelp')}</p>
         {out.track_url ? <Button variant="secondary" onClick={() => void navigator.clipboard?.writeText(out.track_url as string).then(() => setCopied(true))}>{copied ? t('requests.copied') : tq('walkIn.copyLink')}</Button> : null}
         <Link href={`/shop/${businessId}/quotes/${out.quote.id}`} className="block min-h-12 content-center underline">{tq('title')}</Link>
