@@ -140,6 +140,25 @@ Non-code: PSP onboarding paperwork submitted (long lead); NCSA registration file
 
 Exit: end-to-end repair of a real phone at a pilot shop, with evidence and a review.
 
+### Sprint 6B — Conversations (proposed, not yet scheduled) ~22 pts
+
+> **Status 2026-12-15:** proposed, needs a scheduling decision (see "Placement" below). Rationale and non-goals: [`shop-features-backlog.md`](shop-features-backlog.md) §1.
+
+Goal: a customer and a shop can talk about one request, quote or repair inside Rekebo, and either side can answer from WhatsApp, SMS or the app, without either seeing the other's phone number unless they chose to share it.
+
+- C-01 — Conversation domain: one thread per customer and shop per request (later also per ticket); messages, participants, read state; RLS on `business_id` and customer ref; generated isolation tests (4)
+- C-02 — Messages API: send, list (cursor), mark read; `Idempotency-Key`; photo attachments through the media module; per-thread and per-phone rate limits; length limits (3)
+- C-03 — Channel bridge: a new message notifies the other side through the notification module (WhatsApp/SMS/in-app, preferences and quiet hours respected); a reply on WhatsApp lands in the thread (inbound webhook, 24-hour window rules, signed and idempotent by provider message id) (5)
+- C-04 — Safety and privacy: masked contact by default (reuses the consent-based phone reveal), report message, block sender, admin view through the moderation queue with audit, retention rules, no message bodies in logs or notification logs (3)
+- C-05 — Web: shop inbox and customer thread screens, unread counts, quick replies in rw/en/fr ("I am on my way", "Part arrives tomorrow"), thread link from quote and request pages (4)
+- C-06 — Mobile: thread screens and unread badge, quick replies (3)
+
+Out of scope on purpose: voice notes, group chats, typing indicators, read receipts shown to customers, websockets (polling or server-sent events first), shop-to-shop chat, chatbots.
+
+Exit: a customer asks a question under a quote on the web, the shop answers by WhatsApp reply, the answer appears in the customer's thread, neither phone number was shown, and a blocked sender can no longer write.
+
+Placement (decision needed): threads attach to quotes (S5) and tickets (S6), so the earliest sensible slot is after S6. Inserting it as its own sprint moves S7 onward by two weeks; the alternatives are to take C-01, C-02 and C-05 into S7 in place of the pilot reserve and ship the WhatsApp bridge later, or to defer to Stage 4. Whichever is chosen, update the calendar in §2. Inbound WhatsApp needs Meta approval for the business number: add it to [`long-lead-items.md`](long-lead-items.md) now.
+
 ### Sprint 7 — Passport (manual) + pilot support (Mar 15–26) ~22 pts
 
 - S7-01 — Device models seed, devices registry, ownership history, **encrypted IMEI/serial + blind index** (4)

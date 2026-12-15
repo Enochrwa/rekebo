@@ -17,5 +17,6 @@
 | D2 | [Working agreements](delivery/working-agreements.md) | Branching, review, Definition of Ready/Done, testing pyramid |
 | D3 | [Long-lead items](delivery/long-lead-items.md) | Non-code work with waiting time (legal, registrations, partners) |
 | D4 | [Risk register](delivery/risk-register.md) | Engineering and delivery risks with owners and triggers |
+| D5 | [Shop features backlog and early SEO](delivery/shop-features-backlog.md) | Candidate shop features, the proposed Conversations sprint rationale, SEO plan |
 
 **Rule of thumb:** if a decision would force a data migration, a mobile-app forced upgrade, a URL change or a rewrite of more than one module, it is a one-way door and must have an ADR.
