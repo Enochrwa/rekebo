@@ -44,7 +44,7 @@ export function NoticesScreen() {
       {items.map((n) => {
         const text = t(`notices.kinds.${n.kind.replace('.', '_')}`, {
           item: String(n.params['item'] ?? ''), district: String(n.params['district'] ?? ''),
-          count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''),
+          count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''), amount: String(n.params['amount'] ?? ''),
         });
         return (
           <Card key={n.id} label={text} onPress={() => void open(n.id, n.kind, n.params, n.read)} testID={`notice-${n.id}`}>

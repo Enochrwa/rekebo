@@ -132,6 +132,27 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 ),
                 p,
             )
+            # Sprint 5: a sent quote with a line, and the snapshot of an approval
+            for sql in (
+                "INSERT INTO quotes (id, public_code, request_id, business_id, customer_ref, "
+                "status, warranty_days, turnaround_hours, valid_days, lang) VALUES "
+                "(gen_random_uuid(), CAST(:code AS varchar), (SELECT id FROM requests WHERE public_code = :code), "
+                ":b, 'u:' || CAST(:code AS text), 'draft', 0, 1, 3, 'en')",
+                "INSERT INTO quote_lines (id, quote_id, business_id, position, kind, description, "
+                "quantity, unit_amount, amount) VALUES (gen_random_uuid(), "
+                "(SELECT id FROM quotes WHERE public_code = :code), :b, 1, 'labour', "
+                "'isolation seed line', 1, 100, 100)",
+                "UPDATE quotes SET status = 'sent', content_hash = decode(repeat('00', 32), 'hex'), "
+                "sent_at = now(), valid_until = now() + interval '1 day', total_amount = 100 "
+                "WHERE public_code = :code",
+                "INSERT INTO quote_snapshots (id, quote_id, request_id, business_id, attribution, "
+                "attribution_basis, approved_by_ref, approved_at, body, sha256) VALUES "
+                "(gen_random_uuid(), (SELECT id FROM quotes WHERE public_code = :code), "
+                "(SELECT id FROM requests WHERE public_code = :code), :b, 'platform', "
+                "'rekebo_request', 'u:' || CAST(:code AS text), now(), '{}'::jsonb, "
+                "decode(repeat('00', 32), 'hex'))",
+            ):
+                await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:
         tables = (
             (
@@ -240,7 +261,10 @@ async def test_cannot_read_write_or_move_other_tenants_rows(
         async with AsyncSession(app_engine) as s:
             await s.begin()
             await set_rls_context(s, user_id=world.ua, business_id=world.a)
-            with pytest.raises(DBAPIError, match=r"row-level security|permission denied"):
+            with pytest.raises(
+                DBAPIError,
+                match=r"row-level security|permission denied|cannot change|never changes|immutable",
+            ):
                 await s.execute(
                     text(f"UPDATE {table} SET business_id = :b WHERE business_id = :a"),
                     {"a": world.a, "b": world.b},

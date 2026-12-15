@@ -31,6 +31,7 @@ from app.modules.identity.schemas import RESEND_AFTER, OtpRequestOut
 from app.modules.media import service as media
 from app.modules.media.schemas import CreateMediaIn, CreateMediaOut, MediaOut, UploadTarget
 from app.modules.notifications import service as notifications
+from app.modules.quotes import service as quotes
 from app.modules.requests import service
 from app.modules.requests.schemas import (
     FaultDeviceOut,
@@ -122,9 +123,12 @@ async def _photos(
 
 async def _summary(session: AsyncSession, r: object, lang: str) -> dict[str, object]:
     category, district = await _names(session, r.category_id, r.district_id, lang)  # type: ignore[attr-defined]
+    count, approved = (await quotes.counts_for_requests(session, [r.id]))[r.id]  # type: ignore[attr-defined]
     return {
         "id": r.id,  # type: ignore[attr-defined]
         "status": r.status,  # type: ignore[attr-defined]
+        "quote_count": count,
+        "approved_quote_id": approved,
         "category_name": category,
         "fault_code": r.fault_code,  # type: ignore[attr-defined]
         "district_name": district,
@@ -396,6 +400,9 @@ async def _as_me(session: AsyncSession, ctx: service.RequestsContext, user_id: U
     phone = await identity.phone_of(session, user_id)
     if phone:  # merge anything asked as a guest with this number
         await service.claim_guest_requests(session, ctx, user_id=user_id, phone=phone)
+        await quotes.claim_guest_quotes(
+            session, quotes.QuotesContext(ctx.settings, ctx), user_id=user_id, phone=phone
+        )
     ref = service.user_ref(user_id)
     await set_customer_ref(session, ref)
     return ref
@@ -478,7 +485,9 @@ async def _shop_summary(
 async def shop_inbox(
     p: Members,
     session: DbSession,
-    status: Annotated[str | None, Query(pattern="^(notified|viewed|interested|declined)$")] = None,
+    status: Annotated[
+        str | None, Query(pattern="^(notified|viewed|interested|declined|selected)$")
+    ] = None,
     cursor: str | None = None,
     limit: Limit = 20,
     lang: LangQ = "rw",

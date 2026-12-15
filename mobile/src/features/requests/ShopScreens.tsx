@@ -47,6 +47,7 @@ export function ShopInboxScreen({ businessId }: { businessId: string }) {
     >
       <Muted>{t('requests.alertsHint')}</Muted>
       <Button title={t('requests.alertsLink')} variant="ghost" onPress={() => push(router, '/notices')} />
+      <Button title={t('quotes.mine')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/quotes`)} testID="open-quotes" />
       {inbox.data ? (
         <>
           <Muted>{accepting ? t('requests.accepting') : t('requests.paused')}</Muted>
@@ -73,6 +74,7 @@ export function ShopRequestScreen({ businessId, requestId }: { businessId: strin
   const { t, locale } = useI18n();
   const th = useTheme();
   const auth = useAuthManager();
+  const router = useRouter();
   const qc = useQueryClient();
   const [reason, setReason] = useState<(typeof DECLINE_REASONS)[number] | null>(null);
   const key = ['shop-request', businessId, requestId, locale];
@@ -114,6 +116,7 @@ export function ShopRequestScreen({ businessId, requestId }: { businessId: strin
           ) : (
             <Muted>{t('requests.phoneHidden')}</Muted>
           )}
+          <Button title={t('quotes.sendQuote')} onPress={() => push(router, `/biz/${businessId}/quote?requestId=${requestId}`)} testID="send-quote-link" />
           {r.my_status !== 'interested' ? (
             <Button title={t('requests.interested')} loading={respond.isPending} onPress={() => respond.mutate('interested')} testID="interested" />
           ) : null}

@@ -9,15 +9,17 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useAuthManager, useAuthState } from '@/features/auth/auth-provider';
+import { quoteNoticeHref } from '@/features/quotes/lib';
 
 type Notice = components['schemas']['NotificationOut'];
 type Prefs = components['schemas']['PreferencesOut'];
 type Channel = NonNullable<Prefs['channel_order']>[number];
 
 export const noticeHref = (n: Pick<Notice, 'kind' | 'params'>): string =>
-  n.kind === 'request.new'
+  quoteNoticeHref(n.kind, n.params) ??
+  (n.kind === 'request.new'
     ? `/shop/${String(n.params['business_id'])}/requests/${String(n.params['request_id'])}`
-    : `/me/requests/${String(n.params['request_id'])}`;
+    : `/me/requests/${String(n.params['request_id'])}`);
 
 export const toTime = (minutes: number): string =>
   `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
@@ -72,7 +74,7 @@ export function NoticeList() {
               {n.read ? null : <span className="sr-only">{t('notices.unread')}: </span>}
               {t(`notices.kinds.${n.kind.replace('.', '_')}`, {
                 item: String(n.params['item'] ?? ''), district: String(n.params['district'] ?? ''),
-                count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''),
+                count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''), amount: String(n.params['amount'] ?? ''),
               })}
             </Link>
           </li>

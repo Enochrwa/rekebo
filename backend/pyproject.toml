@@ -282,3 +282,17 @@ type = "forbidden"
 source_modules = ["app.modules.audit", "app.modules.businesses", "app.modules.catalog", "app.modules.requests", "app.modules.identity", "app.modules.media", "app.modules.geo", "app.modules.admin", "app.modules.search", "app.modules.billing", "app.api", "app.workers"]
 forbidden_modules = ["app.modules.notifications.repo", "app.modules.notifications.models", "app.modules.notifications.api"]
 allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Other modules reach quotes only through its service facade"
+type = "forbidden"
+source_modules = ["app.modules.audit", "app.modules.businesses", "app.modules.catalog", "app.modules.notifications", "app.modules.identity", "app.modules.media", "app.modules.geo", "app.modules.admin", "app.modules.search", "app.modules.billing", "app.modules.requests", "app.api", "app.workers"]
+forbidden_modules = ["app.modules.quotes.repo", "app.modules.quotes.models", "app.modules.quotes.api"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Requests never import quotes (quotes builds on requests)"
+type = "forbidden"
+source_modules = ["app.modules.requests"]
+forbidden_modules = ["app.modules.quotes"]
+allow_indirect_imports = true

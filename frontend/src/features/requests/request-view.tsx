@@ -3,13 +3,14 @@
 import type { components } from '@rekebo/api-client';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { siteUrl } from '@/lib/env';
 
 export type RequestData = components['schemas']['RequestOut'];
-export const isClosed = (status: string) => status === 'cancelled' || status === 'expired';
+/** No more answers or cancelling: closed by the customer, by time, or settled by an approved quote. */
+export const isClosed = (status: string) => status === 'cancelled' || status === 'expired' || status === 'approved';
 export const waLink = (phone: string) => `https://wa.me/${phone.replace(/\D/g, '')}`;
 export const km = (m: number) => (m / 1000).toFixed(1);
 
@@ -27,7 +28,7 @@ export function Photos({ photos }: { photos: RequestData['photos'] }) {
 }
 
 /** One request as its owner sees it: status, then the shops (those who can help first). */
-export function RequestView({ data, onCancel, cancelling }: { data: RequestData; onCancel: () => void; cancelling?: boolean }) {
+export function RequestView({ data, onCancel, cancelling, extra }: { data: RequestData; onCancel: () => void; cancelling?: boolean; extra?: ReactNode }) {
   const t = useTranslations();
   const [confirming, setConfirming] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -41,7 +42,7 @@ export function RequestView({ data, onCancel, cancelling }: { data: RequestData;
           {data.fault_code ? ` · ${t(`requests.faults.${data.fault_code}`)}` : ''}
         </p>
       </header>
-      <Alert kind={data.status === 'matched' ? 'success' : 'info'}>
+      <Alert kind={data.status === 'matched' || data.status === 'approved' ? 'success' : 'info'}>
         <strong>{t(`requests.status.${data.status}`)}</strong>
         {data.status === 'matched' ? ` · ${t('requests.sentTo', { count: data.recipient_count })}` : ''}
       </Alert>
@@ -50,6 +51,7 @@ export function RequestView({ data, onCancel, cancelling }: { data: RequestData;
       ) : null}
       <p className="whitespace-pre-wrap">{data.description}</p>
       <Photos photos={data.photos} />
+      {extra}
 
       {data.shops.length > 0 ? (
         <section aria-labelledby="shops-h" className="space-y-2">

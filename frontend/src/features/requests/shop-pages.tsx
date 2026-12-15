@@ -118,6 +118,7 @@ export function ShopRequest({ businessId, requestId }: { businessId: string; req
       <Photos photos={r.photos} />
       {isClosed(r.request_status) ? <Alert>{t(`requests.status.${r.request_status}`)}</Alert> : (
         <>
+          <Link href={`/shop/${businessId}/requests/${requestId}/quote`} className="flex min-h-12 items-center justify-center rounded-lg bg-teal-600 font-semibold text-white">{t('quotes.sendQuote')}</Link>
           <p className="font-medium">{t(`requests.shopStatus.${r.my_status}`)}</p>
           {r.customer_phone ? (
             <div className="space-y-1 rounded-lg border border-teal-600 bg-teal-50 p-3">

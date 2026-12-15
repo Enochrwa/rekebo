@@ -19,9 +19,14 @@ export const KNOWN_PROBLEMS: ReadonlySet<string> = new Set([
   'request.category_invalid', 'request.phone_required', 'guest.session_expired',
   'phone.invalid', 'media.too_large', 'media.too_many_pending', 'media.invalid_image', 'media.unsupported_type',
   'media.malware', 'media.too_many_pixels', 'media.wrong_purpose',
+  'request.has_approved_quote', 'request.walk_in_daily_limit',
+  'quote.not_found', 'quote.not_editable', 'quote.not_open', 'quote.expired', 'quote.withdrawn', 'quote.superseded',
+  'quote.declined', 'quote.not_chosen', 'quote.already_approved', 'quote.request_closed', 'quote.request_already_approved',
+  'quote.draft_exists', 'quote.total_required', 'quote.total_too_large', 'quote.line_item_invalid', 'quote.shop_inactive',
+  'precondition.required', 'precondition.failed',
 ]);
 
-const LIMIT_CAPS = new Set(['catalog.items_max', 'shop.photos_max', 'shop.categories_max', 'staff.members_max']);
+const LIMIT_CAPS = new Set(['catalog.items_max', 'shop.photos_max', 'shop.categories_max', 'staff.members_max', 'quotes.monthly_limit']);
 
 /** Plan-limit problems name the capability and the ceiling: "Your plan allows 25 listings". */
 export function limitRef(body: Record<string, unknown>): MessageRef {

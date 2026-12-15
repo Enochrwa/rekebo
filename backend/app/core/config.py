@@ -107,6 +107,8 @@ class Settings(BaseSettings):
     request_radius_m: int = 15_000
     request_ttl_days: int = 7
     request_daily_limit: int = 5  # per verified phone
+    walk_in_daily_limit: int = 40  # requests one shop may open for walk-in customers per day
+    quote_max_valid_days: int = 14
     guest_session_ttl_seconds: int = 60 * 60
 
     # Number of trusted reverse proxies in front of the API (Caddy = 1). 0 ⇒ ignore

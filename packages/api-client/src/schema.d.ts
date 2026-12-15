@@ -123,6 +123,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/metrics/quotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Time to first quote, quotes per request and acceptance (stage-2 gate) */
+        get: operations["quote_metrics_v1_admin_metrics_quotes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/notification-stats": {
         parameters: {
             query?: never;
@@ -784,6 +801,93 @@ export interface paths {
         patch: operations["patch_member_v1_businesses__business_id__members__user_id__patch"];
         trace?: never;
     };
+    "/v1/businesses/{business_id}/quotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** This shop's quotes */
+        get: operations["list_quotes_v1_businesses__business_id__quotes_get"];
+        put?: never;
+        /** Start a quote (draft) for a request this shop received */
+        post: operations["create_quote_v1_businesses__business_id__quotes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/quotes/{quote_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Quote */
+        get: operations["get_quote_v1_businesses__business_id__quotes__quote_id__get"];
+        /** Replace a draft (send the ETag you loaded in If-Match) */
+        put: operations["update_quote_v1_businesses__business_id__quotes__quote_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/quotes/{quote_id}/revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Copy an earlier quote into a new draft */
+        post: operations["revise_quote_v1_businesses__business_id__quotes__quote_id__revise_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/quotes/{quote_id}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send Quote */
+        post: operations["send_quote_v1_businesses__business_id__quotes__quote_id__send_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/quotes/{quote_id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Withdraw Quote */
+        post: operations["withdraw_quote_v1_businesses__business_id__quotes__quote_id__withdraw_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/request-settings": {
         parameters: {
             query?: never;
@@ -827,6 +931,23 @@ export interface paths {
         };
         /** Shop Request */
         get: operations["shop_request_v1_businesses__business_id__requests__request_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/requests/{request_id}/quote-suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lines from this shop's catalogue that fit the request */
+        get: operations["suggestions_v1_businesses__business_id__requests__request_id__quote_suggestions_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -937,6 +1058,26 @@ export interface paths {
         put?: never;
         /** Send more files when the team asked for them */
         post: operations["add_evidence_v1_businesses__business_id__verification_requests__request_id__evidence_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/walk-ins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open a request and quote for a customer at the counter
+         * @description Only this shop receives the request. Nothing is messaged to the customer: show `track_url` as a QR code and they approve on their own phone with a one-time code.
+         */
+        post: operations["walk_in_v1_businesses__business_id__walk_ins_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1329,6 +1470,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/requests/{request_id}/quotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Compare the quotes you received */
+        get: operations["my_quotes_v1_me_requests__request_id__quotes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/sessions": {
         parameters: {
             query?: never;
@@ -1628,6 +1786,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/requests/track/{token}/quotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Compare quotes from a tracking link (no login) */
+        get: operations["track_quotes_v1_public_requests_track__token__quotes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/search": {
         parameters: {
             query?: never;
@@ -1659,6 +1834,43 @@ export interface paths {
         get: operations["suggest_v1_public_search_suggest_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/quotes/{quote_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve a quote (signed in, or with a guest token)
+         * @description `If-Match` must carry the `etag` of the quote you looked at.
+         */
+        post: operations["approve_quote_v1_quotes__quote_id__approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/quotes/{quote_id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decline Quote */
+        post: operations["decline_quote_v1_quotes__quote_id__decline_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2069,6 +2281,20 @@ export interface components {
             maintenance_message?: string | null;
             min_supported_version: components["schemas"]["MinVersions"];
         };
+        /** CompareOut */
+        CompareOut: {
+            /** Approved Quote Id */
+            approved_quote_id: string | null;
+            /** Quotes */
+            quotes: components["schemas"]["CustomerQuoteOut"][];
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Request Status */
+            request_status: string;
+        };
         /** ConsentGrantIn */
         ConsentGrantIn: {
             /**
@@ -2152,6 +2378,54 @@ export interface components {
         CsrfOut: {
             /** Csrf Token */
             csrf_token: string | null;
+        };
+        /** CustomerQuoteOut */
+        CustomerQuoteOut: {
+            /**
+             * Badges
+             * @description Factors on which this quote is best (2+ quotes)
+             */
+            badges: ("lowest_price" | "best_parts" | "fastest" | "longest_warranty" | "nearest" | "most_trusted")[];
+            /** Currency */
+            currency: string;
+            /**
+             * Etag
+             * @description Send back in If-Match when approving or declining
+             */
+            etag: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lines */
+            lines: components["schemas"]["LineOut"][];
+            /** Note */
+            note: string | null;
+            /** @description null when the quote has no parts */
+            part_quality: components["schemas"]["PartQualityOut"] | null;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Sent At */
+            sent_at: string | null;
+            shop: components["schemas"]["QuoteShopOut"];
+            snapshot?: components["schemas"]["SnapshotOut"] | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "sent" | "approved" | "declined" | "not_chosen" | "withdrawn" | "expired" | "superseded";
+            /** Total Amount */
+            total_amount: number;
+            /** Turnaround Hours */
+            turnaround_hours: number;
+            /** Valid Until */
+            valid_until: string | null;
+            /** Warranty Days */
+            warranty_days: number;
         };
         /** DeadLetterOut */
         DeadLetterOut: {
@@ -2586,6 +2860,60 @@ export interface components {
             /** Next Cursor */
             next_cursor?: string | null;
         };
+        /** LineIn */
+        LineIn: {
+            /** Catalog Item Id */
+            catalog_item_id?: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "labour" | "part" | "other";
+            /**
+             * Part Grade
+             * @description Required for a part, forbidden otherwise
+             */
+            part_grade?: ("genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used") | null;
+            /**
+             * Quantity
+             * @default 1
+             */
+            quantity: number;
+            /**
+             * Unit Amount
+             * @description Whole RWF, no decimals
+             */
+            unit_amount: number;
+        };
+        /** LineOut */
+        LineOut: {
+            /** Amount */
+            amount: number;
+            /** Catalog Item Id */
+            catalog_item_id: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "labour" | "part" | "other";
+            /** Part Grade */
+            part_grade: ("genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used") | null;
+            /** Position */
+            position: number;
+            /** Quantity */
+            quantity: number;
+            /** Unit Amount */
+            unit_amount: number;
+        };
         /** LocationIn */
         LocationIn: {
             /** Lat */
@@ -2877,6 +3205,19 @@ export interface components {
             /** Phone */
             phone: string;
         };
+        /** PartQualityOut */
+        PartQualityOut: {
+            /**
+             * Grade
+             * @enum {string}
+             */
+            grade: "genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used";
+            /**
+             * Rank
+             * @description 1 (used) to 6 (genuine); the lowest grade among the parts
+             */
+            rank: number;
+        };
         /** PendingConsentOut */
         PendingConsentOut: {
             /** Purpose */
@@ -3157,6 +3498,175 @@ export interface components {
             /** Next Cursor */
             next_cursor?: string | null;
         };
+        /** QuoteCreateIn */
+        QuoteCreateIn: {
+            /** Lines */
+            lines: components["schemas"]["LineIn"][];
+            /** Note */
+            note?: string | null;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /**
+             * Turnaround Hours
+             * @description Honest estimate of the repair time
+             */
+            turnaround_hours: number;
+            /**
+             * Valid Days
+             * @default 3
+             */
+            valid_days: number;
+            /**
+             * Warranty Days
+             * @description 0 = no warranty, said plainly
+             */
+            warranty_days: number;
+        };
+        /** QuoteDraftIn */
+        QuoteDraftIn: {
+            /** Lines */
+            lines: components["schemas"]["LineIn"][];
+            /** Note */
+            note?: string | null;
+            /**
+             * Turnaround Hours
+             * @description Honest estimate of the repair time
+             */
+            turnaround_hours: number;
+            /**
+             * Valid Days
+             * @default 3
+             */
+            valid_days: number;
+            /**
+             * Warranty Days
+             * @description 0 = no warranty, said plainly
+             */
+            warranty_days: number;
+        };
+        /** QuoteMetricsOut */
+        QuoteMetricsOut: {
+            /** Acceptance Rate */
+            acceptance_rate: number | null;
+            /** By Status */
+            by_status: {
+                [key: string]: number;
+            };
+            /** Matched Requests */
+            matched_requests: number;
+            /** Median First Quote Seconds */
+            median_first_quote_seconds: number | null;
+            /** P90 First Quote Seconds */
+            p90_first_quote_seconds: number | null;
+            /** Quotes Sent */
+            quotes_sent: number;
+            /** Requests With Quote */
+            requests_with_quote: number;
+            /** Requests With Three Or More */
+            requests_with_three_or_more: number;
+            /** Share With Three Or More */
+            share_with_three_or_more: number | null;
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+        };
+        /** QuoteShopOut */
+        QuoteShopOut: {
+            /**
+             * Approved Quotes 12M
+             * @description Quotes customers approved in the last 12 months; not job completions
+             */
+            approved_quotes_12m: number;
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /** Contact Phone */
+            contact_phone: string | null;
+            /** Distance M */
+            distance_m: number | null;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Verification Tier */
+            verification_tier: string;
+            /** Whatsapp Phone */
+            whatsapp_phone: string | null;
+        };
+        /** QuoteSuggestionOut */
+        QuoteSuggestionOut: {
+            /**
+             * Catalog Item Id
+             * Format: uuid
+             */
+            catalog_item_id: string;
+            /** Description */
+            description: string;
+            /** Freshness */
+            freshness: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "labour" | "part" | "other";
+            /** Price Max */
+            price_max: number | null;
+            /** Unit Amount */
+            unit_amount: number | null;
+        };
+        /** QuoteSummaryOut */
+        QuoteSummaryOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency: string;
+            /** District Name */
+            district_name: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Item
+             * @description Category name of the request, for list screens
+             */
+            item: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Revision */
+            revision: number;
+            /** Sent At */
+            sent_at: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "sent" | "approved" | "declined" | "not_chosen" | "withdrawn" | "expired" | "superseded";
+            /** Total Amount */
+            total_amount: number;
+            /** Turnaround Hours */
+            turnaround_hours: number;
+            /** Valid Until */
+            valid_until: string | null;
+            /** Walk In */
+            walk_in: boolean;
+            /** Warranty Days */
+            warranty_days: number;
+        };
         /**
          * RefreshIn
          * @description Mobile sends the token in the body; web relies on the httpOnly cookie (+ CSRF header).
@@ -3219,6 +3729,8 @@ export interface components {
         };
         /** RequestOut */
         RequestOut: {
+            /** Approved Quote Id */
+            approved_quote_id?: string | null;
             /** Category Name */
             category_name: string;
             /**
@@ -3244,6 +3756,11 @@ export interface components {
             id: string;
             /** Photos */
             photos: components["schemas"]["PhotoOut"][];
+            /**
+             * Quote Count
+             * @default 0
+             */
+            quote_count: number;
             /** Recipient Count */
             recipient_count: number;
             /** Share Phone */
@@ -3293,6 +3810,8 @@ export interface components {
         };
         /** RequestSummaryOut */
         RequestSummaryOut: {
+            /** Approved Quote Id */
+            approved_quote_id?: string | null;
             /** Category Name */
             category_name: string;
             /**
@@ -3316,6 +3835,11 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /**
+             * Quote Count
+             * @default 0
+             */
+            quote_count: number;
             /** Recipient Count */
             recipient_count: number;
             /** Status */
@@ -3466,6 +3990,73 @@ export interface components {
              */
             last_seen_at: string;
         };
+        /** ShopQuoteOut */
+        ShopQuoteOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency: string;
+            /** Decided At */
+            decided_at: string | null;
+            /** District Name */
+            district_name: string;
+            /** Etag */
+            etag: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Item
+             * @description Category name of the request, for list screens
+             */
+            item: string;
+            /** Lines */
+            lines: components["schemas"]["LineOut"][];
+            /** Note */
+            note: string | null;
+            /** Public Code */
+            public_code: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Revision */
+            revision: number;
+            /** Sent At */
+            sent_at: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "sent" | "approved" | "declined" | "not_chosen" | "withdrawn" | "expired" | "superseded";
+            /** Supersedes Id */
+            supersedes_id: string | null;
+            /** Total Amount */
+            total_amount: number;
+            /** Turnaround Hours */
+            turnaround_hours: number;
+            /** Valid Days */
+            valid_days: number;
+            /** Valid Until */
+            valid_until: string | null;
+            /** Walk In */
+            walk_in: boolean;
+            /** Warranty Days */
+            warranty_days: number;
+        };
+        /** ShopQuotePage */
+        ShopQuotePage: {
+            /** Items */
+            items: components["schemas"]["QuoteSummaryOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** ShopRequestOut */
         ShopRequestOut: {
             /** Category Name */
@@ -3561,6 +4152,16 @@ export interface components {
             reason?: string | null;
             /** Slug */
             slug: string;
+        };
+        /** SnapshotOut */
+        SnapshotOut: {
+            /**
+             * Approved At
+             * Format: date-time
+             */
+            approved_at: string;
+            /** Sha256 */
+            sha256: string;
         };
         /** StatsOut */
         StatsOut: {
@@ -3759,6 +4360,67 @@ export interface components {
             tier: "none" | "basic" | "verified" | "trusted";
             /** Tier Since */
             tier_since: string | null;
+        };
+        /** WalkInIn */
+        WalkInIn: {
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /**
+             * Customer Phone
+             * @example 0788 123 456
+             */
+            customer_phone: string;
+            /** Description */
+            description: string;
+            /**
+             * District Id
+             * @description Defaults to the shop's district
+             */
+            district_id?: string | null;
+            /** Fault Code */
+            fault_code?: string | null;
+            /** Lines */
+            lines: components["schemas"]["LineIn"][];
+            /** Note */
+            note?: string | null;
+            /**
+             * Send
+             * @description Send now, or keep as a draft to finish later
+             * @default true
+             */
+            send: boolean;
+            /**
+             * Turnaround Hours
+             * @description Honest estimate of the repair time
+             */
+            turnaround_hours: number;
+            /**
+             * Valid Days
+             * @default 3
+             */
+            valid_days: number;
+            /**
+             * Warranty Days
+             * @description 0 = no warranty, said plainly
+             */
+            warranty_days: number;
+        };
+        /** WalkInOut */
+        WalkInOut: {
+            quote: components["schemas"]["ShopQuoteOut"];
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /**
+             * Track Url
+             * @description Show as a QR code: the customer opens it on their own phone to approve
+             */
+            track_url: string | null;
         };
     };
     responses: never;
@@ -3985,6 +4647,37 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    quote_metrics_v1_admin_metrics_quotes_get: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuoteMetricsOut"];
+                };
             };
             /** @description Validation Error */
             422: {
@@ -5551,6 +6244,266 @@ export interface operations {
             };
         };
     };
+    list_quotes_v1_businesses__business_id__quotes_get: {
+        parameters: {
+            query?: {
+                status?: string | null;
+                request_id?: string | null;
+                cursor?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopQuotePage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_quote_v1_businesses__business_id__quotes_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuoteCreateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopQuoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_quote_v1_businesses__business_id__quotes__quote_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                quote_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopQuoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_quote_v1_businesses__business_id__quotes__quote_id__put: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: {
+                "If-Match"?: string | null;
+            };
+            path: {
+                quote_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuoteDraftIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopQuoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revise_quote_v1_businesses__business_id__quotes__quote_id__revise_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                quote_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopQuoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_quote_v1_businesses__business_id__quotes__quote_id__send_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+                "If-Match"?: string | null;
+            };
+            path: {
+                quote_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopQuoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    withdraw_quote_v1_businesses__business_id__quotes__quote_id__withdraw_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+                "If-Match"?: string | null;
+            };
+            path: {
+                quote_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopQuoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     request_settings_v1_businesses__business_id__request_settings_put: {
         parameters: {
             query?: never;
@@ -5643,6 +6596,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ShopRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    suggestions_v1_businesses__business_id__requests__request_id__quote_suggestions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuoteSuggestionOut"][];
                 };
             };
             /** @description Validation Error */
@@ -5851,6 +6836,45 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VerificationRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    walk_in_v1_businesses__business_id__walk_ins_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WalkInIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalkInOut"];
                 };
             };
             /** @description Validation Error */
@@ -6589,6 +7613,41 @@ export interface operations {
             };
         };
     };
+    my_quotes_v1_me_requests__request_id__quotes_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: {
+                "X-Guest-Token"?: string | null;
+            };
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompareOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_my_sessions_v1_me_sessions_get: {
         parameters: {
             query?: never;
@@ -7096,6 +8155,39 @@ export interface operations {
             };
         };
     };
+    track_quotes_v1_public_requests_track__token__quotes_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompareOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     search_public_v1_public_search_get: {
         parameters: {
             query?: {
@@ -7156,6 +8248,80 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SuggestionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    approve_quote_v1_quotes__quote_id__approve_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+                "If-Match"?: string | null;
+                "X-Guest-Token"?: string | null;
+            };
+            path: {
+                quote_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompareOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decline_quote_v1_quotes__quote_id__decline_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+                "If-Match"?: string | null;
+                "X-Guest-Token"?: string | null;
+            };
+            path: {
+                quote_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompareOut"];
                 };
             };
             /** @description Validation Error */

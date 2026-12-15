@@ -71,3 +71,9 @@ Grouped by module; each line is a resource family, not every verb. The OpenAPI f
 ## 5. Channel bots (WhatsApp/SMS)
 
 Inbound WhatsApp/SMS messages become **intents** handled by the same use-case services as the API (a thin `channels` adapter, no business logic). Menu flows (not free-text NLU) first: "1. Find a fix 2. Track my repair 3. My devices". Templates are pre-approved with Meta where required (`templates.meta_template_id`). Opt-in is recorded in `consents` before any proactive message.
+
+## Sprint 5 endpoints (quotes)
+Shop (`/v1/businesses/{id}`): `POST /quotes`, `GET /quotes`, `GET|PUT /quotes/{qid}`, `POST /quotes/{qid}/send|withdraw|revise`, `GET /requests/{rid}/quote-suggestions`, `POST /walk-ins`.
+Customer: `GET /v1/me/requests/{rid}/quotes`, `GET /v1/public/requests/track/{token}/quotes`, `POST /v1/quotes/{qid}/approve|decline` (signed in or `X-Guest-Token`).
+Staff: `GET /v1/admin/metrics/quotes`.
+Every POST needs `Idempotency-Key`; edits, send, withdraw, approve and decline need `If-Match` with the `ETag` (or `etag` field) last seen (`428 precondition.required`, `412 precondition.failed`).

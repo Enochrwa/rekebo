@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@rekebo/api-client": "workspace:*",
@@ -19,10 +20,12 @@
     "maplibre-gl": "6.19.0",
     "next": "16.4.6",
     "next-intl": "4.16.2",
+    "qrcode": "1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@rekebo/config": "workspace:*",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/dom": "10.4.2",
@@ -30,6 +33,7 @@
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.12",
     "@types/node": "22.20.7",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "eslint": "10.16.0",
