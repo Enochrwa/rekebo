@@ -33,6 +33,12 @@ export function ShopInboxScreen({ businessId }: { businessId: string }) {
     getNextPageParam: (l) => l.next_cursor ?? null,
     refetchInterval: 30_000,
   });
+  const home = useQuery({
+    queryKey: ['shop-dashboard', businessId],
+    queryFn: () => call(auth.client.GET('/v1/businesses/{business_id}/dashboard', { params: { path } })),
+    refetchInterval: 60_000,
+  });
+  const h = home.data;
   const accepting = inbox.data?.pages[0]?.accepting ?? true;
   const toggle = useMutation({
     mutationFn: () => call(auth.client.PUT('/v1/businesses/{business_id}/request-settings', { params: { path }, body: { accepting: !accepting } })),
@@ -48,6 +54,21 @@ export function ShopInboxScreen({ businessId }: { businessId: string }) {
       <Muted>{t('requests.alertsHint')}</Muted>
       <Button title={t('requests.alertsLink')} variant="ghost" onPress={() => push(router, '/notices')} />
       <Button title={t('quotes.mine')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/quotes`)} testID="open-quotes" />
+      {h ? (
+        <Card testID="shop-home">
+          <View style={{ gap: 4 }}>
+            <Text style={{ color: th.text, fontWeight: '700' }}>{t('shopHome.title')}</Text>
+            <Muted>{`${t('shopHome.newRequests')}: ${h.new_requests}`}</Muted>
+            <Muted>{`${t('shopHome.quotesWaiting')}: ${h.quotes_waiting}`}</Muted>
+            <Muted>{`${t('shopHome.activeRepairs')}: ${h.active_repairs}`}</Muted>
+            <Muted>{`${t('shopHome.ready')}: ${h.ready_for_collection}`}</Muted>
+            <Muted>{`${t('shopHome.awaiting')}: ${h.awaiting_confirmation}`}</Muted>
+            {h.overdue ? <Text style={{ color: th.danger, fontWeight: '600' }}>{`${t('shopHome.overdue')}: ${h.overdue}`}</Text> : null}
+          </View>
+        </Card>
+      ) : null}
+      <Button title={t('repairs.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/repairs`)} testID="open-repairs" />
+      <Button title={h?.unanswered_reviews ? `${t('reviews.title')} (${t('reviews.unanswered', { count: h.unanswered_reviews })})` : t('reviews.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/reviews`)} testID="open-reviews" />
       {inbox.data ? (
         <>
           <Muted>{accepting ? t('requests.accepting') : t('requests.paused')}</Muted>
