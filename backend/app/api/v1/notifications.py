@@ -8,11 +8,13 @@ from typing import Annotated
 from urllib.parse import parse_qs
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, Query, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, Query, Request, Response
 from fastapi.responses import PlainTextResponse
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import CurrentPrincipal, StaffPrincipal, require_permission
+from app.api.v1 import bridge
 from app.core.clock import utcnow
 from app.core.errors import AppError, Forbidden, NotFound
 from app.core.message_templates import TOPICS
@@ -171,6 +173,7 @@ async def whatsapp_events(
     request: Request,
     session: DbSession,
     ctx: Ctx,
+    background: BackgroundTasks,
     signature: Annotated[str | None, Header(alias="X-Hub-Signature-256")] = None,
 ) -> Response:
     secret = ctx.settings.whatsapp_app_secret
@@ -189,18 +192,80 @@ async def whatsapp_events(
                     session, provider_ref=str(status["id"]), status=str(status["status"])
                 )
             for message in value.get("messages", []):
-                text = str(message.get("text", {}).get("body", "")).strip().lower()
-                if text in STOP_WORDS:
-                    await service.stop_phone(
-                        session,
-                        ctx,
-                        phone="+" + str(message["from"]).lstrip("+"),
-                        channels=["whatsapp", "sms"],
-                        source="whatsapp_reply",
-                        now=utcnow(),
-                    )
+                kind = str(message.get("type", "text"))
+                if kind in ("reaction", "system"):
+                    continue
+                raw_text = message.get("text", {}).get("body")
+                inbound = bridge.Inbound(
+                    provider="whatsapp",
+                    message_id=str(message.get("id", ""))[:180],
+                    phone="+" + str(message["from"]).lstrip("+"),
+                    text=None if raw_text is None else str(raw_text),
+                    quoted_id=str(message.get("context", {}).get("id") or "") or None,
+                )
+                await _inbound(request, session, ctx, background, inbound, "whatsapp_reply")
     except (ValueError, KeyError, TypeError, AttributeError) as exc:
         raise AppError("webhook.malformed", status=400, title="Malformed payload") from exc
+    return Response(status_code=200)
+
+
+async def _inbound(
+    request: Request,
+    session: AsyncSession,
+    ctx: service.NotificationContext,
+    background: BackgroundTasks,
+    inbound: bridge.Inbound,
+    stop_source: str,
+) -> None:
+    """A stop word stops; anything else is offered to the chat bridge."""
+    if (inbound.text or "").strip().lower() in STOP_WORDS:
+        await service.stop_phone(
+            session,
+            ctx,
+            phone=inbound.phone,
+            channels=["whatsapp", "sms"],
+            source=stop_source,
+            now=utcnow(),
+        )
+        return
+    if not inbound.message_id:
+        return
+    settings = request.app.state.settings
+    hint = await bridge.receive(session, settings, ctx, inbound, now=utcnow())
+    if hint is not None:
+        background.add_task(bridge.send_hint, ctx.channels, settings, hint)
+
+
+@router.post(
+    "/webhooks/sms-inbound",
+    status_code=200,
+    tags=["webhooks"],
+    summary="Two-way SMS: a reply to a chat message",
+)
+async def sms_inbound(
+    request: Request,
+    session: DbSession,
+    ctx: Ctx,
+    background: BackgroundTasks,
+    secret: Annotated[str, Query(max_length=200)],
+) -> Response:
+    expected = ctx.settings.sms_inbound_secret
+    if not expected:
+        raise NotFound("webhook.disabled")
+    if not hmac.compare_digest(secret.encode(), expected.encode()):
+        raise Forbidden("webhook.bad_signature")
+    form = parse_qs((await request.body()).decode(errors="replace"))
+    sender = form.get("from", [""])[0]
+    ref = form.get("id", [""])[0]
+    if not sender or not ref:
+        raise AppError("webhook.malformed", status=400, title="Malformed payload")
+    inbound = bridge.Inbound(
+        provider="sms",
+        message_id=ref[:180],
+        phone="+" + sender.lstrip("+ "),
+        text=form.get("text", [""])[0],
+    )
+    await _inbound(request, session, ctx, background, inbound, "sms_reply")
     return Response(status_code=200)
 
 

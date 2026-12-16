@@ -114,6 +114,19 @@ async def report_page(
     return list(rows.scalars())
 
 
+async def open_subjects(session: AsyncSession, subject_type: str, ids: list[UUID]) -> set[UUID]:
+    if not ids:
+        return set()
+    rows = await session.execute(
+        select(Report.subject_id).where(
+            Report.subject_type == subject_type,
+            Report.status == "open",
+            Report.subject_id.in_(ids),
+        )
+    )
+    return set(rows.scalars())
+
+
 async def open_report_count(session: AsyncSession) -> int:
     rows = await session.execute(
         select(func.count()).select_from(Report).where(Report.status == "open")

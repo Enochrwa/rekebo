@@ -98,6 +98,15 @@ class Settings(BaseSettings):
     sms_sender_id: str | None = None
     sms_api_base: str = "https://api.sandbox.africastalking.com"
     sms_dlr_secret: str | None = None  # Africa's Talking does not sign delivery reports
+    sms_inbound_secret: str | None = None  # guards the two-way SMS webhook (unsigned too)
+    # Conversations (Sprint 6B, ADR-0024)
+    message_thread_limit: int = 20  # per sender per thread in ten minutes
+    message_daily_limit: int = 100  # per sender (account or guest phone) in a day
+    message_unanswered_limit: int = 10  # customer messages with no answer from the shop
+    message_retention_days: int = 730  # text and photos are erased from idle threads after this
+    # Put the words of a message into WhatsApp while the recipient's 24-hour window is open.
+    # Off until the privacy review (L-04) covers message text leaving the country.
+    whatsapp_relay_message_text: bool = False
     # --- Jobs (ADR-0014). `inline` polls the outbox in-process; `dramatiq` needs Redis. ---
     jobs_backend: Literal["inline", "dramatiq"] = "inline"
     jobs_inline_in_api: bool = False  # dev convenience: no separate worker to start

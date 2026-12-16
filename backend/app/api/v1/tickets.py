@@ -25,9 +25,11 @@ from app.core.clock import utcnow
 from app.core.errors import AppError, NotFound
 from app.core.pagination import encode_cursor
 from app.core.preconditions import etag
+from app.db.rls import system_context
 from app.db.session import DbSession
 from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
+from app.modules.conversations import service as conversations
 from app.modules.quotes import service as quotes
 from app.modules.requests import service as requests
 from app.modules.reviews import service as reviews
@@ -446,6 +448,9 @@ async def dashboard(p: Members, session: DbSession) -> DashboardOut:
         overdue=counts["overdue"],
         awaiting_confirmation=counts["awaiting_confirmation"],
         unanswered_reviews=await reviews.unanswered(session, p.business_id),
+        unread_messages=sum(
+            (await conversations.member_unread(session, p.business_id, p.user_id)).values()
+        ),
         by_status=counts["by_status"],
     )
 
@@ -750,6 +755,19 @@ async def report_queue(
 async def resolve_report(
     report_id: UUID, body: ResolveIn, staff: Moderators, session: DbSession
 ) -> ReportOut:
+    pending = await reviews.get_report(session, report_id)
+    if (
+        body.action == "hide_message"
+        and pending.subject_type == "message"
+        and pending.status == "open"
+    ):
+        reason = body.hide_reason or pending.reason
+        await conversations.hide(
+            session,
+            pending.subject_id,
+            reason=reason if reason in ("abuse", "personal_data", "spam", "scam") else "other",
+            now=utcnow(),
+        )
     row = await reviews.resolve_report(
         session,
         report_id=report_id,
@@ -758,7 +776,20 @@ async def resolve_report(
         hide_reason=body.hide_reason,
         now=utcnow(),
     )
+    if row.subject_type == "message":
+        await _close_to_staff(session, row.subject_id)
     return _report_out(row)
+
+
+async def _close_to_staff(session: AsyncSession, message_id: UUID) -> None:
+    """Once no report about a thread is open, staff can no longer read it."""
+    async with system_context(session):
+        message = await conversations.message(session, message_id)
+        if message is None:
+            return
+        ids = await conversations.message_ids(session, message.conversation_id)
+    if not await reviews.open_message_reports(session, ids):
+        await conversations.clear_reported(session, message.conversation_id)
 
 
 @router.post("/admin/reviews/{review_id}/hide", response_model=ReviewOut)

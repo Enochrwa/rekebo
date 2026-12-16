@@ -9,6 +9,7 @@ import app.modules.audit.models
 import app.modules.billing.models
 import app.modules.businesses.models
 import app.modules.catalog.models
+import app.modules.conversations.models
 import app.modules.geo.models
 import app.modules.identity.models
 import app.modules.media.models

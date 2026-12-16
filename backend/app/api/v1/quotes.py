@@ -27,6 +27,7 @@ from app.db.rls import set_customer_ref
 from app.db.session import DbSession
 from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
+from app.modules.conversations import service as conversations
 from app.modules.geo import service as geo
 from app.modules.identity import service as identity
 from app.modules.quotes import service
@@ -497,6 +498,11 @@ async def _who(
                 session, ctx.requests, user_id=principal.user_id, phone=phone
             )
             await service.claim_guest_quotes(session, ctx, user_id=principal.user_id, phone=phone)
+            await conversations.claim_guest_threads(
+                session,
+                guest_ref=requests.guest_ref(ctx.requests, phone),
+                user_ref=requests.user_ref(principal.user_id),
+            )
         ref = requests.user_ref(principal.user_id)
     else:
         if not guest_token:

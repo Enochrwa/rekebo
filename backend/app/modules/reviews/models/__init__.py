@@ -17,6 +17,7 @@ from sqlalchemy import (
     SmallInteger,
     String,
     Text,
+    text,
 )
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
@@ -25,7 +26,7 @@ from app.db.base import Base, IdMixin, TimestampMixin
 
 REVIEW_STATUSES = ("published", "hidden")
 HIDE_REASONS = ("abuse", "not_a_customer", "personal_data", "spam", "false_information", "other")
-REPORT_SUBJECTS = ("review", "business")
+REPORT_SUBJECTS = ("review", "business", "message")
 REPORT_REASONS = (
     "abuse",
     "false_information",
@@ -86,8 +87,9 @@ class Review(IdMixin, TimestampMixin, Base):
 
 
 class Report(IdMixin, TimestampMixin, Base):
-    """A person reports a review or a shop. Only the reporter and platform staff can read it:
-    the reported shop is never told who reported it."""
+    """A person reports a review, a shop or a chat message. Only the reporter and platform staff can
+    read it: the reported party is never told who reported it. A guest has no account, so a message
+    report from a guest carries the pseudonymous customer reference instead."""
 
     __tablename__ = "reports"
     __table_args__ = (
@@ -95,7 +97,16 @@ class Report(IdMixin, TimestampMixin, Base):
         CheckConstraint(_in("reason", REPORT_REASONS), name="reason"),
         CheckConstraint(_in("status", REPORT_STATUSES), name="status"),
         CheckConstraint("note IS NULL OR char_length(note) <= 300", name="note_length"),
+        CheckConstraint("num_nonnulls(reporter_user_id, reporter_ref) = 1", name="one_reporter"),
         Index("uq_reports_once", "reporter_user_id", "subject_type", "subject_id", unique=True),
+        Index(
+            "uq_reports_once_guest",
+            "reporter_ref",
+            "subject_type",
+            "subject_id",
+            unique=True,
+            postgresql_where=text("reporter_ref IS NOT NULL"),
+        ),
         Index("ix_reports_queue", "status", "created_at"),
         Index("ix_reports_business", "subject_business_id", "created_at"),
     )
@@ -106,9 +117,10 @@ class Report(IdMixin, TimestampMixin, Base):
     subject_business_id: Mapped[UUID] = mapped_column(
         PG_UUID(as_uuid=True), ForeignKey("businesses.id", ondelete="CASCADE"), nullable=False
     )
-    reporter_user_id: Mapped[UUID] = mapped_column(
-        PG_UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    reporter_user_id: Mapped[UUID | None] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE")
     )
+    reporter_ref: Mapped[str | None] = mapped_column(String(80))
     reason: Mapped[str] = mapped_column(String(20), nullable=False)
     note: Mapped[str | None] = mapped_column(String(300))
     status: Mapped[str] = mapped_column(String(10), nullable=False, server_default="open")

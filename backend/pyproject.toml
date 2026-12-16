@@ -85,6 +85,31 @@ containers = [
   "app.modules.requests", "app.modules.quotes", "app.modules.tickets", "app.modules.reviews",
   "app.modules.devices", "app.modules.passport", "app.modules.notifications",
   "app.modules.media", "app.modules.audit", "app.modules.search", "app.modules.admin",
+  "app.modules.conversations",
+]
+
+[[tool.importlinter.contracts]]
+name = "Other modules reach conversations only through its service facade"
+type = "forbidden"
+source_modules = [
+  "app.modules.identity", "app.modules.businesses", "app.modules.catalog",
+  "app.modules.requests", "app.modules.quotes", "app.modules.tickets", "app.modules.reviews",
+  "app.modules.notifications", "app.modules.media", "app.modules.admin", "app.modules.search",
+]
+forbidden_modules = [
+  "app.modules.conversations.repo", "app.modules.conversations.models",
+  "app.modules.conversations.api",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Conversations is a leaf: other modules' facts are passed in by the composition layer"
+type = "forbidden"
+source_modules = ["app.modules.conversations"]
+forbidden_modules = [
+  "app.modules.requests", "app.modules.quotes", "app.modules.tickets", "app.modules.reviews",
+  "app.modules.notifications", "app.modules.businesses", "app.modules.identity",
+  "app.modules.media",
 ]
 
 [[tool.importlinter.contracts]]

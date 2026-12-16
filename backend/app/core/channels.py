@@ -20,6 +20,9 @@ class ChannelMessage:
     template_key: str  # e.g. "auth.otp"
     variables: Mapping[str, str] = field(default_factory=dict)
     lang: str = "rw"
+    # Free-form words instead of the template. Only for chat, and on WhatsApp only while the
+    # recipient's 24-hour window is open. Never stored, never logged (`repr=False`).
+    text: str | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True, slots=True)

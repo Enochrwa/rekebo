@@ -25,6 +25,7 @@ from app.db.rls import set_customer_ref
 from app.db.session import DbSession
 from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
+from app.modules.conversations import service as conversations
 from app.modules.geo import service as geo
 from app.modules.identity import service as identity
 from app.modules.identity.schemas import RESEND_AFTER, OtpRequestOut
@@ -402,6 +403,9 @@ async def _as_me(session: AsyncSession, ctx: service.RequestsContext, user_id: U
         await service.claim_guest_requests(session, ctx, user_id=user_id, phone=phone)
         await quotes.claim_guest_quotes(
             session, quotes.QuotesContext(ctx.settings, ctx), user_id=user_id, phone=phone
+        )
+        await conversations.claim_guest_threads(
+            session, guest_ref=service.guest_ref(ctx, phone), user_ref=service.user_ref(user_id)
         )
     ref = service.user_ref(user_id)
     await set_customer_ref(session, ref)

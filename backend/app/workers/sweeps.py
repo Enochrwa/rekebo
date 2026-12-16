@@ -7,7 +7,12 @@ from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.clock import utcnow
+from app.core.config import Settings, get_settings
+from app.core.security import Hasher
 from app.db.platform import OutboxEvent
+from app.integrations.storage import build_storage
+from app.modules.conversations import service as conversations
+from app.modules.media import service as media
 from app.modules.quotes import service as quotes
 from app.modules.requests import service as requests
 from app.modules.tickets import service as tickets
@@ -16,12 +21,24 @@ log = structlog.get_logger()
 KEEP_PROCESSED = timedelta(days=7)
 
 
-async def sweep(sessions: async_sessionmaker[AsyncSession]) -> None:
+async def sweep(
+    sessions: async_sessionmaker[AsyncSession], settings: Settings | None = None
+) -> None:
+    settings = settings or get_settings()
     now = utcnow()
+    media_ctx = media.MediaContext(
+        settings=settings,
+        storage=build_storage(settings, Hasher.from_settings(settings)),
+        scanner=None,  # type: ignore[arg-type]  # sweeps never process uploads
+    )
     async with sessions() as session, session.begin():
         expired, anonymised = await requests.sweep(session, now=now)
         quotes_expired = await quotes.sweep(session, now=now)
         tickets_closed = await tickets.sweep(session, now=now)
+        photos = await conversations.redact_old(
+            session, retention_days=settings.message_retention_days, now=now
+        )
+        await media.delete_assets(session, media_ctx, photos)
         await session.execute(
             delete(OutboxEvent).where(OutboxEvent.processed_at < now - KEEP_PROCESSED)
         )
@@ -31,4 +48,5 @@ async def sweep(sessions: async_sessionmaker[AsyncSession]) -> None:
         anonymised=anonymised,
         quotes_expired=quotes_expired,
         tickets_closed=tickets_closed,
+        message_photos_erased=len(photos),
     )

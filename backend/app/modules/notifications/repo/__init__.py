@@ -11,6 +11,7 @@ from app.modules.notifications.models import (
     NotificationLog,
     NotificationOptIn,
     NotificationPreference,
+    WhatsappWindow,
 )
 
 
@@ -133,3 +134,46 @@ async def mark_read(
     if notification_id:
         query = query.where(InAppNotification.id == notification_id)
     await session.execute(query.values(read_at=now))
+
+
+async def open_window(session: AsyncSession, *, phone_hash: bytes, now: datetime) -> None:
+    stmt = insert(WhatsappWindow).values(id=uuid7(), phone_hash=phone_hash, last_inbound_at=now)
+    await session.execute(
+        stmt.on_conflict_do_update(
+            index_elements=["phone_hash"], set_={"last_inbound_at": now, "updated_at": now}
+        )
+    )
+
+
+async def last_inbound(session: AsyncSession, phone_hash: bytes) -> datetime | None:
+    return await session.scalar(
+        select(WhatsappWindow.last_inbound_at).where(WhatsappWindow.phone_hash == phone_hash)
+    )
+
+
+async def subject_of_ref(
+    session: AsyncSession, *, provider_ref: str, phone_hash: bytes
+) -> str | None:
+    return await session.scalar(
+        select(NotificationLog.subject).where(
+            NotificationLog.provider_ref == provider_ref,
+            NotificationLog.phone_hash == phone_hash,
+            NotificationLog.subject.is_not(None),
+        )
+    )
+
+
+async def recent_subjects(
+    session: AsyncSession, *, phone_hash: bytes, since: datetime
+) -> list[str]:
+    rows = await session.scalars(
+        select(NotificationLog.subject)
+        .where(
+            NotificationLog.phone_hash == phone_hash,
+            NotificationLog.subject.is_not(None),
+            NotificationLog.created_at > since,
+            NotificationLog.status.in_(("sent", "delivered", "read")),
+        )
+        .distinct()
+    )
+    return [r for r in rows if r is not None]

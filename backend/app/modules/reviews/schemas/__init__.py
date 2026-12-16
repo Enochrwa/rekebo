@@ -74,7 +74,7 @@ class ReportIn(BaseModel):
 
 class ReportOut(BaseModel):
     id: UUID
-    subject_type: Literal["review", "business"]
+    subject_type: Literal["review", "business", "message"]
     subject_id: UUID
     subject_business_id: UUID
     reason: ReportReason
@@ -92,7 +92,7 @@ class ReportPage(BaseModel):
 
 
 class ResolveIn(BaseModel):
-    action: Literal["dismiss", "hide_review"]
+    action: Literal["dismiss", "hide_review", "hide_message"]
     hide_reason: HideReason | None = None
 
 

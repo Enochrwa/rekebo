@@ -686,6 +686,13 @@ async def evidence_counts(session: AsyncSession, ticket_ids: list[UUID]) -> dict
     return await repo.evidence_counts(session, ticket_ids)
 
 
+async def find_for_request(
+    session: AsyncSession, customer_ref: str, request_id: UUID
+) -> Ticket | None:
+    ticket = await repo.by_request(session, request_id)
+    return ticket if ticket is not None and ticket.customer_ref == customer_ref else None
+
+
 async def customer_ticket_for_request(
     session: AsyncSession, customer_ref: str, request_id: UUID
 ) -> Ticket:

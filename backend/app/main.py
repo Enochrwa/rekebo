@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager, suppress
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import discovery, meta, notifications, quotes, requests, tickets
+from app.api.v1 import conversations, discovery, meta, notifications, quotes, requests, tickets
 from app.core.channels import ChannelRegistry
 from app.core.config import Settings, get_settings
 from app.core.errors import register_error_handlers
@@ -119,6 +119,7 @@ def create_app(
     v1.include_router(requests.router)
     v1.include_router(quotes.router)
     v1.include_router(tickets.router)
+    v1.include_router(conversations.router)
     v1.include_router(notifications.router)
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))

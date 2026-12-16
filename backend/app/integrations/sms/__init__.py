@@ -31,7 +31,8 @@ class AfricasTalkingChannel:
         data = {
             "username": self._username,
             "to": message.recipient,
-            "message": render(message.template_key, message.lang, message.variables),
+            "message": message.text
+            or render(message.template_key, message.lang, message.variables),
         }
         if self._sender_id:
             data["from"] = self._sender_id
