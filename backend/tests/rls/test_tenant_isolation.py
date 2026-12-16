@@ -151,6 +151,29 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 "(SELECT id FROM requests WHERE public_code = :code), :b, 'platform', "
                 "'rekebo_request', 'u:' || CAST(:code AS text), now(), '{}'::jsonb, "
                 "decode(repeat('00', 32), 'hex'))",
+                # Sprint 6: a ticket with its history, one evidence photo and a review
+                "INSERT INTO tickets (id, public_code, business_id, request_id, quote_id, snapshot_id, "
+                "customer_ref, status, total_amount, warranty_days, lang, category_id, approved_at, "
+                "promised_ready_at) VALUES (gen_random_uuid(), CAST(:code AS varchar), :b, "
+                "(SELECT id FROM requests WHERE public_code = :code), "
+                "(SELECT id FROM quotes WHERE public_code = :code), "
+                "(SELECT id FROM quote_snapshots WHERE business_id = :b AND approved_by_ref = 'u:' || CAST(:code AS text)), "
+                "'u:' || CAST(:code AS text), 'quote_approved', 100, 0, 'en', "
+                "(SELECT id FROM categories LIMIT 1), now(), now() + interval '1 day')",
+                "INSERT INTO ticket_events (id, ticket_id, business_id, kind, to_status, actor_kind, created_at) "
+                "VALUES (gen_random_uuid(), (SELECT id FROM tickets WHERE public_code = :code), :b, "
+                "'status', 'quote_approved', 'customer', now())",
+                "INSERT INTO media_assets (id, owner_user_id, purpose, classification, bucket, status, "
+                "declared_content_type, declared_size_bytes, variants, expires_at, created_at, updated_at) VALUES "
+                "(gen_random_uuid(), :u, 'evidence', 'C2', 'private', 'ready', 'image/jpeg', 10, '{}'::jsonb, now() + interval '1 day', "
+                "now(), now())",
+                "INSERT INTO ticket_media (id, ticket_id, business_id, media_id, stage, created_at) VALUES "
+                "(gen_random_uuid(), (SELECT id FROM tickets WHERE public_code = :code), :b, "
+                "(SELECT id FROM media_assets WHERE owner_user_id = :u AND purpose = 'evidence' LIMIT 1), "
+                "'received', now())",
+                "INSERT INTO reviews (id, ticket_id, business_id, customer_ref, rating, lang, status) VALUES "
+                "(gen_random_uuid(), (SELECT id FROM tickets WHERE public_code = :code), :b, "
+                "'u:' || CAST(:code AS text), 5, 'en', 'published')",
             ):
                 await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:
@@ -224,6 +247,7 @@ async def test_discovery_finds_the_known_tenant_tables(world: World) -> None:
         "catalog_item_photos",
         "search_documents",
         "qr_kits",
+        "reviews",  # published reviews are public by design
     }
 
 
@@ -263,7 +287,7 @@ async def test_cannot_read_write_or_move_other_tenants_rows(
             await set_rls_context(s, user_id=world.ua, business_id=world.a)
             with pytest.raises(
                 DBAPIError,
-                match=r"row-level security|permission denied|cannot change|never changes|immutable",
+                match=r"row-level security|permission denied|cannot change|never change|immutable|cannot be edited|append-only",
             ):
                 await s.execute(
                     text(f"UPDATE {table} SET business_id = :b WHERE business_id = :a"),

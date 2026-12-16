@@ -1,4 +1,5 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { TicketSection } from '@/features/tickets/CustomerRepair';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Image, ScrollView, Text, View } from 'react-native';
@@ -41,6 +42,7 @@ export function MyRequestsScreen() {
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 12 }}>
+      <Button title={t('repairs.mine')} variant="secondary" onPress={() => push(router, '/repairs')} testID="open-my-repairs" />
       {list.isPending ? <Loading /> : null}
       {list.isError ? <RetryBlock error={list.error} hasCache={!!list.data} onRetry={() => void list.refetch()} /> : null}
       {list.isSuccess && items.length === 0 ? <EmptyState title={t('requests.empty')} /> : null}
@@ -84,6 +86,7 @@ export function RequestDetailScreen({ requestId }: { requestId: string }) {
       {r.status === 'unmatched' ? <Muted>{t('requests.unmatchedHelp')}</Muted> : null}
       <Text style={{ color: th.text }}>{r.description}</Text>
       <Photos photos={r.photos} />
+      <TicketSection requestId={requestId} enabled={r.status === 'approved'} />
       <CompareSection requestId={requestId} enabled={r.status === 'matched' || r.status === 'approved'} />
       {r.shops.length ? <Heading>{t('requests.shops')}</Heading> : null}
       {r.shops.map((s) => (

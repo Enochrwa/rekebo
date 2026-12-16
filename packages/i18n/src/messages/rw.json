@@ -442,7 +442,8 @@
     "admin": "[rw-todo] Admin",
     "request": "[rw-todo] Ask for a repair",
     "requests": "[rw-todo] My requests",
-    "notices": "[rw-todo] Alerts"
+    "notices": "[rw-todo] Alerts",
+    "repairs": "[rw-todo] My repairs"
   },
   "wizard": {
     "title": "[rw-todo] Open your shop on Rekebo",
@@ -715,7 +716,11 @@
       "verification": "[rw-todo] Verification",
       "requests": "[rw-todo] Requests",
       "quotes": "[rw-todo] Quotes",
-      "walkIn": "[rw-todo] Walk-in"
+      "walkIn": "[rw-todo] Walk-in",
+      "repairs": "[rw-todo] Repairs",
+      "reviews": "[rw-todo] Reviews",
+      "home": "[rw-todo] Home",
+      "insights": "[rw-todo] Insights"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -841,7 +846,8 @@
       "shops": "[rw-todo] Shops",
       "audit": "[rw-todo] Audit log",
       "roles": "[rw-todo] Roles",
-      "kits": "[rw-todo] QR kits"
+      "kits": "[rw-todo] QR kits",
+      "reports": "[rw-todo] Reports"
     },
     "stats": {
       "shops": "[rw-todo] Shops",
@@ -967,6 +973,22 @@
       },
       "void": "[rw-todo] Void",
       "voidConfirm": "[rw-todo] Void kit {code}? It can no longer be used."
+    },
+    "reports": {
+      "title": "[rw-todo] Reports",
+      "open": "[rw-todo] {count} open",
+      "empty": "[rw-todo] No open reports.",
+      "hide": "[rw-todo] Hide the review",
+      "dismiss": "[rw-todo] Dismiss",
+      "subject": {
+        "review": "[rw-todo] Review",
+        "business": "[rw-todo] Shop"
+      },
+      "status": {
+        "open": "[rw-todo] Open",
+        "actioned": "[rw-todo] Action taken",
+        "dismissed": "[rw-todo] Dismissed"
+      }
     }
   },
   "agent": {
@@ -1172,6 +1194,42 @@
     "precondition": {
       "required": "[rw-todo] Reload and try again.",
       "failed": "[rw-todo] This changed since you opened it. Reload and try again."
+    },
+    "ticket": {
+      "not_found": "[rw-todo] This repair is no longer available.",
+      "invalid_transition": "[rw-todo] That step is not available from here.",
+      "cancel_reason_required": "[rw-todo] Please say why you are cancelling.",
+      "cancel_reason_unexpected": "[rw-todo] A reason is only for cancelling.",
+      "evidence_required": "[rw-todo] Add at least one photo of the repaired phone first.",
+      "final": "[rw-todo] This repair is finished and cannot change.",
+      "not_ready": "[rw-todo] The shop has not marked it ready yet.",
+      "cancel_not_allowed": "[rw-todo] The shop already has your phone. Talk to the shop.",
+      "card_not_available": "[rw-todo] The card is available once the phone is ready.",
+      "invalid_stage": "[rw-todo] Unknown stage.",
+      "invalid_photos": "[rw-todo] Send each photo once.",
+      "photo_already_attached": "[rw-todo] That photo is already attached.",
+      "too_many_photos_stage": "[rw-todo] Too many photos for this stage.",
+      "too_many_photos": "[rw-todo] Too many photos on this repair.",
+      "photo_not_found": "[rw-todo] That photo was not found.",
+      "precondition": "[rw-todo] This repair changed. Reload and try again."
+    },
+    "review": {
+      "not_collected": "[rw-todo] Confirm that you have your phone back before reviewing.",
+      "window_closed": "[rw-todo] The review window has closed.",
+      "no_evidence": "[rw-todo] Reviews need at least one photo from the shop.",
+      "already_exists": "[rw-todo] You already reviewed this repair.",
+      "not_found": "[rw-todo] This review is not available.",
+      "hidden": "[rw-todo] This review is hidden.",
+      "already_replied": "[rw-todo] You already replied to this review.",
+      "invalid_reason": "[rw-todo] Unknown reason."
+    },
+    "report": {
+      "invalid": "[rw-todo] Unknown subject or reason.",
+      "already_sent": "[rw-todo] You already reported this.",
+      "not_found": "[rw-todo] Report not found.",
+      "already_handled": "[rw-todo] This report was already handled.",
+      "not_a_review": "[rw-todo] This report is about a shop, not a review.",
+      "invalid_action": "[rw-todo] Unknown action."
     }
   },
   "requests": {
@@ -1302,7 +1360,17 @@
       "quote_not_chosen": "[rw-todo] The customer chose another quote for {item}",
       "quote_declined": "[rw-todo] A customer declined your quote for {item}",
       "quote_expired": "[rw-todo] Your quote for {item} expired",
-      "quote_approved_for_customer": "[rw-todo] You approved {shop}'s quote of {amount} RWF"
+      "quote_approved_for_customer": "[rw-todo] You approved {shop}'s quote of {amount} RWF",
+      "ticket_received": "[rw-todo] {shop} received your phone",
+      "ticket_parts_ordered": "[rw-todo] {shop} is waiting for a part",
+      "ticket_ready": "[rw-todo] Your phone is ready at {shop}",
+      "ticket_cancelled": "[rw-todo] {shop} cancelled the repair",
+      "ticket_confirm_collection": "[rw-todo] {shop} says you collected your phone: please confirm",
+      "ticket_review_invite": "[rw-todo] How was your repair at {shop}?",
+      "ticket_opened": "[rw-todo] New repair: {item}",
+      "ticket_cancelled_by_customer": "[rw-todo] A customer cancelled a repair before drop-off",
+      "ticket_collected": "[rw-todo] A customer collected their phone",
+      "review_created": "[rw-todo] You have a new review"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -1315,7 +1383,8 @@
     "topics": {
       "new_requests": "[rw-todo] New requests for my shop",
       "request_updates": "[rw-todo] Updates on my requests",
-      "quote_updates": "[rw-todo] Quotes and approvals"
+      "quote_updates": "[rw-todo] Quotes and approvals",
+      "repair_updates": "[rw-todo] Repair updates"
     },
     "save": "[rw-todo] Save",
     "saved": "[rw-todo] Saved",
@@ -1443,5 +1512,181 @@
       "done": "[rw-todo] Create another",
       "limit": "[rw-todo] You reached today's walk-in limit."
     }
+  },
+  "repairs": {
+    "title": "[rw-todo] Repairs",
+    "mine": "[rw-todo] My repairs",
+    "empty": "[rw-todo] No repairs yet. They start when you approve a quote.",
+    "emptyShop": "[rw-todo] Nothing in this list.",
+    "loading": "[rw-todo] Loading…",
+    "filters": {
+      "active": "[rw-todo] In progress",
+      "ready": "[rw-todo] Ready",
+      "done": "[rw-todo] Finished",
+      "all": "[rw-todo] All"
+    },
+    "status": {
+      "quote_approved": "[rw-todo] Quote approved",
+      "received": "[rw-todo] Phone received",
+      "diagnosed": "[rw-todo] Diagnosed",
+      "parts_ordered": "[rw-todo] Waiting for a part",
+      "repaired": "[rw-todo] Repaired",
+      "tested": "[rw-todo] Tested",
+      "ready": "[rw-todo] Ready for collection",
+      "collected": "[rw-todo] Collected",
+      "cancelled": "[rw-todo] Cancelled"
+    },
+    "stages": {
+      "received": "[rw-todo] Received",
+      "diagnosed": "[rw-todo] Diagnosis",
+      "parts": "[rw-todo] Parts",
+      "repaired": "[rw-todo] Repaired",
+      "tested": "[rw-todo] Tested",
+      "handover": "[rw-todo] Hand-over"
+    },
+    "move": {
+      "received": "[rw-todo] Phone received",
+      "diagnosed": "[rw-todo] Diagnosed",
+      "parts_ordered": "[rw-todo] Waiting for a part",
+      "repaired": "[rw-todo] Repaired",
+      "tested": "[rw-todo] Tested",
+      "ready": "[rw-todo] Ready for collection",
+      "cancelled": "[rw-todo] Cancel repair"
+    },
+    "overdue": "[rw-todo] Late",
+    "promised": "[rw-todo] Promised for {date}",
+    "total": "[rw-todo] Total",
+    "code": "[rw-todo] Code",
+    "history": "[rw-todo] History",
+    "actor": {
+      "shop": "[rw-todo] Shop",
+      "customer": "[rw-todo] Customer",
+      "system": "[rw-todo] Rekebo",
+      "you": "[rw-todo] You"
+    },
+    "handoverEvent": "[rw-todo] Phone handed over",
+    "assignEvent": "[rw-todo] Technician assigned",
+    "next": "[rw-todo] Next step",
+    "note": "[rw-todo] Note for the customer (optional)",
+    "cancelReasonTitle": "[rw-todo] Why are you cancelling?",
+    "cancelReasons": {
+      "customer_declined": "[rw-todo] Customer declined",
+      "cannot_repair": "[rw-todo] Cannot be repaired",
+      "part_unavailable": "[rw-todo] Part not available",
+      "no_show": "[rw-todo] Customer did not come",
+      "other": "[rw-todo] Other"
+    },
+    "cancelledBecause": "[rw-todo] Reason: {reason}",
+    "evidence": {
+      "title": "[rw-todo] Photos",
+      "none": "[rw-todo] No photos yet.",
+      "add": "[rw-todo] Add photos",
+      "stage": "[rw-todo] Stage",
+      "caption": "[rw-todo] Caption (optional)",
+      "uploading": "[rw-todo] Uploading…",
+      "required": "[rw-todo] Add at least one photo of the repaired phone before marking it ready.",
+      "remove": "[rw-todo] Remove photo",
+      "hint": "[rw-todo] Up to 8 photos at a time. Customers see these photos.",
+      "customerHint": "[rw-todo] Photos from the shop"
+    },
+    "handover": {
+      "action": "[rw-todo] Handed to the customer",
+      "help": "[rw-todo] Tell us you gave the phone back. The customer confirms, or it closes by itself after 7 days.",
+      "waiting": "[rw-todo] Waiting for the customer to confirm."
+    },
+    "collection": {
+      "confirm": "[rw-todo] I have my phone back",
+      "help": "[rw-todo] Tap once you hold your phone. Your warranty starts today.",
+      "done": "[rw-todo] Collected {date}",
+      "auto": "[rw-todo] Closed automatically. Your warranty still starts from this date.",
+      "cancel": "[rw-todo] Cancel this repair",
+      "cancelHelp": "[rw-todo] You can cancel until the shop receives your phone.",
+      "verify": "[rw-todo] Verify your phone number to continue"
+    },
+    "warranty": {
+      "title": "[rw-todo] Warranty",
+      "none": "[rw-todo] No warranty offered",
+      "pending": "[rw-todo] {days} days, starting when you collect the phone",
+      "active": "[rw-todo] Active until {date}",
+      "expired": "[rw-todo] Ended {date}"
+    },
+    "card": {
+      "title": "[rw-todo] Job summary and warranty card",
+      "png": "[rw-todo] Download image",
+      "pdf": "[rw-todo] Download PDF",
+      "note": "[rw-todo] This is a job summary, not a tax receipt.",
+      "failed": "[rw-todo] Could not load the card. Try again."
+    },
+    "open": "[rw-todo] Open repair"
+  },
+  "reviews": {
+    "title": "[rw-todo] Reviews",
+    "write": "[rw-todo] Rate this repair",
+    "rating": "[rw-todo] Rating",
+    "stars": "[rw-todo] {n} of 5",
+    "body": "[rw-todo] Your review (optional)",
+    "send": "[rw-todo] Send review",
+    "thanks": "[rw-todo] Thank you. Your review is public, without your name.",
+    "mine": "[rw-todo] Your review",
+    "blocker": {
+      "not_collected": "[rw-todo] You can review once you confirm you have your phone back.",
+      "window_closed": "[rw-todo] The review window has closed.",
+      "no_evidence": "[rw-todo] Reviews need photos from the shop first."
+    },
+    "verified": "[rw-todo] Verified repair",
+    "summary": "[rw-todo] {avg} out of 5 · {count} reviews",
+    "none": "[rw-todo] No reviews yet.",
+    "reply": "[rw-todo] Reply",
+    "replyHelp": "[rw-todo] Your reply is public and can be written once.",
+    "replyLabel": "[rw-todo] Shop reply",
+    "hidden": "[rw-todo] Hidden by a moderator",
+    "unanswered": "[rw-todo] {count} to answer",
+    "report": "[rw-todo] Report",
+    "reportReason": "[rw-todo] Reason",
+    "reportReasons": {
+      "abuse": "[rw-todo] Abusive",
+      "false_information": "[rw-todo] False information",
+      "not_a_customer": "[rw-todo] Not a real customer",
+      "personal_data": "[rw-todo] Shows personal data",
+      "spam": "[rw-todo] Spam",
+      "scam": "[rw-todo] Scam",
+      "other": "[rw-todo] Other"
+    },
+    "reportSent": "[rw-todo] Thank you. A moderator will look at this.",
+    "reportSignIn": "[rw-todo] Sign in to report."
+  },
+  "shopHome": {
+    "title": "[rw-todo] Today",
+    "newRequests": "[rw-todo] New requests",
+    "quotesWaiting": "[rw-todo] Quotes waiting for an answer",
+    "activeRepairs": "[rw-todo] Repairs in progress",
+    "ready": "[rw-todo] Ready for collection",
+    "overdue": "[rw-todo] Late",
+    "awaiting": "[rw-todo] Waiting for customer to confirm",
+    "unanswered": "[rw-todo] Reviews to answer",
+    "insights": {
+      "title": "[rw-todo] Your last {days} days",
+      "days": "[rw-todo] {days} days",
+      "quotesSent": "[rw-todo] Quotes sent",
+      "approved": "[rw-todo] Approved",
+      "approvalRate": "[rw-todo] Approval rate",
+      "done": "[rw-todo] Repairs finished",
+      "cancelled": "[rw-todo] Repairs cancelled",
+      "median": "[rw-todo] Median time to ready",
+      "hours": "[rw-todo] {hours} h",
+      "onTime": "[rw-todo] Ready on time",
+      "rating": "[rw-todo] Average rating",
+      "revenue": "[rw-todo] Collected total",
+      "top": "[rw-todo] Most repaired",
+      "none": "[rw-todo] Not enough data yet.",
+      "note": "[rw-todo] Plain counts, nothing predicted."
+    }
+  },
+  "warrantyPage": {
+    "title": "[rw-todo] Warranty check",
+    "by": "[rw-todo] Repaired by {shop}",
+    "notFound": "[rw-todo] We could not find this code.",
+    "pending": "[rw-todo] Not collected yet",
+    "privacy": "[rw-todo] This page never shows who the customer is."
   }
 }

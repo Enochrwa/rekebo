@@ -4,6 +4,8 @@ Every handler is idempotent: message and in-app rows carry dedupe keys, fan-out 
 `open` requests, and `deliver` skips anything already sent."""
 
 from dataclasses import dataclass
+from datetime import timedelta
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,6 +14,7 @@ from app.core.channels import ChannelRegistry
 from app.core.clock import utcnow
 from app.core.config import Settings
 from app.core.security import Hasher
+from app.db.outbox import enqueue
 from app.db.rls import set_rls_context, system_context
 from app.integrations.registry import build_channel_registry
 from app.integrations.storage import build_storage
@@ -24,7 +27,12 @@ from app.modules.notifications import service as notifications
 from app.modules.quotes import service as quotes
 from app.modules.quotes.service.messages import amount_text
 from app.modules.requests import service as requests
+from app.modules.reviews import service as reviews
+from app.modules.tickets import service as tickets
+from app.modules.tickets.service import pure as ticket_rules
 from app.workers.dispatcher import HandlerRegistry
+
+REVIEW_INVITE = "ticket.review_invite"
 
 
 @dataclass(frozen=True)
@@ -284,6 +292,127 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
     async def quote_expired(session: AsyncSession, payload: dict[str, object]) -> None:
         await shop_note(session, payload, "quote.expired")
 
+    # --- repair tickets (S6-03) ---------------------------------------------------------------
+
+    async def ticket_and_shop(session: AsyncSession, payload: dict[str, object]) -> tuple[Any, Any]:
+        ticket = await tickets.load_for_worker(session, UUID(str(payload["ticket_id"])))
+        if ticket is None:
+            return None, None
+        return ticket, await businesses.get_business(session, ticket.business_id)
+
+    async def tell_ticket(
+        session: AsyncSession,
+        ticket: Any,
+        shop: Any,
+        kind: str,
+        dedupe: str,
+    ) -> None:
+        await tell_customer(
+            session,
+            ticket.request_id,
+            kind,
+            {"ticket_id": str(ticket.id), "shop": shop.name, "status": ticket.status},
+            {"shop": shop.name},
+            dedupe,
+            even_if_approved=True,
+        )
+
+    async def ticket_opened(session: AsyncSession, payload: dict[str, object]) -> None:
+        ticket, shop = await ticket_and_shop(session, payload)
+        if ticket is None:
+            return
+        await shop_owners(
+            session,
+            ticket.business_id,
+            "ticket.opened",
+            {
+                "ticket_id": str(ticket.id),
+                "business_id": str(ticket.business_id),
+                "item": await item_of(session, ticket.request_id, shop.lang),
+            },
+            f"ticket-opened:{ticket.id}",
+        )
+
+    async def ticket_status_changed(session: AsyncSession, payload: dict[str, object]) -> None:
+        ticket, shop = await ticket_and_shop(session, payload)
+        status = str(payload.get("status"))
+        if ticket is None or status not in ticket_rules.MESSAGED_STATUSES:
+            return
+        await tell_ticket(session, ticket, shop, f"ticket.{status}", f"ticket-{status}:{ticket.id}")
+
+    async def ticket_cancelled(session: AsyncSession, payload: dict[str, object]) -> None:
+        ticket, shop = await ticket_and_shop(session, payload)
+        if ticket is None:
+            return
+        if ticket.cancel_reason == "customer_declined":  # the customer cancelled: tell the shop
+            await shop_owners(
+                session,
+                ticket.business_id,
+                "ticket.cancelled_by_customer",
+                {"ticket_id": str(ticket.id), "business_id": str(ticket.business_id)},
+                f"ticket-cancelled-customer:{ticket.id}",
+            )
+            return
+        await tell_ticket(
+            session, ticket, shop, "ticket.cancelled", f"ticket-cancelled:{ticket.id}"
+        )
+
+    async def ticket_handed_over(session: AsyncSession, payload: dict[str, object]) -> None:
+        ticket, shop = await ticket_and_shop(session, payload)
+        if ticket is None:
+            return
+        await tell_ticket(
+            session, ticket, shop, "ticket.confirm_collection", f"ticket-confirm:{ticket.id}"
+        )
+
+    async def ticket_collected(session: AsyncSession, payload: dict[str, object]) -> None:
+        ticket, _shop = await ticket_and_shop(session, payload)
+        if ticket is None:
+            return
+        await shop_owners(
+            session,
+            ticket.business_id,
+            "ticket.collected",
+            {
+                "ticket_id": str(ticket.id),
+                "business_id": str(ticket.business_id),
+                "basis": str(payload.get("basis")),
+            },
+            f"ticket-collected:{ticket.id}",
+        )
+        if payload.get("basis") == "customer":
+            # An invitation a day later, once the phone has proven itself.
+            await enqueue(
+                session,
+                REVIEW_INVITE,
+                {"ticket_id": str(ticket.id)},
+                available_at=utcnow() + timedelta(hours=24),
+            )
+
+    async def review_invite(session: AsyncSession, payload: dict[str, object]) -> None:
+        ticket, shop = await ticket_and_shop(session, payload)
+        if ticket is None or await reviews.for_ticket(session, ticket.id) is not None:
+            return
+        await tell_ticket(
+            session, ticket, shop, "ticket.review_invite", f"review-invite:{ticket.id}"
+        )
+
+    async def review_created(session: AsyncSession, payload: dict[str, object]) -> None:
+        review = await reviews.load_for_worker(session, UUID(str(payload["review_id"])))
+        if review is None:
+            return
+        await shop_owners(
+            session,
+            review.business_id,
+            "review.created",
+            {
+                "review_id": str(review.id),
+                "business_id": str(review.business_id),
+                "rating": review.rating,
+            },
+            f"review-created:{review.id}",
+        )
+
     async def request_cancelled(session: AsyncSession, payload: dict[str, object]) -> None:
         await quotes.withdraw_for_request(session, UUID(str(payload["request_id"])), now=utcnow())
 
@@ -319,5 +448,12 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
     registry.register(quotes.NOT_CHOSEN, quote_not_chosen)
     registry.register(quotes.EXPIRED, quote_expired)
     registry.register(requests.CANCELLED, request_cancelled)
+    registry.register(tickets.OPENED, ticket_opened)
+    registry.register(tickets.STATUS_CHANGED, ticket_status_changed)
+    registry.register(tickets.CANCELLED, ticket_cancelled)
+    registry.register(tickets.HANDED_OVER, ticket_handed_over)
+    registry.register(tickets.COLLECTED, ticket_collected)
+    registry.register(REVIEW_INVITE, review_invite)
+    registry.register(reviews.CREATED, review_created)
     registry.register(notifications.SEND_TOPIC, send_message, on_dead=send_failed)
     return registry

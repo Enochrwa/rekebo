@@ -116,6 +116,74 @@ TEMPLATES: dict[str, MessageTemplate] = {
             },
             topic="quote_updates",
         ),
+        MessageTemplate(
+            "ticket.received",
+            "rekebo_ticket_received",
+            ("shop", "link", "stop_link"),
+            {
+                "en": "{shop} has your phone and started. Follow the repair: {link} "
+                "Stop: {stop_link}",
+                "fr": "{shop} a votre téléphone et a commencé. Suivi : {link} Stop : {stop_link}",
+            },
+            topic="repair_updates",
+        ),
+        MessageTemplate(
+            "ticket.parts_ordered",
+            "rekebo_ticket_parts",
+            ("shop", "link", "stop_link"),
+            {
+                "en": "{shop} is waiting for a part for your phone. Details: {link} "
+                "Stop: {stop_link}",
+                "fr": "{shop} attend une pièce pour votre téléphone. Détails : {link} "
+                "Stop : {stop_link}",
+            },
+            topic="repair_updates",
+        ),
+        MessageTemplate(
+            "ticket.ready",
+            "rekebo_ticket_ready",
+            ("shop", "link", "stop_link"),
+            {
+                "en": "Your phone is ready at {shop}. Photos and details: {link} Stop: {stop_link}",
+                "fr": "Votre téléphone est prêt chez {shop}. Photos et détails : {link} "
+                "Stop : {stop_link}",
+            },
+            topic="repair_updates",
+        ),
+        MessageTemplate(
+            "ticket.cancelled",
+            "rekebo_ticket_cancelled",
+            ("shop", "link", "stop_link"),
+            {
+                "en": "{shop} cancelled the repair. See why: {link} Stop: {stop_link}",
+                "fr": "{shop} a annulé la réparation. Voir pourquoi : {link} Stop : {stop_link}",
+            },
+            topic="repair_updates",
+        ),
+        MessageTemplate(
+            "ticket.confirm_collection",
+            "rekebo_ticket_confirm",
+            ("shop", "link", "stop_link"),
+            {
+                "en": "{shop} says you got your phone back. Please confirm: {link} "
+                "Stop: {stop_link}",
+                "fr": "{shop} indique que vous avez récupéré votre téléphone. Confirmez : {link} "
+                "Stop : {stop_link}",
+            },
+            topic="repair_updates",
+        ),
+        MessageTemplate(
+            "ticket.review_invite",
+            "rekebo_review_invite",
+            ("shop", "link", "stop_link"),
+            {
+                "en": "How was your repair at {shop}? Your review helps others: {link} "
+                "Stop: {stop_link}",
+                "fr": "Comment était votre réparation chez {shop} ? Votre avis aide les autres : "
+                "{link} Stop : {stop_link}",
+            },
+            topic="repair_updates",
+        ),
     )
 }
 

@@ -29,6 +29,7 @@ from app.modules.quotes import repo
 from app.modules.quotes.models import Quote, QuoteLine, QuoteSnapshot
 from app.modules.quotes.service import pure
 from app.modules.requests import service as requests
+from app.modules.tickets import service as tickets
 
 SENT = "quote.sent"
 APPROVED = "quote.approved"
@@ -614,6 +615,24 @@ async def approve(
         await requests.mark_approved(
             session, request_id=quote.request_id, business_id=quote.business_id, now=now
         )
+    await tickets.open_for_approval(
+        session,
+        tickets.OpenData(
+            quote_id=quote.id,
+            snapshot_id=snapshot.id,
+            request_id=quote.request_id,
+            business_id=quote.business_id,
+            customer_ref=customer_ref,
+            category_id=facts.category_id,
+            currency=quote.currency,
+            total_amount=quote.total_amount,
+            warranty_days=quote.warranty_days,
+            turnaround_hours=quote.turnaround_hours,
+            lang=quote.lang,
+            walk_in=quote.walk_in,
+            approved_at=now,
+        ),
+    )
     await enqueue(session, APPROVED, {"quote_id": str(quote.id)})
     for other in others:
         await enqueue(session, NOT_CHOSEN, {"quote_id": str(other.id)})
@@ -738,3 +757,15 @@ __all__ = [
     "withdraw",
     "withdraw_for_request",
 ]
+
+
+async def shop_counts(
+    session: AsyncSession, business_id: UUID, *, since: datetime
+) -> dict[str, int]:
+    """Quotes this shop sent since `since`, by outcome (caller set the business context)."""
+    return await repo.shop_status_counts(session, business_id, since)
+
+
+async def shop_waiting(session: AsyncSession, business_id: UUID) -> int:
+    """Sent quotes still waiting for the customer to decide."""
+    return await repo.shop_sent_count(session, business_id)

@@ -15,6 +15,7 @@ export function navEntries(roles: readonly string[] | null, authed: boolean, cla
   const entries: { key: string; href: string; badge?: number }[] = [{ key: 'find', href: '/find' }, { key: 'request', href: '/request' }];
   if (!authed) return [...entries, { key: 'signIn', href: '/login' }];
   entries.push({ key: 'requests', href: '/me/requests' });
+  entries.push({ key: 'repairs', href: '/me/repairs' });
   entries.push({ key: 'shops', href: '/shop' });
   if (claimCount > 0) entries.push({ key: 'claims', href: '/me/claims', badge: claimCount });
   if (isAgent(roles)) entries.push({ key: 'agent', href: '/agent' });

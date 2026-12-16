@@ -13,6 +13,7 @@ const SECTIONS: { key: string; href: string; perm: Permission }[] = [
   { key: 'home', href: '/admin', perm: 'stats.read' },
   { key: 'queue', href: '/admin/queue', perm: 'verification.review' },
   { key: 'shops', href: '/admin/shops', perm: 'business.moderate' },
+  { key: 'reports', href: '/admin/reports', perm: 'business.moderate' },
   { key: 'audit', href: '/admin/audit', perm: 'audit.read' },
   { key: 'roles', href: '/admin/roles', perm: 'roles.manage' },
   { key: 'kits', href: '/admin/kits', perm: 'qr_kits.manage' },

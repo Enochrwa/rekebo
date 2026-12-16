@@ -257,3 +257,23 @@ async def status_counts(session: AsyncSession, since: datetime) -> dict[str, int
         select(Quote.status, func.count()).where(Quote.sent_at >= since).group_by(Quote.status)
     )
     return {r[0]: int(r[1]) for r in rows.all()}
+
+
+async def shop_status_counts(
+    session: AsyncSession, business_id: UUID, since: datetime
+) -> dict[str, int]:
+    rows = await session.execute(
+        select(Quote.status, func.count())
+        .where(Quote.business_id == business_id, Quote.sent_at >= since)
+        .group_by(Quote.status)
+    )
+    return {r[0]: int(r[1]) for r in rows.all()}
+
+
+async def shop_sent_count(session: AsyncSession, business_id: UUID) -> int:
+    rows = await session.execute(
+        select(func.count())
+        .select_from(Quote)
+        .where(Quote.business_id == business_id, Quote.status == "sent")
+    )
+    return int(rows.scalar_one())

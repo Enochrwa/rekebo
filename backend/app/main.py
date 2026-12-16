@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager, suppress
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import discovery, meta, notifications, quotes, requests
+from app.api.v1 import discovery, meta, notifications, quotes, requests, tickets
 from app.core.channels import ChannelRegistry
 from app.core.config import Settings, get_settings
 from app.core.errors import register_error_handlers
@@ -31,6 +31,7 @@ from app.modules.media.service import MediaContext
 from app.modules.notifications.service import NotificationContext
 from app.modules.quotes.service import QuotesContext
 from app.modules.requests.service import RequestsContext
+from app.modules.tickets.service import TicketsContext
 from app.workers.handlers import build_deps, build_registry
 from app.workers.runner import run as run_dispatcher
 
@@ -81,6 +82,7 @@ def create_app(
     app.state.business = BusinessContext(settings=settings, media=media_ctx)
     app.state.requests = RequestsContext(settings, hasher, media_ctx)
     app.state.quotes = QuotesContext(settings, app.state.requests)
+    app.state.tickets = TicketsContext(settings, media_ctx)
     app.state.notifications = NotificationContext(settings, hasher, app.state.identity.channels)
     app.add_middleware(
         CORSMiddleware,
@@ -116,6 +118,7 @@ def create_app(
     v1.include_router(admin_router)
     v1.include_router(requests.router)
     v1.include_router(quotes.router)
+    v1.include_router(tickets.router)
     v1.include_router(notifications.router)
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))

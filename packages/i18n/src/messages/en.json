@@ -442,7 +442,8 @@
     "admin": "Admin",
     "request": "Ask for a repair",
     "requests": "My requests",
-    "notices": "Alerts"
+    "notices": "Alerts",
+    "repairs": "My repairs"
   },
   "wizard": {
     "title": "Open your shop on Rekebo",
@@ -715,7 +716,11 @@
       "verification": "Verification",
       "requests": "Requests",
       "quotes": "Quotes",
-      "walkIn": "Walk-in"
+      "walkIn": "Walk-in",
+      "repairs": "Repairs",
+      "reviews": "Reviews",
+      "home": "Home",
+      "insights": "Insights"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -841,7 +846,8 @@
       "shops": "Shops",
       "audit": "Audit log",
       "roles": "Roles",
-      "kits": "QR kits"
+      "kits": "QR kits",
+      "reports": "Reports"
     },
     "stats": {
       "shops": "Shops",
@@ -967,6 +973,22 @@
       },
       "void": "Void",
       "voidConfirm": "Void kit {code}? It can no longer be used."
+    },
+    "reports": {
+      "title": "Reports",
+      "open": "{count} open",
+      "empty": "No open reports.",
+      "hide": "Hide the review",
+      "dismiss": "Dismiss",
+      "subject": {
+        "review": "Review",
+        "business": "Shop"
+      },
+      "status": {
+        "open": "Open",
+        "actioned": "Action taken",
+        "dismissed": "Dismissed"
+      }
     }
   },
   "agent": {
@@ -1172,6 +1194,42 @@
     "precondition": {
       "required": "Reload and try again.",
       "failed": "This changed since you opened it. Reload and try again."
+    },
+    "ticket": {
+      "not_found": "This repair is no longer available.",
+      "invalid_transition": "That step is not available from here.",
+      "cancel_reason_required": "Please say why you are cancelling.",
+      "cancel_reason_unexpected": "A reason is only for cancelling.",
+      "evidence_required": "Add at least one photo of the repaired phone first.",
+      "final": "This repair is finished and cannot change.",
+      "not_ready": "The shop has not marked it ready yet.",
+      "cancel_not_allowed": "The shop already has your phone. Talk to the shop.",
+      "card_not_available": "The card is available once the phone is ready.",
+      "invalid_stage": "Unknown stage.",
+      "invalid_photos": "Send each photo once.",
+      "photo_already_attached": "That photo is already attached.",
+      "too_many_photos_stage": "Too many photos for this stage.",
+      "too_many_photos": "Too many photos on this repair.",
+      "photo_not_found": "That photo was not found.",
+      "precondition": "This repair changed. Reload and try again."
+    },
+    "review": {
+      "not_collected": "Confirm that you have your phone back before reviewing.",
+      "window_closed": "The review window has closed.",
+      "no_evidence": "Reviews need at least one photo from the shop.",
+      "already_exists": "You already reviewed this repair.",
+      "not_found": "This review is not available.",
+      "hidden": "This review is hidden.",
+      "already_replied": "You already replied to this review.",
+      "invalid_reason": "Unknown reason."
+    },
+    "report": {
+      "invalid": "Unknown subject or reason.",
+      "already_sent": "You already reported this.",
+      "not_found": "Report not found.",
+      "already_handled": "This report was already handled.",
+      "not_a_review": "This report is about a shop, not a review.",
+      "invalid_action": "Unknown action."
     }
   },
   "requests": {
@@ -1302,7 +1360,17 @@
       "quote_not_chosen": "The customer chose another quote for {item}",
       "quote_declined": "A customer declined your quote for {item}",
       "quote_expired": "Your quote for {item} expired",
-      "quote_approved_for_customer": "You approved {shop}'s quote of {amount} RWF"
+      "quote_approved_for_customer": "You approved {shop}'s quote of {amount} RWF",
+      "ticket_received": "{shop} received your phone",
+      "ticket_parts_ordered": "{shop} is waiting for a part",
+      "ticket_ready": "Your phone is ready at {shop}",
+      "ticket_cancelled": "{shop} cancelled the repair",
+      "ticket_confirm_collection": "{shop} says you collected your phone: please confirm",
+      "ticket_review_invite": "How was your repair at {shop}?",
+      "ticket_opened": "New repair: {item}",
+      "ticket_cancelled_by_customer": "A customer cancelled a repair before drop-off",
+      "ticket_collected": "A customer collected their phone",
+      "review_created": "You have a new review"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -1315,7 +1383,8 @@
     "topics": {
       "new_requests": "New requests for my shop",
       "request_updates": "Updates on my requests",
-      "quote_updates": "Quotes and approvals"
+      "quote_updates": "Quotes and approvals",
+      "repair_updates": "Repair updates"
     },
     "save": "Save",
     "saved": "Saved",
@@ -1443,5 +1512,181 @@
       "done": "Create another",
       "limit": "You reached today's walk-in limit."
     }
+  },
+  "repairs": {
+    "title": "Repairs",
+    "mine": "My repairs",
+    "empty": "No repairs yet. They start when you approve a quote.",
+    "emptyShop": "Nothing in this list.",
+    "loading": "Loading…",
+    "filters": {
+      "active": "In progress",
+      "ready": "Ready",
+      "done": "Finished",
+      "all": "All"
+    },
+    "status": {
+      "quote_approved": "Quote approved",
+      "received": "Phone received",
+      "diagnosed": "Diagnosed",
+      "parts_ordered": "Waiting for a part",
+      "repaired": "Repaired",
+      "tested": "Tested",
+      "ready": "Ready for collection",
+      "collected": "Collected",
+      "cancelled": "Cancelled"
+    },
+    "stages": {
+      "received": "Received",
+      "diagnosed": "Diagnosis",
+      "parts": "Parts",
+      "repaired": "Repaired",
+      "tested": "Tested",
+      "handover": "Hand-over"
+    },
+    "move": {
+      "received": "Phone received",
+      "diagnosed": "Diagnosed",
+      "parts_ordered": "Waiting for a part",
+      "repaired": "Repaired",
+      "tested": "Tested",
+      "ready": "Ready for collection",
+      "cancelled": "Cancel repair"
+    },
+    "overdue": "Late",
+    "promised": "Promised for {date}",
+    "total": "Total",
+    "code": "Code",
+    "history": "History",
+    "actor": {
+      "shop": "Shop",
+      "customer": "Customer",
+      "system": "Rekebo",
+      "you": "You"
+    },
+    "handoverEvent": "Phone handed over",
+    "assignEvent": "Technician assigned",
+    "next": "Next step",
+    "note": "Note for the customer (optional)",
+    "cancelReasonTitle": "Why are you cancelling?",
+    "cancelReasons": {
+      "customer_declined": "Customer declined",
+      "cannot_repair": "Cannot be repaired",
+      "part_unavailable": "Part not available",
+      "no_show": "Customer did not come",
+      "other": "Other"
+    },
+    "cancelledBecause": "Reason: {reason}",
+    "evidence": {
+      "title": "Photos",
+      "none": "No photos yet.",
+      "add": "Add photos",
+      "stage": "Stage",
+      "caption": "Caption (optional)",
+      "uploading": "Uploading…",
+      "required": "Add at least one photo of the repaired phone before marking it ready.",
+      "remove": "Remove photo",
+      "hint": "Up to 8 photos at a time. Customers see these photos.",
+      "customerHint": "Photos from the shop"
+    },
+    "handover": {
+      "action": "Handed to the customer",
+      "help": "Tell us you gave the phone back. The customer confirms, or it closes by itself after 7 days.",
+      "waiting": "Waiting for the customer to confirm."
+    },
+    "collection": {
+      "confirm": "I have my phone back",
+      "help": "Tap once you hold your phone. Your warranty starts today.",
+      "done": "Collected {date}",
+      "auto": "Closed automatically. Your warranty still starts from this date.",
+      "cancel": "Cancel this repair",
+      "cancelHelp": "You can cancel until the shop receives your phone.",
+      "verify": "Verify your phone number to continue"
+    },
+    "warranty": {
+      "title": "Warranty",
+      "none": "No warranty offered",
+      "pending": "{days} days, starting when you collect the phone",
+      "active": "Active until {date}",
+      "expired": "Ended {date}"
+    },
+    "card": {
+      "title": "Job summary and warranty card",
+      "png": "Download image",
+      "pdf": "Download PDF",
+      "note": "This is a job summary, not a tax receipt.",
+      "failed": "Could not load the card. Try again."
+    },
+    "open": "Open repair"
+  },
+  "reviews": {
+    "title": "Reviews",
+    "write": "Rate this repair",
+    "rating": "Rating",
+    "stars": "{n} of 5",
+    "body": "Your review (optional)",
+    "send": "Send review",
+    "thanks": "Thank you. Your review is public, without your name.",
+    "mine": "Your review",
+    "blocker": {
+      "not_collected": "You can review once you confirm you have your phone back.",
+      "window_closed": "The review window has closed.",
+      "no_evidence": "Reviews need photos from the shop first."
+    },
+    "verified": "Verified repair",
+    "summary": "{avg} out of 5 · {count} reviews",
+    "none": "No reviews yet.",
+    "reply": "Reply",
+    "replyHelp": "Your reply is public and can be written once.",
+    "replyLabel": "Shop reply",
+    "hidden": "Hidden by a moderator",
+    "unanswered": "{count} to answer",
+    "report": "Report",
+    "reportReason": "Reason",
+    "reportReasons": {
+      "abuse": "Abusive",
+      "false_information": "False information",
+      "not_a_customer": "Not a real customer",
+      "personal_data": "Shows personal data",
+      "spam": "Spam",
+      "scam": "Scam",
+      "other": "Other"
+    },
+    "reportSent": "Thank you. A moderator will look at this.",
+    "reportSignIn": "Sign in to report."
+  },
+  "shopHome": {
+    "title": "Today",
+    "newRequests": "New requests",
+    "quotesWaiting": "Quotes waiting for an answer",
+    "activeRepairs": "Repairs in progress",
+    "ready": "Ready for collection",
+    "overdue": "Late",
+    "awaiting": "Waiting for customer to confirm",
+    "unanswered": "Reviews to answer",
+    "insights": {
+      "title": "Your last {days} days",
+      "days": "{days} days",
+      "quotesSent": "Quotes sent",
+      "approved": "Approved",
+      "approvalRate": "Approval rate",
+      "done": "Repairs finished",
+      "cancelled": "Repairs cancelled",
+      "median": "Median time to ready",
+      "hours": "{hours} h",
+      "onTime": "Ready on time",
+      "rating": "Average rating",
+      "revenue": "Collected total",
+      "top": "Most repaired",
+      "none": "Not enough data yet.",
+      "note": "Plain counts, nothing predicted."
+    }
+  },
+  "warrantyPage": {
+    "title": "Warranty check",
+    "by": "Repaired by {shop}",
+    "notFound": "We could not find this code.",
+    "pending": "Not collected yet",
+    "privacy": "This page never shows who the customer is."
   }
 }

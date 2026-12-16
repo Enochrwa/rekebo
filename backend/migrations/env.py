@@ -15,7 +15,9 @@ import app.modules.media.models
 import app.modules.notifications.models
 import app.modules.quotes.models
 import app.modules.requests.models
-import app.modules.search.models  # noqa: F401
+import app.modules.reviews.models
+import app.modules.search.models
+import app.modules.tickets.models  # noqa: F401
 from alembic import context
 from app.core.config import get_settings
 from app.db.base import Base
