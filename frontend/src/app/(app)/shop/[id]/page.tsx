@@ -10,6 +10,7 @@ import { SlugChange } from '@/features/shop/slug-change';
 import { Team } from '@/features/shop/team';
 import { siteUrl } from '@/lib/env';
 import { ClaimsBanner } from '@/features/claims/claims';
+import { ShopHome } from '@/features/dashboard/shop-home';
 
 export default function ShopPage() {
   const id = useParams<{ id: string }>()?.id ?? '';
@@ -22,6 +23,7 @@ export default function ShopPage() {
   return (
     <main className="space-y-8 p-6 pb-16">
       <ClaimsBanner />
+      {b.my_role ? <ShopHome businessId={id} manager={canManageCatalogue(b.my_role)} /> : null}
       {canManageCatalogue(b.my_role) ? (
         <section aria-labelledby="quick-h" className="grid grid-cols-2 gap-2">
           <h2 id="quick-h" className="sr-only">{t('dashboard.quick')}</h2>

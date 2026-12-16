@@ -550,6 +550,34 @@ async def my_ticket(
     return _tagged(await _detail(session, ctx, t, lang, audience="customer", customer_ref=ref))
 
 
+@router.get("/me/requests/{request_id}/ticket", response_model=TicketOut)
+async def my_request_ticket(
+    request_id: UUID,
+    session: DbSession,
+    ctx: Ctx,
+    quotes_ctx: QuotesCtx,
+    principal: OptionalPrincipal,
+    guest: GuestHeader = None,
+    lang: LangQ = "rw",
+) -> JSONResponse:
+    ref = await _who(session, quotes_ctx, principal, guest)
+    t = await service.customer_ticket_for_request(session, ref, request_id)
+    return _tagged(await _detail(session, ctx, t, lang, audience="customer", customer_ref=ref))
+
+
+@router.get("/public/requests/track/{token}/ticket", response_model=TicketOut)
+async def track_ticket(
+    token: str, session: DbSession, ctx: Ctx, quotes_ctx: QuotesCtx, lang: LangQ = "rw"
+) -> JSONResponse:
+    """Read-only view for whoever holds the tracking link; acting needs a verified phone."""
+    request = await requests.by_track_token(session, quotes_ctx.requests, token=token)
+    t = await service.customer_ticket_for_request(session, request.customer_ref, request.id)
+    out = await _detail(
+        session, ctx, t, lang, audience="customer", customer_ref=request.customer_ref
+    )
+    return _tagged(out)
+
+
 @router.post("/me/tickets/{ticket_id}/confirm-collection", response_model=TicketOut)
 async def confirm_collection(
     ticket_id: UUID,

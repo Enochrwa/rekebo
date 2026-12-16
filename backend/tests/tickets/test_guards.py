@@ -25,12 +25,23 @@ async def test_history_and_terms_are_frozen(make_env, app_engine) -> None:  # ty
     _, _, _, _, _, ticket = await approved_ticket(env)
     p = {"t": ticket["id"]}
     # even the platform's own system role cannot rewrite or delete the history
-    await _fails(app_engine, "UPDATE ticket_events SET note = 'x' WHERE ticket_id = :t", p, "permission denied")
-    await _fails(app_engine, "DELETE FROM ticket_events WHERE ticket_id = :t", p, "permission denied")
+    await _fails(
+        app_engine,
+        "UPDATE ticket_events SET note = 'x' WHERE ticket_id = :t",
+        p,
+        "permission denied",
+    )
+    await _fails(
+        app_engine, "DELETE FROM ticket_events WHERE ticket_id = :t", p, "permission denied"
+    )
     await _fails(app_engine, "TRUNCATE ticket_events", p, "permission denied")
     # the agreed price and warranty never change, whoever asks
-    await _fails(app_engine, "UPDATE tickets SET total_amount = 1 WHERE id = :t", p, "terms of a ticket")
-    await _fails(app_engine, "UPDATE tickets SET warranty_days = 365 WHERE id = :t", p, "terms of a ticket")
+    await _fails(
+        app_engine, "UPDATE tickets SET total_amount = 1 WHERE id = :t", p, "terms of a ticket"
+    )
+    await _fails(
+        app_engine, "UPDATE tickets SET warranty_days = 365 WHERE id = :t", p, "terms of a ticket"
+    )
     await _fails(app_engine, "DELETE FROM tickets WHERE id = :t", p, "permission denied")
     # collected without a basis is impossible
     await _fails(
@@ -52,7 +63,9 @@ async def test_reviews_cannot_be_edited_or_deleted(make_env, app_engine) -> None
                 {"t": ticket["id"]},
             )
     p = {"t": ticket["id"]}
-    await _fails(app_engine, "UPDATE reviews SET rating = 1 WHERE ticket_id = :t", p, "cannot be edited")
+    await _fails(
+        app_engine, "UPDATE reviews SET rating = 1 WHERE ticket_id = :t", p, "cannot be edited"
+    )
     await _fails(app_engine, "DELETE FROM reviews WHERE ticket_id = :t", p, "permission denied")
     # only one review per ticket
     await _fails(

@@ -12,7 +12,15 @@ def test_a_shop_can_never_complete_a_ticket() -> None:
 
 
 def test_forward_path_and_bench_return() -> None:
-    path = ["quote_approved", "received", "diagnosed", "parts_ordered", "repaired", "tested", "ready"]
+    path = [
+        "quote_approved",
+        "received",
+        "diagnosed",
+        "parts_ordered",
+        "repaired",
+        "tested",
+        "ready",
+    ]
     for a, b in zip(path, path[1:], strict=False):
         assert pure.can_shop_move(a, b)
     assert pure.can_shop_move("tested", "repaired")  # failed test goes back to the bench
@@ -22,7 +30,15 @@ def test_forward_path_and_bench_return() -> None:
 
 
 def test_cancel_is_possible_until_collection() -> None:
-    for status in ("quote_approved", "received", "diagnosed", "parts_ordered", "repaired", "tested", "ready"):
+    for status in (
+        "quote_approved",
+        "received",
+        "diagnosed",
+        "parts_ordered",
+        "repaired",
+        "tested",
+        "ready",
+    ):
         assert pure.can_shop_move(status, "cancelled")
 
 

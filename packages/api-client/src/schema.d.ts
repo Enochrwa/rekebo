@@ -123,6 +123,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/metrics/pilot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Pilot Metrics
+         * @description Pilot report numbers (S6-07): repairs, evidence coverage, time to ready, reviews.
+         */
+        get: operations["pilot_metrics_v1_admin_metrics_pilot_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/metrics/quotes": {
         parameters: {
             query?: never;
@@ -186,6 +206,74 @@ export interface paths {
         put?: never;
         /** Void an unassigned kit */
         post: operations["void_kit_v1_admin_qr_kits__code__void_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Report Queue */
+        get: operations["report_queue_v1_admin_reports_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/reports/{report_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resolve Report */
+        post: operations["resolve_report_v1_admin_reports__report_id__resolve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/reviews/{review_id}/hide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hide Review */
+        post: operations["hide_review_v1_admin_reviews__review_id__hide_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/reviews/{review_id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Review */
+        post: operations["restore_review_v1_admin_reviews__review_id__restore_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -575,6 +663,23 @@ export interface paths {
         patch: operations["patch_business_v1_businesses__business_id__patch"];
         trace?: never;
     };
+    "/v1/businesses/{business_id}/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Dashboard */
+        get: operations["dashboard_v1_businesses__business_id__dashboard_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/entitlements": {
         parameters: {
             query?: never;
@@ -602,6 +707,23 @@ export interface paths {
         get?: never;
         /** Replace opening hours (owner, manager) */
         put: operations["put_hours_v1_businesses__business_id__hours_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Insights */
+        get: operations["insights_v1_businesses__business_id__insights_get"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -973,6 +1095,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Reviews */
+        get: operations["shop_reviews_v1_businesses__business_id__reviews_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/reviews/{review_id}/reply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reply To Review */
+        post: operations["reply_to_review_v1_businesses__business_id__reviews__review_id__reply_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/slug": {
         parameters: {
             query?: never;
@@ -987,6 +1143,142 @@ export interface paths {
          * @description Allowed once, until the QR kit is requested or 7 days after creation. The old address keeps redirecting forever. Afterwards: 403 `business.slug_locked` (contact support).
          */
         post: operations["post_slug_v1_businesses__business_id__slug_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/tickets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Tickets */
+        get: operations["shop_tickets_v1_businesses__business_id__tickets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/tickets/{ticket_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Ticket */
+        get: operations["shop_ticket_v1_businesses__business_id__tickets__ticket_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/assign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Shop Assign */
+        post: operations["shop_assign_v1_businesses__business_id__tickets__ticket_id__assign_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Evidence */
+        post: operations["add_evidence_v1_businesses__business_id__tickets__ticket_id__evidence_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/evidence/{link_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Evidence */
+        delete: operations["remove_evidence_v1_businesses__business_id__tickets__ticket_id__evidence__link_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/handover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Shop Handover */
+        post: operations["shop_handover_v1_businesses__business_id__tickets__ticket_id__handover_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/transition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Shop Transition */
+        post: operations["shop_transition_v1_businesses__business_id__tickets__ticket_id__transition_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/warranty-card": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Card */
+        get: operations["shop_card_v1_businesses__business_id__tickets__ticket_id__warranty_card_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1487,6 +1779,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/requests/{request_id}/ticket": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Request Ticket */
+        get: operations["my_request_ticket_v1_me_requests__request_id__ticket_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/sessions": {
         parameters: {
             query?: never;
@@ -1517,6 +1826,91 @@ export interface paths {
         post?: never;
         /** Sign out one device */
         delete: operations["revoke_my_session_v1_me_sessions__session_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/tickets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Tickets */
+        get: operations["my_tickets_v1_me_tickets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/tickets/{ticket_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Ticket */
+        get: operations["my_ticket_v1_me_tickets__ticket_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/tickets/{ticket_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Ticket */
+        post: operations["cancel_ticket_v1_me_tickets__ticket_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/tickets/{ticket_id}/confirm-collection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Collection */
+        post: operations["confirm_collection_v1_me_tickets__ticket_id__confirm_collection_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/tickets/{ticket_id}/warranty-card": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Card */
+        get: operations["my_card_v1_me_tickets__ticket_id__warranty_card_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1684,6 +2078,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/businesses/{slug}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Reviews */
+        get: operations["public_reviews_v1_public_businesses__slug__reviews_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/items/{item_id}": {
         parameters: {
             query?: never;
@@ -1803,6 +2214,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/requests/track/{token}/ticket": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Track Ticket
+         * @description Read-only view for whoever holds the tracking link; acting needs a verified phone.
+         */
+        get: operations["track_ticket_v1_public_requests_track__token__ticket_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/search": {
         parameters: {
             query?: never;
@@ -1832,6 +2263,23 @@ export interface paths {
         };
         /** Shop name autocomplete */
         get: operations["suggest_v1_public_search_suggest_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/warranty/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Warranty */
+        get: operations["public_warranty_v1_public_warranty__code__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1877,6 +2325,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Report
+         * @description Signed-in people only: a report needs someone to answer to.
+         */
+        post: operations["create_report_v1_reports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/requests": {
         parameters: {
             query?: never;
@@ -1888,6 +2356,23 @@ export interface paths {
         put?: never;
         /** Ask nearby shops for help (signed in, or with a guest token) */
         post: operations["create_request_v1_requests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Review */
+        post: operations["create_review_v1_reviews_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1998,6 +2483,11 @@ export interface components {
             name: string;
             /** Parent Name */
             parent_name?: string | null;
+        };
+        /** AssignIn */
+        AssignIn: {
+            /** Technician User Id */
+            technician_user_id: string | null;
         };
         /** AssignKitIn */
         AssignKitIn: {
@@ -2213,6 +2703,18 @@ export interface components {
             /** Whatsapp Phone */
             whatsapp_phone?: string | null;
         };
+        /** CategoryCount */
+        CategoryCount: {
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Count */
+            count: number;
+            /** Name */
+            name: string;
+        };
         /** CategoryOut */
         CategoryOut: {
             /**
@@ -2427,6 +2929,27 @@ export interface components {
             /** Warranty Days */
             warranty_days: number;
         };
+        /** DashboardOut */
+        DashboardOut: {
+            /** Active Repairs */
+            active_repairs: number;
+            /** Awaiting Confirmation */
+            awaiting_confirmation: number;
+            /** By Status */
+            by_status: {
+                [key: string]: number;
+            };
+            /** New Requests */
+            new_requests: number;
+            /** Overdue */
+            overdue: number;
+            /** Quotes Waiting */
+            quotes_waiting: number;
+            /** Ready For Collection */
+            ready_for_collection: number;
+            /** Unanswered Reviews */
+            unanswered_reviews: number;
+        };
         /** DeadLetterOut */
         DeadLetterOut: {
             /** Attempts */
@@ -2492,6 +3015,38 @@ export interface components {
                 [key: string]: number;
             };
         };
+        /** EventOut */
+        EventOut: {
+            /**
+             * Actor Kind
+             * @enum {string}
+             */
+            actor_kind: "shop" | "customer" | "system";
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** From Status */
+            from_status: ("quote_approved" | "received" | "diagnosed" | "parts_ordered" | "repaired" | "tested" | "ready" | "collected" | "cancelled") | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "status" | "handover" | "assign";
+            /** Note */
+            note: string | null;
+            /**
+             * To Status
+             * @enum {string}
+             */
+            to_status: "quote_approved" | "received" | "diagnosed" | "parts_ordered" | "repaired" | "tested" | "ready" | "collected" | "cancelled";
+        };
         /** EvidenceFileOut */
         EvidenceFileOut: {
             /**
@@ -2508,10 +3063,29 @@ export interface components {
                 };
             };
         };
-        /** EvidenceIn */
-        EvidenceIn: {
-            /** Media Ids */
-            media_ids: string[];
+        /** EvidenceOut */
+        EvidenceOut: {
+            /** Caption */
+            caption: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "received" | "diagnosed" | "parts" | "repaired" | "tested" | "handover";
+            /** Variants */
+            variants: {
+                [key: string]: components["schemas"]["VariantOut"];
+            };
         };
         /** FaultDeviceOut */
         FaultDeviceOut: {
@@ -2600,6 +3174,14 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** HideIn */
+        HideIn: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "abuse" | "not_a_customer" | "personal_data" | "spam" | "false_information" | "other";
+        };
         /** HourIn */
         HourIn: {
             /**
@@ -2642,6 +3224,38 @@ export interface components {
             primary: boolean;
             /** Verified */
             verified: boolean;
+        };
+        /**
+         * InsightsOut
+         * @description Insights v0 (S6-06): plain counts over a window, nothing predicted.
+         */
+        InsightsOut: {
+            /** Approval Rate */
+            approval_rate: number | null;
+            /** Average Rating */
+            average_rating: number | null;
+            /** Currency */
+            currency: string;
+            /** Days */
+            days: number;
+            /** Median Hours To Ready */
+            median_hours_to_ready: number | null;
+            /** On Time Rate */
+            on_time_rate: number | null;
+            /** Quotes Approved */
+            quotes_approved: number;
+            /** Quotes Sent */
+            quotes_sent: number;
+            /** Repairs Cancelled */
+            repairs_cancelled: number;
+            /** Repairs Completed */
+            repairs_completed: number;
+            /** Revenue Collected */
+            revenue_collected: number;
+            /** Reviews */
+            reviews: number;
+            /** Top Categories */
+            top_categories: components["schemas"]["CategoryCount"][];
         };
         /** InvitationCreateIn */
         InvitationCreateIn: {
@@ -3445,6 +4059,30 @@ export interface components {
             /** Next Cursor */
             next_cursor?: string | null;
         };
+        /**
+         * PublicWarrantyOut
+         * @description What the QR code opens. Nothing about the customer.
+         */
+        PublicWarrantyOut: {
+            /** Covered Total */
+            covered_total: number;
+            /** Currency */
+            currency: string;
+            /** Item */
+            item: string;
+            /** Public Code */
+            public_code: string;
+            /** Shop Name */
+            shop_name: string;
+            /** Shop Slug */
+            shop_slug: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "quote_approved" | "received" | "diagnosed" | "parts_ordered" | "repaired" | "tested" | "ready" | "collected" | "cancelled";
+            warranty: components["schemas"]["WarrantyOut"];
+        };
         /** QaIn */
         QaIn: {
             /** Confirm */
@@ -3667,6 +4305,17 @@ export interface components {
             /** Warranty Days */
             warranty_days: number;
         };
+        /** RatingSummaryOut */
+        RatingSummaryOut: {
+            /** Average */
+            average: number | null;
+            /** Count */
+            count: number;
+            /** Histogram */
+            histogram: {
+                [key: string]: number;
+            };
+        };
         /**
          * RefreshIn
          * @description Mobile sends the token in the body; web relies on the httpOnly cookie (+ CSRF header).
@@ -3674,6 +4323,84 @@ export interface components {
         RefreshIn: {
             /** Refresh Token */
             refresh_token?: string | null;
+        };
+        /** ReplyIn */
+        ReplyIn: {
+            /** Text */
+            text: string;
+        };
+        /** ReportIn */
+        ReportIn: {
+            /** Note */
+            note?: string | null;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "abuse" | "false_information" | "not_a_customer" | "personal_data" | "spam" | "scam" | "other";
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /**
+             * Subject Type
+             * @enum {string}
+             */
+            subject_type: "review" | "business";
+        };
+        /** ReportOut */
+        ReportOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Handled At */
+            handled_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Note */
+            note: string | null;
+            /** Outcome */
+            outcome: string | null;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "abuse" | "false_information" | "not_a_customer" | "personal_data" | "spam" | "scam" | "other";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "actioned" | "dismissed";
+            /**
+             * Subject Business Id
+             * Format: uuid
+             */
+            subject_business_id: string;
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /**
+             * Subject Type
+             * @enum {string}
+             */
+            subject_type: "review" | "business";
+        };
+        /** ReportPage */
+        ReportPage: {
+            /** Items */
+            items: components["schemas"]["ReportOut"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+            /** Open Count */
+            open_count: number;
         };
         /** RequestCreateIn */
         RequestCreateIn: {
@@ -3847,6 +4574,16 @@ export interface components {
             /** Urgency */
             urgency: string;
         };
+        /** ResolveIn */
+        ResolveIn: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "dismiss" | "hide_review";
+            /** Hide Reason */
+            hide_reason?: ("abuse" | "not_a_customer" | "personal_data" | "spam" | "false_information" | "other") | null;
+        };
         /** RespondIn */
         RespondIn: {
             /**
@@ -3856,6 +4593,92 @@ export interface components {
             action: "interested" | "declined";
             /** Reason */
             reason?: ("busy" | "no_parts" | "not_my_service" | "too_far" | "other") | null;
+        };
+        /** ReviewIn */
+        ReviewIn: {
+            /** Body */
+            body?: string | null;
+            /**
+             * Lang
+             * @default rw
+             * @enum {string}
+             */
+            lang: "rw" | "en" | "fr";
+            /** Rating */
+            rating: number;
+            /**
+             * Ticket Id
+             * Format: uuid
+             */
+            ticket_id: string;
+        };
+        /** ReviewMini */
+        ReviewMini: {
+            /** Body */
+            body: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Rating */
+            rating: number;
+            /** Reply Text */
+            reply_text: string | null;
+        };
+        /**
+         * ReviewOut
+         * @description A review as the public sees it: never the customer's identity.
+         */
+        ReviewOut: {
+            /** Body */
+            body: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Hidden Reason */
+            hidden_reason?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lang */
+            lang: string;
+            /** Rating */
+            rating: number;
+            /** Replied At */
+            replied_at: string | null;
+            /** Reply Text */
+            reply_text: string | null;
+            /**
+             * Status
+             * @default published
+             * @enum {string}
+             */
+            status: "published" | "hidden";
+            /** Ticket Id */
+            ticket_id?: string | null;
+            /**
+             * Verified
+             * @default true
+             */
+            verified: boolean;
+        };
+        /** ReviewPage */
+        ReviewPage: {
+            /** Items */
+            items: components["schemas"]["ReviewOut"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+            summary: components["schemas"]["RatingSummaryOut"];
         };
         /** RevokedOut */
         RevokedOut: {
@@ -4057,6 +4880,18 @@ export interface components {
             /** Next Cursor */
             next_cursor?: string | null;
         };
+        /** ShopRef */
+        ShopRef: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+        };
         /** ShopRequestOut */
         ShopRequestOut: {
             /** Category Name */
@@ -4243,6 +5078,150 @@ export interface components {
              */
             type: "service" | "product" | "part" | "device";
         };
+        /** TicketOut */
+        TicketOut: {
+            /**
+             * Approved At
+             * Format: date-time
+             */
+            approved_at: string;
+            /**
+             * Can Cancel
+             * @default false
+             */
+            can_cancel: boolean;
+            /**
+             * Can Confirm Collection
+             * @default false
+             */
+            can_confirm_collection: boolean;
+            /**
+             * Can Review
+             * @default false
+             */
+            can_review: boolean;
+            /** Cancel Reason */
+            cancel_reason: ("customer_declined" | "cannot_repair" | "part_unavailable" | "no_show" | "other") | null;
+            /** Cancelled At */
+            cancelled_at: string | null;
+            /** Collected At */
+            collected_at: string | null;
+            /** Collection Basis */
+            collection_basis: ("customer" | "auto") | null;
+            /** Currency */
+            currency: string;
+            /** Etag */
+            etag: string;
+            /** Events */
+            events: components["schemas"]["EventOut"][];
+            /** Evidence */
+            evidence: components["schemas"]["EvidenceOut"][];
+            /** Evidence Count */
+            evidence_count: number;
+            /** Handed Over At */
+            handed_over_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Item */
+            item: string;
+            /**
+             * Next Steps
+             * @description What the SHOP may move it to (empty for customers)
+             */
+            next_steps?: ("quote_approved" | "received" | "diagnosed" | "parts_ordered" | "repaired" | "tested" | "ready" | "collected" | "cancelled")[];
+            /** Overdue */
+            overdue: boolean;
+            /**
+             * Promised Ready At
+             * Format: date-time
+             */
+            promised_ready_at: string;
+            /** Public Code */
+            public_code: string;
+            /** Ready At */
+            ready_at: string | null;
+            /** Received At */
+            received_at: string | null;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            review?: components["schemas"]["ReviewMini"] | null;
+            /** Review Blocker */
+            review_blocker?: string | null;
+            shop: components["schemas"]["ShopRef"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "quote_approved" | "received" | "diagnosed" | "parts_ordered" | "repaired" | "tested" | "ready" | "collected" | "cancelled";
+            /** Technician User Id */
+            technician_user_id?: string | null;
+            /** Total Amount */
+            total_amount: number;
+            /** Walk In */
+            walk_in: boolean;
+            warranty: components["schemas"]["WarrantyOut"];
+        };
+        /** TicketPage */
+        TicketPage: {
+            /** Items */
+            items: components["schemas"]["TicketSummaryOut"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+        };
+        /** TicketSummaryOut */
+        TicketSummaryOut: {
+            /**
+             * Approved At
+             * Format: date-time
+             */
+            approved_at: string;
+            /** Collected At */
+            collected_at: string | null;
+            /** Currency */
+            currency: string;
+            /** Etag */
+            etag: string;
+            /** Evidence Count */
+            evidence_count: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Item */
+            item: string;
+            /** Overdue */
+            overdue: boolean;
+            /**
+             * Promised Ready At
+             * Format: date-time
+             */
+            promised_ready_at: string;
+            /** Public Code */
+            public_code: string;
+            /** Ready At */
+            ready_at: string | null;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            shop: components["schemas"]["ShopRef"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "quote_approved" | "received" | "diagnosed" | "parts_ordered" | "repaired" | "tested" | "ready" | "collected" | "cancelled";
+            /** Total Amount */
+            total_amount: number;
+            warranty: components["schemas"]["WarrantyOut"];
+        };
         /** TierChangeIn */
         TierChangeIn: {
             /** Reason */
@@ -4252,6 +5231,18 @@ export interface components {
              * @enum {string}
              */
             tier: "none" | "basic" | "verified" | "trusted";
+        };
+        /** TransitionIn */
+        TransitionIn: {
+            /** Cancel Reason */
+            cancel_reason?: ("customer_declined" | "cannot_repair" | "part_unavailable" | "no_show" | "other") | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * To
+             * @enum {string}
+             */
+            to: "quote_approved" | "received" | "diagnosed" | "parts_ordered" | "repaired" | "tested" | "ready" | "collected" | "cancelled";
         };
         /** UploadTarget */
         UploadTarget: {
@@ -4421,6 +5412,37 @@ export interface components {
              * @description Show as a QR code: the customer opens it on their own phone to approve
              */
             track_url: string | null;
+        };
+        /** WarrantyOut */
+        WarrantyOut: {
+            /** Days */
+            days: number;
+            /** Ends At */
+            ends_at: string | null;
+            /** Starts At */
+            starts_at: string | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "none" | "pending" | "active" | "expired";
+        };
+        /** EvidenceIn */
+        app__modules__businesses__schemas__verification__EvidenceIn: {
+            /** Media Ids */
+            media_ids: string[];
+        };
+        /** EvidenceIn */
+        app__modules__tickets__schemas__EvidenceIn: {
+            /** Caption */
+            caption?: string | null;
+            /** Media Ids */
+            media_ids: string[];
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "received" | "diagnosed" | "parts" | "repaired" | "tested" | "handover";
         };
     };
     responses: never;
@@ -4659,6 +5681,39 @@ export interface operations {
             };
         };
     };
+    pilot_metrics_v1_admin_metrics_pilot_get: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     quote_metrics_v1_admin_metrics_quotes_get: {
         parameters: {
             query?: {
@@ -4805,6 +5860,140 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["KitOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    report_queue_v1_admin_reports_get: {
+        parameters: {
+            query?: {
+                status?: string | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resolve_report_v1_admin_reports__report_id__resolve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    hide_review_v1_admin_reviews__review_id__hide_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                review_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HideIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_review_v1_admin_reviews__review_id__restore_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                review_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewOut"];
                 };
             };
             /** @description Validation Error */
@@ -5631,6 +6820,37 @@ export interface operations {
             };
         };
     };
+    dashboard_v1_businesses__business_id__dashboard_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_entitlements_v1_businesses__business_id__entitlements_get: {
         parameters: {
             query?: never;
@@ -5683,6 +6903,40 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    insights_v1_businesses__business_id__insights_get: {
+        parameters: {
+            query?: {
+                days?: number;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InsightsOut"];
+                };
             };
             /** @description Validation Error */
             422: {
@@ -6679,6 +7933,76 @@ export interface operations {
             };
         };
     };
+    shop_reviews_v1_businesses__business_id__reviews_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reply_to_review_v1_businesses__business_id__reviews__review_id__reply_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                review_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     post_slug_v1_businesses__business_id__slug_post: {
         parameters: {
             query?: {
@@ -6704,6 +8028,296 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BusinessOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_tickets_v1_businesses__business_id__tickets_get: {
+        parameters: {
+            query?: {
+                filter?: string;
+                cursor?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_ticket_v1_businesses__business_id__tickets__ticket_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                ticket_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_assign_v1_businesses__business_id__tickets__ticket_id__assign_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: {
+                "If-Match"?: string | null;
+            };
+            path: {
+                ticket_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_evidence_v1_businesses__business_id__tickets__ticket_id__evidence_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                ticket_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__modules__tickets__schemas__EvidenceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_evidence_v1_businesses__business_id__tickets__ticket_id__evidence__link_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_id: string;
+                link_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_handover_v1_businesses__business_id__tickets__ticket_id__handover_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: {
+                "If-Match"?: string | null;
+            };
+            path: {
+                ticket_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_transition_v1_businesses__business_id__tickets__ticket_id__transition_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: {
+                "If-Match"?: string | null;
+            };
+            path: {
+                ticket_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransitionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_card_v1_businesses__business_id__tickets__ticket_id__warranty_card_get: {
+        parameters: {
+            query?: {
+                format?: string;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                ticket_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */
@@ -6825,7 +8439,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["EvidenceIn"];
+                "application/json": components["schemas"]["app__modules__businesses__schemas__verification__EvidenceIn"];
             };
         };
         responses: {
@@ -7648,6 +9262,41 @@ export interface operations {
             };
         };
     };
+    my_request_ticket_v1_me_requests__request_id__ticket_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: {
+                "X-Guest-Token"?: string | null;
+            };
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_my_sessions_v1_me_sessions_get: {
         parameters: {
             query?: never;
@@ -7705,6 +9354,182 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_tickets_v1_me_tickets_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: {
+                "X-Guest-Token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_ticket_v1_me_tickets__ticket_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: {
+                "X-Guest-Token"?: string | null;
+            };
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_ticket_v1_me_tickets__ticket_id__cancel_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: {
+                "X-Guest-Token"?: string | null;
+            };
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_collection_v1_me_tickets__ticket_id__confirm_collection_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: {
+                "X-Guest-Token"?: string | null;
+            };
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_card_v1_me_tickets__ticket_id__warranty_card_get: {
+        parameters: {
+            query?: {
+                format?: string;
+                lang?: string;
+            };
+            header?: {
+                "X-Guest-Token"?: string | null;
+            };
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
             };
             /** @description Validation Error */
             422: {
@@ -7963,6 +9788,40 @@ export interface operations {
             };
         };
     };
+    public_reviews_v1_public_businesses__slug__reviews_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     public_item_v1_public_items__item_id__get: {
         parameters: {
             query?: {
@@ -8188,6 +10047,39 @@ export interface operations {
             };
         };
     };
+    track_ticket_v1_public_requests_track__token__ticket_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     search_public_v1_public_search_get: {
         parameters: {
             query?: {
@@ -8248,6 +10140,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SuggestionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    public_warranty_v1_public_warranty__code__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicWarrantyOut"];
                 };
             };
             /** @description Validation Error */
@@ -8335,6 +10260,39 @@ export interface operations {
             };
         };
     };
+    create_report_v1_reports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     create_request_v1_requests_post: {
         parameters: {
             query?: {
@@ -8360,6 +10318,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_review_v1_reviews_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Guest-Token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewOut"];
                 };
             };
             /** @description Validation Error */

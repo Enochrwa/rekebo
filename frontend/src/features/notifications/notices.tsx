@@ -17,6 +17,11 @@ type Channel = NonNullable<Prefs['channel_order']>[number];
 
 export const noticeHref = (n: Pick<Notice, 'kind' | 'params'>): string =>
   quoteNoticeHref(n.kind, n.params) ??
+  (n.kind === 'review.created'
+    ? `/shop/${String(n.params['business_id'])}/reviews`
+    : ['ticket.opened', 'ticket.collected', 'ticket.cancelled_by_customer'].includes(n.kind)
+      ? `/shop/${String(n.params['business_id'])}/repairs/${String(n.params['ticket_id'])}`
+      : null) ??
   (n.kind === 'request.new'
     ? `/shop/${String(n.params['business_id'])}/requests/${String(n.params['request_id'])}`
     : `/me/requests/${String(n.params['request_id'])}`);

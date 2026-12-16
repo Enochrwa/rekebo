@@ -442,7 +442,8 @@
     "admin": "Administration",
     "request": "Demander",
     "requests": "Mes demandes",
-    "notices": "Alertes"
+    "notices": "Alertes",
+    "repairs": "Mes réparations"
   },
   "wizard": {
     "title": "Ouvrez votre boutique sur Rekebo",
@@ -715,7 +716,11 @@
       "verification": "Vérification",
       "requests": "Demandes",
       "quotes": "Devis",
-      "walkIn": "Au comptoir"
+      "walkIn": "Au comptoir",
+      "repairs": "Réparations",
+      "reviews": "Avis",
+      "home": "Accueil",
+      "insights": "Statistiques"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -841,7 +846,8 @@
       "shops": "Boutiques",
       "audit": "Journal d'audit",
       "roles": "Rôles",
-      "kits": "Kits QR"
+      "kits": "Kits QR",
+      "reports": "Signalements"
     },
     "stats": {
       "shops": "Boutiques",
@@ -967,6 +973,22 @@
       },
       "void": "Annuler",
       "voidConfirm": "Annuler le kit {code} ? Il ne pourra plus être utilisé."
+    },
+    "reports": {
+      "title": "Signalements",
+      "open": "{count} ouverts",
+      "empty": "Aucun signalement ouvert.",
+      "hide": "Masquer l’avis",
+      "dismiss": "Classer sans suite",
+      "subject": {
+        "review": "Avis",
+        "business": "Boutique"
+      },
+      "status": {
+        "open": "Ouvert",
+        "actioned": "Traité",
+        "dismissed": "Classé"
+      }
     }
   },
   "agent": {
@@ -1172,6 +1194,42 @@
     "precondition": {
       "required": "Rechargez et réessayez.",
       "failed": "Ceci a changé depuis son ouverture. Rechargez et réessayez."
+    },
+    "ticket": {
+      "not_found": "Cette réparation n’est plus disponible.",
+      "invalid_transition": "Cette étape n’est pas disponible.",
+      "cancel_reason_required": "Indiquez le motif de l’annulation.",
+      "cancel_reason_unexpected": "Un motif ne sert que pour annuler.",
+      "evidence_required": "Ajoutez d’abord au moins une photo du téléphone réparé.",
+      "final": "Cette réparation est terminée et ne peut plus changer.",
+      "not_ready": "La boutique ne l’a pas encore marqué prêt.",
+      "cancel_not_allowed": "La boutique a déjà votre téléphone. Parlez-en avec elle.",
+      "card_not_available": "La carte est disponible quand le téléphone est prêt.",
+      "invalid_stage": "Étape inconnue.",
+      "invalid_photos": "Envoyez chaque photo une seule fois.",
+      "photo_already_attached": "Cette photo est déjà jointe.",
+      "too_many_photos_stage": "Trop de photos pour cette étape.",
+      "too_many_photos": "Trop de photos pour cette réparation.",
+      "photo_not_found": "Photo introuvable.",
+      "precondition": "Cette réparation a changé. Rechargez et réessayez."
+    },
+    "review": {
+      "not_collected": "Confirmez d’abord la récupération avant de donner un avis.",
+      "window_closed": "La période pour donner un avis est terminée.",
+      "no_evidence": "Les avis nécessitent au moins une photo de la boutique.",
+      "already_exists": "Vous avez déjà donné votre avis.",
+      "not_found": "Cet avis n’est pas disponible.",
+      "hidden": "Cet avis est masqué.",
+      "already_replied": "Vous avez déjà répondu à cet avis.",
+      "invalid_reason": "Motif inconnu."
+    },
+    "report": {
+      "invalid": "Sujet ou motif inconnu.",
+      "already_sent": "Vous avez déjà signalé ceci.",
+      "not_found": "Signalement introuvable.",
+      "already_handled": "Ce signalement a déjà été traité.",
+      "not_a_review": "Ce signalement concerne une boutique, pas un avis.",
+      "invalid_action": "Action inconnue."
     }
   },
   "requests": {
@@ -1302,7 +1360,17 @@
       "quote_not_chosen": "Le client a choisi un autre devis pour {item}",
       "quote_declined": "Un client a refusé votre devis pour {item}",
       "quote_expired": "Votre devis pour {item} a expiré",
-      "quote_approved_for_customer": "Vous avez approuvé le devis de {shop} : {amount} RWF"
+      "quote_approved_for_customer": "Vous avez approuvé le devis de {shop} : {amount} RWF",
+      "ticket_received": "{shop} a reçu votre téléphone",
+      "ticket_parts_ordered": "{shop} attend une pièce",
+      "ticket_ready": "Votre téléphone est prêt chez {shop}",
+      "ticket_cancelled": "{shop} a annulé la réparation",
+      "ticket_confirm_collection": "{shop} indique que vous avez récupéré votre téléphone : confirmez",
+      "ticket_review_invite": "Comment était votre réparation chez {shop} ?",
+      "ticket_opened": "Nouvelle réparation : {item}",
+      "ticket_cancelled_by_customer": "Un client a annulé une réparation avant le dépôt",
+      "ticket_collected": "Un client a récupéré son téléphone",
+      "review_created": "Vous avez un nouvel avis"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -1315,7 +1383,8 @@
     "topics": {
       "new_requests": "Nouvelles demandes pour mon atelier",
       "request_updates": "Nouvelles de mes demandes",
-      "quote_updates": "Devis et approbations"
+      "quote_updates": "Devis et approbations",
+      "repair_updates": "Suivi des réparations"
     },
     "save": "Enregistrer",
     "saved": "Enregistré",
@@ -1443,5 +1512,181 @@
       "done": "En créer un autre",
       "limit": "Vous avez atteint la limite de clients au comptoir du jour."
     }
+  },
+  "repairs": {
+    "title": "Réparations",
+    "mine": "Mes réparations",
+    "empty": "Aucune réparation. Elles commencent quand vous approuvez un devis.",
+    "emptyShop": "Rien dans cette liste.",
+    "loading": "Chargement…",
+    "filters": {
+      "active": "En cours",
+      "ready": "Prêtes",
+      "done": "Terminées",
+      "all": "Toutes"
+    },
+    "status": {
+      "quote_approved": "Devis approuvé",
+      "received": "Téléphone reçu",
+      "diagnosed": "Diagnostiqué",
+      "parts_ordered": "En attente d’une pièce",
+      "repaired": "Réparé",
+      "tested": "Testé",
+      "ready": "Prêt à récupérer",
+      "collected": "Récupéré",
+      "cancelled": "Annulé"
+    },
+    "stages": {
+      "received": "Réception",
+      "diagnosed": "Diagnostic",
+      "parts": "Pièces",
+      "repaired": "Réparé",
+      "tested": "Testé",
+      "handover": "Remise"
+    },
+    "move": {
+      "received": "Téléphone reçu",
+      "diagnosed": "Diagnostiqué",
+      "parts_ordered": "En attente d’une pièce",
+      "repaired": "Réparé",
+      "tested": "Testé",
+      "ready": "Prêt à récupérer",
+      "cancelled": "Annuler la réparation"
+    },
+    "overdue": "En retard",
+    "promised": "Promis pour le {date}",
+    "total": "Total",
+    "code": "Code",
+    "history": "Historique",
+    "actor": {
+      "shop": "Boutique",
+      "customer": "Client",
+      "system": "Rekebo",
+      "you": "Vous"
+    },
+    "handoverEvent": "Téléphone remis",
+    "assignEvent": "Technicien assigné",
+    "next": "Étape suivante",
+    "note": "Note pour le client (facultatif)",
+    "cancelReasonTitle": "Pourquoi annulez-vous ?",
+    "cancelReasons": {
+      "customer_declined": "Le client a refusé",
+      "cannot_repair": "Irréparable",
+      "part_unavailable": "Pièce indisponible",
+      "no_show": "Le client ne s’est pas présenté",
+      "other": "Autre"
+    },
+    "cancelledBecause": "Motif : {reason}",
+    "evidence": {
+      "title": "Photos",
+      "none": "Pas encore de photos.",
+      "add": "Ajouter des photos",
+      "stage": "Étape",
+      "caption": "Légende (facultatif)",
+      "uploading": "Envoi…",
+      "required": "Ajoutez au moins une photo du téléphone réparé avant de le marquer prêt.",
+      "remove": "Retirer la photo",
+      "hint": "Jusqu’à 8 photos à la fois. Les clients voient ces photos.",
+      "customerHint": "Photos de la boutique"
+    },
+    "handover": {
+      "action": "Remis au client",
+      "help": "Dites-nous que vous avez rendu le téléphone. Le client confirme, sinon la réparation se clôt seule après 7 jours.",
+      "waiting": "En attente de la confirmation du client."
+    },
+    "collection": {
+      "confirm": "J’ai récupéré mon téléphone",
+      "help": "Touchez quand vous avez votre téléphone. Votre garantie commence aujourd’hui.",
+      "done": "Récupéré le {date}",
+      "auto": "Clôturé automatiquement. Votre garantie commence à cette date.",
+      "cancel": "Annuler cette réparation",
+      "cancelHelp": "Vous pouvez annuler tant que la boutique n’a pas reçu votre téléphone.",
+      "verify": "Vérifiez votre numéro pour continuer"
+    },
+    "warranty": {
+      "title": "Garantie",
+      "none": "Aucune garantie",
+      "pending": "{days} jours, à partir de la récupération",
+      "active": "Active jusqu’au {date}",
+      "expired": "Terminée le {date}"
+    },
+    "card": {
+      "title": "Récapitulatif et carte de garantie",
+      "png": "Télécharger l’image",
+      "pdf": "Télécharger le PDF",
+      "note": "Ceci est un récapitulatif, pas un reçu fiscal.",
+      "failed": "Impossible de charger la carte. Réessayez."
+    },
+    "open": "Voir la réparation"
+  },
+  "reviews": {
+    "title": "Avis",
+    "write": "Évaluez cette réparation",
+    "rating": "Note",
+    "stars": "{n} sur 5",
+    "body": "Votre avis (facultatif)",
+    "send": "Envoyer l’avis",
+    "thanks": "Merci. Votre avis est public, sans votre nom.",
+    "mine": "Votre avis",
+    "blocker": {
+      "not_collected": "Vous pourrez donner votre avis après avoir confirmé la récupération.",
+      "window_closed": "La période pour donner un avis est terminée.",
+      "no_evidence": "Les avis nécessitent d’abord des photos de la boutique."
+    },
+    "verified": "Réparation vérifiée",
+    "summary": "{avg} sur 5 · {count} avis",
+    "none": "Pas encore d’avis.",
+    "reply": "Répondre",
+    "replyHelp": "Votre réponse est publique et ne peut être écrite qu’une fois.",
+    "replyLabel": "Réponse de la boutique",
+    "hidden": "Masqué par un modérateur",
+    "unanswered": "{count} à traiter",
+    "report": "Signaler",
+    "reportReason": "Motif",
+    "reportReasons": {
+      "abuse": "Abusif",
+      "false_information": "Informations fausses",
+      "not_a_customer": "Pas un vrai client",
+      "personal_data": "Contient des données personnelles",
+      "spam": "Spam",
+      "scam": "Arnaque",
+      "other": "Autre"
+    },
+    "reportSent": "Merci. Un modérateur va examiner ce signalement.",
+    "reportSignIn": "Connectez-vous pour signaler."
+  },
+  "shopHome": {
+    "title": "Aujourd’hui",
+    "newRequests": "Nouvelles demandes",
+    "quotesWaiting": "Devis en attente de réponse",
+    "activeRepairs": "Réparations en cours",
+    "ready": "Prêtes à récupérer",
+    "overdue": "En retard",
+    "awaiting": "En attente de confirmation du client",
+    "unanswered": "Avis à traiter",
+    "insights": {
+      "title": "Vos {days} derniers jours",
+      "days": "{days} jours",
+      "quotesSent": "Devis envoyés",
+      "approved": "Approuvés",
+      "approvalRate": "Taux d’approbation",
+      "done": "Réparations terminées",
+      "cancelled": "Réparations annulées",
+      "median": "Délai médian avant « prêt »",
+      "hours": "{hours} h",
+      "onTime": "Prêtes à temps",
+      "rating": "Note moyenne",
+      "revenue": "Total encaissé",
+      "top": "Les plus réparés",
+      "none": "Pas encore assez de données.",
+      "note": "Des chiffres simples, aucune prévision."
+    }
+  },
+  "warrantyPage": {
+    "title": "Vérification de garantie",
+    "by": "Réparé par {shop}",
+    "notFound": "Code introuvable.",
+    "pending": "Pas encore récupéré",
+    "privacy": "Cette page n’indique jamais qui est le client."
   }
 }

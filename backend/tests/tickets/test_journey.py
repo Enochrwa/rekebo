@@ -135,9 +135,7 @@ async def test_full_repair_with_evidence_collection_and_review(make_env, admin_e
     # the warranty card: PNG and PDF, and the public page the QR opens (no personal data)
     png = await env.client.get(f"/v1/me/tickets/{tid}/warranty-card", headers=guest_h)
     assert png.status_code == 200 and png.content[:8] == b"\x89PNG\r\n\x1a\n"
-    pdf = await env.client.get(
-        f"/v1/me/tickets/{tid}/warranty-card?format=pdf", headers=guest_h
-    )
+    pdf = await env.client.get(f"/v1/me/tickets/{tid}/warranty-card?format=pdf", headers=guest_h)
     assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
     pub = await env.client.get(f"/v1/public/warranty/{ticket['public_code'].lower()}")
     assert pub.status_code == 200
@@ -151,7 +149,9 @@ async def test_full_repair_with_evidence_collection_and_review(make_env, admin_e
         headers=guest_h,
     )
     assert made.status_code == 201, made.text
-    dup = await env.client.post("/v1/reviews", json={"ticket_id": tid, "rating": 1}, headers=guest_h)
+    dup = await env.client.post(
+        "/v1/reviews", json={"ticket_id": tid, "rating": 1}, headers=guest_h
+    )
     assert dup.status_code == 409
     review_id = made.json()["id"]
     reply = await env.client.post(
@@ -226,7 +226,9 @@ async def test_auto_close_never_opens_the_review_gate(make_env) -> None:  # type
         headers={**auth(tokens), "If-Match": etag},
     )
     await sweeps.sweep(get_sessionmaker())  # too early: nothing closes
-    assert (await env.client.get(f"/v1/me/tickets/{tid}", headers=guest_h)).json()["status"] == "ready"
+    assert (await env.client.get(f"/v1/me/tickets/{tid}", headers=guest_h)).json()[
+        "status"
+    ] == "ready"
     clock.advance(timedelta(days=8))
     await sweeps.sweep(get_sessionmaker())
     closed = (await env.client.get(f"/v1/me/tickets/{tid}", headers=guest_h)).json()
@@ -244,7 +246,9 @@ async def test_customer_cancel_only_before_the_shop_has_the_phone(make_env) -> N
     tid = ticket["id"]
     ok = await env.client.post(f"/v1/me/tickets/{tid}/cancel", headers=guest_h)
     assert ok.status_code == 200 and ok.json()["status"] == "cancelled"
-    await worker.drain()  # the shop is told in-app, the customer is not messaged about their own act
+    await (
+        worker.drain()
+    )  # the shop is told in-app, the customer is not messaged about their own act
     assert not [m for m in worker.sent if m.template_key == "ticket.cancelled"]
 
 
@@ -266,13 +270,17 @@ async def test_dashboard_insights_and_pilot_metrics(make_env, admin_engine) -> N
     env = await make_env(request_fanout_size=500, otp_ip_limit=100)
     tokens, shop, guest_h, _, _, ticket = await approved_ticket(env)
     tid = ticket["id"]
-    home = (await env.client.get(f"/v1/businesses/{shop['id']}/dashboard", headers=auth(tokens))).json()
+    home = (
+        await env.client.get(f"/v1/businesses/{shop['id']}/dashboard", headers=auth(tokens))
+    ).json()
     assert home["active_repairs"] == 1 and home["ready_for_collection"] == 0
     await advance(env, tokens, shop, tid, "received", "repaired", "tested")
     await add_photo(env, tokens, shop, tid)
     await advance(env, tokens, shop, tid, "ready")
     await env.client.post(f"/v1/me/tickets/{tid}/confirm-collection", headers=guest_h)
-    home = (await env.client.get(f"/v1/businesses/{shop['id']}/dashboard", headers=auth(tokens))).json()
+    home = (
+        await env.client.get(f"/v1/businesses/{shop['id']}/dashboard", headers=auth(tokens))
+    ).json()
     assert home["active_repairs"] == 0 and home["by_status"]["collected"] == 1
     stats = (
         await env.client.get(f"/v1/businesses/{shop['id']}/insights?days=30", headers=auth(tokens))
@@ -285,3 +293,28 @@ async def test_dashboard_insights_and_pilot_metrics(make_env, admin_engine) -> N
     assert pilot["tickets"]["created"] >= 1 and pilot["evidence_coverage"] is not None
     denied = await env.client.get("/v1/admin/metrics/pilot", headers=auth(tokens))
     assert denied.status_code == 403
+
+
+async def test_tracking_link_shows_the_ticket_read_only(make_env) -> None:  # type: ignore[no-untyped-def]
+    env = await make_env(request_fanout_size=500, otp_ip_limit=100)
+    owners, token, _, created, worker = await matched_request(env, shops=1)
+    (tokens, shop) = owners[0]
+    clock.advance(timedelta(minutes=5))
+    await send_quote(env, tokens, shop, created["id"])
+    link = f"/v1/public/requests/track/{created['track_token']}"
+    assert (await env.client.get(f"{link}/ticket")).status_code == 404  # nothing approved yet
+    compare = (await env.client.get(f"{link}/quotes")).json()
+    pick = compare["quotes"][0]
+    await env.client.post(
+        f"/v1/quotes/{pick['id']}/approve",
+        headers={"X-Guest-Token": token, **idem(), "If-Match": pick["etag"]},
+    )
+    seen = await env.client.get(f"{link}/ticket")
+    assert seen.status_code == 200 and seen.json()["status"] == "quote_approved"
+    by_request = await env.client.get(
+        f"/v1/me/requests/{created['id']}/ticket", headers={"X-Guest-Token": token}
+    )
+    assert by_request.status_code == 200 and by_request.json()["id"] == seen.json()["id"]
+    # the link alone cannot act
+    nope = await env.client.post(f"/v1/me/tickets/{seen.json()['id']}/cancel")
+    assert nope.status_code == 401

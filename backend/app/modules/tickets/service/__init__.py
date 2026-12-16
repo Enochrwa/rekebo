@@ -684,3 +684,12 @@ async def events_of(session: AsyncSession, ticket_id: UUID) -> list[TicketEvent]
 
 async def evidence_counts(session: AsyncSession, ticket_ids: list[UUID]) -> dict[UUID, int]:
     return await repo.evidence_counts(session, ticket_ids)
+
+
+async def customer_ticket_for_request(
+    session: AsyncSession, customer_ref: str, request_id: UUID
+) -> Ticket:
+    ticket = await repo.by_request(session, request_id)
+    if ticket is None or ticket.customer_ref != customer_ref:
+        raise NotFound("ticket.not_found")
+    return ticket
