@@ -1,5 +1,6 @@
 """Pure ticket rules: transitions, warranty clock, auto-close, review window."""
 
+import itertools
 from datetime import UTC, datetime, timedelta
 
 from app.modules.tickets.service import pure
@@ -21,7 +22,7 @@ def test_forward_path_and_bench_return() -> None:
         "tested",
         "ready",
     ]
-    for a, b in zip(path, path[1:], strict=False):
+    for a, b in itertools.pairwise(path):
         assert pure.can_shop_move(a, b)
     assert pure.can_shop_move("tested", "repaired")  # failed test goes back to the bench
     assert not pure.can_shop_move("ready", "received")

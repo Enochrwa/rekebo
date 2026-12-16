@@ -52,16 +52,15 @@ async def test_history_and_terms_are_frozen(make_env, app_engine) -> None:  # ty
 async def test_reviews_cannot_be_edited_or_deleted(make_env, app_engine) -> None:  # type: ignore[no-untyped-def]
     env = await make_env(request_fanout_size=500, otp_ip_limit=100)
     _, _, _, _, _, ticket = await approved_ticket(env)
-    async with AsyncSession(app_engine) as s, s.begin():
-        async with system_context(s):
-            await s.execute(
-                text(
-                    "INSERT INTO reviews (id, ticket_id, business_id, customer_ref, rating, lang) "
-                    "SELECT gen_random_uuid(), id, business_id, customer_ref, 5, 'en' "
-                    "FROM tickets WHERE id = :t"
-                ),
-                {"t": ticket["id"]},
-            )
+    async with AsyncSession(app_engine) as s, s.begin(), system_context(s):
+        await s.execute(
+            text(
+                "INSERT INTO reviews (id, ticket_id, business_id, customer_ref, rating, lang) "
+                "SELECT gen_random_uuid(), id, business_id, customer_ref, 5, 'en' "
+                "FROM tickets WHERE id = :t"
+            ),
+            {"t": ticket["id"]},
+        )
     p = {"t": ticket["id"]}
     await _fails(
         app_engine, "UPDATE reviews SET rating = 1 WHERE ticket_id = :t", p, "cannot be edited"

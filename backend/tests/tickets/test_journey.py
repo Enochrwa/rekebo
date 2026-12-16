@@ -104,7 +104,7 @@ async def test_full_repair_with_evidence_collection_and_review(make_env, admin_e
     # the customer sees the history and a signed (short-lived) evidence URL, never a shop secret
     seen = (await env.client.get(f"/v1/me/tickets/{tid}", headers=guest_h)).json()
     assert seen["status"] == "ready" and seen["can_confirm_collection"] is True
-    assert [e["to_status"] for e in seen["events"]][0] == "quote_approved"
+    assert next(e["to_status"] for e in seen["events"]) == "quote_approved"
     assert len(seen["evidence"]) == 1 and seen["evidence"][0]["variants"]
     assert seen["next_steps"] == [] and seen["technician_user_id"] is None
 
@@ -242,7 +242,7 @@ async def test_auto_close_never_opens_the_review_gate(make_env) -> None:  # type
 
 async def test_customer_cancel_only_before_the_shop_has_the_phone(make_env) -> None:  # type: ignore[no-untyped-def]
     env = await make_env(request_fanout_size=500, otp_ip_limit=100)
-    tokens, shop, guest_h, _, worker, ticket = await approved_ticket(env)
+    _tokens, _shop, guest_h, _, worker, ticket = await approved_ticket(env)
     tid = ticket["id"]
     ok = await env.client.post(f"/v1/me/tickets/{tid}/cancel", headers=guest_h)
     assert ok.status_code == 200 and ok.json()["status"] == "cancelled"
@@ -297,7 +297,7 @@ async def test_dashboard_insights_and_pilot_metrics(make_env, admin_engine) -> N
 
 async def test_tracking_link_shows_the_ticket_read_only(make_env) -> None:  # type: ignore[no-untyped-def]
     env = await make_env(request_fanout_size=500, otp_ip_limit=100)
-    owners, token, _, created, worker = await matched_request(env, shops=1)
+    owners, token, _, created, _worker = await matched_request(env, shops=1)
     (tokens, shop) = owners[0]
     clock.advance(timedelta(minutes=5))
     await send_quote(env, tokens, shop, created["id"])
