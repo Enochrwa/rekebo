@@ -127,6 +127,8 @@ Exit: median first-quote time measurable; approved quote is immutable (verified 
 
 ### Sprint 6 — Tickets, reviews, pilot readiness (Mar 1–12) ~22 pts — **M2 Pilot beta**
 
+> **Status 2026-12-16:** built on `feat/S6-repair-tickets-reviews` (backend, web, mobile). See [`sprint-6-report.md`](sprint-6-report.md). Non-code items and the real-phone pilot repair are still open.
+
 - S6-01 — Ticket state machine + events + RLS (4)
 - S6-02 — Evidence photos by stage (private bucket, signed URLs) (3)
 - S6-03 — Status notifications via customer's chosen channel (2)

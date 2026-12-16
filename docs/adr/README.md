@@ -26,3 +26,4 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0020](0020-platform-roles-verification-search.md) | Platform roles in RLS, verification model, search design |
 | [0021](0021-notifications-requests-workers.md) | Notifications, outbox workers, guest requests and fan-out |
 | [0022](0022-honest-quote.md) | Honest Quote: quotes, immutable approval snapshot, attribution |
+| [0023](0023-repair-tickets-evidence-reviews.md) | Repair tickets, evidence photos, gated reviews, warranty card |
