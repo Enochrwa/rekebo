@@ -16,7 +16,7 @@
     "@rekebo/design-tokens": "workspace:*",
     "@rekebo/i18n": "workspace:*",
     "@rekebo/validators": "workspace:*",
-    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-query": "5.108.7",
     "maplibre-gl": "6.19.0",
     "next": "16.4.6",
     "next-intl": "4.16.2",
