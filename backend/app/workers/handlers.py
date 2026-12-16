@@ -5,6 +5,7 @@ Every handler is idempotent: message and in-app rows carry dedupe keys, fan-out 
 
 from dataclasses import dataclass
 from datetime import timedelta
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -293,7 +294,7 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
 
     # --- repair tickets (S6-03) ---------------------------------------------------------------
 
-    async def ticket_and_shop(session: AsyncSession, payload: dict[str, object]):  # type: ignore[no-untyped-def]
+    async def ticket_and_shop(session: AsyncSession, payload: dict[str, object]) -> tuple[Any, Any]:
         ticket = await tickets.load_for_worker(session, UUID(str(payload["ticket_id"])))
         if ticket is None:
             return None, None
@@ -301,10 +302,10 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
 
     async def tell_ticket(
         session: AsyncSession,
-        ticket,
-        shop,
+        ticket: Any,
+        shop: Any,
         kind: str,
-        dedupe: str,  # type: ignore[no-untyped-def]
+        dedupe: str,
     ) -> None:
         await tell_customer(
             session,

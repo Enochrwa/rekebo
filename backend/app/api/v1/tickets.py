@@ -104,7 +104,9 @@ def _tagged(out: TicketOut, status_code: int = 200) -> JSONResponse:
 # --- mapping ------------------------------------------------------------------------------------
 
 
-async def _names(session: AsyncSession, tickets: list[Any], lang: str) -> tuple[dict, dict]:
+async def _names(
+    session: AsyncSession, tickets: list[Any], lang: str
+) -> tuple[dict[Any, Any], dict[Any, Any]]:
     categories = {
         c.id: catalog.category_name(c, lang)
         for c in await catalog.get_categories(session, list({t.category_id for t in tickets}))
