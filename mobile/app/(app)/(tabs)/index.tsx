@@ -2,12 +2,14 @@ import { Link } from 'expo-router';
 import { ScrollView, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ClaimsCard } from '@/features/claims/ClaimsCard';
+import { useUnreadMessages } from '@/features/conversations/api';
 import { useI18n } from '@/lib/i18n';
 import { TruthLabel, useTheme } from '@/ui';
 
 export default function Home() {
   const { t } = useI18n();
   const th = useTheme();
+  const unread = useUnreadMessages();
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: th.surface }}>
       <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, gap: 12 }}>
@@ -18,6 +20,9 @@ export default function Home() {
         <TruthLabel kind="estimated" label={t('truth.estimated')} />
         <Link href={'/request' as never} style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }}>
           {t('requests.title')}
+        </Link>
+        <Link href={'/messages' as never} style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }}>
+          {unread > 0 ? `${t('chat.title')} (${unread})` : t('chat.title')}
         </Link>
         <Link href={'/notices' as never} style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }}>
           {t('notices.title')}

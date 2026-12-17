@@ -3,6 +3,8 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { RefreshControl, ScrollView, Text, View } from 'react-native';
 import { useAuthManager } from '@/auth/auth-provider';
+import { useUnreadMessages } from '@/features/conversations/api';
+import { OpenChatButton } from '@/features/conversations/OpenChatButton';
 import { call } from '@/lib/call';
 import { callShop, whatsappShop } from '@/lib/contact';
 import { useI18n } from '@/lib/i18n';
@@ -39,6 +41,7 @@ export function ShopInboxScreen({ businessId }: { businessId: string }) {
     refetchInterval: 60_000,
   });
   const h = home.data;
+  const unread = useUnreadMessages({ businessId });
   const accepting = inbox.data?.pages[0]?.accepting ?? true;
   const toggle = useMutation({
     mutationFn: () => call(auth.client.PUT('/v1/businesses/{business_id}/request-settings', { params: { path }, body: { accepting: !accepting } })),
@@ -53,6 +56,7 @@ export function ShopInboxScreen({ businessId }: { businessId: string }) {
     >
       <Muted>{t('requests.alertsHint')}</Muted>
       <Button title={t('requests.alertsLink')} variant="ghost" onPress={() => push(router, '/notices')} />
+      <Button title={unread > 0 ? `${t('chat.title')} (${unread})` : t('chat.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/messages`)} testID="open-messages" />
       <Button title={t('quotes.mine')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/quotes`)} testID="open-quotes" />
       {h ? (
         <Card testID="shop-home">
@@ -122,6 +126,7 @@ export function ShopRequestScreen({ businessId, requestId }: { businessId: strin
       <Muted>{`${t(`requests.urgencyOptions.${r.urgency}`)}${r.fault_code ? ` · ${t(`requests.faults.${r.fault_code}`)}` : ''}`}</Muted>
       <Text style={{ color: th.text }}>{r.description}</Text>
       <Photos photos={r.photos} />
+      {r.my_status === 'declined' ? null : <OpenChatButton side={{ businessId }} requestId={requestId} title={t('chat.messageCustomer')} testID="message-customer" />}
       {isClosed(r.request_status) ? (
         <Banner>{t(`requests.status.${r.request_status}`)}</Banner>
       ) : (

@@ -9,6 +9,7 @@ import { callShop, whatsappShop } from '@/lib/contact';
 import { useI18n } from '@/lib/i18n';
 import { push } from '@/lib/nav';
 import { Banner, Button, Card, EmptyState, ErrorBanner, Heading, Loading, Muted, RetryBlock, TierBadge, useTheme } from '@/ui';
+import { OpenChatButton } from '@/features/conversations/OpenChatButton';
 import { CompareSection } from '@/features/quotes/CompareSection';
 import { isClosed } from './model';
 
@@ -94,6 +95,7 @@ export function RequestDetailScreen({ requestId }: { requestId: string }) {
           <Text style={{ color: th.text, fontWeight: '700' }}>{s.name}</Text>
           <TierBadge tier={s.verification_tier} />
           <Muted>{t(`requests.shopStatus.${s.status}`)}</Muted>
+          {s.status === 'declined' ? null : <OpenChatButton side={{}} requestId={requestId} businessId={s.business_id} title={t('chat.messageAction')} testID={`message-shop-${s.business_id}`} />}
           {s.contact_phone ? <Button title={t('requests.call')} variant="secondary" onPress={() => void callShop(s.contact_phone)} /> : null}
           {s.whatsapp_phone ? <Button title={t('requests.whatsapp')} variant="secondary" onPress={() => void whatsappShop(s.whatsapp_phone)} /> : null}
         </Card>
