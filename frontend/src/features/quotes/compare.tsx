@@ -9,6 +9,7 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { useAuthManager, useAuthState } from '@/features/auth/auth-provider';
+import { useOpenChat } from '@/features/conversations/customer-chat';
 import { problemRef } from '@/lib/api-errors';
 import { apiLang, publicClient } from '@/lib/public-client';
 import { duration, FACTORS, isOpenQuote, money, type CustomerQuote } from './lib';
@@ -21,6 +22,7 @@ const km = (m: number) => (m / 1000).toFixed(1);
 function QuoteCard({ q, onApprove, onDecline, busy, disabled }: { q: CustomerQuote; onApprove: () => void; onDecline: () => void; busy: boolean; disabled: boolean }) {
   const tq = useTranslations('quotes');
   const [open, setOpen] = useState(false);
+  const openChat = useOpenChat();
   const d = duration(q.turnaround_hours);
   const approved = q.status === 'approved';
   return (
@@ -62,6 +64,7 @@ function QuoteCard({ q, onApprove, onDecline, busy, disabled }: { q: CustomerQuo
           {q.note ? <li className="pt-1 text-gray-700">{tq('note')}: {q.note}</li> : null}
         </ul>
       ) : null}
+      {openChat ? <Button variant="secondary" onClick={() => openChat(q.shop.business_id)}>{tq('askQuestion')}</Button> : null}
       {approved ? (
         <div className="space-y-1">
           <p className="font-semibold text-teal-800">{tq('approved')}</p>

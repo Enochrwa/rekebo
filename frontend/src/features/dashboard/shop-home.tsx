@@ -34,6 +34,7 @@ export function ShopHome({ businessId, manager }: { businessId: string; manager:
     <section aria-labelledby="today-h" className="space-y-3">
       <h2 id="today-h" className="text-lg font-semibold">{tt('title')}</h2>
       <div className="grid grid-cols-2 gap-2">
+        <Tile label={tt('unreadMessages')} value={h.unread_messages} href={`${base}/messages`} />
         <Tile label={tt('newRequests')} value={h.new_requests} href={`${base}/requests`} />
         <Tile label={tt('quotesWaiting')} value={h.quotes_waiting} href={`${base}/quotes`} />
         <Tile label={tt('activeRepairs')} value={h.active_repairs} href={`${base}/repairs`} />

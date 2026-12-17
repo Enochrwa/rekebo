@@ -15,7 +15,14 @@ type Notice = components['schemas']['NotificationOut'];
 type Prefs = components['schemas']['PreferencesOut'];
 type Channel = NonNullable<Prefs['channel_order']>[number];
 
+const messageHref = (kind: string, p: Notice['params']): string | null => {
+  if (kind !== 'message.new') return null;
+  const id = String(p['conversation_id']);
+  return p['business_id'] ? `/shop/${String(p['business_id'])}/messages/${id}` : `/me/messages/${id}`;
+};
+
 export const noticeHref = (n: Pick<Notice, 'kind' | 'params'>): string =>
+  messageHref(n.kind, n.params) ??
   quoteNoticeHref(n.kind, n.params) ??
   (n.kind === 'review.created'
     ? `/shop/${String(n.params['business_id'])}/reviews`
@@ -77,7 +84,7 @@ export function NoticeList() {
           <li key={n.id}>
             <Link href={noticeHref(n)} onClick={() => { if (!n.read) readOne.mutate(n.id); }} className={`block rounded-lg border p-3 ${n.read ? 'border-gray-200' : 'border-teal-600 bg-teal-50 font-semibold'}`}>
               {n.read ? null : <span className="sr-only">{t('notices.unread')}: </span>}
-              {t(`notices.kinds.${n.kind.replace('.', '_')}`, {
+              {t(`notices.kinds.${n.kind.replace('.', '_')}${n.kind === 'message.new' ? (n.params['business_id'] ? '_shop' : '_customer') : ''}`, {
                 item: String(n.params['item'] ?? ''), district: String(n.params['district'] ?? ''),
                 count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''), amount: String(n.params['amount'] ?? ''),
               })}

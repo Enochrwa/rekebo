@@ -1,8 +1,9 @@
 'use client';
 
 import { unwrap } from '@rekebo/api-client';
-import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useAuthManager } from '@/features/auth/auth-provider';
@@ -20,7 +21,7 @@ export function ReportsQueue() {
     getNextPageParam: (last) => last.next_cursor ?? null,
   });
   const resolve = useMutation({
-    mutationFn: async (v: { id: string; action: 'dismiss' | 'hide_review' }) => unwrap(await auth.client.POST('/v1/admin/reports/{report_id}/resolve', { params: { path: { report_id: v.id } }, body: { action: v.action } })),
+    mutationFn: async (v: { id: string; action: 'dismiss' | 'hide_review' | 'hide_message' }) => unwrap(await auth.client.POST('/v1/admin/reports/{report_id}/resolve', { params: { path: { report_id: v.id } }, body: { action: v.action } })),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['admin', 'reports'] }),
   });
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
@@ -34,8 +35,9 @@ export function ReportsQueue() {
             <p className="font-semibold">{tt(`subject.${r.subject_type}`)} · {tr(`reviews.reportReasons.${r.reason}`)}</p>
             {r.note ? <p className="whitespace-pre-wrap text-sm">{r.note}</p> : null}
             <p className="text-xs text-gray-600">{new Date(r.created_at).toLocaleString()}</p>
+            {r.subject_type === 'message' ? <ReportedThread reportId={r.id} /> : null}
             <div className="grid grid-cols-2 gap-2">
-              {r.subject_type === 'review' ? <Button variant="danger" loading={resolve.isPending} onClick={() => resolve.mutate({ id: r.id, action: 'hide_review' })}>{tt('hide')}</Button> : <span />}
+              {r.subject_type === 'review' ? <Button variant="danger" loading={resolve.isPending} onClick={() => resolve.mutate({ id: r.id, action: 'hide_review' })}>{tt('hide')}</Button> : r.subject_type === 'message' ? <Button variant="danger" loading={resolve.isPending} onClick={() => resolve.mutate({ id: r.id, action: 'hide_message' })}>{tt('hideMessage')}</Button> : <span />}
               <Button variant="secondary" loading={resolve.isPending} onClick={() => resolve.mutate({ id: r.id, action: 'dismiss' })}>{tt('dismiss')}</Button>
             </div>
           </li>
@@ -43,5 +45,41 @@ export function ReportsQueue() {
       </ul>
       {resolve.error ? <Alert kind="error">{tr(problemRef(resolve.error).key as never)}</Alert> : null}
     </main>
+  );
+}
+
+/** The thread around a reported message. Opening it is recorded in the audit log, so it is a click, not automatic. */
+function ReportedThread({ reportId }: { reportId: string }) {
+  const tt = useTranslations('admin.reports');
+  const tr = useTranslations();
+  const auth = useAuthManager();
+  const [open, setOpen] = useState(false);
+  const thread = useQuery({
+    queryKey: ['admin', 'reports', reportId, 'conversation'],
+    enabled: open,
+    staleTime: 5 * 60_000,
+    queryFn: async () => unwrap(await auth.client.GET('/v1/admin/reports/{report_id}/conversation', { params: { path: { report_id: reportId } } })),
+  });
+  if (!open) return <Button variant="secondary" onClick={() => setOpen(true)}>{tt('viewThread')}</Button>;
+  return (
+    <div className="space-y-2 rounded-lg bg-gray-50 p-2 text-sm">
+      <p className="text-xs text-gray-600">{tt('audited')}</p>
+      {thread.isError ? <Alert kind="error">{tr('errors.generic')}</Alert> : null}
+      {thread.data ? <p className="font-semibold">{thread.data.shop_name}</p> : null}
+      <ol className="space-y-1">
+        {thread.data?.messages.map((m) => (
+          <li key={m.id} className={`rounded p-2 ${m.reported ? 'border border-danger bg-white' : ''}`}>
+            <span className="font-medium">{tr(`chat.sender.${m.sender}`)}</span>
+            {m.reported ? <span className="ml-2 text-xs font-bold">{tt('reportedMark')}</span> : null}
+            {m.hidden ? <span className="ml-2 text-xs">{tr('chat.hidden')}</span> : null}
+            {m.body ? <p className="whitespace-pre-wrap">{m.body}</p> : null}
+            {m.photos.map((p) => {
+              const v = (p.variants['w480'] ?? Object.values(p.variants)[0]) as { url?: string } | undefined;
+              return v?.url ? <img key={p.id} src={v.url} alt="" className="size-24 rounded object-cover" /> : null;
+            })}
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

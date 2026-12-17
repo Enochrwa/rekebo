@@ -4,15 +4,17 @@ import { ApiError, type AuthManager } from '@rekebo/api-client';
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 import { Alert } from '@/components/ui/alert';
-import { uploadImage, type Purpose } from '@/features/shop/images';
+import { uploadImage, type Purpose, type Uploaded } from '@/features/shop/images';
 import { pickVariant } from '@/lib/format';
 
 export interface Photo { id: string; previewUrl: string }
 
 /** Several photos: pick or take → shrink on-device → upload with the given purpose → thumbnails. */
-export function MultiPhoto({ auth, purpose, value, onChange, max, capture, label, hint }: {
+export function MultiPhoto({ auth, purpose, value, onChange, max, capture, label, hint, upload }: {
   auth: AuthManager; purpose: Purpose; value: Photo[]; onChange: (v: Photo[]) => void;
   max: number; capture?: boolean; label: string; hint?: string;
+  /** Overrides the signed-in upload, e.g. for a guest holding only a phone-verified token. */
+  upload?: (file: File) => Promise<Uploaded>;
 }) {
   const t = useTranslations();
   const id = useId();
@@ -28,7 +30,7 @@ export function MultiPhoto({ auth, purpose, value, onChange, max, capture, label
     const next = [...value];
     for (const f of picked) {
       try {
-        const m = await uploadImage(auth, f, purpose);
+        const m = upload ? await upload(f) : await uploadImage(auth, f, purpose);
         next.push({ id: m.id, previewUrl: pickVariant(m.variants, ['w480', 'sq256', 'sq128'])?.url ?? '' });
         onChange([...next]);
       } catch (e) {

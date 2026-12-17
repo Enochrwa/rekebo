@@ -29,7 +29,10 @@ export const KNOWN_PROBLEMS: ReadonlySet<string> = new Set([
   'ticket.photo_already_attached', 'ticket.too_many_photos_stage', 'ticket.too_many_photos', 'ticket.photo_not_found',
   'review.not_collected', 'review.window_closed', 'review.no_evidence', 'review.already_exists', 'review.not_found', 'review.hidden',
   'review.already_replied', 'review.invalid_reason',
-  'report.invalid', 'report.already_sent', 'report.not_found', 'report.already_handled', 'report.not_a_review', 'report.invalid_action',
+  'report.invalid', 'report.already_sent', 'report.not_found', 'report.already_handled', 'report.not_a_review', 'report.invalid_action', 'report.own_message', 'report.not_a_message',
+  'conversation.closed', 'conversation.you_blocked', 'conversation.closed_to_you', 'conversation.slow_down', 'conversation.daily_limit',
+  'conversation.wait_for_reply', 'conversation.quick_reply_unknown', 'conversation.empty', 'conversation.saved_replies_full',
+  'conversation.saved_reply_not_found', 'conversation.not_found', 'conversation.message_not_found', 'media.not_usable',
 ]);
 
 const LIMIT_CAPS = new Set(['catalog.items_max', 'shop.photos_max', 'shop.categories_max', 'staff.members_max', 'quotes.monthly_limit']);

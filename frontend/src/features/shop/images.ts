@@ -1,7 +1,7 @@
-import { unwrap, type AuthManager } from '@rekebo/api-client';
+import { unwrap, type ApiClient, type AuthManager } from '@rekebo/api-client';
 
-export type Purpose = 'shop_logo' | 'shop_cover' | 'shop_photo' | 'evidence' | 'request_photo';
-export const MAX_EDGE: Record<Purpose, number> = { shop_logo: 512, shop_cover: 1600, shop_photo: 1600, evidence: 1600, request_photo: 1600 };
+export type Purpose = 'shop_logo' | 'shop_cover' | 'shop_photo' | 'evidence' | 'request_photo' | 'message_photo';
+export const MAX_EDGE: Record<Purpose, number> = { shop_logo: 512, shop_cover: 1600, shop_photo: 1600, evidence: 1600, request_photo: 1600, message_photo: 1600 };
 
 /** Largest size that fits `max` on its longest edge, never upscaling. */
 export function fitWithin(width: number, height: number, max: number): { width: number; height: number } {
@@ -48,4 +48,19 @@ export async function uploadImage(auth: AuthManager, file: File, purpose: Purpos
   const put = await fetch(created.upload.url, { method: created.upload.method, headers: created.upload.headers, body: blob });
   if (!put.ok) throw new Error(`upload failed: ${put.status}`);
   return unwrap(await auth.client.POST('/v1/media/{media_id}/complete', { params: { path: { media_id: created.id } } })) as Uploaded;
+}
+
+/** The same three steps for someone who only verified a phone (guest token, no account). */
+export async function uploadGuestImage(client: ApiClient, guestToken: string, file: File, purpose: 'request_photo' | 'message_photo'): Promise<Uploaded> {
+  const header = { 'X-Guest-Token': guestToken };
+  const blob = await resizeImage(file, MAX_EDGE[purpose]);
+  const created = unwrap(
+    await client.POST('/v1/guest/media', {
+      params: { header },
+      body: { purpose, content_type: (blob.type || file.type) as 'image/jpeg', size_bytes: blob.size },
+    }),
+  );
+  const put = await fetch(created.upload.url, { method: created.upload.method, headers: created.upload.headers, body: blob });
+  if (!put.ok) throw new Error(`upload failed: ${put.status}`);
+  return unwrap(await client.POST('/v1/guest/media/{media_id}/complete', { params: { header, path: { media_id: created.id } } })) as Uploaded;
 }

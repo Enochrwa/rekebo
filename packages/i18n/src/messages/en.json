@@ -443,7 +443,8 @@
     "request": "Ask for a repair",
     "requests": "My requests",
     "notices": "Alerts",
-    "repairs": "My repairs"
+    "repairs": "My repairs",
+    "messages": "Messages"
   },
   "wizard": {
     "title": "Open your shop on Rekebo",
@@ -720,7 +721,8 @@
       "repairs": "Repairs",
       "reviews": "Reviews",
       "home": "Home",
-      "insights": "Insights"
+      "insights": "Insights",
+      "messages": "Messages"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -982,13 +984,18 @@
       "dismiss": "Dismiss",
       "subject": {
         "review": "Review",
-        "business": "Shop"
+        "business": "Shop",
+        "message": "Message"
       },
       "status": {
         "open": "Open",
         "actioned": "Action taken",
         "dismissed": "Dismissed"
-      }
+      },
+      "hideMessage": "Hide message",
+      "viewThread": "View conversation",
+      "audited": "Opening this conversation is recorded in the audit log.",
+      "reportedMark": "Reported"
     }
   },
   "agent": {
@@ -1157,7 +1164,8 @@
       "unsupported_type": "Use a JPEG, PNG or WebP photo.",
       "malware": "That file was refused for safety.",
       "too_many_pixels": "That photo is too large. Take a smaller one.",
-      "wrong_purpose": "That photo cannot be used here."
+      "wrong_purpose": "That photo cannot be used here.",
+      "not_usable": "That photo cannot be used. Add it again."
     },
     "request": {
       "daily_limit": "You have reached today’s limit of requests.",
@@ -1229,7 +1237,23 @@
       "not_found": "Report not found.",
       "already_handled": "This report was already handled.",
       "not_a_review": "This report is about a shop, not a review.",
-      "invalid_action": "Unknown action."
+      "invalid_action": "Unknown action.",
+      "own_message": "You cannot report your own message.",
+      "not_a_message": "This report is not about a message."
+    },
+    "conversation": {
+      "closed": "This chat is closed.",
+      "you_blocked": "You blocked this conversation. Unblock it to write.",
+      "closed_to_you": "Messages cannot be sent in this chat.",
+      "slow_down": "You are sending too fast. Wait a minute.",
+      "daily_limit": "You reached today’s message limit.",
+      "wait_for_reply": "Wait for an answer before sending more.",
+      "quick_reply_unknown": "That quick reply is not available.",
+      "empty": "Write something or add a photo.",
+      "saved_replies_full": "You can keep up to 10 saved replies.",
+      "saved_reply_not_found": "That saved reply no longer exists.",
+      "not_found": "This conversation is not available.",
+      "message_not_found": "That message no longer exists."
     }
   },
   "requests": {
@@ -1370,7 +1394,9 @@
       "ticket_opened": "New repair: {item}",
       "ticket_cancelled_by_customer": "A customer cancelled a repair before drop-off",
       "ticket_collected": "A customer collected their phone",
-      "review_created": "You have a new review"
+      "review_created": "You have a new review",
+      "message_new_shop": "New message about {item}",
+      "message_new_customer": "New message from {shop}"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -1384,7 +1410,8 @@
       "new_requests": "New requests for my shop",
       "request_updates": "Updates on my requests",
       "quote_updates": "Quotes and approvals",
-      "repair_updates": "Repair updates"
+      "repair_updates": "Repair updates",
+      "messages": "Messages"
     },
     "save": "Save",
     "saved": "Saved",
@@ -1511,7 +1538,8 @@
       "copyLink": "Copy link",
       "done": "Create another",
       "limit": "You reached today's walk-in limit."
-    }
+    },
+    "askQuestion": "Ask a question"
   },
   "repairs": {
     "title": "Repairs",
@@ -1680,7 +1708,8 @@
       "top": "Most repaired",
       "none": "Not enough data yet.",
       "note": "Plain counts, nothing predicted."
-    }
+    },
+    "unreadMessages": "Unread messages"
   },
   "warrantyPage": {
     "title": "Warranty check",
@@ -1688,5 +1717,79 @@
     "notFound": "We could not find this code.",
     "pending": "Not collected yet",
     "privacy": "This page never shows who the customer is."
+  },
+  "chat": {
+    "title": "Messages",
+    "all": "All",
+    "needsReply": "Needs a reply",
+    "filter": "Show",
+    "empty": "No messages yet.",
+    "allAnswered": "Everything is answered.",
+    "photoOnly": "Photo",
+    "isClosed": "Closed",
+    "unreadN": "{count} unread",
+    "back": "← Messages",
+    "close": "Close chat",
+    "messageAction": "Message",
+    "messageShop": "Message {shop}",
+    "messageCustomer": "Message customer",
+    "verifyToChat": "Confirm your phone to chat",
+    "threadWith": "Conversation with {name}",
+    "private": "Your phone numbers stay hidden unless you write them.",
+    "earlier": "Show earlier messages",
+    "noMessages": "No messages yet. Say hello.",
+    "you": "You",
+    "sender": {
+      "customer": "Customer",
+      "shop": "Shop"
+    },
+    "via": {
+      "whatsapp": "via WhatsApp",
+      "sms": "via SMS"
+    },
+    "photo": "Photo {n}",
+    "hidden": "This message was hidden by Rekebo.",
+    "removed": "This message was removed.",
+    "message": "Message",
+    "placeholder": "Write a message",
+    "send": "Send",
+    "retry": "Try again",
+    "addPhoto": "Add a photo",
+    "photos": "Photos",
+    "photoHint": "Do not send photos of ID cards or documents.",
+    "quickReplies": "Quick replies",
+    "phoneWarning": "This looks like a phone number. The other person will see it.",
+    "report": "Report",
+    "reportTitle": "Report this message",
+    "reason": "Reason",
+    "note": "Note (optional)",
+    "sendReport": "Send report",
+    "reported": "Thank you. Rekebo will look at it.",
+    "reasons": {
+      "abuse": "Abusive or threatening",
+      "personal_data": "Shares private details",
+      "spam": "Spam",
+      "scam": "Scam or payment trick",
+      "other": "Something else"
+    },
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockShopConfirm": "Block this shop? It will not be able to message you here.",
+    "blockCustomerConfirm": "Block this customer? They will not be able to message your shop here.",
+    "notFound": "This conversation is not available.",
+    "closed": {
+      "declined": "The shop declined this request, so the chat is closed.",
+      "request_closed": "This request is closed.",
+      "not_chosen": "The customer chose another quote, so the chat is closed.",
+      "repair_finished": "This repair is finished and the chat is closed.",
+      "blocked": "Messages cannot be sent in this chat."
+    },
+    "saved": {
+      "manage": "Saved replies",
+      "new": "New saved reply",
+      "add": "Save reply",
+      "remove": "Remove",
+      "removeNamed": "Remove: {text}"
+    }
   }
 }

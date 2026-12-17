@@ -443,7 +443,8 @@
     "request": "[rw-todo] Ask for a repair",
     "requests": "[rw-todo] My requests",
     "notices": "[rw-todo] Alerts",
-    "repairs": "[rw-todo] My repairs"
+    "repairs": "[rw-todo] My repairs",
+    "messages": "[rw-todo] Messages"
   },
   "wizard": {
     "title": "[rw-todo] Open your shop on Rekebo",
@@ -720,7 +721,8 @@
       "repairs": "[rw-todo] Repairs",
       "reviews": "[rw-todo] Reviews",
       "home": "[rw-todo] Home",
-      "insights": "[rw-todo] Insights"
+      "insights": "[rw-todo] Insights",
+      "messages": "[rw-todo] Messages"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -982,13 +984,18 @@
       "dismiss": "[rw-todo] Dismiss",
       "subject": {
         "review": "[rw-todo] Review",
-        "business": "[rw-todo] Shop"
+        "business": "[rw-todo] Shop",
+        "message": "[rw-todo] Message"
       },
       "status": {
         "open": "[rw-todo] Open",
         "actioned": "[rw-todo] Action taken",
         "dismissed": "[rw-todo] Dismissed"
-      }
+      },
+      "hideMessage": "[rw-todo] Hide message",
+      "viewThread": "[rw-todo] View conversation",
+      "audited": "[rw-todo] Opening this conversation is recorded in the audit log.",
+      "reportedMark": "[rw-todo] Reported"
     }
   },
   "agent": {
@@ -1157,7 +1164,8 @@
       "unsupported_type": "[rw-todo] Use a JPEG, PNG or WebP photo.",
       "malware": "[rw-todo] That file was refused for safety.",
       "too_many_pixels": "[rw-todo] That photo is too large. Take a smaller one.",
-      "wrong_purpose": "[rw-todo] That photo cannot be used here."
+      "wrong_purpose": "[rw-todo] That photo cannot be used here.",
+      "not_usable": "[rw-todo] That photo cannot be used. Add it again."
     },
     "request": {
       "daily_limit": "[rw-todo] You have reached today’s limit of requests.",
@@ -1229,7 +1237,23 @@
       "not_found": "[rw-todo] Report not found.",
       "already_handled": "[rw-todo] This report was already handled.",
       "not_a_review": "[rw-todo] This report is about a shop, not a review.",
-      "invalid_action": "[rw-todo] Unknown action."
+      "invalid_action": "[rw-todo] Unknown action.",
+      "own_message": "[rw-todo] You cannot report your own message.",
+      "not_a_message": "[rw-todo] This report is not about a message."
+    },
+    "conversation": {
+      "closed": "[rw-todo] This chat is closed.",
+      "you_blocked": "[rw-todo] You blocked this conversation. Unblock it to write.",
+      "closed_to_you": "[rw-todo] Messages cannot be sent in this chat.",
+      "slow_down": "[rw-todo] You are sending too fast. Wait a minute.",
+      "daily_limit": "[rw-todo] You reached today’s message limit.",
+      "wait_for_reply": "[rw-todo] Wait for an answer before sending more.",
+      "quick_reply_unknown": "[rw-todo] That quick reply is not available.",
+      "empty": "[rw-todo] Write something or add a photo.",
+      "saved_replies_full": "[rw-todo] You can keep up to 10 saved replies.",
+      "saved_reply_not_found": "[rw-todo] That saved reply no longer exists.",
+      "not_found": "[rw-todo] This conversation is not available.",
+      "message_not_found": "[rw-todo] That message no longer exists."
     }
   },
   "requests": {
@@ -1370,7 +1394,9 @@
       "ticket_opened": "[rw-todo] New repair: {item}",
       "ticket_cancelled_by_customer": "[rw-todo] A customer cancelled a repair before drop-off",
       "ticket_collected": "[rw-todo] A customer collected their phone",
-      "review_created": "[rw-todo] You have a new review"
+      "review_created": "[rw-todo] You have a new review",
+      "message_new_shop": "[rw-todo] New message about {item}",
+      "message_new_customer": "[rw-todo] New message from {shop}"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -1384,7 +1410,8 @@
       "new_requests": "[rw-todo] New requests for my shop",
       "request_updates": "[rw-todo] Updates on my requests",
       "quote_updates": "[rw-todo] Quotes and approvals",
-      "repair_updates": "[rw-todo] Repair updates"
+      "repair_updates": "[rw-todo] Repair updates",
+      "messages": "[rw-todo] Messages"
     },
     "save": "[rw-todo] Save",
     "saved": "[rw-todo] Saved",
@@ -1511,7 +1538,8 @@
       "copyLink": "[rw-todo] Copy link",
       "done": "[rw-todo] Create another",
       "limit": "[rw-todo] You reached today's walk-in limit."
-    }
+    },
+    "askQuestion": "[rw-todo] Ask a question"
   },
   "repairs": {
     "title": "[rw-todo] Repairs",
@@ -1680,7 +1708,8 @@
       "top": "[rw-todo] Most repaired",
       "none": "[rw-todo] Not enough data yet.",
       "note": "[rw-todo] Plain counts, nothing predicted."
-    }
+    },
+    "unreadMessages": "[rw-todo] Unread messages"
   },
   "warrantyPage": {
     "title": "[rw-todo] Warranty check",
@@ -1688,5 +1717,79 @@
     "notFound": "[rw-todo] We could not find this code.",
     "pending": "[rw-todo] Not collected yet",
     "privacy": "[rw-todo] This page never shows who the customer is."
+  },
+  "chat": {
+    "title": "[rw-todo] Messages",
+    "all": "[rw-todo] All",
+    "needsReply": "[rw-todo] Needs a reply",
+    "filter": "[rw-todo] Show",
+    "empty": "[rw-todo] No messages yet.",
+    "allAnswered": "[rw-todo] Everything is answered.",
+    "photoOnly": "[rw-todo] Photo",
+    "isClosed": "[rw-todo] Closed",
+    "unreadN": "[rw-todo] {count} unread",
+    "back": "[rw-todo] ← Messages",
+    "close": "[rw-todo] Close chat",
+    "messageAction": "[rw-todo] Message",
+    "messageShop": "[rw-todo] Message {shop}",
+    "messageCustomer": "[rw-todo] Message customer",
+    "verifyToChat": "[rw-todo] Confirm your phone to chat",
+    "threadWith": "[rw-todo] Conversation with {name}",
+    "private": "[rw-todo] Your phone numbers stay hidden unless you write them.",
+    "earlier": "[rw-todo] Show earlier messages",
+    "noMessages": "[rw-todo] No messages yet. Say hello.",
+    "you": "[rw-todo] You",
+    "sender": {
+      "customer": "[rw-todo] Customer",
+      "shop": "[rw-todo] Shop"
+    },
+    "via": {
+      "whatsapp": "[rw-todo] via WhatsApp",
+      "sms": "[rw-todo] via SMS"
+    },
+    "photo": "[rw-todo] Photo {n}",
+    "hidden": "[rw-todo] This message was hidden by Rekebo.",
+    "removed": "[rw-todo] This message was removed.",
+    "message": "[rw-todo] Message",
+    "placeholder": "[rw-todo] Write a message",
+    "send": "[rw-todo] Send",
+    "retry": "[rw-todo] Try again",
+    "addPhoto": "[rw-todo] Add a photo",
+    "photos": "[rw-todo] Photos",
+    "photoHint": "[rw-todo] Do not send photos of ID cards or documents.",
+    "quickReplies": "[rw-todo] Quick replies",
+    "phoneWarning": "[rw-todo] This looks like a phone number. The other person will see it.",
+    "report": "[rw-todo] Report",
+    "reportTitle": "[rw-todo] Report this message",
+    "reason": "[rw-todo] Reason",
+    "note": "[rw-todo] Note (optional)",
+    "sendReport": "[rw-todo] Send report",
+    "reported": "[rw-todo] Thank you. Rekebo will look at it.",
+    "reasons": {
+      "abuse": "[rw-todo] Abusive or threatening",
+      "personal_data": "[rw-todo] Shares private details",
+      "spam": "[rw-todo] Spam",
+      "scam": "[rw-todo] Scam or payment trick",
+      "other": "[rw-todo] Something else"
+    },
+    "block": "[rw-todo] Block",
+    "unblock": "[rw-todo] Unblock",
+    "blockShopConfirm": "[rw-todo] Block this shop? It will not be able to message you here.",
+    "blockCustomerConfirm": "[rw-todo] Block this customer? They will not be able to message your shop here.",
+    "notFound": "[rw-todo] This conversation is not available.",
+    "closed": {
+      "declined": "[rw-todo] The shop declined this request, so the chat is closed.",
+      "request_closed": "[rw-todo] This request is closed.",
+      "not_chosen": "[rw-todo] The customer chose another quote, so the chat is closed.",
+      "repair_finished": "[rw-todo] This repair is finished and the chat is closed.",
+      "blocked": "[rw-todo] Messages cannot be sent in this chat."
+    },
+    "saved": {
+      "manage": "[rw-todo] Saved replies",
+      "new": "[rw-todo] New saved reply",
+      "add": "[rw-todo] Save reply",
+      "remove": "[rw-todo] Remove",
+      "removeNamed": "[rw-todo] Remove: {text}"
+    }
   }
 }

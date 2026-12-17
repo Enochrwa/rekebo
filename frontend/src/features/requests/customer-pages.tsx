@@ -4,10 +4,12 @@ import { unwrap } from '@rekebo/api-client';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
+import { useState } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useAuthManager } from '@/features/auth/auth-provider';
 import { apiLang, publicClient } from '@/lib/public-client';
+import { CustomerChat } from '@/features/conversations/customer-chat';
 import { QuoteCompare } from '@/features/quotes/compare';
 import { TicketPanel } from '@/features/tickets/customer-ticket';
 import { isClosed, RequestView } from './request-view';
@@ -22,6 +24,8 @@ export function TrackPage({ token }: { token: string }) {
   const t = useTranslations();
   const qc = useQueryClient();
   const client = publicClient();
+  // Message notifications link to `/track/{token}?chat={business_id}`.
+  const [chatWith] = useState(() => (typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('chat')));
   const params = { path: { token }, query: { lang: apiLang() } };
   const request = useQuery({
     queryKey: ['track', token],
@@ -36,7 +40,11 @@ export function TrackPage({ token }: { token: string }) {
   if (request.isError) return <main className="mx-auto max-w-md p-6"><Alert kind="error">{t('requests.notFound')}</Alert></main>;
   if (!request.data) return <Loading />;
   const d = request.data;
-  return <RequestView data={d} onCancel={() => cancel.mutate()} cancelling={cancel.isPending} extra={<><TicketPanel requestId={d.id} who={{ kind: 'track', token }} enabled={d.status === 'approved'} /><QuoteCompare requestId={d.id} who={{ kind: 'track', token }} enabled={d.status === 'matched' || d.status === 'approved'} /></>} />;
+  return (
+    <CustomerChat requestId={d.id} linkOnly initialBusinessId={chatWith}>
+      <RequestView data={d} onCancel={() => cancel.mutate()} cancelling={cancel.isPending} extra={<><TicketPanel requestId={d.id} who={{ kind: 'track', token }} enabled={d.status === 'approved'} /><QuoteCompare requestId={d.id} who={{ kind: 'track', token }} enabled={d.status === 'matched' || d.status === 'approved'} /></>} />
+    </CustomerChat>
+  );
 }
 
 export function MyRequestPage({ id }: { id: string }) {
@@ -57,7 +65,11 @@ export function MyRequestPage({ id }: { id: string }) {
   if (request.isError) return <main className="mx-auto max-w-md p-6"><Alert kind="error">{t('requests.notFound')}</Alert></main>;
   if (!request.data) return <Loading />;
   const d = request.data;
-  return <RequestView data={d} onCancel={() => cancel.mutate()} cancelling={cancel.isPending} extra={<><TicketPanel requestId={d.id} who={{ kind: 'me' }} enabled={d.status === 'approved'} /><QuoteCompare requestId={d.id} who={{ kind: 'me' }} enabled={d.status === 'matched' || d.status === 'approved'} /></>} />;
+  return (
+    <CustomerChat requestId={d.id} linkOnly={false}>
+      <RequestView data={d} onCancel={() => cancel.mutate()} cancelling={cancel.isPending} extra={<><TicketPanel requestId={d.id} who={{ kind: 'me' }} enabled={d.status === 'approved'} /><QuoteCompare requestId={d.id} who={{ kind: 'me' }} enabled={d.status === 'matched' || d.status === 'approved'} /></>} />
+    </CustomerChat>
+  );
 }
 
 export function MyRequests() {
