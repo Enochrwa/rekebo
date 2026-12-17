@@ -1,6 +1,7 @@
 """WhatsApp Cloud API adapter (S4-01). Point it at Meta's test number for sandbox use.
 
-Only approved templates are sent. Provider responses are reduced to a code: bodies and phone
+Proactive messages use approved templates only; free-form text is used
+for chat inside the 24-hour window. Provider responses are reduced to a code: bodies and phone
 numbers are never logged."""
 
 import httpx
@@ -25,6 +26,13 @@ class WhatsAppCloudChannel:
         self._client = client
 
     def payload(self, message: ChannelMessage) -> dict[str, object]:
+        if message.text is not None:
+            return {
+                "messaging_product": "whatsapp",
+                "to": message.recipient.lstrip("+"),
+                "type": "text",
+                "text": {"body": message.text, "preview_url": False},
+            }
         template = TEMPLATES[message.template_key]
         params = ordered_params(message.template_key, message.variables)
         components: list[dict[str, object]] = [

@@ -59,6 +59,7 @@ modules/<name>/
 | `devices` | Device registry, models, ownership history, share grants | devices, device_models, device_ownerships, share_grants |
 | `passport` | Append-only hash-chained events, QR public views, technician passport | passport_events, public_codes, technician_profiles |
 | `reviews` / `disputes` | Reviews, replies, reports, disputes, mediation | reviews, reports, disputes |
+| `conversations` | Customer–shop threads, messages, blocks, saved replies, inbound provider messages | conversations, conversation_messages, conversation_reads, conversation_blocks, conversation_saved_replies, inbound_messages |
 | `notifications` | Channel-agnostic notifications, templates, preferences, delivery log, outbox consumer | notification_prefs, notification_log, templates |
 | `billing` | Plans, entitlements, subscriptions, invoices (manual first) | plans, plan_capabilities, subscriptions, invoices |
 | `payments` + `ledger` | PSP abstraction, payment intents, double-entry ledger | payment_intents, ledger_accounts, ledger_entries |

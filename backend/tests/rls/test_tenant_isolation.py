@@ -174,6 +174,20 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 "INSERT INTO reviews (id, ticket_id, business_id, customer_ref, rating, lang, status) VALUES "
                 "(gen_random_uuid(), (SELECT id FROM tickets WHERE public_code = :code), :b, "
                 "'u:' || CAST(:code AS text), 5, 'en', 'published')",
+                # Sprint 6B: a thread with a message, a read mark, a block and a saved reply
+                "INSERT INTO conversations (id, business_id, request_id, customer_ref, code, lang) "
+                "VALUES (gen_random_uuid(), :b, (SELECT id FROM requests WHERE public_code = :code), "
+                "'u:' || CAST(:code AS text), CAST(:code AS varchar), 'en')",
+                "INSERT INTO conversation_messages (id, conversation_id, business_id, seq, sender_kind, "
+                "sender_key, body, created_at) VALUES (gen_random_uuid(), "
+                "(SELECT id FROM conversations WHERE code = :code), :b, 1, 'shop', 'u:seed', "
+                "'isolation seed message', now())",
+                "INSERT INTO conversation_reads (id, conversation_id, business_id, user_id) VALUES "
+                "(gen_random_uuid(), (SELECT id FROM conversations WHERE code = :code), :b, :u)",
+                "INSERT INTO conversation_blocks (id, business_id, customer_ref, blocked_by) VALUES "
+                "(gen_random_uuid(), :b, 'u:' || CAST(:code AS text), 'shop')",
+                "INSERT INTO conversation_saved_replies (id, business_id, body) VALUES "
+                "(gen_random_uuid(), :b, 'isolation seed reply')",
             ):
                 await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:

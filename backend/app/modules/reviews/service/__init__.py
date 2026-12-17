@@ -21,7 +21,6 @@ from app.modules.reviews import repo
 from app.modules.reviews.models import (
     HIDE_REASONS,
     REPORT_REASONS,
-    REPORT_SUBJECTS,
     Report,
     Review,
 )
@@ -179,7 +178,7 @@ async def report(
     reason: str,
     note: str | None,
 ) -> Report:
-    if subject_type not in REPORT_SUBJECTS or reason not in REPORT_REASONS:
+    if subject_type not in ("review", "business") or reason not in REPORT_REASONS:
         raise AppError("report.invalid", status=422, title="Unknown subject or reason")
     if subject_type == "review":
         review = await repo.get(session, subject_id)
@@ -210,10 +209,63 @@ async def report(
     return row
 
 
+async def report_message(
+    session: AsyncSession,
+    *,
+    message_id: UUID,
+    business_id: UUID,
+    reporter_user_id: UUID | None,
+    reporter_ref: str | None,
+    reason: str,
+    note: str | None,
+) -> Report:
+    """A chat message. The caller has proven the reporter is the other side of that thread."""
+    if reason not in REPORT_REASONS:
+        raise AppError("report.invalid", status=422, title="Unknown reason")
+    row = Report(
+        id=uuid7(),
+        subject_type="message",
+        subject_id=message_id,
+        subject_business_id=business_id,
+        reporter_user_id=reporter_user_id,
+        reporter_ref=reporter_ref,
+        reason=reason,
+        note=(note or "").strip() or None,
+    )
+    session.add(row)
+    try:
+        await session.flush()
+    except IntegrityError as exc:
+        raise Conflict("report.already_sent") from exc
+    return row
+
+
+async def get_report(session: AsyncSession, report_id: UUID) -> Report:
+    row = await repo.get_report(session, report_id)
+    if row is None:
+        raise NotFound("report.not_found")
+    return row
+
+
+async def open_message_reports(session: AsyncSession, message_ids: list[UUID]) -> set[UUID]:
+    return await repo.open_subjects(session, "message", message_ids)
+
+
+PUBLIC_SUBJECTS = ("review", "business")
+MESSAGE_SUBJECTS = ("message",)
+
+
 async def report_queue(
-    session: AsyncSession, *, status: str | None, before: UUID | None, limit: int
+    session: AsyncSession,
+    *,
+    status: str | None,
+    before: UUID | None,
+    limit: int,
+    subjects: tuple[str, ...] = PUBLIC_SUBJECTS,
 ) -> list[Report]:
-    return await repo.report_page(session, status=status, before=before, limit=limit)
+    return await repo.report_page(
+        session, subjects=subjects, status=status, before=before, limit=limit
+    )
 
 
 async def resolve_report(
@@ -225,7 +277,8 @@ async def resolve_report(
     hide_reason: str | None,
     now: datetime,
 ) -> Report:
-    """`action`: `dismiss`, or `hide_review` (reports about a review only)."""
+    """`action`: `dismiss`, `hide_review`, or `hide_message` (the caller hides the message itself:
+    it belongs to the conversations module)."""
     row = await repo.get_report(session, report_id, lock=True)
     if row is None:
         raise NotFound("report.not_found")
@@ -243,6 +296,10 @@ async def resolve_report(
             now=now,
         )
         row.status, row.outcome = "actioned", "review_hidden"
+    elif action == "hide_message":
+        if row.subject_type != "message":
+            raise AppError("report.not_a_message", status=422, title="Not a message report")
+        row.status, row.outcome = "actioned", "message_hidden"
     elif action == "dismiss":
         row.status, row.outcome = "dismissed", "no_action"
     else:
@@ -254,8 +311,8 @@ async def resolve_report(
     return row
 
 
-async def open_reports(session: AsyncSession) -> int:
-    return await repo.open_report_count(session)
+async def open_reports(session: AsyncSession, subjects: tuple[str, ...] = PUBLIC_SUBJECTS) -> int:
+    return await repo.open_report_count(session, subjects)
 
 
 async def platform_stats(session: AsyncSession, since: datetime) -> dict[str, object]:

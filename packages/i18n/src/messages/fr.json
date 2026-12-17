@@ -443,7 +443,8 @@
     "request": "Demander",
     "requests": "Mes demandes",
     "notices": "Alertes",
-    "repairs": "Mes réparations"
+    "repairs": "Mes réparations",
+    "messages": "Messages"
   },
   "wizard": {
     "title": "Ouvrez votre boutique sur Rekebo",
@@ -720,7 +721,8 @@
       "repairs": "Réparations",
       "reviews": "Avis",
       "home": "Accueil",
-      "insights": "Statistiques"
+      "insights": "Statistiques",
+      "messages": "Messages"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -982,13 +984,18 @@
       "dismiss": "Classer sans suite",
       "subject": {
         "review": "Avis",
-        "business": "Boutique"
+        "business": "Boutique",
+        "message": "Message"
       },
       "status": {
         "open": "Ouvert",
         "actioned": "Traité",
         "dismissed": "Classé"
-      }
+      },
+      "hideMessage": "Masquer le message",
+      "viewThread": "Voir la conversation",
+      "audited": "L’ouverture de cette conversation est inscrite au journal d’audit.",
+      "reportedMark": "Signalé"
     }
   },
   "agent": {
@@ -1157,7 +1164,8 @@
       "unsupported_type": "Utilisez une photo JPEG, PNG ou WebP.",
       "malware": "Ce fichier a été refusé par sécurité.",
       "too_many_pixels": "Cette photo est trop grande. Prenez-en une plus petite.",
-      "wrong_purpose": "Cette photo ne peut pas être utilisée ici."
+      "wrong_purpose": "Cette photo ne peut pas être utilisée ici.",
+      "not_usable": "Cette photo ne peut pas être utilisée. Ajoutez-la de nouveau."
     },
     "request": {
       "daily_limit": "Vous avez atteint la limite de demandes du jour.",
@@ -1229,7 +1237,23 @@
       "not_found": "Signalement introuvable.",
       "already_handled": "Ce signalement a déjà été traité.",
       "not_a_review": "Ce signalement concerne une boutique, pas un avis.",
-      "invalid_action": "Action inconnue."
+      "invalid_action": "Action inconnue.",
+      "own_message": "Vous ne pouvez pas signaler votre propre message.",
+      "not_a_message": "Ce signalement ne concerne pas un message."
+    },
+    "conversation": {
+      "closed": "Cette discussion est fermée.",
+      "you_blocked": "Vous avez bloqué cette conversation. Débloquez-la pour écrire.",
+      "closed_to_you": "Impossible d’envoyer des messages dans cette discussion.",
+      "slow_down": "Vous écrivez trop vite. Attendez une minute.",
+      "daily_limit": "Vous avez atteint la limite de messages du jour.",
+      "wait_for_reply": "Attendez une réponse avant d’en envoyer d’autres.",
+      "quick_reply_unknown": "Cette réponse rapide n’est pas disponible.",
+      "empty": "Écrivez un message ou ajoutez une photo.",
+      "saved_replies_full": "Vous pouvez garder jusqu’à 10 réponses enregistrées.",
+      "saved_reply_not_found": "Cette réponse enregistrée n’existe plus.",
+      "not_found": "Cette conversation n’est pas disponible.",
+      "message_not_found": "Ce message n’existe plus."
     }
   },
   "requests": {
@@ -1370,7 +1394,9 @@
       "ticket_opened": "Nouvelle réparation : {item}",
       "ticket_cancelled_by_customer": "Un client a annulé une réparation avant le dépôt",
       "ticket_collected": "Un client a récupéré son téléphone",
-      "review_created": "Vous avez un nouvel avis"
+      "review_created": "Vous avez un nouvel avis",
+      "message_new_shop": "Nouveau message au sujet de {item}",
+      "message_new_customer": "Nouveau message de {shop}"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -1384,7 +1410,8 @@
       "new_requests": "Nouvelles demandes pour mon atelier",
       "request_updates": "Nouvelles de mes demandes",
       "quote_updates": "Devis et approbations",
-      "repair_updates": "Suivi des réparations"
+      "repair_updates": "Suivi des réparations",
+      "messages": "Messages"
     },
     "save": "Enregistrer",
     "saved": "Enregistré",
@@ -1511,7 +1538,8 @@
       "copyLink": "Copier le lien",
       "done": "En créer un autre",
       "limit": "Vous avez atteint la limite de clients au comptoir du jour."
-    }
+    },
+    "askQuestion": "Poser une question"
   },
   "repairs": {
     "title": "Réparations",
@@ -1680,7 +1708,8 @@
       "top": "Les plus réparés",
       "none": "Pas encore assez de données.",
       "note": "Des chiffres simples, aucune prévision."
-    }
+    },
+    "unreadMessages": "Messages non lus"
   },
   "warrantyPage": {
     "title": "Vérification de garantie",
@@ -1688,5 +1717,79 @@
     "notFound": "Code introuvable.",
     "pending": "Pas encore récupéré",
     "privacy": "Cette page n’indique jamais qui est le client."
+  },
+  "chat": {
+    "title": "Messages",
+    "all": "Tous",
+    "needsReply": "À répondre",
+    "filter": "Afficher",
+    "empty": "Aucun message pour le moment.",
+    "allAnswered": "Tout a reçu une réponse.",
+    "photoOnly": "Photo",
+    "isClosed": "Fermée",
+    "unreadN": "{count} non lus",
+    "back": "← Messages",
+    "close": "Fermer la discussion",
+    "messageAction": "Écrire",
+    "messageShop": "Écrire à {shop}",
+    "messageCustomer": "Écrire au client",
+    "verifyToChat": "Confirmez votre téléphone pour discuter",
+    "threadWith": "Conversation avec {name}",
+    "private": "Vos numéros restent cachés sauf si vous les écrivez.",
+    "earlier": "Voir les messages précédents",
+    "noMessages": "Aucun message. Dites bonjour.",
+    "you": "Vous",
+    "sender": {
+      "customer": "Client",
+      "shop": "Atelier"
+    },
+    "via": {
+      "whatsapp": "par WhatsApp",
+      "sms": "par SMS"
+    },
+    "photo": "Photo {n}",
+    "hidden": "Ce message a été masqué par Rekebo.",
+    "removed": "Ce message a été supprimé.",
+    "message": "Message",
+    "placeholder": "Écrivez un message",
+    "send": "Envoyer",
+    "retry": "Réessayer",
+    "addPhoto": "Ajouter une photo",
+    "photos": "Photos",
+    "photoHint": "N’envoyez pas de photos de pièces d’identité ou de documents.",
+    "quickReplies": "Réponses rapides",
+    "phoneWarning": "Cela ressemble à un numéro de téléphone. L’autre personne le verra.",
+    "report": "Signaler",
+    "reportTitle": "Signaler ce message",
+    "reason": "Motif",
+    "note": "Précision (facultatif)",
+    "sendReport": "Envoyer le signalement",
+    "reported": "Merci. Rekebo va l’examiner.",
+    "reasons": {
+      "abuse": "Injurieux ou menaçant",
+      "personal_data": "Divulgue des données privées",
+      "spam": "Indésirable",
+      "scam": "Arnaque ou piège au paiement",
+      "other": "Autre"
+    },
+    "block": "Bloquer",
+    "unblock": "Débloquer",
+    "blockShopConfirm": "Bloquer cet atelier ? Il ne pourra plus vous écrire ici.",
+    "blockCustomerConfirm": "Bloquer ce client ? Il ne pourra plus écrire à votre atelier ici.",
+    "notFound": "Cette conversation n’est pas disponible.",
+    "closed": {
+      "declined": "L’atelier a décliné cette demande : la discussion est fermée.",
+      "request_closed": "Cette demande est fermée.",
+      "not_chosen": "Le client a choisi un autre devis : la discussion est fermée.",
+      "repair_finished": "Cette réparation est terminée et la discussion est fermée.",
+      "blocked": "Impossible d’envoyer des messages dans cette discussion."
+    },
+    "saved": {
+      "manage": "Réponses enregistrées",
+      "new": "Nouvelle réponse enregistrée",
+      "add": "Enregistrer",
+      "remove": "Retirer",
+      "removeNamed": "Retirer : {text}"
+    }
   }
 }

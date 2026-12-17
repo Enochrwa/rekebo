@@ -40,7 +40,7 @@ async def run(
         try:
             if loop.time() >= next_sweep:
                 next_sweep = loop.time() + SWEEP_EVERY_SECONDS
-                await sweep(sessions)
+                await sweep(sessions, settings)
             for event_id in await dispatcher.claim(sessions):
                 worked += 1
                 if publish:

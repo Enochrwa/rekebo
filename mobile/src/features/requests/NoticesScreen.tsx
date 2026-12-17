@@ -42,7 +42,7 @@ export function NoticesScreen() {
       {list.isError ? <RetryBlock error={list.error} hasCache={!!list.data} onRetry={() => void list.refetch()} /> : null}
       {list.isSuccess && items.length === 0 ? <Muted>{t('notices.empty')}</Muted> : null}
       {items.map((n) => {
-        const text = t(`notices.kinds.${n.kind.replace('.', '_')}`, {
+        const text = t(`notices.kinds.${n.kind.replace('.', '_')}${n.kind === 'message.new' ? (n.params['business_id'] ? '_shop' : '_customer') : ''}`, {
           item: String(n.params['item'] ?? ''), district: String(n.params['district'] ?? ''),
           count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''), amount: String(n.params['amount'] ?? ''),
         });

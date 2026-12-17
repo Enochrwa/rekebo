@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useClaims } from '@/features/claims/claims';
+import { useUnreadMessages } from '@/features/conversations/inbox';
 import { useUnreadCount } from '@/features/notifications/notices';
 import { useAuthState } from '@/features/auth/auth-provider';
 import { can, isAgent } from '@/lib/permissions';
@@ -11,11 +12,12 @@ import { can, isAgent } from '@/lib/permissions';
 export interface NavEntry { href: string; label: string; badge?: number }
 
 /** Role-aware entries (pure, so it can be tested): everyone gets Find; the rest follow the session. */
-export function navEntries(roles: readonly string[] | null, authed: boolean, claimCount: number, unread = 0): { key: string; href: string; badge?: number }[] {
+export function navEntries(roles: readonly string[] | null, authed: boolean, claimCount: number, unread = 0, unreadMessages = 0): { key: string; href: string; badge?: number }[] {
   const entries: { key: string; href: string; badge?: number }[] = [{ key: 'find', href: '/find' }, { key: 'request', href: '/request' }];
   if (!authed) return [...entries, { key: 'signIn', href: '/login' }];
   entries.push({ key: 'requests', href: '/me/requests' });
   entries.push({ key: 'repairs', href: '/me/repairs' });
+  entries.push({ key: 'messages', href: '/me/messages', ...(unreadMessages > 0 ? { badge: unreadMessages } : {}) });
   entries.push({ key: 'shops', href: '/shop' });
   if (claimCount > 0) entries.push({ key: 'claims', href: '/me/claims', badge: claimCount });
   if (isAgent(roles)) entries.push({ key: 'agent', href: '/agent' });
@@ -31,7 +33,8 @@ export function AppNav() {
   const path = usePathname() ?? '';
   const claims = useClaims();
   const unread = useUnreadCount();
-  const entries = navEntries(user?.roles ?? null, status === 'authenticated', claims.data?.length ?? 0, unread);
+  const messages = useUnreadMessages({ kind: 'customer' });
+  const entries = navEntries(user?.roles ?? null, status === 'authenticated', claims.data?.length ?? 0, unread, messages);
   return (
     <header className="border-b border-gray-200 bg-white">
       <nav aria-label={t('nav.main')} className="mx-auto flex max-w-4xl items-center gap-1 overflow-x-auto px-2">

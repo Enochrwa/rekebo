@@ -145,6 +145,7 @@ class DashboardOut(BaseModel):
     overdue: int
     awaiting_confirmation: int
     unanswered_reviews: int
+    unread_messages: int = 0
     by_status: dict[str, int]
 
 

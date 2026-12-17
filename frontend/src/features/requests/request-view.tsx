@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
+import { useOpenChat } from '@/features/conversations/customer-chat';
 import { siteUrl } from '@/lib/env';
 
 export type RequestData = components['schemas']['RequestOut'];
@@ -33,6 +34,7 @@ export function RequestView({ data, onCancel, cancelling, extra }: { data: Reque
   const [confirming, setConfirming] = useState(false);
   const [copied, setCopied] = useState(false);
   const closed = isClosed(data.status);
+  const openChat = useOpenChat();
   return (
     <main className="mx-auto max-w-md space-y-5 p-6 pb-16">
       <header className="space-y-1">
@@ -66,6 +68,7 @@ export function RequestView({ data, onCancel, cancelling, extra }: { data: Reque
                 </p>
                 <div className="flex flex-wrap gap-3 text-sm font-semibold">
                   <Link href={`/${s.slug}`} className="min-h-12 content-center underline">{t('requests.viewShop')}</Link>
+                  {openChat && s.status !== 'declined' ? <button type="button" className="min-h-12 underline" aria-label={t('chat.messageShop', { shop: s.name })} onClick={() => openChat(s.business_id)}>{t('chat.messageAction')}</button> : null}
                   {s.contact_phone ? <a href={`tel:${s.contact_phone}`} className="min-h-12 content-center underline">{t('requests.call')}</a> : null}
                   {s.whatsapp_phone ? <a href={waLink(s.whatsapp_phone)} rel="noopener" className="min-h-12 content-center underline">{t('requests.whatsapp')}</a> : null}
                 </div>

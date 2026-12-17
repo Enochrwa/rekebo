@@ -39,7 +39,14 @@ export const toBody = (d: Draft, photoIds: string[]) => ({
   accept_terms: d.acceptTerms,
 });
 
+const messagePath = (kind: string, params: Record<string, unknown>): string | null => {
+  if (kind !== 'message.new') return null;
+  const id = String(params['conversation_id']);
+  return params['business_id'] ? `/biz/${String(params['business_id'])}/messages/${id}` : `/messages/${id}`;
+};
+
 export const noticePath = (kind: string, params: Record<string, unknown>): string =>
+  messagePath(kind, params) ??
   ticketNoticePath(kind, params) ??
   (kind.startsWith('quote.') && kind !== 'quote.received' && kind !== 'quote.approved_for_customer' && params['business_id']
     ? `/biz/${String(params['business_id'])}/quotes`

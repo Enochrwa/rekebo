@@ -12,8 +12,8 @@ import hashlib
 import hmac
 import json
 from collections.abc import Mapping
-from dataclasses import dataclass
-from datetime import datetime
+from dataclasses import dataclass, replace
+from datetime import datetime, timedelta
 from uuid import UUID
 
 import structlog
@@ -32,6 +32,9 @@ from app.modules.notifications.service.quiet import is_quiet, quiet_ends_at
 log = structlog.get_logger()
 
 SEND_TOPIC = "notification.send"
+# WhatsApp allows free-form messages for 24 hours after a person's last message to us.
+SERVICE_WINDOW = timedelta(hours=24)
+REPLY_MEMORY = timedelta(days=3)
 # A later webhook must never move a message backwards.
 STATUS_RANK = {"queued": 0, "held": 0, "sent": 1, "failed": 2, "delivered": 3, "read": 4}
 
@@ -198,6 +201,8 @@ async def queue(
     dedupe_key: str,
     request_id: UUID | None,
     now: datetime,
+    subject: str | None = None,
+    context: Mapping[str, str] | None = None,
 ) -> str:
     """Decide what happens to one message and record it. Returns the resulting status."""
     template = TEMPLATES[template_key]
@@ -235,6 +240,7 @@ async def queue(
                 json.dumps(values, sort_keys=True).encode()
             ).hexdigest(),
             "dedupe_key": dedupe_key,
+            "subject": subject,
             "created_at": now,  # the injected clock, so stats windows are consistent
             "updated_at": now,
         },
@@ -250,6 +256,7 @@ async def queue(
                 "variables": values,
                 "user_id": str(recipient.user_id) if recipient.user_id else None,
                 "request_id": str(request_id) if request_id else None,
+                **({"context": dict(context)} if context else {}),
             },
             available_at=available_at,
         )
@@ -264,8 +271,10 @@ async def deliver(
     phone: str | None,
     variables: Mapping[str, str],
     now: datetime,
+    text: str | None = None,
 ) -> None:
-    """Send one queued message. Safe to call twice."""
+    """Send one queued message. Safe to call twice. `text` replaces the template on WhatsApp
+    when the recipient's 24-hour window is open."""
     entry = await repo.log_for_update(session, log_id)
     if entry is None or entry.status not in ("queued", "held"):
         return
@@ -288,7 +297,10 @@ async def deliver(
             if not (ctx.settings.is_dev and ctx.channels.has("console")):
                 continue
             name = "console"
-        result = await ctx.channels.get(name).send(message)
+        outgoing = message
+        if text and channel == "whatsapp" and await window_open(session, entry.phone_hash, now):
+            outgoing = replace(message, text=text)
+        result = await ctx.channels.get(name).send(outgoing)
         if result.accepted:
             entry.status, entry.channel = "sent", channel
             entry.provider_ref, entry.sent_at, entry.reason = result.provider_ref, now, None
@@ -296,6 +308,41 @@ async def deliver(
         error = result.error_code or "rejected"
         log.warning("notification_channel_failed", channel=channel, error_code=error)
     raise DeliveryFailed(error)
+
+
+async def suppress(session: AsyncSession, *, log_id: UUID, reason: str) -> None:
+    """A held message that stopped being worth sending."""
+    entry = await repo.log_for_update(session, log_id)
+    if entry is not None and entry.status in ("queued", "held"):
+        entry.status, entry.reason = "suppressed", reason
+
+
+async def record_inbound(
+    session: AsyncSession, ctx: NotificationContext, *, phone: str, now: datetime
+) -> None:
+    await repo.open_window(session, phone_hash=phone_hash(ctx, phone), now=now)
+
+
+async def window_open(session: AsyncSession, hashed: bytes, now: datetime) -> bool:
+    last = await repo.last_inbound(session, hashed)
+    return last is not None and now - last < SERVICE_WINDOW
+
+
+async def reply_subject(
+    session: AsyncSession, ctx: NotificationContext, *, provider_ref: str, phone: str
+) -> str | None:
+    """What a quoted reply is about: only for the phone the original message went to."""
+    return await repo.subject_of_ref(
+        session, provider_ref=provider_ref, phone_hash=phone_hash(ctx, phone)
+    )
+
+
+async def recent_subjects(
+    session: AsyncSession, ctx: NotificationContext, *, phone: str, now: datetime
+) -> list[str]:
+    return await repo.recent_subjects(
+        session, phone_hash=phone_hash(ctx, phone), since=now - REPLY_MEMORY
+    )
 
 
 async def give_up(session: AsyncSession, *, log_id: UUID) -> None:
@@ -366,10 +413,15 @@ __all__ = [
     "phone_hash",
     "preferences",
     "queue",
+    "recent_subjects",
     "record_delivery_status",
+    "record_inbound",
+    "reply_subject",
     "requeue",
     "stop_by_token",
     "stop_phone",
     "stop_token",
+    "suppress",
     "update_preferences",
+    "window_open",
 ]

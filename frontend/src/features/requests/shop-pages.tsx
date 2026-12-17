@@ -9,6 +9,7 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useAuthManager } from '@/features/auth/auth-provider';
 import { canManageCatalogue, useShop } from '@/features/dashboard/shop-shell';
+import { MessageCustomer } from '@/features/conversations/message-customer';
 import { problemRef } from '@/lib/api-errors';
 import { apiLang } from '@/lib/public-client';
 import { isClosed, km, Photos, waLink } from './request-view';
@@ -116,6 +117,7 @@ export function ShopRequest({ businessId, requestId }: { businessId: string; req
       </p>
       <p className="whitespace-pre-wrap">{r.description}</p>
       <Photos photos={r.photos} />
+      {r.my_status === 'declined' ? null : <MessageCustomer businessId={businessId} requestId={requestId} />}
       {isClosed(r.request_status) ? <Alert>{t(`requests.status.${r.request_status}`)}</Alert> : (
         <>
           <Link href={`/shop/${businessId}/requests/${requestId}/quote`} className="flex min-h-12 items-center justify-center rounded-lg bg-teal-600 font-semibold text-white">{t('quotes.sendQuote')}</Link>

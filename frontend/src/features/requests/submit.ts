@@ -1,5 +1,5 @@
-import { unwrap, type ApiClient, type AuthManager } from '@rekebo/api-client';
-import { MAX_EDGE, resizeImage, uploadImage } from '@/features/shop/images';
+import { type ApiClient, type AuthManager } from '@rekebo/api-client';
+import { uploadGuestImage, uploadImage } from '@/features/shop/images';
 
 export interface RequestDraft {
   categoryId: string;
@@ -44,16 +44,5 @@ export async function uploadRequestPhoto(
   who: { guestToken: string; client: ApiClient } | { auth: AuthManager },
 ): Promise<string> {
   if ('auth' in who) return (await uploadImage(who.auth, file, 'request_photo')).id;
-  const header = { 'X-Guest-Token': who.guestToken };
-  const blob = await resizeImage(file, MAX_EDGE.request_photo);
-  const created = unwrap(
-    await who.client.POST('/v1/guest/media', {
-      params: { header },
-      body: { purpose: 'request_photo', content_type: (blob.type || file.type) as 'image/jpeg', size_bytes: blob.size },
-    }),
-  );
-  const put = await fetch(created.upload.url, { method: created.upload.method, headers: created.upload.headers, body: blob });
-  if (!put.ok) throw new Error(`upload failed: ${put.status}`);
-  unwrap(await who.client.POST('/v1/guest/media/{media_id}/complete', { params: { header, path: { media_id: created.id } } }));
-  return created.id;
+  return (await uploadGuestImage(who.client, who.guestToken, file)).id;
 }

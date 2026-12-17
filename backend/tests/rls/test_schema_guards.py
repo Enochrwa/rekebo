@@ -38,6 +38,8 @@ TENANCY_EXEMPT: dict[str, str] = {
     "notification_log": "delivery ledger: phone HMAC and codes only",
     "notifications": "user-owned in-app inbox: FORCED RLS on user_id",
     "outbox": "platform queue: ids and codes only",
+    "inbound_messages": "channel bridge ledger: provider id and phone HMAC, no text",
+    "whatsapp_windows": "24-hour reply window keyed by phone HMAC",
     "dead_letters": "platform queue: ids and codes only",
 }
 # Tenant roots: the tenant IS the row (`id`), so they have no business_id column but must still

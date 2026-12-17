@@ -82,6 +82,12 @@ class NotificationLog(IdMixin, TimestampMixin, Base):
         Index("uq_notification_log_dedupe", "dedupe_key", unique=True),
         Index("ix_notification_log_provider_ref", "provider_ref"),
         Index("ix_notification_log_created", "created_at"),
+        Index(
+            "ix_notification_log_subject",
+            "phone_hash",
+            "created_at",
+            postgresql_where=text("subject IS NOT NULL"),
+        ),
     )
 
     user_id: Mapped[UUID | None] = mapped_column(
@@ -97,6 +103,8 @@ class NotificationLog(IdMixin, TimestampMixin, Base):
     variables_hash: Mapped[str] = mapped_column(String(64), nullable=False)
     dedupe_key: Mapped[str] = mapped_column(String(200), nullable=False)
     sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # What a reply to this message is about, e.g. "conv:<id>:shop". Ids only.
+    subject: Mapped[str | None] = mapped_column(String(80))
 
 
 class InAppNotification(IdMixin, TimestampMixin, Base):
@@ -115,3 +123,14 @@ class InAppNotification(IdMixin, TimestampMixin, Base):
     )
     dedupe_key: Mapped[str] = mapped_column(String(200), nullable=False)
     read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class WhatsappWindow(IdMixin, TimestampMixin, Base):
+    """When a phone last wrote to our WhatsApp number: free-form replies are only allowed by the
+    provider for 24 hours after that."""
+
+    __tablename__ = "whatsapp_windows"
+    __table_args__ = (Index("uq_whatsapp_windows_phone", "phone_hash", unique=True),)
+
+    phone_hash: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    last_inbound_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

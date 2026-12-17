@@ -184,6 +184,30 @@ TEMPLATES: dict[str, MessageTemplate] = {
             },
             topic="repair_updates",
         ),
+        MessageTemplate(
+            "message.new_for_shop",
+            "rekebo_message_shop",
+            ("item", "code", "link", "stop_link"),
+            {
+                "en": "New message about {item} (#{code}). Reply to this message or open: {link} "
+                "Stop: {stop_link}",
+                "fr": "Nouveau message pour {item} (#{code}). Répondez à ce message ou ouvrez : "
+                "{link} Stop : {stop_link}",
+            },
+            topic="messages",
+        ),
+        MessageTemplate(
+            "message.new_for_customer",
+            "rekebo_message_customer",
+            ("shop", "code", "link", "stop_link"),
+            {
+                "en": "{shop} sent you a message (#{code}). Reply to this message or open: {link} "
+                "Stop: {stop_link}",
+                "fr": "{shop} vous a écrit (#{code}). Répondez à ce message ou ouvrez : {link} "
+                "Stop : {stop_link}",
+            },
+            topic="messages",
+        ),
     )
 }
 

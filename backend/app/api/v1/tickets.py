@@ -28,6 +28,7 @@ from app.core.preconditions import etag
 from app.db.session import DbSession
 from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
+from app.modules.conversations import service as conversations
 from app.modules.quotes import service as quotes
 from app.modules.requests import service as requests
 from app.modules.reviews import service as reviews
@@ -446,6 +447,9 @@ async def dashboard(p: Members, session: DbSession) -> DashboardOut:
         overdue=counts["overdue"],
         awaiting_confirmation=counts["awaiting_confirmation"],
         unanswered_reviews=await reviews.unanswered(session, p.business_id),
+        unread_messages=sum(
+            (await conversations.member_unread(session, p.business_id, p.user_id)).values()
+        ),
         by_status=counts["by_status"],
     )
 
@@ -750,6 +754,8 @@ async def report_queue(
 async def resolve_report(
     report_id: UUID, body: ResolveIn, staff: Moderators, session: DbSession
 ) -> ReportOut:
+    if (await reviews.get_report(session, report_id)).subject_type == "message":
+        raise NotFound("report.not_found")  # see /admin/message-reports
     row = await reviews.resolve_report(
         session,
         report_id=report_id,

@@ -20,6 +20,7 @@ from app.integrations.registry import build_channel_registry
 from app.integrations.storage import build_storage
 from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
+from app.modules.conversations import service as conversations
 from app.modules.geo import service as geo
 from app.modules.identity import service as identity
 from app.modules.media import service as media
@@ -30,6 +31,7 @@ from app.modules.requests import service as requests
 from app.modules.reviews import service as reviews
 from app.modules.tickets import service as tickets
 from app.modules.tickets.service import pure as ticket_rules
+from app.workers import chat_alerts
 from app.workers.dispatcher import HandlerRegistry
 
 REVIEW_INVITE = "ticket.review_invite"
@@ -416,6 +418,15 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
     async def request_cancelled(session: AsyncSession, payload: dict[str, object]) -> None:
         await quotes.withdraw_for_request(session, UUID(str(payload["request_id"])), now=utcnow())
 
+    async def message_sent(session: AsyncSession, payload: dict[str, object]) -> None:
+        await chat_alerts.message_sent(
+            session,
+            deps.requests,
+            deps.notifications,
+            conversation_id=UUID(str(payload["conversation_id"])),
+            message_id=UUID(str(payload["message_id"])),
+        )
+
     async def send_message(session: AsyncSession, payload: dict[str, object]) -> None:
         phone: str | None = None
         if payload.get("user_id"):
@@ -425,13 +436,26 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
             phone = request.contact_phone if request else None
         variables = payload["variables"]
         assert isinstance(variables, dict)
+        log_id = UUID(str(payload["log_id"]))
+        text: str | None = None
+        context = payload.get("context")
+        if isinstance(context, dict):
+            caught_up, text = await chat_alerts.before_delivery(
+                session,
+                deps.requests.settings,
+                {str(k): str(v) for k, v in context.items()},
+            )
+            if caught_up:  # they read the thread while this message was held
+                await notifications.suppress(session, log_id=log_id, reason="already_read")
+                return
         await notifications.deliver(
             session,
             deps.notifications,
-            log_id=UUID(str(payload["log_id"])),
+            log_id=log_id,
             phone=phone,
             variables={str(k): str(v) for k, v in variables.items()},
             now=utcnow(),
+            text=text,
         )
 
     async def send_failed(session: AsyncSession, payload: dict[str, object]) -> None:
@@ -455,5 +479,6 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
     registry.register(tickets.COLLECTED, ticket_collected)
     registry.register(REVIEW_INVITE, review_invite)
     registry.register(reviews.CREATED, review_created)
+    registry.register(conversations.MESSAGE_SENT, message_sent)
     registry.register(notifications.SEND_TOPIC, send_message, on_dead=send_failed)
     return registry

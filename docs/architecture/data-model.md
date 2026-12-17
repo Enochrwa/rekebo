@@ -88,6 +88,8 @@ IMEI/serial: AES-256-GCM, per-record data key wrapped by a key-encryption key (K
 | Guest requests with no signup | 12 months then anonymised |
 | Tickets, quotes, reviews | 7 years (tax/consumer disputes) — personal fields anonymised on erasure where law allows |
 | Evidence photos | 24 months after ticket close |
+| Chat text and photos | 24 months after the thread goes quiet (confirm with counsel) |
+| Inbound provider message ids | 30 days |
 | Audit log | 5 years |
 | Logs | 30 days (scrubbed) |
 
@@ -97,3 +99,6 @@ Differences from the sketch above; see ADR-0022.
 - `quote_lines`: `kind` labour/part/other, `part_grade` required exactly when `kind = part`, `amount = quantity × unit_amount` enforced by CHECK; editable only while the quote is a draft.
 - `quote_snapshots`: one per request and per quote; JSONB body + SHA-256 + `attribution` (`platform`/`shop_owned`) and `attribution_basis`; no UPDATE/DELETE/TRUNCATE for any role.
 - `requests.created_by_business_id` (walk-in), `requests.status` gains `approved`, `request_recipients.status` gains `selected`.
+
+## Sprint 6B as built (conversations)
+See ADR-0024. `conversations` (one per request and shop, keyed for RLS by `business_id` and `customer_ref`), `conversation_messages` (per-thread `seq`), `conversation_reads`, `conversation_blocks`, `conversation_saved_replies`, `inbound_messages` (provider id, hashed phone, outcome; no text), `whatsapp_windows` (last inbound per hashed phone). `reports` now also covers messages and may have a pseudonymous guest reporter.

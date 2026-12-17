@@ -34,6 +34,7 @@ PURPOSE_POLICY: dict[str, tuple[str, str]] = {
     "shop_photo": ("C0", PUBLIC),
     "request_photo": ("C2", PRIVATE),
     "evidence": ("C2", PRIVATE),
+    "message_photo": ("C2", PRIVATE),
 }
 IMMUTABLE = "public, max-age=31536000, immutable"
 _gate: asyncio.Semaphore | None = None
@@ -69,7 +70,7 @@ async def create_upload(
     s = ctx.settings
     if (user_id is None) == (guest_ref is None):
         raise ValueError("exactly one owner: user_id or guest_ref")
-    if guest_ref is not None and purpose != "request_photo":
+    if guest_ref is not None and purpose not in ("request_photo", "message_photo"):
         raise AppError("media.invalid_purpose", status=422, title="Unknown upload purpose")
     if purpose not in PURPOSE_POLICY or purpose not in RECIPES:
         raise AppError("media.invalid_purpose", status=422, title="Unknown upload purpose")
@@ -138,9 +139,16 @@ async def complete_upload(
     user_id: UUID | None,
     now: datetime,
     guest_ref: str | None = None,
+    chat: bool = False,
 ) -> MediaAsset:
+    """Chat photos have their own endpoints (`chat=True`), so the upload API never has to describe
+    a purpose its older clients were not told about."""
     asset = await repo.get(session, asset_id, lock=True)
-    if asset is None or not _owned(asset, user_id, guest_ref):
+    if (
+        asset is None
+        or not _owned(asset, user_id, guest_ref)
+        or (asset.purpose == "message_photo") != chat
+    ):
         raise NotFound("media.not_found")
     if asset.status == "ready":
         return asset  # idempotent
@@ -205,7 +213,7 @@ async def complete_upload(
 
 async def get_owned(session: AsyncSession, *, asset_id: UUID, user_id: UUID) -> MediaAsset:
     asset = await repo.get(session, asset_id)
-    if asset is None or asset.owner_user_id != user_id:
+    if asset is None or asset.owner_user_id != user_id or asset.purpose == "message_photo":
         raise NotFound("media.not_found")
     return asset
 
@@ -300,17 +308,30 @@ async def purge_expired(session: AsyncSession, ctx: MediaContext, *, now: dateti
     return len(stale)
 
 
+async def delete_assets(session: AsyncSession, ctx: MediaContext, ids: list[UUID]) -> None:
+    """Remove files and rows nothing refers to any more (retention)."""
+    for asset in await repo.get_many(session, ids):
+        for variant in asset.variants.values():
+            await ctx.storage.delete(bucket=asset.bucket, key=str(variant["key"]))
+    await repo.delete_ids(session, ids)
+
+
 async def ready_request_photos(
-    session: AsyncSession, ids: list[UUID], *, user_id: UUID | None, guest_ref: str | None
+    session: AsyncSession,
+    ids: list[UUID],
+    *,
+    user_id: UUID | None,
+    guest_ref: str | None,
+    purpose: str = "request_photo",
 ) -> list[MediaAsset]:
-    """The caller's own, processed request photos; anything else is a 422."""
+    """The caller's own, processed private photos of one purpose; anything else is a 422."""
     out: list[MediaAsset] = []
     for asset_id in ids:
         asset = await repo.get(session, asset_id, lock=False)
         if (
             asset is None
             or not _owned(asset, user_id, guest_ref)
-            or asset.purpose != "request_photo"
+            or asset.purpose != purpose
             or asset.status != "ready"
         ):
             raise AppError("media.not_usable", status=422, title="Photo is not ready")

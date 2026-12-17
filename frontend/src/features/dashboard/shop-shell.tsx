@@ -8,6 +8,7 @@ import { useParams, usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { RequireAuth } from '@/features/account/require-auth';
+import { useUnreadMessages } from '@/features/conversations/inbox';
 import { useAuthManager } from '@/features/auth/auth-provider';
 
 export const canManageCatalogue = (role: string | null | undefined) => role === 'owner' || role === 'manager';
@@ -35,12 +36,14 @@ function ShopFrame({ id, children }: { id: string; children: ReactNode }) {
   const t = useTranslations();
   const path = usePathname() ?? '';
   const shop = useShop(id);
+  const unread = useUnreadMessages({ kind: 'shop', businessId: id });
   if (shop.isError) return <main className="mx-auto max-w-md space-y-4 p-6"><Alert kind="error">{t('duka.notFoundBody')}</Alert><Link href="/shop" className="underline">{t('shop.all')}</Link></main>;
   if (!shop.data) return <div role="status" aria-busy="true" className="p-6 text-gray-600">…</div>;
   const b = shop.data;
   const manage = canManageCatalogue(b.my_role);
   const tabs = [
     { key: 'overview', href: `/shop/${id}`, show: true },
+    { key: 'messages', href: `/shop/${id}/messages`, show: !!b.my_role },
     { key: 'requests', href: `/shop/${id}/requests`, show: !!b.my_role },
     { key: 'quotes', href: `/shop/${id}/quotes`, show: !!b.my_role },
     { key: 'repairs', href: `/shop/${id}/repairs`, show: !!b.my_role },
@@ -60,7 +63,7 @@ function ShopFrame({ id, children }: { id: string; children: ReactNode }) {
         <nav aria-label={t('dashboard.sections')} className="flex gap-1 overflow-x-auto px-4 pt-3">
           {tabs.map((x) => {
             const active = x.key === 'overview' ? path === x.href : path.startsWith(x.href);
-            return <Link key={x.key} href={x.href} aria-current={active ? 'page' : undefined} className={`flex min-h-12 shrink-0 items-center rounded-lg px-4 text-sm font-medium ${active ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-800'}`}>{t(`dashboard.tabs.${x.key}`)}</Link>;
+            return <Link key={x.key} href={x.href} aria-current={active ? 'page' : undefined} className={`flex min-h-12 shrink-0 items-center rounded-lg px-4 text-sm font-medium ${active ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-800'}`}>{t(`dashboard.tabs.${x.key}`)}{x.key === 'messages' && unread > 0 ? <span className="ml-1 rounded-full bg-gold-500 px-1.5 text-xs font-bold text-gray-900">{unread}</span> : null}</Link>;
           })}
         </nav>
       ) : null}

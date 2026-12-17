@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useAuthManager } from '@/auth/auth-provider';
+import { OpenChatButton } from '@/features/conversations/OpenChatButton';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { Banner, Button, Card, ErrorBanner, Heading, Muted, useTheme } from '@/ui';
@@ -30,6 +31,7 @@ function QuoteCard({ q, busy, onApprove, onDecline }: { q: CustomerQuote; busy: 
             {q.note ? <Muted>{`${t('quotes.note')}: ${q.note}`}</Muted> : null}
           </View>
         ) : null}
+        <OpenChatButton side={{}} requestId={q.request_id} businessId={q.shop.business_id} title={t('quotes.askQuestion')} testID={`ask-${q.id}`} />
         {q.status === 'approved' ? (
           <View>
             <Text style={{ color: th.success, fontWeight: '700' }}>{t('quotes.approved')}</Text>
