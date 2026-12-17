@@ -77,3 +77,11 @@ Shop (`/v1/businesses/{id}`): `POST /quotes`, `GET /quotes`, `GET|PUT /quotes/{q
 Customer: `GET /v1/me/requests/{rid}/quotes`, `GET /v1/public/requests/track/{token}/quotes`, `POST /v1/quotes/{qid}/approve|decline` (signed in or `X-Guest-Token`).
 Staff: `GET /v1/admin/metrics/quotes`.
 Every POST needs `Idempotency-Key`; edits, send, withdraw, approve and decline need `If-Match` with the `ETag` (or `etag` field) last seen (`428 precondition.required`, `412 precondition.failed`).
+
+## Sprint 6B endpoints (conversations)
+Customer (signed in or `X-Guest-Token`): `POST|GET /v1/conversations`, `GET /unread`, `GET /quick-replies`, `GET /{id}`, `GET|POST /{id}/messages`, `POST /{id}/read`, `PUT|DELETE /{id}/block`, `POST /{id}/messages/{mid}/report`, `POST /v1/conversations/photos` then `POST /photos/{id}/complete`.
+Shop (`/v1/businesses/{id}/conversations`): the same shape, plus `GET|POST /saved-replies` and `DELETE /saved-replies/{rid}`.
+Staff: `GET /v1/admin/message-reports`, `GET /{rid}/conversation`, `POST /{rid}/resolve`.
+Webhooks: `POST /v1/webhooks/whatsapp` (HMAC signed), `POST /v1/webhooks/sms-inbound?secret=…`.
+Sending a message needs `Idempotency-Key`.
+

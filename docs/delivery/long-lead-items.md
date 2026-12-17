@@ -20,3 +20,5 @@ Start dates are the *latest sensible* dates; earlier is better. Owner = founder 
 | L-14 | Police/RURA discussions for stolen-device protocol (IMEI) | Institutional | S8 | Stage 8 |
 | L-15 | Partnerships: telecom retail points, vocational colleges, women/youth cooperatives, e-waste collectors | Relationship building | S6 | S12 |
 | L-16 | Pilot shops: 5 committed by S3; 30 onboarded by S7 (field lead + agents) | Field work | S2 | S7 |
+| L-17 | Meta approval of the `rekebo_message_shop` and `rekebo_message_customer` templates (rw/en/fr) and of inbound messaging on the business number | Meta review times | Now | Conversations going live (S6B) |
+| L-18 | Two-way SMS short code with the aggregator, pointed at `/v1/webhooks/sms-inbound` | Operator approval | Now | SMS replies (S6B) |

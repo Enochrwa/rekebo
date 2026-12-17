@@ -27,3 +27,4 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0021](0021-notifications-requests-workers.md) | Notifications, outbox workers, guest requests and fan-out |
 | [0022](0022-honest-quote.md) | Honest Quote: quotes, immutable approval snapshot, attribution |
 | [0023](0023-repair-tickets-evidence-reviews.md) | Repair tickets, evidence photos, gated reviews, warranty card |
+| [0024](0024-conversations.md) | Conversations: threads, channel bridge, safety and retention |

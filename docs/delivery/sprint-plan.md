@@ -142,9 +142,9 @@ Non-code: PSP onboarding paperwork submitted (long lead); NCSA registration file
 
 Exit: end-to-end repair of a real phone at a pilot shop, with evidence and a review.
 
-### Sprint 6B — Conversations (proposed, not yet scheduled) ~22 pts
+### Sprint 6B — Conversations ~22 pts
 
-> **Status 2026-12-15:** proposed, needs a scheduling decision (see "Placement" below). Rationale and non-goals: [`shop-features-backlog.md`](shop-features-backlog.md) §1.
+> **Status 2026-12-17:** built as its own sprint after S6, see [`sprint-6b-report.md`](sprint-6b-report.md). The calendar shift for S7 onward (see "Placement") still has to be applied in §2. Rationale and non-goals: [`shop-features-backlog.md`](shop-features-backlog.md) §1.
 
 Goal: a customer and a shop can talk about one request, quote or repair inside Rekebo, and either side can answer from WhatsApp, SMS or the app, without either seeing the other's phone number unless they chose to share it.
 
