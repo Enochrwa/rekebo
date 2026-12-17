@@ -103,9 +103,14 @@ async def report_exists(
 
 
 async def report_page(
-    session: AsyncSession, *, status: str | None, before: UUID | None, limit: int
+    session: AsyncSession,
+    *,
+    subjects: tuple[str, ...],
+    status: str | None,
+    before: UUID | None,
+    limit: int,
 ) -> list[Report]:
-    query = select(Report)
+    query = select(Report).where(Report.subject_type.in_(subjects))
     if status:
         query = query.where(Report.status == status)
     if before:
@@ -127,9 +132,11 @@ async def open_subjects(session: AsyncSession, subject_type: str, ids: list[UUID
     return set(rows.scalars())
 
 
-async def open_report_count(session: AsyncSession) -> int:
+async def open_report_count(session: AsyncSession, subjects: tuple[str, ...]) -> int:
     rows = await session.execute(
-        select(func.count()).select_from(Report).where(Report.status == "open")
+        select(func.count())
+        .select_from(Report)
+        .where(Report.status == "open", Report.subject_type.in_(subjects))
     )
     return int(rows.scalar_one())
 

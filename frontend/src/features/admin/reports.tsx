@@ -21,7 +21,7 @@ export function ReportsQueue() {
     getNextPageParam: (last) => last.next_cursor ?? null,
   });
   const resolve = useMutation({
-    mutationFn: async (v: { id: string; action: 'dismiss' | 'hide_review' | 'hide_message' }) => unwrap(await auth.client.POST('/v1/admin/reports/{report_id}/resolve', { params: { path: { report_id: v.id } }, body: { action: v.action } })),
+    mutationFn: async (v: { id: string; action: 'dismiss' | 'hide_review' }) => unwrap(await auth.client.POST('/v1/admin/reports/{report_id}/resolve', { params: { path: { report_id: v.id } }, body: { action: v.action } })),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['admin', 'reports'] }),
   });
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
@@ -35,16 +35,57 @@ export function ReportsQueue() {
             <p className="font-semibold">{tt(`subject.${r.subject_type}`)} · {tr(`reviews.reportReasons.${r.reason}`)}</p>
             {r.note ? <p className="whitespace-pre-wrap text-sm">{r.note}</p> : null}
             <p className="text-xs text-gray-600">{new Date(r.created_at).toLocaleString()}</p>
-            {r.subject_type === 'message' ? <ReportedThread reportId={r.id} /> : null}
             <div className="grid grid-cols-2 gap-2">
-              {r.subject_type === 'review' ? <Button variant="danger" loading={resolve.isPending} onClick={() => resolve.mutate({ id: r.id, action: 'hide_review' })}>{tt('hide')}</Button> : r.subject_type === 'message' ? <Button variant="danger" loading={resolve.isPending} onClick={() => resolve.mutate({ id: r.id, action: 'hide_message' })}>{tt('hideMessage')}</Button> : <span />}
+              {r.subject_type === 'review' ? <Button variant="danger" loading={resolve.isPending} onClick={() => resolve.mutate({ id: r.id, action: 'hide_review' })}>{tt('hide')}</Button> : <span />}
               <Button variant="secondary" loading={resolve.isPending} onClick={() => resolve.mutate({ id: r.id, action: 'dismiss' })}>{tt('dismiss')}</Button>
             </div>
           </li>
         ))}
       </ul>
       {resolve.error ? <Alert kind="error">{tr(problemRef(resolve.error).key as never)}</Alert> : null}
+      <MessageReports />
     </main>
+  );
+}
+
+/** Reported chat messages: their own queue, so staff read a thread only for an open report. */
+function MessageReports() {
+  const tt = useTranslations('admin.reports');
+  const tr = useTranslations();
+  const auth = useAuthManager();
+  const qc = useQueryClient();
+  const list = useInfiniteQuery({
+    queryKey: ['admin', 'message-reports'],
+    initialPageParam: null as string | null,
+    queryFn: async ({ pageParam }) => unwrap(await auth.client.GET('/v1/admin/message-reports', { params: { query: { status: 'open', ...(pageParam ? { cursor: pageParam } : {}) } } })),
+    getNextPageParam: (last) => last.next_cursor ?? null,
+  });
+  const resolve = useMutation({
+    mutationFn: async (v: { id: string; action: 'dismiss' | 'hide_message' }) => unwrap(await auth.client.POST('/v1/admin/message-reports/{report_id}/resolve', { params: { path: { report_id: v.id } }, body: { action: v.action } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['admin', 'message-reports'] }),
+  });
+  const items = list.data?.pages.flatMap((p) => p.items) ?? [];
+  if (items.length === 0) return list.isError ? <Alert kind="error">{tr('errors.generic')}</Alert> : null;
+  return (
+    <section aria-labelledby="message-reports-h" className="space-y-3">
+      <h3 id="message-reports-h" className="font-semibold">{tt('subject.message')} · {tt('open', { count: list.data?.pages[0]?.open_count ?? 0 })}</h3>
+      <ul className="space-y-3">
+        {items.map((r) => (
+          <li key={r.id} className="space-y-2 rounded-lg border border-gray-200 p-3">
+            <p className="font-semibold">{tr(`chat.reasons.${r.reason as 'abuse'}`)}</p>
+            {r.note ? <p className="whitespace-pre-wrap text-sm">{r.note}</p> : null}
+            <p className="text-xs text-gray-600">{new Date(r.created_at).toLocaleString()}</p>
+            <ReportedThread reportId={r.id} />
+            <div className="grid grid-cols-2 gap-2">
+              <Button variant="danger" loading={resolve.isPending} onClick={() => resolve.mutate({ id: r.id, action: 'hide_message' })}>{tt('hideMessage')}</Button>
+              <Button variant="secondary" loading={resolve.isPending} onClick={() => resolve.mutate({ id: r.id, action: 'dismiss' })}>{tt('dismiss')}</Button>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {list.hasNextPage ? <Button variant="ghost" onClick={() => void list.fetchNextPage()}>{tr('requests.loadMore')}</Button> : null}
+      {resolve.error ? <Alert kind="error">{tr(problemRef(resolve.error).key as never)}</Alert> : null}
+    </section>
   );
 }
 
@@ -55,10 +96,10 @@ function ReportedThread({ reportId }: { reportId: string }) {
   const auth = useAuthManager();
   const [open, setOpen] = useState(false);
   const thread = useQuery({
-    queryKey: ['admin', 'reports', reportId, 'conversation'],
+    queryKey: ['admin', 'message-reports', reportId, 'conversation'],
     enabled: open,
     staleTime: 5 * 60_000,
-    queryFn: async () => unwrap(await auth.client.GET('/v1/admin/reports/{report_id}/conversation', { params: { path: { report_id: reportId } } })),
+    queryFn: async () => unwrap(await auth.client.GET('/v1/admin/message-reports/{report_id}/conversation', { params: { path: { report_id: reportId } } })),
   });
   if (!open) return <Button variant="secondary" onClick={() => setOpen(true)}>{tt('viewThread')}</Button>;
   return (

@@ -3,7 +3,9 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { Image, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
 import { PhotoStrip, type Photo } from '@/features/shop/PhotoStrip';
 import { newKey } from '@/features/quotes/model';
+import { useAuthManager } from '@/auth/auth-provider';
 import { useI18n } from '@/lib/i18n';
+import { uploadChatPhoto } from '@/lib/media';
 import { Banner, Button, Chip, ErrorBanner, Heading, Loading, Muted, RetryBlock, TextField, useTheme } from '@/ui';
 import { useConversationApi } from './api';
 import { inOrder, looksLikePhone, MAX_BODY, MAX_PHOTOS, REPORT_REASONS, type Message, type Outgoing, type Side } from './model';
@@ -36,6 +38,7 @@ export function ThreadScreen({ side, conversationId }: { side: Side; conversatio
   const th = useTheme();
   const qc = useQueryClient();
   const api = useConversationApi(side);
+  const auth = useAuthManager();
   const scope = side.businessId ?? 'me';
   const [text, setText] = useState('');
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -135,7 +138,7 @@ export function ThreadScreen({ side, conversationId }: { side: Side; conversatio
             {attach ? (
               <>
                 <Muted>{t('chat.photoHint')}</Muted>
-                <PhotoStrip photos={photos} onChange={setPhotos} purpose="message_photo" max={MAX_PHOTOS} label={t('chat.photos')} />
+                <PhotoStrip photos={photos} onChange={setPhotos} purpose="request_photo" max={MAX_PHOTOS} label={t('chat.photos')} upload={(uri, mime) => uploadChatPhoto(auth, uri, mime)} />
               </>
             ) : (
               <Button title={t('chat.addPhoto')} variant="ghost" onPress={() => setAttach(true)} testID="add-photo" />

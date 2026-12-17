@@ -139,15 +139,17 @@ describe('inbox, links and moderation', () => {
   it('opens a reported thread only on request and hides the message', async () => {
     const m = fakeManager({}, signedIn);
     m.client.GET.mockImplementation(async (path: string) =>
-      path.endsWith('/conversation')
+      path === '/v1/admin/reports'
+        ? ok({ items: [], next_cursor: null, open_count: 0 })
+        : path.endsWith('/conversation')
         ? ok({ conversation_id: 'c1', business_id: 'b1', shop_name: 'Keza Phones', messages: [{ id: 'm1', seq: 1, sender: 'shop', body: 'rude words', photos: [], hidden: false, reported: true, created_at: '2026-12-17T08:00:00Z' }] })
-        : ok({ items: [{ id: 'p1', subject_type: 'message', subject_id: 'm1', reason: 'abuse', note: null, status: 'open', created_at: '2026-12-17T08:00:00Z' }], next_cursor: null, open_count: 1 }),
+        : ok({ items: [{ id: 'p1', message_id: 'm1', reason: 'abuse', note: null, status: 'open', created_at: '2026-12-17T08:00:00Z' }], next_cursor: null, open_count: 1 }),
     );
     m.client.POST.mockResolvedValue(ok({}));
     renderWith(<ReportsQueue />, m);
     await userEvent.click(await screen.findByRole('button', { name: 'View conversation' }));
     expect(await screen.findByText('rude words')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Hide message' }));
-    await waitFor(() => expect(m.client.POST).toHaveBeenCalledWith('/v1/admin/reports/{report_id}/resolve', expect.objectContaining({ body: { action: 'hide_message' } })));
+    await waitFor(() => expect(m.client.POST).toHaveBeenCalledWith('/v1/admin/message-reports/{report_id}/resolve', expect.objectContaining({ body: { action: 'hide_message' } })));
   });
 });

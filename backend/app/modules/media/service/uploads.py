@@ -139,9 +139,16 @@ async def complete_upload(
     user_id: UUID | None,
     now: datetime,
     guest_ref: str | None = None,
+    chat: bool = False,
 ) -> MediaAsset:
+    """Chat photos have their own endpoints (`chat=True`), so the upload API never has to describe
+    a purpose its older clients were not told about."""
     asset = await repo.get(session, asset_id, lock=True)
-    if asset is None or not _owned(asset, user_id, guest_ref):
+    if (
+        asset is None
+        or not _owned(asset, user_id, guest_ref)
+        or (asset.purpose == "message_photo") != chat
+    ):
         raise NotFound("media.not_found")
     if asset.status == "ready":
         return asset  # idempotent
@@ -206,7 +213,7 @@ async def complete_upload(
 
 async def get_owned(session: AsyncSession, *, asset_id: UUID, user_id: UUID) -> MediaAsset:
     asset = await repo.get(session, asset_id)
-    if asset is None or asset.owner_user_id != user_id:
+    if asset is None or asset.owner_user_id != user_id or asset.purpose == "message_photo":
         raise NotFound("media.not_found")
     return asset
 

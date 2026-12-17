@@ -123,6 +123,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/message-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reported chat messages */
+        get: operations["message_report_queue_v1_admin_message_reports_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/message-reports/{report_id}/conversation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read a reported chat (audited) */
+        get: operations["reported_thread_v1_admin_message_reports__report_id__conversation_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/message-reports/{report_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resolve Message Report */
+        post: operations["resolve_message_report_v1_admin_message_reports__report_id__resolve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/metrics/pilot": {
         parameters: {
             query?: never;
@@ -221,23 +272,6 @@ export interface paths {
         };
         /** Report Queue */
         get: operations["report_queue_v1_admin_reports_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/admin/reports/{report_id}/conversation": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Read a reported chat (audited) */
-        get: operations["reported_thread_v1_admin_reports__report_id__conversation_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1612,6 +1646,43 @@ export interface paths {
         put?: never;
         /** Open the chat with one shop about my request */
         post: operations["start_v1_conversations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/conversations/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start a chat photo upload
+         * @description PUT the bytes to `url` with `headers`, then call the `complete` endpoint.
+         */
+        post: operations["start_photo_v1_conversations_photos_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/conversations/photos/{media_id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Complete Photo */
+        post: operations["complete_photo_v1_conversations_photos__media_id__complete_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3092,6 +3163,37 @@ export interface components {
             /** Slug */
             slug: string;
         };
+        /** ChatPhotoIn */
+        ChatPhotoIn: {
+            /**
+             * Content Type
+             * @enum {string}
+             */
+            content_type: "image/jpeg" | "image/png" | "image/webp";
+            /** Size Bytes */
+            size_bytes: number;
+        };
+        /** ChatPhotoUploadOut */
+        ChatPhotoUploadOut: {
+            /** Headers */
+            headers: {
+                [key: string]: string;
+            };
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Max Bytes */
+            max_bytes: number;
+            /**
+             * Method
+             * @constant
+             */
+            method: "PUT";
+            /** Url */
+            url: string;
+        };
         /** ClaimOut */
         ClaimOut: {
             /**
@@ -3268,7 +3370,7 @@ export interface components {
              * Purpose
              * @enum {string}
              */
-            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence" | "message_photo";
+            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence";
             /**
              * Size Bytes
              * @description Exact size of the file
@@ -4024,7 +4126,7 @@ export interface components {
              * Purpose
              * @enum {string}
              */
-            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence" | "message_photo";
+            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence";
             /** Reject Reason */
             reject_reason?: string | null;
             /**
@@ -4166,6 +4268,42 @@ export interface components {
              */
             reason: "abuse" | "personal_data" | "spam" | "scam" | "other";
         };
+        /** MessageReportItemOut */
+        MessageReportItemOut: {
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Handled At */
+            handled_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            /** Note */
+            note: string | null;
+            /** Outcome */
+            outcome: string | null;
+            /** Reason */
+            reason: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "actioned" | "dismissed";
+        };
         /** MessageReportOut */
         MessageReportOut: {
             /**
@@ -4173,6 +4311,23 @@ export interface components {
              * @default true
              */
             reported: boolean;
+        };
+        /** MessageReportPage */
+        MessageReportPage: {
+            /** Items */
+            items: components["schemas"]["MessageReportItemOut"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+            /** Open Count */
+            open_count: number;
+        };
+        /** MessageResolveIn */
+        MessageResolveIn: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "dismiss" | "hide_message";
         };
         /** MinVersions */
         MinVersions: {
@@ -4955,7 +5110,7 @@ export interface components {
              * Subject Type
              * @enum {string}
              */
-            subject_type: "review" | "business" | "message";
+            subject_type: "review" | "business";
         };
         /** ReportPage */
         ReportPage: {
@@ -5144,7 +5299,7 @@ export interface components {
              * Action
              * @enum {string}
              */
-            action: "dismiss" | "hide_review" | "hide_message";
+            action: "dismiss" | "hide_review";
             /** Hide Reason */
             hide_reason?: ("abuse" | "not_a_customer" | "personal_data" | "spam" | "false_information" | "other") | null;
         };
@@ -6275,6 +6430,105 @@ export interface operations {
             };
         };
     };
+    message_report_queue_v1_admin_message_reports_get: {
+        parameters: {
+            query?: {
+                status?: string;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageReportPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reported_thread_v1_admin_message_reports__report_id__conversation_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModerationThreadOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resolve_message_report_v1_admin_message_reports__report_id__resolve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageResolveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageReportItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     pilot_metrics_v1_admin_metrics_pilot_get: {
         parameters: {
             query?: {
@@ -6487,37 +6741,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReportPage"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    reported_thread_v1_admin_reports__report_id__conversation_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                report_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ModerationThreadOut"];
                 };
             };
             /** @description Validation Error */
@@ -9692,6 +9915,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ConversationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_photo_v1_conversations_photos_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Guest-Token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatPhotoIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatPhotoUploadOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    complete_photo_v1_conversations_photos__media_id__complete_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Guest-Token"?: string | null;
+            };
+            path: {
+                media_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessagePhotoOut"];
                 };
             };
             /** @description Validation Error */

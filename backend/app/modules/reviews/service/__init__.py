@@ -251,10 +251,21 @@ async def open_message_reports(session: AsyncSession, message_ids: list[UUID]) -
     return await repo.open_subjects(session, "message", message_ids)
 
 
+PUBLIC_SUBJECTS = ("review", "business")
+MESSAGE_SUBJECTS = ("message",)
+
+
 async def report_queue(
-    session: AsyncSession, *, status: str | None, before: UUID | None, limit: int
+    session: AsyncSession,
+    *,
+    status: str | None,
+    before: UUID | None,
+    limit: int,
+    subjects: tuple[str, ...] = PUBLIC_SUBJECTS,
 ) -> list[Report]:
-    return await repo.report_page(session, status=status, before=before, limit=limit)
+    return await repo.report_page(
+        session, subjects=subjects, status=status, before=before, limit=limit
+    )
 
 
 async def resolve_report(
@@ -300,8 +311,8 @@ async def resolve_report(
     return row
 
 
-async def open_reports(session: AsyncSession) -> int:
-    return await repo.open_report_count(session)
+async def open_reports(session: AsyncSession, subjects: tuple[str, ...] = PUBLIC_SUBJECTS) -> int:
+    return await repo.open_report_count(session, subjects)
 
 
 async def platform_stats(session: AsyncSession, since: datetime) -> dict[str, object]:

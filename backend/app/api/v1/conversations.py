@@ -30,14 +30,20 @@ from app.modules.audit import service as audit
 from app.modules.businesses import service as businesses
 from app.modules.conversations import service
 from app.modules.conversations.schemas import (
+    ChatPhotoIn,
+    ChatPhotoUploadOut,
     ConversationOut,
     ConversationPage,
     ConversationStartIn,
     MessageIn,
     MessageOut,
     MessagePage,
+    MessagePhotoOut,
     MessageReportIn,
+    MessageReportItemOut,
     MessageReportOut,
+    MessageReportPage,
+    MessageResolveIn,
     ModerationMessageOut,
     ModerationThreadOut,
     QuickRepliesOut,
@@ -189,6 +195,77 @@ def _quick_replies(side: str, lang: str, saved: list[Any]) -> QuickRepliesOut:
         ],
         saved=[SavedReplyOut(id=r.id, body=r.body) for r in saved],
     )
+
+
+# --- photos -----------------------------------------------------------------------------------
+
+
+async def _uploader(
+    session: AsyncSession, ctx: Any, principal: Any, guest: str | None
+) -> tuple[UUID | None, str | None]:
+    """(user id, guest ref) for someone about to attach a photo: a signed-in person on either side
+    of a thread, or a phone-verified guest."""
+    if principal is not None:
+        return principal.user_id, None
+    return None, await _who(session, ctx, None, guest)
+
+
+@router.post(
+    "/conversations/photos",
+    status_code=201,
+    response_model=ChatPhotoUploadOut,
+    summary="Start a chat photo upload",
+    description="PUT the bytes to `url` with `headers`, then call the `complete` endpoint.",
+)
+async def start_photo(
+    body: ChatPhotoIn,
+    session: DbSession,
+    quotes_ctx: QuotesCtx,
+    media_ctx: MediaCtx,
+    principal: OptionalPrincipal,
+    guest: GuestHeader = None,
+) -> ChatPhotoUploadOut:
+    user_id, guest_ref = await _uploader(session, quotes_ctx, principal, guest)
+    created = await media.create_upload(
+        session,
+        media_ctx,
+        user_id=user_id,
+        guest_ref=guest_ref,
+        purpose="message_photo",
+        content_type=body.content_type,
+        size_bytes=body.size_bytes,
+        now=utcnow(),
+    )
+    return ChatPhotoUploadOut(
+        id=created.asset.id,
+        method="PUT",
+        url=created.upload.url,
+        headers=created.upload.headers,
+        max_bytes=created.max_bytes,
+    )
+
+
+@router.post("/conversations/photos/{media_id}/complete", response_model=MessagePhotoOut)
+async def complete_photo(
+    media_id: UUID,
+    session: DbSession,
+    quotes_ctx: QuotesCtx,
+    media_ctx: MediaCtx,
+    principal: OptionalPrincipal,
+    guest: GuestHeader = None,
+) -> MessagePhotoOut:
+    user_id, guest_ref = await _uploader(session, quotes_ctx, principal, guest)
+    asset = await media.complete_upload(
+        session,
+        media_ctx,
+        asset_id=media_id,
+        user_id=user_id,
+        guest_ref=guest_ref,
+        now=utcnow(),
+        chat=True,
+    )
+    variants = await media.signed_variants(media_ctx, asset)
+    return MessagePhotoOut(id=asset.id, variants={k: str(v["url"]) for k, v in variants.items()})
 
 
 # --- customer ---------------------------------------------------------------------------------
@@ -621,7 +698,7 @@ async def shop_report(
 
 
 @router.get(
-    "/admin/reports/{report_id}/conversation",
+    "/admin/message-reports/{report_id}/conversation",
     response_model=ModerationThreadOut,
     tags=["admin"],
     summary="Read a reported chat (audited)",
@@ -670,3 +747,92 @@ async def reported_thread(
             for m, view in zip(rows, shown, strict=True)
         ],
     )
+
+
+@router.get(
+    "/admin/message-reports",
+    response_model=MessageReportPage,
+    tags=["admin"],
+    summary="Reported chat messages",
+)
+async def message_report_queue(
+    _: Moderators,
+    session: DbSession,
+    status: Annotated[str, Query(pattern="^(open|actioned|dismissed)$")] = "open",
+    cursor: str | None = None,
+    limit: Limit = 20,
+) -> MessageReportPage:
+    decoded = decode_cursor(cursor)
+    try:
+        before = UUID(decoded["id"]) if decoded else None
+    except (KeyError, ValueError, TypeError) as exc:
+        raise AppError("pagination.invalid_cursor", status=400, title="Invalid cursor") from exc
+    rows = await reviews.report_queue(
+        session,
+        status=status,
+        before=before,
+        limit=limit + 1,
+        subjects=reviews.MESSAGE_SUBJECTS,
+    )
+    page = rows[:limit]
+    return MessageReportPage(
+        items=[_report_item(r) for r in page],
+        next_cursor=encode_cursor({"id": str(page[-1].id)}) if len(rows) > limit and page else None,
+        open_count=await reviews.open_reports(session, reviews.MESSAGE_SUBJECTS),
+    )
+
+
+def _report_item(r: Any) -> MessageReportItemOut:
+    return MessageReportItemOut(
+        id=r.id,
+        message_id=r.subject_id,
+        business_id=r.subject_business_id,
+        reason=r.reason,
+        note=r.note,
+        status=r.status,
+        outcome=r.outcome,
+        created_at=r.created_at,
+        handled_at=r.handled_at,
+    )
+
+
+@router.post(
+    "/admin/message-reports/{report_id}/resolve",
+    response_model=MessageReportItemOut,
+    tags=["admin"],
+)
+async def resolve_message_report(
+    report_id: UUID, body: MessageResolveIn, staff: Moderators, session: DbSession
+) -> MessageReportItemOut:
+    pending = await reviews.get_report(session, report_id)
+    if pending.subject_type != "message":
+        raise NotFound("report.not_found")
+    if body.action == "hide_message" and pending.status == "open":
+        known = ("abuse", "personal_data", "spam", "scam")
+        await service.hide(
+            session,
+            pending.subject_id,
+            reason=pending.reason if pending.reason in known else "other",
+            now=utcnow(),
+        )
+    row = await reviews.resolve_report(
+        session,
+        report_id=report_id,
+        staff_user_id=staff.user_id,
+        action=body.action,
+        hide_reason=None,
+        now=utcnow(),
+    )
+    await _close_to_staff(session, row.subject_id)
+    return _report_item(row)
+
+
+async def _close_to_staff(session: AsyncSession, message_id: UUID) -> None:
+    """Once no report about a thread is open, staff can no longer read it."""
+    async with system_context(session):
+        message = await service.message(session, message_id)
+        if message is None:
+            return
+        ids = await service.message_ids(session, message.conversation_id)
+    if not await reviews.open_message_reports(session, ids):
+        await service.clear_reported(session, message.conversation_id)

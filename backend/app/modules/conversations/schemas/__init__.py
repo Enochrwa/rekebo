@@ -135,3 +135,38 @@ class ModerationThreadOut(BaseModel):
     business_id: UUID
     shop_name: str
     messages: list[ModerationMessageOut]
+
+
+class ChatPhotoIn(BaseModel):
+    content_type: Literal["image/jpeg", "image/png", "image/webp"]
+    size_bytes: int = Field(gt=0)
+
+
+class ChatPhotoUploadOut(BaseModel):
+    id: UUID
+    method: Literal["PUT"]
+    url: str
+    headers: dict[str, str]
+    max_bytes: int
+
+
+class MessageReportItemOut(BaseModel):
+    id: UUID
+    message_id: UUID
+    business_id: UUID
+    reason: str
+    note: str | None
+    status: Literal["open", "actioned", "dismissed"]
+    outcome: str | None
+    created_at: datetime
+    handled_at: datetime | None
+
+
+class MessageReportPage(BaseModel):
+    items: list[MessageReportItemOut]
+    next_cursor: str | None
+    open_count: int
+
+
+class MessageResolveIn(BaseModel):
+    action: Literal["dismiss", "hide_message"]

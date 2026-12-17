@@ -9,7 +9,7 @@ from app.workers import sweeps
 from sqlalchemy import text
 
 from tests.conftest import auth, make_image, sign_in, upload
-from tests.conversations.helpers import SECRET, SMS_SECRET, Chat, open_chat, whatsapp
+from tests.conversations.helpers import SECRET, SMS_SECRET, Chat, chat_photo, open_chat, whatsapp
 from tests.quotes.helpers import idem, send_quote
 from tests.s3 import staff_sign_in
 from tests.s4 import guest, headers, opted_in_shop, request_body
@@ -216,11 +216,19 @@ async def test_report_moderate_and_audit(make_env, admin_engine) -> None:  # typ
     )
     assert mine.status_code == 422
 
-    queue = (await env.client.get("/v1/admin/reports", headers=auth(staff))).json()
-    report = next(r for r in queue["items"] if r["subject_id"] == rude["id"])
-    assert report["subject_type"] == "message"
+    queue = (await env.client.get("/v1/admin/message-reports", headers=auth(staff))).json()
+    report = next(r for r in queue["items"] if r["message_id"] == rude["id"])
+    # The older queue never shows, or acts on, a message report.
+    older = (await env.client.get("/v1/admin/reports", headers=auth(staff))).json()
+    assert report["id"] not in [r["id"] for r in older["items"]]
+    wrong = await env.client.post(
+        f"/v1/admin/reports/{report['id']}/resolve",
+        json={"action": "dismiss"},
+        headers=auth(staff),
+    )
+    assert wrong.status_code == 404
     seen = await env.client.get(
-        f"/v1/admin/reports/{report['id']}/conversation", headers=auth(staff)
+        f"/v1/admin/message-reports/{report['id']}/conversation", headers=auth(staff)
     )
     assert seen.status_code == 200, seen.text
     assert [(m["body"], m["reported"]) for m in seen.json()["messages"]] == [
@@ -229,7 +237,7 @@ async def test_report_moderate_and_audit(make_env, admin_engine) -> None:  # typ
     ]
     assert chat.phone not in seen.text and chat.tokens["phone"] not in seen.text
     resolved = await env.client.post(
-        f"/v1/admin/reports/{report['id']}/resolve",
+        f"/v1/admin/message-reports/{report['id']}/resolve",
         json={"action": "hide_message"},
         headers=auth(staff),
     )
@@ -238,7 +246,7 @@ async def test_report_moderate_and_audit(make_env, admin_engine) -> None:  # typ
     hidden = (await chat.customer_thread())[0]
     assert hidden["hidden"] is True and hidden["body"] is None
     closed = await env.client.get(
-        f"/v1/admin/reports/{report['id']}/conversation", headers=auth(staff)
+        f"/v1/admin/message-reports/{report['id']}/conversation", headers=auth(staff)
     )
     assert closed.status_code == 404, "a handled report closes the thread to staff again"
     async with admin_engine.connect() as conn:
@@ -286,7 +294,7 @@ async def test_signing_in_keeps_the_guest_thread(make_env) -> None:  # type: ign
 async def test_photos_must_be_the_senders_own(make_env) -> None:  # type: ignore[no-untyped-def]
     env = await make_env(**SETTINGS)
     chat = await open_chat(env)
-    photo = await upload(env, chat.tokens, purpose="message_photo", data=make_image((900, 600)))
+    photo = await chat_photo(env, auth(chat.tokens), make_image((900, 600)))
     stolen = await chat.customer_says(photo_media_ids=[photo["id"]])
     assert stolen.status_code == 422 and stolen.json()["code"] == "media.not_usable"
     wrong = await upload(env, chat.tokens, purpose="evidence", data=make_image((900, 600)))
@@ -363,7 +371,7 @@ async def test_a_held_alert_is_dropped_once_read(make_env, admin_engine) -> None
 async def test_old_words_and_photos_are_erased_unless_reported(make_env) -> None:  # type: ignore[no-untyped-def]
     env = await make_env(**SETTINGS)
     chat = await open_chat(env)
-    photo = await upload(env, chat.tokens, purpose="message_photo", data=make_image((900, 600)))
+    photo = await chat_photo(env, auth(chat.tokens), make_image((900, 600)))
     await chat.shop_says("old words", photo_media_ids=[photo["id"]])
     clock.advance(timedelta(days=731))
     await sweeps.sweep(get_sessionmaker(), env.settings)
@@ -371,3 +379,31 @@ async def test_old_words_and_photos_are_erased_unless_reported(make_env) -> None
     chat.guest = {"X-Guest-Token": token}
     (message,) = await chat.customer_thread()
     assert message["removed"] is True and message["body"] is None and message["photos"] == []
+
+
+async def test_chat_photos_stay_out_of_the_upload_api(make_env) -> None:  # type: ignore[no-untyped-def]
+    env = await make_env(**SETTINGS)
+    chat = await open_chat(env)
+    photo = await chat_photo(env, auth(chat.tokens), make_image((900, 600)))
+    assert set(photo["variants"]) == {"w480", "w1600"}
+    seen = await env.client.get(f"/v1/media/{photo['id']}", headers=auth(chat.tokens))
+    assert seen.status_code == 404
+    done = await env.client.post(f"/v1/media/{photo['id']}/complete", headers=auth(chat.tokens))
+    assert done.status_code == 404
+    old = await env.client.post(
+        "/v1/media",
+        json={"purpose": "message_photo", "content_type": "image/jpeg", "size_bytes": 10},
+        headers=auth(chat.tokens),
+    )
+    assert old.status_code == 422
+    stranger = await env.client.post(
+        "/v1/conversations/photos", json={"content_type": "image/jpeg", "size_bytes": 10}
+    )
+    assert stranger.status_code == 401
+    guest = await chat_photo(env, chat.guest, make_image((600, 600)))
+    sent = await env.client.post(
+        f"/v1/conversations/{chat.id}/messages",
+        json={"photo_media_ids": [guest["id"]]},
+        headers={**chat.guest, "Idempotency-Key": "guest-photo-1234"},
+    )
+    assert sent.status_code == 201, sent.text

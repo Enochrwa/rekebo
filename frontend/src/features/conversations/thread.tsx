@@ -7,10 +7,9 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useAuthManager } from '@/features/auth/auth-provider';
 import { MultiPhoto, type Photo } from '@/features/common/multi-photo';
-import { uploadGuestImage } from '@/features/shop/images';
 import { problemRef } from '@/lib/api-errors';
 import { publicClient } from '@/lib/public-client';
-import { conversationApi, looksLikePhone, REPORT_REASONS, sideKey, type ConversationApi, type Message, type Outgoing, type ReportReason, type Side } from './api';
+import { conversationApi, looksLikePhone, REPORT_REASONS, sideKey, uploadChatPhoto, type ConversationApi, type Message, type Outgoing, type ReportReason, type Side } from './api';
 import { SavedReplies } from './saved-replies';
 
 export const OPEN_POLL_MS = 5_000;
@@ -137,8 +136,8 @@ function Composer({ side, api, conversationId, onSent }: { side: Side; api: Conv
       {looksLikePhone(text) ? <Alert kind="info">{t('phoneWarning')}</Alert> : null}
       {attach ? (
         <MultiPhoto
-          auth={auth} purpose="message_photo" max={MAX_PHOTOS} value={photos} onChange={setPhotos} label={t('photos')} hint={t('photoHint')}
-          {...(side.kind === 'guest' ? { upload: (f: File) => uploadGuestImage(publicClient(), side.token, f, 'message_photo') } : {})}
+          auth={auth} purpose="request_photo" max={MAX_PHOTOS} value={photos} onChange={setPhotos} label={t('photos')} hint={t('photoHint')}
+          upload={(f) => uploadChatPhoto(side, auth, publicClient(), f)}
         />
       ) : (
         <Button variant="ghost" className="!w-auto" onClick={() => setAttach(true)}>{t('addPhoto')}</Button>

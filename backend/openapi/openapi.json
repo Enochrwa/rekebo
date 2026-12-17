@@ -1014,6 +1014,68 @@
         "title": "CategoryRef",
         "type": "object"
       },
+      "ChatPhotoIn": {
+        "properties": {
+          "content_type": {
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ],
+            "title": "Content Type",
+            "type": "string"
+          },
+          "size_bytes": {
+            "exclusiveMinimum": 0.0,
+            "title": "Size Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "content_type",
+          "size_bytes"
+        ],
+        "title": "ChatPhotoIn",
+        "type": "object"
+      },
+      "ChatPhotoUploadOut": {
+        "properties": {
+          "headers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Headers",
+            "type": "object"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "max_bytes": {
+            "title": "Max Bytes",
+            "type": "integer"
+          },
+          "method": {
+            "const": "PUT",
+            "title": "Method",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "method",
+          "url",
+          "headers",
+          "max_bytes"
+        ],
+        "title": "ChatPhotoUploadOut",
+        "type": "object"
+      },
       "ClaimOut": {
         "properties": {
           "business_id": {
@@ -1458,8 +1520,7 @@
               "shop_cover",
               "shop_photo",
               "request_photo",
-              "evidence",
-              "message_photo"
+              "evidence"
             ],
             "title": "Purpose",
             "type": "string"
@@ -3605,8 +3666,7 @@
               "shop_cover",
               "shop_photo",
               "request_photo",
-              "evidence",
-              "message_photo"
+              "evidence"
             ],
             "title": "Purpose",
             "type": "string"
@@ -3979,6 +4039,90 @@
         "title": "MessageReportIn",
         "type": "object"
       },
+      "MessageReportItemOut": {
+        "properties": {
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "handled_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Handled At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "message_id": {
+            "format": "uuid",
+            "title": "Message Id",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "actioned",
+              "dismissed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "message_id",
+          "business_id",
+          "reason",
+          "note",
+          "status",
+          "outcome",
+          "created_at",
+          "handled_at"
+        ],
+        "title": "MessageReportItemOut",
+        "type": "object"
+      },
       "MessageReportOut": {
         "properties": {
           "reported": {
@@ -3988,6 +4132,56 @@
           }
         },
         "title": "MessageReportOut",
+        "type": "object"
+      },
+      "MessageReportPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MessageReportItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "open_count": {
+            "title": "Open Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "open_count"
+        ],
+        "title": "MessageReportPage",
+        "type": "object"
+      },
+      "MessageResolveIn": {
+        "properties": {
+          "action": {
+            "enum": [
+              "dismiss",
+              "hide_message"
+            ],
+            "title": "Action",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "MessageResolveIn",
         "type": "object"
       },
       "MinVersions": {
@@ -5979,8 +6173,7 @@
           "subject_type": {
             "enum": [
               "review",
-              "business",
-              "message"
+              "business"
             ],
             "title": "Subject Type",
             "type": "string"
@@ -6495,8 +6688,7 @@
           "action": {
             "enum": [
               "dismiss",
-              "hide_review",
-              "hide_message"
+              "hide_review"
             ],
             "title": "Action",
             "type": "string"
@@ -9457,6 +9649,177 @@
         ]
       }
     },
+    "/v1/admin/message-reports": {
+      "get": {
+        "operationId": "message_report_queue_v1_admin_message_reports_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "default": "open",
+              "pattern": "^(open|actioned|dismissed)$",
+              "title": "Status",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageReportPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reported chat messages",
+        "tags": [
+          "conversations",
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/message-reports/{report_id}/conversation": {
+      "get": {
+        "operationId": "reported_thread_v1_admin_message_reports__report_id__conversation_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "report_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Report Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModerationThreadOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read a reported chat (audited)",
+        "tags": [
+          "conversations",
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/message-reports/{report_id}/resolve": {
+      "post": {
+        "operationId": "resolve_message_report_v1_admin_message_reports__report_id__resolve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "report_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Report Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageResolveIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageReportItemOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resolve Message Report",
+        "tags": [
+          "conversations",
+          "admin"
+        ]
+      }
+    },
     "/v1/admin/metrics/pilot": {
       "get": {
         "description": "Pilot report numbers (S6-07): repairs, evidence coverage, time to ready, reviews.",
@@ -9838,50 +10201,6 @@
         "summary": "Report Queue",
         "tags": [
           "tickets"
-        ]
-      }
-    },
-    "/v1/admin/reports/{report_id}/conversation": {
-      "get": {
-        "operationId": "reported_thread_v1_admin_reports__report_id__conversation_get",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "report_id",
-            "required": true,
-            "schema": {
-              "format": "uuid",
-              "title": "Report Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ModerationThreadOut"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "summary": "Read a reported chat (audited)",
-        "tags": [
-          "conversations",
-          "admin"
         ]
       }
     },
@@ -15694,6 +16013,125 @@
           }
         },
         "summary": "Open the chat with one shop about my request",
+        "tags": [
+          "conversations"
+        ]
+      }
+    },
+    "/v1/conversations/photos": {
+      "post": {
+        "description": "PUT the bytes to `url` with `headers`, then call the `complete` endpoint.",
+        "operationId": "start_photo_v1_conversations_photos_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatPhotoIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatPhotoUploadOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start a chat photo upload",
+        "tags": [
+          "conversations"
+        ]
+      }
+    },
+    "/v1/conversations/photos/{media_id}/complete": {
+      "post": {
+        "operationId": "complete_photo_v1_conversations_photos__media_id__complete_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "media_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Media Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessagePhotoOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Complete Photo",
         "tags": [
           "conversations"
         ]

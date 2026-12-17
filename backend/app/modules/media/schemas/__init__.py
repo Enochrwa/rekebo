@@ -3,9 +3,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-Purpose = Literal[
-    "shop_logo", "shop_cover", "shop_photo", "request_photo", "evidence", "message_photo"
-]
+Purpose = Literal["shop_logo", "shop_cover", "shop_photo", "request_photo", "evidence"]
 ContentType = Literal["image/jpeg", "image/png", "image/webp"]
 
 

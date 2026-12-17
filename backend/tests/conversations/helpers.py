@@ -115,3 +115,16 @@ async def whatsapp(
         content=raw,
         headers={"X-Hub-Signature-256": signature or signed},
     )
+
+
+async def chat_photo(env: Env, headers: dict[str, str], data: bytes) -> dict:  # type: ignore[type-arg]
+    """create -> PUT -> complete through the chat photo endpoints."""
+    body = {"content_type": "image/jpeg", "size_bytes": len(data)}
+    made = await env.client.post("/v1/conversations/photos", json=body, headers=headers)
+    assert made.status_code == 201, made.text
+    put = await env.client.put(made.json()["url"], content=data, headers=made.json()["headers"])
+    assert put.status_code == 200, put.text
+    url = f"/v1/conversations/photos/{made.json()['id']}/complete"
+    done = await env.client.post(url, headers=headers)
+    assert done.status_code == 200, done.text
+    return done.json()  # type: ignore[no-any-return]

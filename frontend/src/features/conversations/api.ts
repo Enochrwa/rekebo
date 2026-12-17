@@ -1,4 +1,5 @@
 import { unwrap, type ApiClient, type AuthManager, type components } from '@rekebo/api-client';
+import { resizeImage, type Uploaded } from '@/features/shop/images';
 import { apiLang } from '@/lib/public-client';
 
 export type Conversation = components['schemas']['ConversationOut'];
@@ -123,3 +124,18 @@ export function conversationApi(side: Side, auth: AuthManager, pub: ApiClient): 
 
 /** A Rwandan mobile number typed into a message: warn before the sender gives theirs away. */
 export const looksLikePhone = (text: string): boolean => /(?:\+?250[\s.-]?|\b0)7[2389](?:[\s.-]?\d){7}\b/.test(text);
+
+/** Chat photos have their own upload endpoints, for accounts and phone-verified guests alike. */
+export async function uploadChatPhoto(side: Side, auth: AuthManager, pub: ApiClient, file: File): Promise<Uploaded> {
+  const client = side.kind === 'guest' ? pub : auth.client;
+  const header = (side.kind === 'guest' ? { 'X-Guest-Token': side.token } : {}) as never;
+  const blob = await resizeImage(file, 1600);
+  const created = unwrap(
+    await client.POST('/v1/conversations/photos', { params: { header }, body: { content_type: (blob.type || file.type) as 'image/jpeg', size_bytes: blob.size } }),
+  );
+  const put = await fetch(created.url, { method: created.method, headers: created.headers, body: blob });
+  if (!put.ok) throw new Error(`upload failed: ${put.status}`);
+  const done = unwrap(await client.POST('/v1/conversations/photos/{media_id}/complete', { params: { header, path: { media_id: created.id } } }));
+  const variants = Object.fromEntries(Object.entries(done.variants).map(([name, url]) => [name, { url, width: 0, height: 0 }]));
+  return { id: done.id, variants };
+}

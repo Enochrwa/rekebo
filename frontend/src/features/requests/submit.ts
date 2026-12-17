@@ -44,5 +44,5 @@ export async function uploadRequestPhoto(
   who: { guestToken: string; client: ApiClient } | { auth: AuthManager },
 ): Promise<string> {
   if ('auth' in who) return (await uploadImage(who.auth, file, 'request_photo')).id;
-  return (await uploadGuestImage(who.client, who.guestToken, file, 'request_photo')).id;
+  return (await uploadGuestImage(who.client, who.guestToken, file)).id;
 }

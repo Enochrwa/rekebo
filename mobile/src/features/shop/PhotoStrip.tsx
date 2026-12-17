@@ -16,8 +16,12 @@ export interface Photo {
  * photo, not the batch. `cameraOnly` is for evidence, which must be taken on the spot.
  */
 export function PhotoStrip({
-  photos, onChange, purpose, max, cameraOnly, label,
-}: { photos: Photo[]; onChange: (p: Photo[]) => void; purpose: PhotoPurpose; max: number; cameraOnly?: boolean; label: string }) {
+  photos, onChange, purpose, max, cameraOnly, label, upload,
+}: {
+  photos: Photo[]; onChange: (p: Photo[]) => void; purpose: PhotoPurpose; max: number; cameraOnly?: boolean; label: string;
+  /** Overrides the standard upload, for photos with their own endpoints. */
+  upload?: (uri: string, mime?: string | null) => Promise<{ id: string }>;
+}) {
   const { t } = useI18n();
   const th = useTheme();
   const auth = useAuthManager();
@@ -35,7 +39,7 @@ export function PhotoStrip({
     }
     setBusy(true);
     try {
-      const up = await uploadPhoto(auth, shot.photo.uri, purpose, shot.photo.mime);
+      const up = upload ? await upload(shot.photo.uri, shot.photo.mime) : await uploadPhoto(auth, shot.photo.uri, purpose, shot.photo.mime);
       onChange([...photos, { id: up.id, uri: shot.photo.uri }]);
     } catch (e) {
       setError(e);
