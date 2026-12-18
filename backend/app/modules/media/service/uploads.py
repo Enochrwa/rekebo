@@ -35,7 +35,10 @@ PURPOSE_POLICY: dict[str, tuple[str, str]] = {
     "request_photo": ("C2", PRIVATE),
     "evidence": ("C2", PRIVATE),
     "message_photo": ("C2", PRIVATE),
+    "receipt": ("C2", PRIVATE),
 }
+# Purposes with their own upload endpoints: the general upload API never describes them.
+OWN_ENDPOINTS = ("message_photo", "receipt")
 IMMUTABLE = "public, max-age=31536000, immutable"
 _gate: asyncio.Semaphore | None = None
 
@@ -140,6 +143,7 @@ async def complete_upload(
     now: datetime,
     guest_ref: str | None = None,
     chat: bool = False,
+    receipt: bool = False,
 ) -> MediaAsset:
     """Chat photos have their own endpoints (`chat=True`), so the upload API never has to describe
     a purpose its older clients were not told about."""
@@ -148,6 +152,7 @@ async def complete_upload(
         asset is None
         or not _owned(asset, user_id, guest_ref)
         or (asset.purpose == "message_photo") != chat
+        or (asset.purpose == "receipt") != receipt
     ):
         raise NotFound("media.not_found")
     if asset.status == "ready":
@@ -213,7 +218,7 @@ async def complete_upload(
 
 async def get_owned(session: AsyncSession, *, asset_id: UUID, user_id: UUID) -> MediaAsset:
     asset = await repo.get(session, asset_id)
-    if asset is None or asset.owner_user_id != user_id or asset.purpose == "message_photo":
+    if asset is None or asset.owner_user_id != user_id or asset.purpose in OWN_ENDPOINTS:
         raise NotFound("media.not_found")
     return asset
 

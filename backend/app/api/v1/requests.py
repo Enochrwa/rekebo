@@ -26,6 +26,7 @@ from app.db.session import DbSession
 from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
 from app.modules.conversations import service as conversations
+from app.modules.devices import service as devices
 from app.modules.geo import service as geo
 from app.modules.identity import service as identity
 from app.modules.identity.schemas import RESEND_AFTER, OtpRequestOut
@@ -406,6 +407,12 @@ async def _as_me(session: AsyncSession, ctx: service.RequestsContext, user_id: U
         )
         await conversations.claim_guest_threads(
             session, guest_ref=service.guest_ref(ctx, phone), user_ref=service.user_ref(user_id)
+        )
+        await devices.claim_guest_devices(
+            session,
+            guest_ref=service.guest_ref(ctx, phone),
+            user_ref=service.user_ref(user_id),
+            user_id=user_id,
         )
     ref = service.user_ref(user_id)
     await set_customer_ref(session, ref)

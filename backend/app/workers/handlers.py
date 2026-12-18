@@ -21,6 +21,7 @@ from app.integrations.storage import build_storage
 from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
 from app.modules.conversations import service as conversations
+from app.modules.devices import service as devices
 from app.modules.geo import service as geo
 from app.modules.identity import service as identity
 from app.modules.media import service as media
@@ -31,7 +32,7 @@ from app.modules.requests import service as requests
 from app.modules.reviews import service as reviews
 from app.modules.tickets import service as tickets
 from app.modules.tickets.service import pure as ticket_rules
-from app.workers import chat_alerts
+from app.workers import chat_alerts, passport_bridge
 from app.workers.dispatcher import HandlerRegistry
 
 REVIEW_INVITE = "ticket.review_invite"
@@ -42,6 +43,7 @@ class WorkerDeps:
     requests: requests.RequestsContext
     quotes: quotes.QuotesContext
     notifications: notifications.NotificationContext
+    devices: devices.DevicesContext
 
 
 def build_deps(settings: Settings, channels: ChannelRegistry | None = None) -> WorkerDeps:
@@ -58,6 +60,7 @@ def build_deps(settings: Settings, channels: ChannelRegistry | None = None) -> W
         notifications=notifications.NotificationContext(
             settings, hasher, channels or build_channel_registry(settings)
         ),
+        devices=devices.build_context(settings, media_ctx),
     )
 
 
@@ -391,6 +394,11 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
                 available_at=utcnow() + timedelta(hours=24),
             )
 
+    async def record_passport(session: AsyncSession, payload: dict[str, object]) -> None:
+        ticket = await tickets.load_for_worker(session, UUID(str(payload["ticket_id"])))
+        if ticket is not None:
+            await passport_bridge.record_collected(session, deps.devices, ticket)
+
     async def review_invite(session: AsyncSession, payload: dict[str, object]) -> None:
         ticket, shop = await ticket_and_shop(session, payload)
         if ticket is None or await reviews.for_ticket(session, ticket.id) is not None:
@@ -476,7 +484,13 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
     registry.register(tickets.STATUS_CHANGED, ticket_status_changed)
     registry.register(tickets.CANCELLED, ticket_cancelled)
     registry.register(tickets.HANDED_OVER, ticket_handed_over)
-    registry.register(tickets.COLLECTED, ticket_collected)
+
+    async def collected(session: AsyncSession, payload: dict[str, object]) -> None:
+        # One transaction: the history and the alerts are written together or retried together.
+        await record_passport(session, payload)
+        await ticket_collected(session, payload)
+
+    registry.register(tickets.COLLECTED, collected)
     registry.register(REVIEW_INVITE, review_invite)
     registry.register(reviews.CREATED, review_created)
     registry.register(conversations.MESSAGE_SENT, message_sent)

@@ -135,6 +135,8 @@ class PublicWarrantyOut(BaseModel):
     warranty: WarrantyOut
     covered_total: int
     currency: str
+    # The device's Passport, once this repair is part of it (`/p/{code}`).
+    passport_code: str | None = None
 
 
 class DashboardOut(BaseModel):

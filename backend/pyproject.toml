@@ -322,3 +322,30 @@ type = "forbidden"
 source_modules = ["app.modules.requests"]
 forbidden_modules = ["app.modules.quotes"]
 allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Passport is a leaf: it takes ids and payloads, and imports no other module"
+type = "forbidden"
+source_modules = ["app.modules.passport"]
+forbidden_modules = [
+  "app.modules.devices", "app.modules.tickets", "app.modules.requests", "app.modules.quotes",
+  "app.modules.businesses", "app.modules.identity", "app.modules.media", "app.modules.catalog",
+]
+
+[[tool.importlinter.contracts]]
+name = "Devices uses only the passport and media facades"
+type = "forbidden"
+source_modules = ["app.modules.devices"]
+forbidden_modules = [
+  "app.modules.tickets", "app.modules.requests", "app.modules.quotes", "app.modules.reviews",
+  "app.modules.businesses", "app.modules.identity", "app.modules.conversations",
+  "app.modules.passport.repo", "app.modules.media.repo",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Other modules reach devices only through its service facade"
+type = "forbidden"
+source_modules = ["app.api", "app.workers", "app.modules.tickets", "app.modules.admin"]
+forbidden_modules = ["app.modules.devices.repo", "app.modules.devices.models"]
+allow_indirect_imports = true

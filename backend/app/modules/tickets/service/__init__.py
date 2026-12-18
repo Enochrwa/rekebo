@@ -593,6 +593,22 @@ def card_available(ticket: Ticket) -> bool:
     return ticket.status in ("ready", "collected")
 
 
+# --- facade for the Passport ---------------------------------------------------------------
+
+
+async def collected_page(
+    session: AsyncSession, *, after: UUID | None, limit: int = 200
+) -> list[Ticket]:
+    async with system_context(session):
+        return await repo.collected_page(session, after=after, limit=limit)
+
+
+async def shop_has_job(session: AsyncSession, business_id: UUID, request_ids: list[UUID]) -> bool:
+    """Is one of these requests a repair this shop has (or had), not cancelled?"""
+    found = await repo.by_requests(session, request_ids)
+    return any(t.business_id == business_id and t.status != "cancelled" for t in found.values())
+
+
 # --- facade for reviews and dashboards ---------------------------------------------------------
 
 

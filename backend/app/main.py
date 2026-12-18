@@ -5,7 +5,16 @@ from contextlib import asynccontextmanager, suppress
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import conversations, discovery, meta, notifications, quotes, requests, tickets
+from app.api.v1 import (
+    conversations,
+    devices,
+    discovery,
+    meta,
+    notifications,
+    quotes,
+    requests,
+    tickets,
+)
 from app.core.channels import ChannelRegistry
 from app.core.config import Settings, get_settings
 from app.core.errors import register_error_handlers
@@ -23,6 +32,7 @@ from app.modules.admin.api import router as admin_router
 from app.modules.businesses.api import root as businesses_router
 from app.modules.businesses.service import BusinessContext
 from app.modules.catalog.api import routers as catalog_routers
+from app.modules.devices.service import build_context as build_devices_context
 from app.modules.geo.api import router as geo_router
 from app.modules.identity.api import router as identity_router
 from app.modules.identity.service import IdentityContext
@@ -83,6 +93,7 @@ def create_app(
     app.state.requests = RequestsContext(settings, hasher, media_ctx)
     app.state.quotes = QuotesContext(settings, app.state.requests)
     app.state.tickets = TicketsContext(settings, media_ctx)
+    app.state.devices = build_devices_context(settings, media_ctx)
     app.state.notifications = NotificationContext(settings, hasher, app.state.identity.channels)
     app.add_middleware(
         CORSMiddleware,
@@ -121,6 +132,7 @@ def create_app(
     v1.include_router(tickets.router)
     v1.include_router(conversations.router)
     v1.include_router(notifications.router)
+    v1.include_router(devices.router)
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))
     app.include_router(v1)

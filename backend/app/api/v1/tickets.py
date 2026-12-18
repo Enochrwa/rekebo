@@ -29,6 +29,7 @@ from app.db.session import DbSession
 from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
 from app.modules.conversations import service as conversations
+from app.modules.devices import service as devices
 from app.modules.quotes import service as quotes
 from app.modules.requests import service as requests
 from app.modules.reviews import service as reviews
@@ -695,7 +696,13 @@ async def public_warranty(code: str, session: DbSession, lang: LangQ = "rw") -> 
         warranty=_warranty(t, utcnow()),
         covered_total=t.total_amount,
         currency=t.currency,
+        passport_code=await _passport_code(session, t.id),
     )
+
+
+async def _passport_code(session: AsyncSession, ticket_id: UUID) -> str | None:
+    device = await devices.device_for_ticket(session, ticket_id)
+    return device.public_code if device and device.status != "retired" else None
 
 
 @router.get("/public/businesses/{slug}/reviews", response_model=ReviewPage)

@@ -12,10 +12,12 @@ from app.core.security import Hasher
 from app.db.platform import OutboxEvent
 from app.integrations.storage import build_storage
 from app.modules.conversations import service as conversations
+from app.modules.devices import service as devices
 from app.modules.media import service as media
 from app.modules.quotes import service as quotes
 from app.modules.requests import service as requests
 from app.modules.tickets import service as tickets
+from app.workers import passport_bridge
 
 log = structlog.get_logger()
 KEEP_PROCESSED = timedelta(days=7)
@@ -42,6 +44,15 @@ async def sweep(
         await session.execute(
             delete(OutboxEvent).where(OutboxEvent.processed_at < now - KEEP_PROCESSED)
         )
+    devices_ctx = devices.build_context(settings, media_ctx)
+    # Separate transactions: a Passport problem must never roll the housekeeping back.
+    async with sessions() as session, session.begin():
+        backfilled = await passport_bridge.backfill(session, devices_ctx)
+    async with sessions() as session, session.begin():
+        if await devices.verification_due(session, now=now):
+            subjects, events, failed = await devices.verify_all(session, devices_ctx, now=now)
+            report = log.error if failed else log.info
+            report("passport_verify", devices=subjects, events=events, failures=len(failed))
     log.info(
         "sweep_done",
         expired=expired,
@@ -49,4 +60,5 @@ async def sweep(
         quotes_expired=quotes_expired,
         tickets_closed=tickets_closed,
         message_photos_erased=len(photos),
+        passport_backfilled=backfilled,
     )

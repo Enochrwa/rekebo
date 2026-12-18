@@ -60,6 +60,23 @@ class Settings(BaseSettings):
     otp_dev_fixed_code: str | None = None
     default_country_code: str = "RW"
 
+    # --- Device Passport (Sprint 7, ADR-0025) ---------------------------------------------------
+    # 32 random bytes each, base64. Required outside local/test. NEVER change the pepper: the
+    # blind index of every stored IMEI depends on it.
+    field_encryption_kek_base64: str | None = None
+    field_encryption_key_id: str = "kek-1"
+    field_retired_keks: dict[str, str] = Field(default_factory=dict)  # {key_id: base64}
+    blind_index_pepper_base64: str | None = None
+    # Ed25519 key that signs Passport events (not the JWT key).
+    passport_signing_key_pem: str | None = None
+    passport_signing_key_path: str | None = None
+    passport_key_id: str = "passport-1"
+    passport_verify_keys: dict[str, str] = Field(default_factory=dict)  # retired {key_id: pem}
+    device_register_daily_limit: int = 10  # per account
+    device_limit: int = 50  # devices one account may hold
+    share_grant_max_days: int = 90
+    device_transfer_ttl_hours: int = 48
+
     # --- Media / object storage (ADR-0007) ---------------------------------------------------
     api_public_url: str = "http://localhost:8000"
     storage_backend: Literal["local", "s3"] = "local"
@@ -147,6 +164,14 @@ class Settings(BaseSettings):
                 raise ValueError("AUTH_HMAC_KEY_BASE64 is required outside local/test")
             if not (self.jwt_private_key_pem or self.jwt_private_key_path):
                 raise ValueError("JWT_PRIVATE_KEY_PEM or JWT_PRIVATE_KEY_PATH is required")
+            if not (self.field_encryption_kek_base64 and self.blind_index_pepper_base64):
+                raise ValueError(
+                    "FIELD_ENCRYPTION_KEK_BASE64 and BLIND_INDEX_PEPPER_BASE64 are required"
+                )
+            if not (self.passport_signing_key_pem or self.passport_signing_key_path):
+                raise ValueError(
+                    "PASSPORT_SIGNING_KEY_PEM or PASSPORT_SIGNING_KEY_PATH is required"
+                )
             if self.otp_channel == "whatsapp" and not (
                 self.whatsapp_access_token and self.whatsapp_phone_number_id
             ):
