@@ -85,3 +85,7 @@ Staff: `GET /v1/admin/message-reports`, `GET /{rid}/conversation`, `POST /{rid}/
 Webhooks: `POST /v1/webhooks/whatsapp` (HMAC signed), `POST /v1/webhooks/sms-inbound?secret=…`.
 Sending a message needs `Idempotency-Key`.
 
+
+## Sprint 7 as built
+
+New, additive: `GET /device-models`; `/me/devices` (register, list, get, patch, `health`, `dispose`, `notes`, `share-grants`, `transfer`, `transfers/accept`, `receipts` + `complete`); `GET/PUT /me/requests/{id}/device`; public `GET /public/p/{code}`, `/public/shared/{token}`, `/public/passport-keys`; shop `GET /businesses/{id}/tickets/{tid}/device`, `shared-devices`, `devices/{did}`, `devices/{did}/events` and `.../correction`; admin `GET/POST /admin/passport/integrity`. `PublicWarrantyOut` gained `passport_code`. Registration and shop events take `Idempotency-Key`.

@@ -28,3 +28,4 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0022](0022-honest-quote.md) | Honest Quote: quotes, immutable approval snapshot, attribution |
 | [0023](0023-repair-tickets-evidence-reviews.md) | Repair tickets, evidence photos, gated reviews, warranty card |
 | [0024](0024-conversations.md) | Conversations: threads, channel bridge, safety and retention |
+| [0025](0025-device-passport.md) | Device Passport: encrypted identifiers, signed hash chain, redacted public page, share grants |

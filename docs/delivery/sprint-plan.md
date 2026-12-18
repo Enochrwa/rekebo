@@ -22,13 +22,14 @@
 | S4 | Feb 1 – Feb 12 | Notifications, requests | Guest request fans out to shops |
 | S5 | Feb 15 – Feb 26 | Honest Quote | Request → 3 quotes → approve |
 | S6 | Mar 1 – Mar 12 | Tickets, reviews, pilot readiness | **M2** Pilot beta: 30 shops onboarded by hand begins (the "learn and prove" phase of the business plan starts here) |
-| S7 | Mar 15 – Mar 26 | Passport (manual) + pilot support | Device registry, hash chain, QR page |
-| S8 | Mar 29 – Apr 9 | Passport completion, Technician Passport, disputes, data rights | **M3** Stage 3 complete |
-| S9 | Apr 12 – Apr 23 | Mobile app I | Customer flows on Android |
-| S10 | Apr 26 – May 7 | Mobile app II (shop mode) | **M4** Android beta (Play internal track) |
-| S11 | May 10 – May 21 | Hardening and launch gate | **M5** Public launch in Kigali |
-| S12 | May 24 – Jun 4 | Intelligence v1; dependency upgrade slot | Stage 4 begins; retro on first 12 sprints |
-| S13–S24 | Jun 7 – Nov 19 | See §4 | **M6** subscriptions charging (S13); **M7** payments pilot (S18); Fleet/Cheki (S21–S22) |
+| S6B | Mar 15 – Mar 26 | Conversations (added after S6) | Customer and shop talk without sharing numbers |
+| S7 | Mar 29 – Apr 9 | Passport (manual) + pilot support | Device registry, hash chain, QR page |
+| S8 | Apr 12 – Apr 23 | Passport completion, Technician Passport, disputes, data rights | **M3** Stage 3 complete |
+| S9 | Apr 26 – May 7 | Mobile app I | Customer flows on Android |
+| S10 | May 10 – May 21 | Mobile app II (shop mode) | **M4** Android beta (Play internal track) |
+| S11 | May 24 – Jun 4 | Hardening and launch gate | **M5** Public launch in Kigali |
+| S12 | Jun 7 – Jun 18 | Intelligence v1; dependency upgrade slot | Stage 4 begins; retro on first 12 sprints |
+| S13–S24 | Jun 21 – Dec 3 | See §4 | **M6** subscriptions charging (S13); **M7** payments pilot (S18); Fleet/Cheki (S21–S22) |
 
 Honest comparison with the business plan: its 90-day plan reaches 30 live shops by week 10; this plan reaches the **start** of pilot onboarding at week 14 (end of S6) because a solo part-time builder cannot ship requests, quotes, tickets, notifications, and QR documents in four weeks. Validation interviews and field onboarding of the first shops (on Duka pages only, from S3) proceed in parallel, so learning starts earlier than software completeness.
 
@@ -144,7 +145,7 @@ Exit: end-to-end repair of a real phone at a pilot shop, with evidence and a rev
 
 ### Sprint 6B — Conversations ~22 pts
 
-> **Status 2026-12-17:** built as its own sprint after S6, see [`sprint-6b-report.md`](sprint-6b-report.md). The calendar shift for S7 onward (see "Placement") still has to be applied in §2. Rationale and non-goals: [`shop-features-backlog.md`](shop-features-backlog.md) §1.
+> **Status 2026-12-17:** built as its own sprint after S6, see [`sprint-6b-report.md`](sprint-6b-report.md). The two-week calendar shift for S7 onward has been applied in §2 (2026-12-18); later sprint headings keep their original dates until each is replanned. Rationale and non-goals: [`shop-features-backlog.md`](shop-features-backlog.md) §1.
 
 Goal: a customer and a shop can talk about one request, quote or repair inside Rekebo, and either side can answer from WhatsApp, SMS or the app, without either seeing the other's phone number unless they chose to share it.
 
@@ -161,7 +162,9 @@ Exit: a customer asks a question under a quote on the web, the shop answers by W
 
 Placement (decision needed): threads attach to quotes (S5) and tickets (S6), so the earliest sensible slot is after S6. Inserting it as its own sprint moves S7 onward by two weeks; the alternatives are to take C-01, C-02 and C-05 into S7 in place of the pilot reserve and ship the WhatsApp bridge later, or to defer to Stage 4. Whichever is chosen, update the calendar in §2. Inbound WhatsApp needs Meta approval for the business number: add it to [`long-lead-items.md`](long-lead-items.md) now.
 
-### Sprint 7 — Passport (manual) + pilot support (Mar 15–26) ~22 pts
+### Sprint 7 — Passport (manual) + pilot support (Mar 29–Apr 9) ~22 pts
+
+> **Status 2026-12-18:** built, see [`sprint-7-report.md`](sprint-7-report.md). Design: [ADR-0025](../adr/0025-device-passport.md).
 
 - S7-01 — Device models seed, devices registry, ownership history, **encrypted IMEI/serial + blind index** (4)
 - S7-02 — Passport events: canonical JSON, hash chain, platform signature, nightly verify, `public_code` (4)
@@ -172,7 +175,7 @@ Placement (decision needed): threads attach to quotes (S5) and tickets (S6), so 
 
 Exit: scan a QR on a warranty card and see a redacted, verifiable history.
 
-### Sprint 8 — Passport completion, Technician Passport, disputes, data rights (Mar 29–Apr 9) ~22 pts — **M3**
+### Sprint 8 — Passport completion, Technician Passport, disputes, data rights (Apr 12–23) ~22 pts — **M3**
 
 - S8-01 — Ownership transfer (new owner accepts; previous owner's personal data never transfers) (3)
 - S8-02 — Technician profile + Technician Passport page (3)
