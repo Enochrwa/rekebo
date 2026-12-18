@@ -7,7 +7,7 @@ import { apiBaseUrl } from '@/lib/env';
 /** What a warranty card's QR code opens. No JavaScript, no personal data: shop, item and dates only. */
 export const config = { maxDuration: 10, unstable_runtimeJS: false };
 
-type Warranty = { public_code: string; shop_name: string; shop_slug: string; item: string; status: string; warranty: { days: number; state: string; ends_at: string | null }; covered_total: number; currency: string };
+type Warranty = { public_code: string; shop_name: string; shop_slug: string; item: string; status: string; warranty: { days: number; state: string; ends_at: string | null }; covered_total: number; currency: string; passport_code?: string | null };
 interface Props { locale: string; data: Warranty | null }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params, req, res }) => {
@@ -40,6 +40,7 @@ export default function WarrantyPage({ locale, data }: Props) {
                 : data.warranty.state === 'active' ? t('repairs.warranty.active', { date: new Date(data.warranty.ends_at ?? '').toISOString().slice(0, 10) })
                 : t('repairs.warranty.expired', { date: new Date(data.warranty.ends_at ?? '').toISOString().slice(0, 10) })}
             </p>
+            {data.passport_code ? <p><a className="font-semibold text-teal-800 underline" href={`/p/${data.passport_code}`}>{t('warrantyPage.passport')}</a></p> : null}
             <p className="text-sm text-gray-600">{t('warrantyPage.privacy')}</p>
           </>
         )}

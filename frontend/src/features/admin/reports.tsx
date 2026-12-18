@@ -43,8 +43,43 @@ export function ReportsQueue() {
         ))}
       </ul>
       {resolve.error ? <Alert kind="error">{tr(problemRef(resolve.error).key as never)}</Alert> : null}
+      <HiddenReviews />
       <MessageReports />
     </main>
+  );
+}
+
+/** Reviews hidden after a report: staff can put one back if the decision was wrong. */
+function HiddenReviews() {
+  const tt = useTranslations('admin.reports');
+  const tr = useTranslations();
+  const auth = useAuthManager();
+  const qc = useQueryClient();
+  const list = useQuery({
+    queryKey: ['admin', 'reports', 'actioned'],
+    queryFn: async () => unwrap(await auth.client.GET('/v1/admin/reports', { params: { query: { status: 'actioned' } } })),
+  });
+  const restore = useMutation({
+    mutationFn: async (reviewId: string) => unwrap(await auth.client.POST('/v1/admin/reviews/{review_id}/restore', { params: { path: { review_id: reviewId } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['admin', 'reports'] }),
+  });
+  const items = (list.data?.items ?? []).filter((r) => r.subject_type === 'review');
+  if (items.length === 0) return null;
+  return (
+    <section aria-labelledby="hidden-reviews-h" className="space-y-3">
+      <h3 id="hidden-reviews-h" className="font-semibold">{tt('hiddenTitle')}</h3>
+      <ul className="space-y-3">
+        {items.map((r) => (
+          <li key={r.id} className="space-y-2 rounded-lg border border-gray-200 p-3">
+            <p className="font-semibold">{tr(`reviews.reportReasons.${r.reason}`)}</p>
+            {r.note ? <p className="whitespace-pre-wrap text-sm">{r.note}</p> : null}
+            <p className="text-xs text-gray-600">{r.handled_at ? new Date(r.handled_at).toLocaleString() : ''}</p>
+            <Button variant="secondary" loading={restore.isPending} onClick={() => restore.mutate(r.subject_id)}>{tt('restore')}</Button>
+          </li>
+        ))}
+      </ul>
+      {restore.error ? <Alert kind="error">{tr(problemRef(restore.error).key as never)}</Alert> : null}
+    </section>
   );
 }
 
