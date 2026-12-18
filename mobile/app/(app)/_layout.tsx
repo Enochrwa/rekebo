@@ -19,6 +19,12 @@ export default function AppLayout() {
       <Stack.Screen name="biz/[id]/repair" options={{ title: t('repairs.title') }} />
       <Stack.Screen name="biz/[id]/reviews" options={{ title: t('reviews.title') }} />
       <Stack.Screen name="repairs/index" options={{ title: t('repairs.mine') }} />
+      <Stack.Screen name="devices/index" options={{ title: t('passport.title') }} />
+      <Stack.Screen name="devices/new" options={{ title: t('passport.form.title') }} />
+      <Stack.Screen name="devices/accept" options={{ title: t('passport.accept.title') }} />
+      <Stack.Screen name="devices/[id]" options={{ title: t('passport.title') }} />
+      <Stack.Screen name="biz/[id]/devices" options={{ title: t('passport.shop.shared') }} />
+      <Stack.Screen name="biz/[id]/device" options={{ title: t('passport.shop.title') }} />
       <Stack.Screen name="messages/index" options={{ title: t('chat.title') }} />
       <Stack.Screen name="messages/[id]" options={{ title: t('chat.title') }} />
       <Stack.Screen name="biz/[id]/messages/index" options={{ title: t('chat.title') }} />

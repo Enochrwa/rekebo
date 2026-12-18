@@ -102,3 +102,7 @@ Differences from the sketch above; see ADR-0022.
 
 ## Sprint 6B as built (conversations)
 See ADR-0024. `conversations` (one per request and shop, keyed for RLS by `business_id` and `customer_ref`), `conversation_messages` (per-thread `seq`), `conversation_reads`, `conversation_blocks`, `conversation_saved_replies`, `inbound_messages` (provider id, hashed phone, outcome; no text), `whatsapp_windows` (last inbound per hashed phone). `reports` now also covers messages and may have a pseudonymous guest reporter.
+
+## Sprint 7 as built
+
+Tables added by migration `20261217_0010`: `device_models`, `devices`, `device_ownerships`, `device_notes`, `device_repairs`, `share_grants`, `device_transfers`, `passport_events`, `passport_verifications`. Identifier columns are `*_enc` (AES-GCM, record-bound), `*_blind_idx` (HMAC) and `enc_key_id`. `passport_events` is insert-only for all roles (trigger) and unique on `(subject_id, seq)`. Differences from §4/§5: one chain per device (`chain_seq`, `chain_head` on `devices`), and a `device_repairs` table that ties one request to one event so a replay cannot write twice. See [ADR-0025](../adr/0025-device-passport.md).

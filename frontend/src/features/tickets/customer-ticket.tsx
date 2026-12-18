@@ -12,6 +12,7 @@ import { ReviewForm } from '@/features/reviews/review-form';
 import { money } from '@/features/quotes/lib';
 import { problemRef } from '@/lib/api-errors';
 import { apiLang, publicClient } from '@/lib/public-client';
+import { LinkDevice } from '@/features/devices/link-device';
 import { GuestGate } from './guest-gate';
 import { dateLabel, type Ticket } from './lib';
 import { CardLinks, EventList, EvidenceGrid, ProgressBar } from './shop-tickets';
@@ -89,6 +90,8 @@ export function TicketPanel({ requestId, who, enabled }: { requestId: string; wh
       {x.status !== 'collected' && x.status !== 'cancelled' ? <p className="text-sm text-gray-600">{tt('promised', { date: dateLabel(x.promised_ready_at) })}</p> : null}
       {x.status === 'cancelled' && x.cancel_reason ? <p className="text-sm">{tt('cancelledBecause', { reason: tt(`cancelReasons.${x.cancel_reason}`) })}</p> : null}
       <p className="text-sm"><strong>{tt('warranty.title')}:</strong> <WarrantyLine w={x.warranty} /></p>
+
+      {useMe ? <LinkDevice requestId={requestId} /> : null}
 
       {x.evidence.length > 0 ? (
         <div className="space-y-2">

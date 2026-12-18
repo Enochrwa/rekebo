@@ -228,6 +228,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/passport/integrity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Integrity */
+        get: operations["integrity_v1_admin_passport_integrity_get"];
+        put?: never;
+        /** Run Integrity */
+        post: operations["run_integrity_v1_admin_passport_integrity_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/qr-kits": {
         parameters: {
             query?: never;
@@ -904,6 +922,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/devices/{device_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Device */
+        get: operations["shop_device_v1_businesses__business_id__devices__device_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/devices/{device_id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Shop Record */
+        post: operations["shop_record_v1_businesses__business_id__devices__device_id__events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/devices/{device_id}/events/{event_id}/correction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Shop Correct */
+        post: operations["shop_correct_v1_businesses__business_id__devices__device_id__events__event_id__correction_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/entitlements": {
         parameters: {
             query?: never;
@@ -1353,6 +1422,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/shared-devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shared Devices */
+        get: operations["shared_devices_v1_businesses__business_id__shared_devices_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/slug": {
         parameters: {
             query?: never;
@@ -1418,6 +1504,23 @@ export interface paths {
         put?: never;
         /** Shop Assign */
         post: operations["shop_assign_v1_businesses__business_id__tickets__ticket_id__assign_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/device": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ticket Device */
+        get: operations["ticket_device_v1_businesses__business_id__tickets__ticket_id__device_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1810,6 +1913,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/device-models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Device Models */
+        get: operations["device_models_v1_device_models_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/guest/media": {
         parameters: {
             query?: never;
@@ -2025,6 +2145,214 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Devices */
+        get: operations["my_devices_v1_me_devices_get"];
+        put?: never;
+        /** Register Device */
+        post: operations["register_device_v1_me_devices_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/receipts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Receipt */
+        post: operations["start_receipt_v1_me_devices_receipts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/receipts/{media_id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Complete Receipt */
+        post: operations["complete_receipt_v1_me_devices_receipts__media_id__complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/transfers/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept Transfer */
+        post: operations["accept_transfer_v1_me_devices_transfers_accept_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/{device_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Device */
+        get: operations["my_device_v1_me_devices__device_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Device */
+        patch: operations["update_device_v1_me_devices__device_id__patch"];
+        trace?: never;
+    };
+    "/v1/me/devices/{device_id}/dispose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dispose Device */
+        post: operations["dispose_device_v1_me_devices__device_id__dispose_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/{device_id}/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Health */
+        post: operations["add_health_v1_me_devices__device_id__health_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/{device_id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Note */
+        post: operations["add_note_v1_me_devices__device_id__notes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/{device_id}/notes/{note_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Note */
+        delete: operations["delete_note_v1_me_devices__device_id__notes__note_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/{device_id}/share-grants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Shares */
+        get: operations["list_shares_v1_me_devices__device_id__share_grants_get"];
+        put?: never;
+        /** Create Share */
+        post: operations["create_share_v1_me_devices__device_id__share_grants_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/{device_id}/share-grants/{grant_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Revoke Share */
+        delete: operations["revoke_share_v1_me_devices__device_id__share_grants__grant_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/{device_id}/transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Transfer */
+        post: operations["start_transfer_v1_me_devices__device_id__transfer_post"];
+        /** Cancel Transfer */
+        delete: operations["cancel_transfer_v1_me_devices__device_id__transfer_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/invitations": {
         parameters: {
             query?: never;
@@ -2156,6 +2484,24 @@ export interface paths {
         put?: never;
         /** Cancel My Request */
         post: operations["cancel_my_request_v1_me_requests__request_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/requests/{request_id}/device": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Request Device */
+        get: operations["request_device_v1_me_requests__request_id__device_get"];
+        /** Set Request Device */
+        put: operations["set_request_device_v1_me_requests__request_id__device_put"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2529,6 +2875,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/p/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Passport */
+        get: operations["public_passport_v1_public_p__code__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/passport-keys": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Passport Keys */
+        get: operations["passport_keys_v1_public_passport_keys_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/qr/{code}": {
         parameters: {
             query?: never;
@@ -2663,6 +3043,23 @@ export interface paths {
         };
         /** Shop name autocomplete */
         get: operations["suggest_v1_public_search_suggest_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/shared/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shared Passport */
+        get: operations["shared_passport_v1_public_shared__token__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2835,6 +3232,11 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AcceptTransferIn */
+        AcceptTransferIn: {
+            /** Code */
+            code: string;
+        };
         /** AdminAreaOut */
         AdminAreaOut: {
             /** Code */
@@ -3091,6 +3493,17 @@ export interface components {
             /** Whatsapp Phone */
             whatsapp_phone: string | null;
         };
+        /** BusinessSharedOut */
+        BusinessSharedOut: {
+            device: components["schemas"]["DeviceSummaryOut"];
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Scope */
+            scope: ("identity" | "health" | "history")[];
+        };
         /**
          * BusinessUpdateIn
          * @description Only the fields present in the request change. `slug` is immutable (printed on QR kits).
@@ -3162,6 +3575,15 @@ export interface components {
             name: string;
             /** Slug */
             slug: string;
+        };
+        /** ChainOut */
+        ChainOut: {
+            /** Events */
+            events: number;
+            /** Problem */
+            problem?: string | null;
+            /** Verified */
+            verified: boolean;
         };
         /** ChatPhotoIn */
         ChatPhotoIn: {
@@ -3359,6 +3781,14 @@ export interface components {
              */
             request_id: string;
         };
+        /** CorrectionIn */
+        CorrectionIn: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "wrong_device" | "wrong_component" | "entered_by_mistake";
+        };
         /** CreateMediaIn */
         CreateMediaIn: {
             /**
@@ -3521,6 +3951,128 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** DeviceModelOut */
+        DeviceModelOut: {
+            /** Brand */
+            brand: string;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** DeviceOut */
+        DeviceOut: {
+            /** Acquired From */
+            acquired_from: ("shop_new" | "shop_used" | "private" | "gift" | "other") | null;
+            /** Acquired On */
+            acquired_on: string | null;
+            /** Brand */
+            brand: string | null;
+            /** Category */
+            category: string;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            chain: components["schemas"]["ChainOut"];
+            /** Currency */
+            currency: string;
+            /** Events */
+            events: components["schemas"]["PassportEventOut"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Imei Last4 */
+            imei_last4: string | null;
+            /** Model Id */
+            model_id: string | null;
+            /** Model Name */
+            model_name: string | null;
+            /** Nickname */
+            nickname: string | null;
+            /** Notes */
+            notes: components["schemas"]["NoteOut"][];
+            /** Price Amount */
+            price_amount: number | null;
+            /** Provisional */
+            provisional: boolean;
+            /** Public Code */
+            public_code: string;
+            /** Public History */
+            public_history: boolean;
+            /** Public Url */
+            public_url: string;
+            receipt: components["schemas"]["ReceiptOut"] | null;
+            /** Serial Last4 */
+            serial_last4: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "retired" | "disposed";
+            /** Transfer Expires At */
+            transfer_expires_at: string | null;
+        };
+        /** DevicePage */
+        DevicePage: {
+            /** Items */
+            items: components["schemas"]["DeviceSummaryOut"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+        };
+        /** DeviceSummaryOut */
+        DeviceSummaryOut: {
+            /** Brand */
+            brand: string | null;
+            /** Category */
+            category: string;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Imei Last4 */
+            imei_last4: string | null;
+            /** Model Name */
+            model_name: string | null;
+            /** Nickname */
+            nickname: string | null;
+            /** Provisional */
+            provisional: boolean;
+            /** Public Code */
+            public_code: string;
+            /** Serial Last4 */
+            serial_last4: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "retired" | "disposed";
+        };
+        /** DisposeIn */
+        DisposeIn: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "recycled" | "lost" | "broken" | "other";
+        };
         /** EntitlementsOut */
         EntitlementsOut: {
             /** Capabilities */
@@ -3533,6 +4085,35 @@ export interface components {
             usage: {
                 [key: string]: number;
             };
+        };
+        /** EventDetails */
+        EventDetails: {
+            /** Battery Health Pct */
+            battery_health_pct?: number | null;
+            /** Battery State */
+            battery_state?: ("good" | "drains_fast" | "swollen" | "replaced" | "unknown") | null;
+            /** Component */
+            component?: ("screen" | "battery" | "charging_port" | "camera" | "speaker" | "microphone" | "board" | "software" | "storage" | "memory" | "casing" | "compressor" | "panel" | "other") | null;
+            /** Customer Confirmed */
+            customer_confirmed?: boolean | null;
+            /** Evidence Photos */
+            evidence_photos?: number | null;
+            /** Outcome */
+            outcome?: ("pass" | "attention" | "fail") | null;
+            /** Part Grade */
+            part_grade?: ("genuine" | "oem" | "aftermarket_good" | "aftermarket_basic" | "refurbished" | "used") | null;
+            /** Powers On */
+            powers_on?: boolean | null;
+            /** Reason */
+            reason?: string | null;
+            /** Screen State */
+            screen_state?: ("intact" | "scratched" | "cracked") | null;
+            /** Storage Free Gb */
+            storage_free_gb?: number | null;
+            /** Storage Total Gb */
+            storage_total_gb?: number | null;
+            /** Warranty Days */
+            warranty_days?: number | null;
         };
         /** EventOut */
         EventOut: {
@@ -3693,6 +4274,24 @@ export interface components {
             /** Version */
             version: string;
         };
+        /**
+         * HealthIn
+         * @description The owner's answers. Every one is optional and is labelled Reported.
+         */
+        HealthIn: {
+            /** Battery Health Pct */
+            battery_health_pct?: number | null;
+            /** Battery State */
+            battery_state?: ("good" | "drains_fast" | "swollen" | "replaced" | "unknown") | null;
+            /** Powers On */
+            powers_on?: boolean | null;
+            /** Screen State */
+            screen_state?: ("intact" | "scratched" | "cracked") | null;
+            /** Storage Free Gb */
+            storage_free_gb?: number | null;
+            /** Storage Total Gb */
+            storage_total_gb?: number | null;
+        };
         /** HideIn */
         HideIn: {
             /**
@@ -3775,6 +4374,27 @@ export interface components {
             reviews: number;
             /** Top Categories */
             top_categories: components["schemas"]["CategoryCount"][];
+        };
+        /** IntegrityOut */
+        IntegrityOut: {
+            /** Described */
+            described: number;
+            /** Devices */
+            devices: number;
+            /** Events */
+            events: number;
+            /** Failed */
+            failed: {
+                [key: string]: string;
+            }[];
+            /** Failures */
+            failures: number;
+            /** Last Run At */
+            last_run_at: string | null;
+            /** Subjects */
+            subjects: number;
+            /** With Identifier */
+            with_identifier: number;
         };
         /** InvitationCreateIn */
         InvitationCreateIn: {
@@ -4046,6 +4666,20 @@ export interface components {
             quantity: number;
             /** Unit Amount */
             unit_amount: number;
+        };
+        /** LinkRepairIn */
+        LinkRepairIn: {
+            /**
+             * Device Id
+             * Format: uuid
+             */
+            device_id: string;
+        };
+        /** LinkedDeviceOut */
+        LinkedDeviceOut: {
+            device: components["schemas"]["DeviceSummaryOut"] | null;
+            /** Recorded */
+            recorded: boolean;
         };
         /** LocationIn */
         LocationIn: {
@@ -4413,6 +5047,26 @@ export interface components {
             /** Verification Tier */
             verification_tier: string;
         };
+        /** NoteIn */
+        NoteIn: {
+            /** Body */
+            body: string;
+        };
+        /** NoteOut */
+        NoteOut: {
+            /** Body */
+            body: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+        };
         /** NotificationOut */
         NotificationOut: {
             /**
@@ -4531,6 +5185,67 @@ export interface components {
              * @description 1 (used) to 6 (genuine); the lowest grade among the parts
              */
             rank: number;
+        };
+        /** PassportEventOut */
+        PassportEventOut: {
+            /**
+             * Corrected
+             * @default false
+             */
+            corrected: boolean;
+            details: components["schemas"]["EventDetails"];
+            /** Hash */
+            hash: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Key Id */
+            key_id: string;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            /**
+             * Own
+             * @default false
+             */
+            own: boolean;
+            /**
+             * Recorded By
+             * @enum {string}
+             */
+            recorded_by: "business" | "user" | "system";
+            /** Seq */
+            seq: number;
+            shop?: components["schemas"]["ShopMention"] | null;
+            /** Signature */
+            signature: string;
+            /**
+             * Truth Label
+             * @enum {string}
+             */
+            truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "registered" | "assessed" | "inspected" | "repaired" | "part_replaced" | "upgraded" | "transferred" | "warranty_added" | "correction" | "disposed";
+        };
+        /** PassportKeysOut */
+        PassportKeysOut: {
+            /**
+             * Algorithm
+             * @default Ed25519
+             * @constant
+             */
+            algorithm: "Ed25519";
+            /** Keys */
+            keys: {
+                [key: string]: string;
+            };
         };
         /** PendingConsentOut */
         PendingConsentOut: {
@@ -4760,6 +5475,32 @@ export interface components {
             next_cursor?: string | null;
         };
         /**
+         * PublicPassportOut
+         * @description What anyone scanning the QR code sees: no owner, no identifiers, no prices, no notes.
+         */
+        PublicPassportOut: {
+            /** Brand */
+            brand: string | null;
+            /** Category */
+            category: string;
+            chain: components["schemas"]["ChainOut"];
+            /** Events */
+            events: components["schemas"]["PassportEventOut"][];
+            /** History Hidden */
+            history_hidden: boolean;
+            /** Model Name */
+            model_name: string | null;
+            /** Public Code */
+            public_code: string;
+            /** Registered Month */
+            registered_month: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "disposed";
+        };
+        /**
          * PublicWarrantyOut
          * @description What the QR code opens. Nothing about the customer.
          */
@@ -4770,6 +5511,8 @@ export interface components {
             currency: string;
             /** Item */
             item: string;
+            /** Passport Code */
+            passport_code?: string | null;
             /** Public Code */
             public_code: string;
             /** Shop Name */
@@ -5035,6 +5778,57 @@ export interface components {
             /** Seq */
             seq: number;
         };
+        /** ReceiptOut */
+        ReceiptOut: {
+            /** Url */
+            url: string;
+        };
+        /** ReceiptStatusOut */
+        ReceiptStatusOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "ready" | "rejected";
+        };
+        /** ReceiptTarget */
+        ReceiptTarget: {
+            /** Headers */
+            headers: {
+                [key: string]: string;
+            };
+            /**
+             * Method
+             * @constant
+             */
+            method: "PUT";
+            /** Url */
+            url: string;
+        };
+        /** ReceiptUploadIn */
+        ReceiptUploadIn: {
+            /**
+             * Content Type
+             * @enum {string}
+             */
+            content_type: "image/jpeg" | "image/png" | "image/webp";
+            /** Size Bytes */
+            size_bytes: number;
+        };
+        /** ReceiptUploadOut */
+        ReceiptUploadOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            upload: components["schemas"]["ReceiptTarget"];
+        };
         /**
          * RefreshIn
          * @description Mobile sends the token in the body; web relies on the httpOnly cookie (+ CSRF header).
@@ -5042,6 +5836,35 @@ export interface components {
         RefreshIn: {
             /** Refresh Token */
             refresh_token?: string | null;
+        };
+        /** RegisterDeviceIn */
+        RegisterDeviceIn: {
+            /** Acquired From */
+            acquired_from?: ("shop_new" | "shop_used" | "private" | "gift" | "other") | null;
+            /** Acquired On */
+            acquired_on?: string | null;
+            /** Brand */
+            brand?: string | null;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            health?: components["schemas"]["HealthIn"] | null;
+            /** Imei */
+            imei?: string | null;
+            /** Model Id */
+            model_id?: string | null;
+            /** Model Name */
+            model_name?: string | null;
+            /** Nickname */
+            nickname?: string | null;
+            /** Price Amount */
+            price_amount?: number | null;
+            /** Receipt Media Id */
+            receipt_media_id?: string | null;
+            /** Serial */
+            serial?: string | null;
         };
         /** ReplyIn */
         ReplyIn: {
@@ -5547,6 +6370,116 @@ export interface components {
              */
             last_seen_at: string;
         };
+        /** ShareCreatedOut */
+        ShareCreatedOut: {
+            /** Active */
+            active: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /**
+             * Grantee Type
+             * @enum {string}
+             */
+            grantee_type: "link" | "business";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Last Viewed At */
+            last_viewed_at: string | null;
+            /** Revoked At */
+            revoked_at: string | null;
+            /** Scope */
+            scope: ("identity" | "health" | "history")[];
+            shop: components["schemas"]["ShopMention"] | null;
+            /** Url */
+            url?: string | null;
+        };
+        /** ShareIn */
+        ShareIn: {
+            /** Business Slug */
+            business_slug?: string | null;
+            /**
+             * Days
+             * @default 7
+             */
+            days: number;
+            /** Scope */
+            scope: ("identity" | "health" | "history")[];
+        };
+        /** ShareOut */
+        ShareOut: {
+            /** Active */
+            active: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /**
+             * Grantee Type
+             * @enum {string}
+             */
+            grantee_type: "link" | "business";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Last Viewed At */
+            last_viewed_at: string | null;
+            /** Revoked At */
+            revoked_at: string | null;
+            /** Scope */
+            scope: ("identity" | "health" | "history")[];
+            shop: components["schemas"]["ShopMention"] | null;
+        };
+        /** SharedPassportOut */
+        SharedPassportOut: {
+            /** Acquired Month */
+            acquired_month: string | null;
+            /** Brand */
+            brand: string | null;
+            /** Category */
+            category: string;
+            chain: components["schemas"]["ChainOut"];
+            /** Events */
+            events: components["schemas"]["PassportEventOut"][];
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Imei Last4 */
+            imei_last4: string | null;
+            /** Model Name */
+            model_name: string | null;
+            /** Public Code */
+            public_code: string;
+            /** Scope */
+            scope: ("identity" | "health" | "history")[];
+            /** Serial Last4 */
+            serial_last4: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "disposed";
+        };
         /** ShopConversationStartIn */
         ShopConversationStartIn: {
             /**
@@ -5554,6 +6487,58 @@ export interface components {
              * Format: uuid
              */
             request_id: string;
+        };
+        /**
+         * ShopDeviceOut
+         * @description What a shop sees of a device it is repairing or was given access to.
+         */
+        ShopDeviceOut: {
+            /** Brand */
+            brand: string | null;
+            /** Can Record */
+            can_record: boolean;
+            /** Category */
+            category: string;
+            chain: components["schemas"]["ChainOut"];
+            /** Events */
+            events: components["schemas"]["PassportEventOut"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Imei Last4 */
+            imei_last4: string | null;
+            /** Model Name */
+            model_name: string | null;
+            /** Public Code */
+            public_code: string;
+        };
+        /** ShopEventIn */
+        ShopEventIn: {
+            /**
+             * Component
+             * @enum {string}
+             */
+            component: "screen" | "battery" | "charging_port" | "camera" | "speaker" | "microphone" | "board" | "software" | "storage" | "memory" | "casing" | "compressor" | "panel" | "other";
+            /** Outcome */
+            outcome?: ("pass" | "attention" | "fail") | null;
+            /** Part Grade */
+            part_grade?: ("genuine" | "oem" | "aftermarket_good" | "aftermarket_basic" | "refurbished" | "used") | null;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "inspected" | "part_replaced" | "upgraded";
+        };
+        /** ShopMention */
+        ShopMention: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Verified */
+            verified: boolean;
         };
         /** ShopQuoteOut */
         ShopQuoteOut: {
@@ -5820,6 +6805,11 @@ export interface components {
              */
             type: "service" | "product" | "part" | "device";
         };
+        /** TicketDeviceOut */
+        TicketDeviceOut: {
+            /** Device Id */
+            device_id: string | null;
+        };
         /** TicketOut */
         TicketOut: {
             /**
@@ -5974,6 +6964,16 @@ export interface components {
              */
             tier: "none" | "basic" | "verified" | "trusted";
         };
+        /** TransferOut */
+        TransferOut: {
+            /** Code */
+            code: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+        };
         /** TransitionIn */
         TransitionIn: {
             /** Cancel Reason */
@@ -5992,6 +6992,34 @@ export interface components {
             threads: number;
             /** Unread */
             unread: number;
+        };
+        /**
+         * UpdateDeviceIn
+         * @description Only the fields present are changed. IMEI and serial can be added once, never replaced.
+         */
+        UpdateDeviceIn: {
+            /** Acquired From */
+            acquired_from?: ("shop_new" | "shop_used" | "private" | "gift" | "other") | null;
+            /** Acquired On */
+            acquired_on?: string | null;
+            /** Brand */
+            brand?: string | null;
+            /** Imei */
+            imei?: string | null;
+            /** Model Id */
+            model_id?: string | null;
+            /** Model Name */
+            model_name?: string | null;
+            /** Nickname */
+            nickname?: string | null;
+            /** Price Amount */
+            price_amount?: number | null;
+            /** Public History */
+            public_history?: boolean | null;
+            /** Receipt Media Id */
+            receipt_media_id?: string | null;
+            /** Serial */
+            serial?: string | null;
         };
         /** UploadTarget */
         UploadTarget: {
@@ -6620,6 +7648,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    integrity_v1_admin_passport_integrity_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityOut"];
+                };
+            };
+        };
+    };
+    run_integrity_v1_admin_passport_integrity_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntegrityOut"];
                 };
             };
         };
@@ -8141,6 +9209,119 @@ export interface operations {
             };
         };
     };
+    shop_device_v1_businesses__business_id__devices__device_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                device_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopDeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_record_v1_businesses__business_id__devices__device_id__events_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                device_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShopEventIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopDeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_correct_v1_businesses__business_id__devices__device_id__events__event_id__correction_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                device_id: string;
+                event_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopDeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_entitlements_v1_businesses__business_id__entitlements_get: {
         parameters: {
             query?: never;
@@ -9293,6 +10474,39 @@ export interface operations {
             };
         };
     };
+    shared_devices_v1_businesses__business_id__shared_devices_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessSharedOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     post_slug_v1_businesses__business_id__slug_post: {
         parameters: {
             query?: {
@@ -9428,6 +10642,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TicketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ticket_device_v1_businesses__business_id__tickets__ticket_id__device_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketDeviceOut"];
                 };
             };
             /** @description Validation Error */
@@ -10303,6 +11549,38 @@ export interface operations {
             };
         };
     };
+    device_models_v1_device_models_get: {
+        parameters: {
+            query?: {
+                category_id?: string | null;
+                q?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceModelOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     guest_media_v1_guest_media_post: {
         parameters: {
             query?: never;
@@ -10714,6 +11992,540 @@ export interface operations {
             };
         };
     };
+    my_devices_v1_me_devices_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DevicePage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    register_device_v1_me_devices_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterDeviceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_receipt_v1_me_devices_receipts_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReceiptUploadIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReceiptUploadOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    complete_receipt_v1_me_devices_receipts__media_id__complete_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                media_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReceiptStatusOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_transfer_v1_me_devices_transfers_accept_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptTransferIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_device_v1_me_devices__device_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_device_v1_me_devices__device_id__patch: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDeviceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dispose_device_v1_me_devices__device_id__dispose_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DisposeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_health_v1_me_devices__device_id__health_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HealthIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_note_v1_me_devices__device_id__notes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_note_v1_me_devices__device_id__notes__note_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+                note_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_shares_v1_me_devices__device_id__share_grants_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShareOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_share_v1_me_devices__device_id__share_grants_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShareIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShareCreatedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_share_v1_me_devices__device_id__share_grants__grant_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+                grant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_transfer_v1_me_devices__device_id__transfer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_transfer_v1_me_devices__device_id__transfer_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     my_invitations_v1_me_invitations_get: {
         parameters: {
             query?: never;
@@ -10952,6 +12764,76 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    request_device_v1_me_requests__request_id__device_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkedDeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_request_device_v1_me_requests__request_id__device_put: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkRepairIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkedDeviceOut"];
                 };
             };
             /** @description Validation Error */
@@ -11624,6 +13506,59 @@ export interface operations {
             };
         };
     };
+    public_passport_v1_public_p__code__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicPassportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    passport_keys_v1_public_passport_keys_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PassportKeysOut"];
+                };
+            };
+        };
+    };
     resolve_qr_v1_public_qr__code__get: {
         parameters: {
             query?: never;
@@ -11878,6 +13813,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SuggestionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shared_passport_v1_public_shared__token__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SharedPassportOut"];
                 };
             };
             /** @description Validation Error */

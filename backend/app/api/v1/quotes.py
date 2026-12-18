@@ -28,6 +28,7 @@ from app.db.session import DbSession
 from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
 from app.modules.conversations import service as conversations
+from app.modules.devices import service as devices
 from app.modules.geo import service as geo
 from app.modules.identity import service as identity
 from app.modules.quotes import service
@@ -502,6 +503,12 @@ async def _who(
                 session,
                 guest_ref=requests.guest_ref(ctx.requests, phone),
                 user_ref=requests.user_ref(principal.user_id),
+            )
+            await devices.claim_guest_devices(
+                session,
+                guest_ref=requests.guest_ref(ctx.requests, phone),
+                user_ref=requests.user_ref(principal.user_id),
+                user_id=principal.user_id,
             )
         ref = requests.user_ref(principal.user_id)
     else:

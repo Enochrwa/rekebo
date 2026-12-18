@@ -8,6 +8,8 @@ import { PhotoStrip, type Photo } from '@/features/shop/PhotoStrip';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { Banner, Button, Card, Chip, ErrorBanner, Heading, Loading, Muted, RetryBlock, TextField, useTheme } from '@/ui';
+import { AssignTechnician } from '@/features/devices/AssignTechnician';
+import { ShopTicketDevice } from '@/features/devices/RepairDevice';
 import { CANCEL_REASONS, STAGES, canCancel, primaryStep } from './model';
 import { ProgressBar } from './ProgressBar';
 
@@ -132,6 +134,8 @@ export function ShopRepairScreen({ businessId, ticketId }: { businessId: string;
       {x.events.map((e) => (
         <Muted key={e.id}>{`${new Date(e.created_at).toLocaleString(locale)} · ${t(`repairs.actor.${e.actor_kind}`)} · ${e.kind === 'handover' ? t('repairs.handoverEvent') : e.kind === 'assign' ? t('repairs.assignEvent') : t(`repairs.status.${e.to_status}`)}${e.note ? ` — ${e.note}` : ''}`}</Muted>
       ))}
+      {!final ? <AssignTechnician businessId={businessId} ticketId={ticketId} etag={etag} current={x.technician_user_id ?? null} /> : null}
+      <ShopTicketDevice businessId={businessId} ticketId={ticketId} />
     </ScrollView>
   );
 }

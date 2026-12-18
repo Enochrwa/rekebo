@@ -444,7 +444,8 @@
     "requests": "My requests",
     "notices": "Alerts",
     "repairs": "My repairs",
-    "messages": "Messages"
+    "messages": "Messages",
+    "devices": "My devices"
   },
   "wizard": {
     "title": "Open your shop on Rekebo",
@@ -722,7 +723,8 @@
       "reviews": "Reviews",
       "home": "Home",
       "insights": "Insights",
-      "messages": "Messages"
+      "messages": "Messages",
+      "devices": "Devices"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -849,7 +851,8 @@
       "audit": "Audit log",
       "roles": "Roles",
       "kits": "QR kits",
-      "reports": "Reports"
+      "reports": "Reports",
+      "passport": "Passport integrity"
     },
     "stats": {
       "shops": "Shops",
@@ -995,7 +998,9 @@
       "hideMessage": "Hide message",
       "viewThread": "View conversation",
       "audited": "Opening this conversation is recorded in the audit log.",
-      "reportedMark": "Reported"
+      "reportedMark": "Reported",
+      "hiddenTitle": "Reviews that were hidden",
+      "restore": "Restore the review"
     }
   },
   "agent": {
@@ -1254,6 +1259,36 @@
       "saved_reply_not_found": "That saved reply no longer exists.",
       "not_found": "This conversation is not available.",
       "message_not_found": "That message no longer exists."
+    },
+    "device": {
+      "already_corrected": "That entry was already corrected.",
+      "cannot_record": "You cannot add to this device's history.",
+      "category_invalid": "Choose a device kind.",
+      "category_mismatch": "That device is a different kind from the repair.",
+      "daily_limit": "You have registered many devices today. Try again tomorrow.",
+      "date_in_future": "That date is in the future.",
+      "event_not_found": "That entry no longer exists.",
+      "health_empty": "Answer at least one question.",
+      "identifier_fixed": "A number that is already saved cannot be replaced.",
+      "identifier_in_use": "This device is already registered by someone else.",
+      "imei_invalid": "That IMEI is not valid. Check the 15 digits.",
+      "limit_reached": "You have reached the limit of devices.",
+      "model_invalid": "That model is not recognised.",
+      "not_active": "This device is closed and can no longer be changed.",
+      "not_found": "We could not find that device.",
+      "note_empty": "Write something first.",
+      "note_not_found": "That note no longer exists.",
+      "outcome": "Choose a result for an inspection.",
+      "part_grade": "Choose the grade of the part.",
+      "repair_already_recorded": "This repair is already on a device.",
+      "serial_invalid": "That serial number is not valid.",
+      "share_not_found": "That share no longer exists.",
+      "share_too_long": "Choose fewer days.",
+      "storage_invalid": "Free storage cannot be more than the total.",
+      "too_many_notes": "You have reached the limit of notes.",
+      "too_many_shares": "Stop an old share before creating another.",
+      "transfer_not_found": "That code is not valid or has expired.",
+      "transfer_own": "You already own this device."
     }
   },
   "requests": {
@@ -1645,7 +1680,14 @@
       "note": "This is a job summary, not a tax receipt.",
       "failed": "Could not load the card. Try again."
     },
-    "open": "Open repair"
+    "open": "Open repair",
+    "assign": {
+      "title": "Technician",
+      "help": "Choose who works on this repair. They get it on their list.",
+      "none": "Nobody assigned",
+      "you": "you",
+      "save": "Assign"
+    }
   },
   "reviews": {
     "title": "Reviews",
@@ -1716,7 +1758,8 @@
     "by": "Repaired by {shop}",
     "notFound": "We could not find this code.",
     "pending": "Not collected yet",
-    "privacy": "This page never shows who the customer is."
+    "privacy": "This page never shows who the customer is.",
+    "passport": "See this device's Passport"
   },
   "chat": {
     "title": "Messages",
@@ -1790,6 +1833,277 @@
       "add": "Save reply",
       "remove": "Remove",
       "removeNamed": "Remove: {text}"
+    }
+  },
+  "passport": {
+    "title": "My devices",
+    "empty": "No devices yet. Register a phone or appliance to start its Passport.",
+    "register": "Register a device",
+    "provisional": "Added from a repair",
+    "imeiEnding": "IMEI ending {n}",
+    "serialEnding": "Serial ending {n}",
+    "receive": "Received a transfer code?",
+    "open": "Open",
+    "status": {
+      "active": "In use",
+      "retired": "Retired",
+      "disposed": "Disposed"
+    },
+    "accept": {
+      "title": "Receive a device",
+      "hint": "Enter the code the previous owner gave you.",
+      "code": "Transfer code",
+      "submit": "Receive device"
+    },
+    "form": {
+      "title": "Register a device",
+      "kind": "Kind of device",
+      "pickKind": "Choose a kind",
+      "brand": "Brand",
+      "model": "Model",
+      "modelName": "Model name",
+      "nickname": "Nickname (only you see it)",
+      "imei": "IMEI",
+      "imeiHint": "Dial *#06# to see it. Only the last 4 digits are ever shown to anyone.",
+      "serial": "Serial number",
+      "acquiredOn": "When did you get it?",
+      "acquiredFrom": "Where did it come from?",
+      "price": "Price paid",
+      "receipt": "Photo of the receipt",
+      "receiptHint": "Only you can see it. It is never shown on the public page.",
+      "healthTitle": "Its condition today",
+      "healthHint": "Your answers are labelled Reported. They are never shown as checked.",
+      "poweredOn": "It switches on",
+      "screen": "Screen",
+      "battery": "Battery",
+      "batteryPct": "Battery health (%)",
+      "storageTotal": "Storage (GB)",
+      "storageFree": "Free storage (GB)",
+      "submit": "Register",
+      "receiptUploading": "Uploading…",
+      "receiptFailed": "We could not use that photo. Try another.",
+      "receiptRemove": "Remove",
+      "acquired": {
+        "shop_new": "New from a shop",
+        "shop_used": "Used from a shop",
+        "private": "From a person",
+        "gift": "A gift",
+        "other": "Other"
+      },
+      "screenState": {
+        "intact": "Intact",
+        "scratched": "Scratched",
+        "cracked": "Cracked"
+      },
+      "batteryState": {
+        "good": "Good",
+        "drains_fast": "Drains fast",
+        "swollen": "Swollen",
+        "replaced": "Replaced",
+        "unknown": "I don't know"
+      }
+    },
+    "detail": {
+      "back": "My devices",
+      "history": "History",
+      "noHistory": "Nothing recorded yet.",
+      "chainOk": "Verified: nothing has been changed since it was recorded.",
+      "chainBad": "This history failed its check. Do not rely on it.",
+      "chainCount": "{n} entries",
+      "identity": "Identity",
+      "public": "Public page",
+      "publicHelp": "Anyone who scans the QR code sees the model and its verified history, never your name or numbers.",
+      "showHistory": "Show history on the public page",
+      "qr": "QR code for this device",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "print": "Open public page",
+      "retire": "Mark as disposed",
+      "own": "Yours",
+      "transferPending": "Transfer code active until {date}",
+      "unknownModel": "Device"
+    },
+    "truth": {
+      "measured": "Measured",
+      "inspected": "Inspected by a verified shop",
+      "reported": "Reported by the owner or shop",
+      "manufacturer": "From the manufacturer",
+      "estimated": "Estimated"
+    },
+    "event": {
+      "registered": "Registered",
+      "assessed": "Condition noted",
+      "inspected": "Inspected",
+      "repaired": "Repaired",
+      "part_replaced": "Part replaced",
+      "upgraded": "Upgraded",
+      "transferred": "Changed owner",
+      "warranty_added": "Warranty added",
+      "correction": "Correction",
+      "disposed": "Disposed"
+    },
+    "by": {
+      "business": "Shop",
+      "user": "Owner",
+      "system": "Rekebo"
+    },
+    "corrected": "Corrected later",
+    "by_shop": "by {shop}",
+    "verifiedShop": "verified shop",
+    "details": {
+      "photos": "{n} photos",
+      "confirmed": "Customer confirmed collection",
+      "warranty": "{n} days warranty",
+      "battery": "Battery health {n}%",
+      "storage": "{free} of {total} GB free",
+      "powersOn": "Switches on",
+      "powersOff": "Does not switch on",
+      "reason": "Reason: {reason}"
+    },
+    "component": {
+      "screen": "Screen",
+      "battery": "Battery",
+      "charging_port": "Charging port",
+      "camera": "Camera",
+      "speaker": "Speaker",
+      "microphone": "Microphone",
+      "board": "Board",
+      "software": "Software",
+      "storage": "Storage",
+      "memory": "Memory",
+      "casing": "Casing",
+      "compressor": "Compressor",
+      "panel": "Panel",
+      "other": "Other"
+    },
+    "grade": {
+      "genuine": "Genuine",
+      "oem": "OEM",
+      "aftermarket_good": "Good aftermarket",
+      "aftermarket_basic": "Basic aftermarket",
+      "refurbished": "Refurbished",
+      "used": "Used"
+    },
+    "outcome": {
+      "pass": "Pass",
+      "attention": "Needs attention",
+      "fail": "Fail"
+    },
+    "reason": {
+      "wrong_device": "Wrong device",
+      "wrong_component": "Wrong component",
+      "entered_by_mistake": "Entered by mistake"
+    },
+    "health": {
+      "title": "Update its condition",
+      "submit": "Save condition"
+    },
+    "notes": {
+      "title": "My notes",
+      "help": "Private to you. Notes never leave your account and are not part of the verified history.",
+      "placeholder": "What should you remember about it?",
+      "add": "Add note",
+      "delete": "Delete"
+    },
+    "share": {
+      "title": "Share",
+      "help": "Give a person or a shop a limited view. You can stop it at any time.",
+      "link": "Create a link",
+      "shop": "Share with a shop",
+      "shopSlug": "Shop address (the part after rekebo.rw/)",
+      "scope": "What they can see",
+      "days": "Days",
+      "create": "Create",
+      "revoke": "Stop sharing",
+      "active": "Active until {date}",
+      "ended": "Ended",
+      "viewed": "Last viewed {date}",
+      "none": "Nothing shared.",
+      "linkReady": "Link ready. It is shown only now:",
+      "toShop": "Shop: {shop}",
+      "anyone": "Anyone with the link",
+      "scopes": {
+        "identity": "Make, model and last 4 digits",
+        "health": "Condition answers",
+        "history": "Verified history"
+      }
+    },
+    "transfer": {
+      "title": "Sell or give this device",
+      "help": "Create a code and hand it to the new owner. Your notes, price and receipt stay with you.",
+      "start": "Create transfer code",
+      "cancel": "Cancel transfer",
+      "code": "Give this code to the new owner:",
+      "valid": "Valid until {date}"
+    },
+    "dispose": {
+      "title": "Dispose of this device",
+      "reason": "Why?",
+      "reasons": {
+        "recycled": "Recycled",
+        "lost": "Lost",
+        "broken": "Broken beyond repair",
+        "other": "Other"
+      },
+      "confirm": "Mark as disposed",
+      "help": "This closes the Passport. It can no longer be changed."
+    },
+    "link": {
+      "title": "Which device is this?",
+      "help": "Linking the repair to your device adds it to that device's history.",
+      "none": "Not linked yet",
+      "choose": "Choose a device",
+      "save": "Link",
+      "linked": "Linked to {name}",
+      "open": "Open Passport",
+      "recorded": "This repair is on the Passport."
+    },
+    "public": {
+      "title": "Device Passport",
+      "notFound": "We could not find this device.",
+      "registered": "Registered {month}",
+      "hidden": "The owner keeps the history private.",
+      "privacy": "This page never shows who owns the device, any serial numbers or what it cost.",
+      "scanTitle": "Check it yourself",
+      "verified": "Verified",
+      "shared": "Shared with you until {date}",
+      "sharedNote": "Only what the owner chose to show is here.",
+      "keys": "Public signing keys"
+    },
+    "shop": {
+      "title": "Device Passport",
+      "none": "No device is linked to this repair yet.",
+      "add": "Add to the history",
+      "component": "Part",
+      "grade": "Part grade",
+      "outcome": "Result",
+      "type": "What happened",
+      "submit": "Add to history",
+      "correct": "Correct this",
+      "cantRecord": "You can read this Passport, but not add to it.",
+      "shared": "Devices shared with you",
+      "sharedEmpty": "Nobody has shared a device with your shop.",
+      "until": "Until {date}",
+      "open": "Open",
+      "types": {
+        "inspected": "Inspection",
+        "part_replaced": "Part replaced",
+        "upgraded": "Upgrade"
+      }
+    },
+    "integrity": {
+      "title": "Passport integrity",
+      "devices": "Devices",
+      "events": "Events",
+      "failures": "Failures",
+      "lastRun": "Last full check: {date}",
+      "never": "No full check has run yet.",
+      "run": "Run the check now",
+      "ok": "Every chain verified.",
+      "failed": "Failed chains",
+      "problem": "Problem: {problem}",
+      "described": "Described devices",
+      "withId": "With an identifier"
     }
   }
 }

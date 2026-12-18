@@ -444,7 +444,8 @@
     "requests": "Mes demandes",
     "notices": "Alertes",
     "repairs": "Mes réparations",
-    "messages": "Messages"
+    "messages": "Messages",
+    "devices": "Mes appareils"
   },
   "wizard": {
     "title": "Ouvrez votre boutique sur Rekebo",
@@ -722,7 +723,8 @@
       "reviews": "Avis",
       "home": "Accueil",
       "insights": "Statistiques",
-      "messages": "Messages"
+      "messages": "Messages",
+      "devices": "Appareils"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -849,7 +851,8 @@
       "audit": "Journal d'audit",
       "roles": "Rôles",
       "kits": "Kits QR",
-      "reports": "Signalements"
+      "reports": "Signalements",
+      "passport": "Intégrité des passeports"
     },
     "stats": {
       "shops": "Boutiques",
@@ -995,7 +998,9 @@
       "hideMessage": "Masquer le message",
       "viewThread": "Voir la conversation",
       "audited": "L’ouverture de cette conversation est inscrite au journal d’audit.",
-      "reportedMark": "Signalé"
+      "reportedMark": "Signalé",
+      "hiddenTitle": "Avis masqués",
+      "restore": "Rétablir l'avis"
     }
   },
   "agent": {
@@ -1254,6 +1259,36 @@
       "saved_reply_not_found": "Cette réponse enregistrée n’existe plus.",
       "not_found": "Cette conversation n’est pas disponible.",
       "message_not_found": "Ce message n’existe plus."
+    },
+    "device": {
+      "already_corrected": "Cette entrée a déjà été corrigée.",
+      "cannot_record": "Vous ne pouvez pas ajouter à l'historique de cet appareil.",
+      "category_invalid": "Choisissez un type d'appareil.",
+      "category_mismatch": "Cet appareil n'est pas du même type que la réparation.",
+      "daily_limit": "Vous avez enregistré beaucoup d'appareils aujourd'hui. Réessayez demain.",
+      "date_in_future": "Cette date est dans le futur.",
+      "event_not_found": "Cette entrée n'existe plus.",
+      "health_empty": "Répondez à au moins une question.",
+      "identifier_fixed": "Un numéro déjà enregistré ne peut pas être remplacé.",
+      "identifier_in_use": "Cet appareil est déjà enregistré par quelqu'un d'autre.",
+      "imei_invalid": "Cet IMEI n'est pas valide. Vérifiez les 15 chiffres.",
+      "limit_reached": "Vous avez atteint la limite d'appareils.",
+      "model_invalid": "Ce modèle n'est pas reconnu.",
+      "not_active": "Cet appareil est fermé et ne peut plus être modifié.",
+      "not_found": "Nous n'avons pas trouvé cet appareil.",
+      "note_empty": "Écrivez d'abord quelque chose.",
+      "note_not_found": "Cette note n'existe plus.",
+      "outcome": "Choisissez un résultat pour une inspection.",
+      "part_grade": "Choisissez la qualité de la pièce.",
+      "repair_already_recorded": "Cette réparation est déjà sur un appareil.",
+      "serial_invalid": "Ce numéro de série n'est pas valide.",
+      "share_not_found": "Ce partage n'existe plus.",
+      "share_too_long": "Choisissez moins de jours.",
+      "storage_invalid": "Le stockage libre ne peut pas dépasser le total.",
+      "too_many_notes": "Vous avez atteint la limite de notes.",
+      "too_many_shares": "Arrêtez un ancien partage avant d'en créer un autre.",
+      "transfer_not_found": "Ce code n'est pas valide ou a expiré.",
+      "transfer_own": "Cet appareil est déjà à vous."
     }
   },
   "requests": {
@@ -1645,7 +1680,14 @@
       "note": "Ceci est un récapitulatif, pas un reçu fiscal.",
       "failed": "Impossible de charger la carte. Réessayez."
     },
-    "open": "Voir la réparation"
+    "open": "Voir la réparation",
+    "assign": {
+      "title": "Technicien",
+      "help": "Choisissez qui s'occupe de cette réparation. Elle apparaît sur sa liste.",
+      "none": "Personne d'assigné",
+      "you": "vous",
+      "save": "Assigner"
+    }
   },
   "reviews": {
     "title": "Avis",
@@ -1716,7 +1758,8 @@
     "by": "Réparé par {shop}",
     "notFound": "Code introuvable.",
     "pending": "Pas encore récupéré",
-    "privacy": "Cette page n’indique jamais qui est le client."
+    "privacy": "Cette page n’indique jamais qui est le client.",
+    "passport": "Voir le passeport de cet appareil"
   },
   "chat": {
     "title": "Messages",
@@ -1790,6 +1833,277 @@
       "add": "Enregistrer",
       "remove": "Retirer",
       "removeNamed": "Retirer : {text}"
+    }
+  },
+  "passport": {
+    "title": "Mes appareils",
+    "empty": "Aucun appareil. Enregistrez un téléphone ou un appareil pour ouvrir son passeport.",
+    "register": "Enregistrer un appareil",
+    "provisional": "Ajouté depuis une réparation",
+    "imeiEnding": "IMEI finissant par {n}",
+    "serialEnding": "N° de série finissant par {n}",
+    "receive": "Vous avez reçu un code de transfert ?",
+    "open": "Ouvrir",
+    "status": {
+      "active": "En service",
+      "retired": "Retiré",
+      "disposed": "Mis au rebut"
+    },
+    "accept": {
+      "title": "Recevoir un appareil",
+      "hint": "Saisissez le code donné par l'ancien propriétaire.",
+      "code": "Code de transfert",
+      "submit": "Recevoir l'appareil"
+    },
+    "form": {
+      "title": "Enregistrer un appareil",
+      "kind": "Type d'appareil",
+      "pickKind": "Choisissez un type",
+      "brand": "Marque",
+      "model": "Modèle",
+      "modelName": "Nom du modèle",
+      "nickname": "Surnom (visible par vous seul)",
+      "imei": "IMEI",
+      "imeiHint": "Composez *#06# pour le voir. Seuls les 4 derniers chiffres sont jamais montrés.",
+      "serial": "Numéro de série",
+      "acquiredOn": "Quand l'avez-vous obtenu ?",
+      "acquiredFrom": "D'où vient-il ?",
+      "price": "Prix payé",
+      "receipt": "Photo du reçu",
+      "receiptHint": "Vous seul la voyez. Elle n'apparaît jamais sur la page publique.",
+      "healthTitle": "Son état aujourd'hui",
+      "healthHint": "Vos réponses sont notées Déclaré. Elles ne sont jamais présentées comme vérifiées.",
+      "poweredOn": "Il s'allume",
+      "screen": "Écran",
+      "battery": "Batterie",
+      "batteryPct": "Santé de la batterie (%)",
+      "storageTotal": "Stockage (Go)",
+      "storageFree": "Stockage libre (Go)",
+      "submit": "Enregistrer",
+      "receiptUploading": "Envoi…",
+      "receiptFailed": "Cette photo n'a pas pu être utilisée. Essayez-en une autre.",
+      "receiptRemove": "Retirer",
+      "acquired": {
+        "shop_new": "Neuf, en boutique",
+        "shop_used": "Occasion, en boutique",
+        "private": "D'un particulier",
+        "gift": "Un cadeau",
+        "other": "Autre"
+      },
+      "screenState": {
+        "intact": "Intact",
+        "scratched": "Rayé",
+        "cracked": "Fissuré"
+      },
+      "batteryState": {
+        "good": "Bonne",
+        "drains_fast": "Se vide vite",
+        "swollen": "Gonflée",
+        "replaced": "Remplacée",
+        "unknown": "Je ne sais pas"
+      }
+    },
+    "detail": {
+      "back": "Mes appareils",
+      "history": "Historique",
+      "noHistory": "Rien d'enregistré pour l'instant.",
+      "chainOk": "Vérifié : rien n'a été modifié depuis l'enregistrement.",
+      "chainBad": "Cet historique a échoué à la vérification. Ne vous y fiez pas.",
+      "chainCount": "{n} entrées",
+      "identity": "Identité",
+      "public": "Page publique",
+      "publicHelp": "Quiconque scanne le code QR voit le modèle et son historique vérifié, jamais votre nom ni vos numéros.",
+      "showHistory": "Afficher l'historique sur la page publique",
+      "qr": "Code QR de cet appareil",
+      "copy": "Copier le lien",
+      "copied": "Copié",
+      "print": "Ouvrir la page publique",
+      "retire": "Marquer comme mis au rebut",
+      "own": "À vous",
+      "transferPending": "Code de transfert actif jusqu'au {date}",
+      "unknownModel": "Appareil"
+    },
+    "truth": {
+      "measured": "Mesuré",
+      "inspected": "Inspecté par une boutique vérifiée",
+      "reported": "Déclaré par le propriétaire ou la boutique",
+      "manufacturer": "Du fabricant",
+      "estimated": "Estimé"
+    },
+    "event": {
+      "registered": "Enregistré",
+      "assessed": "État noté",
+      "inspected": "Inspecté",
+      "repaired": "Réparé",
+      "part_replaced": "Pièce remplacée",
+      "upgraded": "Amélioré",
+      "transferred": "Changement de propriétaire",
+      "warranty_added": "Garantie ajoutée",
+      "correction": "Correction",
+      "disposed": "Mis au rebut"
+    },
+    "by": {
+      "business": "Boutique",
+      "user": "Propriétaire",
+      "system": "Rekebo"
+    },
+    "corrected": "Corrigé depuis",
+    "by_shop": "par {shop}",
+    "verifiedShop": "boutique vérifiée",
+    "details": {
+      "photos": "{n} photos",
+      "confirmed": "Le client a confirmé la récupération",
+      "warranty": "{n} jours de garantie",
+      "battery": "Santé de la batterie {n} %",
+      "storage": "{free} Go libres sur {total}",
+      "powersOn": "S'allume",
+      "powersOff": "Ne s'allume pas",
+      "reason": "Motif : {reason}"
+    },
+    "component": {
+      "screen": "Écran",
+      "battery": "Batterie",
+      "charging_port": "Port de charge",
+      "camera": "Caméra",
+      "speaker": "Haut-parleur",
+      "microphone": "Microphone",
+      "board": "Carte mère",
+      "software": "Logiciel",
+      "storage": "Stockage",
+      "memory": "Mémoire",
+      "casing": "Boîtier",
+      "compressor": "Compresseur",
+      "panel": "Panneau",
+      "other": "Autre"
+    },
+    "grade": {
+      "genuine": "D'origine",
+      "oem": "OEM",
+      "aftermarket_good": "Compatible de qualité",
+      "aftermarket_basic": "Compatible basique",
+      "refurbished": "Reconditionnée",
+      "used": "D'occasion"
+    },
+    "outcome": {
+      "pass": "Réussi",
+      "attention": "À surveiller",
+      "fail": "Échec"
+    },
+    "reason": {
+      "wrong_device": "Mauvais appareil",
+      "wrong_component": "Mauvaise pièce",
+      "entered_by_mistake": "Saisi par erreur"
+    },
+    "health": {
+      "title": "Mettre à jour son état",
+      "submit": "Enregistrer l'état"
+    },
+    "notes": {
+      "title": "Mes notes",
+      "help": "Privées. Les notes ne quittent jamais votre compte et ne font pas partie de l'historique vérifié.",
+      "placeholder": "Que faut-il retenir à son sujet ?",
+      "add": "Ajouter la note",
+      "delete": "Supprimer"
+    },
+    "share": {
+      "title": "Partager",
+      "help": "Donnez à une personne ou une boutique une vue limitée. Vous pouvez l'arrêter à tout moment.",
+      "link": "Créer un lien",
+      "shop": "Partager avec une boutique",
+      "shopSlug": "Adresse de la boutique (la partie après rekebo.rw/)",
+      "scope": "Ce qu'ils peuvent voir",
+      "days": "Jours",
+      "create": "Créer",
+      "revoke": "Arrêter le partage",
+      "active": "Actif jusqu'au {date}",
+      "ended": "Terminé",
+      "viewed": "Dernière consultation {date}",
+      "none": "Rien n'est partagé.",
+      "linkReady": "Lien prêt. Il n'est montré que maintenant :",
+      "toShop": "Boutique : {shop}",
+      "anyone": "Toute personne ayant le lien",
+      "scopes": {
+        "identity": "Marque, modèle et 4 derniers chiffres",
+        "health": "Réponses sur l'état",
+        "history": "Historique vérifié"
+      }
+    },
+    "transfer": {
+      "title": "Vendre ou donner cet appareil",
+      "help": "Créez un code et remettez-le au nouveau propriétaire. Vos notes, prix et reçu restent chez vous.",
+      "start": "Créer un code de transfert",
+      "cancel": "Annuler le transfert",
+      "code": "Donnez ce code au nouveau propriétaire :",
+      "valid": "Valable jusqu'au {date}"
+    },
+    "dispose": {
+      "title": "Mettre cet appareil au rebut",
+      "reason": "Pourquoi ?",
+      "reasons": {
+        "recycled": "Recyclé",
+        "lost": "Perdu",
+        "broken": "Irréparable",
+        "other": "Autre"
+      },
+      "confirm": "Marquer comme mis au rebut",
+      "help": "Cela ferme le passeport. Il ne pourra plus être modifié."
+    },
+    "link": {
+      "title": "Quel est cet appareil ?",
+      "help": "Lier la réparation à votre appareil l'ajoute à son historique.",
+      "none": "Pas encore lié",
+      "choose": "Choisissez un appareil",
+      "save": "Lier",
+      "linked": "Lié à {name}",
+      "open": "Ouvrir le passeport",
+      "recorded": "Cette réparation figure sur le passeport."
+    },
+    "public": {
+      "title": "Passeport de l'appareil",
+      "notFound": "Nous n'avons pas trouvé cet appareil.",
+      "registered": "Enregistré en {month}",
+      "hidden": "Le propriétaire garde l'historique privé.",
+      "privacy": "Cette page n'affiche jamais le propriétaire, les numéros de série ni le prix.",
+      "scanTitle": "Vérifiez par vous-même",
+      "verified": "Vérifié",
+      "shared": "Partagé avec vous jusqu'au {date}",
+      "sharedNote": "Seul ce que le propriétaire a choisi de montrer figure ici.",
+      "keys": "Clés de signature publiques"
+    },
+    "shop": {
+      "title": "Passeport de l'appareil",
+      "none": "Aucun appareil n'est encore lié à cette réparation.",
+      "add": "Ajouter à l'historique",
+      "component": "Pièce",
+      "grade": "Qualité de la pièce",
+      "outcome": "Résultat",
+      "type": "Ce qui s'est passé",
+      "submit": "Ajouter à l'historique",
+      "correct": "Corriger",
+      "cantRecord": "Vous pouvez lire ce passeport, mais pas y ajouter.",
+      "shared": "Appareils partagés avec vous",
+      "sharedEmpty": "Personne n'a partagé d'appareil avec votre boutique.",
+      "until": "Jusqu'au {date}",
+      "open": "Ouvrir",
+      "types": {
+        "inspected": "Inspection",
+        "part_replaced": "Pièce remplacée",
+        "upgraded": "Amélioration"
+      }
+    },
+    "integrity": {
+      "title": "Intégrité des passeports",
+      "devices": "Appareils",
+      "events": "Événements",
+      "failures": "Échecs",
+      "lastRun": "Dernier contrôle complet : {date}",
+      "never": "Aucun contrôle complet n'a encore eu lieu.",
+      "run": "Lancer le contrôle",
+      "ok": "Toutes les chaînes sont vérifiées.",
+      "failed": "Chaînes en échec",
+      "problem": "Problème : {problem}",
+      "described": "Appareils décrits",
+      "withId": "Avec identifiant"
     }
   }
 }

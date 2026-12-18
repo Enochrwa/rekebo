@@ -47,6 +47,14 @@ async def by_requests(session: AsyncSession, request_ids: list[UUID]) -> dict[UU
     return {t.request_id: t for t in rows.scalars()}
 
 
+async def collected_page(session: AsyncSession, *, after: UUID | None, limit: int) -> list[Ticket]:
+    query = select(Ticket).where(Ticket.status == "collected")
+    if after:
+        query = query.where(Ticket.id > after)
+    rows = await session.execute(query.order_by(Ticket.id).limit(limit))
+    return list(rows.scalars())
+
+
 async def shop_page(
     session: AsyncSession,
     *,

@@ -1,4 +1,5 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { LinkDevice } from '@/features/devices/RepairDevice';
 import { TicketSection } from '@/features/tickets/CustomerRepair';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -44,6 +45,7 @@ export function MyRequestsScreen() {
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 12 }}>
       <Button title={t('repairs.mine')} variant="secondary" onPress={() => push(router, '/repairs')} testID="open-my-repairs" />
+      <Button title={t('passport.title')} variant="secondary" onPress={() => push(router, '/devices')} testID="open-my-devices" />
       {list.isPending ? <Loading /> : null}
       {list.isError ? <RetryBlock error={list.error} hasCache={!!list.data} onRetry={() => void list.refetch()} /> : null}
       {list.isSuccess && items.length === 0 ? <EmptyState title={t('requests.empty')} /> : null}
@@ -88,6 +90,7 @@ export function RequestDetailScreen({ requestId }: { requestId: string }) {
       <Text style={{ color: th.text }}>{r.description}</Text>
       <Photos photos={r.photos} />
       <TicketSection requestId={requestId} enabled={r.status === 'approved'} />
+      {r.status === 'approved' ? <LinkDevice requestId={requestId} /> : null}
       <CompareSection requestId={requestId} enabled={r.status === 'matched' || r.status === 'approved'} />
       {r.shops.length ? <Heading>{t('requests.shops')}</Heading> : null}
       {r.shops.map((s) => (

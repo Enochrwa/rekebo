@@ -41,6 +41,15 @@ TENANCY_EXEMPT: dict[str, str] = {
     "inbound_messages": "channel bridge ledger: provider id and phone HMAC, no text",
     "whatsapp_windows": "24-hour reply window keyed by phone HMAC",
     "dead_letters": "platform queue: ids and codes only",
+    "device_models": "global reference data; read-only for the app role",
+    "devices": "owner-owned: FORCED RLS through the current ownership (tests/devices)",
+    "device_ownerships": "owner-owned: FORCED RLS on owner_ref",
+    "device_notes": "owner-owned: FORCED RLS on owner_ref",
+    "device_repairs": "owner-owned: FORCED RLS on owner_ref (business_ref names a participant)",
+    "share_grants": "owner-owned: FORCED RLS on owner_ref",
+    "device_transfers": "owner-owned: FORCED RLS on owner_ref",
+    "passport_events": "append-only history: FORCED RLS, written by the system role only",
+    "passport_verifications": "integrity run log: system role only",
 }
 # Tenant roots: the tenant IS the row (`id`), so they have no business_id column but must still
 # have forced RLS and policies.

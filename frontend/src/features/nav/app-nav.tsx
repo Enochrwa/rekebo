@@ -17,6 +17,7 @@ export function navEntries(roles: readonly string[] | null, authed: boolean, cla
   if (!authed) return [...entries, { key: 'signIn', href: '/login' }];
   entries.push({ key: 'requests', href: '/me/requests' });
   entries.push({ key: 'repairs', href: '/me/repairs' });
+  entries.push({ key: 'devices', href: '/me/devices' });
   entries.push({ key: 'messages', href: '/me/messages', ...(unreadMessages > 0 ? { badge: unreadMessages } : {}) });
   entries.push({ key: 'shops', href: '/shop' });
   if (claimCount > 0) entries.push({ key: 'claims', href: '/me/claims', badge: claimCount });
