@@ -444,7 +444,8 @@
     "requests": "[rw-todo] My requests",
     "notices": "[rw-todo] Alerts",
     "repairs": "[rw-todo] My repairs",
-    "messages": "[rw-todo] Messages"
+    "messages": "[rw-todo] Messages",
+    "devices": "[rw-todo] My devices"
   },
   "wizard": {
     "title": "[rw-todo] Open your shop on Rekebo",
@@ -722,7 +723,8 @@
       "reviews": "[rw-todo] Reviews",
       "home": "[rw-todo] Home",
       "insights": "[rw-todo] Insights",
-      "messages": "[rw-todo] Messages"
+      "messages": "[rw-todo] Messages",
+      "devices": "[rw-todo] Devices"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -849,7 +851,8 @@
       "audit": "[rw-todo] Audit log",
       "roles": "[rw-todo] Roles",
       "kits": "[rw-todo] QR kits",
-      "reports": "[rw-todo] Reports"
+      "reports": "[rw-todo] Reports",
+      "passport": "[rw-todo] Passport integrity"
     },
     "stats": {
       "shops": "[rw-todo] Shops",
@@ -995,7 +998,9 @@
       "hideMessage": "[rw-todo] Hide message",
       "viewThread": "[rw-todo] View conversation",
       "audited": "[rw-todo] Opening this conversation is recorded in the audit log.",
-      "reportedMark": "[rw-todo] Reported"
+      "reportedMark": "[rw-todo] Reported",
+      "hiddenTitle": "[rw-todo] Reviews that were hidden",
+      "restore": "[rw-todo] Restore the review"
     }
   },
   "agent": {
@@ -1254,6 +1259,36 @@
       "saved_reply_not_found": "[rw-todo] That saved reply no longer exists.",
       "not_found": "[rw-todo] This conversation is not available.",
       "message_not_found": "[rw-todo] That message no longer exists."
+    },
+    "device": {
+      "already_corrected": "[rw-todo] That entry was already corrected.",
+      "cannot_record": "[rw-todo] You cannot add to this device's history.",
+      "category_invalid": "[rw-todo] Choose a device kind.",
+      "category_mismatch": "[rw-todo] That device is a different kind from the repair.",
+      "daily_limit": "[rw-todo] You have registered many devices today. Try again tomorrow.",
+      "date_in_future": "[rw-todo] That date is in the future.",
+      "event_not_found": "[rw-todo] That entry no longer exists.",
+      "health_empty": "[rw-todo] Answer at least one question.",
+      "identifier_fixed": "[rw-todo] A number that is already saved cannot be replaced.",
+      "identifier_in_use": "[rw-todo] This device is already registered by someone else.",
+      "imei_invalid": "[rw-todo] That IMEI is not valid. Check the 15 digits.",
+      "limit_reached": "[rw-todo] You have reached the limit of devices.",
+      "model_invalid": "[rw-todo] That model is not recognised.",
+      "not_active": "[rw-todo] This device is closed and can no longer be changed.",
+      "not_found": "[rw-todo] We could not find that device.",
+      "note_empty": "[rw-todo] Write something first.",
+      "note_not_found": "[rw-todo] That note no longer exists.",
+      "outcome": "[rw-todo] Choose a result for an inspection.",
+      "part_grade": "[rw-todo] Choose the grade of the part.",
+      "repair_already_recorded": "[rw-todo] This repair is already on a device.",
+      "serial_invalid": "[rw-todo] That serial number is not valid.",
+      "share_not_found": "[rw-todo] That share no longer exists.",
+      "share_too_long": "[rw-todo] Choose fewer days.",
+      "storage_invalid": "[rw-todo] Free storage cannot be more than the total.",
+      "too_many_notes": "[rw-todo] You have reached the limit of notes.",
+      "too_many_shares": "[rw-todo] Stop an old share before creating another.",
+      "transfer_not_found": "[rw-todo] That code is not valid or has expired.",
+      "transfer_own": "[rw-todo] You already own this device."
     }
   },
   "requests": {
@@ -1645,7 +1680,14 @@
       "note": "[rw-todo] This is a job summary, not a tax receipt.",
       "failed": "[rw-todo] Could not load the card. Try again."
     },
-    "open": "[rw-todo] Open repair"
+    "open": "[rw-todo] Open repair",
+    "assign": {
+      "title": "[rw-todo] Technician",
+      "help": "[rw-todo] Choose who works on this repair. They get it on their list.",
+      "none": "[rw-todo] Nobody assigned",
+      "you": "[rw-todo] you",
+      "save": "[rw-todo] Assign"
+    }
   },
   "reviews": {
     "title": "[rw-todo] Reviews",
@@ -1716,7 +1758,8 @@
     "by": "[rw-todo] Repaired by {shop}",
     "notFound": "[rw-todo] We could not find this code.",
     "pending": "[rw-todo] Not collected yet",
-    "privacy": "[rw-todo] This page never shows who the customer is."
+    "privacy": "[rw-todo] This page never shows who the customer is.",
+    "passport": "[rw-todo] See this device's Passport"
   },
   "chat": {
     "title": "[rw-todo] Messages",
@@ -1790,6 +1833,277 @@
       "add": "[rw-todo] Save reply",
       "remove": "[rw-todo] Remove",
       "removeNamed": "[rw-todo] Remove: {text}"
+    }
+  },
+  "passport": {
+    "title": "[rw-todo] My devices",
+    "empty": "[rw-todo] No devices yet. Register a phone or appliance to start its Passport.",
+    "register": "[rw-todo] Register a device",
+    "provisional": "[rw-todo] Added from a repair",
+    "imeiEnding": "[rw-todo] IMEI ending {n}",
+    "serialEnding": "[rw-todo] Serial ending {n}",
+    "receive": "[rw-todo] Received a transfer code?",
+    "open": "[rw-todo] Open",
+    "status": {
+      "active": "[rw-todo] In use",
+      "retired": "[rw-todo] Retired",
+      "disposed": "[rw-todo] Disposed"
+    },
+    "accept": {
+      "title": "[rw-todo] Receive a device",
+      "hint": "[rw-todo] Enter the code the previous owner gave you.",
+      "code": "[rw-todo] Transfer code",
+      "submit": "[rw-todo] Receive device"
+    },
+    "form": {
+      "title": "[rw-todo] Register a device",
+      "kind": "[rw-todo] Kind of device",
+      "pickKind": "[rw-todo] Choose a kind",
+      "brand": "[rw-todo] Brand",
+      "model": "[rw-todo] Model",
+      "modelName": "[rw-todo] Model name",
+      "nickname": "[rw-todo] Nickname (only you see it)",
+      "imei": "[rw-todo] IMEI",
+      "imeiHint": "[rw-todo] Dial *#06# to see it. Only the last 4 digits are ever shown to anyone.",
+      "serial": "[rw-todo] Serial number",
+      "acquiredOn": "[rw-todo] When did you get it?",
+      "acquiredFrom": "[rw-todo] Where did it come from?",
+      "price": "[rw-todo] Price paid",
+      "receipt": "[rw-todo] Photo of the receipt",
+      "receiptHint": "[rw-todo] Only you can see it. It is never shown on the public page.",
+      "healthTitle": "[rw-todo] Its condition today",
+      "healthHint": "[rw-todo] Your answers are labelled Reported. They are never shown as checked.",
+      "poweredOn": "[rw-todo] It switches on",
+      "screen": "[rw-todo] Screen",
+      "battery": "[rw-todo] Battery",
+      "batteryPct": "[rw-todo] Battery health (%)",
+      "storageTotal": "[rw-todo] Storage (GB)",
+      "storageFree": "[rw-todo] Free storage (GB)",
+      "submit": "[rw-todo] Register",
+      "receiptUploading": "[rw-todo] Uploading…",
+      "receiptFailed": "[rw-todo] We could not use that photo. Try another.",
+      "receiptRemove": "[rw-todo] Remove",
+      "acquired": {
+        "shop_new": "[rw-todo] New from a shop",
+        "shop_used": "[rw-todo] Used from a shop",
+        "private": "[rw-todo] From a person",
+        "gift": "[rw-todo] A gift",
+        "other": "[rw-todo] Other"
+      },
+      "screenState": {
+        "intact": "[rw-todo] Intact",
+        "scratched": "[rw-todo] Scratched",
+        "cracked": "[rw-todo] Cracked"
+      },
+      "batteryState": {
+        "good": "[rw-todo] Good",
+        "drains_fast": "[rw-todo] Drains fast",
+        "swollen": "[rw-todo] Swollen",
+        "replaced": "[rw-todo] Replaced",
+        "unknown": "[rw-todo] I don't know"
+      }
+    },
+    "detail": {
+      "back": "[rw-todo] My devices",
+      "history": "[rw-todo] History",
+      "noHistory": "[rw-todo] Nothing recorded yet.",
+      "chainOk": "[rw-todo] Verified: nothing has been changed since it was recorded.",
+      "chainBad": "[rw-todo] This history failed its check. Do not rely on it.",
+      "chainCount": "[rw-todo] {n} entries",
+      "identity": "[rw-todo] Identity",
+      "public": "[rw-todo] Public page",
+      "publicHelp": "[rw-todo] Anyone who scans the QR code sees the model and its verified history, never your name or numbers.",
+      "showHistory": "[rw-todo] Show history on the public page",
+      "qr": "[rw-todo] QR code for this device",
+      "copy": "[rw-todo] Copy link",
+      "copied": "[rw-todo] Copied",
+      "print": "[rw-todo] Open public page",
+      "retire": "[rw-todo] Mark as disposed",
+      "own": "[rw-todo] Yours",
+      "transferPending": "[rw-todo] Transfer code active until {date}",
+      "unknownModel": "[rw-todo] Device"
+    },
+    "truth": {
+      "measured": "[rw-todo] Measured",
+      "inspected": "[rw-todo] Inspected by a verified shop",
+      "reported": "[rw-todo] Reported by the owner or shop",
+      "manufacturer": "[rw-todo] From the manufacturer",
+      "estimated": "[rw-todo] Estimated"
+    },
+    "event": {
+      "registered": "[rw-todo] Registered",
+      "assessed": "[rw-todo] Condition noted",
+      "inspected": "[rw-todo] Inspected",
+      "repaired": "[rw-todo] Repaired",
+      "part_replaced": "[rw-todo] Part replaced",
+      "upgraded": "[rw-todo] Upgraded",
+      "transferred": "[rw-todo] Changed owner",
+      "warranty_added": "[rw-todo] Warranty added",
+      "correction": "[rw-todo] Correction",
+      "disposed": "[rw-todo] Disposed"
+    },
+    "by": {
+      "business": "[rw-todo] Shop",
+      "user": "[rw-todo] Owner",
+      "system": "[rw-todo] Rekebo"
+    },
+    "corrected": "[rw-todo] Corrected later",
+    "by_shop": "[rw-todo] by {shop}",
+    "verifiedShop": "[rw-todo] verified shop",
+    "details": {
+      "photos": "[rw-todo] {n} photos",
+      "confirmed": "[rw-todo] Customer confirmed collection",
+      "warranty": "[rw-todo] {n} days warranty",
+      "battery": "[rw-todo] Battery health {n}%",
+      "storage": "[rw-todo] {free} of {total} GB free",
+      "powersOn": "[rw-todo] Switches on",
+      "powersOff": "[rw-todo] Does not switch on",
+      "reason": "[rw-todo] Reason: {reason}"
+    },
+    "component": {
+      "screen": "[rw-todo] Screen",
+      "battery": "[rw-todo] Battery",
+      "charging_port": "[rw-todo] Charging port",
+      "camera": "[rw-todo] Camera",
+      "speaker": "[rw-todo] Speaker",
+      "microphone": "[rw-todo] Microphone",
+      "board": "[rw-todo] Board",
+      "software": "[rw-todo] Software",
+      "storage": "[rw-todo] Storage",
+      "memory": "[rw-todo] Memory",
+      "casing": "[rw-todo] Casing",
+      "compressor": "[rw-todo] Compressor",
+      "panel": "[rw-todo] Panel",
+      "other": "[rw-todo] Other"
+    },
+    "grade": {
+      "genuine": "[rw-todo] Genuine",
+      "oem": "[rw-todo] OEM",
+      "aftermarket_good": "[rw-todo] Good aftermarket",
+      "aftermarket_basic": "[rw-todo] Basic aftermarket",
+      "refurbished": "[rw-todo] Refurbished",
+      "used": "[rw-todo] Used"
+    },
+    "outcome": {
+      "pass": "[rw-todo] Pass",
+      "attention": "[rw-todo] Needs attention",
+      "fail": "[rw-todo] Fail"
+    },
+    "reason": {
+      "wrong_device": "[rw-todo] Wrong device",
+      "wrong_component": "[rw-todo] Wrong component",
+      "entered_by_mistake": "[rw-todo] Entered by mistake"
+    },
+    "health": {
+      "title": "[rw-todo] Update its condition",
+      "submit": "[rw-todo] Save condition"
+    },
+    "notes": {
+      "title": "[rw-todo] My notes",
+      "help": "[rw-todo] Private to you. Notes never leave your account and are not part of the verified history.",
+      "placeholder": "[rw-todo] What should you remember about it?",
+      "add": "[rw-todo] Add note",
+      "delete": "[rw-todo] Delete"
+    },
+    "share": {
+      "title": "[rw-todo] Share",
+      "help": "[rw-todo] Give a person or a shop a limited view. You can stop it at any time.",
+      "link": "[rw-todo] Create a link",
+      "shop": "[rw-todo] Share with a shop",
+      "shopSlug": "[rw-todo] Shop address (the part after rekebo.rw/)",
+      "scope": "[rw-todo] What they can see",
+      "days": "[rw-todo] Days",
+      "create": "[rw-todo] Create",
+      "revoke": "[rw-todo] Stop sharing",
+      "active": "[rw-todo] Active until {date}",
+      "ended": "[rw-todo] Ended",
+      "viewed": "[rw-todo] Last viewed {date}",
+      "none": "[rw-todo] Nothing shared.",
+      "linkReady": "[rw-todo] Link ready. It is shown only now:",
+      "toShop": "[rw-todo] Shop: {shop}",
+      "anyone": "[rw-todo] Anyone with the link",
+      "scopes": {
+        "identity": "[rw-todo] Make, model and last 4 digits",
+        "health": "[rw-todo] Condition answers",
+        "history": "[rw-todo] Verified history"
+      }
+    },
+    "transfer": {
+      "title": "[rw-todo] Sell or give this device",
+      "help": "[rw-todo] Create a code and hand it to the new owner. Your notes, price and receipt stay with you.",
+      "start": "[rw-todo] Create transfer code",
+      "cancel": "[rw-todo] Cancel transfer",
+      "code": "[rw-todo] Give this code to the new owner:",
+      "valid": "[rw-todo] Valid until {date}"
+    },
+    "dispose": {
+      "title": "[rw-todo] Dispose of this device",
+      "reason": "[rw-todo] Why?",
+      "reasons": {
+        "recycled": "[rw-todo] Recycled",
+        "lost": "[rw-todo] Lost",
+        "broken": "[rw-todo] Broken beyond repair",
+        "other": "[rw-todo] Other"
+      },
+      "confirm": "[rw-todo] Mark as disposed",
+      "help": "[rw-todo] This closes the Passport. It can no longer be changed."
+    },
+    "link": {
+      "title": "[rw-todo] Which device is this?",
+      "help": "[rw-todo] Linking the repair to your device adds it to that device's history.",
+      "none": "[rw-todo] Not linked yet",
+      "choose": "[rw-todo] Choose a device",
+      "save": "[rw-todo] Link",
+      "linked": "[rw-todo] Linked to {name}",
+      "open": "[rw-todo] Open Passport",
+      "recorded": "[rw-todo] This repair is on the Passport."
+    },
+    "public": {
+      "title": "[rw-todo] Device Passport",
+      "notFound": "[rw-todo] We could not find this device.",
+      "registered": "[rw-todo] Registered {month}",
+      "hidden": "[rw-todo] The owner keeps the history private.",
+      "privacy": "[rw-todo] This page never shows who owns the device, any serial numbers or what it cost.",
+      "scanTitle": "[rw-todo] Check it yourself",
+      "verified": "[rw-todo] Verified",
+      "shared": "[rw-todo] Shared with you until {date}",
+      "sharedNote": "[rw-todo] Only what the owner chose to show is here.",
+      "keys": "[rw-todo] Public signing keys"
+    },
+    "shop": {
+      "title": "[rw-todo] Device Passport",
+      "none": "[rw-todo] No device is linked to this repair yet.",
+      "add": "[rw-todo] Add to the history",
+      "component": "[rw-todo] Part",
+      "grade": "[rw-todo] Part grade",
+      "outcome": "[rw-todo] Result",
+      "type": "[rw-todo] What happened",
+      "submit": "[rw-todo] Add to history",
+      "correct": "[rw-todo] Correct this",
+      "cantRecord": "[rw-todo] You can read this Passport, but not add to it.",
+      "shared": "[rw-todo] Devices shared with you",
+      "sharedEmpty": "[rw-todo] Nobody has shared a device with your shop.",
+      "until": "[rw-todo] Until {date}",
+      "open": "[rw-todo] Open",
+      "types": {
+        "inspected": "[rw-todo] Inspection",
+        "part_replaced": "[rw-todo] Part replaced",
+        "upgraded": "[rw-todo] Upgrade"
+      }
+    },
+    "integrity": {
+      "title": "[rw-todo] Passport integrity",
+      "devices": "[rw-todo] Devices",
+      "events": "[rw-todo] Events",
+      "failures": "[rw-todo] Failures",
+      "lastRun": "[rw-todo] Last full check: {date}",
+      "never": "[rw-todo] No full check has run yet.",
+      "run": "[rw-todo] Run the check now",
+      "ok": "[rw-todo] Every chain verified.",
+      "failed": "[rw-todo] Failed chains",
+      "problem": "[rw-todo] Problem: {problem}",
+      "described": "[rw-todo] Described devices",
+      "withId": "[rw-todo] With an identifier"
     }
   }
 }
