@@ -9,10 +9,14 @@ from app.api.v1 import (
     conversations,
     devices,
     discovery,
+    disputes,
     meta,
     notifications,
+    privacy,
     quotes,
     requests,
+    summaries,
+    technicians,
     tickets,
 )
 from app.core.channels import ChannelRegistry
@@ -133,6 +137,10 @@ def create_app(
     v1.include_router(conversations.router)
     v1.include_router(notifications.router)
     v1.include_router(devices.router)
+    v1.include_router(technicians.router)
+    v1.include_router(disputes.router)
+    v1.include_router(summaries.router)
+    v1.include_router(privacy.router)
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))
     app.include_router(v1)

@@ -13,11 +13,13 @@ from app.db.platform import OutboxEvent
 from app.integrations.storage import build_storage
 from app.modules.conversations import service as conversations
 from app.modules.devices import service as devices
+from app.modules.disputes import service as disputes
 from app.modules.media import service as media
 from app.modules.quotes import service as quotes
 from app.modules.requests import service as requests
+from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
-from app.workers import passport_bridge
+from app.workers import data_rights, passport_bridge
 
 log = structlog.get_logger()
 KEEP_PROCESSED = timedelta(days=7)
@@ -45,6 +47,19 @@ async def sweep(
             delete(OutboxEvent).where(OutboxEvent.processed_at < now - KEEP_PROCESSED)
         )
     devices_ctx = devices.build_context(settings, media_ctx)
+    async with sessions() as session, session.begin():
+        escalated, closed_disputes = await disputes.sweep(session, now=now)
+    async with sessions() as session, session.begin():
+        summaries_written = await summaries.sweep(session, now=now)
+    # Own transaction: erasing a person is all-or-nothing and must not roll housekeeping back.
+    async with sessions() as session, session.begin():
+        exports_expired, erased = await data_rights.run(
+            session,
+            hasher=Hasher.from_settings(settings),
+            devices_ctx=devices_ctx,
+            media_ctx=media_ctx,
+            now=now,
+        )
     # Separate transactions: a Passport problem must never roll the housekeeping back.
     async with sessions() as session, session.begin():
         backfilled = await passport_bridge.backfill(session, devices_ctx)
@@ -61,4 +76,9 @@ async def sweep(
         tickets_closed=tickets_closed,
         message_photos_erased=len(photos),
         passport_backfilled=backfilled,
+        disputes_escalated=escalated,
+        disputes_closed=closed_disputes,
+        summaries_written=summaries_written,
+        exports_expired=exports_expired,
+        accounts_erased=erased,
     )

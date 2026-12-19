@@ -12,6 +12,10 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 pytestmark = pytest.mark.db
 
 TENANCY_EXEMPT: dict[str, str] = {
+    "technician_profiles": "owned by a person, not a shop: FORCED RLS on user_id (tests/technicians)",
+    "technician_credentials": "owned through the profile: FORCED RLS (tests/technicians)",
+    "data_exports": "user-owned: FORCED RLS on user_id (tests/privacy)",
+    "deletion_requests": "user-owned: FORCED RLS on user_id (tests/privacy)",
     "users": "identity: a person, not a business",
     "user_identifiers": "identity",
     "roles_platform": "platform staff roles",
