@@ -429,7 +429,8 @@
     "privacy": {
       "title": "[rw-todo] Privacy & consent",
       "intro": "[rw-todo] You control how we contact you and use your data."
-    }
+    },
+    "more": "[rw-todo] More"
   },
   "nav": {
     "signIn": "[rw-todo] Sign in",
@@ -724,7 +725,9 @@
       "home": "[rw-todo] Home",
       "insights": "[rw-todo] Insights",
       "messages": "[rw-todo] Messages",
-      "devices": "[rw-todo] Devices"
+      "devices": "[rw-todo] Devices",
+      "disputes": "[rw-todo] Cases",
+      "summary": "[rw-todo] Summary"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -852,7 +855,9 @@
       "roles": "[rw-todo] Roles",
       "kits": "[rw-todo] QR kits",
       "reports": "[rw-todo] Reports",
-      "passport": "[rw-todo] Passport integrity"
+      "passport": "[rw-todo] Passport integrity",
+      "disputes": "[rw-todo] Disputes",
+      "technicians": "[rw-todo] Technicians"
     },
     "stats": {
       "shops": "[rw-todo] Shops",
@@ -1289,6 +1294,42 @@
       "too_many_shares": "[rw-todo] Stop an old share before creating another.",
       "transfer_not_found": "[rw-todo] That code is not valid or has expired.",
       "transfer_own": "[rw-todo] You already own this device."
+    },
+    "dispute": {
+      "not_found": "[rw-todo] We could not find that case.",
+      "already_open": "[rw-todo] There is already an open case for this repair.",
+      "not_eligible": "[rw-todo] A case cannot be opened for this repair right now.",
+      "window_closed": "[rw-todo] The time to open a case on this repair has passed.",
+      "reason_invalid": "[rw-todo] Choose a reason that fits.",
+      "closed": "[rw-todo] This case is closed.",
+      "opener_cannot_respond": "[rw-todo] You opened this case, so the other side answers.",
+      "already_responded": "[rw-todo] This case already has an answer.",
+      "only_opener_withdraws": "[rw-todo] Only the side that opened the case can withdraw it.",
+      "no_proposal": "[rw-todo] There is no proposal to answer.",
+      "message_limit": "[rw-todo] You have sent many messages on this case. Wait for the mediator.",
+      "already_claimed": "[rw-todo] Another mediator has this case.",
+      "not_your_case": "[rw-todo] Take the case first.",
+      "not_in_mediation": "[rw-todo] The case is not with a mediator yet.",
+      "not_a_party": "[rw-todo] You are not part of this case."
+    },
+    "technician": {
+      "not_found": "[rw-todo] We could not find that technician.",
+      "no_profile": "[rw-todo] Create your profile first.",
+      "credential_not_found": "[rw-todo] That entry no longer exists.",
+      "credential_reviewed": "[rw-todo] That entry was already reviewed.",
+      "too_many_credentials": "[rw-todo] You have reached the limit of entries.",
+      "not_on_team": "[rw-todo] This person is not on your team.",
+      "endorsement_not_found": "[rw-todo] That endorsement no longer exists.",
+      "try_again": "[rw-todo] Please try again."
+    },
+    "privacy": {
+      "export_not_found": "[rw-todo] We could not find that file.",
+      "export_not_ready": "[rw-todo] Your file is not ready, or it has expired.",
+      "no_pending_deletion": "[rw-todo] There is no deletion to cancel.",
+      "deletion_blocked": "[rw-todo] Settle the open items first."
+    },
+    "summary": {
+      "bad_range": "[rw-todo] Choose a range of up to one year."
     }
   },
   "requests": {
@@ -1431,7 +1472,13 @@
       "ticket_collected": "[rw-todo] A customer collected their phone",
       "review_created": "[rw-todo] You have a new review",
       "message_new_shop": "[rw-todo] New message about {item}",
-      "message_new_customer": "[rw-todo] New message from {shop}"
+      "message_new_customer": "[rw-todo] New message from {shop}",
+      "dispute_opened_for_shop": "[rw-todo] A customer opened a case (#{code})",
+      "dispute_update_for_shop": "[rw-todo] News on case #{code}",
+      "dispute_opened_for_customer": "[rw-todo] {shop} opened a case about your repair (#{code})",
+      "dispute_update_for_customer": "[rw-todo] News on your case with {shop} (#{code})",
+      "shop_weekly_summary": "[rw-todo] Your week: {customers} customers, RWF {amount}",
+      "privacy_export_ready": "[rw-todo] Your data file is ready"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -1446,7 +1493,8 @@
       "request_updates": "[rw-todo] Updates on my requests",
       "quote_updates": "[rw-todo] Quotes and approvals",
       "repair_updates": "[rw-todo] Repair updates",
-      "messages": "[rw-todo] Messages"
+      "messages": "[rw-todo] Messages",
+      "shop_summary": "[rw-todo] Weekly summary of my shop"
     },
     "save": "[rw-todo] Save",
     "saved": "[rw-todo] Saved",
@@ -2104,6 +2152,276 @@
       "problem": "[rw-todo] Problem: {problem}",
       "described": "[rw-todo] Described devices",
       "withId": "[rw-todo] With an identifier"
+    }
+  },
+  "disputes": {
+    "title": "[rw-todo] Cases about this repair",
+    "report": "[rw-todo] Report a problem with this repair",
+    "intro": "[rw-todo] A mediator reads both sides and the evidence kept with the repair. Rekebo does not hold money: the outcome is a recorded decision.",
+    "loading": "[rw-todo] Loading…",
+    "back": "[rw-todo] Back",
+    "none": "[rw-todo] No cases.",
+    "more": "[rw-todo] Show more",
+    "openCase": "[rw-todo] Open the case",
+    "timeline": "[rw-todo] Case file",
+    "case": "[rw-todo] Case #{code}",
+    "needsAnswer": "[rw-todo] Waiting for your answer",
+    "overdue": "[rw-todo] Past the 7-day target",
+    "due": "[rw-todo] Decision expected by {date}",
+    "send": "[rw-todo] Send",
+    "mediation": "[rw-todo] Ask a mediator to step in",
+    "withdraw": "[rw-todo] Withdraw this case",
+    "form": {
+      "start": "[rw-todo] Open a case",
+      "reason": "[rw-todo] What went wrong?",
+      "wanted": "[rw-todo] What would you like?",
+      "description": "[rw-todo] Tell us what happened",
+      "hint": "[rw-todo] At least 10 characters. Do not share ID numbers or passwords.",
+      "submit": "[rw-todo] Open the case"
+    },
+    "reasons": {
+      "not_repaired": "[rw-todo] It was not repaired",
+      "new_fault": "[rw-todo] A new fault appeared",
+      "wrong_part": "[rw-todo] Wrong or poor part used",
+      "price_differs": "[rw-todo] Price differs from the quote",
+      "warranty_refused": "[rw-todo] Warranty refused",
+      "late": "[rw-todo] Much later than promised",
+      "data_lost": "[rw-todo] Data or items lost",
+      "not_collected": "[rw-todo] Customer did not collect",
+      "refused_agreed_price": "[rw-todo] Customer refuses the agreed price",
+      "false_claim": "[rw-todo] Claim is not true",
+      "abuse": "[rw-todo] Abuse or threats",
+      "other": "[rw-todo] Something else"
+    },
+    "wants": {
+      "redo": "[rw-todo] Redo the repair",
+      "refund": "[rw-todo] Full refund",
+      "partial_refund": "[rw-todo] Partial refund",
+      "apology": "[rw-todo] An apology",
+      "collect": "[rw-todo] Collect the device",
+      "other": "[rw-todo] Something else"
+    },
+    "status": {
+      "open": "[rw-todo] Waiting for the other side",
+      "in_mediation": "[rw-todo] With a mediator",
+      "proposed": "[rw-todo] Settlement proposed",
+      "resolved": "[rw-todo] Resolved",
+      "withdrawn": "[rw-todo] Withdrawn"
+    },
+    "outcome": {
+      "agreed": "[rw-todo] Agreed by both sides",
+      "customer_favoured": "[rw-todo] Decided for the customer",
+      "shop_favoured": "[rw-todo] Decided for the shop",
+      "shared": "[rw-todo] Shared outcome",
+      "no_response": "[rw-todo] Closed, no answer",
+      "withdrawn": "[rw-todo] Withdrawn"
+    },
+    "openedBy": {
+      "customer": "[rw-todo] Opened by the customer",
+      "shop": "[rw-todo] Opened by the shop"
+    },
+    "actor": {
+      "customer": "[rw-todo] Customer",
+      "shop": "[rw-todo] Shop",
+      "staff": "[rw-todo] Mediator",
+      "system": "[rw-todo] Rekebo"
+    },
+    "events": {
+      "opened": "[rw-todo] opened the case",
+      "response": "[rw-todo] answered",
+      "message": "[rw-todo] wrote",
+      "escalated": "[rw-todo] sent to mediation",
+      "assigned": "[rw-todo] mediator assigned",
+      "proposal": "[rw-todo] proposed a settlement",
+      "accepted": "[rw-todo] accepted",
+      "declined": "[rw-todo] declined",
+      "resolved": "[rw-todo] decision recorded",
+      "withdrawn": "[rw-todo] withdrew the case",
+      "note": "[rw-todo] private note"
+    },
+    "respond": {
+      "label": "[rw-todo] Your answer"
+    },
+    "message": {
+      "label": "[rw-todo] Add a message"
+    },
+    "proposal": {
+      "title": "[rw-todo] Proposed settlement",
+      "accept": "[rw-todo] Accept",
+      "decline": "[rw-todo] Decline",
+      "waiting": "[rw-todo] Waiting for the other side to answer."
+    },
+    "evidence": {
+      "title": "[rw-todo] Evidence kept with this case",
+      "repair": "[rw-todo] Repair",
+      "total": "[rw-todo] Approved price",
+      "warranty": "[rw-todo] Warranty",
+      "days": "[rw-todo] {n} days",
+      "collected": "[rw-todo] Collected",
+      "photos": "[rw-todo] {count} photo(s) at stage: {stage}",
+      "device": "[rw-todo] Device Passport #{code}",
+      "fingerprint": "[rw-todo] Fingerprint",
+      "frozen": "[rw-todo] Frozen when the case was opened. Neither side can change it."
+    },
+    "shop": {
+      "title": "[rw-todo] Cases",
+      "hint": "[rw-todo] Answer within 3 days. After that a mediator takes over.",
+      "open": "[rw-todo] Open a case about this repair"
+    },
+    "staff": {
+      "queue": "[rw-todo] Mediation queue",
+      "private": "[rw-todo] staff only",
+      "unassigned": "[rw-todo] unassigned",
+      "claim": "[rw-todo] Take this case",
+      "note": "[rw-todo] Note",
+      "toParties": "[rw-todo] Send to both sides",
+      "addNote": "[rw-todo] Add note",
+      "outcome": "[rw-todo] Outcome",
+      "explain": "[rw-todo] Explain the outcome to both sides",
+      "propose": "[rw-todo] Propose this settlement",
+      "decide": "[rw-todo] Record this as the decision",
+      "customerHint": "[rw-todo] The customer is a {kind}.",
+      "kind": {
+        "account": "[rw-todo] signed-in account",
+        "guest": "[rw-todo] guest (phone-verified)"
+      },
+      "filters": {
+        "active": "[rw-todo] Active",
+        "mine": "[rw-todo] Mine",
+        "open": "[rw-todo] Waiting",
+        "in_mediation": "[rw-todo] Mediation",
+        "proposed": "[rw-todo] Proposed",
+        "resolved": "[rw-todo] Resolved"
+      },
+      "metrics": {
+        "title": "[rw-todo] Last 30 days",
+        "opened": "[rw-todo] Opened",
+        "open": "[rw-todo] Open now",
+        "overdue": "[rw-todo] Overdue",
+        "rate": "[rw-todo] Dispute rate",
+        "median": "[rw-todo] Median time to close",
+        "inTarget": "[rw-todo] Closed in 7 days"
+      }
+    }
+  },
+  "technician": {
+    "link": "[rw-todo] My Technician Passport",
+    "title": "[rw-todo] My Technician Passport",
+    "intro": "[rw-todo] A record that belongs to you, not to a shop. Your jobs are counted from real repairs; you cannot type them in.",
+    "profile": "[rw-todo] About me",
+    "name": "[rw-todo] Name shown",
+    "headline": "[rw-todo] One line about your work",
+    "bio": "[rw-todo] About you",
+    "since": "[rw-todo] Year you started",
+    "skills": "[rw-todo] What you repair",
+    "languages": "[rw-todo] Languages",
+    "public": {
+      "title": "[rw-todo] Technician Passport",
+      "notFound": "[rw-todo] We could not find this page.",
+      "since": "[rw-todo] since {year}",
+      "skills": "[rw-todo] Repairs",
+      "jobs": "[rw-todo] Repairs done",
+      "measured": "[rw-todo] counted",
+      "noJobs": "[rw-todo] No repairs recorded yet.",
+      "jobsLine": "[rw-todo] {total} repairs, {confirmed} confirmed by the customer, at {shops} shop(s)",
+      "sinceMonth": "[rw-todo] since {month}",
+      "onTime": "[rw-todo] {percent}% ready on time",
+      "credentials": "[rw-todo] Training and certificates",
+      "reported": "[rw-todo] reported",
+      "inspected": "[rw-todo] checked",
+      "endorsed": "[rw-todo] Vouched for by",
+      "privacy": "[rw-todo] This page never shows customers, phone numbers or prices."
+    },
+    "showShops": "[rw-todo] Show the shops I have worked with",
+    "save": "[rw-todo] Save",
+    "credentials": {
+      "title": "[rw-todo] Training and certificates",
+      "hint": "[rw-todo] Shown as 'reported' until our team has seen the proof.",
+      "add": "[rw-todo] Add",
+      "remove": "[rw-todo] Remove",
+      "kind": "[rw-todo] Kind",
+      "name": "[rw-todo] Title",
+      "issuer": "[rw-todo] Given by",
+      "kinds": {
+        "certificate": "[rw-todo] Certificate",
+        "training": "[rw-todo] Training",
+        "apprenticeship": "[rw-todo] Apprenticeship",
+        "award": "[rw-todo] Award"
+      },
+      "status": {
+        "reported": "[rw-todo] Reported by you",
+        "verified": "[rw-todo] Checked by Rekebo",
+        "rejected": "[rw-todo] Could not be verified"
+      }
+    },
+    "share": {
+      "title": "[rw-todo] Share my page",
+      "text": "[rw-todo] My repair record on Rekebo: {url}",
+      "whatsapp": "[rw-todo] Share on WhatsApp",
+      "hidden": "[rw-todo] Your page is hidden. Turn on 'Anyone with my link' to share it."
+    },
+    "staff": {
+      "title": "[rw-todo] Credentials to check",
+      "hint": "[rw-todo] Look at the proof the person shows you, then verify or reject. Verified ones show as 'checked'.",
+      "empty": "[rw-todo] Nothing waiting.",
+      "note": "[rw-todo] Note (optional)",
+      "verify": "[rw-todo] Verify",
+      "reject": "[rw-todo] Reject"
+    }
+  },
+  "summary": {
+    "title": "[rw-todo] My shop this week",
+    "hint": "[rw-todo] Counts of what happened. Customers are numbers here, never names.",
+    "week": "[rw-todo] {from} – {to}",
+    "soFar": "[rw-todo] so far",
+    "customers": "[rw-todo] Customers who approved",
+    "value": "[rw-todo] Approved work",
+    "requests": "[rw-todo] Requests received",
+    "quotes": "[rw-todo] Quotes sent",
+    "approved": "[rw-todo] Jobs approved",
+    "collected": "[rw-todo] Jobs collected",
+    "speed": "[rw-todo] Typical time to first quote",
+    "minutes": "[rw-todo] {n} min",
+    "rating": "[rw-todo] New reviews",
+    "openCases": "[rw-todo] {n} open case(s)",
+    "history": "[rw-todo] Earlier weeks",
+    "noHistory": "[rw-todo] Finished weeks appear here every Monday.",
+    "attribution": {
+      "title": "[rw-todo] Where your jobs came from",
+      "hint": "[rw-todo] A job counts as Rekebo's when the customer first reached you through Rekebo and had not been your customer before.",
+      "platform": "[rw-todo] from Rekebo",
+      "shopOwned": "[rw-todo] your own customers",
+      "platformTag": "[rw-todo] Rekebo",
+      "shopOwnedTag": "[rw-todo] Yours"
+    }
+  },
+  "privacy": {
+    "link": "[rw-todo] My data and privacy",
+    "title": "[rw-todo] My data and privacy",
+    "intro": "[rw-todo] You can download everything we hold about you, or ask us to erase your account.",
+    "export": {
+      "title": "[rw-todo] Download my data",
+      "hint": "[rw-todo] A single file with your account, requests, repairs, messages, devices and settings. Secrets and device numbers are left out.",
+      "ask": "[rw-todo] Prepare my file",
+      "preparing": "[rw-todo] Preparing your file…",
+      "ready": "[rw-todo] Your file is ready until {date}.",
+      "download": "[rw-todo] Download"
+    },
+    "delete": {
+      "title": "[rw-todo] Delete my account",
+      "hint": "[rw-todo] We remove your name, phone, messages text, photos, sessions and settings, and close your devices. Repair records and signed quotes that the other side needs stay, without your identity. You have 14 days to change your mind.",
+      "start": "[rw-todo] Delete my account",
+      "typeWord": "[rw-todo] Type DELETE to confirm",
+      "confirm": "[rw-todo] Delete my account in 14 days",
+      "pending": "[rw-todo] Your account will be erased on {date}. Sign in and cancel before then to keep it.",
+      "undo": "[rw-todo] Keep my account",
+      "blocked": "[rw-todo] Settle these first:",
+      "blockers": {
+        "open_repair": "[rw-todo] A repair of yours is still open.",
+        "assigned_repair": "[rw-todo] A repair is assigned to you.",
+        "open_dispute": "[rw-todo] You have an open case.",
+        "sole_shop_owner": "[rw-todo] You are the only owner of a shop. Add another owner or close the shop."
+      }
     }
   }
 }
