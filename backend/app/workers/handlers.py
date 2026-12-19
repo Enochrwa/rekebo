@@ -22,14 +22,17 @@ from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
 from app.modules.conversations import service as conversations
 from app.modules.devices import service as devices
+from app.modules.disputes import service as disputes
 from app.modules.geo import service as geo
 from app.modules.identity import service as identity
 from app.modules.media import service as media
 from app.modules.notifications import service as notifications
+from app.modules.privacy import service as privacy
 from app.modules.quotes import service as quotes
 from app.modules.quotes.service.messages import amount_text
 from app.modules.requests import service as requests
 from app.modules.reviews import service as reviews
+from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
 from app.modules.tickets.service import pure as ticket_rules
 from app.workers import chat_alerts, passport_bridge
@@ -469,6 +472,136 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
     async def send_failed(session: AsyncSession, payload: dict[str, object]) -> None:
         await notifications.give_up(session, log_id=UUID(str(payload["log_id"])))
 
+    # --- Sprint 8: disputes, weekly summary, data export ---------------------------------------
+
+    async def whatsapp_owners(
+        session: AsyncSession,
+        business_id: UUID,
+        template_key: str,
+        variables: dict[str, str],
+        dedupe: str,
+    ) -> None:
+        shop = await businesses.get_business(session, business_id)
+        await set_rls_context(session, business_id=business_id)
+        for user_id in await businesses.member_ids(
+            session, business_id, roles=("owner", "manager")
+        ):
+            phone = await identity.phone_of(session, user_id)
+            if phone:
+                await notifications.queue(
+                    session,
+                    deps.notifications,
+                    recipient=notifications.Recipient(phone, shop.lang, user_id),
+                    template_key=template_key,
+                    variables=variables,
+                    dedupe_key=f"{dedupe}:{user_id}",
+                    request_id=None,
+                    now=utcnow(),
+                )
+
+    async def tell_dispute(
+        session: AsyncSession, dispute: Any, *, to: str, event: str, opened: bool
+    ) -> None:
+        ticket = await tickets.load_for_worker(session, dispute.ticket_id)
+        shop = await businesses.get_business(session, dispute.business_id)
+        key = f"dispute:{dispute.id}:{event}"
+        if to == "shop":
+            kind = "dispute.opened_for_shop" if opened else "dispute.update_for_shop"
+            params = {
+                "dispute_id": str(dispute.id),
+                "business_id": str(dispute.business_id),
+                "code": dispute.public_code,
+            }
+            await shop_owners(session, dispute.business_id, kind, params, key)
+            await whatsapp_owners(
+                session,
+                dispute.business_id,
+                kind,
+                {
+                    "code": dispute.public_code,
+                    "link": f"{web}/shop/{dispute.business_id}/disputes/{dispute.id}",
+                },
+                key,
+            )
+        elif ticket is not None:
+            kind = "dispute.opened_for_customer" if opened else "dispute.update_for_customer"
+            await tell_customer(
+                session,
+                ticket.request_id,
+                kind,
+                {
+                    "ticket_id": str(ticket.id),
+                    "dispute_id": str(dispute.id),
+                    "shop": shop.name,
+                    "code": dispute.public_code,
+                },
+                {"shop": shop.name, "code": dispute.public_code},
+                key,
+                even_if_approved=True,
+            )
+
+    async def dispute_opened(session: AsyncSession, payload: dict[str, object]) -> None:
+        dispute = await disputes.load_for_worker(session, UUID(str(payload["dispute_id"])))
+        if dispute is None:
+            return
+        await tell_dispute(
+            session,
+            dispute,
+            to="shop" if dispute.opened_by == "customer" else "customer",
+            event="opened",
+            opened=True,
+        )
+
+    async def dispute_updated(session: AsyncSession, payload: dict[str, object]) -> None:
+        dispute = await disputes.load_for_worker(session, UUID(str(payload["dispute_id"])))
+        if dispute is None:
+            return
+        raw = payload.get("to")
+        targets = [str(t) for t in raw] if isinstance(raw, list) else []
+        kind = str(payload.get("kind", "update"))
+        for target in targets:
+            await tell_dispute(session, dispute, to=target, event=f"{kind}:{target}", opened=False)
+
+    async def summary_ready(session: AsyncSession, payload: dict[str, object]) -> None:
+        row = await summaries.load_for_worker(session, UUID(str(payload["summary_id"])))
+        if row is None or row.notified_at is not None:
+            return
+        metrics = row.metrics
+        key = f"summary:{row.id}"
+        params = {
+            "summary_id": str(row.id),
+            "business_id": str(row.business_id),
+            "week_start": row.week_start.isoformat(),
+            "customers": int(metrics.get("customers", 0)),  # type: ignore[call-overload]
+            "amount": int(metrics.get("value_rwf", 0)),  # type: ignore[call-overload]
+        }
+        await shop_owners(session, row.business_id, "shop.weekly_summary", params, key)
+        await whatsapp_owners(
+            session,
+            row.business_id,
+            "shop.weekly_summary",
+            {
+                "customers": str(params["customers"]),
+                "amount": "RWF " + amount_text(int(params["amount"])),
+                "link": f"{web}/shop/{row.business_id}/summary",
+            },
+            key,
+        )
+        async with system_context(session):
+            row.notified_at = utcnow()
+
+    async def export_requested(session: AsyncSession, payload: dict[str, object]) -> None:
+        row = await privacy.run_export(session, UUID(str(payload["export_id"])), now=utcnow())
+        if row is not None and row.status == "ready":
+            async with system_context(session):
+                await notifications.notify_in_app(
+                    session,
+                    user_id=row.user_id,
+                    kind="privacy.export_ready",
+                    params={"export_id": str(row.id)},
+                    dedupe_key=f"export:{row.id}",
+                )
+
     registry = HandlerRegistry()
     registry.register(requests.CREATED, request_created)
     registry.register(requests.RECIPIENT_ADDED, recipient_added)
@@ -494,5 +627,9 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
     registry.register(REVIEW_INVITE, review_invite)
     registry.register(reviews.CREATED, review_created)
     registry.register(conversations.MESSAGE_SENT, message_sent)
+    registry.register(disputes.OPENED, dispute_opened)
+    registry.register(disputes.UPDATED, dispute_updated)
+    registry.register(summaries.READY, summary_ready)
+    registry.register(privacy.EXPORT_REQUESTED, export_requested)
     registry.register(notifications.SEND_TOPIC, send_message, on_dead=send_failed)
     return registry
