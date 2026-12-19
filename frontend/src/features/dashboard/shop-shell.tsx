@@ -49,6 +49,8 @@ function ShopFrame({ id, children }: { id: string; children: ReactNode }) {
     { key: 'repairs', href: `/shop/${id}/repairs`, show: !!b.my_role },
     { key: 'devices', href: `/shop/${id}/devices`, show: !!b.my_role },
     { key: 'reviews', href: `/shop/${id}/reviews`, show: !!b.my_role },
+    { key: 'disputes', href: `/shop/${id}/disputes`, show: manage },
+    { key: 'summary', href: `/shop/${id}/summary`, show: manage },
     { key: 'walkIn', href: `/shop/${id}/walk-in`, show: !!b.my_role },
     { key: 'catalogue', href: `/shop/${id}/catalogue`, show: manage },
     { key: 'verification', href: `/shop/${id}/verification`, show: manage },

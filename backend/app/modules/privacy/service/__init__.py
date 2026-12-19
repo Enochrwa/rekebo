@@ -287,7 +287,14 @@ async def erase_rows(
     )
     if phone:
         digest = hasher.digest("notify-phone", phone)
-        for table in ("notification_opt_ins", "whatsapp_windows", "inbound_messages"):
+        # the opt-in ledger is evidence of consent: it is revoked, not deleted
+        await run(
+            "notification_opt_ins",
+            "UPDATE notification_opt_ins SET revoked_at = :n "
+            "WHERE phone_hash = :h AND revoked_at IS NULL",
+            h=digest,
+        )
+        for table in ("whatsapp_windows", "inbound_messages"):
             await run(table, f"DELETE FROM {table} WHERE phone_hash = :h", h=digest)  # noqa: S608
         await run("message_log", "DELETE FROM notification_log WHERE phone_hash = :h", h=digest)
     await run("notification_log", "DELETE FROM notification_log WHERE user_id = :u")

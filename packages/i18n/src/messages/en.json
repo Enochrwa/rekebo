@@ -429,7 +429,8 @@
     "privacy": {
       "title": "Privacy & consent",
       "intro": "You control how we contact you and use your data."
-    }
+    },
+    "more": "More"
   },
   "nav": {
     "signIn": "Sign in",
@@ -724,7 +725,9 @@
       "home": "Home",
       "insights": "Insights",
       "messages": "Messages",
-      "devices": "Devices"
+      "devices": "Devices",
+      "disputes": "Cases",
+      "summary": "Summary"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -852,7 +855,9 @@
       "roles": "Roles",
       "kits": "QR kits",
       "reports": "Reports",
-      "passport": "Passport integrity"
+      "passport": "Passport integrity",
+      "disputes": "Disputes",
+      "technicians": "Technicians"
     },
     "stats": {
       "shops": "Shops",
@@ -1289,6 +1294,42 @@
       "too_many_shares": "Stop an old share before creating another.",
       "transfer_not_found": "That code is not valid or has expired.",
       "transfer_own": "You already own this device."
+    },
+    "dispute": {
+      "not_found": "We could not find that case.",
+      "already_open": "There is already an open case for this repair.",
+      "not_eligible": "A case cannot be opened for this repair right now.",
+      "window_closed": "The time to open a case on this repair has passed.",
+      "reason_invalid": "Choose a reason that fits.",
+      "closed": "This case is closed.",
+      "opener_cannot_respond": "You opened this case, so the other side answers.",
+      "already_responded": "This case already has an answer.",
+      "only_opener_withdraws": "Only the side that opened the case can withdraw it.",
+      "no_proposal": "There is no proposal to answer.",
+      "message_limit": "You have sent many messages on this case. Wait for the mediator.",
+      "already_claimed": "Another mediator has this case.",
+      "not_your_case": "Take the case first.",
+      "not_in_mediation": "The case is not with a mediator yet.",
+      "not_a_party": "You are not part of this case."
+    },
+    "technician": {
+      "not_found": "We could not find that technician.",
+      "no_profile": "Create your profile first.",
+      "credential_not_found": "That entry no longer exists.",
+      "credential_reviewed": "That entry was already reviewed.",
+      "too_many_credentials": "You have reached the limit of entries.",
+      "not_on_team": "This person is not on your team.",
+      "endorsement_not_found": "That endorsement no longer exists.",
+      "try_again": "Please try again."
+    },
+    "privacy": {
+      "export_not_found": "We could not find that file.",
+      "export_not_ready": "Your file is not ready, or it has expired.",
+      "no_pending_deletion": "There is no deletion to cancel.",
+      "deletion_blocked": "Settle the open items first."
+    },
+    "summary": {
+      "bad_range": "Choose a range of up to one year."
     }
   },
   "requests": {
@@ -1431,7 +1472,13 @@
       "ticket_collected": "A customer collected their phone",
       "review_created": "You have a new review",
       "message_new_shop": "New message about {item}",
-      "message_new_customer": "New message from {shop}"
+      "message_new_customer": "New message from {shop}",
+      "dispute_opened_for_shop": "A customer opened a case (#{code})",
+      "dispute_update_for_shop": "News on case #{code}",
+      "dispute_opened_for_customer": "{shop} opened a case about your repair (#{code})",
+      "dispute_update_for_customer": "News on your case with {shop} (#{code})",
+      "shop_weekly_summary": "Your week: {customers} customers, RWF {amount}",
+      "privacy_export_ready": "Your data file is ready"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -1446,7 +1493,8 @@
       "request_updates": "Updates on my requests",
       "quote_updates": "Quotes and approvals",
       "repair_updates": "Repair updates",
-      "messages": "Messages"
+      "messages": "Messages",
+      "shop_summary": "Weekly summary of my shop"
     },
     "save": "Save",
     "saved": "Saved",
@@ -2104,6 +2152,276 @@
       "problem": "Problem: {problem}",
       "described": "Described devices",
       "withId": "With an identifier"
+    }
+  },
+  "disputes": {
+    "title": "Cases about this repair",
+    "report": "Report a problem with this repair",
+    "intro": "A mediator reads both sides and the evidence kept with the repair. Rekebo does not hold money: the outcome is a recorded decision.",
+    "loading": "Loading…",
+    "back": "Back",
+    "none": "No cases.",
+    "more": "Show more",
+    "openCase": "Open the case",
+    "timeline": "Case file",
+    "case": "Case #{code}",
+    "needsAnswer": "Waiting for your answer",
+    "overdue": "Past the 7-day target",
+    "due": "Decision expected by {date}",
+    "send": "Send",
+    "mediation": "Ask a mediator to step in",
+    "withdraw": "Withdraw this case",
+    "form": {
+      "start": "Open a case",
+      "reason": "What went wrong?",
+      "wanted": "What would you like?",
+      "description": "Tell us what happened",
+      "hint": "At least 10 characters. Do not share ID numbers or passwords.",
+      "submit": "Open the case"
+    },
+    "reasons": {
+      "not_repaired": "It was not repaired",
+      "new_fault": "A new fault appeared",
+      "wrong_part": "Wrong or poor part used",
+      "price_differs": "Price differs from the quote",
+      "warranty_refused": "Warranty refused",
+      "late": "Much later than promised",
+      "data_lost": "Data or items lost",
+      "not_collected": "Customer did not collect",
+      "refused_agreed_price": "Customer refuses the agreed price",
+      "false_claim": "Claim is not true",
+      "abuse": "Abuse or threats",
+      "other": "Something else"
+    },
+    "wants": {
+      "redo": "Redo the repair",
+      "refund": "Full refund",
+      "partial_refund": "Partial refund",
+      "apology": "An apology",
+      "collect": "Collect the device",
+      "other": "Something else"
+    },
+    "status": {
+      "open": "Waiting for the other side",
+      "in_mediation": "With a mediator",
+      "proposed": "Settlement proposed",
+      "resolved": "Resolved",
+      "withdrawn": "Withdrawn"
+    },
+    "outcome": {
+      "agreed": "Agreed by both sides",
+      "customer_favoured": "Decided for the customer",
+      "shop_favoured": "Decided for the shop",
+      "shared": "Shared outcome",
+      "no_response": "Closed, no answer",
+      "withdrawn": "Withdrawn"
+    },
+    "openedBy": {
+      "customer": "Opened by the customer",
+      "shop": "Opened by the shop"
+    },
+    "actor": {
+      "customer": "Customer",
+      "shop": "Shop",
+      "staff": "Mediator",
+      "system": "Rekebo"
+    },
+    "events": {
+      "opened": "opened the case",
+      "response": "answered",
+      "message": "wrote",
+      "escalated": "sent to mediation",
+      "assigned": "mediator assigned",
+      "proposal": "proposed a settlement",
+      "accepted": "accepted",
+      "declined": "declined",
+      "resolved": "decision recorded",
+      "withdrawn": "withdrew the case",
+      "note": "private note"
+    },
+    "respond": {
+      "label": "Your answer"
+    },
+    "message": {
+      "label": "Add a message"
+    },
+    "proposal": {
+      "title": "Proposed settlement",
+      "accept": "Accept",
+      "decline": "Decline",
+      "waiting": "Waiting for the other side to answer."
+    },
+    "evidence": {
+      "title": "Evidence kept with this case",
+      "repair": "Repair",
+      "total": "Approved price",
+      "warranty": "Warranty",
+      "days": "{n} days",
+      "collected": "Collected",
+      "photos": "{count} photo(s) at stage: {stage}",
+      "device": "Device Passport #{code}",
+      "fingerprint": "Fingerprint",
+      "frozen": "Frozen when the case was opened. Neither side can change it."
+    },
+    "shop": {
+      "title": "Cases",
+      "hint": "Answer within 3 days. After that a mediator takes over.",
+      "open": "Open a case about this repair"
+    },
+    "staff": {
+      "queue": "Mediation queue",
+      "private": "staff only",
+      "unassigned": "unassigned",
+      "claim": "Take this case",
+      "note": "Note",
+      "toParties": "Send to both sides",
+      "addNote": "Add note",
+      "outcome": "Outcome",
+      "explain": "Explain the outcome to both sides",
+      "propose": "Propose this settlement",
+      "decide": "Record this as the decision",
+      "customerHint": "The customer is a {kind}.",
+      "kind": {
+        "account": "signed-in account",
+        "guest": "guest (phone-verified)"
+      },
+      "filters": {
+        "active": "Active",
+        "mine": "Mine",
+        "open": "Waiting",
+        "in_mediation": "Mediation",
+        "proposed": "Proposed",
+        "resolved": "Resolved"
+      },
+      "metrics": {
+        "title": "Last 30 days",
+        "opened": "Opened",
+        "open": "Open now",
+        "overdue": "Overdue",
+        "rate": "Dispute rate",
+        "median": "Median time to close",
+        "inTarget": "Closed in 7 days"
+      }
+    }
+  },
+  "technician": {
+    "link": "My Technician Passport",
+    "title": "My Technician Passport",
+    "intro": "A record that belongs to you, not to a shop. Your jobs are counted from real repairs; you cannot type them in.",
+    "profile": "About me",
+    "name": "Name shown",
+    "headline": "One line about your work",
+    "bio": "About you",
+    "since": "Year you started",
+    "skills": "What you repair",
+    "languages": "Languages",
+    "public": {
+      "title": "Technician Passport",
+      "notFound": "We could not find this page.",
+      "since": "since {year}",
+      "skills": "Repairs",
+      "jobs": "Repairs done",
+      "measured": "counted",
+      "noJobs": "No repairs recorded yet.",
+      "jobsLine": "{total} repairs, {confirmed} confirmed by the customer, at {shops} shop(s)",
+      "sinceMonth": "since {month}",
+      "onTime": "{percent}% ready on time",
+      "credentials": "Training and certificates",
+      "reported": "reported",
+      "inspected": "checked",
+      "endorsed": "Vouched for by",
+      "privacy": "This page never shows customers, phone numbers or prices."
+    },
+    "showShops": "Show the shops I have worked with",
+    "save": "Save",
+    "credentials": {
+      "title": "Training and certificates",
+      "hint": "Shown as 'reported' until our team has seen the proof.",
+      "add": "Add",
+      "remove": "Remove",
+      "kind": "Kind",
+      "name": "Title",
+      "issuer": "Given by",
+      "kinds": {
+        "certificate": "Certificate",
+        "training": "Training",
+        "apprenticeship": "Apprenticeship",
+        "award": "Award"
+      },
+      "status": {
+        "reported": "Reported by you",
+        "verified": "Checked by Rekebo",
+        "rejected": "Could not be verified"
+      }
+    },
+    "share": {
+      "title": "Share my page",
+      "text": "My repair record on Rekebo: {url}",
+      "whatsapp": "Share on WhatsApp",
+      "hidden": "Your page is hidden. Turn on 'Anyone with my link' to share it."
+    },
+    "staff": {
+      "title": "Credentials to check",
+      "hint": "Look at the proof the person shows you, then verify or reject. Verified ones show as 'checked'.",
+      "empty": "Nothing waiting.",
+      "note": "Note (optional)",
+      "verify": "Verify",
+      "reject": "Reject"
+    }
+  },
+  "summary": {
+    "title": "My shop this week",
+    "hint": "Counts of what happened. Customers are numbers here, never names.",
+    "week": "{from} – {to}",
+    "soFar": "so far",
+    "customers": "Customers who approved",
+    "value": "Approved work",
+    "requests": "Requests received",
+    "quotes": "Quotes sent",
+    "approved": "Jobs approved",
+    "collected": "Jobs collected",
+    "speed": "Typical time to first quote",
+    "minutes": "{n} min",
+    "rating": "New reviews",
+    "openCases": "{n} open case(s)",
+    "history": "Earlier weeks",
+    "noHistory": "Finished weeks appear here every Monday.",
+    "attribution": {
+      "title": "Where your jobs came from",
+      "hint": "A job counts as Rekebo's when the customer first reached you through Rekebo and had not been your customer before.",
+      "platform": "from Rekebo",
+      "shopOwned": "your own customers",
+      "platformTag": "Rekebo",
+      "shopOwnedTag": "Yours"
+    }
+  },
+  "privacy": {
+    "link": "My data and privacy",
+    "title": "My data and privacy",
+    "intro": "You can download everything we hold about you, or ask us to erase your account.",
+    "export": {
+      "title": "Download my data",
+      "hint": "A single file with your account, requests, repairs, messages, devices and settings. Secrets and device numbers are left out.",
+      "ask": "Prepare my file",
+      "preparing": "Preparing your file…",
+      "ready": "Your file is ready until {date}.",
+      "download": "Download"
+    },
+    "delete": {
+      "title": "Delete my account",
+      "hint": "We remove your name, phone, messages text, photos, sessions and settings, and close your devices. Repair records and signed quotes that the other side needs stay, without your identity. You have 14 days to change your mind.",
+      "start": "Delete my account",
+      "typeWord": "Type DELETE to confirm",
+      "confirm": "Delete my account in 14 days",
+      "pending": "Your account will be erased on {date}. Sign in and cancel before then to keep it.",
+      "undo": "Keep my account",
+      "blocked": "Settle these first:",
+      "blockers": {
+        "open_repair": "A repair of yours is still open.",
+        "assigned_repair": "A repair is assigned to you.",
+        "open_dispute": "You have an open case.",
+        "sole_shop_owner": "You are the only owner of a shop. Add another owner or close the shop."
+      }
     }
   }
 }

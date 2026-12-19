@@ -8,6 +8,7 @@ import { RequireAuth } from '@/features/account/require-auth';
 import { SessionsList } from '@/features/account/sessions-list';
 import { Button } from '@/components/ui/button';
 import { useAuthManager } from '@/features/auth/auth-provider';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 export default function AccountPage() {
@@ -22,6 +23,10 @@ export default function AccountPage() {
         <ProfileForm />
         <ConsentsPanel />
         <SessionsList />
+        <nav aria-label={t('account.more')} className="space-y-2">
+          <Link href="/me/technician" className="flex min-h-12 items-center rounded-lg border border-gray-300 px-4 font-semibold">{t('technician.link')}</Link>
+          <Link href="/account/privacy" className="flex min-h-12 items-center rounded-lg border border-gray-300 px-4 font-semibold">{t('privacy.link')}</Link>
+        </nav>
         <Button
           variant="secondary"
           onClick={async () => {

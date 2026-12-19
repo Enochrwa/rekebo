@@ -317,7 +317,7 @@ async def claim(
         entity_type="dispute",
         entity_id=dispute.id,
         actor_user_id=staff_id,
-        actor_type="staff",
+        actor_type="admin",
     )
     await _tell(session, dispute, kind="assigned", to=("customer", "shop"))
     return dispute
@@ -422,7 +422,7 @@ async def decide(
         entity_type="dispute",
         entity_id=dispute.id,
         actor_user_id=staff_id,
-        actor_type="staff",
+        actor_type="admin",
         meta={"outcome": outcome},
     )
     await _tell(session, dispute, kind="resolved", to=("customer", "shop"))

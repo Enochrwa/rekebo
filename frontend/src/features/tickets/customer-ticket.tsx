@@ -12,13 +12,14 @@ import { ReviewForm } from '@/features/reviews/review-form';
 import { money } from '@/features/quotes/lib';
 import { problemRef } from '@/lib/api-errors';
 import { apiLang, publicClient } from '@/lib/public-client';
+import { CustomerDispute } from '@/features/disputes/customer-dispute';
 import { LinkDevice } from '@/features/devices/link-device';
 import { GuestGate } from './guest-gate';
 import { dateLabel, type Ticket } from './lib';
 import { CardLinks, EventList, EvidenceGrid, ProgressBar } from './shop-tickets';
 
 type Who = { kind: 'track'; token: string } | { kind: 'me' };
-type Action = 'confirm' | 'cancel' | 'review';
+type Action = 'confirm' | 'cancel' | 'review' | 'dispute';
 
 function WarrantyLine({ w }: { w: Ticket['warranty'] }) {
   const tt = useTranslations('repairs.warranty');
@@ -129,6 +130,10 @@ export function TicketPanel({ requestId, who, enabled }: { requestId: string; wh
 
       {x.status === 'collected' ? (
         <ReviewForm ticket={x} requestId={requestId} getClient={() => (useMe ? auth.client : pub)} headers={headers} ensureGuest={(run) => need('review', run)} />
+      ) : null}
+
+      {x.status !== 'cancelled' ? (
+        <CustomerDispute ticketId={x.id} getClient={() => (useMe ? auth.client : pub)} headers={headers} ensureGuest={(run) => need('dispute', run)} />
       ) : null}
 
       <div className="space-y-2">
