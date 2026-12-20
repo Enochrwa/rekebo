@@ -85,7 +85,8 @@ containers = [
   "app.modules.requests", "app.modules.quotes", "app.modules.tickets", "app.modules.reviews",
   "app.modules.devices", "app.modules.passport", "app.modules.notifications",
   "app.modules.media", "app.modules.audit", "app.modules.search", "app.modules.admin",
-  "app.modules.conversations",
+  "app.modules.conversations", "app.modules.technicians", "app.modules.disputes",
+  "app.modules.summaries", "app.modules.privacy",
 ]
 
 [[tool.importlinter.contracts]]

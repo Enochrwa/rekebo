@@ -9,6 +9,7 @@ from app.workers import sweeps
 
 from tests.conftest import auth, sign_in
 from tests.disputes.test_dispute_journey import collected
+from tests.s3 import staff_sign_in
 
 pytestmark = pytest.mark.db
 
@@ -20,9 +21,22 @@ async def monday_morning() -> None:
     clock.advance(target - now)  # 08:00 in Kigali
 
 
+async def test_gate_check_reports_the_milestone_numbers(make_env, admin_engine) -> None:  # type: ignore[no-untyped-def]
+    env = await make_env(request_fanout_size=500, otp_ip_limit=100)
+    await collected(env)
+    staff = await staff_sign_in(env, admin_engine, "moderator")
+    out = await env.client.get("/v1/admin/metrics/gate", headers=auth(staff))
+    assert out.status_code == 200, out.text
+    g = out.json()
+    assert g["weekly_active_shops"] >= 1 and g["targets"]["devices_registered"] == 500
+    assert g["quote_response_median_minutes"] is not None
+    assert g["met"]["weekly_active_shops"] == (g["weekly_active_shops"] >= 30)
+    assert (await env.client.get("/v1/admin/metrics/gate")).status_code in (401, 403)
+
+
 async def test_monday_job_writes_last_week_once_and_tells_the_owner(make_env) -> None:  # type: ignore[no-untyped-def]
     env = await make_env(request_fanout_size=500, otp_ip_limit=100)
-    tokens, shop, guest_h, phone, worker, ticket = await collected(env)
+    tokens, shop, _guest_h, phone, worker, ticket = await collected(env)
     base = f"/v1/businesses/{shop['id']}"
 
     live = (await env.client.get(f"{base}/summaries", headers=auth(tokens))).json()
@@ -73,4 +87,7 @@ async def test_monday_job_writes_last_week_once_and_tells_the_owner(make_env) ->
 
     # money belongs to owners and managers only
     stranger = await sign_in(env)
-    assert (await env.client.get(f"{base}/summaries", headers=auth(stranger))).status_code in (403, 404)
+    assert (await env.client.get(f"{base}/summaries", headers=auth(stranger))).status_code in (
+        403,
+        404,
+    )

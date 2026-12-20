@@ -7,7 +7,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
 
-from app.api.deps import BusinessPrincipal, require_membership
+from app.api.deps import BusinessPrincipal, StaffPrincipal, require_membership, require_permission
 from app.core.clock import utcnow
 from app.db.session import DbSession
 from app.modules.catalog import service as catalog
@@ -15,6 +15,7 @@ from app.modules.summaries import service
 from app.modules.summaries.schemas import (
     AttributedJobOut,
     AttributionOut,
+    GateOut,
     HistoryOut,
     MetricsOut,
     WeekOut,
@@ -107,3 +108,11 @@ async def attribution(
             for r in data["jobs"]
         ],
     )
+
+
+Staff = Annotated[StaffPrincipal, Depends(require_permission("business.moderate"))]
+
+
+@router.get("/admin/metrics/gate", response_model=GateOut)
+async def gate(_: Staff, session: DbSession) -> GateOut:
+    return GateOut(**await service.gate(session, now=utcnow()))

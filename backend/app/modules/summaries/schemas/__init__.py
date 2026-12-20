@@ -55,3 +55,12 @@ class AttributionOut(BaseModel):
     platform_value_rwf: int
     shop_owned_value_rwf: int
     jobs: list[AttributedJobOut]
+
+
+class GateOut(BaseModel):
+    weekly_active_shops: int
+    quote_response_median_minutes: int | None
+    devices_registered: int
+    service_events: int
+    targets: dict[str, int]
+    met: dict[str, bool]

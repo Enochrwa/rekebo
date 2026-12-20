@@ -110,3 +110,30 @@ async def load_for_worker(session: AsyncSession, summary_id: UUID) -> ShopWeekly
 
 async def scope(session: AsyncSession, business_id: UUID) -> None:
     await set_rls_context(session, business_id=business_id)
+
+
+GATE_SHOPS = 30
+GATE_QUOTE_MEDIAN_MINUTES = 120
+GATE_DEVICES = 500
+
+
+async def gate(session: AsyncSession, *, now: datetime) -> dict[str, Any]:
+    """Where the milestone-3 gate stands: 30 shops active each week, a typical first quote in
+    under two hours, and progress toward 500 registered devices."""
+    async with system_context(session):
+        n = await repo.gate_numbers(session, now, now - timedelta(days=7), now - timedelta(days=30))
+    median = n["quote_response_median_minutes"]
+    return {
+        **n,
+        "targets": {
+            "weekly_active_shops": GATE_SHOPS,
+            "quote_response_median_minutes": GATE_QUOTE_MEDIAN_MINUTES,
+            "devices_registered": GATE_DEVICES,
+        },
+        "met": {
+            "weekly_active_shops": n["weekly_active_shops"] >= GATE_SHOPS,
+            "quote_response_median_minutes": median is not None
+            and median < GATE_QUOTE_MEDIAN_MINUTES,
+            "devices_registered": n["devices_registered"] >= GATE_DEVICES,
+        },
+    }

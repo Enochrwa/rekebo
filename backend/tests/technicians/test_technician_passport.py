@@ -44,7 +44,9 @@ async def test_profile_starts_hidden_and_jobs_cannot_be_typed_in(make_env, admin
     )
     assert made.status_code == 200, made.text
     profile = made.json()
-    assert profile["visibility"] == "hidden" and profile["public_url"].endswith(profile["public_code"])
+    assert profile["visibility"] == "hidden" and profile["public_url"].endswith(
+        profile["public_code"]
+    )
     code = profile["public_code"]
 
     # hidden: the world gets a plain 404, and the person still sees their own preview
@@ -74,7 +76,21 @@ async def test_profile_starts_hidden_and_jobs_cannot_be_typed_in(make_env, admin
 
     public = await env.client.put(
         "/v1/me/technician-profile",
-        json={**{k: profile[k] for k in ("display_name", "headline", "bio", "languages", "started_year", "show_shops")}, "skill_category_ids": [skill], "visibility": "public"},
+        json={
+            **{
+                k: profile[k]
+                for k in (
+                    "display_name",
+                    "headline",
+                    "bio",
+                    "languages",
+                    "started_year",
+                    "show_shops",
+                )
+            },
+            "skill_category_ids": [skill],
+            "visibility": "public",
+        },
         headers=auth(tech),
     )
     assert public.status_code == 200
@@ -87,7 +103,9 @@ async def test_profile_starts_hidden_and_jobs_cannot_be_typed_in(make_env, admin
     assert body["rating"] is None  # one review says nothing, so no average is shown
     assert body["shops"][0]["name"] == shop["name"]
     # nothing about the customer or the money
-    assert phone not in page.text and "total_amount" not in page.text and "customer" not in page.text
+    assert (
+        phone not in page.text and "total_amount" not in page.text and "customer" not in page.text
+    )
     assert page.headers["x-robots-tag"] == "noindex"
 
 
@@ -99,12 +117,17 @@ async def test_credentials_are_reported_until_staff_inspect_them(make_env, admin
         json={"display_name": "Aline Uwase", "visibility": "public"},
         headers=auth(tech),
     )
-    code = (await env.client.get("/v1/me/technician-profile", headers=auth(tech))).json()["profile"][
-        "public_code"
-    ]
+    code = (await env.client.get("/v1/me/technician-profile", headers=auth(tech))).json()[
+        "profile"
+    ]["public_code"]
     one = await env.client.post(
         "/v1/me/technician-profile/credentials",
-        json={"kind": "certificate", "title": "Mobile repair level 2", "issuer": "IPRC Kigali", "year": 2021},
+        json={
+            "kind": "certificate",
+            "title": "Mobile repair level 2",
+            "issuer": "IPRC Kigali",
+            "year": 2021,
+        },
         headers=auth(tech),
     )
     two = await env.client.post(
@@ -116,7 +139,9 @@ async def test_credentials_are_reported_until_staff_inspect_them(make_env, admin
     assert one.json()["status"] == "reported" and one.json()["truth_label"] == "reported"
 
     # a customer or another technician cannot reach the staff queue
-    assert (await env.client.get("/v1/admin/technicians/credentials", headers=auth(tech))).status_code == 403
+    assert (
+        await env.client.get("/v1/admin/technicians/credentials", headers=auth(tech))
+    ).status_code == 403
 
     staff = await staff_sign_in(env, admin_engine, "moderator")
     queue = await env.client.get("/v1/admin/technicians/credentials", headers=auth(staff))
@@ -165,19 +190,27 @@ async def test_a_shop_can_only_endorse_its_own_team(make_env, admin_engine) -> N
     stranger = await sign_in(env)
     for who, name in ((tech, "Eric Habimana"), (stranger, "Not On Team")):
         r = await env.client.put(
-            "/v1/me/technician-profile", json={"display_name": name, "visibility": "public", "show_shops": True}, headers=auth(who)
+            "/v1/me/technician-profile",
+            json={"display_name": name, "visibility": "public", "show_shops": True},
+            headers=auth(who),
         )
         assert r.status_code == 200
     codes = {}
     for who in (tech, stranger):
-        codes[who["phone"]] = (await env.client.get("/v1/me/technician-profile", headers=auth(who))).json()["profile"]["public_code"]
+        codes[who["phone"]] = (
+            await env.client.get("/v1/me/technician-profile", headers=auth(who))
+        ).json()["profile"]["public_code"]
     async with admin_engine.begin() as conn:
         await conn.execute(
-            text("INSERT INTO memberships (id, business_id, user_id, role) VALUES (gen_random_uuid(), :b, :u, 'technician')"),
+            text(
+                "INSERT INTO memberships (id, business_id, user_id, role) VALUES (gen_random_uuid(), :b, :u, 'technician')"
+            ),
             {"b": shop["id"], "u": tech["user"]["id"]},
         )
     base = f"/v1/businesses/{shop['id']}/technicians"
-    nope = await env.client.post(base, json={"code": codes[stranger["phone"]]}, headers=auth(tokens))
+    nope = await env.client.post(
+        base, json={"code": codes[stranger["phone"]]}, headers=auth(tokens)
+    )
     assert nope.status_code == 422 and nope.json()["code"] == "technician.not_on_team"
     yes = await env.client.post(base, json={"code": codes[tech["phone"]]}, headers=auth(tokens))
     assert yes.status_code == 201, yes.text

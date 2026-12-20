@@ -133,3 +133,39 @@ async def approved_jobs(
         {"b": business_id, "s": start, "e": end, "n": limit},
     )
     return list(rows.all())
+
+
+async def gate_numbers(
+    session: AsyncSession, now: datetime, week_ago: datetime, month_ago: datetime
+) -> dict[str, Any]:
+    """Platform-wide numbers for the milestone gate. Counts only; system role."""
+    shops = (
+        await session.execute(
+            text(
+                "SELECT count(DISTINCT business_id) FROM quotes "
+                "WHERE sent_at >= :w AND sent_at < :n"
+            ),
+            {"w": week_ago, "n": now},
+        )
+    ).scalar_one()
+    median = (
+        await session.execute(
+            text(
+                "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY sent_after_seconds) "
+                "FROM quotes WHERE sent_at >= :m AND sent_at < :n"
+            ),
+            {"m": month_ago, "n": now},
+        )
+    ).scalar_one()
+    devices = (
+        await session.execute(text("SELECT count(*) FROM devices WHERE status <> 'disposed'"))
+    ).scalar_one()
+    verified_events = (
+        await session.execute(text("SELECT count(*) FROM passport_events WHERE type = 'repaired'"))
+    ).scalar_one()
+    return {
+        "weekly_active_shops": int(shops),
+        "quote_response_median_minutes": round(float(median) / 60) if median is not None else None,
+        "devices_registered": int(devices),
+        "service_events": int(verified_events),
+    }

@@ -113,24 +113,35 @@ async def test_customer_dispute_through_mediation_to_an_agreed_outcome(  # type:
     # a proposal needs both sides; one "no" sends it back to the mediator
     prop = await env.client.post(
         f"/v1/admin/disputes/{did}/propose",
-        json={"outcome": "shared", "note": "Shop re-seats the connector free; customer pays parts."},
+        json={
+            "outcome": "shared",
+            "note": "Shop re-seats the connector free; customer pays parts.",
+        },
         headers=auth(staff),
     )
     assert prop.status_code == 200 and prop.json()["status"] == "proposed"
-    no = await env.client.post(f"/v1/me/disputes/{did}/proposal", json={"accept": False}, headers=guest_h)
+    no = await env.client.post(
+        f"/v1/me/disputes/{did}/proposal", json={"accept": False}, headers=guest_h
+    )
     assert no.json()["status"] == "in_mediation"
     await env.client.post(
         f"/v1/admin/disputes/{did}/propose",
         json={"outcome": "shared", "note": "Shop re-seats the connector free of charge."},
         headers=auth(staff),
     )
-    first = await env.client.post(f"/v1/me/disputes/{did}/proposal", json={"accept": True}, headers=guest_h)
+    first = await env.client.post(
+        f"/v1/me/disputes/{did}/proposal", json={"accept": True}, headers=guest_h
+    )
     assert first.json()["status"] == "proposed" and not first.json()["can_answer_proposal"]
-    last = await env.client.post(f"{base}/{did}/proposal", json={"accept": True}, headers=auth(tokens))
+    last = await env.client.post(
+        f"{base}/{did}/proposal", json={"accept": True}, headers=auth(tokens)
+    )
     assert last.json()["status"] == "resolved" and last.json()["outcome"] == "agreed"
 
     # nothing moves after the outcome
-    late = await env.client.post(f"/v1/me/disputes/{did}/messages", json={"body": "more"}, headers=guest_h)
+    late = await env.client.post(
+        f"/v1/me/disputes/{did}/messages", json={"body": "more"}, headers=guest_h
+    )
     assert late.status_code == 409
     again = await env.client.post(f"/v1/me/tickets/{tid}/dispute", json=OPEN, headers=guest_h)
     assert again.status_code == 201  # a resolved case does not block a new one about a new fault
@@ -138,19 +149,23 @@ async def test_customer_dispute_through_mediation_to_an_agreed_outcome(  # type:
     # the case file is append-only for the app
     async with admin_engine.connect() as conn:
         grants = (
-            await conn.execute(
-                text(
-                    "SELECT privilege_type FROM information_schema.role_table_grants "
-                    "WHERE grantee = 'rekebo_app' AND table_name = 'dispute_events'"
+            (
+                await conn.execute(
+                    text(
+                        "SELECT privilege_type FROM information_schema.role_table_grants "
+                        "WHERE grantee = 'rekebo_app' AND table_name = 'dispute_events'"
+                    )
                 )
             )
-        ).scalars().all()
+            .scalars()
+            .all()
+        )
     assert "UPDATE" not in grants and "DELETE" not in grants
 
 
 async def test_unanswered_case_escalates_and_stale_proposal_closes(make_env, admin_engine) -> None:  # type: ignore[no-untyped-def]
     env = await make_env(request_fanout_size=500, otp_ip_limit=100)
-    tokens, shop, guest_h, phone, worker, ticket = await collected(env)
+    _tokens, _shop, guest_h, _phone, _worker, ticket = await collected(env)
     did = (
         await env.client.post(f"/v1/me/tickets/{ticket['id']}/dispute", json=OPEN, headers=guest_h)
     ).json()["id"]
@@ -178,7 +193,7 @@ async def test_unanswered_case_escalates_and_stale_proposal_closes(make_env, adm
 
 async def test_rules_for_who_can_open_when_and_withdraw(make_env, admin_engine) -> None:  # type: ignore[no-untyped-def]
     env = await make_env(request_fanout_size=500, otp_ip_limit=100)
-    tokens, shop, guest_h, phone, worker, ticket = await approved_ticket(env)
+    tokens, shop, guest_h, _phone, _worker, ticket = await approved_ticket(env)
     tid = ticket["id"]
     # approved but not yet received: nothing to dispute yet
     early = await env.client.post(f"/v1/me/tickets/{tid}/dispute", json=OPEN, headers=guest_h)
@@ -193,13 +208,19 @@ async def test_rules_for_who_can_open_when_and_withdraw(make_env, admin_engine) 
     assert wrong.status_code == 422 and wrong.json()["code"] == "dispute.reason_invalid"
     opened = await env.client.post(
         f"/v1/businesses/{shop['id']}/tickets/{tid}/dispute",
-        json={"reason": "not_collected", "wanted": "collect", "description": "Ready for two weeks."},
+        json={
+            "reason": "not_collected",
+            "wanted": "collect",
+            "description": "Ready for two weeks.",
+        },
         headers=auth(tokens),
     )
     assert opened.status_code == 201, opened.text
     did = opened.json()["id"]
     # here the *customer* answers, and only the opener may withdraw
-    nope = await env.client.post(f"/v1/businesses/{shop['id']}/disputes/{did}/withdraw", headers=auth(tokens))
+    nope = await env.client.post(
+        f"/v1/businesses/{shop['id']}/disputes/{did}/withdraw", headers=auth(tokens)
+    )
     assert nope.json()["status"] == "withdrawn" and nope.json()["outcome"] == "withdrawn"
     # a stranger shop and a stranger customer cannot see it
     stranger = await env.client.get(f"/v1/me/disputes/{did}", headers={"X-Guest-Token": "x"})

@@ -5,6 +5,7 @@ import { useAuthManager } from '@/auth/auth-provider';
 import { money } from '@/features/quotes/model';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
+import { CustomerDisputeSection } from '@/features/disputes/DisputeScreens';
 import { Banner, Button, Card, Chip, ErrorBanner, Heading, Muted, TextField, useTheme } from '@/ui';
 import { REPORT_REASONS, openWarranty } from './model';
 import { ProgressBar } from './ProgressBar';
@@ -107,6 +108,8 @@ export function TicketSection({ requestId, enabled }: { requestId: string; enabl
             <Button title={t('reviews.send')} disabled={rating < 1} loading={review.isPending} onPress={() => review.mutate()} testID="send-review" />
           </View>
         ) : x.review_blocker ? <Muted>{t(`reviews.blocker.${x.review_blocker}`)}</Muted> : null}
+
+        {x.status !== 'cancelled' ? <CustomerDisputeSection ticketId={x.id} /> : null}
 
         {x.can_cancel ? (
           cancelling ? (

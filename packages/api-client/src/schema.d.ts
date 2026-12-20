@@ -293,6 +293,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/metrics/gate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gate */
+        get: operations["gate_v1_admin_metrics_gate_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/metrics/pilot": {
         parameters: {
             query?: never;
@@ -5259,6 +5276,25 @@ export interface components {
              */
             template_id: string;
         };
+        /** GateOut */
+        GateOut: {
+            /** Devices Registered */
+            devices_registered: number;
+            /** Met */
+            met: {
+                [key: string]: boolean;
+            };
+            /** Quote Response Median Minutes */
+            quote_response_median_minutes: number | null;
+            /** Service Events */
+            service_events: number;
+            /** Targets */
+            targets: {
+                [key: string]: number;
+            };
+            /** Weekly Active Shops */
+            weekly_active_shops: number;
+        };
         /**
          * GuestCodeIn
          * @description Guests have their own endpoint so the sign-in contract stays unchanged.
@@ -9264,6 +9300,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    gate_v1_admin_metrics_gate_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GateOut"];
                 };
             };
         };

@@ -4009,6 +4009,57 @@
         "title": "FromTemplateIn",
         "type": "object"
       },
+      "GateOut": {
+        "properties": {
+          "devices_registered": {
+            "title": "Devices Registered",
+            "type": "integer"
+          },
+          "met": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "title": "Met",
+            "type": "object"
+          },
+          "quote_response_median_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote Response Median Minutes"
+          },
+          "service_events": {
+            "title": "Service Events",
+            "type": "integer"
+          },
+          "targets": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Targets",
+            "type": "object"
+          },
+          "weekly_active_shops": {
+            "title": "Weekly Active Shops",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "weekly_active_shops",
+          "quote_response_median_minutes",
+          "devices_registered",
+          "service_events",
+          "targets",
+          "met"
+        ],
+        "title": "GateOut",
+        "type": "object"
+      },
       "GuestCodeIn": {
         "description": "Guests have their own endpoint so the sign-in contract stays unchanged.",
         "properties": {
@@ -14648,6 +14699,27 @@
         "summary": "Dispute Metrics",
         "tags": [
           "disputes"
+        ]
+      }
+    },
+    "/v1/admin/metrics/gate": {
+      "get": {
+        "operationId": "gate_v1_admin_metrics_gate_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GateOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Gate",
+        "tags": [
+          "summaries"
         ]
       }
     },
