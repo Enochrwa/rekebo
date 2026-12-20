@@ -1,0 +1,86 @@
+"""What a push says. Always generic: no names, phone numbers, amounts or message text, because a
+lock screen is a public place. The only specifics are the kind and the in-app route to open."""
+
+from collections.abc import Mapping
+
+DEFAULT_LANG = "rw"
+Words = Mapping[str, tuple[str, str]]  # lang -> (title, body)
+
+# Topic names match the notification preference topics (core.message_templates).
+_GENERIC: Words = {
+    "rw": ("Rekebo", "Hari amakuru mashya. Fungura Rekebo urebe."),
+    "en": ("Rekebo", "You have news. Open Rekebo to see it."),
+    "fr": ("Rekebo", "Vous avez du nouveau. Ouvrez Rekebo pour le voir."),
+}
+
+_BY_PREFIX: Mapping[str, Words] = {
+    "request.new": {
+        "rw": ("Isabwa nshya", "Hari isabwa nshya y'igikoresho mu gace kawe."),
+        "en": ("New request", "A new repair request is waiting near you."),
+        "fr": ("Nouvelle demande", "Une nouvelle demande de réparation est près de chez vous."),
+    },
+    "request.": {
+        "rw": ("Isabwa yawe", "Hari ibishya ku isabwa yawe."),
+        "en": ("Your request", "There is an update on your request."),
+        "fr": ("Votre demande", "Il y a du nouveau sur votre demande."),
+    },
+    "quote.": {
+        "rw": ("Igiciro", "Hari ibishya ku giciro."),
+        "en": ("Quote", "There is an update on a quote."),
+        "fr": ("Devis", "Il y a du nouveau sur un devis."),
+    },
+    "ticket.": {
+        "rw": ("Gusana", "Hari ibishya ku gikoresho cyawe kiri gusanwa."),
+        "en": ("Repair", "There is an update on your repair."),
+        "fr": ("Réparation", "Il y a du nouveau sur votre réparation."),
+    },
+    "message.": {
+        "rw": ("Ubutumwa bushya", "Hari ubutumwa bushya kuri Rekebo."),
+        "en": ("New message", "You have a new message on Rekebo."),
+        "fr": ("Nouveau message", "Vous avez un nouveau message sur Rekebo."),
+    },
+    "dispute.": {
+        "rw": ("Ikibazo", "Hari ibishya ku kibazo cyatanzwe."),
+        "en": ("Case", "There is an update on a case."),
+        "fr": ("Litige", "Il y a du nouveau sur un litige."),
+    },
+    "privacy.export_ready": {
+        "rw": ("Amakuru yawe", "Dosiye y'amakuru yawe irateguwe."),
+        "en": ("Your data", "Your data export is ready."),
+        "fr": ("Vos données", "Votre export de données est prêt."),
+    },
+}
+
+# Preference topic a kind belongs to; None means it cannot be switched off.
+_TOPIC: tuple[tuple[str, str | None], ...] = (
+    ("request.new", "new_requests"),
+    ("request.", "request_updates"),
+    ("quote.", "quote_updates"),
+    ("ticket.", "repair_updates"),
+    ("message.", "messages"),
+    ("dispute.", None),
+    ("privacy.", None),
+)
+
+
+def _match(kind: str) -> Words:
+    for prefix, words in _BY_PREFIX.items():
+        if kind.startswith(prefix):
+            return words
+    return _GENERIC
+
+
+def words(kind: str, lang: str) -> tuple[str, str]:
+    table = _match(kind)
+    return table.get(lang) or table[DEFAULT_LANG]
+
+
+def topic_of(kind: str) -> str | None:
+    for prefix, topic in _TOPIC:
+        if kind.startswith(prefix):
+            return topic
+    return None
+
+
+def channel_of(kind: str) -> str:
+    return "messages" if kind.startswith("message.") else "default"

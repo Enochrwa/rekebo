@@ -12,7 +12,9 @@
   },
   "home": {
     "title": "Qu'est-ce qui est à réparer ?",
-    "subtitle": "Trois devis honnêtes, près de chez vous, aujourd'hui."
+    "subtitle": "Trois devis honnêtes, près de chez vous, aujourd'hui.",
+    "getApp": "Téléchargez l'application Rekebo",
+    "getAppHint": "Plus rapide sur réseau lent ; vos demandes attendent le réseau."
   },
   "truth": {
     "measured": "Mesuré",
@@ -430,7 +432,16 @@
       "title": "Confidentialité et consentements",
       "intro": "Vous contrôlez la façon dont nous vous contactons et utilisons vos données."
     },
-    "more": "Plus"
+    "more": "Plus",
+    "push": {
+      "title": "Téléphones qui reçoivent les notifications",
+      "intro": "Ces téléphones reçoivent les notifications de l'application Rekebo. Retirez ceux que vous n'utilisez plus.",
+      "empty": "Aucun téléphone n'a les notifications de l'application activées.",
+      "android": "Téléphone Android",
+      "ios": "iPhone",
+      "lastSeen": "Vu pour la dernière fois {when}",
+      "remove": "Arrêter les notifications"
+    }
   },
   "nav": {
     "signIn": "Se connecter",
@@ -593,6 +604,16 @@
       "locked": "Votre lien ne peut plus être modifié ici. Contactez le support en cas d'erreur.",
       "changed": "Lien modifié. L'ancien lien fonctionne toujours.",
       "slugTaken": "Ce lien est déjà pris."
+    },
+    "endorse": {
+      "title": "Recommandez vos techniciens",
+      "intro": "Demandez à un technicien de votre équipe le code de son Passeport technicien, puis recommandez-le. Quiconque ouvre son passeport voit quelles boutiques se portent garantes.",
+      "code": "Code du Passeport technicien",
+      "add": "Recommander",
+      "empty": "Vous n'avez encore recommandé personne.",
+      "withdraw": "Retirer",
+      "view": "Voir le passeport",
+      "done": "Recommandation ajoutée."
     }
   },
   "duka": {
@@ -857,7 +878,8 @@
       "reports": "Signalements",
       "passport": "Intégrité des passeports",
       "disputes": "Litiges",
-      "technicians": "Techniciens"
+      "technicians": "Techniciens",
+      "gate": "Seuil"
     },
     "stats": {
       "shops": "Boutiques",
@@ -1006,6 +1028,41 @@
       "reportedMark": "Signalé",
       "hiddenTitle": "Avis masqués",
       "restore": "Rétablir l'avis"
+    },
+    "gate": {
+      "title": "Seuil de lancement",
+      "intro": "Où en est le pilote par rapport au seuil de l'étape suivante.",
+      "measured": "Mesuré à partir des données de la plateforme. Rien sur cette page n'est estimé.",
+      "target": "Objectif : {target}",
+      "targetUnder": "Objectif : moins de {target}",
+      "met": "Objectif atteint",
+      "notMet": "Pas encore",
+      "noData": "Pas encore de données",
+      "shops": "Boutiques actives cette semaine",
+      "median": "Délai médian du premier devis",
+      "minutes": "{n} min",
+      "devices": "Appareils enregistrés",
+      "events": "Interventions enregistrées",
+      "pilot": "Réparations, {days} derniers jours",
+      "created": "Réparations approuvées",
+      "active": "En cours",
+      "withEvidence": "Avec photos de preuve",
+      "coverage": "Couverture des preuves",
+      "ready": "Délai médian avant « prêt »",
+      "hours": "{n} h",
+      "reviews": "Avis",
+      "rating": "Note moyenne",
+      "openReports": "Signalements ouverts",
+      "quotes": "Devis, {days} derniers jours",
+      "matched": "Demandes transmises aux boutiques",
+      "withQuote": "Demandes avec un devis",
+      "sent": "Devis envoyés",
+      "firstQuote": "Premier devis (médiane)",
+      "p90": "Neuf premiers devis sur dix en moins de",
+      "threePlus": "Demandes avec 3 devis ou plus",
+      "acceptance": "Devis acceptés",
+      "disputes": "Taux de litiges et file de médiation",
+      "refresh": "Actualiser"
     }
   },
   "agent": {
@@ -2423,5 +2480,111 @@
         "sole_shop_owner": "Vous êtes le seul propriétaire d'une boutique. Ajoutez un autre propriétaire ou fermez la boutique."
       }
     }
+  },
+  "pushNotif": {
+    "section": "Notifications sur ce téléphone",
+    "on": "Les notifications sont activées sur ce téléphone.",
+    "off": "Les notifications sont désactivées sur ce téléphone.",
+    "unavailable": "Les notifications ne sont pas disponibles pour le moment.",
+    "openSettings": "Ouvrir les réglages du téléphone",
+    "turnOn": "Activer les notifications",
+    "rationaleTitle": "Suivre votre réparation sur ce téléphone ?",
+    "rationaleBody": "Nous envoyons une courte alerte quand un atelier fait un devis, que votre réparation est prête ou que quelqu'un répond. Aucun nom ni prix n'apparaît sur l'écran verrouillé. Vous pouvez désactiver à tout moment.",
+    "allow": "Oui, me notifier",
+    "later": "Plus tard",
+    "denied": "Vous avez refusé les notifications. Vous pouvez changer cela dans les réglages du téléphone.",
+    "banner": "Nouvelle alerte. Touchez pour ouvrir."
+  },
+  "deepLink": {
+    "passportTitle": "Passeport de l'appareil",
+    "technicianTitle": "Passeport du technicien",
+    "sharedTitle": "Passeport d'appareil partagé",
+    "notFound": "Ce lien ne correspond à rien que nous puissions afficher. Il a peut-être expiré.",
+    "readOnly": "Lecture seule. Toute personne avec ce lien voit la même page.",
+    "chainOk": "L'historique est intact",
+    "chainBad": "L'historique n'a pas pu être vérifié",
+    "jobs": "{n} réparations comptées par Rekebo",
+    "shops": "Travaille avec {n} ateliers",
+    "credentials": "Qualifications",
+    "endorsedBy": "Recommandé par",
+    "openWeb": "Ouvrir dans le navigateur",
+    "registered": "Enregistré en {month}",
+    "expires": "Le lien expire le {date}"
+  },
+  "teamEndorse": {
+    "title": "Recommandations de l'équipe",
+    "intro": "Recommandez un technicien de votre équipe. Demandez-lui le code de sa page Passeport du technicien.",
+    "code": "Code du technicien",
+    "codeHint": "8 à 24 caractères",
+    "endorse": "Recommander",
+    "withdraw": "Retirer",
+    "empty": "Vous n'avez encore recommandé personne.",
+    "since": "Depuis le {date}",
+    "link": "Recommandations de l'équipe",
+    "ownersOnly": "Seuls les propriétaires et les gérants peuvent recommander des techniciens."
+  },
+  "gate": {
+    "update": {
+      "title": "Mettez Rekebo à jour",
+      "body": "Cette version de l'application est trop ancienne pour fonctionner en sécurité. Mettez-la à jour depuis le magasin pour continuer.",
+      "action": "Ouvrir le magasin"
+    },
+    "maintenance": {
+      "title": "Rekebo est en maintenance",
+      "body": "Vos actions enregistrées sont en sécurité sur ce téléphone. Réessayez bientôt."
+    }
+  },
+  "outbox": {
+    "title": "En attente d'envoi",
+    "empty": "Rien n'est en attente. Tout ce que vous avez fait est arrivé chez Rekebo.",
+    "saved": "Enregistré sur ce téléphone — il sera envoyé dès que vous serez en ligne.",
+    "waiting": "En attente d'envoi ({n})",
+    "link": "En attente d'envoi ({n}) — ouvrir la liste",
+    "kind": {
+      "request.create": "Demande de réparation",
+      "chat.send": "Message"
+    },
+    "status": {
+      "pending": "En attente de connexion",
+      "sending": "Envoi…",
+      "failed": "Envoi impossible"
+    },
+    "attempts": "{n} tentatives",
+    "retry": "Envoyer maintenant",
+    "discard": "Retirer de ce téléphone",
+    "discardConfirm": "Le retirer ? Il ne sera jamais envoyé.",
+    "failedHint": "Le serveur a refusé cet élément. Vérifiez-le et renvoyez-le, ou retirez-le.",
+    "photos": "{n} photos"
+  },
+  "phones": {
+    "title": "Téléphones qui reçoivent les alertes",
+    "intro": "Ces téléphones peuvent afficher une courte alerte quand quelque chose change. Retirez ceux que vous n'utilisez plus.",
+    "empty": "Aucun téléphone n'est inscrit aux alertes. Ouvrez l'application Rekebo et autorisez les notifications.",
+    "android": "Android",
+    "ios": "iPhone",
+    "lastSeen": "Dernier usage : {date}",
+    "remove": "Retirer",
+    "removeAria": "Retirer ce téléphone",
+    "removed": "Téléphone retiré.",
+    "error": "Impossible de mettre à jour vos téléphones. Réessayez."
+  },
+  "link": {
+    "passportTitle": "Passeport de l'appareil",
+    "technicianTitle": "Passeport du technicien",
+    "sharedTitle": "Dossier d'appareil partagé",
+    "notFound": "Ce lien n'est pas valide ou a expiré.",
+    "hidden": "Le propriétaire garde privé l'historique de ce téléphone.",
+    "registered": "Enregistré en {month}",
+    "expires": "Ce lien expire le {date}.",
+    "shops": "Travaille avec",
+    "skills": "Compétences",
+    "languages": "Langues",
+    "credentials": "Titres",
+    "endorsedBy": "Recommandé par",
+    "jobs": "{n} interventions enregistrées",
+    "rating": "{avg} ★ sur {n} avis",
+    "imeiEnd": "IMEI se terminant par {n}",
+    "serialEnd": "Série se terminant par {n}",
+    "open": "Ouvrir"
   }
 }

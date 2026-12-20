@@ -124,6 +124,7 @@ export function LoginFlow() {
             label={t('auth.signIn.phoneLabel')}
             hint={t('auth.signIn.phoneHint')}
             keyboardType="phone-pad"
+            testID="phone-input"
             textContentType="telephoneNumber"
             autoComplete="tel"
             placeholder={t('auth.signIn.phonePlaceholder')}
@@ -149,7 +150,7 @@ export function LoginFlow() {
             </View>
           </View>
           {error?.key !== 'auth.errors.phoneInvalid' ? errorBox : null}
-          <Button title={t('auth.signIn.submit')} onPress={() => void sendCode()} loading={busy} />
+          <Button title={t('auth.signIn.submit')} onPress={() => void sendCode()} loading={busy} testID="send-code" />
         </>
       ) : null}
 
@@ -159,6 +160,7 @@ export function LoginFlow() {
           <TextField
             label={t('auth.verify.codeLabel')}
             keyboardType="number-pad"
+            testID="otp-input"
             textContentType="oneTimeCode"
             autoComplete="sms-otp"
             maxLength={9}
@@ -168,7 +170,7 @@ export function LoginFlow() {
             style={{ textAlign: 'center', fontSize: 24, letterSpacing: 8 }}
           />
           {errorBox}
-          <Button title={t('auth.verify.submit')} loading={busy} disabled={!normaliseOtpCode(code)} onPress={() => { const d = normaliseOtpCode(code); if (d) void verify(d); }} />
+          <Button title={t('auth.verify.submit')} testID="verify-code" loading={busy} disabled={!normaliseOtpCode(code)} onPress={() => { const d = normaliseOtpCode(code); if (d) void verify(d); }} />
           <Button
             variant="ghost"
             disabled={cooldown > 0 || busy}

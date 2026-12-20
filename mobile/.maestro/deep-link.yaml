@@ -1,0 +1,11 @@
+appId: com.rekebo.app
+name: A Rekebo link opens the right screen inside the app
+---
+- launchApp
+- openLink: rekebo://find
+- assertVisible:
+    id: open-qr
+- openLink: https://rekebo.com/p/NOSUCHCODE1
+- extendedWaitUntil:
+    visible: "This link is not valid, or it has expired."
+    timeout: 15000

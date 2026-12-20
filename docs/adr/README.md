@@ -30,3 +30,4 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0024](0024-conversations.md) | Conversations: threads, channel bridge, safety and retention |
 | [0025](0025-device-passport.md) | Device Passport: encrypted identifiers, signed hash chain, redacted public page, share grants |
 | [0026](0026-disputes-technician-passport-data-rights.md) | Disputes and mediation, Technician Passport, weekly shop summary, data-subject rights |
+| [0027](0027-mobile-offline-push-deeplinks.md) | Mobile offline outbox, push notifications (Expo/FCM), Android app links, update gate |

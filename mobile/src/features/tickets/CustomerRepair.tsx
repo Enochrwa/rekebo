@@ -91,7 +91,7 @@ export function TicketSection({ requestId, enabled }: { requestId: string; enabl
         ) : null}
         {x.status === 'collected' ? <Muted>{x.collection_basis === 'auto' ? t('repairs.collection.auto') : t('repairs.collection.done', { date: date(x.collected_at) })}</Muted> : null}
         {w.state !== 'none' ? <Muted>{`${t('repairs.warranty.title')}: ${w.state === 'pending' ? t('repairs.warranty.pending', { days: w.days }) : w.state === 'active' ? t('repairs.warranty.active', { date: date(w.ends_at) }) : t('repairs.warranty.expired', { date: date(w.ends_at) })}`}</Muted> : null}
-        {x.status === 'collected' ? <Button title={t('repairs.card.title')} variant="secondary" onPress={() => void openWarranty(x.public_code)} testID="open-warranty" /> : null}
+        {x.status === 'ready' || x.status === 'collected' ? <Button title={t('repairs.card.title')} variant="secondary" onPress={() => void openWarranty(x.public_code)} testID="open-warranty" /> : null}
 
         {x.review ? (
           <View style={{ gap: 4 }}>

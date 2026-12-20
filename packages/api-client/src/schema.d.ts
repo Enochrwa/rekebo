@@ -3019,6 +3019,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/push-tokens": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My phones */
+        get: operations["mine_v1_me_push_tokens_get"];
+        put?: never;
+        /** Register this phone */
+        post: operations["register_v1_me_push_tokens_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/push-tokens/{token_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Stop notifying a phone */
+        delete: operations["remove_v1_me_push_tokens__token_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/requests": {
         parameters: {
             query?: never;
@@ -4422,6 +4457,8 @@ export interface components {
             /** Maintenance Message */
             maintenance_message?: string | null;
             min_supported_version: components["schemas"]["MinVersions"];
+            /** Store Url */
+            store_url?: string | null;
         };
         /** CompareOut */
         CompareOut: {
@@ -6760,6 +6797,51 @@ export interface components {
              */
             status: "quote_approved" | "received" | "diagnosed" | "parts_ordered" | "repaired" | "tested" | "ready" | "collected" | "cancelled";
             warranty: components["schemas"]["WarrantyOut"];
+        };
+        /** PushTokenIn */
+        PushTokenIn: {
+            /** App Version */
+            app_version: string;
+            /**
+             * Locale
+             * @enum {string}
+             */
+            locale: "rw" | "en" | "fr";
+            /**
+             * Platform
+             * @enum {string}
+             */
+            platform: "android" | "ios";
+            /** Token */
+            token: string;
+        };
+        /** PushTokenOut */
+        PushTokenOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Last Seen At
+             * Format: date-time
+             */
+            last_seen_at: string;
+            /**
+             * Locale
+             * @enum {string}
+             */
+            locale: "rw" | "en" | "fr";
+            /**
+             * Platform
+             * @enum {string}
+             */
+            platform: "android" | "ios";
         };
         /** QaIn */
         QaIn: {
@@ -15348,6 +15430,88 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RightsOut"];
+                };
+            };
+        };
+    };
+    mine_v1_me_push_tokens_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushTokenOut"][];
+                };
+            };
+        };
+    };
+    register_v1_me_push_tokens_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PushTokenIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushTokenOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_v1_me_push_tokens__token_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

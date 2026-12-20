@@ -26,6 +26,12 @@ class Settings(BaseSettings):
     min_supported_web_version: str = "0.0.0"
     min_supported_mobile_version: str = "0.0.0"
     maintenance_message: str | None = None
+    mobile_store_url: str | None = None  # where "update required" sends people (Play listing)
+
+    # Push (Sprint 9). Expo's push service fans out to FCM/APNs. Local and test never call it.
+    push_enabled: bool = True
+    expo_push_url: str = "https://exp.host/--/api/v2/push/send"
+    expo_access_token: str | None = None
 
     cors_allow_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
 

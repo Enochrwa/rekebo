@@ -25,6 +25,7 @@ class ClientConfig(BaseModel):
     min_supported_version: MinVersions
     flags: dict[str, Any]
     maintenance_message: str | None = None
+    store_url: str | None = None
 
 
 @router.get("/health", response_model=Health, summary="Liveness")
@@ -47,6 +48,7 @@ async def client_config(settings: Settings = Depends(get_settings)) -> ClientCon
         min_supported_version=MinVersions(
             web=settings.min_supported_web_version, mobile=settings.min_supported_mobile_version
         ),
-        flags={},
+        flags={"push": settings.push_enabled, "outbox": True},
+        store_url=settings.mobile_store_url,
         maintenance_message=settings.maintenance_message,
     )

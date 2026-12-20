@@ -1,0 +1,25 @@
+appId: com.rekebo.app
+name: Sign in with a phone number and a one-time code
+env:
+  PHONE: "0788123456"
+  MAESTRO_OTP: "000000"
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: phone-input
+- inputText: ${PHONE}
+- tapOn:
+    id: send-code
+- extendedWaitUntil:
+    visible:
+      id: otp-input
+    timeout: 15000
+- tapOn:
+    id: otp-input
+- inputText: ${MAESTRO_OTP}
+- tapOn:
+    id: verify-code
+# Uses an account that has already accepted the terms. A brand-new number adds a consent step.
+- assertVisible:
+    id: open-qr

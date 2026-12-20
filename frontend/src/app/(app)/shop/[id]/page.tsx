@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { canManageCatalogue, useShop } from '@/features/dashboard/shop-shell';
 import { shopUrl, whatsappShare } from '@/features/shop/share';
 import { SlugChange } from '@/features/shop/slug-change';
+import { Endorsements } from '@/features/shop/endorsements';
 import { Team } from '@/features/shop/team';
 import { siteUrl } from '@/lib/env';
 import { ClaimsBanner } from '@/features/claims/claims';
@@ -40,6 +41,7 @@ export default function ShopPage() {
       </section>
       {b.slug_change_allowed ? <SlugChange businessId={id} current={b.slug} /> : null}
       {b.my_role ? <Team businessId={id} myRole={b.my_role} onLeft={() => router.replace('/shop')} /> : null}
+      {b.my_role === 'owner' || b.my_role === 'manager' ? <Endorsements businessId={id} /> : null}
     </main>
   );
 }

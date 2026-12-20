@@ -1,0 +1,5 @@
+# Maestro smoke flows (S9-05). They run against a dev build (APK) and a local API with
+# OTP_CHANNEL=console, where the sign-in code is printed by the API (set MAESTRO_OTP).
+# Run:  maestro test mobile/.maestro   (see mobile/README.md)
+flows:
+  - "*.yaml"

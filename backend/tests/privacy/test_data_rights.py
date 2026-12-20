@@ -1,6 +1,7 @@
 """Sprint 8 (S8-05): export what we hold, erase the identity, keep what the law keeps."""
 
 import json
+import uuid
 from datetime import timedelta
 
 import pytest
@@ -32,6 +33,16 @@ async def test_export_then_erase_leaves_no_identity_behind(make_env, admin_engin
     await env.client.put(
         "/v1/me/technician-profile",
         json={"display_name": "Marie Claire", "visibility": "public"},
+        headers=auth(me),
+    )
+    await env.client.post(
+        "/v1/me/push-tokens",
+        json={
+            "token": f"ExponentPushToken[{uuid.uuid4().hex}]",
+            "platform": "android",
+            "app_version": "1.0.0",
+            "locale": "en",
+        },
         headers=auth(me),
     )
     worker = Worker(env)
@@ -99,6 +110,7 @@ async def test_export_then_erase_leaves_no_identity_behind(make_env, admin_engin
             ("sessions", "user_id"),
             ("technician_profiles", "user_id"),
             ("notifications", "user_id"),
+            ("push_tokens", "user_id"),
             ("notification_prefs", "user_id"),
             ("memberships", "user_id"),
         ):

@@ -18,6 +18,7 @@ import app.modules.media.models
 import app.modules.notifications.models
 import app.modules.passport.models
 import app.modules.privacy.models
+import app.modules.push.models
 import app.modules.quotes.models
 import app.modules.requests.models
 import app.modules.reviews.models
