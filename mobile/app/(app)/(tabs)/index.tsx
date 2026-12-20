@@ -4,12 +4,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ClaimsCard } from '@/features/claims/ClaimsCard';
 import { useUnreadMessages } from '@/features/conversations/api';
 import { useI18n } from '@/lib/i18n';
+import { useOutbox } from '@/lib/outbox-provider';
 import { TruthLabel, useTheme } from '@/ui';
 
 export default function Home() {
   const { t } = useI18n();
   const th = useTheme();
   const unread = useUnreadMessages();
+  const box = useOutbox();
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: th.surface }}>
       <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, gap: 12 }}>
@@ -24,6 +26,11 @@ export default function Home() {
         <Link href={'/messages' as never} style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }}>
           {unread > 0 ? `${t('chat.title')} (${unread})` : t('chat.title')}
         </Link>
+        {box.items.length > 0 ? (
+          <Link href={'/outbox' as never} style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }} testID="home-open-outbox">
+            {t('outbox.link', { n: box.waiting })}
+          </Link>
+        ) : null}
         <Link href={'/notices' as never} style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }}>
           {t('notices.title')}
         </Link>

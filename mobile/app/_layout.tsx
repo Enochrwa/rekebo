@@ -7,6 +7,7 @@ import { ClientConfigGate } from '@/lib/client-config';
 import { ConnectivityBanner } from '@/lib/connectivity';
 import { I18nProvider, useI18n } from '@/lib/i18n';
 import { OutboxProvider } from '@/lib/outbox-provider';
+import { PushProvider } from '@/lib/push/PushProvider';
 import type { Locale } from '@rekebo/i18n';
 
 function Gate() {
@@ -39,7 +40,9 @@ export default function RootLayout() {
             <OutboxProvider>
               <StatusBar style="auto" />
               <ConnectivityBanner />
-              <Gate />
+              <PushProvider>
+                <Gate />
+              </PushProvider>
             </OutboxProvider>
           </AuthProvider>
         </ClientConfigGate>

@@ -9,6 +9,7 @@ import { useI18n } from '@/lib/i18n';
 import { uploadPhoto } from '@/lib/media';
 import { REQUEST_KIND, type QueuedRequest } from '@/lib/outbox-handlers';
 import { useOutbox } from '@/lib/outbox-provider';
+import { PushPromptCard } from '@/lib/push/PushPrompt';
 import { isNetworkError } from '@/lib/call';
 import { push } from '@/lib/nav';
 import { Banner, Button, Chip, ErrorBanner, Heading, Muted, SwitchRow, TextField, useTheme } from '@/ui';
@@ -114,6 +115,7 @@ export function RequestFormScreen() {
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 64 }} keyboardShouldPersistTaps="handled">
       <Muted>{t('requests.intro')}</Muted>
       {saved ? <Banner kind="success">{t('outbox.saved')}</Banner> : null}
+      {saved ? <PushPromptCard /> : null}
       {box.waiting > 0 ? <Button title={t('outbox.link', { n: box.waiting })} variant="secondary" onPress={() => push(router, '/outbox')} testID="open-outbox" /> : null}
       <Button title={t('requests.mine')} variant="ghost" onPress={() => push(router, '/requests')} testID="my-requests" />
       <Heading>{t('requests.device')}</Heading>

@@ -1938,7 +1938,8 @@
       "add": "Save reply",
       "remove": "Remove",
       "removeNamed": "Remove: {text}"
-    }
+    },
+    "queued": "Saved on this phone. It will send when you are online."
   },
   "passport": {
     "title": "My devices",

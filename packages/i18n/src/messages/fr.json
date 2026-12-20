@@ -1938,7 +1938,8 @@
       "add": "Enregistrer",
       "remove": "Retirer",
       "removeNamed": "Retirer : {text}"
-    }
+    },
+    "queued": "Enregistré sur ce téléphone. Il sera envoyé dès que vous serez en ligne."
   },
   "passport": {
     "title": "Mes appareils",
