@@ -6,6 +6,7 @@ import { ConsentsSection } from '@/account/ConsentsSection';
 import { ProfileSection } from '@/account/ProfileSection';
 import { SessionsSection } from '@/account/SessionsSection';
 import { useI18n } from '@/lib/i18n';
+import { push } from '@/lib/nav';
 import { Button, useTheme } from '@/ui';
 
 export default function Account() {
@@ -19,6 +20,8 @@ export default function Account() {
       <ProfileSection />
       <ConsentsSection />
       <SessionsSection />
+      <Button variant="secondary" title={t('technician.link')} onPress={() => push(router, '/technician')} testID="open-technician" />
+      <Button variant="secondary" title={t('privacy.link')} onPress={() => push(router, '/privacy')} testID="open-privacy" />
       <Button
         variant="secondary"
         title={t('auth.signOut')}

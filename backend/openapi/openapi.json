@@ -133,6 +133,19 @@
         "title": "AgentOnboardIn",
         "type": "object"
       },
+      "AnswerIn": {
+        "properties": {
+          "accept": {
+            "title": "Accept",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accept"
+        ],
+        "title": "AnswerIn",
+        "type": "object"
+      },
       "AreaRef": {
         "properties": {
           "id": {
@@ -202,6 +215,108 @@
           "code"
         ],
         "title": "AssignKitIn",
+        "type": "object"
+      },
+      "AttributedJobOut": {
+        "properties": {
+          "approved_at": {
+            "format": "date-time",
+            "title": "Approved At",
+            "type": "string"
+          },
+          "attribution": {
+            "enum": [
+              "platform",
+              "shop_owned"
+            ],
+            "title": "Attribution",
+            "type": "string"
+          },
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "ticket_code": {
+            "title": "Ticket Code",
+            "type": "string"
+          },
+          "ticket_id": {
+            "format": "uuid",
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "total_amount": {
+            "title": "Total Amount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "ticket_code",
+          "approved_at",
+          "status",
+          "total_amount",
+          "item",
+          "attribution",
+          "basis"
+        ],
+        "title": "AttributedJobOut",
+        "type": "object"
+      },
+      "AttributionOut": {
+        "properties": {
+          "jobs": {
+            "items": {
+              "$ref": "#/components/schemas/AttributedJobOut"
+            },
+            "title": "Jobs",
+            "type": "array"
+          },
+          "platform_jobs": {
+            "title": "Platform Jobs",
+            "type": "integer"
+          },
+          "platform_value_rwf": {
+            "title": "Platform Value Rwf",
+            "type": "integer"
+          },
+          "shop_owned_jobs": {
+            "title": "Shop Owned Jobs",
+            "type": "integer"
+          },
+          "shop_owned_value_rwf": {
+            "title": "Shop Owned Value Rwf",
+            "type": "integer"
+          },
+          "since": {
+            "format": "date",
+            "title": "Since",
+            "type": "string"
+          },
+          "until": {
+            "format": "date",
+            "title": "Until",
+            "type": "string"
+          }
+        },
+        "required": [
+          "since",
+          "until",
+          "platform_jobs",
+          "shop_owned_jobs",
+          "platform_value_rwf",
+          "shop_owned_value_rwf",
+          "jobs"
+        ],
+        "title": "AttributionOut",
         "type": "object"
       },
       "AuditEntryOut": {
@@ -359,6 +474,183 @@
           "user"
         ],
         "title": "AuthTokensOut",
+        "type": "object"
+      },
+      "BundleOut": {
+        "properties": {
+          "approved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved At"
+          },
+          "attribution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attribution"
+          },
+          "collected_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collected At"
+          },
+          "collection_basis": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collection Basis"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "device_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Code"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidencePhoto"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "promised_ready_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promised Ready At"
+          },
+          "quote_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote Sha256"
+          },
+          "ready_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ready At"
+          },
+          "review_rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Rating"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "shop_name": {
+            "title": "Shop Name",
+            "type": "string"
+          },
+          "ticket_code": {
+            "title": "Ticket Code",
+            "type": "string"
+          },
+          "ticket_status": {
+            "title": "Ticket Status",
+            "type": "string"
+          },
+          "timeline": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Timeline",
+            "type": "array"
+          },
+          "total_amount": {
+            "title": "Total Amount",
+            "type": "integer"
+          },
+          "warranty_days": {
+            "title": "Warranty Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sha256",
+          "quote_sha256",
+          "attribution",
+          "total_amount",
+          "currency",
+          "warranty_days",
+          "ticket_status",
+          "ticket_code",
+          "approved_at",
+          "promised_ready_at",
+          "ready_at",
+          "collected_at",
+          "collection_basis",
+          "shop_name",
+          "item",
+          "timeline",
+          "evidence",
+          "device_code",
+          "review_rating"
+        ],
+        "title": "BundleOut",
         "type": "object"
       },
       "BusinessBrief": {
@@ -973,30 +1265,6 @@
           }
         },
         "title": "BusinessUpdateIn",
-        "type": "object"
-      },
-      "CategoryCount": {
-        "properties": {
-          "category_id": {
-            "format": "uuid",
-            "title": "Category Id",
-            "type": "string"
-          },
-          "count": {
-            "title": "Count",
-            "type": "integer"
-          },
-          "name": {
-            "title": "Name",
-            "type": "string"
-          }
-        },
-        "required": [
-          "category_id",
-          "name",
-          "count"
-        ],
-        "title": "CategoryCount",
         "type": "object"
       },
       "CategoryOut": {
@@ -1662,6 +1930,143 @@
         "title": "CreateMediaOut",
         "type": "object"
       },
+      "CredentialIn": {
+        "properties": {
+          "issuer": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer"
+          },
+          "kind": {
+            "enum": [
+              "certificate",
+              "training",
+              "apprenticeship",
+              "award"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Title",
+            "type": "string"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "maximum": 2100.0,
+                "minimum": 1970.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year"
+          }
+        },
+        "required": [
+          "kind",
+          "title"
+        ],
+        "title": "CredentialIn",
+        "type": "object"
+      },
+      "CredentialOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer"
+          },
+          "kind": {
+            "enum": [
+              "certificate",
+              "training",
+              "apprenticeship",
+              "award"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "review_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Note"
+          },
+          "status": {
+            "enum": [
+              "reported",
+              "verified",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "truth_label": {
+            "enum": [
+              "reported",
+              "inspected",
+              "measured"
+            ],
+            "title": "Truth Label",
+            "type": "string"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "issuer",
+          "year",
+          "status",
+          "truth_label",
+          "review_note"
+        ],
+        "title": "CredentialOut",
+        "type": "object"
+      },
       "CsrfOut": {
         "properties": {
           "csrf_token": {
@@ -1936,6 +2341,31 @@
         "title": "DeadLetterOut",
         "type": "object"
       },
+      "DecideIn": {
+        "properties": {
+          "note": {
+            "maxLength": 800,
+            "minLength": 10,
+            "title": "Note",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "customer_favoured",
+              "shop_favoured",
+              "shared"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome",
+          "note"
+        ],
+        "title": "DecideIn",
+        "type": "object"
+      },
       "DecisionIn": {
         "properties": {
           "decision": {
@@ -1993,6 +2423,59 @@
           "decision"
         ],
         "title": "DecisionIn",
+        "type": "object"
+      },
+      "DeleteIn": {
+        "properties": {
+          "confirm": {
+            "const": "DELETE",
+            "title": "Confirm",
+            "type": "string"
+          }
+        },
+        "required": [
+          "confirm"
+        ],
+        "title": "DeleteIn",
+        "type": "object"
+      },
+      "DeletionOut": {
+        "properties": {
+          "blockers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Blockers",
+            "type": "array"
+          },
+          "scheduled_for": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheduled For"
+          },
+          "status": {
+            "enum": [
+              "none",
+              "pending",
+              "done"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "scheduled_for",
+          "blockers"
+        ],
+        "title": "DeletionOut",
         "type": "object"
       },
       "DeliveryStatOut": {
@@ -2428,6 +2911,579 @@
         "title": "DisposeIn",
         "type": "object"
       },
+      "DisputeOut": {
+        "properties": {
+          "bundle": {
+            "$ref": "#/components/schemas/BundleOut"
+          },
+          "can_answer_proposal": {
+            "title": "Can Answer Proposal",
+            "type": "boolean"
+          },
+          "can_message": {
+            "title": "Can Message",
+            "type": "boolean"
+          },
+          "can_request_mediation": {
+            "title": "Can Request Mediation",
+            "type": "boolean"
+          },
+          "can_respond": {
+            "title": "Can Respond",
+            "type": "boolean"
+          },
+          "can_withdraw": {
+            "title": "Can Withdraw",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "customer_accepted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Accepted At"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "due_at": {
+            "format": "date-time",
+            "title": "Due At",
+            "type": "string"
+          },
+          "escalated_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Escalated Reason"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/app__modules__disputes__schemas__EventOut"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "mediator_assigned": {
+            "title": "Mediator Assigned",
+            "type": "boolean"
+          },
+          "needs_my_answer": {
+            "title": "Needs My Answer",
+            "type": "boolean"
+          },
+          "opened_by": {
+            "enum": [
+              "customer",
+              "shop"
+            ],
+            "title": "Opened By",
+            "type": "string"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "agreed",
+                  "customer_favoured",
+                  "shop_favoured",
+                  "shared",
+                  "no_response",
+                  "withdrawn"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "overdue": {
+            "title": "Overdue",
+            "type": "boolean"
+          },
+          "proposal_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Note"
+          },
+          "proposal_outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "customer_favoured",
+                  "shop_favoured",
+                  "shared"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Outcome"
+          },
+          "proposed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposed At"
+          },
+          "public_code": {
+            "title": "Public Code",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "not_repaired",
+              "new_fault",
+              "wrong_part",
+              "price_differs",
+              "warranty_refused",
+              "late",
+              "data_lost",
+              "not_collected",
+              "refused_agreed_price",
+              "false_claim",
+              "abuse",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "resolution_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution Note"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "responded_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Responded At"
+          },
+          "response_due_at": {
+            "format": "date-time",
+            "title": "Response Due At",
+            "type": "string"
+          },
+          "shop_accepted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shop Accepted At"
+          },
+          "shop_name": {
+            "title": "Shop Name",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "in_mediation",
+              "proposed",
+              "resolved",
+              "withdrawn"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "ticket_id": {
+            "format": "uuid",
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "wanted": {
+            "enum": [
+              "redo",
+              "refund",
+              "partial_refund",
+              "apology",
+              "collect",
+              "other"
+            ],
+            "title": "Wanted",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "public_code",
+          "ticket_id",
+          "status",
+          "outcome",
+          "opened_by",
+          "reason",
+          "wanted",
+          "shop_name",
+          "item",
+          "created_at",
+          "response_due_at",
+          "due_at",
+          "overdue",
+          "mediator_assigned",
+          "needs_my_answer",
+          "description",
+          "responded_at",
+          "escalated_reason",
+          "proposal_outcome",
+          "proposal_note",
+          "proposed_at",
+          "customer_accepted_at",
+          "shop_accepted_at",
+          "resolution_note",
+          "resolved_at",
+          "bundle",
+          "events",
+          "can_respond",
+          "can_withdraw",
+          "can_message",
+          "can_answer_proposal",
+          "can_request_mediation"
+        ],
+        "title": "DisputeOut",
+        "type": "object"
+      },
+      "DisputePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DisputeSummaryOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "title": "DisputePage",
+        "type": "object"
+      },
+      "DisputeStatsOut": {
+        "properties": {
+          "collected_jobs": {
+            "title": "Collected Jobs",
+            "type": "integer"
+          },
+          "median_resolution_hours": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Resolution Hours"
+          },
+          "open_now": {
+            "title": "Open Now",
+            "type": "integer"
+          },
+          "opened": {
+            "title": "Opened",
+            "type": "integer"
+          },
+          "outcomes": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Outcomes",
+            "type": "object"
+          },
+          "overdue": {
+            "title": "Overdue",
+            "type": "integer"
+          },
+          "rate_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Percent"
+          },
+          "resolved": {
+            "title": "Resolved",
+            "type": "integer"
+          },
+          "resolved_in_target": {
+            "title": "Resolved In Target",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "opened",
+          "open_now",
+          "overdue",
+          "resolved",
+          "resolved_in_target",
+          "median_resolution_hours",
+          "outcomes",
+          "rate_percent",
+          "collected_jobs"
+        ],
+        "title": "DisputeStatsOut",
+        "type": "object"
+      },
+      "DisputeSummaryOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "due_at": {
+            "format": "date-time",
+            "title": "Due At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "mediator_assigned": {
+            "title": "Mediator Assigned",
+            "type": "boolean"
+          },
+          "needs_my_answer": {
+            "title": "Needs My Answer",
+            "type": "boolean"
+          },
+          "opened_by": {
+            "enum": [
+              "customer",
+              "shop"
+            ],
+            "title": "Opened By",
+            "type": "string"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "agreed",
+                  "customer_favoured",
+                  "shop_favoured",
+                  "shared",
+                  "no_response",
+                  "withdrawn"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "overdue": {
+            "title": "Overdue",
+            "type": "boolean"
+          },
+          "public_code": {
+            "title": "Public Code",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "not_repaired",
+              "new_fault",
+              "wrong_part",
+              "price_differs",
+              "warranty_refused",
+              "late",
+              "data_lost",
+              "not_collected",
+              "refused_agreed_price",
+              "false_claim",
+              "abuse",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "response_due_at": {
+            "format": "date-time",
+            "title": "Response Due At",
+            "type": "string"
+          },
+          "shop_name": {
+            "title": "Shop Name",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "in_mediation",
+              "proposed",
+              "resolved",
+              "withdrawn"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "ticket_id": {
+            "format": "uuid",
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "wanted": {
+            "enum": [
+              "redo",
+              "refund",
+              "partial_refund",
+              "apology",
+              "collect",
+              "other"
+            ],
+            "title": "Wanted",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "public_code",
+          "ticket_id",
+          "status",
+          "outcome",
+          "opened_by",
+          "reason",
+          "wanted",
+          "shop_name",
+          "item",
+          "created_at",
+          "response_due_at",
+          "due_at",
+          "overdue",
+          "mediator_assigned",
+          "needs_my_answer"
+        ],
+        "title": "DisputeSummaryOut",
+        "type": "object"
+      },
+      "EndorseIn": {
+        "properties": {
+          "code": {
+            "maxLength": 24,
+            "minLength": 8,
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "EndorseIn",
+        "type": "object"
+      },
+      "EndorsementOut": {
+        "properties": {
+          "shop": {
+            "$ref": "#/components/schemas/ShopMini"
+          },
+          "since": {
+            "format": "date-time",
+            "title": "Since",
+            "type": "string"
+          }
+        },
+        "required": [
+          "shop",
+          "since"
+        ],
+        "title": "EndorsementOut",
+        "type": "object"
+      },
       "EntitlementsOut": {
         "properties": {
           "capabilities": {
@@ -2645,97 +3701,6 @@
         "title": "EventDetails",
         "type": "object"
       },
-      "EventOut": {
-        "properties": {
-          "actor_kind": {
-            "enum": [
-              "shop",
-              "customer",
-              "system"
-            ],
-            "title": "Actor Kind",
-            "type": "string"
-          },
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "from_status": {
-            "anyOf": [
-              {
-                "enum": [
-                  "quote_approved",
-                  "received",
-                  "diagnosed",
-                  "parts_ordered",
-                  "repaired",
-                  "tested",
-                  "ready",
-                  "collected",
-                  "cancelled"
-                ],
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "From Status"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "kind": {
-            "enum": [
-              "status",
-              "handover",
-              "assign"
-            ],
-            "title": "Kind",
-            "type": "string"
-          },
-          "note": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Note"
-          },
-          "to_status": {
-            "enum": [
-              "quote_approved",
-              "received",
-              "diagnosed",
-              "parts_ordered",
-              "repaired",
-              "tested",
-              "ready",
-              "collected",
-              "cancelled"
-            ],
-            "title": "To Status",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "kind",
-          "from_status",
-          "to_status",
-          "actor_kind",
-          "note",
-          "created_at"
-        ],
-        "title": "EventOut",
-        "type": "object"
-      },
       "EvidenceFileOut": {
         "properties": {
           "id": {
@@ -2815,6 +3780,93 @@
           "variants"
         ],
         "title": "EvidenceOut",
+        "type": "object"
+      },
+      "EvidencePhoto": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "count"
+        ],
+        "title": "EvidencePhoto",
+        "type": "object"
+      },
+      "ExportOut": {
+        "properties": {
+          "expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "ready_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ready At"
+          },
+          "requested_at": {
+            "format": "date-time",
+            "title": "Requested At",
+            "type": "string"
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "ready",
+              "failed",
+              "expired"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "requested_at",
+          "ready_at",
+          "expires_at",
+          "size_bytes"
+        ],
+        "title": "ExportOut",
         "type": "object"
       },
       "FaultDeviceOut": {
@@ -2955,6 +4007,57 @@
           "template_id"
         ],
         "title": "FromTemplateIn",
+        "type": "object"
+      },
+      "GateOut": {
+        "properties": {
+          "devices_registered": {
+            "title": "Devices Registered",
+            "type": "integer"
+          },
+          "met": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "title": "Met",
+            "type": "object"
+          },
+          "quote_response_median_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote Response Median Minutes"
+          },
+          "service_events": {
+            "title": "Service Events",
+            "type": "integer"
+          },
+          "targets": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Targets",
+            "type": "object"
+          },
+          "weekly_active_shops": {
+            "title": "Weekly Active Shops",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "weekly_active_shops",
+          "quote_response_median_minutes",
+          "devices_registered",
+          "service_events",
+          "targets",
+          "met"
+        ],
+        "title": "GateOut",
         "type": "object"
       },
       "GuestCodeIn": {
@@ -3168,6 +4271,26 @@
         "title": "HideIn",
         "type": "object"
       },
+      "HistoryOut": {
+        "properties": {
+          "current": {
+            "$ref": "#/components/schemas/WeekOut"
+          },
+          "weeks": {
+            "items": {
+              "$ref": "#/components/schemas/WeekOut"
+            },
+            "title": "Weeks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "current",
+          "weeks"
+        ],
+        "title": "HistoryOut",
+        "type": "object"
+      },
       "HourIn": {
         "properties": {
           "closes": {
@@ -3345,7 +4468,7 @@
           },
           "top_categories": {
             "items": {
-              "$ref": "#/components/schemas/CategoryCount"
+              "$ref": "#/components/schemas/app__modules__tickets__schemas__CategoryCount"
             },
             "title": "Top Categories",
             "type": "array"
@@ -4014,6 +5137,71 @@
           }
         },
         "title": "ItemPatch",
+        "type": "object"
+      },
+      "JobsOut": {
+        "properties": {
+          "by_category": {
+            "items": {
+              "$ref": "#/components/schemas/app__modules__technicians__schemas__CategoryCount"
+            },
+            "title": "By Category",
+            "type": "array"
+          },
+          "confirmed": {
+            "title": "Confirmed",
+            "type": "integer"
+          },
+          "on_time_percent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On Time Percent"
+          },
+          "shops": {
+            "title": "Shops",
+            "type": "integer"
+          },
+          "since_month": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since Month"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "truth_label": {
+            "enum": [
+              "reported",
+              "inspected",
+              "measured"
+            ],
+            "title": "Truth Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "total",
+          "confirmed",
+          "since_month",
+          "shops",
+          "on_time_percent",
+          "by_category",
+          "truth_label"
+        ],
+        "title": "JobsOut",
         "type": "object"
       },
       "KitBatchIn": {
@@ -5061,6 +6249,98 @@
         "title": "MessageResolveIn",
         "type": "object"
       },
+      "MetricsOut": {
+        "properties": {
+          "collected_value_rwf": {
+            "title": "Collected Value Rwf",
+            "type": "integer"
+          },
+          "customers": {
+            "title": "Customers",
+            "type": "integer"
+          },
+          "jobs_approved": {
+            "title": "Jobs Approved",
+            "type": "integer"
+          },
+          "jobs_collected": {
+            "title": "Jobs Collected",
+            "type": "integer"
+          },
+          "median_first_quote_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median First Quote Minutes"
+          },
+          "open_disputes": {
+            "title": "Open Disputes",
+            "type": "integer"
+          },
+          "platform_jobs": {
+            "title": "Platform Jobs",
+            "type": "integer"
+          },
+          "platform_value_rwf": {
+            "title": "Platform Value Rwf",
+            "type": "integer"
+          },
+          "quotes_sent": {
+            "title": "Quotes Sent",
+            "type": "integer"
+          },
+          "rating_average": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating Average"
+          },
+          "requests_received": {
+            "title": "Requests Received",
+            "type": "integer"
+          },
+          "reviews": {
+            "title": "Reviews",
+            "type": "integer"
+          },
+          "shop_owned_jobs": {
+            "title": "Shop Owned Jobs",
+            "type": "integer"
+          },
+          "value_rwf": {
+            "title": "Value Rwf",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "requests_received",
+          "quotes_sent",
+          "median_first_quote_minutes",
+          "jobs_approved",
+          "customers",
+          "value_rwf",
+          "platform_jobs",
+          "shop_owned_jobs",
+          "platform_value_rwf",
+          "jobs_collected",
+          "collected_value_rwf",
+          "reviews",
+          "rating_average",
+          "open_disputes"
+        ],
+        "title": "MetricsOut",
+        "type": "object"
+      },
       "MinVersions": {
         "properties": {
           "mobile": {
@@ -5258,6 +6538,36 @@
         "title": "MyBusinessOut",
         "type": "object"
       },
+      "MyPassportOut": {
+        "properties": {
+          "preview": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicTechnicianOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProfileOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "profile",
+          "preview"
+        ],
+        "title": "MyPassportOut",
+        "type": "object"
+      },
       "NoteIn": {
         "properties": {
           "body": {
@@ -5389,6 +6699,53 @@
           "claim_expires_at"
         ],
         "title": "OnboardedOut",
+        "type": "object"
+      },
+      "OpenIn": {
+        "properties": {
+          "description": {
+            "maxLength": 800,
+            "minLength": 10,
+            "title": "Description",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "not_repaired",
+              "new_fault",
+              "wrong_part",
+              "price_differs",
+              "warranty_refused",
+              "late",
+              "data_lost",
+              "not_collected",
+              "refused_agreed_price",
+              "false_claim",
+              "abuse",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "wanted": {
+            "enum": [
+              "redo",
+              "refund",
+              "partial_refund",
+              "apology",
+              "collect",
+              "other"
+            ],
+            "title": "Wanted",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "wanted",
+          "description"
+        ],
+        "title": "OpenIn",
         "type": "object"
       },
       "OtpRequestIn": {
@@ -6017,6 +7374,224 @@
         "title": "PremisesResultOut",
         "type": "object"
       },
+      "ProfileIn": {
+        "properties": {
+          "bio": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bio"
+          },
+          "display_name": {
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Display Name",
+            "type": "string"
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headline"
+          },
+          "languages": {
+            "items": {
+              "enum": [
+                "rw",
+                "en",
+                "fr",
+                "sw"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "title": "Languages",
+            "type": "array"
+          },
+          "show_shops": {
+            "default": false,
+            "title": "Show Shops",
+            "type": "boolean"
+          },
+          "skill_category_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Skill Category Ids",
+            "type": "array"
+          },
+          "started_year": {
+            "anyOf": [
+              {
+                "maximum": 2100.0,
+                "minimum": 1970.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started Year"
+          },
+          "visibility": {
+            "default": "hidden",
+            "enum": [
+              "hidden",
+              "public"
+            ],
+            "title": "Visibility",
+            "type": "string"
+          }
+        },
+        "required": [
+          "display_name"
+        ],
+        "title": "ProfileIn",
+        "type": "object"
+      },
+      "ProfileOut": {
+        "properties": {
+          "bio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bio"
+          },
+          "credentials": {
+            "items": {
+              "$ref": "#/components/schemas/CredentialOut"
+            },
+            "title": "Credentials",
+            "type": "array"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headline"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Languages",
+            "type": "array"
+          },
+          "public_code": {
+            "title": "Public Code",
+            "type": "string"
+          },
+          "public_url": {
+            "title": "Public Url",
+            "type": "string"
+          },
+          "show_shops": {
+            "title": "Show Shops",
+            "type": "boolean"
+          },
+          "skill_category_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Skill Category Ids",
+            "type": "array"
+          },
+          "started_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started Year"
+          },
+          "visibility": {
+            "enum": [
+              "hidden",
+              "public"
+            ],
+            "title": "Visibility",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "public_code",
+          "public_url",
+          "display_name",
+          "headline",
+          "bio",
+          "skill_category_ids",
+          "languages",
+          "started_year",
+          "visibility",
+          "show_shops",
+          "credentials"
+        ],
+        "title": "ProfileOut",
+        "type": "object"
+      },
+      "ProposeIn": {
+        "properties": {
+          "note": {
+            "maxLength": 800,
+            "minLength": 10,
+            "title": "Note",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "customer_favoured",
+              "shop_favoured",
+              "shared"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome",
+          "note"
+        ],
+        "title": "ProposeIn",
+        "type": "object"
+      },
       "PublicBusinessOut": {
         "properties": {
           "address_hint": {
@@ -6399,6 +7974,115 @@
         "title": "PublicPassportOut",
         "type": "object"
       },
+      "PublicTechnicianOut": {
+        "properties": {
+          "bio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bio"
+          },
+          "credentials": {
+            "items": {
+              "$ref": "#/components/schemas/CredentialOut"
+            },
+            "title": "Credentials",
+            "type": "array"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "endorsements": {
+            "items": {
+              "$ref": "#/components/schemas/EndorsementOut"
+            },
+            "title": "Endorsements",
+            "type": "array"
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headline"
+          },
+          "jobs": {
+            "$ref": "#/components/schemas/JobsOut"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Languages",
+            "type": "array"
+          },
+          "public_code": {
+            "title": "Public Code",
+            "type": "string"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RatingOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shops": {
+            "items": {
+              "$ref": "#/components/schemas/ShopMini"
+            },
+            "title": "Shops",
+            "type": "array"
+          },
+          "skills": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Skills",
+            "type": "array"
+          },
+          "started_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started Year"
+          }
+        },
+        "required": [
+          "public_code",
+          "display_name",
+          "headline",
+          "bio",
+          "languages",
+          "started_year",
+          "skills",
+          "jobs",
+          "rating",
+          "credentials",
+          "endorsements",
+          "shops"
+        ],
+        "title": "PublicTechnicianOut",
+        "type": "object"
+      },
       "PublicWarrantyOut": {
         "description": "What the QR code opens. Nothing about the customer.",
         "properties": {
@@ -6508,84 +8192,27 @@
         "title": "QrResolveOut",
         "type": "object"
       },
-      "QueueItemOut": {
+      "QueueOut": {
         "properties": {
-          "business_id": {
-            "format": "uuid",
-            "title": "Business Id",
-            "type": "string"
-          },
-          "business_name": {
-            "title": "Business Name",
-            "type": "string"
-          },
-          "business_slug": {
-            "title": "Business Slug",
-            "type": "string"
-          },
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "current_tier": {
-            "title": "Current Tier",
-            "type": "string"
-          },
-          "evidence_count": {
-            "title": "Evidence Count",
-            "type": "integer"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "qa_state": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Qa State"
-          },
-          "requested_tier": {
-            "title": "Requested Tier",
-            "type": "string"
-          },
-          "source": {
-            "title": "Source",
-            "type": "string"
-          },
-          "status": {
-            "title": "Status",
-            "type": "string"
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/app__modules__technicians__schemas__QueueItemOut"
+            },
+            "title": "Items",
+            "type": "array"
           }
         },
         "required": [
-          "id",
-          "business_id",
-          "business_name",
-          "business_slug",
-          "current_tier",
-          "requested_tier",
-          "status",
-          "source",
-          "created_at",
-          "evidence_count",
-          "qa_state"
+          "items"
         ],
-        "title": "QueueItemOut",
+        "title": "QueueOut",
         "type": "object"
       },
       "QueuePage": {
         "properties": {
           "items": {
             "items": {
-              "$ref": "#/components/schemas/QueueItemOut"
+              "$ref": "#/components/schemas/app__modules__businesses__schemas__verification__QueueItemOut"
             },
             "title": "Items",
             "type": "array"
@@ -7087,6 +8714,24 @@
           "sent_at"
         ],
         "title": "QuoteSummaryOut",
+        "type": "object"
+      },
+      "RatingOut": {
+        "properties": {
+          "average": {
+            "title": "Average",
+            "type": "number"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "average",
+          "count"
+        ],
+        "title": "RatingOut",
         "type": "object"
       },
       "RatingSummaryOut": {
@@ -8139,6 +9784,35 @@
         "title": "RespondIn",
         "type": "object"
       },
+      "ReviewCredentialIn": {
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "verdict": {
+            "enum": [
+              "verify",
+              "reject"
+            ],
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "verdict"
+        ],
+        "title": "ReviewCredentialIn",
+        "type": "object"
+      },
       "ReviewIn": {
         "properties": {
           "body": {
@@ -8379,6 +10053,29 @@
           "revoked"
         ],
         "title": "RevokedOut",
+        "type": "object"
+      },
+      "RightsOut": {
+        "properties": {
+          "deletion": {
+            "$ref": "#/components/schemas/DeletionOut"
+          },
+          "export": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExportOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "export",
+          "deletion"
+        ],
+        "title": "RightsOut",
         "type": "object"
       },
       "RoleChangeIn": {
@@ -9310,6 +11007,24 @@
         "title": "ShopMention",
         "type": "object"
       },
+      "ShopMini": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "slug"
+        ],
+        "title": "ShopMini",
+        "type": "object"
+      },
       "ShopQuoteOut": {
         "properties": {
           "created_at": {
@@ -9821,6 +11536,352 @@
         "title": "SnapshotOut",
         "type": "object"
       },
+      "StaffDisputeOut": {
+        "properties": {
+          "bundle": {
+            "$ref": "#/components/schemas/BundleOut"
+          },
+          "can_answer_proposal": {
+            "title": "Can Answer Proposal",
+            "type": "boolean"
+          },
+          "can_message": {
+            "title": "Can Message",
+            "type": "boolean"
+          },
+          "can_request_mediation": {
+            "title": "Can Request Mediation",
+            "type": "boolean"
+          },
+          "can_respond": {
+            "title": "Can Respond",
+            "type": "boolean"
+          },
+          "can_withdraw": {
+            "title": "Can Withdraw",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "customer_accepted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Accepted At"
+          },
+          "customer_hint": {
+            "title": "Customer Hint",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "due_at": {
+            "format": "date-time",
+            "title": "Due At",
+            "type": "string"
+          },
+          "escalated_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Escalated Reason"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/app__modules__disputes__schemas__EventOut"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "mediator_assigned": {
+            "title": "Mediator Assigned",
+            "type": "boolean"
+          },
+          "mediator_is_me": {
+            "title": "Mediator Is Me",
+            "type": "boolean"
+          },
+          "needs_my_answer": {
+            "title": "Needs My Answer",
+            "type": "boolean"
+          },
+          "opened_by": {
+            "enum": [
+              "customer",
+              "shop"
+            ],
+            "title": "Opened By",
+            "type": "string"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "agreed",
+                  "customer_favoured",
+                  "shop_favoured",
+                  "shared",
+                  "no_response",
+                  "withdrawn"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "overdue": {
+            "title": "Overdue",
+            "type": "boolean"
+          },
+          "proposal_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Note"
+          },
+          "proposal_outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "customer_favoured",
+                  "shop_favoured",
+                  "shared"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Outcome"
+          },
+          "proposed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposed At"
+          },
+          "public_code": {
+            "title": "Public Code",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "not_repaired",
+              "new_fault",
+              "wrong_part",
+              "price_differs",
+              "warranty_refused",
+              "late",
+              "data_lost",
+              "not_collected",
+              "refused_agreed_price",
+              "false_claim",
+              "abuse",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "resolution_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution Note"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "responded_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Responded At"
+          },
+          "response_due_at": {
+            "format": "date-time",
+            "title": "Response Due At",
+            "type": "string"
+          },
+          "shop_accepted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shop Accepted At"
+          },
+          "shop_name": {
+            "title": "Shop Name",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "in_mediation",
+              "proposed",
+              "resolved",
+              "withdrawn"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "ticket_id": {
+            "format": "uuid",
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "wanted": {
+            "enum": [
+              "redo",
+              "refund",
+              "partial_refund",
+              "apology",
+              "collect",
+              "other"
+            ],
+            "title": "Wanted",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "public_code",
+          "ticket_id",
+          "status",
+          "outcome",
+          "opened_by",
+          "reason",
+          "wanted",
+          "shop_name",
+          "item",
+          "created_at",
+          "response_due_at",
+          "due_at",
+          "overdue",
+          "mediator_assigned",
+          "needs_my_answer",
+          "description",
+          "responded_at",
+          "escalated_reason",
+          "proposal_outcome",
+          "proposal_note",
+          "proposed_at",
+          "customer_accepted_at",
+          "shop_accepted_at",
+          "resolution_note",
+          "resolved_at",
+          "bundle",
+          "events",
+          "can_respond",
+          "can_withdraw",
+          "can_message",
+          "can_answer_proposal",
+          "can_request_mediation",
+          "mediator_is_me",
+          "customer_hint"
+        ],
+        "title": "StaffDisputeOut",
+        "type": "object"
+      },
+      "StaffNoteIn": {
+        "properties": {
+          "body": {
+            "maxLength": 1000,
+            "minLength": 2,
+            "title": "Body",
+            "type": "string"
+          },
+          "to_parties": {
+            "default": false,
+            "title": "To Parties",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "title": "StaffNoteIn",
+        "type": "object"
+      },
+      "StatementIn": {
+        "properties": {
+          "body": {
+            "maxLength": 1000,
+            "minLength": 2,
+            "title": "Body",
+            "type": "string"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "title": "StatementIn",
+        "type": "object"
+      },
       "StatsOut": {
         "properties": {
           "businesses_by_tier": {
@@ -9921,6 +11982,36 @@
           "name"
         ],
         "title": "SuggestionOut",
+        "type": "object"
+      },
+      "TeamEndorsementOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "technician_code": {
+            "title": "Technician Code",
+            "type": "string"
+          },
+          "technician_name": {
+            "title": "Technician Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "technician_code",
+          "technician_name",
+          "created_at"
+        ],
+        "title": "TeamEndorsementOut",
         "type": "object"
       },
       "TemplateFieldOut": {
@@ -10132,7 +12223,7 @@
           },
           "events": {
             "items": {
-              "$ref": "#/components/schemas/EventOut"
+              "$ref": "#/components/schemas/app__modules__tickets__schemas__EventOut"
             },
             "title": "Events",
             "type": "array"
@@ -11226,6 +13317,53 @@
         "title": "WarrantyOut",
         "type": "object"
       },
+      "WeekOut": {
+        "properties": {
+          "finished": {
+            "title": "Finished",
+            "type": "boolean"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/MetricsOut"
+          },
+          "notified": {
+            "title": "Notified",
+            "type": "boolean"
+          },
+          "week_end": {
+            "format": "date",
+            "title": "Week End",
+            "type": "string"
+          },
+          "week_start": {
+            "format": "date",
+            "title": "Week Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "week_start",
+          "week_end",
+          "finished",
+          "metrics",
+          "notified"
+        ],
+        "title": "WeekOut",
+        "type": "object"
+      },
       "app__modules__businesses__schemas__verification__EvidenceIn": {
         "properties": {
           "media_ids": {
@@ -11243,6 +13381,308 @@
           "media_ids"
         ],
         "title": "EvidenceIn",
+        "type": "object"
+      },
+      "app__modules__businesses__schemas__verification__QueueItemOut": {
+        "properties": {
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "business_name": {
+            "title": "Business Name",
+            "type": "string"
+          },
+          "business_slug": {
+            "title": "Business Slug",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "current_tier": {
+            "title": "Current Tier",
+            "type": "string"
+          },
+          "evidence_count": {
+            "title": "Evidence Count",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "qa_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Qa State"
+          },
+          "requested_tier": {
+            "title": "Requested Tier",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "business_id",
+          "business_name",
+          "business_slug",
+          "current_tier",
+          "requested_tier",
+          "status",
+          "source",
+          "created_at",
+          "evidence_count",
+          "qa_state"
+        ],
+        "title": "QueueItemOut",
+        "type": "object"
+      },
+      "app__modules__disputes__schemas__EventOut": {
+        "properties": {
+          "actor_kind": {
+            "enum": [
+              "customer",
+              "shop",
+              "staff",
+              "system"
+            ],
+            "title": "Actor Kind",
+            "type": "string"
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "mine": {
+            "title": "Mine",
+            "type": "boolean"
+          },
+          "visibility": {
+            "enum": [
+              "parties",
+              "staff"
+            ],
+            "title": "Visibility",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "actor_kind",
+          "mine",
+          "body",
+          "data",
+          "visibility",
+          "created_at"
+        ],
+        "title": "EventOut",
+        "type": "object"
+      },
+      "app__modules__technicians__schemas__CategoryCount": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category",
+          "count"
+        ],
+        "title": "CategoryCount",
+        "type": "object"
+      },
+      "app__modules__technicians__schemas__QueueItemOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "credential": {
+            "$ref": "#/components/schemas/CredentialOut"
+          },
+          "technician_code": {
+            "title": "Technician Code",
+            "type": "string"
+          },
+          "technician_name": {
+            "title": "Technician Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "credential",
+          "technician_code",
+          "technician_name",
+          "created_at"
+        ],
+        "title": "QueueItemOut",
+        "type": "object"
+      },
+      "app__modules__tickets__schemas__CategoryCount": {
+        "properties": {
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category_id",
+          "name",
+          "count"
+        ],
+        "title": "CategoryCount",
+        "type": "object"
+      },
+      "app__modules__tickets__schemas__EventOut": {
+        "properties": {
+          "actor_kind": {
+            "enum": [
+              "shop",
+              "customer",
+              "system"
+            ],
+            "title": "Actor Kind",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "from_status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "quote_approved",
+                  "received",
+                  "diagnosed",
+                  "parts_ordered",
+                  "repaired",
+                  "tested",
+                  "ready",
+                  "collected",
+                  "cancelled"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Status"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "status",
+              "handover",
+              "assign"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "to_status": {
+            "enum": [
+              "quote_approved",
+              "received",
+              "diagnosed",
+              "parts_ordered",
+              "repaired",
+              "tested",
+              "ready",
+              "collected",
+              "cancelled"
+            ],
+            "title": "To Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "from_status",
+          "to_status",
+          "actor_kind",
+          "note",
+          "created_at"
+        ],
+        "title": "EventOut",
         "type": "object"
       },
       "app__modules__tickets__schemas__EvidenceIn": {
@@ -11745,6 +14185,307 @@
         ]
       }
     },
+    "/v1/admin/disputes": {
+      "get": {
+        "operationId": "staff_queue_v1_admin_disputes_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "default": "active",
+              "pattern": "^(active|open|in_mediation|proposed|resolved|withdrawn|mine)$",
+              "title": "Status",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Staff Queue",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/admin/disputes/{dispute_id}": {
+      "get": {
+        "operationId": "staff_get_v1_admin_disputes__dispute_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffDisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Staff Get",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/admin/disputes/{dispute_id}/claim": {
+      "post": {
+        "operationId": "staff_claim_v1_admin_disputes__dispute_id__claim_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffDisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Staff Claim",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/admin/disputes/{dispute_id}/decide": {
+      "post": {
+        "operationId": "staff_decide_v1_admin_disputes__dispute_id__decide_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecideIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffDisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Staff Decide",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/admin/disputes/{dispute_id}/notes": {
+      "post": {
+        "operationId": "staff_note_v1_admin_disputes__dispute_id__notes_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffNoteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffDisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Staff Note",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/admin/disputes/{dispute_id}/propose": {
+      "post": {
+        "operationId": "staff_propose_v1_admin_disputes__dispute_id__propose_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProposeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffDisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Staff Propose",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
     "/v1/admin/message-reports": {
       "get": {
         "operationId": "message_report_queue_v1_admin_message_reports_get",
@@ -11913,6 +14654,72 @@
         "tags": [
           "conversations",
           "admin"
+        ]
+      }
+    },
+    "/v1/admin/metrics/disputes": {
+      "get": {
+        "operationId": "dispute_metrics_v1_admin_metrics_disputes_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 365,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeStatsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Dispute Metrics",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/admin/metrics/gate": {
+      "get": {
+        "operationId": "gate_v1_admin_metrics_gate_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GateOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Gate",
+        "tags": [
+          "summaries"
         ]
       }
     },
@@ -12507,6 +15314,115 @@
         "summary": "Headline numbers for the admin home",
         "tags": [
           "admin"
+        ]
+      }
+    },
+    "/v1/admin/technicians/credentials": {
+      "get": {
+        "operationId": "credential_queue_v1_admin_technicians_credentials_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "default": "reported",
+              "pattern": "^(reported|verified|rejected)$",
+              "title": "Status",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Credential Queue",
+        "tags": [
+          "technicians"
+        ]
+      }
+    },
+    "/v1/admin/technicians/credentials/{credential_id}/review": {
+      "post": {
+        "operationId": "review_credential_v1_admin_technicians_credentials__credential_id__review_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "credential_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Credential Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewCredentialIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CredentialOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review Credential",
+        "tags": [
+          "technicians"
         ]
       }
     },
@@ -13806,6 +16722,94 @@
         ]
       }
     },
+    "/v1/businesses/{business_id}/attribution": {
+      "get": {
+        "operationId": "attribution_v1_businesses__business_id__attribution_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Since"
+            }
+          },
+          {
+            "in": "query",
+            "name": "until",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Until"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttributionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Attribution",
+        "tags": [
+          "summaries"
+        ]
+      }
+    },
     "/v1/businesses/{business_id}/conversations": {
       "get": {
         "operationId": "shop_threads_v1_businesses__business_id__conversations_get",
@@ -14902,6 +17906,425 @@
         "summary": "Shop Correct",
         "tags": [
           "devices"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/disputes": {
+      "get": {
+        "operationId": "shop_list_v1_businesses__business_id__disputes_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop List",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/disputes/{dispute_id}": {
+      "get": {
+        "operationId": "shop_get_v1_businesses__business_id__disputes__dispute_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Get",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/disputes/{dispute_id}/mediation": {
+      "post": {
+        "operationId": "shop_mediation_v1_businesses__business_id__disputes__dispute_id__mediation_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Mediation",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/disputes/{dispute_id}/messages": {
+      "post": {
+        "operationId": "shop_message_v1_businesses__business_id__disputes__dispute_id__messages_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatementIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Message",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/disputes/{dispute_id}/proposal": {
+      "post": {
+        "operationId": "shop_proposal_v1_businesses__business_id__disputes__dispute_id__proposal_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Proposal",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/disputes/{dispute_id}/respond": {
+      "post": {
+        "operationId": "shop_respond_v1_businesses__business_id__disputes__dispute_id__respond_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatementIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Respond",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/disputes/{dispute_id}/withdraw": {
+      "post": {
+        "operationId": "shop_withdraw_v1_businesses__business_id__disputes__dispute_id__withdraw_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Withdraw",
+        "tags": [
+          "disputes"
         ]
       }
     },
@@ -17264,6 +20687,205 @@
         ]
       }
     },
+    "/v1/businesses/{business_id}/summaries": {
+      "get": {
+        "operationId": "summaries_v1_businesses__business_id__summaries_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 8,
+              "maximum": 26,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Summaries",
+        "tags": [
+          "summaries"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/technicians": {
+      "get": {
+        "operationId": "team_v1_businesses__business_id__technicians_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TeamEndorsementOut"
+                  },
+                  "title": "Response Team V1 Businesses  Business Id  Technicians Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Team",
+        "tags": [
+          "technicians"
+        ]
+      },
+      "post": {
+        "operationId": "endorse_v1_businesses__business_id__technicians_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EndorseIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamEndorsementOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Endorse",
+        "tags": [
+          "technicians"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/technicians/{endorsement_id}": {
+      "delete": {
+        "operationId": "withdraw_v1_businesses__business_id__technicians__endorsement_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "endorsement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Endorsement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Withdraw",
+        "tags": [
+          "technicians"
+        ]
+      }
+    },
     "/v1/businesses/{business_id}/tickets": {
       "get": {
         "operationId": "shop_tickets_v1_businesses__business_id__tickets_get",
@@ -17561,6 +21183,137 @@
         "summary": "Ticket Device",
         "tags": [
           "devices"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/dispute": {
+      "post": {
+        "operationId": "shop_open_v1_businesses__business_id__tickets__ticket_id__dispute_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Open",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/disputes": {
+      "get": {
+        "operationId": "shop_ticket_disputes_v1_businesses__business_id__tickets__ticket_id__disputes_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DisputeSummaryOut"
+                  },
+                  "title": "Response Shop Ticket Disputes V1 Businesses  Business Id  Tickets  Ticket Id  Disputes Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Ticket Disputes",
+        "tags": [
+          "disputes"
         ]
       }
     },
@@ -19891,6 +23644,128 @@
         ]
       }
     },
+    "/v1/me/data-export": {
+      "post": {
+        "operationId": "request_export_v1_me_data_export_post",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Request Export",
+        "tags": [
+          "privacy"
+        ]
+      }
+    },
+    "/v1/me/data-export/{export_id}/download": {
+      "get": {
+        "operationId": "download_export_v1_me_data_export__export_id__download_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "export_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Export Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Download Export",
+        "tags": [
+          "privacy"
+        ]
+      }
+    },
+    "/v1/me/delete": {
+      "delete": {
+        "operationId": "cancel_deletion_v1_me_delete_delete",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Cancel Deletion",
+        "tags": [
+          "privacy"
+        ]
+      },
+      "post": {
+        "operationId": "request_deletion_v1_me_delete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Request Deletion",
+        "tags": [
+          "privacy"
+        ]
+      }
+    },
     "/v1/me/devices": {
       "get": {
         "operationId": "my_devices_v1_me_devices_get",
@@ -20733,6 +24608,467 @@
         ]
       }
     },
+    "/v1/me/disputes": {
+      "get": {
+        "operationId": "customer_list_v1_me_disputes_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Customer List",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/me/disputes/{dispute_id}": {
+      "get": {
+        "operationId": "customer_get_v1_me_disputes__dispute_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Customer Get",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/me/disputes/{dispute_id}/mediation": {
+      "post": {
+        "operationId": "customer_mediation_v1_me_disputes__dispute_id__mediation_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Customer Mediation",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/me/disputes/{dispute_id}/messages": {
+      "post": {
+        "operationId": "customer_message_v1_me_disputes__dispute_id__messages_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatementIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Customer Message",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/me/disputes/{dispute_id}/proposal": {
+      "post": {
+        "operationId": "customer_proposal_v1_me_disputes__dispute_id__proposal_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Customer Proposal",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/me/disputes/{dispute_id}/respond": {
+      "post": {
+        "operationId": "customer_respond_v1_me_disputes__dispute_id__respond_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatementIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Customer Respond",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/me/disputes/{dispute_id}/withdraw": {
+      "post": {
+        "operationId": "customer_withdraw_v1_me_disputes__dispute_id__withdraw_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Customer Withdraw",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
     "/v1/me/invitations": {
       "get": {
         "operationId": "my_invitations_v1_me_invitations_get",
@@ -20926,6 +25262,27 @@
         "summary": "Read One",
         "tags": [
           "notifications"
+        ]
+      }
+    },
+    "/v1/me/privacy": {
+      "get": {
+        "operationId": "rights_v1_me_privacy_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RightsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Rights",
+        "tags": [
+          "privacy"
         ]
       }
     },
@@ -21445,6 +25802,166 @@
         ]
       }
     },
+    "/v1/me/technician-profile": {
+      "get": {
+        "operationId": "my_passport_v1_me_technician_profile_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyPassportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Passport",
+        "tags": [
+          "technicians"
+        ]
+      },
+      "put": {
+        "operationId": "save_my_profile_v1_me_technician_profile_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save My Profile",
+        "tags": [
+          "technicians"
+        ]
+      }
+    },
+    "/v1/me/technician-profile/credentials": {
+      "post": {
+        "operationId": "add_credential_v1_me_technician_profile_credentials_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredentialIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CredentialOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Credential",
+        "tags": [
+          "technicians"
+        ]
+      }
+    },
+    "/v1/me/technician-profile/credentials/{credential_id}": {
+      "delete": {
+        "operationId": "remove_credential_v1_me_technician_profile_credentials__credential_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "credential_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Credential Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Remove Credential",
+        "tags": [
+          "technicians"
+        ]
+      }
+    },
     "/v1/me/tickets": {
       "get": {
         "operationId": "my_tickets_v1_me_tickets_get",
@@ -21740,6 +26257,149 @@
         "summary": "Confirm Collection",
         "tags": [
           "tickets"
+        ]
+      }
+    },
+    "/v1/me/tickets/{ticket_id}/dispute": {
+      "post": {
+        "operationId": "customer_open_v1_me_tickets__ticket_id__dispute_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Customer Open",
+        "tags": [
+          "disputes"
+        ]
+      }
+    },
+    "/v1/me/tickets/{ticket_id}/disputes": {
+      "get": {
+        "operationId": "customer_ticket_disputes_v1_me_tickets__ticket_id__disputes_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Guest-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Guest-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DisputeSummaryOut"
+                  },
+                  "title": "Response Customer Ticket Disputes V1 Me Tickets  Ticket Id  Disputes Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Customer Ticket Disputes",
+        "tags": [
+          "disputes"
         ]
       }
     },
@@ -23071,6 +27731,59 @@
         "summary": "Shared Passport",
         "tags": [
           "devices"
+        ]
+      }
+    },
+    "/v1/public/t/{code}": {
+      "get": {
+        "operationId": "public_passport_v1_public_t__code__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicTechnicianOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Public Passport",
+        "tags": [
+          "technicians"
         ]
       }
     },

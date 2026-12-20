@@ -177,6 +177,8 @@ Exit: scan a QR on a warranty card and see a redacted, verifiable history.
 
 ### Sprint 8 — Passport completion, Technician Passport, disputes, data rights (Apr 12–23) ~22 pts — **M3**
 
+> Status: built on `feat/S8-passport-completion` — see [sprint-8-report](sprint-8-report.md). S8-01 was already delivered in Sprint 7.
+
 - S8-01 — Ownership transfer (new owner accepts; previous owner's personal data never transfers) (3)
 - S8-02 — Technician profile + Technician Passport page (3)
 - S8-03 — Disputes workflow + admin mediation UI (4)

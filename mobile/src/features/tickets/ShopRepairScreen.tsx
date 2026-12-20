@@ -10,6 +10,7 @@ import { useI18n } from '@/lib/i18n';
 import { Banner, Button, Card, Chip, ErrorBanner, Heading, Loading, Muted, RetryBlock, TextField, useTheme } from '@/ui';
 import { AssignTechnician } from '@/features/devices/AssignTechnician';
 import { ShopTicketDevice } from '@/features/devices/RepairDevice';
+import { ShopOpenDispute } from '@/features/disputes/DisputeScreens';
 import { CANCEL_REASONS, STAGES, canCancel, primaryStep } from './model';
 import { ProgressBar } from './ProgressBar';
 
@@ -136,6 +137,7 @@ export function ShopRepairScreen({ businessId, ticketId }: { businessId: string;
       ))}
       {!final ? <AssignTechnician businessId={businessId} ticketId={ticketId} etag={etag} current={x.technician_user_id ?? null} /> : null}
       <ShopTicketDevice businessId={businessId} ticketId={ticketId} />
+      {x.status === 'ready' || x.status === 'collected' ? <ShopOpenDispute businessId={businessId} ticketId={ticketId} /> : null}
     </ScrollView>
   );
 }

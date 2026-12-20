@@ -29,6 +29,12 @@ export default function AppLayout() {
       <Stack.Screen name="messages/[id]" options={{ title: t('chat.title') }} />
       <Stack.Screen name="biz/[id]/messages/index" options={{ title: t('chat.title') }} />
       <Stack.Screen name="biz/[id]/messages/[cid]" options={{ title: t('chat.title') }} />
+      <Stack.Screen name="dispute" options={{ title: t('disputes.title') }} />
+      <Stack.Screen name="technician" options={{ title: t('technician.title') }} />
+      <Stack.Screen name="privacy" options={{ title: t('privacy.title') }} />
+      <Stack.Screen name="biz/[id]/disputes" options={{ title: t('disputes.shop.title') }} />
+      <Stack.Screen name="biz/[id]/dispute" options={{ title: t('disputes.shop.title') }} />
+      <Stack.Screen name="biz/[id]/summary" options={{ title: t('summary.title') }} />
       <Stack.Screen name="qr" options={{ title: t('mobile.qr.title') }} />
       <Stack.Screen name="biz/[id]/index" options={{ title: t('mobile.catalogue.title') }} />
       <Stack.Screen name="biz/[id]/item" options={{ title: t('mobile.item.screen') }} />

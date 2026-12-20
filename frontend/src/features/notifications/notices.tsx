@@ -21,7 +21,16 @@ const messageHref = (kind: string, p: Notice['params']): string | null => {
   return p['business_id'] ? `/shop/${String(p['business_id'])}/messages/${id}` : `/me/messages/${id}`;
 };
 
+const sprint8Href = (kind: string, p: Notice['params']): string | null => {
+  if (kind === 'dispute.opened_for_shop' || kind === 'dispute.update_for_shop') return `/shop/${String(p['business_id'])}/disputes/${String(p['dispute_id'])}`;
+  if (kind === 'dispute.opened_for_customer' || kind === 'dispute.update_for_customer') return `/me/disputes/${String(p['dispute_id'])}`;
+  if (kind === 'shop.weekly_summary') return `/shop/${String(p['business_id'])}/summary`;
+  if (kind === 'privacy.export_ready') return '/account/privacy';
+  return null;
+};
+
 export const noticeHref = (n: Pick<Notice, 'kind' | 'params'>): string =>
+  sprint8Href(n.kind, n.params) ??
   messageHref(n.kind, n.params) ??
   quoteNoticeHref(n.kind, n.params) ??
   (n.kind === 'review.created'
@@ -85,7 +94,7 @@ export function NoticeList() {
             <Link href={noticeHref(n)} onClick={() => { if (!n.read) readOne.mutate(n.id); }} className={`block rounded-lg border p-3 ${n.read ? 'border-gray-200' : 'border-teal-600 bg-teal-50 font-semibold'}`}>
               {n.read ? null : <span className="sr-only">{t('notices.unread')}: </span>}
               {t(`notices.kinds.${n.kind.replace('.', '_')}${n.kind === 'message.new' ? (n.params['business_id'] ? '_shop' : '_customer') : ''}`, {
-                item: String(n.params['item'] ?? ''), district: String(n.params['district'] ?? ''),
+                code: String(n.params['code'] ?? ''), customers: String(n.params['customers'] ?? ''), item: String(n.params['item'] ?? ''), district: String(n.params['district'] ?? ''),
                 count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''), amount: String(n.params['amount'] ?? ''),
               })}
             </Link>

@@ -16,6 +16,7 @@ import { pickVariant } from '@/lib/format';
 import { apiLang } from '@/lib/public-client';
 import { AssignTechnician } from './assign';
 import { ShopTicketDevice } from '@/features/devices/shop-device';
+import { ShopOpenDispute } from '@/features/disputes/shop-disputes';
 import { CANCEL_REASONS, dateLabel, isFinal, primaryStep, progress, STAGES, stageFor, type CancelReason, type Stage, type Ticket } from './lib';
 
 type Filter = 'active' | 'ready' | 'done' | 'all';
@@ -205,6 +206,7 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
 
       {!final ? <AssignTechnician businessId={businessId} ticketId={ticketId} etag={ticket.data?.tag ?? ''} current={x.technician_user_id ?? null} /> : null}
       <ShopTicketDevice businessId={businessId} ticketId={ticketId} />
+      {x.status === 'ready' || x.status === 'collected' ? <ShopOpenDispute businessId={businessId} ticketId={ticketId} /> : null}
 
       <section aria-labelledby="ev-h" className="space-y-3">
         <h3 id="ev-h" className="text-lg font-semibold">{tt('evidence.title')}</h3>

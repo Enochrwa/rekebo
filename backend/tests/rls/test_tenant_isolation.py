@@ -188,6 +188,22 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 "(gen_random_uuid(), :b, 'u:' || CAST(:code AS text), 'shop')",
                 "INSERT INTO conversation_saved_replies (id, business_id, body) VALUES "
                 "(gen_random_uuid(), :b, 'isolation seed reply')",
+                # Sprint 8: a dispute with its case file, a weekly summary and an endorsement
+                "INSERT INTO disputes (id, public_code, ticket_id, business_id, customer_ref, opened_by, "
+                "reason, wanted, description, status, response_due_at, due_at, bundle, bundle_sha256) "
+                "VALUES (gen_random_uuid(), CAST(:code AS varchar), "
+                "(SELECT id FROM tickets WHERE public_code = :code), :b, 'u:' || CAST(:code AS text), "
+                "'customer', 'other', 'redo', 'isolation seed dispute', 'open', now(), now(), "
+                "'{}'::jsonb, decode(repeat('00', 32), 'hex'))",
+                "INSERT INTO dispute_events (id, dispute_id, business_id, customer_ref, kind, actor_kind) "
+                "VALUES (gen_random_uuid(), (SELECT id FROM disputes WHERE public_code = :code), :b, "
+                "'u:' || CAST(:code AS text), 'opened', 'customer')",
+                "INSERT INTO shop_weekly_summaries (id, business_id, week_start, metrics) VALUES "
+                "(gen_random_uuid(), :b, date '2027-01-04', '{}'::jsonb)",
+                "INSERT INTO technician_profiles (id, user_id, public_code, display_name) VALUES "
+                "(gen_random_uuid(), :u, CAST(:code AS varchar), 'Seed Technician')",
+                "INSERT INTO technician_endorsements (id, profile_id, business_id) VALUES "
+                "(gen_random_uuid(), (SELECT id FROM technician_profiles WHERE public_code = :code), :b)",
             ):
                 await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:

@@ -429,7 +429,8 @@
     "privacy": {
       "title": "Confidentialité et consentements",
       "intro": "Vous contrôlez la façon dont nous vous contactons et utilisons vos données."
-    }
+    },
+    "more": "Plus"
   },
   "nav": {
     "signIn": "Se connecter",
@@ -724,7 +725,9 @@
       "home": "Accueil",
       "insights": "Statistiques",
       "messages": "Messages",
-      "devices": "Appareils"
+      "devices": "Appareils",
+      "disputes": "Dossiers",
+      "summary": "Bilan"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -852,7 +855,9 @@
       "roles": "Rôles",
       "kits": "Kits QR",
       "reports": "Signalements",
-      "passport": "Intégrité des passeports"
+      "passport": "Intégrité des passeports",
+      "disputes": "Litiges",
+      "technicians": "Techniciens"
     },
     "stats": {
       "shops": "Boutiques",
@@ -1289,6 +1294,42 @@
       "too_many_shares": "Arrêtez un ancien partage avant d'en créer un autre.",
       "transfer_not_found": "Ce code n'est pas valide ou a expiré.",
       "transfer_own": "Cet appareil est déjà à vous."
+    },
+    "dispute": {
+      "not_found": "Nous n'avons pas trouvé ce dossier.",
+      "already_open": "Il y a déjà un dossier ouvert pour cette réparation.",
+      "not_eligible": "Un dossier ne peut pas être ouvert pour cette réparation pour le moment.",
+      "window_closed": "Le délai pour ouvrir un dossier sur cette réparation est passé.",
+      "reason_invalid": "Choisissez un motif adapté.",
+      "closed": "Ce dossier est clos.",
+      "opener_cannot_respond": "Vous avez ouvert ce dossier : c'est à l'autre partie de répondre.",
+      "already_responded": "Ce dossier a déjà une réponse.",
+      "only_opener_withdraws": "Seule la partie qui a ouvert le dossier peut le retirer.",
+      "no_proposal": "Il n'y a pas de proposition à laquelle répondre.",
+      "message_limit": "Vous avez envoyé beaucoup de messages sur ce dossier. Attendez le médiateur.",
+      "already_claimed": "Un autre médiateur a ce dossier.",
+      "not_your_case": "Prenez d'abord le dossier.",
+      "not_in_mediation": "Le dossier n'est pas encore chez un médiateur.",
+      "not_a_party": "Vous ne faites pas partie de ce dossier."
+    },
+    "technician": {
+      "not_found": "Nous n'avons pas trouvé ce technicien.",
+      "no_profile": "Créez d'abord votre profil.",
+      "credential_not_found": "Cette entrée n'existe plus.",
+      "credential_reviewed": "Cette entrée a déjà été examinée.",
+      "too_many_credentials": "Vous avez atteint la limite d'entrées.",
+      "not_on_team": "Cette personne ne fait pas partie de votre équipe.",
+      "endorsement_not_found": "Cette recommandation n'existe plus.",
+      "try_again": "Veuillez réessayer."
+    },
+    "privacy": {
+      "export_not_found": "Nous n'avons pas trouvé ce fichier.",
+      "export_not_ready": "Votre fichier n'est pas prêt, ou il a expiré.",
+      "no_pending_deletion": "Il n'y a pas de suppression à annuler.",
+      "deletion_blocked": "Réglez d'abord les points ouverts."
+    },
+    "summary": {
+      "bad_range": "Choisissez une période d'un an au maximum."
     }
   },
   "requests": {
@@ -1431,7 +1472,13 @@
       "ticket_collected": "Un client a récupéré son téléphone",
       "review_created": "Vous avez un nouvel avis",
       "message_new_shop": "Nouveau message au sujet de {item}",
-      "message_new_customer": "Nouveau message de {shop}"
+      "message_new_customer": "Nouveau message de {shop}",
+      "dispute_opened_for_shop": "Un client a ouvert un dossier (n°{code})",
+      "dispute_update_for_shop": "Du nouveau sur le dossier n°{code}",
+      "dispute_opened_for_customer": "{shop} a ouvert un dossier sur votre réparation (n°{code})",
+      "dispute_update_for_customer": "Du nouveau sur votre dossier avec {shop} (n°{code})",
+      "shop_weekly_summary": "Votre semaine : {customers} clients, {amount} RWF",
+      "privacy_export_ready": "Votre fichier de données est prêt"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -1446,7 +1493,8 @@
       "request_updates": "Nouvelles de mes demandes",
       "quote_updates": "Devis et approbations",
       "repair_updates": "Suivi des réparations",
-      "messages": "Messages"
+      "messages": "Messages",
+      "shop_summary": "Bilan hebdomadaire de ma boutique"
     },
     "save": "Enregistrer",
     "saved": "Enregistré",
@@ -2104,6 +2152,276 @@
       "problem": "Problème : {problem}",
       "described": "Appareils décrits",
       "withId": "Avec identifiant"
+    }
+  },
+  "disputes": {
+    "title": "Dossiers sur cette réparation",
+    "report": "Signaler un problème avec cette réparation",
+    "intro": "Un médiateur lit les deux versions et les preuves conservées avec la réparation. Rekebo ne détient pas d'argent : l'issue est une décision enregistrée.",
+    "loading": "Chargement…",
+    "back": "Retour",
+    "none": "Aucun dossier.",
+    "more": "Voir plus",
+    "openCase": "Ouvrir le dossier",
+    "timeline": "Historique du dossier",
+    "case": "Dossier n°{code}",
+    "needsAnswer": "En attente de votre réponse",
+    "overdue": "Délai de 7 jours dépassé",
+    "due": "Décision attendue d'ici le {date}",
+    "send": "Envoyer",
+    "mediation": "Demander l'intervention d'un médiateur",
+    "withdraw": "Retirer ce dossier",
+    "form": {
+      "start": "Ouvrir un dossier",
+      "reason": "Qu'est-ce qui a mal tourné ?",
+      "wanted": "Que souhaitez-vous ?",
+      "description": "Dites-nous ce qui s'est passé",
+      "hint": "Au moins 10 caractères. Ne partagez ni numéro d'identité ni mot de passe.",
+      "submit": "Ouvrir le dossier"
+    },
+    "reasons": {
+      "not_repaired": "Ce n'est pas réparé",
+      "new_fault": "Une nouvelle panne est apparue",
+      "wrong_part": "Pièce incorrecte ou de mauvaise qualité",
+      "price_differs": "Prix différent du devis",
+      "warranty_refused": "Garantie refusée",
+      "late": "Bien plus tard que promis",
+      "data_lost": "Données ou objets perdus",
+      "not_collected": "Le client n'est pas venu récupérer",
+      "refused_agreed_price": "Le client refuse le prix convenu",
+      "false_claim": "La réclamation est fausse",
+      "abuse": "Insultes ou menaces",
+      "other": "Autre chose"
+    },
+    "wants": {
+      "redo": "Refaire la réparation",
+      "refund": "Remboursement total",
+      "partial_refund": "Remboursement partiel",
+      "apology": "Des excuses",
+      "collect": "Récupérer l'appareil",
+      "other": "Autre chose"
+    },
+    "status": {
+      "open": "En attente de l'autre partie",
+      "in_mediation": "Chez un médiateur",
+      "proposed": "Accord proposé",
+      "resolved": "Résolu",
+      "withdrawn": "Retiré"
+    },
+    "outcome": {
+      "agreed": "Accord des deux parties",
+      "customer_favoured": "Décidé en faveur du client",
+      "shop_favoured": "Décidé en faveur de la boutique",
+      "shared": "Issue partagée",
+      "no_response": "Clos sans réponse",
+      "withdrawn": "Retiré"
+    },
+    "openedBy": {
+      "customer": "Ouvert par le client",
+      "shop": "Ouvert par la boutique"
+    },
+    "actor": {
+      "customer": "Client",
+      "shop": "Boutique",
+      "staff": "Médiateur",
+      "system": "Rekebo"
+    },
+    "events": {
+      "opened": "a ouvert le dossier",
+      "response": "a répondu",
+      "message": "a écrit",
+      "escalated": "envoyé en médiation",
+      "assigned": "médiateur désigné",
+      "proposal": "a proposé un accord",
+      "accepted": "a accepté",
+      "declined": "a refusé",
+      "resolved": "décision enregistrée",
+      "withdrawn": "a retiré le dossier",
+      "note": "note privée"
+    },
+    "respond": {
+      "label": "Votre réponse"
+    },
+    "message": {
+      "label": "Ajouter un message"
+    },
+    "proposal": {
+      "title": "Accord proposé",
+      "accept": "Accepter",
+      "decline": "Refuser",
+      "waiting": "En attente de la réponse de l'autre partie."
+    },
+    "evidence": {
+      "title": "Preuves conservées avec ce dossier",
+      "repair": "Réparation",
+      "total": "Prix approuvé",
+      "warranty": "Garantie",
+      "days": "{n} jours",
+      "collected": "Récupéré",
+      "photos": "{count} photo(s) à l'étape : {stage}",
+      "device": "Passeport de l'appareil n°{code}",
+      "fingerprint": "Empreinte",
+      "frozen": "Figé à l'ouverture du dossier. Aucune des parties ne peut le modifier."
+    },
+    "shop": {
+      "title": "Dossiers",
+      "hint": "Répondez sous 3 jours. Ensuite, un médiateur prend le relais.",
+      "open": "Ouvrir un dossier sur cette réparation"
+    },
+    "staff": {
+      "queue": "File de médiation",
+      "private": "équipe seulement",
+      "unassigned": "non attribué",
+      "claim": "Prendre ce dossier",
+      "note": "Note",
+      "toParties": "Envoyer aux deux parties",
+      "addNote": "Ajouter la note",
+      "outcome": "Issue",
+      "explain": "Expliquez l'issue aux deux parties",
+      "propose": "Proposer cet accord",
+      "decide": "Enregistrer comme décision",
+      "customerHint": "Le client est un {kind}.",
+      "kind": {
+        "account": "compte connecté",
+        "guest": "invité (téléphone vérifié)"
+      },
+      "filters": {
+        "active": "Actifs",
+        "mine": "Les miens",
+        "open": "En attente",
+        "in_mediation": "Médiation",
+        "proposed": "Proposés",
+        "resolved": "Résolus"
+      },
+      "metrics": {
+        "title": "30 derniers jours",
+        "opened": "Ouverts",
+        "open": "Ouverts en ce moment",
+        "overdue": "En retard",
+        "rate": "Taux de litiges",
+        "median": "Délai médian de clôture",
+        "inTarget": "Clos en 7 jours"
+      }
+    }
+  },
+  "technician": {
+    "link": "Mon Passeport technicien",
+    "title": "Mon Passeport technicien",
+    "intro": "Un dossier qui vous appartient, pas à une boutique. Vos interventions sont comptées à partir de vraies réparations ; vous ne pouvez pas les saisir.",
+    "profile": "À mon sujet",
+    "name": "Nom affiché",
+    "headline": "Une ligne sur votre travail",
+    "bio": "À propos de vous",
+    "since": "Année de début",
+    "skills": "Ce que vous réparez",
+    "languages": "Langues",
+    "public": {
+      "title": "Passeport technicien",
+      "notFound": "Nous n'avons pas trouvé cette page.",
+      "since": "depuis {year}",
+      "skills": "Réparations",
+      "jobs": "Réparations effectuées",
+      "measured": "compté",
+      "noJobs": "Aucune réparation enregistrée pour l'instant.",
+      "jobsLine": "{total} réparations, dont {confirmed} confirmées par le client, dans {shops} boutique(s)",
+      "sinceMonth": "depuis {month}",
+      "onTime": "{percent} % prêtes à temps",
+      "credentials": "Formations et certificats",
+      "reported": "déclaré",
+      "inspected": "vérifié",
+      "endorsed": "Recommandé par",
+      "privacy": "Cette page n'affiche jamais de clients, de numéros de téléphone ni de prix."
+    },
+    "showShops": "Afficher les boutiques où j'ai travaillé",
+    "save": "Enregistrer",
+    "credentials": {
+      "title": "Formations et certificats",
+      "hint": "Affichés comme « déclarés » tant que notre équipe n'a pas vu la preuve.",
+      "add": "Ajouter",
+      "remove": "Retirer",
+      "kind": "Type",
+      "name": "Intitulé",
+      "issuer": "Délivré par",
+      "kinds": {
+        "certificate": "Certificat",
+        "training": "Formation",
+        "apprenticeship": "Apprentissage",
+        "award": "Distinction"
+      },
+      "status": {
+        "reported": "Déclaré par vous",
+        "verified": "Vérifié par Rekebo",
+        "rejected": "N'a pas pu être vérifié"
+      }
+    },
+    "share": {
+      "title": "Partager ma page",
+      "text": "Mon historique de réparations sur Rekebo : {url}",
+      "whatsapp": "Partager sur WhatsApp",
+      "hidden": "Votre page est masquée. Activez « Toute personne avec mon lien » pour la partager."
+    },
+    "staff": {
+      "title": "Titres à vérifier",
+      "hint": "Regardez la preuve que la personne vous montre, puis validez ou refusez. Les titres validés s'affichent comme « vérifié ».",
+      "empty": "Rien en attente.",
+      "note": "Note (facultative)",
+      "verify": "Valider",
+      "reject": "Refuser"
+    }
+  },
+  "summary": {
+    "title": "Ma boutique cette semaine",
+    "hint": "Des chiffres sur ce qui s'est passé. Les clients sont des nombres ici, jamais des noms.",
+    "week": "{from} – {to}",
+    "soFar": "jusqu'ici",
+    "customers": "Clients ayant approuvé",
+    "value": "Travaux approuvés",
+    "requests": "Demandes reçues",
+    "quotes": "Devis envoyés",
+    "approved": "Travaux approuvés (nombre)",
+    "collected": "Travaux récupérés",
+    "speed": "Délai typique du premier devis",
+    "minutes": "{n} min",
+    "rating": "Nouveaux avis",
+    "openCases": "{n} dossier(s) ouvert(s)",
+    "history": "Semaines précédentes",
+    "noHistory": "Les semaines terminées apparaissent ici chaque lundi.",
+    "attribution": {
+      "title": "D'où viennent vos travaux",
+      "hint": "Un travail compte pour Rekebo quand le client vous a d'abord trouvé via Rekebo et n'était pas déjà votre client.",
+      "platform": "via Rekebo",
+      "shopOwned": "vos propres clients",
+      "platformTag": "Rekebo",
+      "shopOwnedTag": "À vous"
+    }
+  },
+  "privacy": {
+    "link": "Mes données et ma vie privée",
+    "title": "Mes données et ma vie privée",
+    "intro": "Vous pouvez télécharger tout ce que nous détenons sur vous, ou demander l'effacement de votre compte.",
+    "export": {
+      "title": "Télécharger mes données",
+      "hint": "Un seul fichier avec votre compte, vos demandes, réparations, messages, appareils et réglages. Les secrets et les numéros d'appareil sont exclus.",
+      "ask": "Préparer mon fichier",
+      "preparing": "Préparation de votre fichier…",
+      "ready": "Votre fichier est prêt jusqu'au {date}.",
+      "download": "Télécharger"
+    },
+    "delete": {
+      "title": "Supprimer mon compte",
+      "hint": "Nous supprimons votre nom, votre téléphone, le texte de vos messages, vos photos, vos sessions et réglages, et nous clôturons vos appareils. Les dossiers de réparation et devis signés dont l'autre partie a besoin restent, sans votre identité. Vous avez 14 jours pour changer d'avis.",
+      "start": "Supprimer mon compte",
+      "typeWord": "Tapez DELETE pour confirmer",
+      "confirm": "Supprimer mon compte dans 14 jours",
+      "pending": "Votre compte sera effacé le {date}. Connectez-vous et annulez avant cette date pour le conserver.",
+      "undo": "Garder mon compte",
+      "blocked": "Réglez d'abord ceci :",
+      "blockers": {
+        "open_repair": "Une de vos réparations est encore en cours.",
+        "assigned_repair": "Une réparation vous est attribuée.",
+        "open_dispute": "Vous avez un dossier ouvert.",
+        "sole_shop_owner": "Vous êtes le seul propriétaire d'une boutique. Ajoutez un autre propriétaire ou fermez la boutique."
+      }
     }
   }
 }

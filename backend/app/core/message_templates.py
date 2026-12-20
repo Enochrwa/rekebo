@@ -208,6 +208,64 @@ TEMPLATES: dict[str, MessageTemplate] = {
             },
             topic="messages",
         ),
+        MessageTemplate(
+            "dispute.opened_for_shop",
+            "rekebo_dispute_shop",
+            ("code", "link"),
+            {
+                "en": "A customer opened a case about a repair (#{code}). Please answer within 3 "
+                "days: {link}",
+                "fr": "Un client a ouvert un dossier sur une réparation (#{code}). Merci de "
+                "répondre sous 3 jours : {link}",
+            },
+            topic="repair_updates",
+        ),
+        MessageTemplate(
+            "dispute.update_for_shop",
+            "rekebo_dispute_shop_update",
+            ("code", "link"),
+            {
+                "en": "There is news on your case (#{code}). Open it: {link}",
+                "fr": "Il y a du nouveau sur votre dossier (#{code}). Ouvrez-le : {link}",
+            },
+            topic="repair_updates",
+        ),
+        MessageTemplate(
+            "dispute.opened_for_customer",
+            "rekebo_dispute_customer",
+            ("shop", "code", "link", "stop_link"),
+            {
+                "en": "{shop} opened a case about your repair (#{code}). You can answer here: "
+                "{link} Stop: {stop_link}",
+                "fr": "{shop} a ouvert un dossier sur votre réparation (#{code}). Vous pouvez "
+                "répondre ici : {link} Stop : {stop_link}",
+            },
+            topic="repair_updates",
+        ),
+        MessageTemplate(
+            "dispute.update_for_customer",
+            "rekebo_dispute_customer_update",
+            ("shop", "code", "link", "stop_link"),
+            {
+                "en": "There is news on your case with {shop} (#{code}). Open it: {link} "
+                "Stop: {stop_link}",
+                "fr": "Il y a du nouveau sur votre dossier avec {shop} (#{code}). Ouvrez-le : "
+                "{link} Stop : {stop_link}",
+            },
+            topic="repair_updates",
+        ),
+        MessageTemplate(
+            "shop.weekly_summary",
+            "rekebo_weekly_summary",
+            ("customers", "amount", "link"),
+            {
+                "en": "Your week on Rekebo: {customers} customers approved repairs worth {amount}. "
+                "Details: {link}",
+                "fr": "Votre semaine sur Rekebo : {customers} clients ont approuvé des réparations "
+                "pour {amount}. Détails : {link}",
+            },
+            topic="shop_summary",
+        ),
     )
 }
 

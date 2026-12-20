@@ -45,7 +45,16 @@ const messagePath = (kind: string, params: Record<string, unknown>): string | nu
   return params['business_id'] ? `/biz/${String(params['business_id'])}/messages/${id}` : `/messages/${id}`;
 };
 
+const sprint8Path = (kind: string, p: Record<string, unknown>): string | null => {
+  if (kind === 'dispute.opened_for_shop' || kind === 'dispute.update_for_shop') return `/biz/${String(p['business_id'])}/dispute?did=${String(p['dispute_id'])}`;
+  if (kind === 'dispute.opened_for_customer' || kind === 'dispute.update_for_customer') return `/dispute?id=${String(p['dispute_id'])}`;
+  if (kind === 'shop.weekly_summary') return `/biz/${String(p['business_id'])}/summary`;
+  if (kind === 'privacy.export_ready') return '/privacy';
+  return null;
+};
+
 export const noticePath = (kind: string, params: Record<string, unknown>): string =>
+  sprint8Path(kind, params) ??
   messagePath(kind, params) ??
   ticketNoticePath(kind, params) ??
   (kind.startsWith('quote.') && kind !== 'quote.received' && kind !== 'quote.approved_for_customer' && params['business_id']
