@@ -1,0 +1,36 @@
+"""The in-app route a push opens. Built only from ids the server already knows; the app checks
+it against its own allowlist again (a notification is input)."""
+
+import re
+from collections.abc import Mapping
+
+_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+NOTICES = "/notices"
+
+
+def _id(ids: Mapping[str, object], key: str) -> str | None:
+    value = ids.get(key)
+    return value if isinstance(value, str) and _ID.match(value) else None
+
+
+def path_for(kind: str, ids: Mapping[str, object]) -> str:
+    business, request = _id(ids, "business_id"), _id(ids, "request_id")
+    conversation, dispute = _id(ids, "conversation_id"), _id(ids, "dispute_id")
+    shop_side = kind.endswith("_for_shop") or kind == "request.new"
+    if kind == "privacy.export_ready":
+        return "/privacy"
+    if kind.startswith("message."):
+        if business and conversation:
+            return f"/biz/{business}/messages/{conversation}"
+        return f"/messages/{conversation}" if conversation else "/messages"
+    if kind.startswith("dispute."):
+        if shop_side and business and dispute:
+            return f"/biz/{business}/dispute?id={dispute}"
+        return f"/dispute?id={dispute}" if dispute and not shop_side else NOTICES
+    if kind.startswith("ticket."):
+        return f"/biz/{business}/repairs" if shop_side and business else "/repairs"
+    if kind.startswith(("request.", "quote.")):
+        if shop_side and business and request:
+            return f"/biz/{business}/requests/{request}"
+        return f"/requests/{request}" if request else "/requests"
+    return NOTICES

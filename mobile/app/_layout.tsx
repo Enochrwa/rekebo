@@ -3,7 +3,10 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { AuthProvider, useAuthState } from '@/auth/auth-provider';
+import { ClientConfigGate } from '@/lib/client-config';
+import { ConnectivityBanner } from '@/lib/connectivity';
 import { I18nProvider, useI18n } from '@/lib/i18n';
+import { OutboxProvider } from '@/lib/outbox-provider';
 import type { Locale } from '@rekebo/i18n';
 
 function Gate() {
@@ -31,10 +34,15 @@ export default function RootLayout() {
   return (
     <I18nProvider>
       <QueryClientProvider client={queryClient}>
-        <AuthProvider>
-          <StatusBar style="auto" />
-          <Gate />
-        </AuthProvider>
+        <ClientConfigGate>
+          <AuthProvider>
+            <OutboxProvider>
+              <StatusBar style="auto" />
+              <ConnectivityBanner />
+              <Gate />
+            </OutboxProvider>
+          </AuthProvider>
+        </ClientConfigGate>
       </QueryClientProvider>
     </I18nProvider>
   );

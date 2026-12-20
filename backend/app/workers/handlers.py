@@ -13,9 +13,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.channels import ChannelRegistry
 from app.core.clock import utcnow
 from app.core.config import Settings
+from app.core.push import PushGateway
 from app.core.security import Hasher
 from app.db.outbox import enqueue
 from app.db.rls import set_rls_context, system_context
+from app.integrations.push import build_push_gateway
 from app.integrations.registry import build_channel_registry
 from app.integrations.storage import build_storage
 from app.modules.businesses import service as businesses
@@ -28,6 +30,8 @@ from app.modules.identity import service as identity
 from app.modules.media import service as media
 from app.modules.notifications import service as notifications
 from app.modules.privacy import service as privacy
+from app.modules.push import service as push
+from app.modules.push.service import copy as push_copy
 from app.modules.quotes import service as quotes
 from app.modules.quotes.service.messages import amount_text
 from app.modules.requests import service as requests
@@ -36,7 +40,7 @@ from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
 from app.modules.tickets.service import pure as ticket_rules
 from app.workers import chat_alerts, passport_bridge
-from app.workers.dispatcher import HandlerRegistry
+from app.workers.dispatcher import HandlerRegistry, RetryLater
 
 REVIEW_INVITE = "ticket.review_invite"
 
@@ -47,9 +51,14 @@ class WorkerDeps:
     quotes: quotes.QuotesContext
     notifications: notifications.NotificationContext
     devices: devices.DevicesContext
+    push: PushGateway
 
 
-def build_deps(settings: Settings, channels: ChannelRegistry | None = None) -> WorkerDeps:
+def build_deps(
+    settings: Settings,
+    channels: ChannelRegistry | None = None,
+    push_gateway: PushGateway | None = None,
+) -> WorkerDeps:
     hasher = Hasher.from_settings(settings)
     media_ctx = media.MediaContext(
         settings=settings,
@@ -64,6 +73,7 @@ def build_deps(settings: Settings, channels: ChannelRegistry | None = None) -> W
             settings, hasher, channels or build_channel_registry(settings)
         ),
         devices=devices.build_context(settings, media_ctx),
+        push=push_gateway or build_push_gateway(settings),
     )
 
 
@@ -603,6 +613,36 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
                 )
 
     registry = HandlerRegistry()
+
+    async def push_send(session: AsyncSession, payload: dict[str, object]) -> None:
+        """Nudge one person's phones about one in-app notification (S9-04)."""
+        user_id = UUID(str(payload["user_id"]))
+        kind = str(payload["kind"])
+        ids = payload.get("ids")
+        now = utcnow()
+        async with system_context(session):
+            rules = await notifications.push_rules(session, user_id=user_id)
+            topic = push_copy.topic_of(kind)
+            if topic is not None and topic in rules.topics_off:
+                return
+            quiet_end = None if payload.get("held") else notifications.is_quiet_now(rules, now)
+            if quiet_end is not None:
+                await enqueue(
+                    session, push.SEND_TOPIC, {**payload, "held": True}, available_at=quiet_end
+                )
+                return
+            outcome = await push.deliver(
+                session,
+                deps.push,
+                user_id=user_id,
+                kind=kind,
+                ids=ids if isinstance(ids, dict) else {},
+                now=now,
+            )
+        if outcome.failed and not outcome.sent:
+            raise RetryLater("push_unavailable")
+
+    registry.register(push.SEND_TOPIC, push_send)
     registry.register(requests.CREATED, request_created)
     registry.register(requests.RECIPIENT_ADDED, recipient_added)
     registry.register(requests.MATCHED, request_matched)

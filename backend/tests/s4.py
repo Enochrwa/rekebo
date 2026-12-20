@@ -7,6 +7,7 @@ from app.core import clock
 from app.core.channels import ChannelRegistry
 from app.db.session import get_sessionmaker
 from app.integrations.console import MemoryChannel
+from app.integrations.push import MemoryPushGateway
 from app.workers import dispatcher
 from app.workers.handlers import build_deps, build_registry
 
@@ -27,7 +28,8 @@ class Worker:
         self.channels = channels or {"console": MemoryChannel()}
         for channel in self.channels.values():
             registry.register(channel)
-        self.deps = build_deps(env.settings, registry)
+        self.push = MemoryPushGateway()
+        self.deps = build_deps(env.settings, registry, self.push)
         self.handlers = build_registry(self.deps)
 
     async def drain(self) -> int:

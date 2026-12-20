@@ -1,0 +1,43 @@
+name: mobile-build
+# Installable Android builds through EAS (S9-05). Manual, or on a `mobile-v*` tag. It never runs on
+# pull requests, so a missing EXPO_TOKEN cannot block a merge.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: EAS build profile
+        type: choice
+        options: [development, preview, production]
+        default: preview
+  push:
+    tags: ['mobile-v*']
+concurrency: { group: mobile-build, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - name: EXPO_TOKEN is configured
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then echo "::error::Add the EXPO_TOKEN repository secret (see mobile/README.md)"; exit 1; fi
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - uses: expo/expo-github-action@v8
+        with: { eas-version: latest, token: '${{ secrets.EXPO_TOKEN }}' }
+      - name: Build on EAS (no wait; the result appears in the Expo dashboard)
+        working-directory: mobile
+        run: eas build --platform android --profile "${{ inputs.profile || 'production' }}" --non-interactive --no-wait
+
+  maestro:
+    # Optional smoke run on an emulator against a debug build. Manual only.
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Install the APK from the EAS build page on an emulator, then run 'maestro test mobile/.maestro' (see mobile/README.md)."

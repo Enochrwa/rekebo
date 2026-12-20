@@ -12,7 +12,9 @@
   },
   "home": {
     "title": "What needs fixing?",
-    "subtitle": "Three honest quotes, near you, today."
+    "subtitle": "Three honest quotes, near you, today.",
+    "getApp": "Get the Rekebo app",
+    "getAppHint": "Faster on slow networks, and your requests wait for the network."
   },
   "truth": {
     "measured": "Measured",
@@ -430,7 +432,16 @@
       "title": "Privacy & consent",
       "intro": "You control how we contact you and use your data."
     },
-    "more": "More"
+    "more": "More",
+    "push": {
+      "title": "Phones that get notifications",
+      "intro": "These phones get Rekebo app notifications. Remove any phone you no longer use.",
+      "empty": "No phone has app notifications turned on.",
+      "android": "Android phone",
+      "ios": "iPhone",
+      "lastSeen": "Last seen {when}",
+      "remove": "Stop notifications"
+    }
   },
   "nav": {
     "signIn": "Sign in",
@@ -593,6 +604,16 @@
       "locked": "Your link can no longer be changed here. Contact support if it is a mistake.",
       "changed": "Link changed. The old link still works.",
       "slugTaken": "That link is taken."
+    },
+    "endorse": {
+      "title": "Vouch for your technicians",
+      "intro": "Ask a technician on your team for the code on their Technician Passport, then endorse them. Anyone who opens their passport can see which shops vouch for them.",
+      "code": "Technician Passport code",
+      "add": "Endorse",
+      "empty": "You have not endorsed anyone yet.",
+      "withdraw": "Withdraw",
+      "view": "View passport",
+      "done": "Endorsed."
     }
   },
   "duka": {
@@ -857,7 +878,8 @@
       "reports": "Reports",
       "passport": "Passport integrity",
       "disputes": "Disputes",
-      "technicians": "Technicians"
+      "technicians": "Technicians",
+      "gate": "Gate"
     },
     "stats": {
       "shops": "Shops",
@@ -1006,6 +1028,41 @@
       "reportedMark": "Reported",
       "hiddenTitle": "Reviews that were hidden",
       "restore": "Restore the review"
+    },
+    "gate": {
+      "title": "Launch gate",
+      "intro": "Where the pilot stands against the gate for the next stage.",
+      "measured": "Measured from platform records. Nothing on this page is estimated.",
+      "target": "Target: {target}",
+      "targetUnder": "Target: under {target}",
+      "met": "Target met",
+      "notMet": "Not yet",
+      "noData": "No data yet",
+      "shops": "Shops active this week",
+      "median": "Median time to first quote",
+      "minutes": "{n} min",
+      "devices": "Devices registered",
+      "events": "Service events recorded",
+      "pilot": "Repairs, last {days} days",
+      "created": "Repairs approved",
+      "active": "In progress",
+      "withEvidence": "With evidence photos",
+      "coverage": "Evidence coverage",
+      "ready": "Median time to ready",
+      "hours": "{n} h",
+      "reviews": "Reviews",
+      "rating": "Average rating",
+      "openReports": "Open reports",
+      "quotes": "Quotes, last {days} days",
+      "matched": "Requests matched to shops",
+      "withQuote": "Requests with a quote",
+      "sent": "Quotes sent",
+      "firstQuote": "Median first quote",
+      "p90": "Nine in ten first quotes within",
+      "threePlus": "Requests with 3 or more quotes",
+      "acceptance": "Quotes accepted",
+      "disputes": "Dispute rate and mediation queue",
+      "refresh": "Refresh"
     }
   },
   "agent": {
@@ -2423,5 +2480,111 @@
         "sole_shop_owner": "You are the only owner of a shop. Add another owner or close the shop."
       }
     }
+  },
+  "pushNotif": {
+    "section": "Notifications on this phone",
+    "on": "Notifications are on for this phone.",
+    "off": "Notifications are off for this phone.",
+    "unavailable": "Notifications are not available right now.",
+    "openSettings": "Open phone settings",
+    "turnOn": "Turn on notifications",
+    "rationaleTitle": "Hear about your repair on this phone?",
+    "rationaleBody": "We send a short alert when a shop quotes, your repair is ready, or someone replies. No names or prices are shown on the lock screen. You can turn it off any time.",
+    "allow": "Yes, notify me",
+    "later": "Not now",
+    "denied": "You chose not to allow notifications. You can change this in your phone settings.",
+    "banner": "New alert. Tap to open."
+  },
+  "deepLink": {
+    "passportTitle": "Device Passport",
+    "technicianTitle": "Technician Passport",
+    "sharedTitle": "Shared Device Passport",
+    "notFound": "This link does not match anything we can show. It may have expired.",
+    "readOnly": "Read-only. Anyone with this link sees the same page.",
+    "chainOk": "History is intact",
+    "chainBad": "History could not be verified",
+    "jobs": "{n} repairs counted by Rekebo",
+    "shops": "Works with {n} shops",
+    "credentials": "Credentials",
+    "endorsedBy": "Vouched for by",
+    "openWeb": "Open in browser",
+    "registered": "Registered {month}",
+    "expires": "Link expires {date}"
+  },
+  "teamEndorse": {
+    "title": "Team endorsements",
+    "intro": "Vouch for a technician on your team. Ask them for the code on their Technician Passport page.",
+    "code": "Technician code",
+    "codeHint": "8 to 24 characters",
+    "endorse": "Endorse",
+    "withdraw": "Withdraw",
+    "empty": "You have not endorsed anyone yet.",
+    "since": "Since {date}",
+    "link": "Team endorsements",
+    "ownersOnly": "Only owners and managers can endorse technicians."
+  },
+  "gate": {
+    "update": {
+      "title": "Please update Rekebo",
+      "body": "This version of the app is too old to work safely. Update it from the store to continue.",
+      "action": "Open the store"
+    },
+    "maintenance": {
+      "title": "Rekebo is being maintained",
+      "body": "Your saved actions are safe on this phone. Please try again soon."
+    }
+  },
+  "outbox": {
+    "title": "Waiting to send",
+    "empty": "Nothing is waiting. Everything you did has reached Rekebo.",
+    "saved": "Saved on this phone — will send when you are online.",
+    "waiting": "Waiting to send ({n})",
+    "link": "Waiting to send ({n}) — open the list",
+    "kind": {
+      "request.create": "Repair request",
+      "chat.send": "Message"
+    },
+    "status": {
+      "pending": "Waiting for a connection",
+      "sending": "Sending…",
+      "failed": "Could not be sent"
+    },
+    "attempts": "Tried {n} times",
+    "retry": "Send now",
+    "discard": "Remove from this phone",
+    "discardConfirm": "Remove it? It will never be sent.",
+    "failedHint": "The server refused this one. Check it and send it again, or remove it.",
+    "photos": "{n} photos"
+  },
+  "phones": {
+    "title": "Phones that get alerts",
+    "intro": "These phones can show a short alert when something changes. Remove any phone you no longer use.",
+    "empty": "No phone is signed up for alerts yet. Open the Rekebo app and allow notifications.",
+    "android": "Android",
+    "ios": "iPhone",
+    "lastSeen": "Last used {date}",
+    "remove": "Remove",
+    "removeAria": "Remove this phone",
+    "removed": "Phone removed.",
+    "error": "We could not update your phones. Try again."
+  },
+  "link": {
+    "passportTitle": "Device passport",
+    "technicianTitle": "Technician Passport",
+    "sharedTitle": "Shared device record",
+    "notFound": "This link is not valid, or it has expired.",
+    "hidden": "The owner keeps the history of this phone private.",
+    "registered": "Registered {month}",
+    "expires": "This link expires {date}.",
+    "shops": "Works with",
+    "skills": "Skills",
+    "languages": "Speaks",
+    "credentials": "Credentials",
+    "endorsedBy": "Vouched for by",
+    "jobs": "{n} jobs recorded",
+    "rating": "{avg} ★ from {n} reviews",
+    "imeiEnd": "IMEI ends in {n}",
+    "serialEnd": "Serial ends in {n}",
+    "open": "Open"
   }
 }

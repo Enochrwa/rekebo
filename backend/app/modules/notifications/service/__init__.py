@@ -32,6 +32,7 @@ from app.modules.notifications.service.quiet import is_quiet, quiet_ends_at
 log = structlog.get_logger()
 
 SEND_TOPIC = "notification.send"
+PUSH_TOPIC = "push.send"  # handled by the push module
 # WhatsApp allows free-form messages for 24 hours after a person's last message to us.
 SERVICE_WINDOW = timedelta(hours=24)
 REPLY_MEMORY = timedelta(days=3)
@@ -380,8 +381,40 @@ async def notify_in_app(
     params: dict[str, object],
     dedupe_key: str,
 ) -> None:
-    """Requires the RLS system context."""
-    await repo.add_in_app(session, user_id=user_id, kind=kind, params=params, dedupe=dedupe_key)
+    """Requires the RLS system context. A new in-app notification also nudges the person's
+    phones (topic `push.send`): only ids travel in the event, never names or amounts."""
+    created = await repo.add_in_app(
+        session, user_id=user_id, kind=kind, params=params, dedupe=dedupe_key
+    )
+    if created:
+        ids = {k: v for k, v in params.items() if k.endswith("_id") and isinstance(v, str)}
+        await enqueue(
+            session,
+            PUSH_TOPIC,
+            {"user_id": str(user_id), "kind": kind, "ids": ids, "dedupe": dedupe_key},
+        )
+
+
+@dataclass(frozen=True)
+class PushRules:
+    topics_off: list[str]
+    quiet_start_min: int
+    quiet_end_min: int
+
+
+async def push_rules(session: AsyncSession, *, user_id: UUID) -> PushRules:
+    """The person's own switches, for the push handler (it never sees a phone number)."""
+    row = await repo.preference(session, user_id)
+    if row is None:
+        return PushRules([], DEFAULTS.quiet_start_min, DEFAULTS.quiet_end_min)
+    return PushRules(list(row.topics_off), row.quiet_start_min, row.quiet_end_min)
+
+
+def is_quiet_now(rules: PushRules, now: datetime) -> datetime | None:
+    """When the quiet hours end, if `now` falls inside them."""
+    if is_quiet(now, rules.quiet_start_min, rules.quiet_end_min):
+        return quiet_ends_at(now, rules.quiet_end_min)
+    return None
 
 
 async def inbox(
@@ -398,20 +431,24 @@ async def mark_read(
 
 
 __all__ = [
+    "PUSH_TOPIC",
     "SEND_TOPIC",
     "DeliveryFailed",
     "NotificationContext",
     "Preferences",
+    "PushRules",
     "Recipient",
     "deliver",
     "delivery_stats",
     "give_up",
     "inbox",
+    "is_quiet_now",
     "mark_read",
     "notify_in_app",
     "opt_in",
     "phone_hash",
     "preferences",
+    "push_rules",
     "queue",
     "recent_subjects",
     "record_delivery_status",

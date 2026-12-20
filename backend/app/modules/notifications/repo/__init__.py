@@ -98,12 +98,15 @@ async def stats(session: AsyncSession, *, since: datetime) -> list[tuple[str | N
 
 async def add_in_app(
     session: AsyncSession, *, user_id: UUID, kind: str, params: dict[str, object], dedupe: str
-) -> None:
-    await session.execute(
+) -> bool:
+    """True when the row is new (a repeat with the same dedupe key changes nothing)."""
+    result = await session.execute(
         insert(InAppNotification)
         .values(id=uuid7(), user_id=user_id, kind=kind, params=params, dedupe_key=dedupe)
         .on_conflict_do_nothing(index_elements=["dedupe_key"])
+        .returning(InAppNotification.id)
     )
+    return result.first() is not None
 
 
 async def in_app_page(

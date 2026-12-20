@@ -1,0 +1,10 @@
+appId: com.rekebo.app
+name: A signed-in person opens the register-device form
+---
+- launchApp
+- tapOn:
+    id: register-device
+- assertVisible:
+    id: device-imei
+- assertVisible:
+    id: submit-device

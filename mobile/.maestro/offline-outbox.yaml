@@ -1,0 +1,6 @@
+appId: com.rekebo.app
+name: The waiting-to-send list opens from the request screen
+---
+- launchApp
+- openLink: rekebo://outbox
+- assertVisible: "Waiting to send"

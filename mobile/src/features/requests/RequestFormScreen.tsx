@@ -7,6 +7,9 @@ import { call } from '@/lib/call';
 import { getPosition, pickPhoto, takePhoto, type CapturedPhoto } from '@/lib/device';
 import { useI18n } from '@/lib/i18n';
 import { uploadPhoto } from '@/lib/media';
+import { REQUEST_KIND, type QueuedRequest } from '@/lib/outbox-handlers';
+import { useOutbox } from '@/lib/outbox-provider';
+import { isNetworkError } from '@/lib/call';
 import { push } from '@/lib/nav';
 import { Banner, Button, Chip, ErrorBanner, Heading, Muted, SwitchRow, TextField, useTheme } from '@/ui';
 import { emptyDraft, isComplete, toBody, URGENCIES, type Draft } from './model';
@@ -27,6 +30,8 @@ export function RequestFormScreen() {
   const [incomplete, setIncomplete] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const box = useOutbox();
   // A retry after a dropped connection must not upload twice or create two requests.
   const uploaded = useRef(new Map<string, string>());
   const attempt = useRef<{ body: string; key: string } | null>(null);
@@ -56,10 +61,18 @@ export function RequestFormScreen() {
 
   async function submit() {
     setError(null);
+    setSaved(false);
     setIncomplete(!isComplete(draft));
     if (!isComplete(draft)) return;
     setBusy(true);
     try {
+      // The key belongs to the content of the request, not to the attempt: whoever sends it later (this screen or
+      // the outbox) uses the same one, so the server can recognise a duplicate.
+      const serialized = JSON.stringify([draft, photos.map((p) => p.uri)]);
+      if (attempt.current?.body !== serialized) {
+        attempt.current = { body: serialized, key: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}` };
+      }
+      const key = attempt.current.key;
       const ids: string[] = [];
       for (const photo of photos) {
         const id = uploaded.current.get(photo.uri) ?? (await uploadPhoto(auth, photo.uri, 'request_photo', photo.mime)).id;
@@ -67,12 +80,8 @@ export function RequestFormScreen() {
         ids.push(id);
       }
       const body = toBody(draft, ids);
-      const serialized = JSON.stringify(body);
-      if (attempt.current?.body !== serialized) {
-        attempt.current = { body: serialized, key: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}` };
-      }
       const created = await call(
-        auth.client.POST('/v1/requests', { params: { header: { 'Idempotency-Key': attempt.current.key }, query: { lang } }, body }),
+        auth.client.POST('/v1/requests', { params: { header: { 'Idempotency-Key': key }, query: { lang } }, body }),
       );
       setDraft(emptyDraft);
       setPhotos([]);
@@ -80,7 +89,21 @@ export function RequestFormScreen() {
       await qc.invalidateQueries({ queryKey: ['my-requests'] });
       push(router, `/requests/${created.id}`);
     } catch (e) {
-      setError(e);
+      if (isNetworkError(e) && box.ready && attempt.current) {
+        // No signal: keep the request (and the photos already uploaded) on the phone and send it later.
+        const queued: QueuedRequest = {
+          draft, lang,
+          photos: photos.map((p) => ({ uri: p.uri, mime: p.mime ?? null, ...(uploaded.current.has(p.uri) ? { mediaId: uploaded.current.get(p.uri) } : {}) })),
+        };
+        await box.enqueue(REQUEST_KIND, queued, attempt.current.key);
+        setDraft(emptyDraft);
+        setPhotos([]);
+        attempt.current = null;
+        uploaded.current.clear();
+        setSaved(true);
+      } else {
+        setError(e);
+      }
     } finally {
       setBusy(false);
     }
@@ -90,6 +113,8 @@ export function RequestFormScreen() {
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 64 }} keyboardShouldPersistTaps="handled">
       <Muted>{t('requests.intro')}</Muted>
+      {saved ? <Banner kind="success">{t('outbox.saved')}</Banner> : null}
+      {box.waiting > 0 ? <Button title={t('outbox.link', { n: box.waiting })} variant="secondary" onPress={() => push(router, '/outbox')} testID="open-outbox" /> : null}
       <Button title={t('requests.mine')} variant="ghost" onPress={() => push(router, '/requests')} testID="my-requests" />
       <Heading>{t('requests.device')}</Heading>
       {options.isError ? <ErrorBanner error={options.error} /> : null}

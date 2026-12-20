@@ -298,6 +298,7 @@ async def erase_rows(
             await run(table, f"DELETE FROM {table} WHERE phone_hash = :h", h=digest)  # noqa: S608
         await run("message_log", "DELETE FROM notification_log WHERE phone_hash = :h", h=digest)
     await run("notification_log", "DELETE FROM notification_log WHERE user_id = :u")
+    await run("push_tokens", "DELETE FROM push_tokens WHERE user_id = :u")
     await run("notifications", "DELETE FROM notifications WHERE user_id = :u")
     await run("notification_prefs", "DELETE FROM notification_prefs WHERE user_id = :u")
     await run("sessions", "DELETE FROM sessions WHERE user_id = :u")

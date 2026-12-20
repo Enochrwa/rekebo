@@ -20,6 +20,7 @@ const SECTIONS: { key: string; href: string; perm: Permission }[] = [
   { key: 'roles', href: '/admin/roles', perm: 'roles.manage' },
   { key: 'kits', href: '/admin/kits', perm: 'qr_kits.manage' },
   { key: 'passport', href: '/admin/passport', perm: 'stats.read' },
+  { key: 'gate', href: '/admin/gate', perm: 'business.moderate' },
 ];
 
 /** Platform roles come from GET /v1/me (`roles`). The UI only hides what the API would refuse (403). */

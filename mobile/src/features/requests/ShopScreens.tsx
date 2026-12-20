@@ -74,6 +74,7 @@ export function ShopInboxScreen({ businessId }: { businessId: string }) {
       <Button title={t('repairs.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/repairs`)} testID="open-repairs" />
       <Button title={t('disputes.shop.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/disputes`)} testID="open-disputes" />
       <Button title={t('summary.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/summary`)} testID="open-summary" />
+      <Button title={t('shop.endorse.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/team`)} testID="open-team" />
       <Button title={t('passport.shop.shared')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/devices`)} testID="open-shared-devices" />
       <Button title={h?.unanswered_reviews ? `${t('reviews.title')} (${t('reviews.unanswered', { count: h.unanswered_reviews })})` : t('reviews.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/reviews`)} testID="open-reviews" />
       {inbox.data ? (

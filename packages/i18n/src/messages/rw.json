@@ -12,7 +12,9 @@
   },
   "home": {
     "title": "[rw-todo] What needs fixing?",
-    "subtitle": "[rw-todo] Three honest quotes, near you, today."
+    "subtitle": "[rw-todo] Three honest quotes, near you, today.",
+    "getApp": "[rw-todo] Get the Rekebo app",
+    "getAppHint": "[rw-todo] Faster on slow networks, and your requests wait for the network."
   },
   "truth": {
     "measured": "[rw-todo] Measured",
@@ -430,7 +432,16 @@
       "title": "[rw-todo] Privacy & consent",
       "intro": "[rw-todo] You control how we contact you and use your data."
     },
-    "more": "[rw-todo] More"
+    "more": "[rw-todo] More",
+    "push": {
+      "title": "[rw-todo] Phones that get notifications",
+      "intro": "[rw-todo] These phones get Rekebo app notifications. Remove any phone you no longer use.",
+      "empty": "[rw-todo] No phone has app notifications turned on.",
+      "android": "[rw-todo] Android phone",
+      "ios": "[rw-todo] iPhone",
+      "lastSeen": "[rw-todo] Last seen {when}",
+      "remove": "[rw-todo] Stop notifications"
+    }
   },
   "nav": {
     "signIn": "[rw-todo] Sign in",
@@ -593,6 +604,16 @@
       "locked": "[rw-todo] Your link can no longer be changed here. Contact support if it is a mistake.",
       "changed": "[rw-todo] Link changed. The old link still works.",
       "slugTaken": "[rw-todo] That link is taken."
+    },
+    "endorse": {
+      "title": "[rw-todo] Vouch for your technicians",
+      "intro": "[rw-todo] Ask a technician on your team for the code on their Technician Passport, then endorse them. Anyone who opens their passport can see which shops vouch for them.",
+      "code": "[rw-todo] Technician Passport code",
+      "add": "[rw-todo] Endorse",
+      "empty": "[rw-todo] You have not endorsed anyone yet.",
+      "withdraw": "[rw-todo] Withdraw",
+      "view": "[rw-todo] View passport",
+      "done": "[rw-todo] Endorsed."
     }
   },
   "duka": {
@@ -857,7 +878,8 @@
       "reports": "[rw-todo] Reports",
       "passport": "[rw-todo] Passport integrity",
       "disputes": "[rw-todo] Disputes",
-      "technicians": "[rw-todo] Technicians"
+      "technicians": "[rw-todo] Technicians",
+      "gate": "[rw-todo] Gate"
     },
     "stats": {
       "shops": "[rw-todo] Shops",
@@ -1006,6 +1028,41 @@
       "reportedMark": "[rw-todo] Reported",
       "hiddenTitle": "[rw-todo] Reviews that were hidden",
       "restore": "[rw-todo] Restore the review"
+    },
+    "gate": {
+      "title": "[rw-todo] Launch gate",
+      "intro": "[rw-todo] Where the pilot stands against the gate for the next stage.",
+      "measured": "[rw-todo] Measured from platform records. Nothing on this page is estimated.",
+      "target": "[rw-todo] Target: {target}",
+      "targetUnder": "[rw-todo] Target: under {target}",
+      "met": "[rw-todo] Target met",
+      "notMet": "[rw-todo] Not yet",
+      "noData": "[rw-todo] No data yet",
+      "shops": "[rw-todo] Shops active this week",
+      "median": "[rw-todo] Median time to first quote",
+      "minutes": "[rw-todo] {n} min",
+      "devices": "[rw-todo] Devices registered",
+      "events": "[rw-todo] Service events recorded",
+      "pilot": "[rw-todo] Repairs, last {days} days",
+      "created": "[rw-todo] Repairs approved",
+      "active": "[rw-todo] In progress",
+      "withEvidence": "[rw-todo] With evidence photos",
+      "coverage": "[rw-todo] Evidence coverage",
+      "ready": "[rw-todo] Median time to ready",
+      "hours": "[rw-todo] {n} h",
+      "reviews": "[rw-todo] Reviews",
+      "rating": "[rw-todo] Average rating",
+      "openReports": "[rw-todo] Open reports",
+      "quotes": "[rw-todo] Quotes, last {days} days",
+      "matched": "[rw-todo] Requests matched to shops",
+      "withQuote": "[rw-todo] Requests with a quote",
+      "sent": "[rw-todo] Quotes sent",
+      "firstQuote": "[rw-todo] Median first quote",
+      "p90": "[rw-todo] Nine in ten first quotes within",
+      "threePlus": "[rw-todo] Requests with 3 or more quotes",
+      "acceptance": "[rw-todo] Quotes accepted",
+      "disputes": "[rw-todo] Dispute rate and mediation queue",
+      "refresh": "[rw-todo] Refresh"
     }
   },
   "agent": {
@@ -2423,5 +2480,111 @@
         "sole_shop_owner": "[rw-todo] You are the only owner of a shop. Add another owner or close the shop."
       }
     }
+  },
+  "pushNotif": {
+    "section": "[rw-todo] Notifications on this phone",
+    "on": "[rw-todo] Notifications are on for this phone.",
+    "off": "[rw-todo] Notifications are off for this phone.",
+    "unavailable": "[rw-todo] Notifications are not available right now.",
+    "openSettings": "[rw-todo] Open phone settings",
+    "turnOn": "[rw-todo] Turn on notifications",
+    "rationaleTitle": "[rw-todo] Hear about your repair on this phone?",
+    "rationaleBody": "[rw-todo] We send a short alert when a shop quotes, your repair is ready, or someone replies. No names or prices are shown on the lock screen. You can turn it off any time.",
+    "allow": "[rw-todo] Yes, notify me",
+    "later": "[rw-todo] Not now",
+    "denied": "[rw-todo] You chose not to allow notifications. You can change this in your phone settings.",
+    "banner": "[rw-todo] New alert. Tap to open."
+  },
+  "deepLink": {
+    "passportTitle": "[rw-todo] Device Passport",
+    "technicianTitle": "[rw-todo] Technician Passport",
+    "sharedTitle": "[rw-todo] Shared Device Passport",
+    "notFound": "[rw-todo] This link does not match anything we can show. It may have expired.",
+    "readOnly": "[rw-todo] Read-only. Anyone with this link sees the same page.",
+    "chainOk": "[rw-todo] History is intact",
+    "chainBad": "[rw-todo] History could not be verified",
+    "jobs": "[rw-todo] {n} repairs counted by Rekebo",
+    "shops": "[rw-todo] Works with {n} shops",
+    "credentials": "[rw-todo] Credentials",
+    "endorsedBy": "[rw-todo] Vouched for by",
+    "openWeb": "[rw-todo] Open in browser",
+    "registered": "[rw-todo] Registered {month}",
+    "expires": "[rw-todo] Link expires {date}"
+  },
+  "teamEndorse": {
+    "title": "[rw-todo] Team endorsements",
+    "intro": "[rw-todo] Vouch for a technician on your team. Ask them for the code on their Technician Passport page.",
+    "code": "[rw-todo] Technician code",
+    "codeHint": "[rw-todo] 8 to 24 characters",
+    "endorse": "[rw-todo] Endorse",
+    "withdraw": "[rw-todo] Withdraw",
+    "empty": "[rw-todo] You have not endorsed anyone yet.",
+    "since": "[rw-todo] Since {date}",
+    "link": "[rw-todo] Team endorsements",
+    "ownersOnly": "[rw-todo] Only owners and managers can endorse technicians."
+  },
+  "gate": {
+    "update": {
+      "title": "[rw-todo] Please update Rekebo",
+      "body": "[rw-todo] This version of the app is too old to work safely. Update it from the store to continue.",
+      "action": "[rw-todo] Open the store"
+    },
+    "maintenance": {
+      "title": "[rw-todo] Rekebo is being maintained",
+      "body": "[rw-todo] Your saved actions are safe on this phone. Please try again soon."
+    }
+  },
+  "outbox": {
+    "title": "[rw-todo] Waiting to send",
+    "empty": "[rw-todo] Nothing is waiting. Everything you did has reached Rekebo.",
+    "saved": "[rw-todo] Saved on this phone — will send when you are online.",
+    "waiting": "[rw-todo] Waiting to send ({n})",
+    "link": "[rw-todo] Waiting to send ({n}) — open the list",
+    "kind": {
+      "request.create": "[rw-todo] Repair request",
+      "chat.send": "[rw-todo] Message"
+    },
+    "status": {
+      "pending": "[rw-todo] Waiting for a connection",
+      "sending": "[rw-todo] Sending…",
+      "failed": "[rw-todo] Could not be sent"
+    },
+    "attempts": "[rw-todo] Tried {n} times",
+    "retry": "[rw-todo] Send now",
+    "discard": "[rw-todo] Remove from this phone",
+    "discardConfirm": "[rw-todo] Remove it? It will never be sent.",
+    "failedHint": "[rw-todo] The server refused this one. Check it and send it again, or remove it.",
+    "photos": "[rw-todo] {n} photos"
+  },
+  "phones": {
+    "title": "[rw-todo] Phones that get alerts",
+    "intro": "[rw-todo] These phones can show a short alert when something changes. Remove any phone you no longer use.",
+    "empty": "[rw-todo] No phone is signed up for alerts yet. Open the Rekebo app and allow notifications.",
+    "android": "Android",
+    "ios": "iPhone",
+    "lastSeen": "[rw-todo] Last used {date}",
+    "remove": "[rw-todo] Remove",
+    "removeAria": "[rw-todo] Remove this phone",
+    "removed": "[rw-todo] Phone removed.",
+    "error": "[rw-todo] We could not update your phones. Try again."
+  },
+  "link": {
+    "passportTitle": "[rw-todo] Device passport",
+    "technicianTitle": "[rw-todo] Technician Passport",
+    "sharedTitle": "[rw-todo] Shared device record",
+    "notFound": "[rw-todo] This link is not valid, or it has expired.",
+    "hidden": "[rw-todo] The owner keeps the history of this phone private.",
+    "registered": "[rw-todo] Registered {month}",
+    "expires": "[rw-todo] This link expires {date}.",
+    "shops": "[rw-todo] Works with",
+    "skills": "[rw-todo] Skills",
+    "languages": "[rw-todo] Speaks",
+    "credentials": "[rw-todo] Credentials",
+    "endorsedBy": "[rw-todo] Vouched for by",
+    "jobs": "[rw-todo] {n} jobs recorded",
+    "rating": "[rw-todo] {avg} ★ from {n} reviews",
+    "imeiEnd": "[rw-todo] IMEI ends in {n}",
+    "serialEnd": "[rw-todo] Serial ends in {n}",
+    "open": "[rw-todo] Open"
   }
 }

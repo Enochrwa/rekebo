@@ -27,7 +27,8 @@ export type CaptureResult = { ok: true; photo: CapturedPhoto } | { ok: false; re
 
 const OPTIONS: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: 0.6, exif: false, allowsEditing: false };
 
-/** Camera first (evidence must be taken on the spot); the gallery is for shop owners' own item photos. */
+/** The picker's own quality is only a first pass; `lib/media` resizes and re-encodes again before upload.
+ * Camera first (evidence must be taken on the spot); the gallery is for shop owners' own item photos. */
 export async function takePhoto(): Promise<CaptureResult> {
   return capture(async () => {
     const perm = await ImagePicker.requestCameraPermissionsAsync();
