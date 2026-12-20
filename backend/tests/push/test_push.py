@@ -223,7 +223,7 @@ async def test_client_config_advertises_push(make_env, monkeypatch) -> None:  # 
     get_settings.cache_clear()
     env: Env = await make_env()
     config = (await env.client.get("/v1/meta/client-config")).json()
-    assert config["flags"] == {"push": True, "outbox": True}
+    assert config["flags"]["push"] is True and config["flags"]["outbox"] is True
     assert config["store_url"].startswith("https://play.google.com/")
 
 

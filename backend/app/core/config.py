@@ -26,6 +26,8 @@ class Settings(BaseSettings):
     min_supported_web_version: str = "0.0.0"
     min_supported_mobile_version: str = "0.0.0"
     maintenance_message: str | None = None
+    latest_mobile_version: str | None = None  # newest build on the store: a soft "update" nudge
+    shop_mode_enabled: bool = True  # kill switch for the phone's shop mode (S10)
     mobile_store_url: str | None = None  # where "update required" sends people (Play listing)
 
     # Push (Sprint 9). Expo's push service fans out to FCM/APNs. Local and test never call it.

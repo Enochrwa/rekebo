@@ -15,6 +15,7 @@ from app.modules.media.service.uploads import (
     purge_expired,
     ready_owned_assets,
     ready_request_photos,
+    reissue_upload,
     signed_variants,
 )
 
@@ -34,5 +35,6 @@ __all__ = [
     "purge_expired",
     "ready_owned_assets",
     "ready_request_photos",
+    "reissue_upload",
     "signed_variants",
 ]

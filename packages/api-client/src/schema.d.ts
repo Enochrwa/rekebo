@@ -3192,6 +3192,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/shop-mode": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My shops with what needs doing (one call for the phone)
+         * @description At most 10 shops. Every role sees its own shops; counts are per shop.
+         */
+        get: operations["shop_mode_v1_me_shop_mode_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/technician-profile": {
         parameters: {
             query?: never;
@@ -3414,6 +3434,26 @@ export interface paths {
          * @description Idempotent. 409 `media.not_uploaded` if the bytes have not arrived yet.
          */
         post: operations["complete_media_v1_media__media_id__complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/media/{media_id}/upload-target": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * A fresh upload URL for an unfinished upload (resume)
+         * @description For a phone that started an upload and lost the connection or was closed before `complete`. Same asset, new presigned URL: PUT the bytes again, then complete. 409 `media.not_pending` once the asset is finished or rejected, 410 when it expired.
+         */
+        post: operations["upload_target_v1_media__media_id__upload_target_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4454,6 +4494,8 @@ export interface components {
             flags: {
                 [key: string]: unknown;
             };
+            /** @default {} */
+            latest_version: components["schemas"]["LatestVersions"];
             /** Maintenance Message */
             maintenance_message?: string | null;
             min_supported_version: components["schemas"]["MinVersions"];
@@ -5739,6 +5781,11 @@ export interface components {
             items: components["schemas"]["KitOut"][];
             /** Next Cursor */
             next_cursor?: string | null;
+        };
+        /** LatestVersions */
+        LatestVersions: {
+            /** Mobile */
+            mobile?: string | null;
         };
         /** LineIn */
         LineIn: {
@@ -7856,6 +7903,57 @@ export interface components {
             name: string;
             /** Slug */
             slug: string;
+        };
+        /** ShopModeOut */
+        ShopModeOut: {
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+            /** Shops */
+            shops: components["schemas"]["ShopModeShop"][];
+            totals: components["schemas"]["ShopModeTotals"];
+        };
+        /** ShopModeShop */
+        ShopModeShop: {
+            /** @description Null for a shop that is not active: nothing to work on yet. */
+            counts?: components["schemas"]["DashboardOut"] | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Needs Attention
+             * @description New requests + overdue repairs + ready for collection + unread messages.
+             */
+            needs_attention: number;
+            /** Role */
+            role: string;
+            /** Slug */
+            slug: string;
+            /** Status */
+            status: string;
+            /** Verification Tier */
+            verification_tier: string;
+        };
+        /** ShopModeTotals */
+        ShopModeTotals: {
+            /** Active Repairs */
+            active_repairs: number;
+            /** Needs Attention */
+            needs_attention: number;
+            /** New Requests */
+            new_requests: number;
+            /** Ready For Collection */
+            ready_for_collection: number;
+            /** Shops */
+            shops: number;
+            /** Unread Messages */
+            unread_messages: number;
         };
         /** ShopQuoteOut */
         ShopQuoteOut: {
@@ -15824,6 +15922,26 @@ export interface operations {
             };
         };
     };
+    shop_mode_v1_me_shop_mode_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopModeOut"];
+                };
+            };
+        };
+    };
     my_passport_v1_me_technician_profile_get: {
         parameters: {
             query?: {
@@ -16280,6 +16398,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MediaOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_target_v1_media__media_id__upload_target_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                media_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateMediaOut"];
                 };
             };
             /** @description Validation Error */

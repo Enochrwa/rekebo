@@ -436,23 +436,28 @@ async def shop_card(
     return await _card(session, ctx, t, format, lang)
 
 
-@router.get("/businesses/{business_id}/dashboard", response_model=DashboardOut)
-async def dashboard(p: Members, session: DbSession) -> DashboardOut:
+async def build_dashboard(session: AsyncSession, business_id: UUID, user_id: UUID) -> DashboardOut:
+    """The shop's counts. RLS must already be set to this business (shared with shop mode, S10)."""
     now = utcnow()
-    counts = await service.dashboard_counts(session, p.business_id, now=now)
+    counts = await service.dashboard_counts(session, business_id, now=now)
     return DashboardOut(
-        new_requests=await requests.new_for_shop(session, p.business_id),
-        quotes_waiting=await quotes.shop_waiting(session, p.business_id),
+        new_requests=await requests.new_for_shop(session, business_id),
+        quotes_waiting=await quotes.shop_waiting(session, business_id),
         active_repairs=counts["active"] - counts["ready"],
         ready_for_collection=counts["ready"],
         overdue=counts["overdue"],
         awaiting_confirmation=counts["awaiting_confirmation"],
-        unanswered_reviews=await reviews.unanswered(session, p.business_id),
+        unanswered_reviews=await reviews.unanswered(session, business_id),
         unread_messages=sum(
-            (await conversations.member_unread(session, p.business_id, p.user_id)).values()
+            (await conversations.member_unread(session, business_id, user_id)).values()
         ),
         by_status=counts["by_status"],
     )
+
+
+@router.get("/businesses/{business_id}/dashboard", response_model=DashboardOut)
+async def dashboard(p: Members, session: DbSession) -> DashboardOut:
+    return await build_dashboard(session, p.business_id, p.user_id)
 
 
 @router.get("/businesses/{business_id}/insights", response_model=InsightsOut)

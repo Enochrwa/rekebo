@@ -16,6 +16,7 @@ from app.api.v1 import (
     push,
     quotes,
     requests,
+    shop_mode,
     summaries,
     technicians,
     tickets,
@@ -138,6 +139,7 @@ def create_app(
     v1.include_router(conversations.router)
     v1.include_router(notifications.router)
     v1.include_router(push.router)
+    v1.include_router(shop_mode.router)
     v1.include_router(devices.router)
     v1.include_router(technicians.router)
     v1.include_router(disputes.router)
