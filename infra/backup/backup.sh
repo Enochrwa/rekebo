@@ -26,4 +26,10 @@ if [ "$(date -u +%u)" = "7" ]; then
     rclone copyto "${remote}/daily/${file}" "${remote}/weekly/${file}"
   done
 fi
+# heartbeat for the BackupMissing alert (node_exporter textfile collector)
+textfile="${NODE_EXPORTER_TEXTFILE_DIR:-/var/lib/node_exporter/textfile}"
+if [ -d "$textfile" ]; then
+  printf '# TYPE rekebo_backup_last_success_timestamp_seconds gauge\nrekebo_backup_last_success_timestamp_seconds %s\n' "$(date +%s)" \
+    > "$textfile/rekebo_backup.prom.tmp" && mv "$textfile/rekebo_backup.prom.tmp" "$textfile/rekebo_backup.prom"
+fi
 echo "backup ok: ${file} -> primary + secondary"

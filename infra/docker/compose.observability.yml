@@ -1,0 +1,31 @@
+# Small separate VM: Prometheus, Alertmanager, Grafana, GlitchTip (S11-03). Private network only.
+name: rekebo-observability
+services:
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    volumes:
+      - ../observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../observability/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prom:/prometheus
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=30d"]
+    restart: unless-stopped
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    volumes: ["../observability/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ../observability/grafana:/etc/grafana/provisioning/dashboards-json:ro
+      - graf:/var/lib/grafana
+    restart: unless-stopped
+  glitchtip-web:
+    image: glitchtip/glitchtip:v4.1
+    env_file: /etc/rekebo/glitchtip.env
+    restart: unless-stopped
+volumes:
+  prom:
+  graf:

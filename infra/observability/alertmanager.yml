@@ -1,0 +1,20 @@
+# Alerts go to the team's own WhatsApp/SMS relay (a webhook the team controls) and to email.
+route:
+  receiver: team
+  group_by: [alertname]
+  group_wait: 30s
+  repeat_interval: 4h
+  routes:
+    - matchers: ['severity="page"']
+      receiver: team
+    - matchers: ['severity="ticket"']
+      receiver: ticket
+      repeat_interval: 24h
+receivers:
+  - name: team
+    webhook_configs:
+      - url: http://alert-relay:8080/page      # relay sends WhatsApp/SMS to the on-call phone
+        send_resolved: true
+  - name: ticket
+    webhook_configs:
+      - url: http://alert-relay:8080/ticket
