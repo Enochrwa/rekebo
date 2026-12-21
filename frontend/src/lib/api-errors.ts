@@ -33,6 +33,8 @@ export const KNOWN_PROBLEMS: ReadonlySet<string> = new Set([
   'conversation.closed', 'conversation.you_blocked', 'conversation.closed_to_you', 'conversation.slow_down', 'conversation.daily_limit',
   'conversation.wait_for_reply', 'conversation.quick_reply_unknown', 'conversation.empty', 'conversation.saved_replies_full',
   'conversation.saved_reply_not_found', 'conversation.not_found', 'conversation.message_not_found', 'media.not_usable',
+  'mfa.code_invalid', 'mfa.locked', 'mfa.already_enrolled', 'mfa.not_enrolled', 'mfa.not_started', 'mfa.required_for_role',
+  'mfa.cannot_reset_self', 'mfa.step_up_required', 'mfa.enrolment_required', 'mfa.one_code_required',
   'device.already_corrected', 'device.cannot_record', 'device.category_invalid', 'device.category_mismatch', 'device.daily_limit', 'device.date_in_future', 'device.event_not_found', 'device.health_empty', 'device.identifier_fixed', 'device.identifier_in_use', 'device.imei_invalid', 'device.limit_reached', 'device.model_invalid', 'device.not_active', 'device.not_found', 'device.note_empty', 'device.note_not_found', 'device.outcome', 'device.part_grade', 'device.repair_already_recorded', 'device.serial_invalid', 'device.share_not_found', 'device.share_too_long', 'device.storage_invalid', 'device.too_many_notes', 'device.too_many_shares', 'device.transfer_not_found', 'device.transfer_own',
 ]);
 

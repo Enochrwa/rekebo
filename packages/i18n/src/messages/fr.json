@@ -443,7 +443,8 @@
       "ios": "iPhone",
       "lastSeen": "Vu pour la dernière fois {when}",
       "remove": "Arrêter les notifications"
-    }
+    },
+    "security": "Sécurité"
   },
   "nav": {
     "signIn": "Se connecter",
@@ -989,7 +990,11 @@
         "admin": "Admin",
         "moderator": "Modérateur",
         "agent": "Agent de terrain"
-      }
+      },
+      "resetMfa": "Réinitialiser la deuxième étape",
+      "resetMfaReason": "Pourquoi ? (conservé dans le journal d’audit)",
+      "resetMfaConfirm": "Réinitialiser",
+      "resetMfaDone": "Deuxième étape effacée. La personne la reconfigurera à la prochaine connexion."
     },
     "kits": {
       "mint": "Créer un lot de kits QR",
@@ -1389,6 +1394,18 @@
     },
     "summary": {
       "bad_range": "Choisissez une période d'un an au maximum."
+    },
+    "mfa": {
+      "code_invalid": "Ce code n’est pas correct. Vérifiez l’application et réessayez.",
+      "locked": "Trop de codes erronés. Attendez quelques minutes.",
+      "already_enrolled": "La deuxième étape est déjà activée.",
+      "not_enrolled": "La deuxième étape n’est pas encore configurée.",
+      "not_started": "Recommencez la configuration.",
+      "required_for_role": "Les comptes du personnel ne peuvent pas désactiver la deuxième étape.",
+      "cannot_reset_self": "Demandez à un autre administrateur de réinitialiser votre deuxième étape.",
+      "step_up_required": "Saisissez votre code d’authentification pour continuer.",
+      "enrolment_required": "Configurez la deuxième étape pour continuer.",
+      "one_code_required": "Saisissez un seul code."
     }
   },
   "requests": {
@@ -2601,5 +2618,45 @@
   "shopmode": {
     "summary": "{n} nouvelles demandes · {r} réparations en cours · {c} prêtes à retirer",
     "overdue": "{n} réparations sont en retard"
+  },
+  "mfa": {
+    "title": "Connexion en deux étapes",
+    "intro": "Ajoutez une application d’authentification (Google Authenticator, Authy, Microsoft Authenticator, FreeOTP). Sur un nouvel appareil, vous saisirez un code à 6 chiffres.",
+    "requiredStaff": "Les comptes du personnel doivent utiliser la deuxième étape. Configurez-la pour continuer.",
+    "stepUpStaff": "Saisissez le code à 6 chiffres de votre application d’authentification pour ouvrir les outils du personnel sur cet appareil.",
+    "on": "Activée",
+    "off": "Désactivée",
+    "status": "Deuxième étape : {state}",
+    "verifiedHere": "Vérifié sur cet appareil",
+    "codesLeft": "Codes de secours restants : {count}",
+    "locked": "Trop de codes erronés. Réessayez après {time}.",
+    "start": "Configurer l’application",
+    "step1": "1. Installez une application d’authentification sur votre téléphone.",
+    "step2": "2. Scannez cette image ou saisissez la clé à la main.",
+    "qrLabel": "QR code pour votre application d’authentification",
+    "secretLabel": "Clé de configuration",
+    "copy": "Copier",
+    "copied": "Copié",
+    "openApp": "Ouvrir dans l’application",
+    "step3": "3. Saisissez le code à 6 chiffres affiché par l’application.",
+    "codeLabel": "Code à 6 chiffres",
+    "confirm": "Activer",
+    "verify": "Vérifier",
+    "verifyTitle": "Confirmez que c’est vous",
+    "useRecovery": "Utiliser un code de secours",
+    "useCode": "Utiliser le code de l’application",
+    "recoveryLabel": "Code de secours",
+    "recoveryTitle": "Enregistrez vos codes de secours",
+    "recoveryWarn": "Chaque code ne sert qu’une fois. Gardez-les en lieu sûr, pas seulement sur ce téléphone. Ils ne s’affichent qu’une fois.",
+    "recoveryCopy": "Tout copier",
+    "recoveryDownload": "Télécharger",
+    "recoverySaved": "J’ai enregistré ces codes",
+    "done": "Terminé",
+    "regenerate": "Créer de nouveaux codes de secours",
+    "regenerateHint": "Saisissez un code actuel pour remplacer vos codes de secours. Les anciens cesseront de fonctionner.",
+    "disable": "Désactiver",
+    "disableHint": "Saisissez un code actuel pour désactiver la deuxième étape.",
+    "staffCannotDisable": "Les comptes du personnel ne peuvent pas la désactiver.",
+    "recoveryUsed": "Code de secours accepté. Il en reste {count}. Créez-en de nouveaux bientôt."
   }
 }

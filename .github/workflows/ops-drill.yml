@@ -1,0 +1,48 @@
+name: ops-drill
+# Monthly restore drill + migration rehearsal (S11-04, S11-06). Also runs on demand and whenever the
+# drill scripts or migrations change, so a broken drill is found before it is needed.
+on:
+  schedule: [{cron: "0 5 1 * *"}]
+  workflow_dispatch:
+  pull_request:
+    paths: ["infra/scripts/**", "infra/backup/**", "backend/migrations/**"]
+permissions: {contents: read}
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env: {POSTGRES_USER: postgres, POSTGRES_PASSWORD: pg, POSTGRES_DB: postgres}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      PGPASSWORD: pg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install client tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - name: Build a database at the current schema
+        working-directory: backend
+        run: |
+          uv sync --frozen
+          psql -h localhost -U postgres -c "CREATE DATABASE drill_src"
+          psql -h localhost -U postgres -d drill_src -c "CREATE EXTENSION IF NOT EXISTS postgis; CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS pgcrypto"
+          ALEMBIC_DATABASE_URL=postgresql+asyncpg://postgres:pg@localhost/drill_src uv run alembic upgrade head
+      - name: Restore drill
+        run: |
+          SOURCE_DATABASE_URL=postgresql://postgres:pg@localhost/drill_src \
+          SCRATCH_ADMIN_URL=postgresql://postgres:pg@localhost/postgres \
+            bash infra/scripts/restore-drill.sh | tee drill-restore.json
+      - name: Migration rehearsal (previous revision → head → down 1 → head)
+        working-directory: backend
+        run: |
+          ALEMBIC_DATABASE_URL=postgresql+asyncpg://postgres:pg@localhost/drill_src uv run alembic downgrade -1
+          cd .. && ALEMBIC="uv run --project backend alembic" \
+          REHEARSAL_DATABASE_URL=postgresql+asyncpg://postgres:pg@localhost/drill_src \
+          REHEARSAL_PSQL_URL=postgresql://postgres:pg@localhost/drill_src \
+            bash infra/scripts/migration-rehearsal.sh | tee drill-migration.json
+      - uses: actions/upload-artifact@v4
+        with: {name: drill-results, path: "drill-*.json"}

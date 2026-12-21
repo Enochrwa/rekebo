@@ -443,7 +443,8 @@
       "ios": "[rw-todo] iPhone",
       "lastSeen": "[rw-todo] Last seen {when}",
       "remove": "[rw-todo] Stop notifications"
-    }
+    },
+    "security": "[rw-todo] Security"
   },
   "nav": {
     "signIn": "[rw-todo] Sign in",
@@ -989,7 +990,11 @@
         "admin": "[rw-todo] Admin",
         "moderator": "[rw-todo] Moderator",
         "agent": "[rw-todo] Field agent"
-      }
+      },
+      "resetMfa": "[rw-todo] Reset second step",
+      "resetMfaReason": "[rw-todo] Why? (kept in the audit log)",
+      "resetMfaConfirm": "[rw-todo] Reset",
+      "resetMfaDone": "[rw-todo] Second step cleared. They will set it up again at next sign-in."
     },
     "kits": {
       "mint": "[rw-todo] Create a batch of QR kits",
@@ -1389,6 +1394,18 @@
     },
     "summary": {
       "bad_range": "[rw-todo] Choose a range of up to one year."
+    },
+    "mfa": {
+      "code_invalid": "[rw-todo] That code is not right. Check the app and try again.",
+      "locked": "[rw-todo] Too many wrong codes. Wait a few minutes and try again.",
+      "already_enrolled": "[rw-todo] The second step is already on.",
+      "not_enrolled": "[rw-todo] The second step is not set up yet.",
+      "not_started": "[rw-todo] Start the setup again.",
+      "required_for_role": "[rw-todo] Staff accounts cannot turn the second step off.",
+      "cannot_reset_self": "[rw-todo] Ask another admin to reset your second step.",
+      "step_up_required": "[rw-todo] Enter your authenticator code to continue.",
+      "enrolment_required": "[rw-todo] Set up the second step to continue.",
+      "one_code_required": "[rw-todo] Type one code."
     }
   },
   "requests": {
@@ -2601,5 +2618,45 @@
   "shopmode": {
     "summary": "[rw-todo] {n} new requests · {r} repairs in progress · {c} ready to collect",
     "overdue": "[rw-todo] {n} repairs are overdue"
+  },
+  "mfa": {
+    "title": "[rw-todo] Second step sign-in",
+    "intro": "[rw-todo] Add an authenticator app (Google Authenticator, Authy, Microsoft Authenticator, FreeOTP). When you sign in on a new device you will type a 6-digit code from it.",
+    "requiredStaff": "[rw-todo] Staff accounts must use a second step. Set it up to continue.",
+    "stepUpStaff": "[rw-todo] Enter the 6-digit code from your authenticator app to open staff tools on this device.",
+    "on": "[rw-todo] On",
+    "off": "[rw-todo] Off",
+    "status": "[rw-todo] Second step is {state}",
+    "verifiedHere": "[rw-todo] Verified on this device",
+    "codesLeft": "[rw-todo] Recovery codes left: {count}",
+    "locked": "[rw-todo] Too many wrong codes. Try again after {time}.",
+    "start": "[rw-todo] Set up authenticator",
+    "step1": "[rw-todo] 1. Install an authenticator app on your phone.",
+    "step2": "[rw-todo] 2. Scan this picture, or type the key by hand.",
+    "qrLabel": "[rw-todo] QR code for your authenticator app",
+    "secretLabel": "[rw-todo] Setup key",
+    "copy": "[rw-todo] Copy",
+    "copied": "[rw-todo] Copied",
+    "openApp": "[rw-todo] Open in authenticator app",
+    "step3": "[rw-todo] 3. Type the 6-digit code the app shows.",
+    "codeLabel": "[rw-todo] 6-digit code",
+    "confirm": "[rw-todo] Turn on",
+    "verify": "[rw-todo] Verify",
+    "verifyTitle": "[rw-todo] Verify it is you",
+    "useRecovery": "[rw-todo] Use a recovery code instead",
+    "useCode": "[rw-todo] Use the authenticator code",
+    "recoveryLabel": "[rw-todo] Recovery code",
+    "recoveryTitle": "[rw-todo] Save your recovery codes",
+    "recoveryWarn": "[rw-todo] Each code works once. Keep them somewhere safe, not on this phone only. They are shown now and never again.",
+    "recoveryCopy": "[rw-todo] Copy all",
+    "recoveryDownload": "[rw-todo] Download",
+    "recoverySaved": "[rw-todo] I have saved these codes",
+    "done": "[rw-todo] Done",
+    "regenerate": "[rw-todo] Make new recovery codes",
+    "regenerateHint": "[rw-todo] Type a current code to replace your recovery codes. The old ones stop working.",
+    "disable": "[rw-todo] Turn off",
+    "disableHint": "[rw-todo] Type a current code to turn the second step off.",
+    "staffCannotDisable": "[rw-todo] Staff accounts cannot turn this off.",
+    "recoveryUsed": "[rw-todo] Recovery code accepted. {count} left. Make new ones soon."
   }
 }
