@@ -10,6 +10,13 @@ export function flatten(t: Tree, prefix = ''): Record<string, string> {
     return typeof v === 'string' ? { ...acc, [key]: v } : { ...acc, ...flatten(v, key) };
   }, {});
 }
+// A key segment containing a dot can never be reached by the dotted-path lookup (it echoes the key).
+export function dottedSegments(t: Tree, prefix = ''): string[] {
+  return Object.entries(t).flatMap(([k, v]) => {
+    const here = k.includes('.') ? [prefix + k] : [];
+    return typeof v === 'string' ? here : [...here, ...dottedSegments(v, `${prefix}${k}/`)];
+  });
+}
 export function parity(locales = ['rw', 'en', 'fr']) {
   const flat = Object.fromEntries(locales.map((l) => [l, flatten(load(l))]));
   const all = new Set(locales.flatMap((l) => Object.keys(flat[l]!)));
@@ -20,6 +27,11 @@ export function parity(locales = ['rw', 'en', 'fr']) {
 }
 if (process.argv[1]?.endsWith('check-parity.ts')) {
   const { missing, rwTodo, total } = parity();
+  const dotted = dottedSegments(load('en'));
+  if (dotted.length) {
+    console.error('Message keys must not contain dots:\n' + dotted.join('\n'));
+    process.exit(1);
+  }
   console.log(`keys: ${total}; rw awaiting native copywriter: ${rwTodo}`);
   if (missing.length) {
     console.error('Missing keys:\n' + missing.join('\n'));

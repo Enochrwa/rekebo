@@ -2565,8 +2565,8 @@
     "waiting": "[rw-todo] Waiting to send ({n})",
     "link": "[rw-todo] Waiting to send ({n}) — open the list",
     "kind": {
-      "request.create": "[rw-todo] Repair request",
-      "chat.send": "[rw-todo] Message"
+      "request_create": "[rw-todo] Repair request",
+      "chat_send": "[rw-todo] Message"
     },
     "status": {
       "pending": "[rw-todo] Waiting for a connection",
@@ -2660,5 +2660,100 @@
     "disableHint": "[rw-todo] Type a current code to turn the second step off.",
     "staffCannotDisable": "[rw-todo] Staff accounts cannot turn this off.",
     "recoveryUsed": "[rw-todo] Recovery code accepted. {count} left. Make new ones soon."
+  },
+  "legal": {
+    "draftNotice": "[rw-todo] Draft text. It becomes official after legal review.",
+    "privacy": {
+      "title": "[rw-todo] Privacy notice",
+      "updated": "[rw-todo] Last updated: {date}",
+      "sections": [
+        {
+          "h": "[rw-todo] Who we are",
+          "p": "[rw-todo] Rekebo runs the service you are using: a place to find repair shops, ask for quotes and keep a record of your repairs. Rekebo is the controller of your personal data under Rwanda’s Law No. 058/2021."
+        },
+        {
+          "h": "[rw-todo] What we collect",
+          "p": "[rw-todo] Your phone number and the name you give us. What you create: repair requests, photos, messages with shops, quotes, reviews, and the devices you register. Basic technical data to keep the service safe: a hashed network address, device type, and sign-in times. If you allow it, your approximate location to show shops nearby, and alerts on your phone."
+        },
+        {
+          "h": "[rw-todo] Why we use it",
+          "p": "[rw-todo] To sign you in, connect you with shops, send you the updates you asked for, keep the service safe, and prevent fraud. We ask for your consent for optional things such as alerts and marketing, and you can withdraw it at any time in Settings."
+        },
+        {
+          "h": "[rw-todo] Who sees it",
+          "p": "[rw-todo] Shops see what you send them. Other people see only what you choose to make public, such as a review or a device history link you share. Service providers help us send messages, host data and find errors; they only process data for us. We do not sell personal data."
+        },
+        {
+          "h": "[rw-todo] Where it is stored",
+          "p": "[rw-todo] Our data is hosted in Rwanda. Some providers that send messages or help us find errors work outside Rwanda; we use them only with the authorisation or legal basis that the law requires."
+        },
+        {
+          "h": "[rw-todo] How long we keep it",
+          "p": "[rw-todo] We keep data only as long as it is needed for the purpose. When you delete your account, your personal details are removed after a 14-day period in which you can change your mind. A device’s repair history can stay without your identity so that its record stays valid. Security records are kept so we can investigate problems."
+        },
+        {
+          "h": "[rw-todo] Your rights",
+          "p": "[rw-todo] You can see, correct, download and delete your data and object to its use in Settings → My data and privacy. If you need help, contact us. You may also complain to the National Cyber Security Authority (NCSA)."
+        },
+        {
+          "h": "[rw-todo] How we protect it",
+          "p": "[rw-todo] Phone numbers and sensitive identifiers are protected with encryption and keyed hashing, access is limited by role, staff accounts need a second step to sign in, and we check our defences regularly."
+        },
+        {
+          "h": "[rw-todo] Children",
+          "p": "[rw-todo] You must be old enough to agree to these terms where you live. A child’s device can only be registered through a parent or guardian’s account."
+        },
+        {
+          "h": "[rw-todo] Contact and changes",
+          "p": "[rw-todo] Questions or requests: {email}. If we change this notice in a way that matters, we will tell you in the app before it applies."
+        }
+      ]
+    },
+    "terms": {
+      "title": "[rw-todo] Terms of use",
+      "updated": "[rw-todo] Last updated: {date}",
+      "sections": [
+        {
+          "h": "[rw-todo] What Rekebo is",
+          "p": "[rw-todo] Rekebo is a platform where people find repair shops, ask for quotes and keep repair records. Shops are independent businesses. Rekebo is not the repairer and does not do the repair."
+        },
+        {
+          "h": "[rw-todo] Your account",
+          "p": "[rw-todo] Use your own phone number. Keep your device safe and tell us if you lose it. You are responsible for what is done with your account. You must be old enough to agree to these terms where you live."
+        },
+        {
+          "h": "[rw-todo] What you may and may not do",
+          "p": "[rw-todo] Be honest. Do not post false reviews, threaten or abuse anyone, upload content you have no right to share, try to break or bypass the service, or use it to sell stolen goods."
+        },
+        {
+          "h": "[rw-todo] Quotes, prices and repairs",
+          "p": "[rw-todo] A quote is an offer from a shop, not from Rekebo. The shop and you agree on price and work. Prices shown in search may be out of date: look at the freshness label and confirm with the shop."
+        },
+        {
+          "h": "[rw-todo] Reviews and content",
+          "p": "[rw-todo] You keep your rights to what you write and upload. You allow Rekebo to show it as part of the service. We may remove content that breaks these terms."
+        },
+        {
+          "h": "[rw-todo] Warranty cards and records",
+          "p": "[rw-todo] A warranty card records what a shop promised. Rekebo keeps and shows the record; the promise is the shop’s, not Rekebo’s."
+        },
+        {
+          "h": "[rw-todo] Problems and disputes",
+          "p": "[rw-todo] If something goes wrong, tell the shop first. You can open a dispute in the app and Rekebo may help both sides reach an agreement. Rekebo’s help is mediation, not a court decision."
+        },
+        {
+          "h": "[rw-todo] Our responsibility",
+          "p": "[rw-todo] We work to keep Rekebo available and accurate, but we cannot promise it will never be interrupted. We are not responsible for the quality of a shop’s work. Nothing here limits rights you have under Rwandan law."
+        },
+        {
+          "h": "[rw-todo] Ending your use",
+          "p": "[rw-todo] You can delete your account at any time in Settings. We may suspend an account that breaks these terms."
+        },
+        {
+          "h": "[rw-todo] Changes and law",
+          "p": "[rw-todo] If we change these terms in a way that matters, we will tell you in the app first. These terms follow the laws of Rwanda. Contact: {email}."
+        }
+      ]
+    }
   }
 }

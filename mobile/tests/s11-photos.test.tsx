@@ -36,3 +36,15 @@ describe('a photo that did not finish uploading (S10 follow-up)', () => {
     qc.clear();
   });
 });
+
+import { messages, translate } from '@rekebo/i18n';
+import { CHAT_KIND, REQUEST_KIND } from '../src/lib/outbox-handlers';
+
+describe('outbox labels (S10 follow-up)', () => {
+  it('every outbox kind has a label the dotted-path lookup can reach (not the raw key)', () => {
+    for (const kind of [REQUEST_KIND, CHAT_KIND]) {
+      const key = `outbox.kind.${kind.replace('.', '_')}`;
+      expect(translate(messages.en, key)).not.toBe(key);
+    }
+  });
+});
