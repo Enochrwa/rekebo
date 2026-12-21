@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Image, Text, View } from 'react-native';
 import { useAuthManager } from '@/auth/auth-provider';
 import { pickPhoto, takePhoto, type CaptureResult } from '@/lib/device';
@@ -28,6 +28,27 @@ export function PhotoStrip({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [denied, setDenied] = useState(false);
+  // A photo whose upload broke off (S10 follow-up): kept so "try again" carries on with the same
+  // asset on the server instead of making the person take the picture again.
+  const [stalled, setStalled] = useState<{ uri: string; mime: string | null | undefined } | null>(null);
+  const pendingId = useRef<string | undefined>(undefined);
+
+  async function send(photo: { uri: string; mime?: string | null }) {
+    setBusy(true);
+    try {
+      const up = upload
+        ? await upload(photo.uri, photo.mime)
+        : await uploadPhoto(auth, photo.uri, purpose, photo.mime, { pendingId: pendingId.current, remember: (id) => { pendingId.current = id; } });
+      pendingId.current = undefined;
+      setStalled(null);
+      onChange([...photos, { id: up.id, uri: photo.uri }]);
+    } catch (e) {
+      setError(e);
+      setStalled({ uri: photo.uri, mime: photo.mime });
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function add(source: () => Promise<CaptureResult>) {
     setError(null);
@@ -37,15 +58,8 @@ export function PhotoStrip({
       if (shot.reason === 'denied') setDenied(true);
       return;
     }
-    setBusy(true);
-    try {
-      const up = upload ? await upload(shot.photo.uri, shot.photo.mime) : await uploadPhoto(auth, shot.photo.uri, purpose, shot.photo.mime);
-      onChange([...photos, { id: up.id, uri: shot.photo.uri }]);
-    } catch (e) {
-      setError(e);
-    } finally {
-      setBusy(false);
-    }
+    pendingId.current = undefined;
+    await send(shot.photo);
   }
 
   return (
@@ -62,6 +76,13 @@ export function PhotoStrip({
       {denied ? <Banner>{t('mobile.photos.denied')}</Banner> : null}
       {error ? <ErrorBanner error={error} /> : null}
       {busy ? <Muted>{t('mobile.photos.uploading')}</Muted> : null}
+      {stalled && !busy ? (
+        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+          <Image source={{ uri: stalled.uri }} accessibilityLabel={t('mobile.photos.stalled')} style={{ width: 56, height: 56, borderRadius: 8, opacity: 0.6 }} />
+          <View style={{ flex: 1 }}><Button title={t('mobile.photos.retry')} onPress={() => { setError(null); void send({ uri: stalled.uri, mime: stalled.mime }); }} testID="photo-retry" /></View>
+          <Button title={t('mobile.photos.remove')} variant="ghost" onPress={() => { setStalled(null); setError(null); pendingId.current = undefined; }} />
+        </View>
+      ) : null}
       {photos.length < max ? (
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <View style={{ flex: 1 }}><Button title={t('mobile.photos.take')} variant="secondary" loading={busy} onPress={() => void add(takePhoto)} testID="photo-take" /></View>

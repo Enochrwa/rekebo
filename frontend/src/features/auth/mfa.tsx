@@ -96,7 +96,6 @@ function Qr({ uri }: { uri: string }) {
     QRCode.toDataURL(uri, { errorCorrectionLevel: 'M', margin: 4, width: 240 }).then((u) => live && setSrc(u)).catch(() => undefined);
     return () => { live = false; };
   }, [uri]);
-  // eslint-disable-next-line @next/next/no-img-element
   return src ? <img src={src} alt={t('mfa.qrLabel')} width={240} height={240} className="mx-auto rounded bg-white" /> : null;
 }
 

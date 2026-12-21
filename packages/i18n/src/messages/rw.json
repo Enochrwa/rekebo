@@ -169,7 +169,9 @@
       "remove": "[rw-todo] Remove",
       "thumb": "[rw-todo] Photo {n}",
       "uploading": "[rw-todo] Uploading photo…",
-      "denied": "[rw-todo] Camera or photo access is off. Turn it on in your phone settings."
+      "denied": "[rw-todo] Camera or photo access is off. Turn it on in your phone settings.",
+      "retry": "[rw-todo] Try this photo again",
+      "stalled": "[rw-todo] Photo that did not finish uploading"
     },
     "verification": {
       "title": "[rw-todo] Verification",

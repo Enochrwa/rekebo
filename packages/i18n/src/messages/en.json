@@ -169,7 +169,9 @@
       "remove": "Remove",
       "thumb": "Photo {n}",
       "uploading": "Uploading photo…",
-      "denied": "Camera or photo access is off. Turn it on in your phone settings."
+      "denied": "Camera or photo access is off. Turn it on in your phone settings.",
+      "retry": "Try this photo again",
+      "stalled": "Photo that did not finish uploading"
     },
     "verification": {
       "title": "Verification",

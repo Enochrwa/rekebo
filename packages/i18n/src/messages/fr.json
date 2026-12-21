@@ -169,7 +169,9 @@
       "remove": "Retirer",
       "thumb": "Photo {n}",
       "uploading": "Envoi de la photo…",
-      "denied": "Accès caméra/photos désactivé. Activez-le dans les réglages du téléphone."
+      "denied": "Accès caméra/photos désactivé. Activez-le dans les réglages du téléphone.",
+      "retry": "Réessayer cette photo",
+      "stalled": "Photo dont l’envoi n’a pas abouti"
     },
     "verification": {
       "title": "Vérification",
