@@ -1,0 +1,38 @@
+name: mobile-submit
+# Sends a finished production build to the Google Play internal testing track (S10-05).
+# Manual only. Needs the EXPO_TOKEN secret and a Play service-account key uploaded to EAS once
+# (see docs/delivery/play-release.md). It never runs on pull requests.
+on:
+  workflow_dispatch:
+    inputs:
+      build_id:
+        description: EAS build id to submit (leave empty for the latest production build)
+        type: string
+        required: false
+concurrency: { group: mobile-submit, cancel-in-progress: false }
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - name: EXPO_TOKEN is configured
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then echo "::error::Add the EXPO_TOKEN repository secret"; exit 1; fi
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Store listing is complete in every language
+        run: node mobile/store/check-listing.mjs
+      - uses: expo/expo-github-action@v8
+        with: { eas-version: latest, token: '${{ secrets.EXPO_TOKEN }}' }
+      - name: Submit to the internal track
+        working-directory: mobile
+        run: |
+          if [ -n "${{ inputs.build_id }}" ]; then
+            eas submit --platform android --profile production --id "${{ inputs.build_id }}" --non-interactive --no-wait
+          else
+            eas submit --platform android --profile production --latest --non-interactive --no-wait
+          fi
