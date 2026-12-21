@@ -22,3 +22,5 @@ jobs:
       - run: pnpm -r typecheck
       - run: pnpm -r test
       - run: pnpm --filter frontend build
+      - name: Performance budgets (public pages ship no JS; shared JS and CSS ceilings)
+        run: pnpm --filter frontend budget
