@@ -1,0 +1,6 @@
+appId: com.rekebo.app
+name: Shop mode opens from the My shops tab (S10)
+---
+- launchApp
+- tapOn: "My shops"
+- assertVisible: "My shops"

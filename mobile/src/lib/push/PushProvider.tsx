@@ -2,6 +2,7 @@ import * as Notifications from 'expo-notifications';
 import { useRouter } from 'expo-router';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Pressable, Text } from 'react-native';
+import { afterFirstPaint } from '../defer';
 import { useAuthManager, useAuthState } from '@/auth/auth-provider';
 import { useFlags } from '../client-config';
 import { useI18n } from '../i18n';
@@ -21,10 +22,16 @@ interface PushCtx {
 const Ctx = createContext<PushCtx>({ permission: 'undetermined', canPrompt: false, enable: async () => 'undetermined', dismiss: async () => undefined, refresh: async () => undefined });
 export const usePush = (): PushCtx => useContext(Ctx);
 
-/** Alerts shown while the app is open appear as our own banner, not a system heads-up. */
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({ shouldShowBanner: false, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
-});
+/** Alerts shown while the app is open appear as our own banner, not a system heads-up.
+ * Set when the provider mounts (not at import), so screens that only show the prompt card load nothing native. */
+let handlerSet = false;
+function setForegroundHandler(): void {
+  if (handlerSet) return;
+  handlerSet = true;
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({ shouldShowBanner: false, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
+  });
+}
 
 let pending: string | null = null;
 /** A tap that arrived before sign-in: opened once the person is in. */
@@ -43,6 +50,7 @@ export function PushProvider({ children }: { children: ReactNode }) {
   const [banner, setBanner] = useState<{ path: string | null } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const authed = status === 'authenticated';
+  setForegroundHandler();
   const enabled = flags.push;
 
   const open = useCallback((path: string | null) => {
@@ -58,11 +66,14 @@ export function PushProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!authed) return;
-    void (async () => {
-      setDismissed(await promptDismissed());
-      await ensureChannels().catch(() => undefined);
-      await refresh();
-    })();
+    // Not needed to draw the first screen: wait until it has painted (S10-04, slow phones).
+    return afterFirstPaint(() => {
+      void (async () => {
+        setDismissed(await promptDismissed());
+        await ensureChannels().catch(() => undefined);
+        await refresh();
+      })();
+    });
   }, [authed, refresh]);
 
   // Opens what a tapped alert points at; a cold start is read once from the last response.

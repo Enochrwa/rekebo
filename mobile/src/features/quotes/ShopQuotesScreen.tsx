@@ -57,7 +57,7 @@ export function ShopQuotesScreen({ businessId }: { businessId: string }) {
         </Card>
       ))}
       {list.hasNextPage ? <Button title={t('requests.loadMore')} variant="secondary" onPress={() => void list.fetchNextPage()} /> : null}
-      {act.isError ? <ErrorBanner error={act.error} /> : null}
+      {act.isError ? <ErrorBanner error={act.error} onReload={() => { act.reset(); void qc.invalidateQueries({ queryKey: ['shop-quotes', businessId] }); }} /> : null}
     </ScrollView>
   );
 }

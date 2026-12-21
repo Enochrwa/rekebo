@@ -9,7 +9,9 @@
     "export:check": "expo export --platform android --output-dir /tmp/rekebo-export",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "jest"
+    "test": "jest",
+    "bundle:budget": "node scripts/bundle-budget.mjs",
+    "store:check": "node store/check-listing.mjs"
   },
   "dependencies": {
     "@rekebo/api-client": "workspace:*",
@@ -18,6 +20,7 @@
     "@rekebo/validators": "workspace:*",
     "@tanstack/react-query": "5.108.4",
     "expo": "58.1.0",
+    "expo-build-properties": "~58.0.12",
     "expo-camera": "58.0.14",
     "expo-constants": "~58.0.16",
     "expo-device": "58.0.4",

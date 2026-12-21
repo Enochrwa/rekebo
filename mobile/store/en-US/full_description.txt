@@ -1,0 +1,15 @@
+Rekebo helps you get a phone, laptop or other device repaired by a shop you can trust, close to you.
+
+FOR CUSTOMERS
+- Describe the problem once, with photos, and get quotes from nearby shops.
+- Compare prices and what each shop promises. Ask questions in chat before you decide.
+- Follow your repair step by step and get an alert when it is ready to collect.
+- Keep your device passport: what was repaired, when, and by whom.
+- Works on slow connections. Things you write without a signal are saved and sent when you are back online.
+
+FOR SHOPS
+- One screen for new requests, quotes, repairs in progress and messages.
+- Send a quote in a minute, move a repair forward, add evidence photos, and hand the device back with a record.
+- Your team can work from their own phones with their own roles.
+
+Rekebo is built in Rwanda, in Kinyarwanda, English and French. Free to download.

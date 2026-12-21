@@ -1,6 +1,7 @@
 import { Link } from 'expo-router';
 import { ScrollView, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { UpdateAvailableBanner } from '@/lib/client-config';
 import { ClaimsCard } from '@/features/claims/ClaimsCard';
 import { useUnreadMessages } from '@/features/conversations/api';
 import { useI18n } from '@/lib/i18n';
@@ -16,6 +17,7 @@ export default function Home() {
     <SafeAreaView style={{ flex: 1, backgroundColor: th.surface }}>
       <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, gap: 12 }}>
         <ClaimsCard />
+        <UpdateAvailableBanner />
         <Text style={{ fontSize: 36, fontWeight: '700', color: th.primary }}>{t('app.name')}</Text>
         <Text style={{ fontSize: 18, color: th.text }}>{t('home.title')}</Text>
         <Text style={{ color: th.textMuted }}>{t('home.subtitle')}</Text>

@@ -14,7 +14,9 @@
     "title": "[rw-todo] What needs fixing?",
     "subtitle": "[rw-todo] Three honest quotes, near you, today.",
     "getApp": "[rw-todo] Get the Rekebo app",
-    "getAppHint": "[rw-todo] Faster on slow networks, and your requests wait for the network."
+    "getAppHint": "[rw-todo] Faster on slow networks, and your requests wait for the network.",
+    "getAppShop": "[rw-todo] Run your shop from your phone",
+    "getAppShopHint": "[rw-todo] Get new requests, quotes and messages as alerts, even on a slow connection."
   },
   "truth": {
     "measured": "[rw-todo] Measured",
@@ -2528,7 +2530,9 @@
     "update": {
       "title": "[rw-todo] Please update Rekebo",
       "body": "[rw-todo] This version of the app is too old to work safely. Update it from the store to continue.",
-      "action": "[rw-todo] Open the store"
+      "action": "[rw-todo] Open the store",
+      "available": "[rw-todo] A newer version of Rekebo is available.",
+      "later": "[rw-todo] Not now"
     },
     "maintenance": {
       "title": "[rw-todo] Rekebo is being maintained",
@@ -2587,5 +2591,15 @@
     "imeiEnd": "[rw-todo] IMEI ends in {n}",
     "serialEnd": "[rw-todo] Serial ends in {n}",
     "open": "[rw-todo] Open"
+  },
+  "conflict": {
+    "body": "[rw-todo] This changed on another phone or by a teammate while you were looking. Load the latest and check it before you try again.",
+    "bodyKeep": "[rw-todo] A teammate changed this quote while you were editing. Your edits are still here. Save yours over theirs, or load theirs and lose your edits.",
+    "keep": "[rw-todo] Save my version",
+    "reload": "[rw-todo] Load the latest"
+  },
+  "shopmode": {
+    "summary": "[rw-todo] {n} new requests · {r} repairs in progress · {c} ready to collect",
+    "overdue": "[rw-todo] {n} repairs are overdue"
   }
 }

@@ -13,6 +13,8 @@ export interface QueuedPhoto {
   mime: string | null;
   /** Set as soon as the photo has been uploaded, so a replay never uploads it twice. */
   mediaId?: string;
+  /** Created on the server, bytes not confirmed yet: the next replay finishes this one instead of creating another. */
+  pendingId?: string;
 }
 
 export interface QueuedRequest extends Record<string, unknown> {
@@ -38,7 +40,13 @@ export function requestHandler(auth: AuthManager): Handler {
     const photos = q.photos.map((p) => ({ ...p }));
     for (const photo of photos) {
       if (photo.mediaId) continue;
-      photo.mediaId = (await uploadPhoto(auth, photo.uri, 'request_photo', photo.mime)).id;
+      photo.mediaId = (
+        await uploadPhoto(auth, photo.uri, 'request_photo', photo.mime, {
+          pendingId: photo.pendingId,
+          remember: async (id) => { photo.pendingId = id; await ctx.save({ ...q, photos }); },
+        })
+      ).id;
+      delete photo.pendingId;
       await ctx.save({ ...q, photos });
     }
     const ids = photos.map((p) => p.mediaId).filter((id): id is string => !!id);
