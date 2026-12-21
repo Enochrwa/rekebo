@@ -15,6 +15,8 @@ TENANCY_EXEMPT: dict[str, str] = {
     "technician_profiles": "owned by a person, not a shop: FORCED RLS on user_id (tests/technicians)",
     "technician_credentials": "owned through the profile: FORCED RLS (tests/technicians)",
     "data_exports": "user-owned: FORCED RLS on user_id (tests/privacy)",
+    "mfa_factors": "user-owned: FORCED RLS on user_id (tests/identity/test_mfa)",
+    "mfa_recovery_codes": "user-owned: FORCED RLS on user_id (tests/identity/test_mfa)",
     "push_tokens": "user-owned: FORCED RLS on user_id (tests/push)",
     "deletion_requests": "user-owned: FORCED RLS on user_id (tests/privacy)",
     "users": "identity: a person, not a business",

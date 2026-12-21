@@ -15,6 +15,7 @@ from app.db.rls import set_rls_context
 from app.db.session import DbSession
 from app.modules.admin.permissions import allows, permissions_of
 from app.modules.businesses import service as businesses
+from app.modules.identity import service as identity_service
 from app.modules.identity.service import IdentityContext, Principal, authenticate_access_token
 
 
@@ -67,12 +68,39 @@ CurrentPrincipal = Annotated[Principal, Depends(current_principal)]
 OptionalPrincipal = Annotated[Principal | None, Depends(optional_principal)]
 
 
+async def enforce_staff_mfa(principal: Principal, session: DbSession, ctx: IdentityContext) -> None:
+    """Platform staff must have passed their second factor on this device (S11-02). The
+    check runs AFTER the role check, so a person without the role learns nothing about MFA."""
+    await identity_service.mfa.require_step_up(
+        session,
+        ctx,
+        user_id=principal.user_id,
+        roles=principal.roles,
+        mfa_at=principal.mfa_at,
+        now=utcnow(),
+    )
+
+
+async def require_recent_mfa_if_enrolled(
+    principal: CurrentPrincipal, session: DbSession, ctx: IdentityCtx
+) -> Principal:
+    """Dependency for sensitive self-service routes (data export, account deletion)."""
+    await identity_service.mfa.require_recent_if_enrolled(
+        session, ctx, user_id=principal.user_id, mfa_at=principal.mfa_at, now=utcnow()
+    )
+    return principal
+
+
+StepUpPrincipal = Annotated[Principal, Depends(require_recent_mfa_if_enrolled)]
+
+
 def require_platform_role(*allowed: str):  # type: ignore[no-untyped-def]
     """`Depends(require_platform_role("admin"))` — deny by default."""
 
-    async def _dep(principal: CurrentPrincipal) -> Principal:
+    async def _dep(principal: CurrentPrincipal, session: DbSession, ctx: IdentityCtx) -> Principal:
         if not principal.roles.intersection(allowed):
             raise Forbidden("auth.role_required")
+        await enforce_staff_mfa(principal, session, ctx)
         return principal
 
     return _dep
@@ -94,9 +122,12 @@ def require_permission(*needed: str):  # type: ignore[no-untyped-def]
     lets the staff policies on verification/agent tables (and cross-shop reads) apply — and only
     for this request (ADR-0020)."""
 
-    async def _dep(principal: CurrentPrincipal, session: DbSession) -> StaffPrincipal:
+    async def _dep(
+        principal: CurrentPrincipal, session: DbSession, ctx: IdentityCtx
+    ) -> StaffPrincipal:
         if not any(allows(principal.roles, n) for n in needed):
             raise Forbidden("auth.role_required")
+        await enforce_staff_mfa(principal, session, ctx)
         await set_rls_context(
             session, user_id=principal.user_id, platform_roles=frozenset(principal.roles)
         )
@@ -111,12 +142,13 @@ def require_agent_of(*, allow_staff: bool = False):  # type: ignore[no-untyped-d
     exactly that shop and nothing else. Anyone else gets 404 — never a hint the shop exists."""
 
     async def _dep(
-        business_id: UUID, principal: CurrentPrincipal, session: DbSession
+        business_id: UUID, principal: CurrentPrincipal, session: DbSession, ctx: IdentityCtx
     ) -> BusinessPrincipal:
         is_agent = allows(principal.roles, "agent.onboard")
         is_staff = allow_staff and allows(principal.roles, "business.moderate")
         if not (is_agent or is_staff):
             raise Forbidden("auth.role_required")
+        await enforce_staff_mfa(principal, session, ctx)
         await set_rls_context(
             session, user_id=principal.user_id, platform_roles=frozenset(principal.roles)
         )

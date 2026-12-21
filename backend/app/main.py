@@ -24,6 +24,7 @@ from app.api.v1 import (
 from app.core.channels import ChannelRegistry
 from app.core.config import Settings, get_settings
 from app.core.errors import register_error_handlers
+from app.core.field_crypto import FieldCipher
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
 from app.core.scanner import MalwareScanner
@@ -91,6 +92,7 @@ def create_app(
         keyring=build_keyring(settings),
         hasher=hasher,
         channels=channels or build_channel_registry(settings),
+        cipher=FieldCipher.from_settings(settings),
     )
     storage = storage or build_storage(settings, hasher)
     media_ctx = MediaContext(settings=settings, storage=storage, scanner=scanner or NoopScanner())

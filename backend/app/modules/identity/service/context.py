@@ -2,6 +2,7 @@ from dataclasses import dataclass
 
 from app.core.channels import ChannelRegistry
 from app.core.config import Settings
+from app.core.field_crypto import FieldCipher
 from app.core.security import Hasher, JwtKeyring
 
 
@@ -13,3 +14,4 @@ class IdentityContext:
     keyring: JwtKeyring
     hasher: Hasher
     channels: ChannelRegistry
+    cipher: FieldCipher | None = None  # protects second-factor secrets (S11-02)

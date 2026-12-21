@@ -6373,6 +6373,179 @@
         "title": "MetricsOut",
         "type": "object"
       },
+      "MfaCodeIn": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "examples": [
+              "123456"
+            ],
+            "maxLength": 9,
+            "minLength": 6,
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "MfaCodeIn",
+        "type": "object"
+      },
+      "MfaEnrolmentOut": {
+        "properties": {
+          "otpauth_uri": {
+            "description": "Same key as an otpauth:// link (shown as a QR code)",
+            "title": "Otpauth Uri",
+            "type": "string"
+          },
+          "secret": {
+            "description": "Base32 key to type into an authenticator app",
+            "title": "Secret",
+            "type": "string"
+          }
+        },
+        "required": [
+          "secret",
+          "otpauth_uri"
+        ],
+        "title": "MfaEnrolmentOut",
+        "type": "object"
+      },
+      "MfaRecoveryCodesOut": {
+        "properties": {
+          "recovery_codes": {
+            "description": "Shown once. Each works one time.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Recovery Codes",
+            "type": "array"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MfaStatusOut"
+          }
+        },
+        "required": [
+          "recovery_codes",
+          "status"
+        ],
+        "title": "MfaRecoveryCodesOut",
+        "type": "object"
+      },
+      "MfaResetIn": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "MfaResetIn",
+        "type": "object"
+      },
+      "MfaStatusOut": {
+        "properties": {
+          "enrolled": {
+            "title": "Enrolled",
+            "type": "boolean"
+          },
+          "locked_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locked Until"
+          },
+          "recovery_codes_left": {
+            "title": "Recovery Codes Left",
+            "type": "integer"
+          },
+          "required": {
+            "description": "True for platform staff while enforcement is on",
+            "title": "Required",
+            "type": "boolean"
+          },
+          "verified": {
+            "description": "This device has proven its factor within the window",
+            "title": "Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enrolled",
+          "required",
+          "verified",
+          "recovery_codes_left"
+        ],
+        "title": "MfaStatusOut",
+        "type": "object"
+      },
+      "MfaVerifiedOut": {
+        "properties": {
+          "recovery_codes_left": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set when a recovery code was used to get in",
+            "title": "Recovery Codes Left"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MfaStatusOut"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "MfaVerifiedOut",
+        "type": "object"
+      },
+      "MfaVerifyIn": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "maxLength": 9,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "recovery_code": {
+            "anyOf": [
+              {
+                "maxLength": 24,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recovery Code"
+          }
+        },
+        "title": "MfaVerifyIn",
+        "type": "object"
+      },
       "MinVersions": {
         "properties": {
           "mobile": {
@@ -15784,6 +15957,53 @@
           }
         },
         "summary": "Give the person with this phone a platform role",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/users/{user_id}/mfa/reset": {
+      "post": {
+        "description": "They enrol again at next sign-in and lose every verified device now. Needs your own verified second factor; recorded in the audit log with the reason.",
+        "operationId": "reset_mfa_v1_admin_users__user_id__mfa_reset_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MfaResetIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Clear a colleague's second factor (lost phone, no recovery codes)",
         "tags": [
           "admin"
         ]
@@ -25330,6 +25550,211 @@
         "summary": "Invitations to my verified number",
         "tags": [
           "me"
+        ]
+      }
+    },
+    "/v1/me/mfa": {
+      "delete": {
+        "operationId": "disable_v1_me_mfa_delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MfaCodeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Turn the second factor off (not for platform staff)",
+        "tags": [
+          "me",
+          "mfa"
+        ]
+      },
+      "get": {
+        "operationId": "get_status_v1_me_mfa_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MfaStatusOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Second-factor state of this device",
+        "tags": [
+          "me",
+          "mfa"
+        ]
+      }
+    },
+    "/v1/me/mfa/enrol": {
+      "post": {
+        "description": "Returns the secret once. Nothing is active until `/enrol/confirm` succeeds.",
+        "operationId": "begin_v1_me_mfa_enrol_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MfaEnrolmentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Start enrolling an authenticator app",
+        "tags": [
+          "me",
+          "mfa"
+        ]
+      }
+    },
+    "/v1/me/mfa/enrol/confirm": {
+      "post": {
+        "operationId": "confirm_v1_me_mfa_enrol_confirm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MfaCodeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MfaRecoveryCodesOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Prove the app works; returns the recovery codes (once)",
+        "tags": [
+          "me",
+          "mfa"
+        ]
+      }
+    },
+    "/v1/me/mfa/recovery-codes": {
+      "post": {
+        "operationId": "regenerate_v1_me_mfa_recovery_codes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MfaCodeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MfaRecoveryCodesOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Replace the recovery codes (needs a current authenticator code)",
+        "tags": [
+          "me",
+          "mfa"
+        ]
+      }
+    },
+    "/v1/me/mfa/verify": {
+      "post": {
+        "description": "Send `code` (6 digits) or `recovery_code`. 401 `mfa.code_invalid`; 429 `mfa.locked` after repeated wrong codes.",
+        "operationId": "verify_v1_me_mfa_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MfaVerifyIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MfaVerifiedOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Step-up: unlock staff routes on this device",
+        "tags": [
+          "me",
+          "mfa"
         ]
       }
     },
