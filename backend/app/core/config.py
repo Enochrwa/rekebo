@@ -154,6 +154,12 @@ class Settings(BaseSettings):
     mfa_lock_seconds: int = 5 * 60
     mfa_recovery_codes: int = 10
 
+    # --- Observability and request limits (S11-03, S11-01) -------------------------------------
+    sentry_dsn: str | None = None  # GlitchTip (Sentry-compatible); unset = reporting off
+    sentry_traces_sample_rate: float = 0.0
+    metrics_token: str | None = None  # bearer for /metrics; unset = endpoint hidden outside dev
+    max_json_body_bytes: int = 1024 * 1024
+
     # Number of trusted reverse proxies in front of the API (Caddy = 1). 0 ⇒ ignore
     # X-Forwarded-For entirely.
     trusted_proxy_count: int = 0

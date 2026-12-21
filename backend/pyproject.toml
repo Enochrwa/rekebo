@@ -23,6 +23,7 @@ dependencies = [
   "dramatiq==2.2.1",
   "redis>=7.4,<8",
   "segno==1.6.6",
+  "sentry-sdk>=2.0",
 ]
 
 [dependency-groups]
