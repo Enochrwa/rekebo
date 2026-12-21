@@ -129,7 +129,7 @@ export function ShopRepairScreen({ businessId, ticketId }: { businessId: string;
           </Card>
         ) : <Button title={t('repairs.move.cancelled')} variant="ghost" onPress={() => setCancelling(true)} testID="cancel-repair" />
       ) : null}
-      {err ? <ErrorBanner error={err} /> : null}
+      {err ? <ErrorBanner error={err} onReload={() => { move.reset(); evidence.reset(); remove.reset(); handover.reset(); void refresh(); }} /> : null}
 
       <Heading>{t('repairs.history')}</Heading>
       {x.events.map((e) => (

@@ -1,4 +1,4 @@
-import type { AuthManager } from '@rekebo/api-client';
+import { ApiError, type AuthManager } from '@rekebo/api-client';
 import * as ImageManipulator from 'expo-image-manipulator';
 import { call } from './call';
 
@@ -39,21 +39,61 @@ export async function compressForUpload(uri: string, mime?: string | null): Prom
   }
 }
 
+/** Where a photo upload stands, kept by the caller (the outbox row) so a restart carries on instead of starting over. */
+export interface UploadResume {
+  /** Asset created on the server whose bytes may or may not have arrived. */
+  pendingId?: string | undefined;
+  remember(id: string): Promise<void> | void;
+}
+
+const failedWith = (e: unknown, ...codes: string[]): boolean => e instanceof ApiError && codes.includes(e.code);
+const gone = (e: unknown): boolean => e instanceof ApiError && (e.status === 404 || e.status === 410);
+
+async function putBytes(target: { url: string; method: string; headers: Record<string, string> }, blob: Blob): Promise<void> {
+  const put = await fetch(target.url, { method: target.method, headers: target.headers, body: blob });
+  if (!put.ok) throw new Error(`upload failed: ${put.status}`);
+}
+
 /**
  * create → PUT the bytes to the presigned URL → complete (same flow as the web wizard).
  * `uri` is a local file the camera/picker produced; it is compressed here (`compressForUpload`),
  * and the server re-encodes and strips EXIF/GPS regardless.
+ *
+ * With `resume` the flow survives a dropped connection or a killed app (S10-03): the asset id is
+ * remembered right after `create`; on the next try we first ask to finish it (the bytes may have
+ * arrived), then ask for a fresh upload URL for the SAME asset, and only start over when the server
+ * no longer knows it (expired, gone, or an older server without the endpoint).
  */
-export async function uploadPhoto(auth: AuthManager, uri: string, purpose: PhotoPurpose, mime?: string | null): Promise<Uploaded> {
+export async function uploadPhoto(auth: AuthManager, uri: string, purpose: PhotoPurpose, mime?: string | null, resume?: UploadResume): Promise<Uploaded> {
   const small = await compressForUpload(uri, mime);
   const blob = await (await fetch(small.uri)).blob();
+  const finish = (id: string) => call(auth.client.POST('/v1/media/{media_id}/complete', { params: { path: { media_id: id } } }));
+
+  let id = resume?.pendingId;
+  if (id) {
+    try {
+      return { id: (await finish(id)).id };
+    } catch (e) {
+      if (gone(e)) id = undefined;
+      else if (!failedWith(e, 'media.not_uploaded')) throw e;
+    }
+  }
+  if (id) {
+    try {
+      const target = await call(auth.client.POST('/v1/media/{media_id}/upload-target', { params: { path: { media_id: id } } }));
+      await putBytes(target.upload, blob);
+      return { id: (await finish(id)).id };
+    } catch (e) {
+      if (!gone(e) && !failedWith(e, 'media.not_pending')) throw e;
+      // The server no longer has this upload open: fall through and start a new one.
+    }
+  }
   const created = await call(
     auth.client.POST('/v1/media', { body: { purpose, content_type: imageType(blob.type || small.mime), size_bytes: blob.size } }),
   );
-  const put = await fetch(created.upload.url, { method: created.upload.method, headers: created.upload.headers, body: blob });
-  if (!put.ok) throw new Error(`upload failed: ${put.status}`);
-  const done = await call(auth.client.POST('/v1/media/{media_id}/complete', { params: { path: { media_id: created.id } } }));
-  return { id: done.id };
+  await resume?.remember(created.id);
+  await putBytes(created.upload, blob);
+  return { id: (await finish(created.id)).id };
 }
 
 /** Chat photos have their own endpoints; the upload API above is unchanged for older app versions. */

@@ -12,11 +12,14 @@ export interface ClientConfig {
   flags: Record<string, unknown>;
   maintenance_message?: string | null;
   store_url?: string | null;
+  latest_version?: { mobile?: string | null };
 }
 
 export interface Flags {
   push: boolean;
   outbox: boolean;
+  shopMode: boolean;
+  resumableUploads: boolean;
 }
 
 const CACHE_KEY = 'rekebo.client_config';
@@ -26,8 +29,12 @@ export const EMPTY_CONFIG: ClientConfig = { min_supported_version: {}, flags: {}
 /** A flag is on unless the server says `false`: a missing key must never switch a feature off. */
 export function flagsOf(config: ClientConfig | null): Flags {
   const f = config?.flags ?? {};
-  return { push: f['push'] !== false, outbox: f['outbox'] !== false };
+  return { push: f['push'] !== false, outbox: f['outbox'] !== false, shopMode: f['shop_mode'] !== false, resumableUploads: f['resumable_uploads'] !== false };
 }
+
+/** A newer build exists on the store but this one still works: a gentle, dismissible nudge. */
+export const updateAvailable = (config: ClientConfig | null, version: string): boolean =>
+  !updateRequired(config, version) && isOlder(version, config?.latest_version?.mobile);
 
 export const updateRequired = (config: ClientConfig | null, version: string): boolean =>
   isOlder(version, config?.min_supported_version?.mobile);
@@ -41,6 +48,7 @@ function parse(raw: unknown): ClientConfig | null {
     flags: r.flags && typeof r.flags === 'object' ? r.flags : {},
     maintenance_message: typeof r.maintenance_message === 'string' ? r.maintenance_message : null,
     store_url: typeof r.store_url === 'string' ? r.store_url : null,
+    latest_version: r.latest_version && typeof r.latest_version === 'object' ? r.latest_version : {},
   };
 }
 
@@ -74,6 +82,21 @@ const ConfigCtx = createContext<Ctx>({ config: null, flags: flagsOf(null) });
 
 export const useClientConfig = (): ClientConfig | null => useContext(ConfigCtx).config;
 export const useFlags = (): Flags => useContext(ConfigCtx).flags;
+
+/** Home-screen banner for `updateAvailable`; hidden for the rest of the session once dismissed. */
+export function UpdateAvailableBanner({ version = appVersion() }: { version?: string }) {
+  const { t } = useI18n();
+  const config = useClientConfig();
+  const [hidden, setHidden] = useState(false);
+  if (hidden || !updateAvailable(config, version)) return null;
+  return (
+    <View style={{ gap: 8 }} testID="update-available">
+      <Muted>{t('gate.update.available')}</Muted>
+      <Button title={t('gate.update.action')} onPress={() => void Linking.openURL(config?.store_url || FALLBACK_STORE)} testID="update-open-store" />
+      <Button title={t('gate.update.later')} variant="ghost" onPress={() => setHidden(true)} testID="update-later" />
+    </View>
+  );
+}
 
 function UpdateRequiredScreen({ url }: { url: string }) {
   const { t } = useI18n();

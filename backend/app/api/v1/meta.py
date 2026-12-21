@@ -21,8 +21,13 @@ class MinVersions(BaseModel):
     mobile: str
 
 
+class LatestVersions(BaseModel):
+    mobile: str | None = None
+
+
 class ClientConfig(BaseModel):
     min_supported_version: MinVersions
+    latest_version: LatestVersions = LatestVersions()
     flags: dict[str, Any]
     maintenance_message: str | None = None
     store_url: str | None = None
@@ -48,7 +53,13 @@ async def client_config(settings: Settings = Depends(get_settings)) -> ClientCon
         min_supported_version=MinVersions(
             web=settings.min_supported_web_version, mobile=settings.min_supported_mobile_version
         ),
-        flags={"push": settings.push_enabled, "outbox": True},
+        latest_version=LatestVersions(mobile=settings.latest_mobile_version),
+        flags={
+            "push": settings.push_enabled,
+            "outbox": True,
+            "shop_mode": settings.shop_mode_enabled,
+            "resumable_uploads": True,
+        },
         store_url=settings.mobile_store_url,
         maintenance_message=settings.maintenance_message,
     )

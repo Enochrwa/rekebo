@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { radius, space, truthLabel } from '@rekebo/design-tokens';
-import { friendlyErrors } from '@/lib/call';
+import { friendlyErrors, isConflict } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import type { Freshness } from '@/lib/search';
 import { Banner, Button } from './controls';
@@ -83,8 +83,18 @@ export function Muted({ children }: { children: ReactNode }) {
 }
 
 /** Friendly, translated error(s) for any thrown value. Several field problems show as several lines. */
-export function ErrorBanner({ error }: { error: unknown }) {
+export function ErrorBanner({ error, onReload, onKeep }: { error: unknown; onReload?: () => void; onKeep?: () => void }) {
   const { t } = useI18n();
+  // Someone else (another phone, a teammate) changed it first: say so, and offer a way forward.
+  if (isConflict(error) && (onReload || onKeep)) {
+    return (
+      <View style={{ gap: 8 }} testID="conflict">
+        <Banner kind="error">{t(onKeep ? 'conflict.bodyKeep' : 'conflict.body')}</Banner>
+        {onKeep ? <Button title={t('conflict.keep')} onPress={onKeep} testID="conflict-keep" /> : null}
+        {onReload ? <Button title={t('conflict.reload')} variant="secondary" onPress={onReload} testID="conflict-reload" /> : null}
+      </View>
+    );
+  }
   const refs = friendlyErrors(error);
   return <Banner kind="error">{refs.map((r) => t(r.key, r.values)).join('\n')}</Banner>;
 }

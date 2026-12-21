@@ -14,7 +14,9 @@
     "title": "Qu'est-ce qui est à réparer ?",
     "subtitle": "Trois devis honnêtes, près de chez vous, aujourd'hui.",
     "getApp": "Téléchargez l'application Rekebo",
-    "getAppHint": "Plus rapide sur réseau lent ; vos demandes attendent le réseau."
+    "getAppHint": "Plus rapide sur réseau lent ; vos demandes attendent le réseau.",
+    "getAppShop": "Gérez votre boutique depuis votre téléphone",
+    "getAppShopHint": "Recevez les nouvelles demandes, devis et messages en alerte, même avec une connexion lente."
   },
   "truth": {
     "measured": "Mesuré",
@@ -1938,7 +1940,8 @@
       "add": "Enregistrer",
       "remove": "Retirer",
       "removeNamed": "Retirer : {text}"
-    }
+    },
+    "queued": "Enregistré sur ce téléphone. Il sera envoyé dès que vous serez en ligne."
   },
   "passport": {
     "title": "Mes appareils",
@@ -2527,7 +2530,9 @@
     "update": {
       "title": "Mettez Rekebo à jour",
       "body": "Cette version de l'application est trop ancienne pour fonctionner en sécurité. Mettez-la à jour depuis le magasin pour continuer.",
-      "action": "Ouvrir le magasin"
+      "action": "Ouvrir le magasin",
+      "available": "Une nouvelle version de Rekebo est disponible.",
+      "later": "Plus tard"
     },
     "maintenance": {
       "title": "Rekebo est en maintenance",
@@ -2586,5 +2591,15 @@
     "imeiEnd": "IMEI se terminant par {n}",
     "serialEnd": "Série se terminant par {n}",
     "open": "Ouvrir"
+  },
+  "conflict": {
+    "body": "Cela a changé sur un autre téléphone ou par un collègue pendant que vous regardiez. Chargez la dernière version et vérifiez avant de réessayer.",
+    "bodyKeep": "Un collègue a modifié ce devis pendant que vous le modifiiez. Vos modifications sont toujours là. Enregistrez les vôtres par-dessus, ou chargez les siennes et perdez les vôtres.",
+    "keep": "Enregistrer ma version",
+    "reload": "Charger la dernière version"
+  },
+  "shopmode": {
+    "summary": "{n} nouvelles demandes · {r} réparations en cours · {c} prêtes à retirer",
+    "overdue": "{n} réparations sont en retard"
   }
 }

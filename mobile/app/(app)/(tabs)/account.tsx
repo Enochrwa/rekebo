@@ -6,6 +6,9 @@ import { ConsentsSection } from '@/account/ConsentsSection';
 import { ProfileSection } from '@/account/ProfileSection';
 import { SessionsSection } from '@/account/SessionsSection';
 import { useI18n } from '@/lib/i18n';
+import { useOutbox } from '@/lib/outbox-provider';
+import { PushSection } from '@/lib/push/PushPrompt';
+import { unregisterPush } from '@/lib/push/registration';
 import { push } from '@/lib/nav';
 import { Button, useTheme } from '@/ui';
 
@@ -14,18 +17,24 @@ export default function Account() {
   const th = useTheme();
   const auth = useAuthManager();
   const router = useRouter();
+  const box = useOutbox();
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 24, gap: 28, paddingBottom: 64 }} keyboardShouldPersistTaps="handled">
       <ClaimsCard />
       <ProfileSection />
       <ConsentsSection />
+      <PushSection />
       <SessionsSection />
+      {box.items.length > 0 ? <Button variant="secondary" title={t('outbox.link', { n: box.waiting })} onPress={() => push(router, '/outbox')} testID="account-open-outbox" /> : null}
+      <Button variant="secondary" title={t('passport.title')} onPress={() => push(router, '/devices')} testID="account-open-devices" />
       <Button variant="secondary" title={t('technician.link')} onPress={() => push(router, '/technician')} testID="open-technician" />
       <Button variant="secondary" title={t('privacy.link')} onPress={() => push(router, '/privacy')} testID="open-privacy" />
       <Button
         variant="secondary"
         title={t('auth.signOut')}
         onPress={async () => {
+          // Stop alerts for this phone first; a failure here never blocks signing out.
+          await unregisterPush(auth).catch(() => undefined);
           await auth.logout();
           router.dismissAll?.();
         }}

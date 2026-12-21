@@ -1,6 +1,7 @@
 import * as SQLite from 'expo-sqlite';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
+import { afterFirstPaint } from './defer';
 import { useAuthManager, useAuthState } from '@/auth/auth-provider';
 import { onRegainedConnection, isOnline } from './connectivity';
 import { useFlags } from './client-config';
@@ -44,7 +45,11 @@ export function OutboxProvider({ children }: { children: ReactNode }) {
     if (!signedIn || !enabled) return;
     let off: (() => void)[] = [];
     let cancelled = false;
+    let cancelDefer: () => void = () => undefined;
     void (async () => {
+      // Opening the database is not needed to draw the first screen: let it draw first.
+      await new Promise<void>((resolve) => { cancelDefer = afterFirstPaint(resolve, 150); });
+      if (cancelled) return;
       const db = await SQLite.openDatabaseAsync('rekebo-outbox.db');
       const next = new Outbox({ db, handlers: buildHandlers(auth), online: isOnline });
       await next.init();
@@ -59,7 +64,7 @@ export function OutboxProvider({ children }: { children: ReactNode }) {
       refresh();
       void next.flush();
     })();
-    return () => { cancelled = true; off.forEach((f) => f()); setBox(null); setItems([]); };
+    return () => { cancelled = true; cancelDefer(); off.forEach((f) => f()); setBox(null); setItems([]); };
   }, [auth, signedIn, enabled]);
 
   const enqueue = useCallback(async (kind: string, payload: Record<string, unknown>, key?: string) => { await box?.enqueue(kind, payload, key); }, [box]);

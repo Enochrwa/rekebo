@@ -117,6 +117,38 @@ async def create_upload(
     return CreatedUpload(asset, upload, s.media_upload_url_ttl_seconds, s.media_max_upload_bytes)
 
 
+async def reissue_upload(
+    session: AsyncSession,
+    ctx: MediaContext,
+    *,
+    asset_id: UUID,
+    user_id: UUID,
+    now: datetime,
+) -> CreatedUpload:
+    """A fresh upload URL for an upload that was started and not finished (S10-03).
+
+    A phone that lost its connection or was killed between `create` and `complete` keeps only the
+    asset id. Asking again for a target lets it carry on with the same asset: the bytes are simply
+    written again (same key, same content type and size) and `complete` stays idempotent. Nothing
+    new is created, so a flaky connection cannot leave a trail of orphaned uploads."""
+    asset = await repo.get(session, asset_id, lock=True)
+    if asset is None or asset.owner_user_id != user_id or asset.purpose in OWN_ENDPOINTS:
+        raise NotFound("media.not_found")
+    if asset.status != "pending":
+        raise AppError("media.not_pending", status=409, title="This upload is already finished")
+    if asset.expires_at <= now:
+        raise AppError("media.upload_expired", status=410, title="Upload expired")
+    s = ctx.settings
+    upload = await ctx.storage.presign_upload(
+        bucket=PRIVATE,
+        key=_incoming_key(asset.id),
+        content_type=asset.declared_content_type,
+        size_bytes=asset.declared_size_bytes,
+        expires_in=s.media_upload_url_ttl_seconds,
+    )
+    return CreatedUpload(asset, upload, s.media_upload_url_ttl_seconds, s.media_max_upload_bytes)
+
+
 async def _reject(
     session: AsyncSession, ctx: MediaContext, asset: MediaAsset, code: str, status: int = 422
 ) -> AppError:

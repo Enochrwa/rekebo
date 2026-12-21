@@ -67,6 +67,30 @@ async def create_media(
 
 
 @router.post(
+    "/{media_id}/upload-target",
+    response_model=CreateMediaOut,
+    summary="A fresh upload URL for an unfinished upload (resume)",
+    description=(
+        "For a phone that started an upload and lost the connection or was closed before "
+        "`complete`. Same asset, new presigned URL: PUT the bytes again, then complete. "
+        "409 `media.not_pending` once the asset is finished or rejected, 410 when it expired."
+    ),
+)
+async def upload_target(
+    media_id: UUID, request: Request, principal: CurrentPrincipal, session: DbSession
+) -> CreateMediaOut:
+    created = await service.reissue_upload(
+        session, _ctx(request), asset_id=media_id, user_id=principal.user_id, now=utcnow()
+    )
+    return CreateMediaOut(
+        id=created.asset.id,
+        upload=UploadTarget(method="PUT", url=created.upload.url, headers=created.upload.headers),
+        expires_in=created.expires_in,
+        max_bytes=created.max_bytes,
+    )
+
+
+@router.post(
     "/{media_id}/complete",
     response_model=MediaOut,
     summary="Finish an upload: scan, strip metadata, build variants",

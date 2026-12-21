@@ -46,6 +46,8 @@ describe('Get the app', () => {
     expect(shown({ url: undefined, userAgent: 'Android Mobile' })).toBe('');
     expect(shown({ url: 'https://play.google.com/x', userAgent: 'Windows' })).toBe('');
     expect(shown({ url: 'https://play.google.com/x', userAgent: 'Android Mobile' })).toContain('href="https://play.google.com/x"');
+    // The shop page asks shop staff to work from their phone, in its own words (S10).
+    expect(shown({ url: 'https://play.google.com/x', userAgent: 'Android Mobile', variant: 'shop' } as never)).toContain(messages.en.home.getAppShop);
   });
 });
 

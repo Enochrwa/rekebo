@@ -14,7 +14,9 @@
     "title": "What needs fixing?",
     "subtitle": "Three honest quotes, near you, today.",
     "getApp": "Get the Rekebo app",
-    "getAppHint": "Faster on slow networks, and your requests wait for the network."
+    "getAppHint": "Faster on slow networks, and your requests wait for the network.",
+    "getAppShop": "Run your shop from your phone",
+    "getAppShopHint": "Get new requests, quotes and messages as alerts, even on a slow connection."
   },
   "truth": {
     "measured": "Measured",
@@ -1938,7 +1940,8 @@
       "add": "Save reply",
       "remove": "Remove",
       "removeNamed": "Remove: {text}"
-    }
+    },
+    "queued": "Saved on this phone. It will send when you are online."
   },
   "passport": {
     "title": "My devices",
@@ -2527,7 +2530,9 @@
     "update": {
       "title": "Please update Rekebo",
       "body": "This version of the app is too old to work safely. Update it from the store to continue.",
-      "action": "Open the store"
+      "action": "Open the store",
+      "available": "A newer version of Rekebo is available.",
+      "later": "Not now"
     },
     "maintenance": {
       "title": "Rekebo is being maintained",
@@ -2586,5 +2591,15 @@
     "imeiEnd": "IMEI ends in {n}",
     "serialEnd": "Serial ends in {n}",
     "open": "Open"
+  },
+  "conflict": {
+    "body": "This changed on another phone or by a teammate while you were looking. Load the latest and check it before you try again.",
+    "bodyKeep": "A teammate changed this quote while you were editing. Your edits are still here. Save yours over theirs, or load theirs and lose your edits.",
+    "keep": "Save my version",
+    "reload": "Load the latest"
+  },
+  "shopmode": {
+    "summary": "{n} new requests · {r} repairs in progress · {c} ready to collect",
+    "overdue": "{n} repairs are overdue"
   }
 }

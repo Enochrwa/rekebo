@@ -162,4 +162,7 @@ function limitValues(e: ApiError): { values?: Record<string, number> } {
 
 export const friendlyError = (error: unknown): MessageRef => friendlyErrors(error)[0]!;
 
+/** The server says what the person was looking at is out of date (412), or sent no version (428). */
+export const isConflict = (e: unknown): boolean => e instanceof ApiError && (e.status === 412 || e.code === 'precondition.failed');
+
 export const isNetworkError = (e: unknown): boolean => e instanceof NetworkError;

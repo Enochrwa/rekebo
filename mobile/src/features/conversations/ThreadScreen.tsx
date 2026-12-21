@@ -5,7 +5,10 @@ import { PhotoStrip, type Photo } from '@/features/shop/PhotoStrip';
 import { newKey } from '@/features/quotes/model';
 import { useAuthManager } from '@/auth/auth-provider';
 import { useI18n } from '@/lib/i18n';
+import { isNetworkError } from '@/lib/call';
 import { uploadChatPhoto } from '@/lib/media';
+import { CHAT_KIND, type QueuedChat } from '@/lib/outbox-handlers';
+import { useOutbox } from '@/lib/outbox-provider';
 import { Banner, Button, Chip, ErrorBanner, Heading, Loading, Muted, RetryBlock, TextField, useTheme } from '@/ui';
 import { useConversationApi } from './api';
 import { inOrder, looksLikePhone, MAX_BODY, MAX_PHOTOS, REPORT_REASONS, type Message, type Outgoing, type Side } from './model';
@@ -34,11 +37,12 @@ function Bubble({ m, onReport }: { m: Message; onReport: () => void }) {
 
 /** One conversation: history (polled), quick replies, photos, block and report. */
 export function ThreadScreen({ side, conversationId }: { side: Side; conversationId: string }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const th = useTheme();
   const qc = useQueryClient();
   const api = useConversationApi(side);
   const auth = useAuthManager();
+  const box = useOutbox();
   const scope = side.businessId ?? 'me';
   const [text, setText] = useState('');
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -73,6 +77,17 @@ export function ThreadScreen({ side, conversationId }: { side: Side; conversatio
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [newest, conversationId]);
 
+  // Messages written without a connection wait on this phone (same key on replay: never posted twice).
+  const waiting = box.items.filter((i) => i.kind === CHAT_KIND && (i.payload as Partial<QueuedChat>).conversationId === conversationId);
+  const waitingCount = waiting.length;
+  const prevWaiting = useRef(waitingCount);
+  useEffect(() => {
+    if (waitingCount < prevWaiting.current) refresh();
+    prevWaiting.current = waitingCount;
+    // `refresh` only invalidates queries; a shrinking queue means something just went out.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [waitingCount]);
+
   const send = useMutation({
     mutationFn: (m: Outgoing) => api.send(conversationId, m),
     onSuccess: (_d, m) => {
@@ -80,7 +95,16 @@ export function ThreadScreen({ side, conversationId }: { side: Side; conversatio
       if (!m.quickReply) { setText(''); setPhotos([]); setAttach(false); }
       refresh();
     },
-    onError: (_e, m) => setFailed(m),
+    onError: (e, m) => {
+      if (isNetworkError(e) && box.ready) {
+        const queued: QueuedChat = { side, conversationId, message: m, lang: locale as 'rw' | 'en' | 'fr' };
+        void box.enqueue(CHAT_KIND, queued, m.key);
+        setFailed(null);
+        if (!m.quickReply) { setText(''); setPhotos([]); setAttach(false); }
+        return;
+      }
+      setFailed(m);
+    },
   });
   const block = useMutation({ mutationFn: (on: boolean) => api.setBlocked(conversationId, on), onSuccess: () => { setConfirmBlock(false); refresh(); } });
   const report = useMutation({
@@ -113,6 +137,18 @@ export function ThreadScreen({ side, conversationId }: { side: Side; conversatio
         {history.isError ? <RetryBlock error={history.error} hasCache={!!history.data} onRetry={() => void history.refetch()} /> : null}
         {history.isSuccess && messages.length === 0 ? <Muted>{t('chat.noMessages')}</Muted> : null}
         {messages.map((m) => <Bubble key={m.id} m={m} onReport={() => { report.reset(); setReporting(m.id); }} />)}
+        {waiting.map((w) => {
+          const q = w.payload as Partial<QueuedChat>;
+          return (
+            <View key={w.id} testID={`queued-${w.id}`} style={{ alignItems: 'flex-end', gap: 2 }}>
+              <View style={{ maxWidth: '85%', borderRadius: 16, padding: 10, backgroundColor: th.card, opacity: 0.8 }}>
+                <Text style={{ color: th.text, fontSize: 16 }}>{q.message?.body ?? q.message?.quickReply ?? t('chat.photo', { n: 1 })}</Text>
+              </View>
+              <Muted>{w.status === 'failed' ? t('outbox.status.failed') : t('outbox.status.pending')}</Muted>
+            </View>
+          );
+        })}
+        {waitingCount > 0 ? <Banner>{t('chat.queued')}</Banner> : null}
         {report.isSuccess ? <Banner kind="success">{t('chat.reported')}</Banner> : null}
         {reporting ? (
           <View style={{ gap: 8 }}>

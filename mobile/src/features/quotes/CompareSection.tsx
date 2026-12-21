@@ -97,7 +97,7 @@ export function CompareSection({ requestId, enabled }: { requestId: string; enab
           </View>
         </Banner>
       ) : null}
-      {decide.isError ? <ErrorBanner error={decide.error} /> : null}
+      {decide.isError ? <ErrorBanner error={decide.error} onReload={() => { decide.reset(); void qc.invalidateQueries({ queryKey: key }); }} /> : null}
     </View>
   );
 }

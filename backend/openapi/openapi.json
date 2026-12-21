@@ -1468,6 +1468,10 @@
             "title": "Flags",
             "type": "object"
           },
+          "latest_version": {
+            "$ref": "#/components/schemas/LatestVersions",
+            "default": {}
+          },
           "maintenance_message": {
             "anyOf": [
               {
@@ -5335,6 +5339,23 @@
           "items"
         ],
         "title": "KitPage",
+        "type": "object"
+      },
+      "LatestVersions": {
+        "properties": {
+          "mobile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mobile"
+          }
+        },
+        "title": "LatestVersions",
         "type": "object"
       },
       "LineIn": {
@@ -11121,6 +11142,126 @@
           "slug"
         ],
         "title": "ShopMini",
+        "type": "object"
+      },
+      "ShopModeOut": {
+        "properties": {
+          "generated_at": {
+            "format": "date-time",
+            "title": "Generated At",
+            "type": "string"
+          },
+          "shops": {
+            "items": {
+              "$ref": "#/components/schemas/ShopModeShop"
+            },
+            "title": "Shops",
+            "type": "array"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/ShopModeTotals"
+          }
+        },
+        "required": [
+          "shops",
+          "totals",
+          "generated_at"
+        ],
+        "title": "ShopModeOut",
+        "type": "object"
+      },
+      "ShopModeShop": {
+        "properties": {
+          "counts": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DashboardOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null for a shop that is not active: nothing to work on yet."
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "needs_attention": {
+            "description": "New requests + overdue repairs + ready for collection + unread messages.",
+            "title": "Needs Attention",
+            "type": "integer"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "verification_tier": {
+            "title": "Verification Tier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "role",
+          "verification_tier",
+          "status",
+          "needs_attention"
+        ],
+        "title": "ShopModeShop",
+        "type": "object"
+      },
+      "ShopModeTotals": {
+        "properties": {
+          "active_repairs": {
+            "title": "Active Repairs",
+            "type": "integer"
+          },
+          "needs_attention": {
+            "title": "Needs Attention",
+            "type": "integer"
+          },
+          "new_requests": {
+            "title": "New Requests",
+            "type": "integer"
+          },
+          "ready_for_collection": {
+            "title": "Ready For Collection",
+            "type": "integer"
+          },
+          "shops": {
+            "title": "Shops",
+            "type": "integer"
+          },
+          "unread_messages": {
+            "title": "Unread Messages",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "shops",
+          "new_requests",
+          "active_repairs",
+          "ready_for_collection",
+          "unread_messages",
+          "needs_attention"
+        ],
+        "title": "ShopModeTotals",
         "type": "object"
       },
       "ShopQuoteOut": {
@@ -26000,6 +26141,28 @@
         ]
       }
     },
+    "/v1/me/shop-mode": {
+      "get": {
+        "description": "At most 10 shops. Every role sees its own shops; counts are per shop.",
+        "operationId": "shop_mode_v1_me_shop_mode_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopModeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "My shops with what needs doing (one call for the phone)",
+        "tags": [
+          "mobile"
+        ]
+      }
+    },
     "/v1/me/technician-profile": {
       "get": {
         "operationId": "my_passport_v1_me_technician_profile_get",
@@ -26804,6 +26967,50 @@
           }
         },
         "summary": "Finish an upload: scan, strip metadata, build variants",
+        "tags": [
+          "media"
+        ]
+      }
+    },
+    "/v1/media/{media_id}/upload-target": {
+      "post": {
+        "description": "For a phone that started an upload and lost the connection or was closed before `complete`. Same asset, new presigned URL: PUT the bytes again, then complete. 409 `media.not_pending` once the asset is finished or rejected, 410 when it expired.",
+        "operationId": "upload_target_v1_media__media_id__upload_target_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "media_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Media Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateMediaOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "A fresh upload URL for an unfinished upload (resume)",
         "tags": [
           "media"
         ]

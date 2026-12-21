@@ -12,6 +12,7 @@ import { push } from '@/lib/nav';
 import { Banner, Button, Card, EmptyState, ErrorBanner, Heading, Loading, Muted, RetryBlock, TierBadge, useTheme } from '@/ui';
 import { OpenChatButton } from '@/features/conversations/OpenChatButton';
 import { CompareSection } from '@/features/quotes/CompareSection';
+import { PushPromptCard } from '@/lib/push/PushPrompt';
 import { isClosed } from './model';
 
 type Lang = 'rw' | 'en' | 'fr';
@@ -44,6 +45,7 @@ export function MyRequestsScreen() {
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 12 }}>
+      {items.length > 0 ? <PushPromptCard /> : null}
       <Button title={t('repairs.mine')} variant="secondary" onPress={() => push(router, '/repairs')} testID="open-my-repairs" />
       <Button title={t('passport.title')} variant="secondary" onPress={() => push(router, '/devices')} testID="open-my-devices" />
       {list.isPending ? <Loading /> : null}

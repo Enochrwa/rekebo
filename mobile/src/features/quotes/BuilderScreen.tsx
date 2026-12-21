@@ -108,6 +108,16 @@ export function QuoteBuilderScreen({ businessId, requestId }: { businessId: stri
     },
   });
 
+  /** After a conflict: fetch the current version. `load` replaces the screen with it; otherwise the edits stay and only the version tag moves on. */
+  async function takeLatest(load: boolean) {
+    if (!quoteId) return;
+    const { data, etag: tag } = await callTagged(auth.client.GET('/v1/businesses/{business_id}/quotes/{quote_id}', { params: { path: { ...base, quote_id: quoteId }, query: { lang: locale } } }));
+    etag.current = tag;
+    save.reset();
+    send.reset();
+    if (load) { setDraft(fromShopQuote(data)); setSaved(false); } else { save.mutate(); }
+  }
+
   const problem = draftProblem(draft);
   const r = request.data;
   if (request.isLoading) return <Loading />;
@@ -119,7 +129,7 @@ export function QuoteBuilderScreen({ businessId, requestId }: { businessId: stri
       <QuoteFields value={draft} onChange={(v) => { setDraft(v); setSaved(false); }} suggestions={suggestions.data} />
       {problem ? <Muted>{t(`quotes.builder.${problem}`)}</Muted> : null}
       {saved ? <Banner kind="success">{t('quotes.builder.saved')}</Banner> : null}
-      {save.isError || send.isError ? <ErrorBanner error={save.error ?? send.error} /> : null}
+      {save.isError || send.isError ? <ErrorBanner error={save.error ?? send.error} onKeep={() => void takeLatest(false)} onReload={() => void takeLatest(true)} /> : null}
       <Button title={t('quotes.builder.saveDraft')} variant="secondary" loading={save.isPending} disabled={problem !== null || send.isPending} onPress={() => save.mutate()} testID="save-draft" />
       {confirming ? (
         <Banner kind="info">

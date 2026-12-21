@@ -19,3 +19,6 @@ jobs:
       - name: Metro bundles the app (monorepo resolution smoke test)
         run: pnpm --filter mobile export:check
         env: { CI: '1', EXPO_NO_TELEMETRY: '1', EXPO_OFFLINE: '1' }
+      - name: JS bundle stays within the low-end-phone budget (S10-04)
+        run: pnpm --filter mobile bundle:budget
+        env: { CI: '1', EXPO_NO_TELEMETRY: '1', EXPO_OFFLINE: '1' }
