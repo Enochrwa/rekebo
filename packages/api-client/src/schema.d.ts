@@ -123,6 +123,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/device-models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Curation List */
+        get: operations["curation_list_v1_admin_device_models_get"];
+        put?: never;
+        /** Add Model */
+        post: operations["add_model_v1_admin_device_models_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/device-models/{model_id}/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Profile */
+        put: operations["save_profile_v1_admin_device_models__model_id__profile_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/disputes": {
         parameters: {
             query?: never;
@@ -1333,6 +1368,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Impact */
+        get: operations["shop_impact_v1_businesses__business_id__impact_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/insights": {
         parameters: {
             query?: never;
@@ -2325,6 +2377,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/device-catalogue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Device Catalogue */
+        get: operations["device_catalogue_v1_device_catalogue_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/device-catalogue/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Device Profile */
+        get: operations["device_profile_v1_device_catalogue__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/device-models": {
         parameters: {
             query?: never;
@@ -2410,6 +2496,40 @@ export interface paths {
          * @description Request the code with `POST /guest/otp`.
          */
         post: operations["guest_verify_v1_guest_verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/health-questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Health Questions */
+        get: operations["health_questions_v1_health_questions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Impact */
+        get: operations["public_impact_v1_impact_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2730,6 +2850,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/devices/{device_id}/health-checks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Health History */
+        get: operations["health_history_v1_me_devices__device_id__health_checks_get"];
+        put?: never;
+        /** Run Health Check */
+        post: operations["run_health_check_v1_me_devices__device_id__health_checks_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/{device_id}/know": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Know My Device */
+        get: operations["know_my_device_v1_me_devices__device_id__know_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/devices/{device_id}/notes": {
         parameters: {
             query?: never;
@@ -2930,6 +3085,23 @@ export interface paths {
         put?: never;
         /** Customer Withdraw */
         post: operations["customer_withdraw_v1_me_disputes__dispute_id__withdraw_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Impact */
+        get: operations["my_impact_v1_me_impact_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3161,6 +3333,58 @@ export interface paths {
         post?: never;
         /** Stop notifying a phone */
         delete: operations["remove_v1_me_push_tokens__token_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/reminder-preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reminder Prefs */
+        get: operations["reminder_prefs_v1_me_reminder_preferences_get"];
+        /** Set Reminder Prefs */
+        put: operations["set_reminder_prefs_v1_me_reminder_preferences_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Reminders */
+        get: operations["my_reminders_v1_me_reminders_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/reminders/{reminder_id}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dismiss Reminder */
+        post: operations["dismiss_reminder_v1_me_reminders__reminder_id__dismiss_post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -4628,6 +4852,19 @@ export interface components {
             /** Request Status */
             request_status: string;
         };
+        /** ComponentStat */
+        ComponentStat: {
+            /** Component */
+            component: string;
+            /** Devices */
+            devices: number;
+            /**
+             * Truth Label
+             * @default measured
+             * @enum {string}
+             */
+            truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
+        };
         /** ConsentGrantIn */
         ConsentGrantIn: {
             /**
@@ -4830,6 +5067,36 @@ export interface components {
         CsrfOut: {
             /** Csrf Token */
             csrf_token: string | null;
+        };
+        /**
+         * CuratedModelOut
+         * @description Curation view: every model, with its profile (draft or published) when there is one.
+         */
+        CuratedModelOut: {
+            /** Brand */
+            brand: string;
+            /** Category */
+            category: string;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /**
+             * Model Id
+             * Format: uuid
+             */
+            model_id: string;
+            /** Name */
+            name: string;
+            profile?: components["schemas"]["ModelProfileIn"] | null;
+            /** Slug */
+            slug?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "none" | "draft" | "published";
         };
         /** CustomerQuoteOut */
         CustomerQuoteOut: {
@@ -5439,6 +5706,16 @@ export interface components {
             /** Slug */
             slug: string;
         };
+        /** FindingOut */
+        FindingOut: {
+            /** Code */
+            code: string;
+            /**
+             * Severity
+             * @enum {string}
+             */
+            severity: "watch" | "act";
+        };
         /** FromTemplateIn */
         FromTemplateIn: {
             /** Answers */
@@ -5529,6 +5806,47 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** HealthCheckIn */
+        HealthCheckIn: {
+            /** Answers */
+            answers: {
+                [key: string]: string;
+            };
+            /** Screenshot Media Id */
+            screenshot_media_id?: string | null;
+        };
+        /** HealthCheckOut */
+        HealthCheckOut: {
+            /** Answers */
+            answers: {
+                [key: string]: string;
+            };
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Findings */
+            findings: components["schemas"]["FindingOut"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Overall
+             * @enum {string}
+             */
+            overall: "good" | "watch" | "act";
+            /** Screenshot Url */
+            screenshot_url?: string | null;
+            /**
+             * Truth Label
+             * @default reported
+             * @enum {string}
+             */
+            truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
+        };
         /**
          * HealthIn
          * @description The owner's answers. Every one is optional and is labelled Reported.
@@ -5603,6 +5921,24 @@ export interface components {
             primary: boolean;
             /** Verified */
             verified: boolean;
+        };
+        /**
+         * ImpactOut
+         * @description An estimate, never a measurement. `devices`/`grams` are null below the privacy floor.
+         */
+        ImpactOut: {
+            /** Devices */
+            devices: number | null;
+            /** Grams */
+            grams: number | null;
+            /** Method Version */
+            method_version: string;
+            /**
+             * Truth Label
+             * @default estimated
+             * @enum {string}
+             */
+            truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
         };
         /**
          * InsightsOut
@@ -5898,6 +6234,21 @@ export interface components {
         LatestVersions: {
             /** Mobile */
             mobile?: string | null;
+        };
+        /** Line */
+        Line: {
+            /** En */
+            en: string;
+            /**
+             * Fr
+             * @default
+             */
+            fr: string;
+            /**
+             * Rw
+             * @default
+             */
+            rw: string;
         };
         /** LineIn */
         LineIn: {
@@ -6357,6 +6708,101 @@ export interface components {
             /** Web */
             web: string;
         };
+        /** ModelProfileIn */
+        ModelProfileIn: {
+            /** Care Tips */
+            care_tips?: components["schemas"]["Line"][];
+            /** Common Issues */
+            common_issues?: components["schemas"]["Line"][];
+            /** Limits */
+            limits?: components["schemas"]["Line"][];
+            /** Release Year */
+            release_year?: number | null;
+            /** Source Note */
+            source_note?: string | null;
+            /** Specs */
+            specs?: components["schemas"]["SpecRow"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "published";
+            /** Strengths */
+            strengths?: components["schemas"]["Line"][];
+            /** Support Until */
+            support_until?: string | null;
+            /**
+             * Truth Label
+             * @enum {string}
+             */
+            truth_label: "manufacturer" | "reported" | "estimated";
+        };
+        /** ModelProfileOut */
+        ModelProfileOut: {
+            /** Brand */
+            brand: string;
+            /** Care Tips */
+            care_tips: string[];
+            /** Category */
+            category: string;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Common Issues */
+            common_issues: string[];
+            /** Limits */
+            limits: string[];
+            /** Name */
+            name: string;
+            /** Release Year */
+            release_year: number | null;
+            repair_stats?: components["schemas"]["RepairStatsOut"] | null;
+            /** Slug */
+            slug: string;
+            /** Source Note */
+            source_note: string | null;
+            /** Specs */
+            specs: components["schemas"]["SpecRow"][];
+            /** Strengths */
+            strengths: string[];
+            /** Support Until */
+            support_until: string | null;
+            /**
+             * Truth Label
+             * @enum {string}
+             */
+            truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** ModelSummaryOut */
+        ModelSummaryOut: {
+            /** Brand */
+            brand: string;
+            /** Category */
+            category: string;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Name */
+            name: string;
+            /** Release Year */
+            release_year: number | null;
+            /** Slug */
+            slug: string;
+            /**
+             * Truth Label
+             * @enum {string}
+             */
+            truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
+        };
         /** ModerationIn */
         ModerationIn: {
             /** Reason */
@@ -6438,6 +6884,18 @@ export interface components {
         MyPassportOut: {
             preview: components["schemas"]["PublicTechnicianOut"] | null;
             profile: components["schemas"]["ProfileOut"] | null;
+        };
+        /** NewModelIn */
+        NewModelIn: {
+            /** Brand */
+            brand: string;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Name */
+            name: string;
         };
         /** NoteIn */
         NoteIn: {
@@ -7084,6 +7542,13 @@ export interface components {
             /** Slug */
             slug: string;
         };
+        /** QuestionOut */
+        QuestionOut: {
+            /** Answers */
+            answers: string[];
+            /** Id */
+            id: string;
+        };
         /** QueueOut */
         QueueOut: {
             /** Items */
@@ -7389,6 +7854,73 @@ export interface components {
             receipt_media_id?: string | null;
             /** Serial */
             serial?: string | null;
+        };
+        /** ReminderOut */
+        ReminderOut: {
+            /** Device */
+            device: string;
+            /**
+             * Device Id
+             * Format: uuid
+             */
+            device_id: string;
+            /**
+             * Due At
+             * Format: date-time
+             */
+            due_at: string;
+            /** Expires On */
+            expires_on: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "warranty_expiry" | "battery_check";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "scheduled" | "sent";
+        };
+        /** ReminderPrefsIn */
+        ReminderPrefsIn: {
+            /** Battery */
+            battery?: boolean | null;
+            /** Battery Interval Days */
+            battery_interval_days?: number | null;
+            /** Warranty */
+            warranty?: boolean | null;
+            /** Warranty Lead Days */
+            warranty_lead_days?: number | null;
+        };
+        /** ReminderPrefsOut */
+        ReminderPrefsOut: {
+            /** Battery */
+            battery: boolean;
+            /** Battery Interval Days */
+            battery_interval_days: number;
+            /** Warranty */
+            warranty: boolean;
+            /** Warranty Lead Days */
+            warranty_lead_days: number;
+        };
+        /** RepairStatsOut */
+        RepairStatsOut: {
+            /** Components */
+            components: components["schemas"]["ComponentStat"][];
+            /** Devices Repaired */
+            devices_repaired: number;
+            /**
+             * Truth Label
+             * @default measured
+             * @enum {string}
+             */
+            truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
         };
         /** ReplyIn */
         ReplyIn: {
@@ -8321,6 +8853,13 @@ export interface components {
             approved_at: string;
             /** Sha256 */
             sha256: string;
+        };
+        /** SpecRow */
+        SpecRow: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
         };
         /** StaffDisputeOut */
         StaffDisputeOut: {
@@ -9325,6 +9864,106 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    curation_list_v1_admin_device_models_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CuratedModelOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_model_v1_admin_device_models_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewModelIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CuratedModelOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_profile_v1_admin_device_models__model_id__profile_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModelProfileIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CuratedModelOut"];
+                };
             };
             /** @description Validation Error */
             422: {
@@ -11888,6 +12527,37 @@ export interface operations {
             };
         };
     };
+    shop_impact_v1_businesses__business_id__impact_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImpactOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     insights_v1_businesses__business_id__insights_get: {
         parameters: {
             query?: {
@@ -14250,6 +14920,72 @@ export interface operations {
             };
         };
     };
+    device_catalogue_v1_device_catalogue_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                category_id?: string | null;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelSummaryOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    device_profile_v1_device_catalogue__slug__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelProfileOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     device_models_v1_device_models_get: {
         parameters: {
             query?: {
@@ -14416,6 +15152,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    health_questions_v1_health_questions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionOut"][];
+                };
+            };
+        };
+    };
+    public_impact_v1_impact_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImpactOut"];
                 };
             };
         };
@@ -15110,6 +15886,105 @@ export interface operations {
             };
         };
     };
+    health_history_v1_me_devices__device_id__health_checks_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthCheckOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    run_health_check_v1_me_devices__device_id__health_checks_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HealthCheckIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthCheckOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    know_my_device_v1_me_devices__device_id__know_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelProfileOut"] | null;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     add_note_v1_me_devices__device_id__notes_post: {
         parameters: {
             query?: never;
@@ -15575,6 +16450,26 @@ export interface operations {
             };
         };
     };
+    my_impact_v1_me_impact_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImpactOut"];
+                };
+            };
+        };
+    };
     my_invitations_v1_me_invitations_get: {
         parameters: {
             query?: never;
@@ -15976,6 +16871,108 @@ export interface operations {
             header?: never;
             path: {
                 token_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reminder_prefs_v1_me_reminder_preferences_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReminderPrefsOut"];
+                };
+            };
+        };
+    };
+    set_reminder_prefs_v1_me_reminder_preferences_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReminderPrefsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReminderPrefsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_reminders_v1_me_reminders_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReminderOut"][];
+                };
+            };
+        };
+    };
+    dismiss_reminder_v1_me_reminders__reminder_id__dismiss_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reminder_id: string;
             };
             cookie?: never;
         };

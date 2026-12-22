@@ -7,8 +7,8 @@ from datetime import UTC, date, datetime, timedelta
 # question id -> allowed answers. Clients translate `health.q.<id>` and `health.a.<answer>`.
 QUESTIONS: dict[str, tuple[str, ...]] = {
     "powers_on": ("yes", "no"),
-    "screen": ("good", "scratched", "cracked", "not_working"),
-    "battery": ("good", "drains_fast", "swollen", "not_charging"),
+    "screen": ("intact", "scratched", "cracked"),
+    "battery": ("good", "drains_fast", "swollen"),
     "charging_port": ("good", "loose", "broken"),
     "heat": ("never", "sometimes", "often"),
     "storage": ("plenty", "low", "full"),
@@ -20,10 +20,8 @@ RULES: dict[tuple[str, str], tuple[str, str]] = {
     ("powers_on", "no"): ("no_power", "act"),
     ("screen", "scratched"): ("screen_scratched", "watch"),
     ("screen", "cracked"): ("screen_cracked", "act"),
-    ("screen", "not_working"): ("screen_dead", "act"),
     ("battery", "drains_fast"): ("battery_wear", "watch"),
     ("battery", "swollen"): ("battery_swollen", "act"),
-    ("battery", "not_charging"): ("battery_not_charging", "act"),
     ("charging_port", "loose"): ("port_loose", "watch"),
     ("charging_port", "broken"): ("port_broken", "act"),
     ("heat", "sometimes"): ("runs_warm", "watch"),

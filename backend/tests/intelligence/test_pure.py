@@ -1,6 +1,7 @@
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
+from app.modules.devices.schemas import HealthIn
 from app.modules.impact import service as impact
 from app.modules.intelligence.service import pure
 
@@ -54,3 +55,9 @@ def test_localised_lines_skip_untranslated_placeholders() -> None:
     items = [{"en": "Good camera", "rw": "[rw-todo] Good camera", "fr": "Bon appareil photo"}]
     assert pure.localised(items, "rw") == ["Good camera"]
     assert pure.localised(items, "fr") == ["Bon appareil photo"]
+
+
+def test_every_answer_is_a_value_the_passport_accepts() -> None:
+    for question, answers in pure.QUESTIONS.items():
+        for answer in answers:
+            HealthIn.model_validate(pure.passport_fields({question: answer}))
