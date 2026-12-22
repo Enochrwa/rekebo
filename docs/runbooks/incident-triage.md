@@ -11,7 +11,7 @@
 ## First five minutes
 
 1. **Is it us?** `curl -fsS https://api.rekebo.com/v1/meta/ready` — 200 means the API and database answer.
-2. **What changed?** The last deploy (GitHub Actions `deploy-prod`) or a flag flip. A release in the last hour → [rollback.md](rollback.md).
+2. **What changed?** The last deploy (see the release thread) or a flag flip. A release in the last hour → [rollback.md](rollback.md).
 3. **Look at the dashboard** "Rekebo — API and queues": 5xx ratio, p95, outbox backlog and oldest waiting item, messages sent vs failed.
 4. **Logs**: `docker compose -f infra/docker/compose.prod.yml logs --since 15m api worker | grep -E '"status": 5|error'`. Logs carry `request_id`; the same id is in the `X-Request-Id` header a user can read out and in GlitchTip.
 5. **Contain with a flag before you debug**: `SHOP_MODE_ENABLED=false`, `PUSH_ENABLED=false` in `/etc/rekebo/prod.env`, then `docker compose ... up -d api`. Clients read these through `/v1/meta/client-config` and hide the feature.
