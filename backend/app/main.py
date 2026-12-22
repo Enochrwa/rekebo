@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager, suppress
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.metrics import router as metrics_router
 from app.api.v1 import (
     conversations,
     devices,
@@ -24,7 +25,11 @@ from app.api.v1 import (
 from app.core.channels import ChannelRegistry
 from app.core.config import Settings, get_settings
 from app.core.errors import register_error_handlers
+from app.core.errors_report import init_error_reporting
+from app.core.field_crypto import FieldCipher
+from app.core.headers import BodyLimitMiddleware, SecurityHeadersMiddleware
 from app.core.logging import configure_logging
+from app.core.metrics import MetricsMiddleware
 from app.core.middleware import RequestContextMiddleware
 from app.core.scanner import MalwareScanner
 from app.core.security import Hasher, build_keyring
@@ -81,7 +86,7 @@ def create_app(
         version=settings.app_version,
         docs_url=None if settings.is_production else "/docs",
         redoc_url=None,
-        openapi_url="/v1/openapi.json",
+        openapi_url=None if settings.is_production else "/v1/openapi.json",
         lifespan=lifespan,
     )
     app.state.settings = settings
@@ -91,6 +96,7 @@ def create_app(
         keyring=build_keyring(settings),
         hasher=hasher,
         channels=channels or build_channel_registry(settings),
+        cipher=FieldCipher.from_settings(settings),
     )
     storage = storage or build_storage(settings, hasher)
     media_ctx = MediaContext(settings=settings, storage=storage, scanner=scanner or NoopScanner())
@@ -120,6 +126,10 @@ def create_app(
         allow_credentials=True,
     )
     app.add_middleware(RequestContextMiddleware)
+    app.add_middleware(MetricsMiddleware)
+    if not isinstance(storage, LocalStorage):  # local dev storage takes raw uploads through the API
+        app.add_middleware(BodyLimitMiddleware, max_bytes=settings.max_json_body_bytes)
+    app.add_middleware(SecurityHeadersMiddleware, hsts=settings.cookie_secure)
     register_error_handlers(app)
 
     v1 = APIRouter(prefix="/v1")
@@ -148,6 +158,8 @@ def create_app(
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))
     app.include_router(v1)
+    app.include_router(metrics_router)
+    init_error_reporting(settings)
     return app
 
 

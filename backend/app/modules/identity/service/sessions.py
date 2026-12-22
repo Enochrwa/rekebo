@@ -30,6 +30,8 @@ class Principal:
     user_id: UUID
     session_id: UUID
     roles: frozenset[str]
+    # When this device last proved its second factor (S11-02); None = never in this session.
+    mfa_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -151,6 +153,7 @@ async def refresh(
             user_id=row.user_id,
             family_id=row.family_id,
             parent_id=row.id,
+            mfa_verified_at=row.mfa_verified_at,
             refresh_hash=hash_refresh_token(new_token),
             device_label=row.device_label,
             client=(client or row.client or None) and (client or row.client or "")[:80],
@@ -185,7 +188,12 @@ async def authenticate_access_token(
         raise Unauthorized("auth.session_revoked")
     if now - head.last_seen_at > TOUCH_AFTER:
         head.last_seen_at = now
-    return Principal(user_id=claims.user_id, session_id=claims.session_id, roles=claims.roles)
+    return Principal(
+        user_id=claims.user_id,
+        session_id=claims.session_id,
+        roles=claims.roles,
+        mfa_at=head.mfa_verified_at,
+    )
 
 
 async def logout_family(

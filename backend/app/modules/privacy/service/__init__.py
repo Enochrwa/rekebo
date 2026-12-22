@@ -301,6 +301,8 @@ async def erase_rows(
     await run("push_tokens", "DELETE FROM push_tokens WHERE user_id = :u")
     await run("notifications", "DELETE FROM notifications WHERE user_id = :u")
     await run("notification_prefs", "DELETE FROM notification_prefs WHERE user_id = :u")
+    await run("mfa_recovery_codes", "DELETE FROM mfa_recovery_codes WHERE user_id = :u")
+    await run("mfa_factors", "DELETE FROM mfa_factors WHERE user_id = :u")
     await run("sessions", "DELETE FROM sessions WHERE user_id = :u")
     await run("identifiers", "DELETE FROM user_identifiers WHERE user_id = :u")
     await run("memberships", "DELETE FROM memberships WHERE user_id = :u")

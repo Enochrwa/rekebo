@@ -2,7 +2,6 @@ import { Tabs } from 'expo-router';
 import { useAuthState } from '@/auth/auth-provider';
 import { isAgentUser } from '@/features/agent/AgentHomeScreen';
 import { useUnreadMessages } from '@/features/conversations/api';
-//DEL from '@/features/agent/AgentHomeScreen';
 import { useShopBadge } from '@/features/shop/shop-mode';
 import { useI18n } from '@/lib/i18n';
 import { useTheme } from '@/ui';

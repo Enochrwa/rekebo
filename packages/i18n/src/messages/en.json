@@ -169,7 +169,9 @@
       "remove": "Remove",
       "thumb": "Photo {n}",
       "uploading": "Uploading photo…",
-      "denied": "Camera or photo access is off. Turn it on in your phone settings."
+      "denied": "Camera or photo access is off. Turn it on in your phone settings.",
+      "retry": "Try this photo again",
+      "stalled": "Photo that did not finish uploading"
     },
     "verification": {
       "title": "Verification",
@@ -443,7 +445,8 @@
       "ios": "iPhone",
       "lastSeen": "Last seen {when}",
       "remove": "Stop notifications"
-    }
+    },
+    "security": "Security"
   },
   "nav": {
     "signIn": "Sign in",
@@ -989,7 +992,11 @@
         "admin": "Admin",
         "moderator": "Moderator",
         "agent": "Field agent"
-      }
+      },
+      "resetMfa": "Reset second step",
+      "resetMfaReason": "Why? (kept in the audit log)",
+      "resetMfaConfirm": "Reset",
+      "resetMfaDone": "Second step cleared. They will set it up again at next sign-in."
     },
     "kits": {
       "mint": "Create a batch of QR kits",
@@ -1389,6 +1396,18 @@
     },
     "summary": {
       "bad_range": "Choose a range of up to one year."
+    },
+    "mfa": {
+      "code_invalid": "That code is not right. Check the app and try again.",
+      "locked": "Too many wrong codes. Wait a few minutes and try again.",
+      "already_enrolled": "The second step is already on.",
+      "not_enrolled": "The second step is not set up yet.",
+      "not_started": "Start the setup again.",
+      "required_for_role": "Staff accounts cannot turn the second step off.",
+      "cannot_reset_self": "Ask another admin to reset your second step.",
+      "step_up_required": "Enter your authenticator code to continue.",
+      "enrolment_required": "Set up the second step to continue.",
+      "one_code_required": "Type one code."
     }
   },
   "requests": {
@@ -2546,8 +2565,8 @@
     "waiting": "Waiting to send ({n})",
     "link": "Waiting to send ({n}) — open the list",
     "kind": {
-      "request.create": "Repair request",
-      "chat.send": "Message"
+      "request_create": "Repair request",
+      "chat_send": "Message"
     },
     "status": {
       "pending": "Waiting for a connection",
@@ -2601,5 +2620,140 @@
   "shopmode": {
     "summary": "{n} new requests · {r} repairs in progress · {c} ready to collect",
     "overdue": "{n} repairs are overdue"
+  },
+  "mfa": {
+    "title": "Second step sign-in",
+    "intro": "Add an authenticator app (Google Authenticator, Authy, Microsoft Authenticator, FreeOTP). When you sign in on a new device you will type a 6-digit code from it.",
+    "requiredStaff": "Staff accounts must use a second step. Set it up to continue.",
+    "stepUpStaff": "Enter the 6-digit code from your authenticator app to open staff tools on this device.",
+    "on": "On",
+    "off": "Off",
+    "status": "Second step is {state}",
+    "verifiedHere": "Verified on this device",
+    "codesLeft": "Recovery codes left: {count}",
+    "locked": "Too many wrong codes. Try again after {time}.",
+    "start": "Set up authenticator",
+    "step1": "1. Install an authenticator app on your phone.",
+    "step2": "2. Scan this picture, or type the key by hand.",
+    "qrLabel": "QR code for your authenticator app",
+    "secretLabel": "Setup key",
+    "copy": "Copy",
+    "copied": "Copied",
+    "openApp": "Open in authenticator app",
+    "step3": "3. Type the 6-digit code the app shows.",
+    "codeLabel": "6-digit code",
+    "confirm": "Turn on",
+    "verify": "Verify",
+    "verifyTitle": "Verify it is you",
+    "useRecovery": "Use a recovery code instead",
+    "useCode": "Use the authenticator code",
+    "recoveryLabel": "Recovery code",
+    "recoveryTitle": "Save your recovery codes",
+    "recoveryWarn": "Each code works once. Keep them somewhere safe, not on this phone only. They are shown now and never again.",
+    "recoveryCopy": "Copy all",
+    "recoveryDownload": "Download",
+    "recoverySaved": "I have saved these codes",
+    "done": "Done",
+    "regenerate": "Make new recovery codes",
+    "regenerateHint": "Type a current code to replace your recovery codes. The old ones stop working.",
+    "disable": "Turn off",
+    "disableHint": "Type a current code to turn the second step off.",
+    "staffCannotDisable": "Staff accounts cannot turn this off.",
+    "recoveryUsed": "Recovery code accepted. {count} left. Make new ones soon."
+  },
+  "legal": {
+    "draftNotice": "Draft text. It becomes official after legal review.",
+    "privacy": {
+      "title": "Privacy notice",
+      "updated": "Last updated: {date}",
+      "sections": [
+        {
+          "h": "Who we are",
+          "p": "Rekebo runs the service you are using: a place to find repair shops, ask for quotes and keep a record of your repairs. Rekebo is the controller of your personal data under Rwanda’s Law No. 058/2021."
+        },
+        {
+          "h": "What we collect",
+          "p": "Your phone number and the name you give us. What you create: repair requests, photos, messages with shops, quotes, reviews, and the devices you register. Basic technical data to keep the service safe: a hashed network address, device type, and sign-in times. If you allow it, your approximate location to show shops nearby, and alerts on your phone."
+        },
+        {
+          "h": "Why we use it",
+          "p": "To sign you in, connect you with shops, send you the updates you asked for, keep the service safe, and prevent fraud. We ask for your consent for optional things such as alerts and marketing, and you can withdraw it at any time in Settings."
+        },
+        {
+          "h": "Who sees it",
+          "p": "Shops see what you send them. Other people see only what you choose to make public, such as a review or a device history link you share. Service providers help us send messages, host data and find errors; they only process data for us. We do not sell personal data."
+        },
+        {
+          "h": "Where it is stored",
+          "p": "Our data is hosted in Rwanda. Some providers that send messages or help us find errors work outside Rwanda; we use them only with the authorisation or legal basis that the law requires."
+        },
+        {
+          "h": "How long we keep it",
+          "p": "We keep data only as long as it is needed for the purpose. When you delete your account, your personal details are removed after a 14-day period in which you can change your mind. A device’s repair history can stay without your identity so that its record stays valid. Security records are kept so we can investigate problems."
+        },
+        {
+          "h": "Your rights",
+          "p": "You can see, correct, download and delete your data and object to its use in Settings → My data and privacy. If you need help, contact us. You may also complain to the National Cyber Security Authority (NCSA)."
+        },
+        {
+          "h": "How we protect it",
+          "p": "Phone numbers and sensitive identifiers are protected with encryption and keyed hashing, access is limited by role, staff accounts need a second step to sign in, and we check our defences regularly."
+        },
+        {
+          "h": "Children",
+          "p": "You must be old enough to agree to these terms where you live. A child’s device can only be registered through a parent or guardian’s account."
+        },
+        {
+          "h": "Contact and changes",
+          "p": "Questions or requests: {email}. If we change this notice in a way that matters, we will tell you in the app before it applies."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "updated": "Last updated: {date}",
+      "sections": [
+        {
+          "h": "What Rekebo is",
+          "p": "Rekebo is a platform where people find repair shops, ask for quotes and keep repair records. Shops are independent businesses. Rekebo is not the repairer and does not do the repair."
+        },
+        {
+          "h": "Your account",
+          "p": "Use your own phone number. Keep your device safe and tell us if you lose it. You are responsible for what is done with your account. You must be old enough to agree to these terms where you live."
+        },
+        {
+          "h": "What you may and may not do",
+          "p": "Be honest. Do not post false reviews, threaten or abuse anyone, upload content you have no right to share, try to break or bypass the service, or use it to sell stolen goods."
+        },
+        {
+          "h": "Quotes, prices and repairs",
+          "p": "A quote is an offer from a shop, not from Rekebo. The shop and you agree on price and work. Prices shown in search may be out of date: look at the freshness label and confirm with the shop."
+        },
+        {
+          "h": "Reviews and content",
+          "p": "You keep your rights to what you write and upload. You allow Rekebo to show it as part of the service. We may remove content that breaks these terms."
+        },
+        {
+          "h": "Warranty cards and records",
+          "p": "A warranty card records what a shop promised. Rekebo keeps and shows the record; the promise is the shop’s, not Rekebo’s."
+        },
+        {
+          "h": "Problems and disputes",
+          "p": "If something goes wrong, tell the shop first. You can open a dispute in the app and Rekebo may help both sides reach an agreement. Rekebo’s help is mediation, not a court decision."
+        },
+        {
+          "h": "Our responsibility",
+          "p": "We work to keep Rekebo available and accurate, but we cannot promise it will never be interrupted. We are not responsible for the quality of a shop’s work. Nothing here limits rights you have under Rwandan law."
+        },
+        {
+          "h": "Ending your use",
+          "p": "You can delete your account at any time in Settings. We may suspend an account that breaks these terms."
+        },
+        {
+          "h": "Changes and law",
+          "p": "If we change these terms in a way that matters, we will tell you in the app first. These terms follow the laws of Rwanda. Contact: {email}."
+        }
+      ]
+    }
   }
 }

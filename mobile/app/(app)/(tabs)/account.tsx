@@ -7,6 +7,7 @@ import { ProfileSection } from '@/account/ProfileSection';
 import { SessionsSection } from '@/account/SessionsSection';
 import { useI18n } from '@/lib/i18n';
 import { useOutbox } from '@/lib/outbox-provider';
+import { SecuritySection } from '@/features/security/Mfa';
 import { PushSection } from '@/lib/push/PushPrompt';
 import { unregisterPush } from '@/lib/push/registration';
 import { push } from '@/lib/nav';
@@ -24,6 +25,7 @@ export default function Account() {
       <ProfileSection />
       <ConsentsSection />
       <PushSection />
+      <SecuritySection />
       <SessionsSection />
       {box.items.length > 0 ? <Button variant="secondary" title={t('outbox.link', { n: box.waiting })} onPress={() => push(router, '/outbox')} testID="account-open-outbox" /> : null}
       <Button variant="secondary" title={t('passport.title')} onPress={() => push(router, '/devices')} testID="account-open-devices" />

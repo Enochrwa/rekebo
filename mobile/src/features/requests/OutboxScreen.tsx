@@ -8,8 +8,8 @@ function Row({ item, onRetry, onDiscard }: { item: OutboxItem; onRetry: () => vo
   const { t } = useI18n();
   const photos = Array.isArray(item.payload['photos']) ? (item.payload['photos'] as unknown[]).length : 0;
   return (
-    <Card label={t(`outbox.kind.${item.kind}`)} testID={`outbox-${item.id}`}>
-      <Heading>{t(`outbox.kind.${item.kind}`)}</Heading>
+    <Card label={t(`outbox.kind.${item.kind.replace('.', '_')}`)} testID={`outbox-${item.id}`}>
+      <Heading>{t(`outbox.kind.${item.kind.replace('.', '_')}`)}</Heading>
       <Muted>{t(`outbox.status.${item.status}`)}</Muted>
       {photos ? <Muted>{t('outbox.photos', { n: photos })}</Muted> : null}
       {item.attempts ? <Muted>{t('outbox.attempts', { n: item.attempts })}</Muted> : null}

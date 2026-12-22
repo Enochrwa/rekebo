@@ -169,7 +169,9 @@
       "remove": "Retirer",
       "thumb": "Photo {n}",
       "uploading": "Envoi de la photo…",
-      "denied": "Accès caméra/photos désactivé. Activez-le dans les réglages du téléphone."
+      "denied": "Accès caméra/photos désactivé. Activez-le dans les réglages du téléphone.",
+      "retry": "Réessayer cette photo",
+      "stalled": "Photo dont l’envoi n’a pas abouti"
     },
     "verification": {
       "title": "Vérification",
@@ -443,7 +445,8 @@
       "ios": "iPhone",
       "lastSeen": "Vu pour la dernière fois {when}",
       "remove": "Arrêter les notifications"
-    }
+    },
+    "security": "Sécurité"
   },
   "nav": {
     "signIn": "Se connecter",
@@ -989,7 +992,11 @@
         "admin": "Admin",
         "moderator": "Modérateur",
         "agent": "Agent de terrain"
-      }
+      },
+      "resetMfa": "Réinitialiser la deuxième étape",
+      "resetMfaReason": "Pourquoi ? (conservé dans le journal d’audit)",
+      "resetMfaConfirm": "Réinitialiser",
+      "resetMfaDone": "Deuxième étape effacée. La personne la reconfigurera à la prochaine connexion."
     },
     "kits": {
       "mint": "Créer un lot de kits QR",
@@ -1389,6 +1396,18 @@
     },
     "summary": {
       "bad_range": "Choisissez une période d'un an au maximum."
+    },
+    "mfa": {
+      "code_invalid": "Ce code n’est pas correct. Vérifiez l’application et réessayez.",
+      "locked": "Trop de codes erronés. Attendez quelques minutes.",
+      "already_enrolled": "La deuxième étape est déjà activée.",
+      "not_enrolled": "La deuxième étape n’est pas encore configurée.",
+      "not_started": "Recommencez la configuration.",
+      "required_for_role": "Les comptes du personnel ne peuvent pas désactiver la deuxième étape.",
+      "cannot_reset_self": "Demandez à un autre administrateur de réinitialiser votre deuxième étape.",
+      "step_up_required": "Saisissez votre code d’authentification pour continuer.",
+      "enrolment_required": "Configurez la deuxième étape pour continuer.",
+      "one_code_required": "Saisissez un seul code."
     }
   },
   "requests": {
@@ -2546,8 +2565,8 @@
     "waiting": "En attente d'envoi ({n})",
     "link": "En attente d'envoi ({n}) — ouvrir la liste",
     "kind": {
-      "request.create": "Demande de réparation",
-      "chat.send": "Message"
+      "request_create": "Demande de réparation",
+      "chat_send": "Message"
     },
     "status": {
       "pending": "En attente de connexion",
@@ -2601,5 +2620,140 @@
   "shopmode": {
     "summary": "{n} nouvelles demandes · {r} réparations en cours · {c} prêtes à retirer",
     "overdue": "{n} réparations sont en retard"
+  },
+  "mfa": {
+    "title": "Connexion en deux étapes",
+    "intro": "Ajoutez une application d’authentification (Google Authenticator, Authy, Microsoft Authenticator, FreeOTP). Sur un nouvel appareil, vous saisirez un code à 6 chiffres.",
+    "requiredStaff": "Les comptes du personnel doivent utiliser la deuxième étape. Configurez-la pour continuer.",
+    "stepUpStaff": "Saisissez le code à 6 chiffres de votre application d’authentification pour ouvrir les outils du personnel sur cet appareil.",
+    "on": "Activée",
+    "off": "Désactivée",
+    "status": "Deuxième étape : {state}",
+    "verifiedHere": "Vérifié sur cet appareil",
+    "codesLeft": "Codes de secours restants : {count}",
+    "locked": "Trop de codes erronés. Réessayez après {time}.",
+    "start": "Configurer l’application",
+    "step1": "1. Installez une application d’authentification sur votre téléphone.",
+    "step2": "2. Scannez cette image ou saisissez la clé à la main.",
+    "qrLabel": "QR code pour votre application d’authentification",
+    "secretLabel": "Clé de configuration",
+    "copy": "Copier",
+    "copied": "Copié",
+    "openApp": "Ouvrir dans l’application",
+    "step3": "3. Saisissez le code à 6 chiffres affiché par l’application.",
+    "codeLabel": "Code à 6 chiffres",
+    "confirm": "Activer",
+    "verify": "Vérifier",
+    "verifyTitle": "Confirmez que c’est vous",
+    "useRecovery": "Utiliser un code de secours",
+    "useCode": "Utiliser le code de l’application",
+    "recoveryLabel": "Code de secours",
+    "recoveryTitle": "Enregistrez vos codes de secours",
+    "recoveryWarn": "Chaque code ne sert qu’une fois. Gardez-les en lieu sûr, pas seulement sur ce téléphone. Ils ne s’affichent qu’une fois.",
+    "recoveryCopy": "Tout copier",
+    "recoveryDownload": "Télécharger",
+    "recoverySaved": "J’ai enregistré ces codes",
+    "done": "Terminé",
+    "regenerate": "Créer de nouveaux codes de secours",
+    "regenerateHint": "Saisissez un code actuel pour remplacer vos codes de secours. Les anciens cesseront de fonctionner.",
+    "disable": "Désactiver",
+    "disableHint": "Saisissez un code actuel pour désactiver la deuxième étape.",
+    "staffCannotDisable": "Les comptes du personnel ne peuvent pas la désactiver.",
+    "recoveryUsed": "Code de secours accepté. Il en reste {count}. Créez-en de nouveaux bientôt."
+  },
+  "legal": {
+    "draftNotice": "Texte provisoire. Il deviendra officiel après relecture juridique.",
+    "privacy": {
+      "title": "Avis de confidentialité",
+      "updated": "Dernière mise à jour : {date}",
+      "sections": [
+        {
+          "h": "Qui nous sommes",
+          "p": "Rekebo exploite le service que vous utilisez : un lieu pour trouver des ateliers de réparation, demander des devis et garder la trace de vos réparations. Rekebo est responsable du traitement de vos données personnelles au sens de la loi rwandaise n° 058/2021."
+        },
+        {
+          "h": "Ce que nous collectons",
+          "p": "Votre numéro de téléphone et le nom que vous nous donnez. Ce que vous créez : demandes de réparation, photos, messages avec les ateliers, devis, avis et appareils enregistrés. Des données techniques de base pour la sécurité : une adresse réseau hachée, le type d’appareil et les heures de connexion. Si vous l’autorisez, votre position approximative pour afficher les ateliers proches, et les alertes sur votre téléphone."
+        },
+        {
+          "h": "Pourquoi nous les utilisons",
+          "p": "Pour vous connecter, vous mettre en relation avec des ateliers, vous envoyer les mises à jour demandées, assurer la sécurité du service et prévenir la fraude. Nous demandons votre consentement pour les options comme les alertes et le marketing, et vous pouvez le retirer à tout moment dans les paramètres."
+        },
+        {
+          "h": "Qui y a accès",
+          "p": "Les ateliers voient ce que vous leur envoyez. Les autres personnes ne voient que ce que vous rendez public, comme un avis ou un lien d’historique d’appareil que vous partagez. Des prestataires nous aident à envoyer des messages, héberger les données et détecter les erreurs ; ils traitent les données uniquement pour nous. Nous ne vendons pas les données personnelles."
+        },
+        {
+          "h": "Où elles sont conservées",
+          "p": "Nos données sont hébergées au Rwanda. Certains prestataires d’envoi de messages ou de détection d’erreurs travaillent hors du Rwanda ; nous ne les utilisons qu’avec l’autorisation ou la base légale exigée par la loi."
+        },
+        {
+          "h": "Combien de temps nous les gardons",
+          "p": "Nous gardons les données seulement le temps nécessaire à leur finalité. Lorsque vous supprimez votre compte, vos données personnelles sont effacées après un délai de 14 jours pendant lequel vous pouvez changer d’avis. L’historique de réparation d’un appareil peut subsister sans votre identité pour que son dossier reste valide. Les journaux de sécurité sont conservés pour enquêter sur les incidents."
+        },
+        {
+          "h": "Vos droits",
+          "p": "Vous pouvez consulter, corriger, télécharger et supprimer vos données, et vous opposer à leur utilisation, dans Paramètres → Mes données et confidentialité. Pour de l’aide, contactez-nous. Vous pouvez aussi saisir l’Autorité nationale de cybersécurité (NCSA)."
+        },
+        {
+          "h": "Comment nous les protégeons",
+          "p": "Les numéros de téléphone et identifiants sensibles sont protégés par chiffrement et hachage à clé, l’accès dépend du rôle, les comptes du personnel exigent une deuxième étape de connexion, et nous contrôlons régulièrement nos défenses."
+        },
+        {
+          "h": "Enfants",
+          "p": "Vous devez avoir l’âge d’accepter ces conditions là où vous vivez. L’appareil d’un enfant ne peut être enregistré que par le compte d’un parent ou tuteur."
+        },
+        {
+          "h": "Contact et modifications",
+          "p": "Questions ou demandes : {email}. Si nous modifions cet avis de façon importante, nous vous le dirons dans l’application avant son application."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Conditions d’utilisation",
+      "updated": "Dernière mise à jour : {date}",
+      "sections": [
+        {
+          "h": "Ce qu’est Rekebo",
+          "p": "Rekebo est une plateforme où l’on trouve des ateliers de réparation, demande des devis et garde des dossiers de réparation. Les ateliers sont des entreprises indépendantes. Rekebo n’est pas le réparateur et ne fait pas la réparation."
+        },
+        {
+          "h": "Votre compte",
+          "p": "Utilisez votre propre numéro. Gardez votre appareil en sécurité et prévenez-nous en cas de perte. Vous êtes responsable de ce qui est fait avec votre compte. Vous devez avoir l’âge d’accepter ces conditions là où vous vivez."
+        },
+        {
+          "h": "Ce que vous pouvez et ne pouvez pas faire",
+          "p": "Soyez honnête. Ne publiez pas de faux avis, ne menacez ni n’injuriez personne, ne mettez pas en ligne de contenu que vous n’avez pas le droit de partager, n’essayez pas de casser ou contourner le service, et ne l’utilisez pas pour vendre des biens volés."
+        },
+        {
+          "h": "Devis, prix et réparations",
+          "p": "Un devis est une offre d’un atelier, pas de Rekebo. L’atelier et vous convenez du prix et du travail. Les prix affichés dans la recherche peuvent être périmés : regardez l’indication de fraîcheur et confirmez avec l’atelier."
+        },
+        {
+          "h": "Avis et contenus",
+          "p": "Vous gardez vos droits sur ce que vous écrivez et mettez en ligne. Vous autorisez Rekebo à l’afficher dans le cadre du service. Nous pouvons retirer un contenu qui enfreint ces conditions."
+        },
+        {
+          "h": "Cartes de garantie et dossiers",
+          "p": "Une carte de garantie enregistre ce qu’un atelier a promis. Rekebo conserve et affiche le dossier ; la promesse est celle de l’atelier, pas de Rekebo."
+        },
+        {
+          "h": "Problèmes et litiges",
+          "p": "En cas de problème, contactez d’abord l’atelier. Vous pouvez ouvrir un litige dans l’application et Rekebo peut aider les deux parties à s’entendre. L’aide de Rekebo est une médiation, pas une décision de justice."
+        },
+        {
+          "h": "Notre responsabilité",
+          "p": "Nous nous efforçons de garder Rekebo disponible et exact, mais nous ne pouvons promettre qu’il ne sera jamais interrompu. Nous ne sommes pas responsables de la qualité du travail d’un atelier. Rien ici ne limite vos droits en droit rwandais."
+        },
+        {
+          "h": "Fin d’utilisation",
+          "p": "Vous pouvez supprimer votre compte à tout moment dans les paramètres. Nous pouvons suspendre un compte qui enfreint ces conditions."
+        },
+        {
+          "h": "Modifications et droit applicable",
+          "p": "Si nous modifions ces conditions de façon importante, nous vous le dirons d’abord dans l’application. Ces conditions suivent le droit rwandais. Contact : {email}."
+        }
+      ]
+    }
   }
 }

@@ -33,6 +33,7 @@ from app.modules.businesses.schemas.verification import (
     VerificationRequestOut,
 )
 from app.modules.identity import service as identity
+from app.modules.identity.schemas import MfaResetIn
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -410,6 +411,26 @@ async def revoke_role(
             ip_hash=ip_hash,
             meta={"role": body.role},
         )
+    return Response(status_code=204)
+
+
+@router.post(
+    "/users/{user_id}/mfa/reset",
+    status_code=204,
+    summary="Clear a colleague's second factor (lost phone, no recovery codes)",
+    description="They enrol again at next sign-in and lose every verified device now. "
+    "Needs your own verified second factor; recorded in the audit log with the reason.",
+)
+async def reset_mfa(
+    user_id: UUID, body: MfaResetIn, staff: RoleManager, session: DbSession, ip_hash: IpHash
+) -> Response:
+    await identity.mfa.admin_reset(
+        session,
+        target_user_id=user_id,
+        admin_id=staff.user_id,
+        reason=body.reason,
+        ip_hash=ip_hash,
+    )
     return Response(status_code=204)
 
 

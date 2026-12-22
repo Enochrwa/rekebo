@@ -145,6 +145,21 @@ class Settings(BaseSettings):
     quote_max_valid_days: int = 14
     guest_session_ttl_seconds: int = 60 * 60
 
+    # --- Staff multi-factor sign-in (S11-02, ADR-0029) -----------------------------------------
+    # None = on outside local/test, off inside them (existing role fixtures sign in with a phone
+    # code only). Tests of MFA itself set it to True.
+    mfa_enforce_staff: bool | None = None
+    mfa_window_seconds: int = 12 * 60 * 60  # how long one verification counts for a session
+    mfa_max_failures: int = 5  # wrong codes in a row before the factor locks
+    mfa_lock_seconds: int = 5 * 60
+    mfa_recovery_codes: int = 10
+
+    # --- Observability and request limits (S11-03, S11-01) -------------------------------------
+    sentry_dsn: str | None = None  # GlitchTip (Sentry-compatible); unset = reporting off
+    sentry_traces_sample_rate: float = 0.0
+    metrics_token: str | None = None  # bearer for /metrics; unset = endpoint hidden outside dev
+    max_json_body_bytes: int = 1024 * 1024
+
     # Number of trusted reverse proxies in front of the API (Caddy = 1). 0 ⇒ ignore
     # X-Forwarded-For entirely.
     trusted_proxy_count: int = 0
@@ -156,6 +171,10 @@ class Settings(BaseSettings):
     @property
     def is_dev(self) -> bool:
         return self.app_env in DEV_ENVS
+
+    @property
+    def mfa_required_for_staff(self) -> bool:
+        return (not self.is_dev) if self.mfa_enforce_staff is None else self.mfa_enforce_staff
 
     @property
     def cookie_secure(self) -> bool:
@@ -186,6 +205,8 @@ class Settings(BaseSettings):
                 raise ValueError("WHATSAPP_ACCESS_TOKEN and WHATSAPP_PHONE_NUMBER_ID are required")
             if self.otp_channel == "sms" and not (self.sms_username and self.sms_api_key):
                 raise ValueError("SMS_USERNAME and SMS_API_KEY are required")
+            if self.mfa_enforce_staff is False:
+                raise ValueError("MFA_ENFORCE_STAFF=false is only allowed in local/test")
             if not self.web_public_url.startswith("https://"):
                 raise ValueError("WEB_PUBLIC_URL must be the public https address (message links)")
             if self.storage_backend != "s3":

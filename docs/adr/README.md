@@ -31,3 +31,6 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0025](0025-device-passport.md) | Device Passport: encrypted identifiers, signed hash chain, redacted public page, share grants |
 | [0026](0026-disputes-technician-passport-data-rights.md) | Disputes and mediation, Technician Passport, weekly shop summary, data-subject rights |
 | [0027](0027-mobile-offline-push-deeplinks.md) | Mobile offline outbox, push notifications (Expo/FCM), Android app links, update gate |
+| [0028](0028-mobile-shop-mode-resumable-uploads-conflicts.md) | Shop mode, resumable uploads and conflict handling on the phone |
+| [0029](0029-staff-second-step.md) | Second step (authenticator app) for platform staff |
+| [0030](0030-operations-hardening.md) | Hardening and operability for launch: headers, limits, metrics, error reporting, drills, budgets |

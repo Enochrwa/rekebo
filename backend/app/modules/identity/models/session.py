@@ -47,3 +47,6 @@ class AuthSession(IdMixin, TimestampMixin, Base):
     rotated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     revoked_reason: Mapped[str | None] = mapped_column(String(16))
+    # When this device last proved its second factor (S11-02). Carried to the next token in
+    # the family on every refresh, so a staff member verifies once per MFA window, not per refresh.
+    mfa_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

@@ -1,0 +1,28 @@
+name: web-perf
+# Lighthouse on a throttled mobile profile against a public shop page, the legal pages and the
+# find page of the staging site (S11-05). Budgets: LCP <= 2.5 s, page weight <= 150 KB, a11y >= 95.
+# Needs repository variable STAGING_URL and STAGING_SHOP_SLUG. Nightly and on demand.
+on:
+  schedule: [{cron: "0 3 * * *"}]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    if: ${{ vars.STAGING_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Lighthouse CI
+        working-directory: frontend
+        run: |
+          npx --yes @lhci/cli@0.14.0 autorun \
+            --collect.url="${{ vars.STAGING_URL }}/${{ vars.STAGING_SHOP_SLUG }}" \
+            --collect.url="${{ vars.STAGING_URL }}/legal/privacy" \
+            --collect.url="${{ vars.STAGING_URL }}/find" \
+            --config=./lighthouserc.json \
+            --upload.target=filesystem --upload.outputDir=./lhci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: lighthouse, path: frontend/lhci}

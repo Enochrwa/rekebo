@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { RequireAuth } from '@/features/account/require-auth';
 import { useAuthState } from '@/features/auth/auth-provider';
+import { MfaGate } from '@/features/auth/mfa';
 import { can, isStaff, type Permission } from '@/lib/permissions';
 
 const SECTIONS: { key: string; href: string; perm: Permission }[] = [
@@ -46,7 +47,7 @@ function AdminFrame({ children }: { children: ReactNode }) {
           return <Link key={s.key} href={s.href} aria-current={active ? 'page' : undefined} className={`flex min-h-12 shrink-0 items-center rounded-lg px-4 text-sm font-medium ${active ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-800'}`}>{t(`admin.nav.${s.key}`)}</Link>;
         })}
       </nav>
-      {children}
+      <MfaGate>{children}</MfaGate>
     </div>
   );
 }

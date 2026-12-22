@@ -1,5 +1,6 @@
 """Identity public facade. Other modules (and `app.api.deps`) import from here only."""
 
+from app.modules.identity.service import mfa
 from app.modules.identity.service.consents import (
     ConsentRequest,
     ConsentStatus,
@@ -57,6 +58,7 @@ __all__ = [
     "list_sessions",
     "logout_by_refresh_token",
     "logout_family",
+    "mfa",
     "parse_phone",
     "pending_required",
     "phone_of",

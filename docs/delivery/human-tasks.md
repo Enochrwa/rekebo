@@ -1,0 +1,60 @@
+# Human tasks: what only a person can do before and at launch
+
+Everything here is outside what the repository can do for itself: contracts, regulators, vendors, real devices, real phones, money, and judgement calls. Each line says **who**, **what blocks on it**, and **how we know it is done**. Update the Status column as things close; the launch gate ([launch-checklist.md](launch-checklist.md)) refers to these ids.
+
+Status: `open` · `in progress` · `done (date, who)`.
+
+## A. Do first (security hygiene)
+
+| Id | Task | Owner | Blocks | Done when | Status |
+|---|---|---|---|---|---|
+| H-01 | **Revoke the GitHub personal access token that was pasted into the Sprint 11 chat** (GitHub → Settings → Developer settings → Fine-grained tokens) and create a new one with repo scope only if still needed. Remove stored copies; `git remote -v` on any machine that used it should show a URL without a token. | Repo owner | Nothing technical, but the token has write access to the repo | Old token shows "revoked" in GitHub | open |
+| H-02 | Turn on GitHub branch protection for `main` with required checks: backend-ci, web-ci, mobile-ci, commits, secrets-scan, ops-drill (path-filtered) | Repo owner | Safe merging | Settings screenshot or API output saved | open |
+
+## B. Regulator, legal and vendors (long lead; see [long-lead-items.md](long-lead-items.md))
+
+| Id | Task | Owner | Blocks | Done when | Status |
+|---|---|---|---|---|---|
+| H-10 | **NCSA registration** as data controller/processor and decision on a DPO (L-03). Keep the registration number and the NCSA breach-notification contact in the password manager and in [breach-response.md](../runbooks/breach-response.md) | Founder | First real customer record | Registration certificate on file | open |
+| H-11 | **Lawyer review and approval** of the privacy notice and terms drafts in the app (`/legal/privacy`, `/legal/terms`; text in `packages/i18n/src/messages/*.json` under `legal`) and of [security-and-privacy.md](../architecture/security-and-privacy.md) §2 (L-02). Then set `NEXT_PUBLIC_LEGAL_REVIEWED=true`, `NEXT_PUBLIC_LEGAL_UPDATED=<date>`, `NEXT_PUBLIC_PRIVACY_EMAIL=<real mailbox>` in the web build so the draft banner disappears | Founder + counsel | Public launch; Play Store data-safety form | Written sign-off; banner gone on production | open |
+| H-12 | **Authorisation or legal opinion** for processing by vendors outside Rwanda: Meta/WhatsApp, SMS aggregator, error tooling, CDN (L-04) | Founder + counsel | Real messages | Opinion or NCSA letter on file | open |
+| H-13 | Meta WhatsApp Business verification, number and **template approval in rw/en/fr** incl. `rekebo_message_shop`, `rekebo_message_customer` and inbound messaging (L-05, L-17) | Founder | WhatsApp sign-in codes and relay | Templates show "approved" in Business Manager | open |
+| H-14 | SMS sender-ID registration with RURA rules and the **two-way short code** pointed at `/v1/webhooks/sms-inbound` (L-06, L-18) | Founder | SMS fallback and replies | Test SMS arrives with the sender name; reply reaches the webhook | open |
+| H-15 | Insurance and terms wording for warranty cards and dispute mediation (L-13); accountant opinion on receipts/VAT (L-11) | Founder | Wording in terms; fee model | Written advice | open |
+| H-16 | **External penetration test** by an independent firm using [pen-test-report.md](pen-test-report.md) as the brief. Triage findings; fix critical/high before launch; retest | Founder + vendor | Launch gate (no open critical/high) | Final report with zero open critical/high | open |
+
+## C. Infrastructure that needs contracts, accounts or physical access
+
+| Id | Task | Owner | Blocks | Done when | Status |
+|---|---|---|---|---|---|
+| H-20 | Rwanda hosting contract and provisioning: app host, data host, small observability host, private network ([onboard-new-vps.md](../runbooks/onboard-new-vps.md)) (L-07) | Founder + engineer | Production | Hosts reachable; `docker compose` runs | open |
+| H-21 | Second backup provider contract and bucket; copy `/etc/rekebo/backup.key` passphrase to the password manager **and** a sealed offline copy | Founder | Backups | `infra/backup/backup.sh` prints `backup ok` with both targets | open |
+| H-22 | **Real restore drill** against the secondary provider on an isolated VM; paste the JSON into [drill-log.md](../runbooks/drill-log.md). The launch gate needs one inside the last 30 days | Engineer | Launch gate | Drill log line dated within 30 days | open |
+| H-23 | DNS: `api`, apex, wildcard to the app host; DNS-01 credentials for Caddy wildcard certificates; build Caddy with your DNS provider module | Engineer | HTTPS | `curl -I https://api.<domain>/v1/meta/ready` returns 200 | open |
+| H-24 | Generate and store production secrets (JWT signing key, `AUTH_HMAC_KEY_BASE64`, `FIELD_ENCRYPTION_KEK_BASE64`, `BLIND_INDEX_PEPPER_BASE64`, `METRICS_TOKEN`) in the password manager; write `/etc/rekebo/*.env` (mode 600). **Never lose the blind-index pepper** | Founder | Production start | App starts; `MFA_ENFORCE_STAFF=false` is rejected | open |
+| H-25 | Stand up the observability host (Prometheus, Alertmanager, Grafana, GlitchTip from `infra/docker/compose.observability.yml`); set `SENTRY_DSN`; build the **alert relay** that turns Alertmanager webhooks into WhatsApp/SMS to the on-call phone (the repo has the Alertmanager config but not the relay) | Engineer | Paging | A test alert reaches a phone within a minute | open |
+| H-26 | Write the **continuous-deployment workflow** once the hosts exist (the runbooks describe the manual commands; there is no `deploy-staging`/`deploy-prod` GitHub workflow yet). Needs SSH keys and GHCR access as repository secrets | Engineer | Push-button releases | A tagged release deploys to staging then production | open |
+| H-27 | Set repository variables `STAGING_URL` and `STAGING_SHOP_SLUG` so the nightly `web-perf` Lighthouse job runs | Engineer | Perf monitoring | First green run uploaded | open |
+| H-28 | Run the `ops-drill` workflow once on GitHub (it has only been exercised through the same scripts locally) | Engineer | Trust in the monthly drill | Green run with `drill-results` artifact | open |
+
+## D. People and process
+
+| Id | Task | Owner | Blocks | Done when | Status |
+|---|---|---|---|---|---|
+| H-30 | **Every staff member enrols their authenticator** and stores their recovery codes before production (staff routes are closed until they do). Decide who holds the break-glass admin ([lost-mfa-device.md](../runbooks/lost-mfa-device.md)) | Founder | Staff access | Each staff account shows "Second step on" | open |
+| H-31 | Name the **on-call rota** and run one paging test; agree severities and who can approve a rollback ([incident-triage.md](../runbooks/incident-triage.md)) | Founder | Launch gate | Rota published; test page acknowledged | open |
+| H-32 | **Support**: staff the support phone/WhatsApp line, adopt [support-playbook.md](support-playbook.md), agree escalation to engineering | Founder / ops lead | Launch | Support rota and a test ticket through the playbook | open |
+| H-33 | Breach drill: tabletop the [breach-response.md](../runbooks/breach-response.md) steps with [ncsa-breach-notification-template.md](ncsa-breach-notification-template.md) once | Founder + engineer | Confidence under pressure | Notes saved | open |
+| H-34 | **Pilot go/no-go** meeting against the launch checklist; choose the launch date and the communication plan | Founder | Public launch | Decision recorded | open |
+
+## E. Language, devices and stores
+
+| Id | Task | Owner | Blocks | Done when | Status |
+|---|---|---|---|---|---|
+| H-40 | **Native Kinyarwanda copywriter** replaces every `[rw-todo]` string (about 2,150 today: the app, the second-step screens, the legal drafts, the Play listing) and a French reviewer checks the French (L-09) | Founder | Kinyarwanda launch | `pnpm --filter @rekebo/i18n check` reports 0 awaiting | open |
+| H-41 | Real-device checks the sandbox cannot do: TalkBack and VoiceOver passes on sign-in, second step, request and quote flows; a 2 GB low-end Android phone for startup time and memory (R8); push on a physical phone; Maestro flows | QA / engineer | Accessibility and performance sign-off | Checklist filled in with device models | open |
+| H-42 | Apple/Google developer accounts, EAS credentials (`EXPO_TOKEN`), Play service-account key and Console app, store data-safety and privacy-policy URL (L-12) | Founder | Store release | Internal-track build installed from Play | open |
+| H-43 | Raise `MIN_SUPPORTED_MOBILE_VERSION` only after the new store build has rolled out | Engineer | Forcing updates | Old app shows the update screen; new app does not | open |
+
+## F. Not a task, a reminder
+Passkeys (second factor on the device itself) were left out of Sprint 11 on purpose ([ADR-0029](../adr/0029-staff-second-step.md)). Revisit after launch when more staff are on modern phones.

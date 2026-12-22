@@ -1,2 +1,6 @@
 import { AgentHomeScreen } from '@/features/agent/AgentHomeScreen';
-export default AgentHomeScreen;
+import { MfaGate } from '@/features/security/Mfa';
+
+export default function Field() {
+  return <MfaGate><AgentHomeScreen /></MfaGate>;
+}

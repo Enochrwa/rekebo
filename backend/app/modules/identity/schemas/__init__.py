@@ -133,3 +133,65 @@ class RevokedOut(BaseModel):
 
 class CsrfOut(BaseModel):
     csrf_token: str | None
+
+
+# --- Second factor (S11-02) -----------------------------------------------------------------
+
+
+class MfaStatusOut(BaseModel):
+    enrolled: bool
+    required: bool = Field(description="True for platform staff while enforcement is on")
+    verified: bool = Field(description="This device has proven its factor within the window")
+    recovery_codes_left: int
+    locked_until: datetime | None = None
+
+
+class MfaEnrolmentOut(BaseModel):
+    secret: str = Field(description="Base32 key to type into an authenticator app")
+    otpauth_uri: str = Field(description="Same key as an otpauth:// link (shown as a QR code)")
+
+
+class MfaCodeIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    code: str = Field(min_length=6, max_length=9, examples=["123456"])
+
+    @field_validator("code")
+    @classmethod
+    def _digits(cls, v: str) -> str:
+        v = v.replace(" ", "").strip()
+        if not (len(v) == 6 and v.isdigit()):
+            raise ValueError("code must be 6 digits")
+        return v
+
+
+class MfaVerifyIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    code: str | None = Field(default=None, max_length=9)
+    recovery_code: str | None = Field(default=None, max_length=24)
+
+    @field_validator("code")
+    @classmethod
+    def _digits(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        v = v.replace(" ", "").strip()
+        if not (len(v) == 6 and v.isdigit()):
+            raise ValueError("code must be 6 digits")
+        return v
+
+
+class MfaRecoveryCodesOut(BaseModel):
+    recovery_codes: list[str] = Field(description="Shown once. Each works one time.")
+    status: MfaStatusOut
+
+
+class MfaVerifiedOut(BaseModel):
+    status: MfaStatusOut
+    recovery_codes_left: int | None = Field(
+        default=None, description="Set when a recovery code was used to get in"
+    )
+
+
+class MfaResetIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    reason: str = Field(min_length=3, max_length=200)

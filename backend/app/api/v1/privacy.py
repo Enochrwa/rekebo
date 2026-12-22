@@ -4,7 +4,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Response
 
-from app.api.deps import CurrentPrincipal
+from app.api.deps import CurrentPrincipal, StepUpPrincipal
 from app.core.clock import utcnow
 from app.db.session import DbSession
 from app.modules.privacy import service
@@ -44,13 +44,13 @@ async def rights(session: DbSession, principal: CurrentPrincipal) -> RightsOut:
 
 
 @router.post("/me/data-export", response_model=ExportOut, status_code=202)
-async def request_export(session: DbSession, principal: CurrentPrincipal) -> ExportOut:
+async def request_export(session: DbSession, principal: StepUpPrincipal) -> ExportOut:
     return _export(await service.request_export(session, principal.user_id, now=utcnow()))
 
 
 @router.get("/me/data-export/{export_id}/download")
 async def download_export(
-    export_id: UUID, session: DbSession, principal: CurrentPrincipal
+    export_id: UUID, session: DbSession, principal: StepUpPrincipal
 ) -> Response:
     payload = await service.export_payload(session, principal.user_id, export_id, now=utcnow())
     return Response(
@@ -65,7 +65,7 @@ async def download_export(
 
 @router.post("/me/delete", response_model=DeletionOut, status_code=202)
 async def request_deletion(
-    body: DeleteIn, session: DbSession, principal: CurrentPrincipal
+    body: DeleteIn, session: DbSession, principal: StepUpPrincipal
 ) -> DeletionOut:
     await service.request_deletion(session, principal.user_id, now=utcnow())
     return await _deletion(session, principal.user_id)

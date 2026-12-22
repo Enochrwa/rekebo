@@ -1,0 +1,43 @@
+# Production edge for the Rwanda app VPS (S11-06). TLS is terminated here; the wildcard certificate
+# for *.rekebo.com needs the DNS-01 challenge (build Caddy with the provider module you use).
+{
+	email {$ACME_EMAIL}
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+(hardening) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	# Operational endpoints are never published.
+	@internal path /metrics /v1/metrics* /docs* /v1/openapi.json
+	respond @internal 404
+	request_body {
+		max_size 12MB
+	}
+}
+
+api.{$ROOT_DOMAIN} {
+	import hardening
+	reverse_proxy api:8000 {
+		health_uri /v1/meta/ready
+		health_interval 10s
+		lb_try_duration 5s
+		header_up X-Forwarded-For {remote_host}
+	}
+	log {
+		output file /var/log/caddy/api.log
+		format json
+	}
+}
+
+{$ROOT_DOMAIN}, www.{$ROOT_DOMAIN}, *.{$ROOT_DOMAIN} {
+	import hardening
+	reverse_proxy web:3000 {
+		health_uri /
+		health_interval 15s
+	}
+}
