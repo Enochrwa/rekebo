@@ -15,6 +15,7 @@ import {
   type Device, type RegisterForm, type Scope, type T,
 } from './model';
 import { ChainBadge, Timeline } from './Timeline';
+import { GuidedCheck, ImpactCard, KnowMyDevice, Reminders } from '@/features/care/Care';
 
 type Lang = 'rw' | 'en' | 'fr';
 
@@ -46,6 +47,8 @@ export function MyDevicesScreen() {
         </Card>
       ))}
       {list.hasNextPage ? <Button title={t('requests.loadMore')} variant="secondary" onPress={() => void list.fetchNextPage()} /> : null}
+      <Reminders />
+      <ImpactCard />
     </ScrollView>
   );
 }
@@ -185,6 +188,8 @@ export function DeviceScreen({ id }: { id: string }) {
       {err ? <ErrorBanner error={err} /> : null}
       {d.status === 'active' ? (
         <>
+          <GuidedCheck deviceId={d.id} />
+          <KnowMyDevice deviceId={d.id} />
           {sub(t('passport.health.title'))}
           <HealthFields f={health} set={(p) => setHealth((x) => ({ ...x, ...p }))} />
           <Button title={t('passport.health.submit')} variant="secondary" loading={saveHealth.isPending} disabled={healthBody(health) === null} onPress={() => saveHealth.mutate()} />
