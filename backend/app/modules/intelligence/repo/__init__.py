@@ -73,10 +73,20 @@ async def opted_in(session: AsyncSession, *, after: UUID | None, limit: int) -> 
 
 
 async def add_reminder(session: AsyncSession, values: dict[str, Any]) -> None:
+    """A sent or dismissed reminder stays that way. A cancelled one (switched off, or retimed)
+    is revived with the new timing."""
+    stmt = insert(Reminder).values(id=uuid7(), **values)
     await session.execute(
-        insert(Reminder)
-        .values(id=uuid7(), **values)
-        .on_conflict_do_nothing(index_elements=["device_id", "owner_ref", "kind", "source_ref"])
+        stmt.on_conflict_do_update(
+            index_elements=["device_id", "owner_ref", "kind", "source_ref"],
+            set_={
+                "status": "scheduled",
+                "due_at": stmt.excluded.due_at,
+                "expires_on": stmt.excluded.expires_on,
+                "updated_at": stmt.excluded.updated_at,
+            },
+            where=Reminder.status == "cancelled",
+        )
     )
 
 

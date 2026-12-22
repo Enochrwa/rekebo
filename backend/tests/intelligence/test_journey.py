@@ -149,3 +149,22 @@ async def test_reminders_are_opt_in_and_sent_once(make_env, admin_engine) -> Non
     assert shop_impact.status_code == 404  # not a member of that shop
     public = (await env.client.get("/v1/impact")).json()
     assert public["truth_label"] == "estimated"
+
+
+async def test_switching_reminders_off_and_on_brings_them_back(make_env) -> None:  # type: ignore[no-untyped-def]
+    env = await make_env(otp_ip_limit=100)
+    me = await sign_in(env)
+    await register(env, me)
+    url = "/v1/me/reminder-preferences"
+
+    async def set_and_sweep(body: dict) -> list[str]:  # type: ignore[type-arg]
+        assert (await env.client.put(url, json=body, headers=auth(me))).status_code == 200
+        await sweeps.sweep(get_sessionmaker())
+        r = await env.client.get("/v1/me/reminders", headers=auth(me))
+        return [x["kind"] for x in r.json()]
+
+    assert await set_and_sweep({"battery": True}) == ["battery_check"]
+    assert await set_and_sweep({"battery": False}) == []
+    assert await set_and_sweep({"battery": True}) == ["battery_check"]
+    assert await set_and_sweep({"battery_interval_days": 120}) == ["battery_check"]
+    assert await set_and_sweep({"battery_interval_days": 90}) == ["battery_check"]
