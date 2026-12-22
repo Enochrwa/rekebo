@@ -19,7 +19,7 @@ Read the Sprint 10 report and audited it against the code. The server half and m
 | S11-04 | Eleven runbooks ([README](../runbooks/README.md)); **restore drill** and **migration rehearsal** scripts, both run for real (below) and scheduled monthly in CI; `revoke_all_sessions.py`; backup heartbeat for the missing-backup alert. |
 | S11-05 | Budgets in CI: public pages must ship no client JS, shared JS 167.7 KB gz (ceiling 190), CSS 6.1 KB gz (ceiling 30); Lighthouse config and nightly workflow against staging; `axe-core` rules on the new screens. |
 | S11-06 | Production compose (read-only containers, dropped capabilities, no published databases), Caddy edge (hides `/metrics`, docs and OpenAPI), observability compose, onboarding runbook, pinned images, **the missing `gunicorn` dependency** (the image could not have started). |
-| S11-07 | Draft privacy notice and terms pages (en/fr, rw placeholders; draft banner until counsel approves), [launch checklist](launch-checklist.md), [support playbook](support-playbook.md), [breach notification templates](ncsa-breach-notification-template.md), **[human-tasks.md](human-tasks.md)** (36 items with owner, blocker and done-when). |
+| S11-07 | Draft privacy notice and terms pages (en/fr, rw placeholders; draft banner until counsel approves), [launch checklist](launch-checklist.md), [support playbook](support-playbook.md), [breach notification templates](ncsa-breach-notification-template.md), **[human-tasks.md](human-tasks.md)** (27 items with owner, blocker and done-when). |
 
 ## Drills actually run (sandbox: PostgreSQL 16 + PostGIS)
 - Restore: dump → AES-256 encrypt → SHA-256 → tamper detected → decrypt → restore → 79 tables compared, schema `0013`, every row count equal. 2 s restore on a 0.6 MB dump (test data, so timings say nothing about production).
@@ -28,7 +28,7 @@ Read the Sprint 10 report and audited it against the code. The server half and m
 Logged in [drill-log.md](../runbooks/drill-log.md). The real drill on the Rwanda provider is H-22.
 
 ## Checks
-- Backend: **364 tests pass** (all suites run in four batches); new: second step (7), attack-surface sweep (4), hardening/scrubbing/metrics (13), infrastructure consistency (6). ruff, mypy and import-linter clean; OpenAPI and generated client regenerated. `pip-audit` clean.
+- Backend: **364 tests pass** (all suites run in four batches); new: second step (7), attack-surface sweep (4), hardening/scrubbing/metrics (12), infrastructure consistency (6). ruff, mypy and import-linter clean; OpenAPI and generated client regenerated. `pip-audit` clean.
 - Web: typecheck and lint clean, **165 tests pass** (second step, legal pages, accessibility rules); i18n parity passes; production build succeeds and `pnpm budget` passes. `pnpm audit --prod`: 4 moderate advisories in mobile build/test tooling (accepted, see report).
 - Mobile: typecheck and lint clean, **138 tests pass** (second step on the phone, resumable photo strip, outbox labels).
 
