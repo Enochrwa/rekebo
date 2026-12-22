@@ -10,7 +10,7 @@ import { Field } from '@/components/ui/field';
 import { useAuthManager } from '@/features/auth/auth-provider';
 import { problemRef } from '@/lib/api-errors';
 import { apiLang } from '@/lib/public-client';
-import { emptyForm, toBody, toForm, type ProfileForm } from './curation-lib';
+import { emptyForm, toBody, toForm, type ProfileForm } from '@rekebo/validators';
 
 type Model = components['schemas']['CuratedModelOut'];
 

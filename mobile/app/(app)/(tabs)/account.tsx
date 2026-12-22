@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Linking, ScrollView } from 'react-native';
-import { useAuthManager } from '@/auth/auth-provider';
+import { useAuthManager, useAuthState } from '@/auth/auth-provider';
+import { canCurate } from '@/features/care/Curation';
 import { ClaimsCard } from '@/features/claims/ClaimsCard';
 import { ConsentsSection } from '@/account/ConsentsSection';
 import { ProfileSection } from '@/account/ProfileSection';
@@ -21,6 +22,7 @@ export default function Account() {
   const auth = useAuthManager();
   const router = useRouter();
   const box = useOutbox();
+  const { user } = useAuthState();
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 24, gap: 28, paddingBottom: 64 }} keyboardShouldPersistTaps="handled">
       <ClaimsCard />
@@ -33,6 +35,7 @@ export default function Account() {
       <Button variant="secondary" title={t('passport.title')} onPress={() => push(router, '/devices')} testID="account-open-devices" />
       <Button variant="secondary" title={t('technician.link')} onPress={() => push(router, '/technician')} testID="open-technician" />
       <Button variant="secondary" title={t('privacy.link')} onPress={() => push(router, '/privacy')} testID="open-privacy" />
+      {canCurate(user?.roles) ? <Button variant="secondary" title={t('care.admin.title')} onPress={() => push(router, '/admin/models')} testID="open-curation" /> : null}
       {(['privacy', 'terms'] as const).map((doc) => (
         <Button key={doc} variant="ghost" title={t(`legal.${doc}.title`)} onPress={() => void Linking.openURL(`${WEB}/legal/${doc}`)} testID={`legal-${doc}`} />
       ))}

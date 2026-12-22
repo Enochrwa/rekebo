@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { parseLines, parseSpecs, toBody, toForm, emptyForm } from '@/features/care/curation-lib';
+import { parseLines, parseSpecs, toBody, toForm, emptyForm } from '@rekebo/validators';
 import { noticeHref } from '@/features/notifications/notices';
 
 const files = (dir: string): string[] =>

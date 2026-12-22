@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import { useAuthManager } from '@/auth/auth-provider';
 import { uploadReceipt, type T } from '@/features/devices/model';
 import { PhotoStrip, type Photo } from '@/features/shop/PhotoStrip';
@@ -11,6 +11,18 @@ import { push } from '@/lib/nav';
 import { Banner, Button, Card, Chip, ErrorBanner, Muted, SwitchRow, TextField, TruthLabel, useTheme } from '@/ui';
 
 type Lang = 'rw' | 'en' | 'fr';
+
+/** The owner's private screenshot. The link is short lived, so it is only drawn on request. */
+function Screenshot({ url }: { url: string }) {
+  const { t } = useI18n();
+  const [shown, setShown] = useState(false);
+  return (
+    <View style={{ gap: 6 }}>
+      <Button variant="ghost" title={t('care.check.viewScreenshot')} onPress={() => setShown((x) => !x)} testID="view-screenshot" />
+      {shown ? <Image source={{ uri: url }} accessibilityLabel={t('care.check.viewScreenshot')} resizeMode="contain" style={{ width: '100%', height: 420 }} testID="screenshot" /> : null}
+    </View>
+  );
+}
 
 function Title({ children }: { children: string }) {
   const th = useTheme();
@@ -61,6 +73,7 @@ export function GuidedCheck({ deviceId }: { deviceId: string }) {
           <Banner kind={latest.overall === 'act' ? 'error' : latest.overall === 'good' ? 'success' : 'info'}>{tt(`care.check.result.${latest.overall}`)}</Banner>
           <TruthLabel kind={latest.truth_label ?? 'reported'} label={tt(`truth.${latest.truth_label ?? 'reported'}`)} />
           {latest.findings?.map((f) => <Text key={f.code} style={{ color: th.text }}>{`• ${tt(`care.check.finding.${f.code}`)}`}</Text>)}
+          {latest.screenshot_url ? <Screenshot url={latest.screenshot_url} /> : null}
           {latest.overall !== 'good' ? <Button variant="secondary" title={t('care.check.findShop')} onPress={() => push(router, '/request')} testID="check-find-shop" /> : null}
         </View>
       ) : null}
@@ -116,9 +129,10 @@ export function Reminders() {
   const prefs = useQuery({ queryKey: ['reminder-prefs'], queryFn: () => call(auth.client.GET('/v1/me/reminder-preferences')) });
   const list = useQuery({ queryKey: ['reminders'], queryFn: () => call(auth.client.GET('/v1/me/reminders')) });
   const [days, setDays] = useState('');
+  const [lead, setLead] = useState('');
   const save = useMutation({
-    mutationFn: (body: { warranty?: boolean; battery?: boolean; battery_interval_days?: number }) => call(auth.client.PUT('/v1/me/reminder-preferences', { body })),
-    onSuccess: (p) => { qc.setQueryData(['reminder-prefs'], p); setDays(''); void qc.invalidateQueries({ queryKey: ['reminders'] }); },
+    mutationFn: (body: { warranty?: boolean; battery?: boolean; battery_interval_days?: number; warranty_lead_days?: number }) => call(auth.client.PUT('/v1/me/reminder-preferences', { body })),
+    onSuccess: (p) => { qc.setQueryData(['reminder-prefs'], p); setDays(''); setLead(''); void qc.invalidateQueries({ queryKey: ['reminders'] }); },
   });
   const dismiss = useMutation({
     mutationFn: async (id: string) => { await auth.client.POST('/v1/me/reminders/{reminder_id}/dismiss', { params: { path: { reminder_id: id } } }); },
@@ -127,6 +141,7 @@ export function Reminders() {
   const p = prefs.data;
   if (typeof p?.battery !== 'boolean') return prefs.error ? <ErrorBanner error={prefs.error} /> : null;
   const n = Number(days);
+  const l = Number(lead);
   return (
     <View style={{ gap: 10 }} testID="reminders">
       <Title>{t('care.reminders.title')}</Title>
@@ -143,6 +158,12 @@ export function Reminders() {
         );
       })}
       <SwitchRow label={t('care.reminders.warranty')} value={p.warranty} disabled={save.isPending} onValueChange={(warranty) => save.mutate({ warranty })} />
+      {p.warranty ? (
+        <>
+          <TextField label={t('care.reminders.lead')} value={lead || String(p.warranty_lead_days)} onChangeText={setLead} keyboardType="number-pad" maxLength={2} testID="lead-days" />
+          <Button variant="secondary" title={t('care.reminders.save')} disabled={!(l >= 1 && l <= 60)} loading={save.isPending} onPress={() => save.mutate({ warranty_lead_days: l })} testID="save-lead" />
+        </>
+      ) : null}
       <SwitchRow label={t('care.reminders.battery')} value={p.battery} disabled={save.isPending} onValueChange={(battery) => save.mutate({ battery })} />
       {p.battery ? (
         <>

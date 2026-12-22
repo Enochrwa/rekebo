@@ -1,9 +1,26 @@
-import type { components } from '@rekebo/api-client';
+/** The model curation form (S12-01), shared by web and mobile so both read text the same way. */
 
-type Body = components['schemas']['ModelProfileIn'];
+export interface ProfileLine {
+  en: string;
+  fr?: string;
+  rw?: string;
+}
+
+export interface ProfileBody {
+  status: 'draft' | 'published';
+  truth_label: 'manufacturer' | 'reported' | 'estimated';
+  source_note?: string | null;
+  release_year?: number | null;
+  support_until?: string | null;
+  specs?: { label: string; value: string }[];
+  strengths?: ProfileLine[];
+  limits?: ProfileLine[];
+  common_issues?: ProfileLine[];
+  care_tips?: ProfileLine[];
+}
 
 export interface ProfileForm {
-  truth_label: Body['truth_label'];
+  truth_label: ProfileBody['truth_label'];
   source_note: string;
   release_year: string;
   support_until: string;
@@ -34,10 +51,10 @@ export const parseSpecs = (text: string) =>
     return at > 0 && value ? [{ label, value }] : [];
   });
 
-const joinLines = (items: { en: string; fr?: string; rw?: string }[] = []) =>
+const joinLines = (items: ProfileLine[] = []) =>
   items.map((i) => [i.en, i.fr ?? '', i.rw ?? ''].join(' / ').replace(/( \/ )+$/, '')).join('\n');
 
-export const toForm = (p: Body): ProfileForm => ({
+export const toForm = (p: ProfileBody): ProfileForm => ({
   truth_label: p.truth_label,
   source_note: p.source_note ?? '',
   release_year: p.release_year ? String(p.release_year) : '',
@@ -49,12 +66,12 @@ export const toForm = (p: Body): ProfileForm => ({
   care_tips: joinLines(p.care_tips),
 });
 
-export const toBody = (f: ProfileForm, status: Body['status']): Body => ({
+export const toBody = (f: ProfileForm, status: ProfileBody['status']) => ({
   status,
   truth_label: f.truth_label,
   source_note: f.source_note.trim() || null,
   release_year: f.release_year ? Number(f.release_year) : null,
-  support_until: f.support_until || null,
+  support_until: f.support_until.trim() || null,
   specs: parseSpecs(f.specs),
   strengths: parseLines(f.strengths),
   limits: parseLines(f.limits),

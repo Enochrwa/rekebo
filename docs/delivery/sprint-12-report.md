@@ -17,6 +17,7 @@ Two wiring gaps found and fixed (web and mobile):
 | S12-05 | Impact estimate for owners, shops and the public |
 | S12-06 | Python lockfile refresh; JavaScript patch/minor upgrades (releases at least 14 days old). No major/SDK jump |
 | S12-07 | Retro |
+| Mobile parity | Model curation (curators, behind the second step), screenshot viewer, warranty lead time |
 | Extra | Per-model repair statistics; export and erasure cover the new data |
 
 Migration `0014` is expand-only; downgrade and upgrade were run.
@@ -24,11 +25,10 @@ Migration `0014` is expand-only; downgrade and upgrade were run.
 ## Checks (sandbox)
 - Backend: 377 tests passed across four batches, then one more added with a reminder fix (the intelligence tests were rerun). ruff, mypy, import-linter clean; OpenAPI and client current.
 - Web: 169 tests, typecheck, lint, production build, size budgets.
-- Mobile: 142 tests, typecheck, lint, Metro export, bundle 4312 KB (budget 4800 KB).
+- Mobile: 146 tests, typecheck, lint, Metro export, bundle 4327 KB (budget 4800 KB).
 
 ## Open
 - `pip-audit`: one Pillow 13.0.0 advisory (CVE-2026-137940); no newer release was available.
 - `pnpm audit`: high advisories in mobile build/test tooling (`plist`, `parse5`), plus moderate ones.
 - Not run: Playwright, Maestro, Lighthouse, real devices, `oasdiff` (no paths were removed; existing schemas unchanged on comparison).
-- Mobile lacks curation, the screenshot viewer and the warranty lead-days field.
 - New Kinyarwanda strings are `[rw-todo]`, except the reminder push text, which needs review.

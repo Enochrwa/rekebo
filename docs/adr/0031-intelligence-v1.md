@@ -9,7 +9,7 @@
 4. **Reminders are opt-in**, stored per person, planned and sent by the hourly sweep. Sent and dismissed reminders never return; cancelled ones can. Each goes to the in-app inbox; WhatsApp/SMS follow only through the existing channel opt-ins and quiet hours. The switch itself is the consent record; it is not written to the consent ledger.
 5. **Impact is computed on read**: each device with a standing shop-recorded repair counts once at a typical mass for its category (method `v0-2026-12`). Always Estimated. The public total is hidden below 10 devices.
 6. **Repair statistics** per model are hidden below 5 devices, per model and per component.
-7. Health-check screenshots are shown on the web; the phone shows the result only.
+7. Web and mobile both curate profiles (shared parsing in `@rekebo/validators`) and show the owner their screenshot.
 
 ## Consequences and limits
 - Impact and repair statistics read every matching Passport event per request. Fine for the pilot; materialise them when this shows in p95.
