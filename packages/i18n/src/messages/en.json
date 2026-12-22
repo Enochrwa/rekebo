@@ -884,7 +884,8 @@
       "passport": "Passport integrity",
       "disputes": "Disputes",
       "technicians": "Technicians",
-      "gate": "Gate"
+      "gate": "Gate",
+      "models": "Device models"
     },
     "stats": {
       "shops": "Shops",
@@ -1408,6 +1409,17 @@
       "step_up_required": "Enter your authenticator code to continue.",
       "enrolment_required": "Set up the second step to continue.",
       "one_code_required": "Type one code."
+    },
+    "model": {
+      "exists": "That model is already listed.",
+      "not_found": "That device page was not found.",
+      "source_required": "Say where the figures come from."
+    },
+    "health": {
+      "answers_invalid": "Answer at least one question."
+    },
+    "reminder": {
+      "not_found": "That reminder no longer exists."
     }
   },
   "requests": {
@@ -1556,7 +1568,9 @@
       "dispute_opened_for_customer": "{shop} opened a case about your repair (#{code})",
       "dispute_update_for_customer": "News on your case with {shop} (#{code})",
       "shop_weekly_summary": "Your week: {customers} customers, RWF {amount}",
-      "privacy_export_ready": "Your data file is ready"
+      "privacy_export_ready": "Your data file is ready",
+      "reminder_warranty_expiry": "A repair warranty ends on {date}",
+      "reminder_battery_check": "Time for a battery check"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -1572,7 +1586,8 @@
       "quote_updates": "Quotes and approvals",
       "repair_updates": "Repair updates",
       "messages": "Messages",
-      "shop_summary": "Weekly summary of my shop"
+      "shop_summary": "Weekly summary of my shop",
+      "reminders": "Device reminders"
     },
     "save": "Save",
     "saved": "Saved",
@@ -2754,6 +2769,145 @@
           "p": "If we change these terms in a way that matters, we will tell you in the app first. These terms follow the laws of Rwanda. Contact: {email}."
         }
       ]
+    },
+    "footer": "Legal and help"
+  },
+  "care": {
+    "check": {
+      "title": "Guided health check",
+      "hint": "Answer what you can. Results are labelled Reported because they come from you.",
+      "submit": "Check my device",
+      "history": "Past checks",
+      "screenshot": "Add a screenshot (optional)",
+      "screenshotHint": "For example your battery settings. Only you can see it.",
+      "attached": "Screenshot attached",
+      "viewScreenshot": "View screenshot",
+      "result": {
+        "good": "No problem found in your answers",
+        "watch": "Keep an eye on this",
+        "act": "Get this looked at soon"
+      },
+      "findShop": "Ask a shop for help",
+      "q": {
+        "powers_on": "Does it switch on?",
+        "screen": "How is the screen?",
+        "battery": "How is the battery?",
+        "charging_port": "How is the charging port?",
+        "heat": "Does it get hot?",
+        "storage": "How much space is left?",
+        "updates": "Software updates",
+        "sound": "Speaker and microphone"
+      },
+      "a": {
+        "yes": "Yes",
+        "no": "No",
+        "intact": "Intact",
+        "scratched": "Scratched",
+        "cracked": "Cracked",
+        "good": "Fine",
+        "drains_fast": "Drains fast",
+        "swollen": "Swollen",
+        "loose": "Loose",
+        "broken": "Broken",
+        "never": "Never",
+        "sometimes": "Sometimes",
+        "often": "Often",
+        "plenty": "Plenty",
+        "low": "Little",
+        "full": "Full",
+        "current": "Up to date",
+        "behind": "Behind",
+        "unsupported": "No more updates",
+        "problem": "Problem"
+      },
+      "finding": {
+        "no_power": "It does not switch on",
+        "screen_scratched": "The screen is scratched",
+        "screen_cracked": "The screen is cracked",
+        "battery_wear": "The battery may be wearing out",
+        "battery_swollen": "A swollen battery is a fire risk. Stop charging it and take it to a shop.",
+        "port_loose": "The charging port is loose",
+        "port_broken": "The charging port is broken",
+        "runs_warm": "It runs warm at times",
+        "overheats": "It overheats often",
+        "storage_low": "Storage is running low",
+        "storage_full": "Storage is full",
+        "updates_behind": "Updates are waiting",
+        "updates_ended": "It no longer receives updates",
+        "sound_fault": "There is a sound problem"
+      }
+    },
+    "know": {
+      "title": "Know your device",
+      "specs": "Specifications",
+      "strengths": "Strengths",
+      "limits": "Limits",
+      "issues": "Common problems",
+      "care": "Looking after it",
+      "stats": "Repairs recorded on Rekebo",
+      "statsLine": "{component}: {count} devices",
+      "statsTotal": "{count} devices of this model repaired",
+      "released": "Released {year}",
+      "supportUntil": "Updates expected until {date}",
+      "source": "Source: {source}"
+    },
+    "reminders": {
+      "title": "Reminders",
+      "intro": "Off unless you switch them on. They arrive in Rekebo; WhatsApp or SMS only if you also allowed those.",
+      "warranty": "Before a repair warranty ends",
+      "battery": "Regular battery check",
+      "interval": "Days between battery checks",
+      "lead": "Days before the warranty ends",
+      "save": "Save reminders",
+      "saved": "Saved",
+      "dismiss": "Dismiss",
+      "warrantyDue": "{device}: warranty ends {date}",
+      "batteryDue": "{device}: battery check {date}"
+    },
+    "impact": {
+      "title": "Kept out of the waste",
+      "figure": "{devices} devices repaired, about {kg} kg of electronics still in use",
+      "none": "Nothing to show yet.",
+      "method": "An estimate from typical device weights (method {version})."
+    },
+    "catalogue": {
+      "title": "Know your device",
+      "intro": "What to expect from common devices, how to look after them and what gets repaired.",
+      "search": "Search a brand or model",
+      "go": "Search",
+      "empty": "No published page matches yet.",
+      "back": "All devices",
+      "legend": "What the labels mean"
+    },
+    "truthHelp": {
+      "measured": "Counted or read directly by Rekebo.",
+      "inspected": "Checked by a verified shop.",
+      "reported": "Told to us by an owner or a shop, not checked.",
+      "manufacturer": "Published by the maker.",
+      "estimated": "Worked out from typical values."
+    },
+    "admin": {
+      "title": "Device models",
+      "intro": "Publish only what you can stand behind. Specifications marked Manufacturer need a source.",
+      "add": "Add a model",
+      "brand": "Brand",
+      "model": "Model",
+      "category": "Category",
+      "status": {
+        "none": "No page",
+        "draft": "Draft",
+        "published": "Published"
+      },
+      "truth": "How these facts are known",
+      "source": "Source",
+      "year": "Release year",
+      "support": "Updates expected until",
+      "specs": "Specifications (one per line, Name: value)",
+      "lines": "One per line: English / French / Kinyarwanda",
+      "saveDraft": "Save as draft",
+      "publish": "Publish",
+      "edit": "Edit page",
+      "search": "Search models"
     }
   }
 }

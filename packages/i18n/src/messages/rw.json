@@ -884,7 +884,8 @@
       "passport": "[rw-todo] Passport integrity",
       "disputes": "[rw-todo] Disputes",
       "technicians": "[rw-todo] Technicians",
-      "gate": "[rw-todo] Gate"
+      "gate": "[rw-todo] Gate",
+      "models": "[rw-todo] Device models"
     },
     "stats": {
       "shops": "[rw-todo] Shops",
@@ -1408,6 +1409,17 @@
       "step_up_required": "[rw-todo] Enter your authenticator code to continue.",
       "enrolment_required": "[rw-todo] Set up the second step to continue.",
       "one_code_required": "[rw-todo] Type one code."
+    },
+    "model": {
+      "exists": "[rw-todo] That model is already listed.",
+      "not_found": "[rw-todo] That device page was not found.",
+      "source_required": "[rw-todo] Say where the figures come from."
+    },
+    "health": {
+      "answers_invalid": "[rw-todo] Answer at least one question."
+    },
+    "reminder": {
+      "not_found": "[rw-todo] That reminder no longer exists."
     }
   },
   "requests": {
@@ -1556,7 +1568,9 @@
       "dispute_opened_for_customer": "[rw-todo] {shop} opened a case about your repair (#{code})",
       "dispute_update_for_customer": "[rw-todo] News on your case with {shop} (#{code})",
       "shop_weekly_summary": "[rw-todo] Your week: {customers} customers, RWF {amount}",
-      "privacy_export_ready": "[rw-todo] Your data file is ready"
+      "privacy_export_ready": "[rw-todo] Your data file is ready",
+      "reminder_warranty_expiry": "[rw-todo] A repair warranty ends on {date}",
+      "reminder_battery_check": "[rw-todo] Time for a battery check"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -1572,7 +1586,8 @@
       "quote_updates": "[rw-todo] Quotes and approvals",
       "repair_updates": "[rw-todo] Repair updates",
       "messages": "[rw-todo] Messages",
-      "shop_summary": "[rw-todo] Weekly summary of my shop"
+      "shop_summary": "[rw-todo] Weekly summary of my shop",
+      "reminders": "[rw-todo] Device reminders"
     },
     "save": "[rw-todo] Save",
     "saved": "[rw-todo] Saved",
@@ -2754,6 +2769,145 @@
           "p": "[rw-todo] If we change these terms in a way that matters, we will tell you in the app first. These terms follow the laws of Rwanda. Contact: {email}."
         }
       ]
+    },
+    "footer": "[rw-todo] Legal and help"
+  },
+  "care": {
+    "check": {
+      "title": "[rw-todo] Guided health check",
+      "hint": "[rw-todo] Answer what you can. Results are labelled Reported because they come from you.",
+      "submit": "[rw-todo] Check my device",
+      "history": "[rw-todo] Past checks",
+      "screenshot": "[rw-todo] Add a screenshot (optional)",
+      "screenshotHint": "[rw-todo] For example your battery settings. Only you can see it.",
+      "attached": "[rw-todo] Screenshot attached",
+      "viewScreenshot": "[rw-todo] View screenshot",
+      "result": {
+        "good": "[rw-todo] No problem found in your answers",
+        "watch": "[rw-todo] Keep an eye on this",
+        "act": "[rw-todo] Get this looked at soon"
+      },
+      "findShop": "[rw-todo] Ask a shop for help",
+      "q": {
+        "powers_on": "[rw-todo] Does it switch on?",
+        "screen": "[rw-todo] How is the screen?",
+        "battery": "[rw-todo] How is the battery?",
+        "charging_port": "[rw-todo] How is the charging port?",
+        "heat": "[rw-todo] Does it get hot?",
+        "storage": "[rw-todo] How much space is left?",
+        "updates": "[rw-todo] Software updates",
+        "sound": "[rw-todo] Speaker and microphone"
+      },
+      "a": {
+        "yes": "[rw-todo] Yes",
+        "no": "[rw-todo] No",
+        "intact": "[rw-todo] Intact",
+        "scratched": "[rw-todo] Scratched",
+        "cracked": "[rw-todo] Cracked",
+        "good": "[rw-todo] Fine",
+        "drains_fast": "[rw-todo] Drains fast",
+        "swollen": "[rw-todo] Swollen",
+        "loose": "[rw-todo] Loose",
+        "broken": "[rw-todo] Broken",
+        "never": "[rw-todo] Never",
+        "sometimes": "[rw-todo] Sometimes",
+        "often": "[rw-todo] Often",
+        "plenty": "[rw-todo] Plenty",
+        "low": "[rw-todo] Little",
+        "full": "[rw-todo] Full",
+        "current": "[rw-todo] Up to date",
+        "behind": "[rw-todo] Behind",
+        "unsupported": "[rw-todo] No more updates",
+        "problem": "[rw-todo] Problem"
+      },
+      "finding": {
+        "no_power": "[rw-todo] It does not switch on",
+        "screen_scratched": "[rw-todo] The screen is scratched",
+        "screen_cracked": "[rw-todo] The screen is cracked",
+        "battery_wear": "[rw-todo] The battery may be wearing out",
+        "battery_swollen": "[rw-todo] A swollen battery is a fire risk. Stop charging it and take it to a shop.",
+        "port_loose": "[rw-todo] The charging port is loose",
+        "port_broken": "[rw-todo] The charging port is broken",
+        "runs_warm": "[rw-todo] It runs warm at times",
+        "overheats": "[rw-todo] It overheats often",
+        "storage_low": "[rw-todo] Storage is running low",
+        "storage_full": "[rw-todo] Storage is full",
+        "updates_behind": "[rw-todo] Updates are waiting",
+        "updates_ended": "[rw-todo] It no longer receives updates",
+        "sound_fault": "[rw-todo] There is a sound problem"
+      }
+    },
+    "know": {
+      "title": "[rw-todo] Know your device",
+      "specs": "[rw-todo] Specifications",
+      "strengths": "[rw-todo] Strengths",
+      "limits": "[rw-todo] Limits",
+      "issues": "[rw-todo] Common problems",
+      "care": "[rw-todo] Looking after it",
+      "stats": "[rw-todo] Repairs recorded on Rekebo",
+      "statsLine": "[rw-todo] {component}: {count} devices",
+      "statsTotal": "[rw-todo] {count} devices of this model repaired",
+      "released": "[rw-todo] Released {year}",
+      "supportUntil": "[rw-todo] Updates expected until {date}",
+      "source": "[rw-todo] Source: {source}"
+    },
+    "reminders": {
+      "title": "[rw-todo] Reminders",
+      "intro": "[rw-todo] Off unless you switch them on. They arrive in Rekebo; WhatsApp or SMS only if you also allowed those.",
+      "warranty": "[rw-todo] Before a repair warranty ends",
+      "battery": "[rw-todo] Regular battery check",
+      "interval": "[rw-todo] Days between battery checks",
+      "lead": "[rw-todo] Days before the warranty ends",
+      "save": "[rw-todo] Save reminders",
+      "saved": "[rw-todo] Saved",
+      "dismiss": "[rw-todo] Dismiss",
+      "warrantyDue": "[rw-todo] {device}: warranty ends {date}",
+      "batteryDue": "[rw-todo] {device}: battery check {date}"
+    },
+    "impact": {
+      "title": "[rw-todo] Kept out of the waste",
+      "figure": "[rw-todo] {devices} devices repaired, about {kg} kg of electronics still in use",
+      "none": "[rw-todo] Nothing to show yet.",
+      "method": "[rw-todo] An estimate from typical device weights (method {version})."
+    },
+    "catalogue": {
+      "title": "[rw-todo] Know your device",
+      "intro": "[rw-todo] What to expect from common devices, how to look after them and what gets repaired.",
+      "search": "[rw-todo] Search a brand or model",
+      "go": "[rw-todo] Search",
+      "empty": "[rw-todo] No published page matches yet.",
+      "back": "[rw-todo] All devices",
+      "legend": "[rw-todo] What the labels mean"
+    },
+    "truthHelp": {
+      "measured": "[rw-todo] Counted or read directly by Rekebo.",
+      "inspected": "[rw-todo] Checked by a verified shop.",
+      "reported": "[rw-todo] Told to us by an owner or a shop, not checked.",
+      "manufacturer": "[rw-todo] Published by the maker.",
+      "estimated": "[rw-todo] Worked out from typical values."
+    },
+    "admin": {
+      "title": "[rw-todo] Device models",
+      "intro": "[rw-todo] Publish only what you can stand behind. Specifications marked Manufacturer need a source.",
+      "add": "[rw-todo] Add a model",
+      "brand": "[rw-todo] Brand",
+      "model": "[rw-todo] Model",
+      "category": "[rw-todo] Category",
+      "status": {
+        "none": "[rw-todo] No page",
+        "draft": "[rw-todo] Draft",
+        "published": "[rw-todo] Published"
+      },
+      "truth": "[rw-todo] How these facts are known",
+      "source": "[rw-todo] Source",
+      "year": "[rw-todo] Release year",
+      "support": "[rw-todo] Updates expected until",
+      "specs": "[rw-todo] Specifications (one per line, Name: value)",
+      "lines": "[rw-todo] One per line: English / French / Kinyarwanda",
+      "saveDraft": "[rw-todo] Save as draft",
+      "publish": "[rw-todo] Publish",
+      "edit": "[rw-todo] Edit page",
+      "search": "[rw-todo] Search models"
     }
   }
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { ImpactCard } from '@/features/care/care';
 import { unwrap } from '@rekebo/api-client';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
@@ -44,6 +45,7 @@ export function ShopHome({ businessId, manager }: { businessId: string; manager:
         <Tile label={tt('unanswered')} value={h.unanswered_reviews} href={`${base}/reviews`} />
       </div>
       {manager ? <Insights businessId={businessId} /> : null}
+      <ImpactCard businessId={businessId} />
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { TruthLabel } from '@/components/ui/truth-label';
 import { messages, translate } from '@rekebo/i18n';
 import type { components } from '@rekebo/api-client';
 
@@ -32,7 +33,7 @@ export function PassportCard({ data, locale = 'rw' }: { data: Data; locale?: Loc
       {data.credentials.length ? (
         <section>
           <h3 className="font-semibold">{t('credentials')}</h3>
-          <ul className="space-y-1 text-sm">{data.credentials.map((c) => <li key={c.id}>{c.title}{c.issuer ? ` · ${c.issuer}` : ''}{c.year ? ` · ${c.year}` : ''} <span className={c.truth_label === 'inspected' ? 'font-semibold text-teal-800' : 'text-gray-600'}>[{t(c.truth_label)}]</span></li>)}</ul>
+          <ul className="space-y-1 text-sm">{data.credentials.map((c) => <li key={c.id}>{c.title}{c.issuer ? ` · ${c.issuer}` : ''}{c.year ? ` · ${c.year}` : ''} <TruthLabel kind={c.truth_label} label={t(c.truth_label)} /></li>)}</ul>
         </section>
       ) : null}
       {data.endorsements.length ? (

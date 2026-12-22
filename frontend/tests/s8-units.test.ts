@@ -18,8 +18,8 @@ describe('Technician Passport page', () => {
   it('renders without hooks, with truth labels and no customer data', () => {
     const html = renderToStaticMarkup(createElement(PassportCard, { data, locale: 'en' }));
     expect(html).toContain('Jean Claude');
-    expect(html).toContain('[checked]');
-    expect(html).toContain('[reported]');
+    expect(html).toContain('data-truth="inspected"');
+    expect(html).toContain('data-truth="reported"');
     expect(html).toContain('/kigali-fix');
     expect(html).toContain('never shows customers');
     expect(html).not.toMatch(/\+250|RWF|phone number:/);
