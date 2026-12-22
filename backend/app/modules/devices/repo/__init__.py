@@ -274,3 +274,27 @@ async def stats(session: AsyncSession) -> dict[str, int]:
         )
     ).one()
     return {"devices": row[0], "described": row[1], "with_identifier": row[2]}
+
+
+async def model_named(session: AsyncSession, category_id: UUID, brand: str, name: str) -> bool:
+    stmt = select(DeviceModel.id).where(
+        DeviceModel.category_id == category_id,
+        func.lower(DeviceModel.brand) == brand.lower(),
+        func.lower(DeviceModel.name) == name.lower(),
+    )
+    return (await session.execute(stmt)).first() is not None
+
+
+async def models_by_id(session: AsyncSession, ids: list[UUID]) -> list[DeviceModel]:
+    stmt = select(DeviceModel).where(DeviceModel.id.in_(ids))
+    return list((await session.execute(stmt)).scalars())
+
+
+async def ids_of_model(session: AsyncSession, model_id: UUID) -> list[UUID]:
+    stmt = select(Device.id).where(Device.model_id == model_id)
+    return list((await session.execute(stmt)).scalars())
+
+
+async def devices_by_id(session: AsyncSession, ids: list[UUID]) -> list[Device]:
+    stmt = select(Device).where(Device.id.in_(ids))
+    return list((await session.execute(stmt)).scalars())

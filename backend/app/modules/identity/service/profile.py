@@ -93,3 +93,9 @@ async def phone_of(session: AsyncSession, user_id: UUID) -> str | None:
     API response."""
     found = (await repo.labels_for(session, [user_id])).get(user_id)
     return found[1] if found else None
+
+
+async def lang_of(session: AsyncSession, user_id: UUID) -> str:
+    """The person's chosen language, for server-side messages."""
+    user = await repo.get_user(session, user_id)
+    return user.lang if user else "rw"

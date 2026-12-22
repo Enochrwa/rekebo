@@ -14,6 +14,7 @@ import app.modules.devices.models
 import app.modules.disputes.models
 import app.modules.geo.models
 import app.modules.identity.models
+import app.modules.intelligence.models
 import app.modules.media.models
 import app.modules.notifications.models
 import app.modules.passport.models

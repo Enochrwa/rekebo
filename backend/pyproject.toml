@@ -88,7 +88,8 @@ containers = [
   "app.modules.devices", "app.modules.passport", "app.modules.notifications",
   "app.modules.media", "app.modules.audit", "app.modules.search", "app.modules.admin",
   "app.modules.conversations", "app.modules.technicians", "app.modules.disputes",
-  "app.modules.summaries", "app.modules.privacy",
+  "app.modules.summaries", "app.modules.privacy", "app.modules.intelligence",
+  "app.modules.impact",
 ]
 
 [[tool.importlinter.contracts]]
@@ -352,3 +353,12 @@ type = "forbidden"
 source_modules = ["app.api", "app.workers", "app.modules.tickets", "app.modules.admin"]
 forbidden_modules = ["app.modules.devices.repo", "app.modules.devices.models"]
 allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Intelligence and impact are leaves: callers pass them plain facts"
+type = "forbidden"
+source_modules = ["app.modules.intelligence", "app.modules.impact"]
+forbidden_modules = [
+  "app.modules.devices", "app.modules.passport", "app.modules.tickets", "app.modules.identity",
+  "app.modules.media", "app.modules.catalog", "app.modules.businesses", "app.modules.notifications",
+]

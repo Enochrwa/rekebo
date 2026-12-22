@@ -10,16 +10,18 @@ from app.core.clock import utcnow
 from app.core.config import Settings, get_settings
 from app.core.security import Hasher
 from app.db.platform import OutboxEvent
+from app.integrations.registry import build_channel_registry
 from app.integrations.storage import build_storage
 from app.modules.conversations import service as conversations
 from app.modules.devices import service as devices
 from app.modules.disputes import service as disputes
 from app.modules.media import service as media
+from app.modules.notifications import service as notifications
 from app.modules.quotes import service as quotes
 from app.modules.requests import service as requests
 from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
-from app.workers import data_rights, passport_bridge
+from app.workers import data_rights, passport_bridge, reminders
 
 log = structlog.get_logger()
 KEEP_PROCESSED = timedelta(days=7)
@@ -68,8 +70,18 @@ async def sweep(
             subjects, events, failed = await devices.verify_all(session, devices_ctx, now=now)
             report = log.error if failed else log.info
             report("passport_verify", devices=subjects, events=events, failures=len(failed))
+    # Reminders last and apart: a messaging problem must not undo anything above.
+    hasher = Hasher.from_settings(settings)
+    notify_ctx = notifications.NotificationContext(
+        settings, hasher, build_channel_registry(settings)
+    )
+    async with sessions() as session, session.begin():
+        await reminders.plan(session, now=now)
+    async with sessions() as session, session.begin():
+        reminded = await reminders.deliver(session, notify_ctx, now=now)
     log.info(
         "sweep_done",
+        reminders_sent=reminded,
         expired=expired,
         anonymised=anonymised,
         quotes_expired=quotes_expired,
