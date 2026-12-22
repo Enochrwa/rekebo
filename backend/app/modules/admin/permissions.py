@@ -18,6 +18,7 @@ PERMISSIONS: dict[str, frozenset[str]] = {
             "qr_kits.manage",
             "stats.read",
             "ops.manage",
+            "models.curate",
         }
     ),
     "moderator": frozenset(
@@ -27,6 +28,7 @@ PERMISSIONS: dict[str, frozenset[str]] = {
             "verification.revoke",
             "business.moderate",
             "stats.read",
+            "models.curate",
         }
     ),
     "agent": frozenset({"agent.onboard"}),

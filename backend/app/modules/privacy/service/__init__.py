@@ -58,6 +58,9 @@ EXPORT_SPEC: tuple[tuple[str, str], ...] = (
     ("device_repairs", "device_repairs t WHERE t.owner_ref = :r"),
     ("device_transfers", "device_transfers t WHERE t.owner_ref = :r"),
     ("device_shares", "share_grants t WHERE t.owner_ref = :r"),
+    ("device_health_checks", "health_checks t WHERE t.owner_ref = :r"),
+    ("reminder_settings", "reminder_prefs t WHERE t.user_id = :u"),
+    ("reminders", "reminders t WHERE t.user_id = :u"),
     ("technician_profile", "technician_profiles t WHERE t.user_id = :u"),
     (
         "technician_credentials",
@@ -320,6 +323,9 @@ async def erase_rows(
         "AND m.sender_kind = 'customer' AND m.redacted_at IS NULL",
     )
     await run("reviews", "UPDATE reviews SET body = NULL WHERE customer_ref = :r")
+    for table in ("health_checks", "reminders"):
+        await run(table, f"DELETE FROM {table} WHERE owner_ref = :r")  # noqa: S608
+    await run("reminder_prefs", "DELETE FROM reminder_prefs WHERE user_id = :u")
     await run("device_notes", "DELETE FROM device_notes WHERE owner_ref = :r")
     await run("share_grants", "DELETE FROM share_grants WHERE owner_ref = :r")
     await run(

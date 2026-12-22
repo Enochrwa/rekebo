@@ -44,6 +44,11 @@ _BY_PREFIX: Mapping[str, Words] = {
         "en": ("Case", "There is an update on a case."),
         "fr": ("Litige", "Il y a du nouveau sur un litige."),
     },
+    "reminder.": {
+        "rw": ("Kwibutsa", "Igihe cyo kwita ku gikoresho cyawe."),
+        "en": ("Reminder", "Time to look after one of your devices."),
+        "fr": ("Rappel", "Il est temps de prendre soin d'un de vos appareils."),
+    },
     "privacy.export_ready": {
         "rw": ("Amakuru yawe", "Dosiye y'amakuru yawe irateguwe."),
         "en": ("Your data", "Your data export is ready."),

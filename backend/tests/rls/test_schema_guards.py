@@ -57,6 +57,10 @@ TENANCY_EXEMPT: dict[str, str] = {
     "device_transfers": "owner-owned: FORCED RLS on owner_ref",
     "passport_events": "append-only history: FORCED RLS, written by the system role only",
     "passport_verifications": "integrity run log: system role only",
+    "device_model_profiles": "global reference; FORCED RLS hides drafts (tests/intelligence)",
+    "health_checks": "owner-owned: FORCED RLS on owner_ref (tests/intelligence)",
+    "reminder_prefs": "user-owned: FORCED RLS on user_id (tests/intelligence)",
+    "reminders": "owner-owned: FORCED RLS on owner_ref (tests/intelligence)",
 }
 # Tenant roots: the tenant IS the row (`id`), so they have no business_id column but must still
 # have forced RLS and policies.

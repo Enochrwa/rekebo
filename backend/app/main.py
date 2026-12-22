@@ -11,6 +11,7 @@ from app.api.v1 import (
     devices,
     discovery,
     disputes,
+    intelligence,
     meta,
     notifications,
     privacy,
@@ -155,6 +156,7 @@ def create_app(
     v1.include_router(disputes.router)
     v1.include_router(summaries.router)
     v1.include_router(privacy.router)
+    v1.include_router(intelligence.router)
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))
     app.include_router(v1)

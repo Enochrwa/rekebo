@@ -1,3 +1,4 @@
+import { TruthLabel } from '@/components/ui/truth-label';
 import { dayLabel, detailLines, type PassportEvent, type T } from './lib';
 
 /** The history, newest first, each entry with its honesty label. Pure markup: also used on pages without JavaScript. */
@@ -11,7 +12,7 @@ export function Timeline({ events, t }: { events: readonly PassportEvent[]; t: T
           <li key={e.id} className={`rounded-lg border p-3 ${e.corrected ? 'border-gray-200 bg-gray-50 text-gray-500' : 'border-gray-200'}`}>
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold">{t(`passport.event.${e.type}`)}</span>
-              <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${e.truth_label === 'inspected' || e.truth_label === 'measured' ? 'bg-teal-50 text-teal-900' : 'bg-gray-100 text-gray-800'}`}>{t(`passport.truth.${e.truth_label}`)}</span>
+              <TruthLabel kind={e.truth_label} label={t(`passport.truth.${e.truth_label}`)} />
               {e.corrected ? <span className="text-xs">{t('passport.corrected')}</span> : null}
               {e.own ? <span className="text-xs text-teal-800">{t('passport.detail.own')}</span> : null}
             </div>

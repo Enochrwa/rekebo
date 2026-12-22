@@ -1,6 +1,7 @@
 import type { components } from '@rekebo/api-client';
 import { useQuery } from '@tanstack/react-query';
 import { ScrollView, Text, View } from 'react-native';
+import { ImpactCard } from '@/features/care/Care';
 import { useAuthManager } from '@/auth/auth-provider';
 import { money } from '@/features/quotes/model';
 import { call } from '@/lib/call';
@@ -55,6 +56,7 @@ export function SummaryScreen({ businessId }: { businessId: string }) {
       <Text accessibilityRole="header" style={{ fontWeight: '700', color: th.text }}>{t('summary.history')}</Text>
       {sums.isSuccess && sums.data.weeks.length === 0 ? <Muted>{t('summary.noHistory')}</Muted> : null}
       {sums.data?.weeks.map((w) => <WeekCard key={w.id ?? w.week_start} w={w} />)}
+      <ImpactCard businessId={businessId} />
     </ScrollView>
   );
 }

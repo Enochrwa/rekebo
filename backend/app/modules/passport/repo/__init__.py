@@ -35,3 +35,21 @@ async def latest_verification(session: AsyncSession) -> PassportVerification | N
             select(PassportVerification).order_by(PassportVerification.id.desc()).limit(1)
         )
     ).scalar_one_or_none()
+
+
+async def of_types(
+    session: AsyncSession,
+    subject_type: str,
+    types: tuple[str, ...],
+    *,
+    subject_ids: list[UUID] | None = None,
+    recorded_by: UUID | None = None,
+) -> list[PassportEvent]:
+    stmt = select(PassportEvent).where(
+        PassportEvent.subject_type == subject_type, PassportEvent.type.in_(types)
+    )
+    if subject_ids is not None:
+        stmt = stmt.where(PassportEvent.subject_id.in_(subject_ids))
+    if recorded_by is not None:
+        stmt = stmt.where(PassportEvent.recorded_by_id == recorded_by)
+    return list((await session.execute(stmt.order_by(PassportEvent.seq))).scalars())

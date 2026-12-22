@@ -20,6 +20,7 @@ import {
   type Device, type RegisterForm, type Scope, type T,
 } from './lib';
 import { ChainBadge, Timeline } from './timeline';
+import { GuidedCheck, ImpactCard, KnowMyDevice, Reminders } from '@/features/care/care';
 
 const select = 'min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3 text-base';
 
@@ -71,6 +72,9 @@ export function MyDevices() {
         ))}
       </ul>
       {list.hasNextPage ? <Button variant="secondary" onClick={() => void list.fetchNextPage()}>{t('passport.title')} +</Button> : null}
+      <Reminders />
+      <ImpactCard />
+      <Link href="/devices" className="inline-flex min-h-12 items-center font-semibold text-teal-800 underline">{t('care.catalogue.title')}</Link>
     </main>
   );
 }
@@ -411,7 +415,9 @@ export function DevicePage({ id }: { id: string }) {
       </Section>
       {active ? (
         <>
+          <Section title={t('care.check.title')}><GuidedCheck deviceId={d.id} /></Section>
           <HealthSection id={d.id} />
+          <KnowMyDevice deviceId={d.id} />
           <ShareSection d={d} />
           <TransferSection d={d} />
           <NotesSection d={d} />

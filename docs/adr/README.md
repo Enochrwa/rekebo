@@ -34,3 +34,4 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0028](0028-mobile-shop-mode-resumable-uploads-conflicts.md) | Shop mode, resumable uploads and conflict handling on the phone |
 | [0029](0029-staff-second-step.md) | Second step (authenticator app) for platform staff |
 | [0030](0030-operations-hardening.md) | Hardening and operability for launch: headers, limits, metrics, error reporting, drills, budgets |
+| [0031](0031-intelligence-v1.md) | Intelligence v1: model profiles, truth labels, health checks, reminders, impact estimates |

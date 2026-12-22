@@ -71,3 +71,4 @@ export const otpCodeSchema = z.string().transform((v, ctx) => {
   if (!n) ctx.addIssue({ code: 'custom', message: 'otp.format' });
   return n ?? z.NEVER;
 });
+export * from './model-profile.ts';

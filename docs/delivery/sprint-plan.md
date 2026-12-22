@@ -222,6 +222,8 @@ Launch gate: all items in `security-and-privacy.md` §5 satisfied.
 
 ### Sprint 12 — Intelligence v1; upgrade slot (May 24–Jun 4) ~22 pts
 
+Built — see [sprint-12-report.md](sprint-12-report.md) and the [S0–S12 retro](retro-s0-s12.md).
+
 - S12-01 — Model profiles (Know Your Device) + admin curation (4)
 - S12-02 — Truth Label component library enforced across API fields, web, mobile (4)
 - S12-03 — Guided health checks (Q&A + screenshot as Reported) (3)

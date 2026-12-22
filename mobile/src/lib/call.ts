@@ -111,6 +111,8 @@ const CODE_KEYS: Record<string, string> = {
   'mfa.step_up_required': 'problems.mfa.step_up_required',
   'mfa.enrolment_required': 'problems.mfa.enrolment_required',
   'mfa.one_code_required': 'problems.mfa.one_code_required',
+  'health.answers_invalid': 'problems.health.answers_invalid',
+  'reminder.not_found': 'problems.reminder.not_found',
   'idempotency.in_progress': 'mobile.errors.inProgress',
   'pagination.invalid_cursor': 'mobile.errors.staleList',
 };

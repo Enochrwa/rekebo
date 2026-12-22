@@ -884,7 +884,8 @@
       "passport": "Intégrité des passeports",
       "disputes": "Litiges",
       "technicians": "Techniciens",
-      "gate": "Seuil"
+      "gate": "Seuil",
+      "models": "Modèles d’appareils"
     },
     "stats": {
       "shops": "Boutiques",
@@ -1408,6 +1409,17 @@
       "step_up_required": "Saisissez votre code d’authentification pour continuer.",
       "enrolment_required": "Configurez la deuxième étape pour continuer.",
       "one_code_required": "Saisissez un seul code."
+    },
+    "model": {
+      "exists": "Ce modèle figure déjà dans la liste.",
+      "not_found": "Page d’appareil introuvable.",
+      "source_required": "Indiquez la source des chiffres."
+    },
+    "health": {
+      "answers_invalid": "Répondez à au moins une question."
+    },
+    "reminder": {
+      "not_found": "Ce rappel n’existe plus."
     }
   },
   "requests": {
@@ -1556,7 +1568,9 @@
       "dispute_opened_for_customer": "{shop} a ouvert un dossier sur votre réparation (n°{code})",
       "dispute_update_for_customer": "Du nouveau sur votre dossier avec {shop} (n°{code})",
       "shop_weekly_summary": "Votre semaine : {customers} clients, {amount} RWF",
-      "privacy_export_ready": "Votre fichier de données est prêt"
+      "privacy_export_ready": "Votre fichier de données est prêt",
+      "reminder_warranty_expiry": "Une garantie de réparation se termine le {date}",
+      "reminder_battery_check": "Pensez à vérifier la batterie"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -1572,7 +1586,8 @@
       "quote_updates": "Devis et approbations",
       "repair_updates": "Suivi des réparations",
       "messages": "Messages",
-      "shop_summary": "Bilan hebdomadaire de ma boutique"
+      "shop_summary": "Bilan hebdomadaire de ma boutique",
+      "reminders": "Rappels pour mes appareils"
     },
     "save": "Enregistrer",
     "saved": "Enregistré",
@@ -2754,6 +2769,145 @@
           "p": "Si nous modifions ces conditions de façon importante, nous vous le dirons d’abord dans l’application. Ces conditions suivent le droit rwandais. Contact : {email}."
         }
       ]
+    },
+    "footer": "Informations légales et aide"
+  },
+  "care": {
+    "check": {
+      "title": "Contrôle guidé",
+      "hint": "Répondez à ce que vous pouvez. Les résultats sont marqués « Déclaré » car ils viennent de vous.",
+      "submit": "Vérifier mon appareil",
+      "history": "Contrôles précédents",
+      "screenshot": "Ajouter une capture d’écran (facultatif)",
+      "screenshotHint": "Par exemple les réglages de la batterie. Vous seul pouvez la voir.",
+      "attached": "Capture jointe",
+      "viewScreenshot": "Voir la capture",
+      "result": {
+        "good": "Aucun problème dans vos réponses",
+        "watch": "À surveiller",
+        "act": "À faire examiner rapidement"
+      },
+      "findShop": "Demander l’aide d’un atelier",
+      "q": {
+        "powers_on": "S’allume-t-il ?",
+        "screen": "Comment est l’écran ?",
+        "battery": "Comment est la batterie ?",
+        "charging_port": "Comment est le port de charge ?",
+        "heat": "Chauffe-t-il ?",
+        "storage": "Combien d’espace reste-t-il ?",
+        "updates": "Mises à jour logicielles",
+        "sound": "Haut-parleur et micro"
+      },
+      "a": {
+        "yes": "Oui",
+        "no": "Non",
+        "intact": "Intact",
+        "scratched": "Rayé",
+        "cracked": "Fissuré",
+        "good": "Correct",
+        "drains_fast": "Se vide vite",
+        "swollen": "Gonflée",
+        "loose": "Lâche",
+        "broken": "Cassé",
+        "never": "Jamais",
+        "sometimes": "Parfois",
+        "often": "Souvent",
+        "plenty": "Beaucoup",
+        "low": "Peu",
+        "full": "Plein",
+        "current": "À jour",
+        "behind": "En retard",
+        "unsupported": "Plus de mises à jour",
+        "problem": "Problème"
+      },
+      "finding": {
+        "no_power": "Il ne s’allume pas",
+        "screen_scratched": "L’écran est rayé",
+        "screen_cracked": "L’écran est fissuré",
+        "battery_wear": "La batterie s’use peut-être",
+        "battery_swollen": "Une batterie gonflée peut prendre feu. Ne la chargez plus et allez dans un atelier.",
+        "port_loose": "Le port de charge est lâche",
+        "port_broken": "Le port de charge est cassé",
+        "runs_warm": "Il chauffe parfois",
+        "overheats": "Il surchauffe souvent",
+        "storage_low": "L’espace de stockage diminue",
+        "storage_full": "Le stockage est plein",
+        "updates_behind": "Des mises à jour attendent",
+        "updates_ended": "Il ne reçoit plus de mises à jour",
+        "sound_fault": "Il y a un problème de son"
+      }
+    },
+    "know": {
+      "title": "Connaître votre appareil",
+      "specs": "Caractéristiques",
+      "strengths": "Points forts",
+      "limits": "Limites",
+      "issues": "Problèmes fréquents",
+      "care": "Entretien",
+      "stats": "Réparations enregistrées sur Rekebo",
+      "statsLine": "{component} : {count} appareils",
+      "statsTotal": "{count} appareils de ce modèle réparés",
+      "released": "Sorti en {year}",
+      "supportUntil": "Mises à jour prévues jusqu’au {date}",
+      "source": "Source : {source}"
+    },
+    "reminders": {
+      "title": "Rappels",
+      "intro": "Désactivés tant que vous ne les activez pas. Ils arrivent dans Rekebo ; WhatsApp ou SMS seulement si vous les avez aussi autorisés.",
+      "warranty": "Avant la fin d’une garantie de réparation",
+      "battery": "Contrôle régulier de la batterie",
+      "interval": "Jours entre deux contrôles",
+      "lead": "Jours avant la fin de la garantie",
+      "save": "Enregistrer les rappels",
+      "saved": "Enregistré",
+      "dismiss": "Ignorer",
+      "warrantyDue": "{device} : garantie jusqu’au {date}",
+      "batteryDue": "{device} : contrôle de batterie le {date}"
+    },
+    "impact": {
+      "title": "Évité à la poubelle",
+      "figure": "{devices} appareils réparés, environ {kg} kg d’électronique encore utilisés",
+      "none": "Rien à afficher pour l’instant.",
+      "method": "Estimation à partir de poids typiques (méthode {version})."
+    },
+    "catalogue": {
+      "title": "Connaître votre appareil",
+      "intro": "Ce qu’il faut attendre des appareils courants, leur entretien et ce qui se répare.",
+      "search": "Chercher une marque ou un modèle",
+      "go": "Chercher",
+      "empty": "Aucune page publiée ne correspond pour l’instant.",
+      "back": "Tous les appareils",
+      "legend": "Que signifient les étiquettes"
+    },
+    "truthHelp": {
+      "measured": "Compté ou relevé directement par Rekebo.",
+      "inspected": "Vérifié par un atelier vérifié.",
+      "reported": "Déclaré par un propriétaire ou un atelier, non vérifié.",
+      "manufacturer": "Publié par le fabricant.",
+      "estimated": "Calculé à partir de valeurs typiques."
+    },
+    "admin": {
+      "title": "Modèles d’appareils",
+      "intro": "Ne publiez que ce que vous pouvez défendre. Les caractéristiques « Fabricant » exigent une source.",
+      "add": "Ajouter un modèle",
+      "brand": "Marque",
+      "model": "Modèle",
+      "category": "Catégorie",
+      "status": {
+        "none": "Pas de page",
+        "draft": "Brouillon",
+        "published": "Publié"
+      },
+      "truth": "Origine de ces informations",
+      "source": "Source",
+      "year": "Année de sortie",
+      "support": "Mises à jour prévues jusqu’au",
+      "specs": "Caractéristiques (une par ligne, Nom : valeur)",
+      "lines": "Une par ligne : anglais / français / kinyarwanda",
+      "saveDraft": "Enregistrer le brouillon",
+      "publish": "Publier",
+      "edit": "Modifier la page",
+      "search": "Chercher des modèles"
     }
   }
 }

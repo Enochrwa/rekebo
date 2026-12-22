@@ -1,12 +1,13 @@
 'use client';
 
-import { unwrap } from '@rekebo/api-client';
+import { ApiError, unwrap } from '@rekebo/api-client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useAuthManager } from '@/features/auth/auth-provider';
+import { StepUpForm } from '@/features/auth/mfa';
 import { problemRef } from '@/lib/api-errors';
 import { publicApiUrl } from '@/lib/env';
 
@@ -30,7 +31,7 @@ export function PrivacyPage() {
     mutationFn: async (id: string) => {
       const token = await auth.getAccessToken();
       const r = await fetch(`${publicApiUrl()}/v1/me/data-export/${id}/download`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
-      if (!r.ok) throw new Error('download');
+      if (!r.ok) throw await (async () => { const body = (await r.json().catch(() => ({}))) as Record<string, unknown>; return new ApiError(r.status, String(body['code'] ?? 'unknown'), body); })();
       const url = URL.createObjectURL(await r.blob());
       const a = Object.assign(document.createElement('a'), { href: url, download: 'rekebo-my-data.json' });
       a.click();
@@ -39,6 +40,7 @@ export function PrivacyPage() {
   });
   const d = q.data;
   const err = [ask.error, erase.error, undo.error, download.error, q.error].find(Boolean);
+  const needsStepUp = !!err && problemRef(err).key === 'problems.mfa.step_up_required';
   return (
     <main className="mx-auto max-w-md space-y-6 p-6 pb-16">
       <h1 className="text-2xl font-bold">{tt('title')}</h1>
@@ -80,6 +82,7 @@ export function PrivacyPage() {
         ) : <Button variant="danger" onClick={() => setConfirm(true)}>{tt('delete.start')}</Button>}
       </section>
       {err ? <Alert kind="error">{tr(problemRef(err).key as never)}</Alert> : null}
+      {needsStepUp ? <StepUpForm onDone={() => { ask.reset(); erase.reset(); download.reset(); }} /> : null}
     </main>
   );
 }

@@ -1097,3 +1097,108 @@ async def integrity(session: AsyncSession) -> dict[str, Any]:
         "failed": run.failed if run else [],
         **counts,
     }
+
+
+# --- derived read models (S12) -----------------------------------------------------------------
+
+REPAIR_TYPES = ("repaired", "part_replaced", "upgraded")
+
+
+async def get_model(session: AsyncSession, model_id: UUID) -> DeviceModel:
+    found = await repo.model(session, model_id)
+    if found is None:
+        raise NotFound("model.not_found")
+    return found
+
+
+async def add_model(
+    session: AsyncSession, *, category_id: UUID, brand: str, name: str
+) -> DeviceModel:
+    """Curation only: the caller holds a curation permission and checked the category."""
+    brand, name = " ".join(brand.split()), " ".join(name.split())
+    async with system_context(session):
+        if await repo.model_named(session, category_id, brand, name):
+            raise Conflict("model.exists")
+        row = DeviceModel(category_id=category_id, brand=brand, name=name, active=True)
+        session.add(row)
+        await session.flush()
+    return row
+
+
+async def models_by_id(session: AsyncSession, ids: list[UUID]) -> dict[UUID, DeviceModel]:
+    return {m.id: m for m in await repo.models_by_id(session, ids)}
+
+
+async def _standing_repairs(
+    session: AsyncSession, *, subject_ids: list[UUID] | None = None, by: UUID | None = None
+) -> list[PassportEvent]:
+    """Shop-recorded repairs that no correction has withdrawn. Caller holds system context."""
+    found = await passport.of_types(session, REPAIR_TYPES, subject_ids=subject_ids, recorded_by=by)
+    fixes = await passport.of_types(
+        session, ("correction",), subject_ids=list({e.subject_id for e in found})
+    )
+    withdrawn = {f.payload.get("corrects") for f in fixes}
+    return [e for e in found if e.recorded_by_type == "business" and str(e.id) not in withdrawn]
+
+
+async def model_repairs(session: AsyncSession, model_id: UUID) -> list[tuple[str, str | None]]:
+    """(device, component) pairs for public statistics. The caller applies the threshold."""
+    async with system_context(session):
+        ids = await repo.ids_of_model(session, model_id)
+        if not ids:
+            return []
+        events = await _standing_repairs(session, subject_ids=ids)
+    return [
+        (str(e.subject_id), str(c) if (c := e.payload.get("component")) else None) for e in events
+    ]
+
+
+async def repaired_devices(
+    session: AsyncSession, *, owner_ref: str | None = None, business_id: UUID | None = None
+) -> list[tuple[UUID, UUID]]:
+    """(device, category) for devices with a standing shop repair: everyone's, one owner's
+    current devices, or those one shop repaired."""
+    async with system_context(session):
+        ids = None
+        if owner_ref is not None:
+            ids = [d.id for d, _ in await repo.owned(session, owner_ref, before=None, limit=1000)]
+            if not ids:
+                return []
+        events = await _standing_repairs(session, subject_ids=ids, by=business_id)
+        devices = await repo.devices_by_id(session, list({e.subject_id for e in events}))
+    return [(d.id, d.category_id) for d in devices]
+
+
+@dataclass(frozen=True)
+class CareHistory:
+    device_id: UUID
+    repairs: list[tuple[int, datetime, int]]
+    last_check: tuple[int, datetime] | None
+
+
+async def care_histories(session: AsyncSession, owner_ref: str) -> list[CareHistory]:
+    """For each active device the person holds now: repair warranties and the last check."""
+    out: list[CareHistory] = []
+    async with system_context(session):
+        for device, _ in await repo.owned(session, owner_ref, before=None, limit=1000):
+            if device.status != "active":
+                continue
+            repairs = [
+                (e.seq, e.occurred_at, int(str(e.payload.get("warranty_days") or 0)))
+                for e in await _standing_repairs(session, subject_ids=[device.id])
+            ]
+            # A device created by a repair has no registration: the repair is then the last
+            # time anyone looked at it.
+            checks = await passport.of_types(
+                session, ("registered", "assessed", *REPAIR_TYPES), subject_ids=[device.id]
+            )
+            last = (checks[-1].seq, checks[-1].occurred_at) if checks else None
+            out.append(CareHistory(device.id, repairs, last))
+    return out
+
+
+async def held_devices(session: AsyncSession, owner_ref: str) -> dict[UUID, Device]:
+    """Active devices the person holds now."""
+    async with system_context(session):
+        rows = await repo.owned(session, owner_ref, before=None, limit=1000)
+    return {d.id: d for d, _ in rows if d.status == "active"}

@@ -103,6 +103,19 @@ async def history(
     return await repo.chain(session, subject_type, subject_id)
 
 
+async def of_types(
+    session: AsyncSession,
+    types: tuple[str, ...],
+    *,
+    subject_ids: list[UUID] | None = None,
+    recorded_by: UUID | None = None,
+) -> list[PassportEvent]:
+    """Device events of some kinds, for derived read models (statistics, reminders)."""
+    return await repo.of_types(
+        session, DEVICE, types, subject_ids=subject_ids, recorded_by=recorded_by
+    )
+
+
 @dataclass(frozen=True)
 class ChainCheck:
     ok: bool

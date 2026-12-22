@@ -55,6 +55,10 @@ Status: `open` · `in progress` · `done (date, who)`.
 | H-41 | Real-device checks the sandbox cannot do: TalkBack and VoiceOver passes on sign-in, second step, request and quote flows; a 2 GB low-end Android phone for startup time and memory (R8); push on a physical phone; Maestro flows | QA / engineer | Accessibility and performance sign-off | Checklist filled in with device models | open |
 | H-42 | Apple/Google developer accounts, EAS credentials (`EXPO_TOKEN`), Play service-account key and Console app, store data-safety and privacy-policy URL (L-12) | Founder | Store release | Internal-track build installed from Play | open |
 | H-43 | Raise `MIN_SUPPORTED_MOBILE_VERSION` only after the new store build has rolled out | Engineer | Forcing updates | Old app shows the update screen; new app does not | open |
+| H-44 | **Curate the first device model pages** from real sources (`/admin/models`); start with the models pilot shops see most | Founder / agent | Know Your Device is empty without them | 20 published pages with sources | open |
+| H-45 | Source and approve the impact mass factors, then bump the method version | Founder | Quoting impact figures externally | Sources recorded in ADR-0031 | open |
+| H-46 | WhatsApp template approval for `rekebo_reminder_warranty` and `rekebo_reminder_battery`; review the Kinyarwanda reminder push text | Founder | Reminder messages | Templates approved | open |
+| H-47 | **Revoke the GitHub token pasted into the Sprint 12 chat** | Repo owner | Nothing technical; it has write access | Token shows revoked | open |
 
 ## F. Not a task, a reminder
 Passkeys (second factor on the device itself) were left out of Sprint 11 on purpose ([ADR-0029](../adr/0029-staff-second-step.md)). Revisit after launch when more staff are on modern phones.

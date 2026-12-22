@@ -106,3 +106,6 @@ See ADR-0024. `conversations` (one per request and shop, keyed for RLS by `busin
 ## Sprint 7 as built
 
 Tables added by migration `20261217_0010`: `device_models`, `devices`, `device_ownerships`, `device_notes`, `device_repairs`, `share_grants`, `device_transfers`, `passport_events`, `passport_verifications`. Identifier columns are `*_enc` (AES-GCM, record-bound), `*_blind_idx` (HMAC) and `enc_key_id`. `passport_events` is insert-only for all roles (trigger) and unique on `(subject_id, seq)`. Differences from §4/§5: one chain per device (`chain_seq`, `chain_head` on `devices`), and a `device_repairs` table that ties one request to one event so a replay cannot write twice. See [ADR-0025](../adr/0025-device-passport.md).
+
+## Sprint 12 (migration 0014)
+`device_model_profiles` (public when published), `health_checks`, `reminder_prefs`, `reminders` (private, forced row security). `device_models` gained row security: everyone reads, only the system role writes. See [ADR-0031](../adr/0031-intelligence-v1.md).

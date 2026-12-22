@@ -1,5 +1,6 @@
 import { NextIntlClientProvider } from 'next-intl';
 import type { ReactNode } from 'react';
+import { LegalFooter } from '@/features/legal/legal-footer';
 import { AppNav } from '@/features/nav/app-nav';
 import { Providers } from './providers';
 
@@ -14,6 +15,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       <Providers>
         <AppNav />
         {children}
+        <LegalFooter />
       </Providers>
     </NextIntlClientProvider>
   );

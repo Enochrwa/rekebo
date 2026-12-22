@@ -1,7 +1,9 @@
+import { ApiError } from '@rekebo/api-client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ScrollView, Share, Text, View } from 'react-native';
 import { useAuthManager } from '@/auth/auth-provider';
+import { StepUp } from '@/features/security/Mfa';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { Banner, Button, ErrorBanner, Heading, Loading, Muted, RetryBlock, TextField, useTheme } from '@/ui';
@@ -24,12 +26,17 @@ export function PrivacyScreen() {
   const send = useMutation({
     mutationFn: async (id: string) => {
       const r = await auth.client.GET('/v1/me/data-export/{export_id}/download', { params: { path: { export_id: id } }, parseAs: 'text' });
-      if (!r.response.ok) throw new Error('download');
+      if (!r.response.ok) {
+        const raw: unknown = r.error;
+        const body = (typeof raw === 'string' ? JSON.parse(raw || '{}') : (raw ?? {})) as Record<string, unknown>;
+        throw new ApiError(r.response.status, String(body['code'] ?? 'unknown'), body);
+      }
       await Share.share({ message: String(r.data ?? ''), title: 'rekebo-my-data.json' });
     },
   });
   const d = q.data;
   const err = [ask.error, erase.error, undo.error, send.error].find(Boolean);
+  const needsStepUp = err instanceof ApiError && err.code === 'mfa.step_up_required';
   if (q.isPending) return <Loading />;
   if (q.isError || !d) return <ScrollView contentContainerStyle={{ padding: 16 }}><RetryBlock error={q.error} hasCache={false} onRetry={() => void q.refetch()} /></ScrollView>;
   return (
@@ -63,6 +70,7 @@ export function PrivacyScreen() {
         </View>
       ) : <Button title={t('privacy.delete.start')} variant="danger" onPress={() => setConfirming(true)} testID="delete-start" />}
       {err ? <ErrorBanner error={err} /> : null}
+      {needsStepUp ? <StepUp onDone={() => { ask.reset(); erase.reset(); send.reset(); }} /> : null}
     </ScrollView>
   );
 }

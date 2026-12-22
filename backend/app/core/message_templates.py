@@ -255,6 +255,29 @@ TEMPLATES: dict[str, MessageTemplate] = {
             topic="repair_updates",
         ),
         MessageTemplate(
+            "reminder.warranty_expiry",
+            "rekebo_reminder_warranty",
+            ("date", "link", "stop_link"),
+            {
+                "en": "The warranty on a repair ends on {date}. Check your device now: {link} "
+                "Stop: {stop_link}",
+                "fr": "La garantie d'une réparation se termine le {date}. "
+                "Vérifiez votre appareil : {link} Stop : {stop_link}",
+            },
+            topic="reminders",
+        ),
+        MessageTemplate(
+            "reminder.battery_check",
+            "rekebo_reminder_battery",
+            ("link", "stop_link"),
+            {
+                "en": "Time for a quick battery check on your device: {link} Stop: {stop_link}",
+                "fr": "C'est le moment de vérifier la batterie de votre appareil : {link} "
+                "Stop : {stop_link}",
+            },
+            topic="reminders",
+        ),
+        MessageTemplate(
             "shop.weekly_summary",
             "rekebo_weekly_summary",
             ("customers", "amount", "link"),
