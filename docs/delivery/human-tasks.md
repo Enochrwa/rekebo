@@ -73,6 +73,8 @@ Status: `open` · `in progress` · `done (date, who)`.
 | H-55 | Read Google Play and Apple billing policy before setting `MOBILE_BILLING_PAYMENTS_ENABLED=true` | Founder | Paying inside the app | Decision recorded in ADR-0032 | open |
 | H-56 | Write the web `Dockerfile` for `rekebo-web` (referenced by `compose.prod.yml`, not in the repo) | Engineer | Production web | Image builds and runs | open |
 | H-57 | WhatsApp or SMS billing reminders: decide and get templates approved (today: in-app and push only) | Founder | Off-app reminders | Decision recorded | open |
+| H-58 | Recruit and vet the first parts suppliers (Stage 5 gate: 50); decide what a moderator checks before approving | Founder | Parts Radar being useful | First suppliers approved, criteria written down | open |
+| H-59 | **Revoke the GitHub token pasted into the Sprint 14 chat** (and any still open from H-01, H-47, H-48) | Repo owner | Nothing technical; it has write access | Token shows revoked | open |
 
 ## F. Not a task, a reminder
 Passkeys (second factor on the device itself) were left out of Sprint 11 on purpose ([ADR-0029](../adr/0029-staff-second-step.md)). Revisit after launch when more staff are on modern phones.
