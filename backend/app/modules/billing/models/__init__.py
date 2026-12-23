@@ -1,6 +1,16 @@
+from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import BigInteger, Boolean, CheckConstraint, ForeignKey, Index, String
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
@@ -36,3 +46,69 @@ class PlanCapability(IdMixin, TimestampMixin, Base):
     )
     capability: Mapped[str] = mapped_column(String(80), nullable=False)
     value: Mapped[object] = mapped_column(JSONB, nullable=True)
+
+
+class BillingSettings(IdMixin, TimestampMixin, Base):
+    """One row. Guarantee thresholds and where to pay: data, so no deploy to change them."""
+
+    __tablename__ = "billing_settings"
+
+    unlock_enquiries: Mapped[int] = mapped_column(Integer, nullable=False, server_default="3")
+    monthly_guarantee: Mapped[int] = mapped_column(Integer, nullable=False, server_default="3")
+    invoice_due_days: Mapped[int] = mapped_column(Integer, nullable=False, server_default="7")
+    grace_days: Mapped[int] = mapped_column(Integer, nullable=False, server_default="7")
+    momo_pay_code: Mapped[str] = mapped_column(String(20), nullable=False, server_default="")
+    momo_account_name: Mapped[str] = mapped_column(String(80), nullable=False, server_default="")
+
+
+class BillingAccount(IdMixin, TimestampMixin, Base):
+    __tablename__ = "billing_accounts"
+
+    business_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False, unique=True)
+    proof_unlocked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    pilot_ends_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Subscription(IdMixin, TimestampMixin, Base):
+    __tablename__ = "subscriptions"
+
+    business_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False, unique=True)
+    plan_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
+    status: Mapped[str] = mapped_column(String(10), nullable=False)
+    period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    cancel_at_period_end: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="false"
+    )
+
+
+class Invoice(IdMixin, TimestampMixin, Base):
+    __tablename__ = "invoices"
+
+    business_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
+    plan_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
+    reference: Mapped[str] = mapped_column(String(16), nullable=False, unique=True)
+    months: Mapped[int] = mapped_column(Integer, nullable=False)
+    amount: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    currency: Mapped[str] = mapped_column(String(3), nullable=False)
+    status: Mapped[str] = mapped_column(String(10), nullable=False, server_default="open")
+    due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    momo_txn_id: Mapped[str | None] = mapped_column(String(40))
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    decided_by: Mapped[UUID | None] = mapped_column(PG_UUID(as_uuid=True))
+    reject_reason: Mapped[str | None] = mapped_column(String(20))
+
+
+class ProofWindow(IdMixin, TimestampMixin, Base):
+    """One paid month of the Rekebo Proof guarantee."""
+
+    __tablename__ = "proof_windows"
+
+    business_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
+    invoice_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
+    starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    ends_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    target: Mapped[int] = mapped_column(Integer, nullable=False)
+    enquiries: Mapped[int | None] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(10), nullable=False, server_default="pending")

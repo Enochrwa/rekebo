@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from uuid import UUID
 
+from sqlalchemy import distinct, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings
@@ -679,3 +680,31 @@ __all__ = [
 
 async def new_for_shop(session: AsyncSession, business_id: UUID) -> int:
     return await repo.new_for_shop(session, business_id)
+
+
+async def genuine_enquiries(
+    session: AsyncSession,
+    *,
+    business_id: UUID,
+    exclude_refs: set[str],
+    since: datetime | None = None,
+    until: datetime | None = None,
+) -> int:
+    """Distinct customers whose request reached this shop (the Rekebo Proof count, S13).
+
+    Walk-ins a shop typed in itself and requests from its own members do not count, and one
+    customer counts once. Needs the RLS system context."""
+    stmt = (
+        select(func.count(distinct(RequestRecipient.customer_ref)))
+        .join(ServiceRequest, ServiceRequest.id == RequestRecipient.request_id)
+        .where(
+            RequestRecipient.business_id == business_id,
+            ServiceRequest.created_by_business_id.is_(None),
+            RequestRecipient.customer_ref.not_in(exclude_refs),
+        )
+    )
+    if since:
+        stmt = stmt.where(RequestRecipient.created_at >= since)
+    if until:
+        stmt = stmt.where(RequestRecipient.created_at < until)
+    return int((await session.execute(stmt)).scalar_one())

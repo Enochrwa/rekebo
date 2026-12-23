@@ -196,3 +196,9 @@ __all__ = [
     "update_business",
     "verification",
 ]
+
+
+async def set_plan(session: AsyncSession, *, business_id: UUID, plan_id: UUID) -> None:
+    """Billing's only write into a shop. Caller must have set the RLS context to this shop."""
+    (await get_business(session, business_id)).plan_id = plan_id
+    await session.flush()

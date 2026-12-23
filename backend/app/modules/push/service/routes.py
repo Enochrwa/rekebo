@@ -17,6 +17,8 @@ def path_for(kind: str, ids: Mapping[str, object]) -> str:
     business, request = _id(ids, "business_id"), _id(ids, "request_id")
     conversation, dispute = _id(ids, "conversation_id"), _id(ids, "dispute_id")
     shop_side = kind.endswith("_for_shop") or kind == "request.new"
+    if kind.startswith("billing."):
+        return f"/biz/{business}/billing" if business else NOTICES
     if kind == "privacy.export_ready":
         return "/privacy"
     if kind.startswith("message."):

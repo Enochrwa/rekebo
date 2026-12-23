@@ -38,6 +38,146 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/billing/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin Invoices */
+        get: operations["admin_invoices_v1_admin_billing_invoices_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/invoices/{invoice_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Payment */
+        post: operations["confirm_payment_v1_admin_billing_invoices__invoice_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/invoices/{invoice_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject Payment */
+        post: operations["reject_payment_v1_admin_billing_invoices__invoice_id__reject_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ledger Balance */
+        get: operations["ledger_balance_v1_admin_billing_ledger_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin Plans */
+        get: operations["admin_plans_v1_admin_billing_plans_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/plans/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Offer */
+        put: operations["put_offer_v1_admin_billing_plans__code__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Settings */
+        get: operations["get_settings_v1_admin_billing_settings_get"];
+        /** Put Settings */
+        put: operations["put_settings_v1_admin_billing_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/shops/{business_id}/end-pilot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * End Pilot
+         * @description Give a pilot shop notice. It moves to the free plan later, and only once proven.
+         */
+        post: operations["end_pilot_v1_admin_billing_shops__business_id__end_pilot_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/businesses/{business_id}/status": {
         parameters: {
             query?: never;
@@ -1437,6 +1577,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Invoice */
+        post: operations["create_invoice_v1_businesses__business_id__invoices_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/invoices/{invoice_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Invoice */
+        post: operations["cancel_invoice_v1_businesses__business_id__invoices__invoice_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/invoices/{invoice_id}/payment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit Payment */
+        post: operations["submit_payment_v1_businesses__business_id__invoices__invoice_id__payment_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/items": {
         parameters: {
             query?: never;
@@ -1831,6 +2022,40 @@ export interface paths {
          * @description Allowed once, until the QR kit is requested or 7 days after creation. The old address keeps redirecting forever. Afterwards: 403 `business.slug_locked` (contact support).
          */
         post: operations["post_slug_v1_businesses__business_id__slug_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Billing */
+        get: operations["get_billing_v1_businesses__business_id__subscription_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/subscription/cancellation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Cancellation */
+        put: operations["set_cancellation_v1_businesses__business_id__subscription_cancellation_put"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3864,6 +4089,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Plans
+         * @description Public price list: what is on sale, plus the free tier.
+         */
+        get: operations["list_plans_v1_plans_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/businesses/{slug}": {
         parameters: {
             query?: never;
@@ -4347,6 +4592,50 @@ export interface components {
             /** Parent Id */
             parent_id: string | null;
         };
+        /** AdminInvoiceOut */
+        AdminInvoiceOut: {
+            /** Amount */
+            amount: number;
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /** Business Name */
+            business_name: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency: string;
+            /**
+             * Due At
+             * Format: date-time
+             */
+            due_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Momo Txn Id */
+            momo_txn_id: string | null;
+            /** Months */
+            months: number;
+            /** Plan Code */
+            plan_code: string;
+            /** Reference */
+            reference: string;
+            /** Reject Reason */
+            reject_reason: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "submitted" | "paid" | "void";
+        };
         /** AgentBusinessOut */
         AgentBusinessOut: {
             /**
@@ -4530,6 +4819,30 @@ export interface components {
              */
             token_type: "Bearer";
             user: components["schemas"]["MeOut"];
+        };
+        /** BalanceOut */
+        BalanceOut: {
+            /** Account */
+            account: string;
+            /** Balance */
+            balance: number;
+            /** Currency */
+            currency: string;
+        };
+        /** BillingOut */
+        BillingOut: {
+            /** Guarantee Months */
+            guarantee_months: components["schemas"]["WindowOut"][];
+            /** Invoices */
+            invoices: components["schemas"]["InvoiceOut"][];
+            open_invoice: components["schemas"]["InvoiceOut"] | null;
+            pay_to: components["schemas"]["PayToOut"];
+            /** Pilot Ends At */
+            pilot_ends_at: string | null;
+            /** Plan Code */
+            plan_code: string;
+            proof: components["schemas"]["ProofOut"];
+            subscription: components["schemas"]["SubscriptionOut"] | null;
         };
         /** BundleOut */
         BundleOut: {
@@ -4726,6 +5039,11 @@ export interface components {
             /** Whatsapp Phone */
             whatsapp_phone?: string | null;
         };
+        /** CancelIn */
+        CancelIn: {
+            /** Cancel */
+            cancel: boolean;
+        };
         /** CategoryOut */
         CategoryOut: {
             /**
@@ -4864,6 +5182,11 @@ export interface components {
              * @enum {string}
              */
             truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
+        };
+        /** ConfirmIn */
+        ConfirmIn: {
+            /** Amount Received */
+            amount_received: number;
         };
         /** ConsentGrantIn */
         ConsentGrantIn: {
@@ -5563,6 +5886,11 @@ export interface components {
              */
             wanted: "redo" | "refund" | "partial_refund" | "apology" | "collect" | "other";
         };
+        /** EndPilotIn */
+        EndPilotIn: {
+            /** Notice Days */
+            notice_days: number;
+        };
         /** EndorseIn */
         EndorseIn: {
             /** Code */
@@ -6036,6 +6364,54 @@ export interface components {
              * @enum {string}
              */
             role: "manager" | "technician" | "cashier";
+        };
+        /** InvoiceIn */
+        InvoiceIn: {
+            /**
+             * Months
+             * @default 1
+             * @enum {integer}
+             */
+            months: 1 | 3 | 12;
+            /** Plan Code */
+            plan_code: string;
+        };
+        /** InvoiceOut */
+        InvoiceOut: {
+            /** Amount */
+            amount: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency: string;
+            /**
+             * Due At
+             * Format: date-time
+             */
+            due_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Momo Txn Id */
+            momo_txn_id: string | null;
+            /** Months */
+            months: number;
+            /** Plan Code */
+            plan_code: string;
+            /** Reference */
+            reference: string;
+            /** Reject Reason */
+            reject_reason: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "submitted" | "paid" | "void";
         };
         /** ItemIn */
         ItemIn: {
@@ -6947,6 +7323,13 @@ export interface components {
             /** Unread */
             unread: number;
         };
+        /** OfferIn */
+        OfferIn: {
+            /** Is Active */
+            is_active: boolean;
+            /** Price */
+            price: number;
+        };
         /** OnboardedOut */
         OnboardedOut: {
             /**
@@ -7112,6 +7495,18 @@ export interface components {
                 [key: string]: string;
             };
         };
+        /** PayToOut */
+        PayToOut: {
+            /** Account Name */
+            account_name: string;
+            /** Momo Pay Code */
+            momo_pay_code: string;
+        };
+        /** PaymentIn */
+        PaymentIn: {
+            /** Momo Txn Id */
+            momo_txn_id: string;
+        };
         /** PendingConsentOut */
         PendingConsentOut: {
             /** Purpose */
@@ -7137,6 +7532,21 @@ export interface components {
         PhotosIn: {
             /** Media Ids */
             media_ids: string[];
+        };
+        /** PlanOut */
+        PlanOut: {
+            /** Capabilities */
+            capabilities: {
+                [key: string]: number | boolean | null;
+            };
+            /** Code */
+            code: string;
+            /** Currency */
+            currency: string;
+            /** On Sale */
+            on_sale: boolean;
+            /** Price */
+            price: number;
         };
         /** PointOut */
         PointOut: {
@@ -7313,6 +7723,17 @@ export interface components {
              */
             visibility: "hidden" | "public";
         };
+        /** ProofOut */
+        ProofOut: {
+            /** Enquiries */
+            enquiries: number;
+            /** Monthly Target */
+            monthly_target: number;
+            /** Needed */
+            needed: number;
+            /** Unlocked */
+            unlocked: boolean;
+        };
         /** ProposeIn */
         ProposeIn: {
             /** Note */
@@ -7348,6 +7769,11 @@ export interface components {
             name: string;
             /** Photos */
             photos: components["schemas"]["MediaRef"][];
+            /**
+             * Premium Subdomain
+             * @default false
+             */
+            premium_subdomain: boolean;
             /** Public Code */
             public_code: string;
             /** Slug */
@@ -7854,6 +8280,14 @@ export interface components {
             receipt_media_id?: string | null;
             /** Serial */
             serial?: string | null;
+        };
+        /** RejectIn */
+        RejectIn: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "not_found" | "amount_mismatch" | "duplicate" | "other";
         };
         /** ReminderOut */
         ReminderOut: {
@@ -8441,6 +8875,21 @@ export interface components {
              */
             last_seen_at: string;
         };
+        /** SettingsBody */
+        SettingsBody: {
+            /** Grace Days */
+            grace_days: number;
+            /** Invoice Due Days */
+            invoice_due_days: number;
+            /** Momo Account Name */
+            momo_account_name: string;
+            /** Momo Pay Code */
+            momo_pay_code: string;
+            /** Monthly Guarantee */
+            monthly_guarantee: number;
+            /** Unlock Enquiries */
+            unlock_enquiries: number;
+        };
         /** ShareCreatedOut */
         ShareCreatedOut: {
             /** Active */
@@ -9004,6 +9453,23 @@ export interface components {
             /** Token */
             token: string;
         };
+        /** SubscriptionOut */
+        SubscriptionOut: {
+            /** Cancel At Period End */
+            cancel_at_period_end: boolean;
+            /**
+             * Period End
+             * Format: date-time
+             */
+            period_end: string;
+            /** Plan Code */
+            plan_code: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "past_due" | "ended";
+        };
         /** SuggestionOut */
         SuggestionOut: {
             /**
@@ -9491,6 +9957,28 @@ export interface components {
              */
             week_start: string;
         };
+        /** WindowOut */
+        WindowOut: {
+            /**
+             * Ends At
+             * Format: date-time
+             */
+            ends_at: string;
+            /** Enquiries */
+            enquiries: number | null;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "met" | "credited";
+            /** Target */
+            target: number;
+        };
         /** EvidenceIn */
         app__modules__businesses__schemas__verification__EvidenceIn: {
             /** Media Ids */
@@ -9706,6 +10194,264 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["AuditPage"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_invoices_v1_admin_billing_invoices_get: {
+        parameters: {
+            query?: {
+                status?: "open" | "submitted" | "paid" | "void";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminInvoiceOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_payment_v1_admin_billing_invoices__invoice_id__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reject_payment_v1_admin_billing_invoices__invoice_id__reject_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ledger_balance_v1_admin_billing_ledger_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BalanceOut"][];
+                };
+            };
+        };
+    };
+    admin_plans_v1_admin_billing_plans_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanOut"][];
+                };
+            };
+        };
+    };
+    put_offer_v1_admin_billing_plans__code__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_settings_v1_admin_billing_settings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsBody"];
+                };
+            };
+        };
+    };
+    put_settings_v1_admin_billing_settings_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettingsBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsBody"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    end_pilot_v1_admin_billing_shops__business_id__end_pilot_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EndPilotIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -12688,6 +13434,113 @@ export interface operations {
             };
         };
     };
+    create_invoice_v1_businesses__business_id__invoices_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvoiceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_invoice_v1_businesses__business_id__invoices__invoice_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                invoice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_payment_v1_businesses__business_id__invoices__invoice_id__payment_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+                invoice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_items_v1_businesses__business_id__items_get: {
         parameters: {
             query?: {
@@ -13704,6 +14557,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BusinessOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_billing_v1_businesses__business_id__subscription_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_cancellation_v1_businesses__business_id__subscription_cancellation_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingOut"];
                 };
             };
             /** @description Validation Error */
@@ -17900,6 +18819,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Health"];
+                };
+            };
+        };
+    };
+    list_plans_v1_plans_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanOut"][];
                 };
             };
         };

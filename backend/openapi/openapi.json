@@ -58,6 +58,103 @@
         "title": "AdminAreaOut",
         "type": "object"
       },
+      "AdminInvoiceOut": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "business_name": {
+            "title": "Business Name",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "due_at": {
+            "format": "date-time",
+            "title": "Due At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "momo_txn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Momo Txn Id"
+          },
+          "months": {
+            "title": "Months",
+            "type": "integer"
+          },
+          "plan_code": {
+            "title": "Plan Code",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "reject_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reject Reason"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "submitted",
+              "paid",
+              "void"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "reference",
+          "plan_code",
+          "months",
+          "amount",
+          "currency",
+          "status",
+          "due_at",
+          "created_at",
+          "momo_txn_id",
+          "reject_reason",
+          "business_id",
+          "business_name"
+        ],
+        "title": "AdminInvoiceOut",
+        "type": "object"
+      },
       "AgentBusinessOut": {
         "properties": {
           "business_id": {
@@ -474,6 +571,101 @@
           "user"
         ],
         "title": "AuthTokensOut",
+        "type": "object"
+      },
+      "BalanceOut": {
+        "properties": {
+          "account": {
+            "title": "Account",
+            "type": "string"
+          },
+          "balance": {
+            "title": "Balance",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account",
+          "currency",
+          "balance"
+        ],
+        "title": "BalanceOut",
+        "type": "object"
+      },
+      "BillingOut": {
+        "properties": {
+          "guarantee_months": {
+            "items": {
+              "$ref": "#/components/schemas/WindowOut"
+            },
+            "title": "Guarantee Months",
+            "type": "array"
+          },
+          "invoices": {
+            "items": {
+              "$ref": "#/components/schemas/InvoiceOut"
+            },
+            "title": "Invoices",
+            "type": "array"
+          },
+          "open_invoice": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InvoiceOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pay_to": {
+            "$ref": "#/components/schemas/PayToOut"
+          },
+          "pilot_ends_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pilot Ends At"
+          },
+          "plan_code": {
+            "title": "Plan Code",
+            "type": "string"
+          },
+          "proof": {
+            "$ref": "#/components/schemas/ProofOut"
+          },
+          "subscription": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SubscriptionOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "plan_code",
+          "pilot_ends_at",
+          "subscription",
+          "proof",
+          "pay_to",
+          "open_invoice",
+          "invoices",
+          "guarantee_months"
+        ],
+        "title": "BillingOut",
         "type": "object"
       },
       "BundleOut": {
@@ -1267,6 +1459,19 @@
         "title": "BusinessUpdateIn",
         "type": "object"
       },
+      "CancelIn": {
+        "properties": {
+          "cancel": {
+            "title": "Cancel",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cancel"
+        ],
+        "title": "CancelIn",
+        "type": "object"
+      },
       "CategoryOut": {
         "properties": {
           "children": {
@@ -1573,6 +1778,20 @@
           "devices"
         ],
         "title": "ComponentStat",
+        "type": "object"
+      },
+      "ConfirmIn": {
+        "properties": {
+          "amount_received": {
+            "minimum": 1.0,
+            "title": "Amount Received",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "amount_received"
+        ],
+        "title": "ConfirmIn",
         "type": "object"
       },
       "ConsentGrantIn": {
@@ -3563,6 +3782,21 @@
         "title": "DisputeSummaryOut",
         "type": "object"
       },
+      "EndPilotIn": {
+        "properties": {
+          "notice_days": {
+            "maximum": 365.0,
+            "minimum": 14.0,
+            "title": "Notice Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "notice_days"
+        ],
+        "title": "EndPilotIn",
+        "type": "object"
+      },
       "EndorseIn": {
         "properties": {
           "code": {
@@ -4929,6 +5163,116 @@
           "created_at"
         ],
         "title": "InvitationOut",
+        "type": "object"
+      },
+      "InvoiceIn": {
+        "properties": {
+          "months": {
+            "default": 1,
+            "enum": [
+              1,
+              3,
+              12
+            ],
+            "title": "Months",
+            "type": "integer"
+          },
+          "plan_code": {
+            "maxLength": 40,
+            "title": "Plan Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_code"
+        ],
+        "title": "InvoiceIn",
+        "type": "object"
+      },
+      "InvoiceOut": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "due_at": {
+            "format": "date-time",
+            "title": "Due At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "momo_txn_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Momo Txn Id"
+          },
+          "months": {
+            "title": "Months",
+            "type": "integer"
+          },
+          "plan_code": {
+            "title": "Plan Code",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "reject_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reject Reason"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "submitted",
+              "paid",
+              "void"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "reference",
+          "plan_code",
+          "months",
+          "amount",
+          "currency",
+          "status",
+          "due_at",
+          "created_at",
+          "momo_txn_id",
+          "reject_reason"
+        ],
+        "title": "InvoiceOut",
         "type": "object"
       },
       "ItemIn": {
@@ -7508,6 +7852,26 @@
         "title": "NotificationPage",
         "type": "object"
       },
+      "OfferIn": {
+        "properties": {
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "price": {
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Price",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "price",
+          "is_active"
+        ],
+        "title": "OfferIn",
+        "type": "object"
+      },
       "OnboardedOut": {
         "properties": {
           "business_id": {
@@ -7844,6 +8208,39 @@
         "title": "PassportKeysOut",
         "type": "object"
       },
+      "PayToOut": {
+        "properties": {
+          "account_name": {
+            "title": "Account Name",
+            "type": "string"
+          },
+          "momo_pay_code": {
+            "title": "Momo Pay Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "momo_pay_code",
+          "account_name"
+        ],
+        "title": "PayToOut",
+        "type": "object"
+      },
+      "PaymentIn": {
+        "properties": {
+          "momo_txn_id": {
+            "maxLength": 60,
+            "minLength": 6,
+            "title": "Momo Txn Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "momo_txn_id"
+        ],
+        "title": "PaymentIn",
+        "type": "object"
+      },
       "PendingConsentOut": {
         "properties": {
           "purpose": {
@@ -7901,6 +8298,52 @@
           "media_ids"
         ],
         "title": "PhotosIn",
+        "type": "object"
+      },
+      "PlanOut": {
+        "properties": {
+          "capabilities": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Capabilities",
+            "type": "object"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "on_sale": {
+            "title": "On Sale",
+            "type": "boolean"
+          },
+          "price": {
+            "title": "Price",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "price",
+          "currency",
+          "on_sale",
+          "capabilities"
+        ],
+        "title": "PlanOut",
         "type": "object"
       },
       "PointOut": {
@@ -8399,6 +8842,34 @@
         "title": "ProfileOut",
         "type": "object"
       },
+      "ProofOut": {
+        "properties": {
+          "enquiries": {
+            "title": "Enquiries",
+            "type": "integer"
+          },
+          "monthly_target": {
+            "title": "Monthly Target",
+            "type": "integer"
+          },
+          "needed": {
+            "title": "Needed",
+            "type": "integer"
+          },
+          "unlocked": {
+            "title": "Unlocked",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enquiries",
+          "needed",
+          "unlocked",
+          "monthly_target"
+        ],
+        "title": "ProofOut",
+        "type": "object"
+      },
       "ProposeIn": {
         "properties": {
           "note": {
@@ -8526,6 +8997,11 @@
             },
             "title": "Photos",
             "type": "array"
+          },
+          "premium_subdomain": {
+            "default": false,
+            "title": "Premium Subdomain",
+            "type": "boolean"
           },
           "public_code": {
             "title": "Public Code",
@@ -9996,6 +10472,25 @@
           "category_id"
         ],
         "title": "RegisterDeviceIn",
+        "type": "object"
+      },
+      "RejectIn": {
+        "properties": {
+          "reason": {
+            "enum": [
+              "not_found",
+              "amount_mismatch",
+              "duplicate",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "RejectIn",
         "type": "object"
       },
       "ReminderOut": {
@@ -11583,6 +12078,55 @@
           "current"
         ],
         "title": "SessionOut",
+        "type": "object"
+      },
+      "SettingsBody": {
+        "properties": {
+          "grace_days": {
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Grace Days",
+            "type": "integer"
+          },
+          "invoice_due_days": {
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Invoice Due Days",
+            "type": "integer"
+          },
+          "momo_account_name": {
+            "maxLength": 80,
+            "title": "Momo Account Name",
+            "type": "string"
+          },
+          "momo_pay_code": {
+            "maxLength": 20,
+            "pattern": "^[0-9*#]*$",
+            "title": "Momo Pay Code",
+            "type": "string"
+          },
+          "monthly_guarantee": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Monthly Guarantee",
+            "type": "integer"
+          },
+          "unlock_enquiries": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Unlock Enquiries",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "unlock_enquiries",
+          "monthly_guarantee",
+          "invoice_due_days",
+          "grace_days",
+          "momo_pay_code",
+          "momo_account_name"
+        ],
+        "title": "SettingsBody",
         "type": "object"
       },
       "ShareCreatedOut": {
@@ -13226,6 +13770,40 @@
         "title": "StopIn",
         "type": "object"
       },
+      "SubscriptionOut": {
+        "properties": {
+          "cancel_at_period_end": {
+            "title": "Cancel At Period End",
+            "type": "boolean"
+          },
+          "period_end": {
+            "format": "date-time",
+            "title": "Period End",
+            "type": "string"
+          },
+          "plan_code": {
+            "title": "Plan Code",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "past_due",
+              "ended"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_code",
+          "status",
+          "period_end",
+          "cancel_at_period_end"
+        ],
+        "title": "SubscriptionOut",
+        "type": "object"
+      },
       "SuggestionOut": {
         "properties": {
           "id": {
@@ -14625,6 +15203,53 @@
         "title": "WeekOut",
         "type": "object"
       },
+      "WindowOut": {
+        "properties": {
+          "ends_at": {
+            "format": "date-time",
+            "title": "Ends At",
+            "type": "string"
+          },
+          "enquiries": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enquiries"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "met",
+              "credited"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "starts_at",
+          "ends_at",
+          "target",
+          "enquiries",
+          "status"
+        ],
+        "title": "WindowOut",
+        "type": "object"
+      },
       "app__modules__businesses__schemas__verification__EvidenceIn": {
         "properties": {
           "media_ids": {
@@ -15208,6 +15833,360 @@
         "summary": "The audit log, newest first",
         "tags": [
           "admin"
+        ]
+      }
+    },
+    "/v1/admin/billing/invoices": {
+      "get": {
+        "operationId": "admin_invoices_v1_admin_billing_invoices_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "default": "submitted",
+              "enum": [
+                "open",
+                "submitted",
+                "paid",
+                "void"
+              ],
+              "title": "Status",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminInvoiceOut"
+                  },
+                  "title": "Response Admin Invoices V1 Admin Billing Invoices Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Admin Invoices",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/admin/billing/invoices/{invoice_id}/confirm": {
+      "post": {
+        "operationId": "confirm_payment_v1_admin_billing_invoices__invoice_id__confirm_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "invoice_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invoice Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Confirm Payment",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/admin/billing/invoices/{invoice_id}/reject": {
+      "post": {
+        "operationId": "reject_payment_v1_admin_billing_invoices__invoice_id__reject_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "invoice_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invoice Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RejectIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reject Payment",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/admin/billing/ledger": {
+      "get": {
+        "operationId": "ledger_balance_v1_admin_billing_ledger_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BalanceOut"
+                  },
+                  "title": "Response Ledger Balance V1 Admin Billing Ledger Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Ledger Balance",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/admin/billing/plans": {
+      "get": {
+        "operationId": "admin_plans_v1_admin_billing_plans_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PlanOut"
+                  },
+                  "title": "Response Admin Plans V1 Admin Billing Plans Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Admin Plans",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/admin/billing/plans/{code}": {
+      "put": {
+        "operationId": "put_offer_v1_admin_billing_plans__code__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OfferIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Offer",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/admin/billing/settings": {
+      "get": {
+        "operationId": "get_settings_v1_admin_billing_settings_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsBody"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Settings",
+        "tags": [
+          "billing"
+        ]
+      },
+      "put": {
+        "operationId": "put_settings_v1_admin_billing_settings_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsBody"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Settings",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/admin/billing/shops/{business_id}/end-pilot": {
+      "post": {
+        "description": "Give a pilot shop notice. It moves to the free plan later, and only once proven.",
+        "operationId": "end_pilot_v1_admin_billing_shops__business_id__end_pilot_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EndPilotIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "End Pilot",
+        "tags": [
+          "billing"
         ]
       }
     },
@@ -20135,6 +21114,193 @@
         ]
       }
     },
+    "/v1/businesses/{business_id}/invoices": {
+      "post": {
+        "operationId": "create_invoice_v1_businesses__business_id__invoices_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvoiceIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Invoice",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/invoices/{invoice_id}/cancel": {
+      "post": {
+        "operationId": "cancel_invoice_v1_businesses__business_id__invoices__invoice_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "invoice_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invoice Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Invoice",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/invoices/{invoice_id}/payment": {
+      "post": {
+        "operationId": "submit_payment_v1_businesses__business_id__invoices__invoice_id__payment_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "invoice_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invoice Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Submit Payment",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
     "/v1/businesses/{business_id}/items": {
       "get": {
         "operationId": "list_items_v1_businesses__business_id__items_get",
@@ -22192,6 +23358,102 @@
         "summary": "Change the shop address once (owner, while nothing is printed)",
         "tags": [
           "businesses"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/subscription": {
+      "get": {
+        "operationId": "get_billing_v1_businesses__business_id__subscription_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Billing",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/subscription/cancellation": {
+      "put": {
+        "operationId": "set_cancellation_v1_businesses__business_id__subscription_cancellation_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set Cancellation",
+        "tags": [
+          "billing"
         ]
       }
     },
@@ -29058,6 +30320,32 @@
         "summary": "Readiness (checks the database)",
         "tags": [
           "meta"
+        ]
+      }
+    },
+    "/v1/plans": {
+      "get": {
+        "description": "Public price list: what is on sale, plus the free tier.",
+        "operationId": "list_plans_v1_plans_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PlanOut"
+                  },
+                  "title": "Response List Plans V1 Plans Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Plans",
+        "tags": [
+          "billing"
         ]
       }
     },

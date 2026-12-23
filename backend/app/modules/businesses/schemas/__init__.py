@@ -157,6 +157,7 @@ class PublicBusinessOut(BaseModel):
     logo: MediaRef | None
     cover: MediaRef | None
     photos: list[MediaRef]
+    premium_subdomain: bool = False
 
 
 class MyBusinessOut(BaseModel):

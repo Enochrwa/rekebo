@@ -59,6 +59,7 @@ async def client_config(settings: Settings = Depends(get_settings)) -> ClientCon
             "outbox": True,
             "shop_mode": settings.shop_mode_enabled,
             "resumable_uploads": True,
+            "billing_pay": settings.mobile_billing_payments_enabled,
         },
         store_url=settings.mobile_store_url,
         maintenance_message=settings.maintenance_message,

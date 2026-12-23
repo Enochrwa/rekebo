@@ -204,6 +204,17 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 "(gen_random_uuid(), :u, CAST(:code AS varchar), 'Seed Technician')",
                 "INSERT INTO technician_endorsements (id, profile_id, business_id) VALUES "
                 "(gen_random_uuid(), (SELECT id FROM technician_profiles WHERE public_code = :code), :b)",
+                # Sprint 13: billing
+                "INSERT INTO billing_accounts (id, business_id) VALUES (gen_random_uuid(), :b)",
+                "INSERT INTO subscriptions (id, business_id, plan_id, status, period_start, period_end) "
+                "VALUES (gen_random_uuid(), :b, (SELECT id FROM plans WHERE code = 'plus'), 'active', "
+                "now(), now() + interval '30 days')",
+                "INSERT INTO invoices (id, business_id, plan_id, reference, months, amount, currency, due_at) "
+                "VALUES (gen_random_uuid(), :b, (SELECT id FROM plans WHERE code = 'plus'), "
+                "CAST(:code AS varchar), 1, 100, 'RWF', now())",
+                "INSERT INTO proof_windows (id, business_id, invoice_id, starts_at, ends_at, target) VALUES "
+                "(gen_random_uuid(), :b, (SELECT id FROM invoices WHERE reference = :code), now(), "
+                "now() + interval '30 days', 3)",
             ):
                 await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:

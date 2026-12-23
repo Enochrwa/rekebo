@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.metrics import router as metrics_router
 from app.api.v1 import (
+    billing,
     conversations,
     devices,
     discovery,
@@ -157,6 +158,7 @@ def create_app(
     v1.include_router(summaries.router)
     v1.include_router(privacy.router)
     v1.include_router(intelligence.router)
+    v1.include_router(billing.router)
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))
     app.include_router(v1)

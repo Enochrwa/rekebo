@@ -25,6 +25,7 @@ PUBLIC: dict[tuple[str, str], str] = {
     ("GET", "/v1/device-catalogue/{slug}"): "published profile only; drafts are 404",
     ("GET", "/v1/health-questions"): "static question list, no data",
     ("GET", "/v1/impact"): "aggregate estimate, suppressed below ten devices",
+    ("GET", "/v1/plans"): "price list: what is on sale, no shop or personal data",
     ("GET", "/v1/businesses/slug-check"): "availability check while choosing a shop address",
     ("GET", "/v1/conversations/quick-replies"): "static canned phrases",
     ("GET", "/v1/webhooks/whatsapp"): "provider verification handshake (shared secret)",
