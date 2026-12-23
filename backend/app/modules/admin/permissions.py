@@ -20,6 +20,7 @@ PERMISSIONS: dict[str, frozenset[str]] = {
             "ops.manage",
             "models.curate",
             "billing.manage",
+            "suppliers.manage",
         }
     ),
     "moderator": frozenset(
@@ -30,6 +31,7 @@ PERMISSIONS: dict[str, frozenset[str]] = {
             "business.moderate",
             "stats.read",
             "models.curate",
+            "suppliers.manage",
         }
     ),
     "agent": frozenset({"agent.onboard"}),

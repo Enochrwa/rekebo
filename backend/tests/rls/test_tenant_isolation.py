@@ -215,6 +215,22 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 "INSERT INTO proof_windows (id, business_id, invoice_id, starts_at, ends_at, target) VALUES "
                 "(gen_random_uuid(), :b, (SELECT id FROM invoices WHERE reference = :code), now(), "
                 "now() + interval '30 days', 3)",
+                # Sprint 14: Parts Radar
+                "INSERT INTO supplier_profiles (id, business_id, status, applied_at) VALUES "
+                "(gen_random_uuid(), :b, 'approved', now())",
+                "INSERT INTO supplier_parts (id, business_id, category_id, title, sku, part_grade, price, "
+                "last_confirmed_at) VALUES (gen_random_uuid(), :b, (SELECT id FROM categories WHERE "
+                "slug = 'screens'), 'A screen', CAST(:code AS varchar), 'oem', 100, now())",
+                "INSERT INTO supplier_part_models (id, business_id, part_id, device_model_id) VALUES "
+                "(gen_random_uuid(), :b, (SELECT id FROM supplier_parts WHERE business_id = :b), "
+                "(SELECT id FROM device_models LIMIT 1))",
+                "INSERT INTO part_reports (id, business_id, part_id, reporter_business_id, reason) VALUES "
+                "(gen_random_uuid(), :b, (SELECT id FROM supplier_parts WHERE business_id = :b), :b, "
+                "'no_answer')",
+                "INSERT INTO part_searches (id, business_id, device_model_id, day, unmet) VALUES "
+                "(gen_random_uuid(), :b, (SELECT id FROM device_models LIMIT 1), current_date, true)",
+                "INSERT INTO part_search_usage (id, business_id, window_start, searches) VALUES "
+                "(gen_random_uuid(), :b, date_trunc('hour', now()), 1)",
             ):
                 await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:

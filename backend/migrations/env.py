@@ -15,8 +15,10 @@ import app.modules.disputes.models
 import app.modules.geo.models
 import app.modules.identity.models
 import app.modules.intelligence.models
+import app.modules.ledger.models
 import app.modules.media.models
 import app.modules.notifications.models
+import app.modules.parts.models
 import app.modules.passport.models
 import app.modules.privacy.models
 import app.modules.push.models

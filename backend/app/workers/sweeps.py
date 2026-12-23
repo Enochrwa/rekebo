@@ -22,7 +22,7 @@ from app.modules.quotes import service as quotes
 from app.modules.requests import service as requests
 from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
-from app.workers import billing, data_rights, passport_bridge, reminders
+from app.workers import billing, data_rights, parts, passport_bridge, reminders
 
 log = structlog.get_logger()
 KEEP_PROCESSED = timedelta(days=7)
@@ -83,6 +83,9 @@ async def sweep(
     async with sessions() as session, session.begin(), system_context(session):
         billed = await billing.sweep(session, now=now)
     log.info("billing_sweep", **billed)
+    async with sessions() as session, session.begin(), system_context(session):
+        stale_suppliers = await parts.sweep(session, now=now)
+    log.info("parts_sweep", suppliers_reminded=stale_suppliers)
     log.info(
         "sweep_done",
         reminders_sent=reminded,

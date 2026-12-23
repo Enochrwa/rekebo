@@ -191,6 +191,11 @@ async def search_models(
     return await repo.models(session, category_id, (q or "").strip() or None, limit)
 
 
+async def models_by_ids(session: AsyncSession, ids: list[UUID]) -> list[DeviceModel]:
+    """The active models among `ids` (global reference data)."""
+    return await repo.models_by_ids(session, ids)
+
+
 async def _checked_model(
     session: AsyncSession, model_id: UUID | None, category_id: UUID
 ) -> DeviceModel | None:

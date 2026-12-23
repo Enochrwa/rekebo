@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 from typing import Any
 from uuid import UUID
 
-from app.modules.quotes.models import PART_GRADES
+from app.core.part_grades import PART_GRADES
 
 # 6 = best. A quote's part quality is its WORST part: one used part makes the quote "used".
 PART_RANK: dict[str, int] = {g: len(PART_GRADES) - i for i, g in enumerate(PART_GRADES)}
