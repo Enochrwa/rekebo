@@ -753,7 +753,8 @@
       "messages": "Messages",
       "devices": "Appareils",
       "disputes": "Dossiers",
-      "summary": "Bilan"
+      "summary": "Bilan",
+      "billing": "Offre"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -885,7 +886,8 @@
       "disputes": "Litiges",
       "technicians": "Techniciens",
       "gate": "Seuil",
-      "models": "Modèles d’appareils"
+      "models": "Modèles d’appareils",
+      "billing": "Facturation"
     },
     "stats": {
       "shops": "Boutiques",
@@ -1420,6 +1422,23 @@
     },
     "reminder": {
       "not_found": "Ce rappel n’existe plus."
+    },
+    "billing": {
+      "plan_not_found": "Cette offre n’existe pas.",
+      "plan_fixed": "Cette offre n’a pas de prix.",
+      "price_required": "Fixez d’abord un prix.",
+      "invoice_open": "Payez ou annulez d’abord la facture ouverte.",
+      "invoice_not_found": "Facture introuvable.",
+      "months_invalid": "Choisissez 1, 3 ou 12 mois.",
+      "plan_unavailable": "Cette offre n’est pas en vente.",
+      "invoice_state": "La facture a changé. Rechargez la page.",
+      "txn_invalid": "Ce n’est pas un identifiant de transaction.",
+      "txn_used": "Cet identifiant a déjà été utilisé.",
+      "amount_mismatch": "Le montant ne correspond pas à la facture.",
+      "proof_not_met": "Rien à payer pour le moment.",
+      "no_subscription": "Aucune offre payante à modifier.",
+      "own_shop": "Un autre administrateur doit décider pour votre boutique.",
+      "not_pilot": "Cette boutique n’est pas en pilote."
     }
   },
   "requests": {
@@ -1570,7 +1589,15 @@
       "shop_weekly_summary": "Votre semaine : {customers} clients, {amount} RWF",
       "privacy_export_ready": "Votre fichier de données est prêt",
       "reminder_warranty_expiry": "Une garantie de réparation se termine le {date}",
-      "reminder_battery_check": "Pensez à vérifier la batterie"
+      "reminder_battery_check": "Pensez à vérifier la batterie",
+      "billing_invoice_issued": "Une nouvelle facture de {amount} RWF est prête",
+      "billing_payment_confirmed": "Votre paiement de {amount} RWF est confirmé",
+      "billing_payment_rejected": "Votre paiement n’a pas pu être confirmé",
+      "billing_past_due": "Le paiement de votre offre est en retard",
+      "billing_ended": "Votre offre payante est terminée",
+      "billing_proof_credit": "Mois offert : {count} demandes sur {target}",
+      "billing_pilot_ending": "L’offre pilote prend fin le {date}",
+      "billing_pilot_ended": "Votre boutique est passée à l’offre gratuite"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -2908,6 +2935,94 @@
       "publish": "Publier",
       "edit": "Modifier la page",
       "search": "Chercher des modèles"
+    }
+  },
+  "billing": {
+    "title": "Offre et facturation",
+    "plansTitle": "Offres pour les boutiques",
+    "plansIntro": "Commencez gratuitement. Vous ne payez rien tant que des clients ne vous ont pas contacté via Rekebo.",
+    "pricingLink": "Voir les offres et les prix",
+    "current": "Votre offre : {plan}",
+    "plan": {
+      "free": "Gratuit",
+      "pilot": "Pilote",
+      "plus": "Plus"
+    },
+    "perMonth": "{price} par mois",
+    "noCharge": "Sans frais",
+    "cap": {
+      "quotes": "{n} devis par mois",
+      "items": "{n} annonces",
+      "staff": "{n} membres d’équipe",
+      "subdomain": "Votre adresse : boutique.rekebo.com"
+    },
+    "proofTitle": "Garantie Rekebo",
+    "proofWaiting": "{count} demandes réelles sur {needed}. Rien à payer avant d’en avoir {needed}.",
+    "proofDone": "Vous avez reçu {count} demandes réelles.",
+    "proofPromise": "Si un mois payé apporte moins de {target} nouvelles demandes, le mois suivant est offert.",
+    "pilotEnds": "L’offre pilote prend fin le {date}, si votre boutique a reçu assez de demandes.",
+    "until": "Payé jusqu’au {date}",
+    "pastDue": "Paiement en retard. Payez pour garder votre offre.",
+    "ended": "Votre offre payante est terminée.",
+    "willEnd": "Votre offre s’arrête le {date} et ne sera pas renouvelée.",
+    "stopRenewal": "Arrêter le renouvellement",
+    "resumeRenewal": "Reprendre le renouvellement",
+    "choose": "Obtenir une facture",
+    "months1": "1 mois",
+    "months3": "3 mois",
+    "months12": "12 mois",
+    "invoice": "Facture {ref}",
+    "payHow": "Envoyez {amount} par mobile money au {code} ({name}). Indiquez {ref} comme motif.",
+    "payContact": "Les coordonnées de paiement ne sont pas encore prêtes. Contactez le support Rekebo.",
+    "txnLabel": "Identifiant de transaction mobile money",
+    "sendTxn": "J’ai payé",
+    "waiting": "Nous vérifions votre paiement.",
+    "cancelInvoice": "Annuler la facture",
+    "history": "Factures",
+    "none": "Aucune facture.",
+    "status": {
+      "open": "À payer",
+      "submitted": "En vérification",
+      "paid": "Payée",
+      "void": "Annulée"
+    },
+    "window": {
+      "pending": "En cours",
+      "met": "Atteint",
+      "credited": "Mois offert"
+    },
+    "months": "Garantie par mois",
+    "ownerOnly": "Seul le propriétaire peut payer.",
+    "mobileWeb": "Aucun paiement dans l’application. Votre offre et vos factures sont affichées ici.",
+    "reason": {
+      "not_found": "Paiement introuvable. Vérifiez l’identifiant et renvoyez-le.",
+      "amount_mismatch": "Le montant reçu ne correspond pas.",
+      "duplicate": "Ce paiement a déjà été utilisé.",
+      "other": "Le paiement n’a pas été accepté."
+    },
+    "admin": {
+      "queue": "Paiements à vérifier",
+      "empty": "Rien à vérifier.",
+      "received": "Montant reçu",
+      "confirm": "Confirmer le paiement",
+      "reject": "Refuser",
+      "check": "Vérifiez l’identifiant {txn} sur le relevé MoMo avant de confirmer.",
+      "settings": "Garantie et paiement",
+      "unlock_enquiries": "Demandes avant facturation",
+      "monthly_guarantee": "Demandes garanties par mois",
+      "invoice_due_days": "Jours pour payer",
+      "grace_days": "Jours de grâce",
+      "momo_pay_code": "Code de paiement MoMo",
+      "momo_account_name": "Nom du compte",
+      "save": "Enregistrer",
+      "saved": "Enregistré.",
+      "price": "Prix par mois (RWF)",
+      "onSale": "En vente",
+      "ledger": "Comptes (débits moins crédits)",
+      "endPilot": "Terminer le pilote d’une boutique",
+      "shopId": "ID de la boutique",
+      "noticeDays": "Jours de préavis (14 minimum)",
+      "giveNotice": "Donner le préavis"
     }
   }
 }

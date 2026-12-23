@@ -54,6 +54,7 @@ function ShopFrame({ id, children }: { id: string; children: ReactNode }) {
     { key: 'walkIn', href: `/shop/${id}/walk-in`, show: !!b.my_role },
     { key: 'catalogue', href: `/shop/${id}/catalogue`, show: manage },
     { key: 'verification', href: `/shop/${id}/verification`, show: manage },
+    { key: 'billing', href: `/shop/${id}/billing`, show: manage },
   ].filter((x) => x.show);
   return (
     <div className="mx-auto max-w-2xl">

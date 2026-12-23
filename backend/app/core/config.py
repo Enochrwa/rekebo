@@ -112,6 +112,8 @@ class Settings(BaseSettings):
 
     # --- Notifications (S4) --------------------------------------------------------------
     web_public_url: str = "http://localhost:3000"
+    # Paying for a plan inside the mobile app; off until store policy is confirmed (ADR-0032).
+    mobile_billing_payments_enabled: bool = False
     # Sandbox first: Meta test number / Africa's Talking sandbox. Real traffic needs L-04.
     whatsapp_access_token: str | None = None
     whatsapp_phone_number_id: str | None = None

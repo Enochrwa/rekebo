@@ -250,6 +250,8 @@ Built — see [sprint-12-report.md](sprint-12-report.md) and the [S0–S12 retro
 | S23 | Oct 25–Nov 5 | Secondary cities and scale | Agent payout automation, city ops dashboards, read replica, Kiswahili locale prep |
 | S24 | Nov 8–19 | Voice and companion spike | Sauti pilot, Android companion-agent feasibility, upgrade slot, Stage 8 plan, regional pilot readiness review |
 
+> **S13 status 2026-12-23:** built, see [`sprint-13-report.md`](sprint-13-report.md). Charging is not live until H-50 to H-55 are done.
+
 ## 5. Scope-cut ladder (apply in this order if behind)
 
 1. French copy after launch (keep rw + en).

@@ -753,7 +753,8 @@
       "messages": "Messages",
       "devices": "Devices",
       "disputes": "Cases",
-      "summary": "Summary"
+      "summary": "Summary",
+      "billing": "Plan"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -885,7 +886,8 @@
       "disputes": "Disputes",
       "technicians": "Technicians",
       "gate": "Gate",
-      "models": "Device models"
+      "models": "Device models",
+      "billing": "Billing"
     },
     "stats": {
       "shops": "Shops",
@@ -1420,6 +1422,23 @@
     },
     "reminder": {
       "not_found": "That reminder no longer exists."
+    },
+    "billing": {
+      "plan_not_found": "That plan does not exist.",
+      "plan_fixed": "This plan has no price.",
+      "price_required": "Set a price first.",
+      "invoice_open": "Pay or cancel the open invoice first.",
+      "invoice_not_found": "That invoice was not found.",
+      "months_invalid": "Choose 1, 3 or 12 months.",
+      "plan_unavailable": "This plan is not on sale.",
+      "invoice_state": "That invoice has changed. Reload the page.",
+      "txn_invalid": "That is not a transaction ID.",
+      "txn_used": "That transaction ID was already used.",
+      "amount_mismatch": "The amount does not match the invoice.",
+      "proof_not_met": "Nothing to pay yet.",
+      "no_subscription": "There is no paid plan to change.",
+      "own_shop": "Another admin must decide payments for your own shop.",
+      "not_pilot": "This shop is not on the pilot plan."
     }
   },
   "requests": {
@@ -1570,7 +1589,15 @@
       "shop_weekly_summary": "Your week: {customers} customers, RWF {amount}",
       "privacy_export_ready": "Your data file is ready",
       "reminder_warranty_expiry": "A repair warranty ends on {date}",
-      "reminder_battery_check": "Time for a battery check"
+      "reminder_battery_check": "Time for a battery check",
+      "billing_invoice_issued": "A new invoice of {amount} RWF is ready",
+      "billing_payment_confirmed": "Your payment of {amount} RWF is confirmed",
+      "billing_payment_rejected": "Your payment could not be confirmed",
+      "billing_past_due": "Your plan payment is late",
+      "billing_ended": "Your paid plan has ended",
+      "billing_proof_credit": "Free month: {count} of {target} enquiries arrived",
+      "billing_pilot_ending": "The pilot plan ends on {date}",
+      "billing_pilot_ended": "Your shop is now on the free plan"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -2908,6 +2935,94 @@
       "publish": "Publish",
       "edit": "Edit page",
       "search": "Search models"
+    }
+  },
+  "billing": {
+    "title": "Plan and billing",
+    "plansTitle": "Plans for shops",
+    "plansIntro": "Start free. You pay nothing until customers have actually reached you through Rekebo.",
+    "pricingLink": "See plans and prices",
+    "current": "Your plan: {plan}",
+    "plan": {
+      "free": "Free",
+      "pilot": "Pilot",
+      "plus": "Plus"
+    },
+    "perMonth": "{price} per month",
+    "noCharge": "No charge",
+    "cap": {
+      "quotes": "{n} quotes a month",
+      "items": "{n} listings",
+      "staff": "{n} team members",
+      "subdomain": "Your own address: shop.rekebo.com"
+    },
+    "proofTitle": "Rekebo Proof",
+    "proofWaiting": "{count} of {needed} genuine enquiries so far. There is nothing to pay until you reach {needed}.",
+    "proofDone": "You have received {count} genuine enquiries.",
+    "proofPromise": "If a paid month brings fewer than {target} new enquiries, the next month is free.",
+    "pilotEnds": "The pilot plan ends on {date}, once your shop has had enough enquiries.",
+    "until": "Paid until {date}",
+    "pastDue": "Payment is late. Pay to keep your plan.",
+    "ended": "Your paid plan has ended.",
+    "willEnd": "Your plan stops on {date} and will not renew.",
+    "stopRenewal": "Stop renewing",
+    "resumeRenewal": "Renew again",
+    "choose": "Get an invoice",
+    "months1": "1 month",
+    "months3": "3 months",
+    "months12": "12 months",
+    "invoice": "Invoice {ref}",
+    "payHow": "Send {amount} by mobile money to {code} ({name}). Write {ref} as the reason.",
+    "payContact": "Payment details are not set up yet. Contact Rekebo support.",
+    "txnLabel": "Mobile money transaction ID",
+    "sendTxn": "I have paid",
+    "waiting": "We are checking your payment.",
+    "cancelInvoice": "Cancel invoice",
+    "history": "Invoices",
+    "none": "No invoices yet.",
+    "status": {
+      "open": "To pay",
+      "submitted": "Being checked",
+      "paid": "Paid",
+      "void": "Cancelled"
+    },
+    "window": {
+      "pending": "Running",
+      "met": "Delivered",
+      "credited": "Free month given"
+    },
+    "months": "Guarantee by month",
+    "ownerOnly": "Only the owner can pay.",
+    "mobileWeb": "Payments are not taken in the app. Your plan and invoices are shown here.",
+    "reason": {
+      "not_found": "We could not find that payment. Check the ID and send it again.",
+      "amount_mismatch": "The amount received does not match.",
+      "duplicate": "That payment was already used.",
+      "other": "The payment was not accepted."
+    },
+    "admin": {
+      "queue": "Payments to check",
+      "empty": "Nothing to check.",
+      "received": "Amount received",
+      "confirm": "Confirm payment",
+      "reject": "Reject",
+      "check": "Check the MoMo statement for ID {txn} before confirming.",
+      "settings": "Guarantee and payment settings",
+      "unlock_enquiries": "Enquiries before billing",
+      "monthly_guarantee": "Enquiries guaranteed per month",
+      "invoice_due_days": "Days to pay",
+      "grace_days": "Grace days",
+      "momo_pay_code": "MoMo pay code",
+      "momo_account_name": "Account name",
+      "save": "Save",
+      "saved": "Saved.",
+      "price": "Price per month (RWF)",
+      "onSale": "On sale",
+      "ledger": "Books (debits minus credits)",
+      "endPilot": "End a shop’s pilot",
+      "shopId": "Shop ID",
+      "noticeDays": "Days of notice (14 or more)",
+      "giveNotice": "Give notice"
     }
   }
 }

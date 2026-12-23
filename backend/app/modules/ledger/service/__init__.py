@@ -1,0 +1,88 @@
+"""Double-entry ledger (ADR-0013). Rekebo holds no customer funds: these books cover its own
+subscription income only. Callers run inside the RLS system context."""
+
+from dataclasses import dataclass
+from datetime import datetime
+from uuid import UUID
+
+from sqlalchemy import case, func, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db.uuid7 import uuid7
+from app.modules.ledger.models import LedgerAccount, LedgerEntry
+
+KINDS = {"receivable": "asset", "momo_clearing": "clearing", "subscription_revenue": "revenue"}
+
+
+@dataclass(frozen=True)
+class Line:
+    code: str
+    direction: str  # 'debit' | 'credit'
+    business_id: UUID | None = None  # None: a platform account
+
+
+async def _account(session: AsyncSession, line: Line, currency: str) -> UUID:
+    owner_type = "business" if line.business_id else "platform"
+    found = (
+        await session.execute(
+            select(LedgerAccount.id).where(
+                LedgerAccount.owner_type == owner_type,
+                LedgerAccount.owner_id == line.business_id,
+                LedgerAccount.code == line.code,
+                LedgerAccount.currency == currency,
+            )
+        )
+    ).scalar_one_or_none()
+    if found:
+        return found
+    account = LedgerAccount(
+        owner_type=owner_type,
+        owner_id=line.business_id,
+        code=line.code,
+        kind=KINDS[line.code],
+        currency=currency,
+    )
+    session.add(account)
+    await session.flush()
+    return account.id
+
+
+async def post(
+    session: AsyncSession,
+    *,
+    lines: list[Line],
+    amount: int,
+    currency: str,
+    ref_type: str,
+    ref_id: UUID,
+    now: datetime,
+) -> UUID:
+    """One balanced transaction. A second posting for the same reference is refused by the DB."""
+    txn = uuid7()
+    for line in lines:
+        session.add(
+            LedgerEntry(
+                txn_id=txn,
+                account_id=await _account(session, line, currency),
+                direction=line.direction,
+                amount=amount,
+                currency=currency,
+                ref_type=ref_type,
+                ref_id=ref_id,
+                at=now,
+            )
+        )
+    await session.flush()
+    return txn
+
+
+async def trial_balance(session: AsyncSession) -> list[tuple[str, str, int]]:
+    """(account code, currency, debits minus credits), summed over all owners."""
+    signed = case((LedgerEntry.direction == "debit", LedgerEntry.amount), else_=-LedgerEntry.amount)
+    rows = await session.execute(
+        select(LedgerAccount.code, LedgerEntry.currency, func.sum(signed))
+        .join(LedgerEntry, LedgerEntry.account_id == LedgerAccount.id)
+        .group_by(LedgerAccount.code, LedgerEntry.currency)
+        .order_by(LedgerAccount.code)
+    )
+    return [(code, currency, int(total)) for code, currency, total in rows.all()]

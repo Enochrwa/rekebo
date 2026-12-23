@@ -7,6 +7,7 @@ from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.clock import utcnow
+from app.modules.billing import service as billing
 from app.modules.businesses import repo
 from app.modules.businesses.models import Business
 from app.modules.businesses.service.context import BusinessContext
@@ -64,6 +65,9 @@ async def build_view(
         "whatsapp_phone": biz.whatsapp_phone,
         "verification_tier": biz.verification_tier,
         "status": biz.status,
+        "premium_subdomain": await billing.can(
+            session, plan_id=biz.plan_id, capability="shop.subdomain"
+        ),
         "categories": [
             {"id": c.id, "slug": c.slug, "name": catalog.category_name(c, lang)}
             for c in sorted(cats, key=lambda c: c.slug)

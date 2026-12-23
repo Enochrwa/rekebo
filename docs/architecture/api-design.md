@@ -89,3 +89,6 @@ Sending a message needs `Idempotency-Key`.
 ## Sprint 7 as built
 
 New, additive: `GET /device-models`; `/me/devices` (register, list, get, patch, `health`, `dispose`, `notes`, `share-grants`, `transfer`, `transfers/accept`, `receipts` + `complete`); `GET/PUT /me/requests/{id}/device`; public `GET /public/p/{code}`, `/public/shared/{token}`, `/public/passport-keys`; shop `GET /businesses/{id}/tickets/{tid}/device`, `shared-devices`, `devices/{did}`, `devices/{did}/events` and `.../correction`; admin `GET/POST /admin/passport/integrity`. `PublicWarrantyOut` gained `passport_code`. Registration and shop events take `Idempotency-Key`.
+
+## Sprint 13 endpoints (billing)
+Public `GET /v1/plans`. Shop (`/v1/businesses/{id}`): `GET /subscription`, `POST /invoices`, `POST /invoices/{iid}/payment|cancel`, `PUT /subscription/cancellation` (owner writes; both POSTs that create state need `Idempotency-Key`). Staff (`/v1/admin/billing`, `billing.manage`): invoices queue, `confirm`, `reject`, `settings`, `plans/{code}`, `shops/{id}/end-pilot`, `ledger`.

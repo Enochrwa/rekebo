@@ -26,6 +26,7 @@ const sprint8Href = (kind: string, p: Notice['params']): string | null => {
   if (kind === 'dispute.opened_for_customer' || kind === 'dispute.update_for_customer') return `/me/disputes/${String(p['dispute_id'])}`;
   if (kind === 'shop.weekly_summary') return `/shop/${String(p['business_id'])}/summary`;
   if (kind === 'privacy.export_ready') return '/account/privacy';
+  if (kind.startsWith('billing.')) return `/shop/${String(p['business_id'])}/billing`;
   if (kind.startsWith('reminder.')) return `/me/devices/${String(p['device_id'])}`;
   return null;
 };

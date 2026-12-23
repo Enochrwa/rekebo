@@ -4,11 +4,11 @@
  */
 export type Permission =
   | 'verification.review' | 'verification.grant' | 'verification.revoke' | 'verification.trusted'
-  | 'business.moderate' | 'audit.read' | 'roles.manage' | 'qr_kits.manage' | 'stats.read' | 'agent.onboard' | 'models.curate';
+  | 'business.moderate' | 'audit.read' | 'roles.manage' | 'qr_kits.manage' | 'stats.read' | 'agent.onboard' | 'models.curate' | 'billing.manage';
 
 const ADMIN: Permission[] = [
   'verification.review', 'verification.grant', 'verification.revoke', 'verification.trusted',
-  'business.moderate', 'audit.read', 'roles.manage', 'qr_kits.manage', 'stats.read', 'models.curate',
+  'business.moderate', 'audit.read', 'roles.manage', 'qr_kits.manage', 'stats.read', 'models.curate', 'billing.manage',
 ];
 const MODERATOR: Permission[] = ['verification.review', 'verification.grant', 'verification.revoke', 'business.moderate', 'stats.read', 'models.curate'];
 
