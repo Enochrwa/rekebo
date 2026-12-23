@@ -754,7 +754,9 @@
       "devices": "[rw-todo] Devices",
       "disputes": "[rw-todo] Cases",
       "summary": "[rw-todo] Summary",
-      "billing": "[rw-todo] Plan"
+      "billing": "[rw-todo] Plan",
+      "findParts": "Shaka ibyuma",
+      "supplier": "Gucuruza ibyuma"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -887,7 +889,8 @@
       "technicians": "[rw-todo] Technicians",
       "gate": "[rw-todo] Gate",
       "models": "[rw-todo] Device models",
-      "billing": "[rw-todo] Billing"
+      "billing": "[rw-todo] Billing",
+      "suppliers": "Abacuruzi"
     },
     "stats": {
       "shops": "[rw-todo] Shops",
@@ -1166,7 +1169,8 @@
     },
     "business": {
       "role_required": "[rw-todo] Only the shop owner or a manager can do that.",
-      "not_found": "[rw-todo] Shop not found."
+      "not_found": "[rw-todo] Shop not found.",
+      "not_active": "[rw-todo] This shop is not active."
     },
     "item": {
       "not_found": "[rw-todo] That listing no longer exists.",
@@ -1439,6 +1443,24 @@
       "no_subscription": "[rw-todo] There is no paid plan to change.",
       "own_shop": "[rw-todo] Another admin must decide payments for your own shop.",
       "not_pilot": "[rw-todo] This shop is not on the pilot plan."
+    },
+    "supplier": {
+      "not_registered": "[rw-todo] Apply as a parts supplier first.",
+      "phone_required": "[rw-todo] Add a contact phone to your shop first.",
+      "reason_required": "[rw-todo] Choose a reason.",
+      "wrong_state": "[rw-todo] This application has already changed. Refresh the list.",
+      "not_found": "[rw-todo] Application not found.",
+      "not_approved": "[rw-todo] Only approved suppliers can see this."
+    },
+    "parts": {
+      "category_invalid": "[rw-todo] Choose a part type.",
+      "too_many_models": "[rw-todo] Choose 20 models at most.",
+      "limit_reached": "[rw-todo] You have reached the maximum number of listings.",
+      "sku_taken": "[rw-todo] Another part already uses this code.",
+      "not_found": "[rw-todo] Part not found.",
+      "import_too_big": "[rw-todo] Import 100 lines at most.",
+      "search_needs_target": "[rw-todo] Choose a model or part type, or type a name.",
+      "search_limit": "[rw-todo] Too many searches. Try again in an hour."
     }
   },
   "requests": {
@@ -1597,7 +1619,12 @@
       "billing_ended": "[rw-todo] Your paid plan has ended",
       "billing_proof_credit": "[rw-todo] Free month: {count} of {target} enquiries arrived",
       "billing_pilot_ending": "[rw-todo] The pilot plan ends on {date}",
-      "billing_pilot_ended": "[rw-todo] Your shop is now on the free plan"
+      "billing_pilot_ended": "[rw-todo] Your shop is now on the free plan",
+      "supplier_approved": "[rw-todo] Your shop is now an approved parts supplier",
+      "supplier_rejected": "[rw-todo] Your supplier application needs changes",
+      "supplier_suspended": "[rw-todo] Your parts listings are paused",
+      "parts_confirm_due": "[rw-todo] {count} part listing(s) need confirming",
+      "parts_reported": "[rw-todo] A shop reported a problem with one of your parts"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -3023,6 +3050,121 @@
       "shopId": "[rw-todo] Shop ID",
       "noticeDays": "[rw-todo] Days of notice (14 or more)",
       "giveNotice": "[rw-todo] Give notice"
+    }
+  },
+  "parts": {
+    "findTitle": "Shaka icyuma",
+    "findIntro": "[rw-todo] Search what approved suppliers have, by phone model and part.",
+    "model": "[rw-todo] Device model",
+    "modelPlaceholder": "[rw-todo] Type a model, e.g. Spark 10",
+    "noModels": "[rw-todo] No model found",
+    "clearModel": "[rw-todo] Change",
+    "category": "[rw-todo] Part type",
+    "anyCategory": "[rw-todo] Any part",
+    "query": "[rw-todo] Or search by name",
+    "gradeAny": "[rw-todo] Any quality",
+    "inStockOnly": "[rw-todo] In stock only",
+    "sort": "[rw-todo] Sort by",
+    "sortFresh": "[rw-todo] Most recently confirmed",
+    "sortPrice": "[rw-todo] Lowest price",
+    "search": "Shakisha",
+    "noResults": "[rw-todo] No supplier lists this yet.",
+    "noResultsHint": "[rw-todo] Your search is counted, so suppliers can see what is missing.",
+    "needTarget": "[rw-todo] Choose a model or part type, or type a name.",
+    "inStock": "[rw-todo] {count} in stock",
+    "outOfStock": "[rw-todo] Out of stock",
+    "warranty": "[rw-todo] {days}-day warranty",
+    "noWarranty": "[rw-todo] No warranty",
+    "confirmedToday": "[rw-todo] Confirmed today",
+    "confirmedAgo": "[rw-todo] Confirmed {days} day(s) ago",
+    "fits": "[rw-todo] Fits: {models}",
+    "delivers": "[rw-todo] Delivers",
+    "pickup": "[rw-todo] Pick up only",
+    "away": "[rw-todo] {km} km away",
+    "call": "Hamagara",
+    "whatsappText": "[rw-todo] Hello, I saw \"{title}\" on Rekebo. Is it still available?",
+    "reportPrompt": "[rw-todo] Is something wrong?",
+    "reportSent": "[rw-todo] Thank you. The supplier has been told.",
+    "reportedBy": "[rw-todo] {count} shop(s) reported a problem",
+    "report": {
+      "out_of_stock": "[rw-todo] Not in stock",
+      "wrong_price": "[rw-todo] Price is different",
+      "wrong_model": "[rw-todo] Does not fit",
+      "no_answer": "[rw-todo] No answer"
+    },
+    "supplierTitle": "Gucuruza ibyuma",
+    "supplierIntro": "[rw-todo] List your spare parts. Repair shops find them and contact you. Confirm your list often: old listings are hidden.",
+    "about": "[rw-todo] What do you sell, and where?",
+    "iDeliver": "[rw-todo] I can deliver",
+    "deliveryNote": "[rw-todo] Delivery or pick-up details",
+    "apply": "[rw-todo] Send application",
+    "saveDetails": "[rw-todo] Save details",
+    "ownerOnly": "[rw-todo] Only the shop owner can apply.",
+    "status": {
+      "pending": "[rw-todo] Waiting for review. You can prepare your list now; nobody sees it yet.",
+      "approved": "[rw-todo] Approved. Repair shops can find your parts.",
+      "rejected": "[rw-todo] Not approved. Fix the details and send again.",
+      "suspended": "[rw-todo] Paused by Rekebo. Your parts are hidden."
+    },
+    "reason": {
+      "incomplete": "[rw-todo] Information is incomplete",
+      "not_a_parts_seller": "[rw-todo] This shop does not appear to sell parts",
+      "unreachable": "[rw-todo] We could not reach you",
+      "policy": "[rw-todo] Against marketplace rules",
+      "other": "[rw-todo] Other reason"
+    },
+    "listTitle": "[rw-todo] Your parts",
+    "addPart": "[rw-todo] Add a part",
+    "editPart": "[rw-todo] Edit part",
+    "name": "[rw-todo] Part name",
+    "brand": "[rw-todo] Brand (optional)",
+    "sku": "[rw-todo] Your code (optional)",
+    "grade": "[rw-todo] Quality",
+    "price": "[rw-todo] Price (RWF)",
+    "stock": "[rw-todo] Quantity in stock",
+    "warrantyDays": "[rw-todo] Warranty (days)",
+    "models": "[rw-todo] Compatible models",
+    "remove": "[rw-todo] Remove {name}",
+    "save": "[rw-todo] Save part",
+    "cancel": "[rw-todo] Cancel",
+    "edit": "[rw-todo] Edit",
+    "confirm": "Biracyariho",
+    "confirmAll": "[rw-todo] Confirm my whole list",
+    "confirmedAll": "[rw-todo] {count} listing(s) confirmed. Reported ones need checking one by one.",
+    "archive": "[rw-todo] Remove from list",
+    "staleOnly": "[rw-todo] Only show listings that need confirming",
+    "emptyList": "[rw-todo] No parts yet.",
+    "reports": "[rw-todo] Reported: {reasons}",
+    "importTitle": "[rw-todo] Paste a price list",
+    "importHelp": "[rw-todo] One part per line: name, price, quantity, then optionally quality, your code and brand. You can copy straight from a spreadsheet. The part type and models below apply to every line.",
+    "importText": "[rw-todo] Price list",
+    "importReady": "[rw-todo] {count} line(s) ready",
+    "importRun": "[rw-todo] Import",
+    "imported": "[rw-todo] {created} added, {updated} updated",
+    "importLine": "[rw-todo] Line {line}: {problem}",
+    "importProblem": {
+      "columns": "[rw-todo] needs a name, price and quantity",
+      "title": "[rw-todo] name must be 3 to 120 characters",
+      "price": "[rw-todo] price must be whole francs",
+      "stock": "[rw-todo] quantity must be a whole number",
+      "grade": "[rw-todo] unknown quality word",
+      "sku": "[rw-todo] code is too long or repeated",
+      "tooMany": "[rw-todo] more than 100 lines: import in parts"
+    },
+    "demandTitle": "[rw-todo] What shops are looking for",
+    "demandIntro": "[rw-todo] Searches in the last 30 days that found nothing.",
+    "demandShops": "[rw-todo] {count} shop(s)",
+    "demandNone": "[rw-todo] Nothing missing right now.",
+    "queueEmpty": "[rw-todo] No supplier here.",
+    "approve": "[rw-todo] Approve",
+    "reject": "[rw-todo] Reject",
+    "suspend": "[rw-todo] Suspend",
+    "reinstate": "[rw-todo] Reinstate",
+    "tab": {
+      "pending": "[rw-todo] Waiting",
+      "approved": "[rw-todo] Approved",
+      "rejected": "[rw-todo] Rejected",
+      "suspended": "[rw-todo] Suspended"
     }
   }
 }

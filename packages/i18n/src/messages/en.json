@@ -754,7 +754,9 @@
       "devices": "Devices",
       "disputes": "Cases",
       "summary": "Summary",
-      "billing": "Plan"
+      "billing": "Plan",
+      "findParts": "Find parts",
+      "supplier": "Supply parts"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -887,7 +889,8 @@
       "technicians": "Technicians",
       "gate": "Gate",
       "models": "Device models",
-      "billing": "Billing"
+      "billing": "Billing",
+      "suppliers": "Suppliers"
     },
     "stats": {
       "shops": "Shops",
@@ -1166,7 +1169,8 @@
     },
     "business": {
       "role_required": "Only the shop owner or a manager can do that.",
-      "not_found": "Shop not found."
+      "not_found": "Shop not found.",
+      "not_active": "This shop is not active."
     },
     "item": {
       "not_found": "That listing no longer exists.",
@@ -1439,6 +1443,24 @@
       "no_subscription": "There is no paid plan to change.",
       "own_shop": "Another admin must decide payments for your own shop.",
       "not_pilot": "This shop is not on the pilot plan."
+    },
+    "supplier": {
+      "not_registered": "Apply as a parts supplier first.",
+      "phone_required": "Add a contact phone to your shop first.",
+      "reason_required": "Choose a reason.",
+      "wrong_state": "This application has already changed. Refresh the list.",
+      "not_found": "Application not found.",
+      "not_approved": "Only approved suppliers can see this."
+    },
+    "parts": {
+      "category_invalid": "Choose a part type.",
+      "too_many_models": "Choose 20 models at most.",
+      "limit_reached": "You have reached the maximum number of listings.",
+      "sku_taken": "Another part already uses this code.",
+      "not_found": "Part not found.",
+      "import_too_big": "Import 100 lines at most.",
+      "search_needs_target": "Choose a model or part type, or type a name.",
+      "search_limit": "Too many searches. Try again in an hour."
     }
   },
   "requests": {
@@ -1597,7 +1619,12 @@
       "billing_ended": "Your paid plan has ended",
       "billing_proof_credit": "Free month: {count} of {target} enquiries arrived",
       "billing_pilot_ending": "The pilot plan ends on {date}",
-      "billing_pilot_ended": "Your shop is now on the free plan"
+      "billing_pilot_ended": "Your shop is now on the free plan",
+      "supplier_approved": "Your shop is now an approved parts supplier",
+      "supplier_rejected": "Your supplier application needs changes",
+      "supplier_suspended": "Your parts listings are paused",
+      "parts_confirm_due": "{count} part listing(s) need confirming",
+      "parts_reported": "A shop reported a problem with one of your parts"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -3023,6 +3050,121 @@
       "shopId": "Shop ID",
       "noticeDays": "Days of notice (14 or more)",
       "giveNotice": "Give notice"
+    }
+  },
+  "parts": {
+    "findTitle": "Find a part",
+    "findIntro": "Search what approved suppliers have, by phone model and part.",
+    "model": "Device model",
+    "modelPlaceholder": "Type a model, e.g. Spark 10",
+    "noModels": "No model found",
+    "clearModel": "Change",
+    "category": "Part type",
+    "anyCategory": "Any part",
+    "query": "Or search by name",
+    "gradeAny": "Any quality",
+    "inStockOnly": "In stock only",
+    "sort": "Sort by",
+    "sortFresh": "Most recently confirmed",
+    "sortPrice": "Lowest price",
+    "search": "Search",
+    "noResults": "No supplier lists this yet.",
+    "noResultsHint": "Your search is counted, so suppliers can see what is missing.",
+    "needTarget": "Choose a model or part type, or type a name.",
+    "inStock": "{count} in stock",
+    "outOfStock": "Out of stock",
+    "warranty": "{days}-day warranty",
+    "noWarranty": "No warranty",
+    "confirmedToday": "Confirmed today",
+    "confirmedAgo": "Confirmed {days} day(s) ago",
+    "fits": "Fits: {models}",
+    "delivers": "Delivers",
+    "pickup": "Pick up only",
+    "away": "{km} km away",
+    "call": "Call",
+    "whatsappText": "Hello, I saw \"{title}\" on Rekebo. Is it still available?",
+    "reportPrompt": "Is something wrong?",
+    "reportSent": "Thank you. The supplier has been told.",
+    "reportedBy": "{count} shop(s) reported a problem",
+    "report": {
+      "out_of_stock": "Not in stock",
+      "wrong_price": "Price is different",
+      "wrong_model": "Does not fit",
+      "no_answer": "No answer"
+    },
+    "supplierTitle": "Supply parts",
+    "supplierIntro": "List your spare parts. Repair shops find them and contact you. Confirm your list often: old listings are hidden.",
+    "about": "What do you sell, and where?",
+    "iDeliver": "I can deliver",
+    "deliveryNote": "Delivery or pick-up details",
+    "apply": "Send application",
+    "saveDetails": "Save details",
+    "ownerOnly": "Only the shop owner can apply.",
+    "status": {
+      "pending": "Waiting for review. You can prepare your list now; nobody sees it yet.",
+      "approved": "Approved. Repair shops can find your parts.",
+      "rejected": "Not approved. Fix the details and send again.",
+      "suspended": "Paused by Rekebo. Your parts are hidden."
+    },
+    "reason": {
+      "incomplete": "Information is incomplete",
+      "not_a_parts_seller": "This shop does not appear to sell parts",
+      "unreachable": "We could not reach you",
+      "policy": "Against marketplace rules",
+      "other": "Other reason"
+    },
+    "listTitle": "Your parts",
+    "addPart": "Add a part",
+    "editPart": "Edit part",
+    "name": "Part name",
+    "brand": "Brand (optional)",
+    "sku": "Your code (optional)",
+    "grade": "Quality",
+    "price": "Price (RWF)",
+    "stock": "Quantity in stock",
+    "warrantyDays": "Warranty (days)",
+    "models": "Compatible models",
+    "remove": "Remove {name}",
+    "save": "Save part",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "confirm": "Still correct",
+    "confirmAll": "Confirm my whole list",
+    "confirmedAll": "{count} listing(s) confirmed. Reported ones need checking one by one.",
+    "archive": "Remove from list",
+    "staleOnly": "Only show listings that need confirming",
+    "emptyList": "No parts yet.",
+    "reports": "Reported: {reasons}",
+    "importTitle": "Paste a price list",
+    "importHelp": "One part per line: name, price, quantity, then optionally quality, your code and brand. You can copy straight from a spreadsheet. The part type and models below apply to every line.",
+    "importText": "Price list",
+    "importReady": "{count} line(s) ready",
+    "importRun": "Import",
+    "imported": "{created} added, {updated} updated",
+    "importLine": "Line {line}: {problem}",
+    "importProblem": {
+      "columns": "needs a name, price and quantity",
+      "title": "name must be 3 to 120 characters",
+      "price": "price must be whole francs",
+      "stock": "quantity must be a whole number",
+      "grade": "unknown quality word",
+      "sku": "code is too long or repeated",
+      "tooMany": "more than 100 lines: import in parts"
+    },
+    "demandTitle": "What shops are looking for",
+    "demandIntro": "Searches in the last 30 days that found nothing.",
+    "demandShops": "{count} shop(s)",
+    "demandNone": "Nothing missing right now.",
+    "queueEmpty": "No supplier here.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "suspend": "Suspend",
+    "reinstate": "Reinstate",
+    "tab": {
+      "pending": "Waiting",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "suspended": "Suspended"
     }
   }
 }

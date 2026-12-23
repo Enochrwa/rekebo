@@ -7,7 +7,7 @@
   "types": "./src/index.ts",
   "scripts": {
     "sync:reserved": "node --experimental-strip-types scripts/sync-reserved-slugs.ts",
-    "test": "node --experimental-strip-types --test src/validators.test.ts",
+    "test": "node --experimental-strip-types --test src/validators.test.ts src/price-list.test.ts",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint ."
   },

@@ -72,3 +72,5 @@ export const otpCodeSchema = z.string().transform((v, ctx) => {
   return n ?? z.NEVER;
 });
 export * from './model-profile.ts';
+
+export * from './price-list.ts';

@@ -754,7 +754,9 @@
       "devices": "Appareils",
       "disputes": "Dossiers",
       "summary": "Bilan",
-      "billing": "Offre"
+      "billing": "Offre",
+      "findParts": "Trouver des pièces",
+      "supplier": "Vendre des pièces"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -887,7 +889,8 @@
       "technicians": "Techniciens",
       "gate": "Seuil",
       "models": "Modèles d’appareils",
-      "billing": "Facturation"
+      "billing": "Facturation",
+      "suppliers": "Fournisseurs"
     },
     "stats": {
       "shops": "Boutiques",
@@ -1166,7 +1169,8 @@
     },
     "business": {
       "role_required": "Seul le propriétaire ou un gérant peut faire cela.",
-      "not_found": "Boutique introuvable."
+      "not_found": "Boutique introuvable.",
+      "not_active": "Cette boutique n’est pas active."
     },
     "item": {
       "not_found": "Cette annonce n'existe plus.",
@@ -1439,6 +1443,24 @@
       "no_subscription": "Aucune offre payante à modifier.",
       "own_shop": "Un autre administrateur doit décider pour votre boutique.",
       "not_pilot": "Cette boutique n’est pas en pilote."
+    },
+    "supplier": {
+      "not_registered": "Faites d’abord une demande fournisseur.",
+      "phone_required": "Ajoutez d’abord un téléphone à votre boutique.",
+      "reason_required": "Choisissez une raison.",
+      "wrong_state": "La demande a déjà changé. Actualisez.",
+      "not_found": "Demande introuvable.",
+      "not_approved": "Réservé aux fournisseurs agréés."
+    },
+    "parts": {
+      "category_invalid": "Choisissez un type de pièce.",
+      "too_many_models": "Choisissez au plus 20 modèles.",
+      "limit_reached": "Nombre maximal d’annonces atteint.",
+      "sku_taken": "Une autre pièce utilise déjà cette référence.",
+      "not_found": "Pièce introuvable.",
+      "import_too_big": "Importez au plus 100 lignes.",
+      "search_needs_target": "Choisissez un modèle ou un type, ou saisissez un nom.",
+      "search_limit": "Trop de recherches. Réessayez dans une heure."
     }
   },
   "requests": {
@@ -1597,7 +1619,12 @@
       "billing_ended": "Votre offre payante est terminée",
       "billing_proof_credit": "Mois offert : {count} demandes sur {target}",
       "billing_pilot_ending": "L’offre pilote prend fin le {date}",
-      "billing_pilot_ended": "Votre boutique est passée à l’offre gratuite"
+      "billing_pilot_ended": "Votre boutique est passée à l’offre gratuite",
+      "supplier_approved": "Votre boutique est désormais fournisseur de pièces agréé",
+      "supplier_rejected": "Votre demande fournisseur doit être complétée",
+      "supplier_suspended": "Vos annonces de pièces sont suspendues",
+      "parts_confirm_due": "{count} annonce(s) de pièces à confirmer",
+      "parts_reported": "Un atelier a signalé un problème sur une de vos pièces"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -3023,6 +3050,121 @@
       "shopId": "ID de la boutique",
       "noticeDays": "Jours de préavis (14 minimum)",
       "giveNotice": "Donner le préavis"
+    }
+  },
+  "parts": {
+    "findTitle": "Trouver une pièce",
+    "findIntro": "Cherchez chez les fournisseurs agréés, par modèle et par pièce.",
+    "model": "Modèle de l’appareil",
+    "modelPlaceholder": "Saisissez un modèle, ex. Spark 10",
+    "noModels": "Aucun modèle trouvé",
+    "clearModel": "Changer",
+    "category": "Type de pièce",
+    "anyCategory": "Toutes les pièces",
+    "query": "Ou chercher par nom",
+    "gradeAny": "Toute qualité",
+    "inStockOnly": "En stock seulement",
+    "sort": "Trier par",
+    "sortFresh": "Confirmées le plus récemment",
+    "sortPrice": "Prix le plus bas",
+    "search": "Rechercher",
+    "noResults": "Aucun fournisseur ne la propose encore.",
+    "noResultsHint": "Votre recherche est comptée : les fournisseurs voient ce qui manque.",
+    "needTarget": "Choisissez un modèle ou un type de pièce, ou saisissez un nom.",
+    "inStock": "{count} en stock",
+    "outOfStock": "Rupture de stock",
+    "warranty": "Garantie {days} jours",
+    "noWarranty": "Sans garantie",
+    "confirmedToday": "Confirmée aujourd’hui",
+    "confirmedAgo": "Confirmée il y a {days} jour(s)",
+    "fits": "Compatible : {models}",
+    "delivers": "Livre",
+    "pickup": "Retrait sur place",
+    "away": "à {km} km",
+    "call": "Appeler",
+    "whatsappText": "Bonjour, j’ai vu « {title} » sur Rekebo. Est-elle toujours disponible ?",
+    "reportPrompt": "Un problème ?",
+    "reportSent": "Merci. Le fournisseur a été informé.",
+    "reportedBy": "{count} atelier(s) ont signalé un problème",
+    "report": {
+      "out_of_stock": "Pas en stock",
+      "wrong_price": "Prix différent",
+      "wrong_model": "Non compatible",
+      "no_answer": "Pas de réponse"
+    },
+    "supplierTitle": "Vendre des pièces",
+    "supplierIntro": "Publiez vos pièces détachées. Les ateliers les trouvent et vous contactent. Confirmez souvent : les vieilles annonces sont masquées.",
+    "about": "Que vendez-vous, et où ?",
+    "iDeliver": "Je peux livrer",
+    "deliveryNote": "Détails de livraison ou de retrait",
+    "apply": "Envoyer la demande",
+    "saveDetails": "Enregistrer",
+    "ownerOnly": "Seul le propriétaire peut faire la demande.",
+    "status": {
+      "pending": "En attente. Préparez votre liste ; personne ne la voit encore.",
+      "approved": "Agréé. Les ateliers peuvent trouver vos pièces.",
+      "rejected": "Refusée. Corrigez et renvoyez.",
+      "suspended": "Suspendu par Rekebo. Vos pièces sont masquées."
+    },
+    "reason": {
+      "incomplete": "Informations incomplètes",
+      "not_a_parts_seller": "Cette boutique ne semble pas vendre de pièces",
+      "unreachable": "Impossible de vous joindre",
+      "policy": "Contraire aux règles",
+      "other": "Autre raison"
+    },
+    "listTitle": "Vos pièces",
+    "addPart": "Ajouter une pièce",
+    "editPart": "Modifier la pièce",
+    "name": "Nom de la pièce",
+    "brand": "Marque (facultatif)",
+    "sku": "Votre référence (facultatif)",
+    "grade": "Qualité",
+    "price": "Prix (RWF)",
+    "stock": "Quantité en stock",
+    "warrantyDays": "Garantie (jours)",
+    "models": "Modèles compatibles",
+    "remove": "Retirer {name}",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "edit": "Modifier",
+    "confirm": "Toujours exact",
+    "confirmAll": "Confirmer toute la liste",
+    "confirmedAll": "{count} annonce(s) confirmée(s). Vérifiez une à une celles signalées.",
+    "archive": "Retirer de la liste",
+    "staleOnly": "Seulement les annonces à confirmer",
+    "emptyList": "Aucune pièce.",
+    "reports": "Signalé : {reasons}",
+    "importTitle": "Coller une liste de prix",
+    "importHelp": "Une pièce par ligne : nom, prix, quantité, puis qualité, référence et marque (facultatifs). Copiez depuis un tableur. Le type et les modèles ci-dessous s’appliquent à chaque ligne.",
+    "importText": "Liste de prix",
+    "importReady": "{count} ligne(s) prêtes",
+    "importRun": "Importer",
+    "imported": "{created} ajoutée(s), {updated} mise(s) à jour",
+    "importLine": "Ligne {line} : {problem}",
+    "importProblem": {
+      "columns": "nom, prix et quantité requis",
+      "title": "nom de 3 à 120 caractères",
+      "price": "prix en francs entiers",
+      "stock": "quantité en nombre entier",
+      "grade": "qualité inconnue",
+      "sku": "référence trop longue ou répétée",
+      "tooMany": "plus de 100 lignes : importez en plusieurs fois"
+    },
+    "demandTitle": "Ce que les ateliers cherchent",
+    "demandIntro": "Recherches des 30 derniers jours restées sans résultat.",
+    "demandShops": "{count} atelier(s)",
+    "demandNone": "Rien ne manque pour le moment.",
+    "queueEmpty": "Aucun fournisseur.",
+    "approve": "Agréer",
+    "reject": "Refuser",
+    "suspend": "Suspendre",
+    "reinstate": "Rétablir",
+    "tab": {
+      "pending": "En attente",
+      "approved": "Agréés",
+      "rejected": "Refusés",
+      "suspended": "Suspendus"
     }
   }
 }
