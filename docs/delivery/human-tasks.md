@@ -60,5 +60,19 @@ Status: `open` · `in progress` · `done (date, who)`.
 | H-46 | WhatsApp template approval for `rekebo_reminder_warranty` and `rekebo_reminder_battery`; review the Kinyarwanda reminder push text | Founder | Reminder messages | Templates approved | open |
 | H-47 | **Revoke the GitHub token pasted into the Sprint 12 chat** | Repo owner | Nothing technical; it has write access | Token shows revoked | open |
 
+## G. Before charging anyone (Sprint 13)
+
+| Id | Task | Owner | Blocks | Done when | Status |
+|---|---|---|---|---|---|
+| H-48 | **Revoke the GitHub token pasted into the Sprint 13 chat**, and check H-01 and H-47 while there | Repo owner | Nothing technical; it has write access | Token shows revoked | open |
+| H-50 | Decide the `plus` price; set it in `/admin/billing` | Founder | Any invoice | Plan is on sale | open |
+| H-51 | Register a MoMo merchant code; enter code and account name in `/admin/billing` | Founder | Payments | A test payment appears on the statement | open |
+| H-52 | Lawyer and accountant: guarantee wording, subscription terms, receipts, VAT | Founder + counsel | Charging | Written sign-off; terms updated | open |
+| H-53 | Set `unlock_enquiries` and `monthly_guarantee` from pilot data (both default to 3, a placeholder) | Founder | The promise made to shops | Values recorded | open |
+| H-54 | Set `REKEBO_ROOT_DOMAIN` for the web **build** and runtime; confirm the wildcard certificate (H-23) | Engineer | Shop subdomains | `https://<shop>.<domain>` loads | open |
+| H-55 | Read Google Play and Apple billing policy before setting `MOBILE_BILLING_PAYMENTS_ENABLED=true` | Founder | Paying inside the app | Decision recorded in ADR-0032 | open |
+| H-56 | Write the web `Dockerfile` for `rekebo-web` (referenced by `compose.prod.yml`, not in the repo) | Engineer | Production web | Image builds and runs | open |
+| H-57 | WhatsApp or SMS billing reminders: decide and get templates approved (today: in-app and push only) | Founder | Off-app reminders | Decision recorded | open |
+
 ## F. Not a task, a reminder
 Passkeys (second factor on the device itself) were left out of Sprint 11 on purpose ([ADR-0029](../adr/0029-staff-second-step.md)). Revisit after launch when more staff are on modern phones.

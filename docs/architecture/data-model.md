@@ -109,3 +109,6 @@ Tables added by migration `20261217_0010`: `device_models`, `devices`, `device_o
 
 ## Sprint 12 (migration 0014)
 `device_model_profiles` (public when published), `health_checks`, `reminder_prefs`, `reminders` (private, forced row security). `device_models` gained row security: everyone reads, only the system role writes. See [ADR-0031](../adr/0031-intelligence-v1.md).
+
+## Sprint 13 (migration 0015)
+`billing_settings`, `billing_accounts`, `subscriptions`, `invoices`, `proof_windows`, `ledger_accounts`, `ledger_entries`. Shops read their own billing rows; only the system role writes. See [ADR-0032](../adr/0032-billing-manual-mobile-money.md).
