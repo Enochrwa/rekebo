@@ -753,7 +753,8 @@
       "messages": "[rw-todo] Messages",
       "devices": "[rw-todo] Devices",
       "disputes": "[rw-todo] Cases",
-      "summary": "[rw-todo] Summary"
+      "summary": "[rw-todo] Summary",
+      "billing": "[rw-todo] Plan"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -885,7 +886,8 @@
       "disputes": "[rw-todo] Disputes",
       "technicians": "[rw-todo] Technicians",
       "gate": "[rw-todo] Gate",
-      "models": "[rw-todo] Device models"
+      "models": "[rw-todo] Device models",
+      "billing": "[rw-todo] Billing"
     },
     "stats": {
       "shops": "[rw-todo] Shops",
@@ -1420,6 +1422,23 @@
     },
     "reminder": {
       "not_found": "[rw-todo] That reminder no longer exists."
+    },
+    "billing": {
+      "plan_not_found": "[rw-todo] That plan does not exist.",
+      "plan_fixed": "[rw-todo] This plan has no price.",
+      "price_required": "[rw-todo] Set a price first.",
+      "invoice_open": "[rw-todo] Pay or cancel the open invoice first.",
+      "invoice_not_found": "[rw-todo] That invoice was not found.",
+      "months_invalid": "[rw-todo] Choose 1, 3 or 12 months.",
+      "plan_unavailable": "[rw-todo] This plan is not on sale.",
+      "invoice_state": "[rw-todo] That invoice has changed. Reload the page.",
+      "txn_invalid": "[rw-todo] That is not a transaction ID.",
+      "txn_used": "[rw-todo] That transaction ID was already used.",
+      "amount_mismatch": "[rw-todo] The amount does not match the invoice.",
+      "proof_not_met": "[rw-todo] Nothing to pay yet.",
+      "no_subscription": "[rw-todo] There is no paid plan to change.",
+      "own_shop": "[rw-todo] Another admin must decide payments for your own shop.",
+      "not_pilot": "[rw-todo] This shop is not on the pilot plan."
     }
   },
   "requests": {
@@ -1570,7 +1589,15 @@
       "shop_weekly_summary": "[rw-todo] Your week: {customers} customers, RWF {amount}",
       "privacy_export_ready": "[rw-todo] Your data file is ready",
       "reminder_warranty_expiry": "[rw-todo] A repair warranty ends on {date}",
-      "reminder_battery_check": "[rw-todo] Time for a battery check"
+      "reminder_battery_check": "[rw-todo] Time for a battery check",
+      "billing_invoice_issued": "[rw-todo] A new invoice of {amount} RWF is ready",
+      "billing_payment_confirmed": "[rw-todo] Your payment of {amount} RWF is confirmed",
+      "billing_payment_rejected": "[rw-todo] Your payment could not be confirmed",
+      "billing_past_due": "[rw-todo] Your plan payment is late",
+      "billing_ended": "[rw-todo] Your paid plan has ended",
+      "billing_proof_credit": "[rw-todo] Free month: {count} of {target} enquiries arrived",
+      "billing_pilot_ending": "[rw-todo] The pilot plan ends on {date}",
+      "billing_pilot_ended": "[rw-todo] Your shop is now on the free plan"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -2908,6 +2935,94 @@
       "publish": "[rw-todo] Publish",
       "edit": "[rw-todo] Edit page",
       "search": "[rw-todo] Search models"
+    }
+  },
+  "billing": {
+    "title": "[rw-todo] Plan and billing",
+    "plansTitle": "[rw-todo] Plans for shops",
+    "plansIntro": "[rw-todo] Start free. You pay nothing until customers have actually reached you through Rekebo.",
+    "pricingLink": "[rw-todo] See plans and prices",
+    "current": "[rw-todo] Your plan: {plan}",
+    "plan": {
+      "free": "[rw-todo] Free",
+      "pilot": "[rw-todo] Pilot",
+      "plus": "[rw-todo] Plus"
+    },
+    "perMonth": "[rw-todo] {price} per month",
+    "noCharge": "[rw-todo] No charge",
+    "cap": {
+      "quotes": "[rw-todo] {n} quotes a month",
+      "items": "[rw-todo] {n} listings",
+      "staff": "[rw-todo] {n} team members",
+      "subdomain": "[rw-todo] Your own address: shop.rekebo.com"
+    },
+    "proofTitle": "[rw-todo] Rekebo Proof",
+    "proofWaiting": "[rw-todo] {count} of {needed} genuine enquiries so far. There is nothing to pay until you reach {needed}.",
+    "proofDone": "[rw-todo] You have received {count} genuine enquiries.",
+    "proofPromise": "[rw-todo] If a paid month brings fewer than {target} new enquiries, the next month is free.",
+    "pilotEnds": "[rw-todo] The pilot plan ends on {date}, once your shop has had enough enquiries.",
+    "until": "[rw-todo] Paid until {date}",
+    "pastDue": "[rw-todo] Payment is late. Pay to keep your plan.",
+    "ended": "[rw-todo] Your paid plan has ended.",
+    "willEnd": "[rw-todo] Your plan stops on {date} and will not renew.",
+    "stopRenewal": "[rw-todo] Stop renewing",
+    "resumeRenewal": "[rw-todo] Renew again",
+    "choose": "[rw-todo] Get an invoice",
+    "months1": "[rw-todo] 1 month",
+    "months3": "[rw-todo] 3 months",
+    "months12": "[rw-todo] 12 months",
+    "invoice": "[rw-todo] Invoice {ref}",
+    "payHow": "[rw-todo] Send {amount} by mobile money to {code} ({name}). Write {ref} as the reason.",
+    "payContact": "[rw-todo] Payment details are not set up yet. Contact Rekebo support.",
+    "txnLabel": "[rw-todo] Mobile money transaction ID",
+    "sendTxn": "[rw-todo] I have paid",
+    "waiting": "[rw-todo] We are checking your payment.",
+    "cancelInvoice": "[rw-todo] Cancel invoice",
+    "history": "[rw-todo] Invoices",
+    "none": "[rw-todo] No invoices yet.",
+    "status": {
+      "open": "[rw-todo] To pay",
+      "submitted": "[rw-todo] Being checked",
+      "paid": "[rw-todo] Paid",
+      "void": "[rw-todo] Cancelled"
+    },
+    "window": {
+      "pending": "[rw-todo] Running",
+      "met": "[rw-todo] Delivered",
+      "credited": "[rw-todo] Free month given"
+    },
+    "months": "[rw-todo] Guarantee by month",
+    "ownerOnly": "[rw-todo] Only the owner can pay.",
+    "mobileWeb": "[rw-todo] Payments are not taken in the app. Your plan and invoices are shown here.",
+    "reason": {
+      "not_found": "[rw-todo] We could not find that payment. Check the ID and send it again.",
+      "amount_mismatch": "[rw-todo] The amount received does not match.",
+      "duplicate": "[rw-todo] That payment was already used.",
+      "other": "[rw-todo] The payment was not accepted."
+    },
+    "admin": {
+      "queue": "[rw-todo] Payments to check",
+      "empty": "[rw-todo] Nothing to check.",
+      "received": "[rw-todo] Amount received",
+      "confirm": "[rw-todo] Confirm payment",
+      "reject": "[rw-todo] Reject",
+      "check": "[rw-todo] Check the MoMo statement for ID {txn} before confirming.",
+      "settings": "[rw-todo] Guarantee and payment settings",
+      "unlock_enquiries": "[rw-todo] Enquiries before billing",
+      "monthly_guarantee": "[rw-todo] Enquiries guaranteed per month",
+      "invoice_due_days": "[rw-todo] Days to pay",
+      "grace_days": "[rw-todo] Grace days",
+      "momo_pay_code": "[rw-todo] MoMo pay code",
+      "momo_account_name": "[rw-todo] Account name",
+      "save": "[rw-todo] Save",
+      "saved": "[rw-todo] Saved.",
+      "price": "[rw-todo] Price per month (RWF)",
+      "onSale": "[rw-todo] On sale",
+      "ledger": "[rw-todo] Books (debits minus credits)",
+      "endPilot": "[rw-todo] End a shop’s pilot",
+      "shopId": "[rw-todo] Shop ID",
+      "noticeDays": "[rw-todo] Days of notice (14 or more)",
+      "giveNotice": "[rw-todo] Give notice"
     }
   }
 }

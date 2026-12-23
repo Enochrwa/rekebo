@@ -18,6 +18,18 @@ export async function call<T>(request: Promise<{ data?: T; error?: unknown; resp
 /** Problem codes (item/catalogue/verification/claims/agent) → i18n key. The server `detail` is never shown. */
 const CODE_KEYS: Record<string, string> = {
   'entitlement.limit_reached': 'mobile.errors.planLimit',
+  'billing.plan_not_found': 'problems.billing.plan_not_found',
+  'billing.plan_unavailable': 'problems.billing.plan_unavailable',
+  'billing.invoice_open': 'problems.billing.invoice_open',
+  'billing.invoice_not_found': 'problems.billing.invoice_not_found',
+  'billing.months_invalid': 'problems.billing.months_invalid',
+  'billing.invoice_state': 'problems.billing.invoice_state',
+  'billing.txn_invalid': 'problems.billing.txn_invalid',
+  'billing.txn_used': 'problems.billing.txn_used',
+  'billing.amount_mismatch': 'problems.billing.amount_mismatch',
+  'billing.proof_not_met': 'problems.billing.proof_not_met',
+  'billing.no_subscription': 'problems.billing.no_subscription',
+  'billing.own_shop': 'problems.billing.own_shop',
   'business.limit_reached': 'mobile.errors.shopLimit',
   'agent.daily_limit': 'mobile.errors.agentDailyLimit',
   'item.archived': 'mobile.errors.itemArchived',

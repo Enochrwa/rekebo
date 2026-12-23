@@ -12,6 +12,7 @@ export function LegalFooter() {
         <Link href="/legal/privacy" className="underline">{t('legal.privacy.title')}</Link>
         <Link href="/legal/terms" className="underline">{t('legal.terms.title')}</Link>
         <a href="/devices" className="underline">{t('care.catalogue.title')}</a>
+        <a href="/pricing" className="underline">{t('billing.pricingLink')}</a>
       </nav>
     </footer>
   );

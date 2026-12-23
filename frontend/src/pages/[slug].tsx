@@ -62,6 +62,13 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
   if (result.data.slug !== slug) {
     return { redirect: { destination: `/${result.data.slug}`, permanent: true } };
   }
+  // A shop address as a subdomain is a paid feature; without it, send the visitor to the path form.
+  const root = process.env['REKEBO_ROOT_DOMAIN'];
+  const host = (req.headers.host ?? '').split(':')[0]!.toLowerCase();
+  if (root && host === `${slug}.${root}` && !result.data.premium_subdomain) {
+    return { redirect: { destination: `https://${root}/${slug}`, permanent: false } };
+  }
+  res.setHeader('Vary', 'Host, Cookie, Accept-Language');
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
   return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: result.data, items, nextCursor, reviews } };
 };
