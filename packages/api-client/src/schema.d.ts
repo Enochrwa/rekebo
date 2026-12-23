@@ -677,6 +677,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/suppliers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Supplier Queue */
+        get: operations["supplier_queue_v1_admin_suppliers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/suppliers/{supplier_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Supplier */
+        post: operations["decide_supplier_v1_admin_suppliers__supplier_id__decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/technicians/credentials": {
         parameters: {
             query?: never;
@@ -1785,6 +1819,144 @@ export interface paths {
         patch: operations["patch_member_v1_businesses__business_id__members__user_id__patch"];
         trace?: never;
     };
+    "/v1/businesses/{business_id}/parts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Parts */
+        get: operations["my_parts_v1_businesses__business_id__parts_get"];
+        put?: never;
+        /** Add Part */
+        post: operations["add_part_v1_businesses__business_id__parts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/parts-demand": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Parts other shops searched for in the last 30 days and did not find */
+        get: operations["demand_v1_businesses__business_id__parts_demand_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/parts-search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Find a part by device model and name across approved suppliers */
+        get: operations["search_parts_v1_businesses__business_id__parts_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/parts-search/{part_id}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tell a supplier their listing is wrong */
+        post: operations["report_part_v1_businesses__business_id__parts_search__part_id__report_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/parts/confirm-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm All */
+        post: operations["confirm_all_v1_businesses__business_id__parts_confirm_all_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/parts/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add or update a whole price list at once (matched by SKU) */
+        post: operations["import_parts_v1_businesses__business_id__parts_import_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/parts/{part_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Replace Part */
+        put: operations["replace_part_v1_businesses__business_id__parts__part_id__put"];
+        post?: never;
+        /** Archive Part */
+        delete: operations["archive_part_v1_businesses__business_id__parts__part_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/parts/{part_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Still true: refresh the last-confirmed time (optionally with a new stock count) */
+        post: operations["confirm_part_v1_businesses__business_id__parts__part_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/quotes": {
         parameters: {
             query?: never;
@@ -2072,6 +2244,24 @@ export interface paths {
         /** Summaries */
         get: operations["summaries_v1_businesses__business_id__summaries_get"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/supplier": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Supplier */
+        get: operations["my_supplier_v1_businesses__business_id__supplier_get"];
+        /** Apply to supply parts, or edit the supplier details */
+        put: operations["apply_supplier_v1_businesses__business_id__supplier_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4636,6 +4826,58 @@ export interface components {
              */
             status: "open" | "submitted" | "paid" | "void";
         };
+        /** AdminSupplierOut */
+        AdminSupplierOut: {
+            /**
+             * About
+             * @default
+             */
+            about: string;
+            /** Applied At */
+            applied_at?: string | null;
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /** Business Name */
+            business_name: string;
+            /** Contact Phone */
+            contact_phone: string | null;
+            /**
+             * Delivers
+             * @default false
+             */
+            delivers: boolean;
+            /**
+             * Delivery Note
+             * @default
+             */
+            delivery_note: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Reason */
+            reason?: string | null;
+            /** Slug */
+            slug: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "none" | "pending" | "approved" | "rejected" | "suspended";
+            /** Verification Tier */
+            verification_tier: string;
+        };
+        /** AdminSupplierPage */
+        AdminSupplierPage: {
+            /** Items */
+            items: components["schemas"]["AdminSupplierOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** AgentBusinessOut */
         AgentBusinessOut: {
             /**
@@ -5188,6 +5430,11 @@ export interface components {
             /** Amount Received */
             amount_received: number;
         };
+        /** ConfirmedAllOut */
+        ConfirmedAllOut: {
+            /** Confirmed */
+            confirmed: number;
+        };
         /** ConsentGrantIn */
         ConsentGrantIn: {
             /**
@@ -5576,6 +5823,16 @@ export interface components {
             count: number;
             /** Status */
             status: string;
+        };
+        /** DemandOut */
+        DemandOut: {
+            /** Category Id */
+            category_id: string | null;
+            /** Category Name */
+            category_name: string | null;
+            model: components["schemas"]["ModelRefOut"];
+            /** Shops */
+            shops: number;
         };
         /** DeviceModelOut */
         DeviceModelOut: {
@@ -6043,6 +6300,55 @@ export interface components {
              * @enum {string}
              */
             severity: "watch" | "act";
+        };
+        /** FoundPartOut */
+        FoundPartOut: {
+            /** Brand */
+            brand: string | null;
+            /** Category Name */
+            category_name: string;
+            /** Currency */
+            currency: string;
+            /**
+             * Freshness
+             * @enum {string}
+             */
+            freshness: "fresh" | "ok" | "stale";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Last Confirmed At
+             * Format: date-time
+             */
+            last_confirmed_at: string;
+            /** Models */
+            models: components["schemas"]["ModelRefOut"][];
+            /**
+             * Part Grade
+             * @enum {string}
+             */
+            part_grade: "genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used";
+            /** Price */
+            price: number;
+            /** Reported */
+            reported: number;
+            /** Stock Qty */
+            stock_qty: number;
+            supplier: components["schemas"]["PartSupplierOut"];
+            /** Title */
+            title: string;
+            /** Warranty Days */
+            warranty_days: number;
+        };
+        /** FoundPartsPage */
+        FoundPartsPage: {
+            /** Items */
+            items: components["schemas"]["FoundPartOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
         };
         /** FromTemplateIn */
         FromTemplateIn: {
@@ -7156,6 +7462,16 @@ export interface components {
              */
             updated_at: string;
         };
+        /** ModelRefOut */
+        ModelRefOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+        };
         /** ModelSummaryOut */
         ModelSummaryOut: {
             /** Brand */
@@ -7421,6 +7737,108 @@ export interface components {
             /** Phone */
             phone: string;
         };
+        /** PartConfirmIn */
+        PartConfirmIn: {
+            /** Stock Qty */
+            stock_qty?: number | null;
+        };
+        /** PartImportIn */
+        PartImportIn: {
+            /** Rows */
+            rows: components["schemas"]["PartIn"][];
+        };
+        /** PartImportOut */
+        PartImportOut: {
+            /** Created */
+            created: number;
+            /** Updated */
+            updated: number;
+        };
+        /** PartIn */
+        PartIn: {
+            /** Brand */
+            brand?: string | null;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Model Ids */
+            model_ids?: string[];
+            /**
+             * Part Grade
+             * @enum {string}
+             */
+            part_grade: "genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used";
+            /** Price */
+            price: number;
+            /** Sku */
+            sku?: string | null;
+            /** Stock Qty */
+            stock_qty: number;
+            /** Title */
+            title: string;
+            /**
+             * Warranty Days
+             * @default 0
+             */
+            warranty_days: number;
+        };
+        /** PartOut */
+        PartOut: {
+            /** Brand */
+            brand: string | null;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Category Name */
+            category_name: string;
+            /** Currency */
+            currency: string;
+            /**
+             * Freshness
+             * @enum {string}
+             */
+            freshness: "fresh" | "ok" | "stale";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Last Confirmed At
+             * Format: date-time
+             */
+            last_confirmed_at: string;
+            /** Models */
+            models: components["schemas"]["ModelRefOut"][];
+            /**
+             * Part Grade
+             * @enum {string}
+             */
+            part_grade: "genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used";
+            /** Price */
+            price: number;
+            /** Reports */
+            reports: ("out_of_stock" | "wrong_price" | "wrong_model" | "no_answer")[];
+            /** Sku */
+            sku: string | null;
+            /** Stock Qty */
+            stock_qty: number;
+            /** Title */
+            title: string;
+            /** Warranty Days */
+            warranty_days: number;
+        };
+        /** PartPage */
+        PartPage: {
+            /** Items */
+            items: components["schemas"]["PartOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** PartQualityOut */
         PartQualityOut: {
             /**
@@ -7433,6 +7851,40 @@ export interface components {
              * @description 1 (used) to 6 (genuine); the lowest grade among the parts
              */
             rank: number;
+        };
+        /** PartReportIn */
+        PartReportIn: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "out_of_stock" | "wrong_price" | "wrong_model" | "no_answer";
+        };
+        /** PartSupplierOut */
+        PartSupplierOut: {
+            /** Area Name */
+            area_name: string | null;
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /** Contact Phone */
+            contact_phone: string | null;
+            /** Delivers */
+            delivers: boolean;
+            /** Delivery Note */
+            delivery_note: string;
+            /** Distance M */
+            distance_m: number | null;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Verification Tier */
+            verification_tier: string;
+            /** Whatsapp Phone */
+            whatsapp_phone: string | null;
         };
         /** PassportEventOut */
         PassportEventOut: {
@@ -9480,6 +9932,58 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** SupplierDecisionIn */
+        SupplierDecisionIn: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "approve" | "reject" | "suspend";
+            /** Reason */
+            reason?: ("incomplete" | "not_a_parts_seller" | "unreachable" | "policy" | "other") | null;
+        };
+        /** SupplierIn */
+        SupplierIn: {
+            /** About */
+            about: string;
+            /**
+             * Delivers
+             * @default false
+             */
+            delivers: boolean;
+            /**
+             * Delivery Note
+             * @default
+             */
+            delivery_note: string;
+        };
+        /** SupplierOut */
+        SupplierOut: {
+            /**
+             * About
+             * @default
+             */
+            about: string;
+            /** Applied At */
+            applied_at?: string | null;
+            /**
+             * Delivers
+             * @default false
+             */
+            delivers: boolean;
+            /**
+             * Delivery Note
+             * @default
+             */
+            delivery_note: string;
+            /** Reason */
+            reason?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "none" | "pending" | "approved" | "rejected" | "suspended";
+        };
         /** TeamEndorsementOut */
         TeamEndorsementOut: {
             /**
@@ -11453,6 +11957,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StatsOut"];
+                };
+            };
+        };
+    };
+    supplier_queue_v1_admin_suppliers_get: {
+        parameters: {
+            query?: {
+                status?: "pending" | "approved" | "rejected" | "suspended";
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminSupplierPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_supplier_v1_admin_suppliers__supplier_id__decision_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                supplier_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierDecisionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminSupplierOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -13994,6 +14566,364 @@ export interface operations {
             };
         };
     };
+    my_parts_v1_businesses__business_id__parts_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                stale?: boolean;
+                cursor?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_part_v1_businesses__business_id__parts_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PartIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    demand_v1_businesses__business_id__parts_demand_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemandOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_parts_v1_businesses__business_id__parts_search_get: {
+        parameters: {
+            query?: {
+                model_id?: string | null;
+                category_id?: string | null;
+                q?: string | null;
+                grade?: ("genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used")[] | null;
+                in_stock?: boolean;
+                sort?: "fresh" | "price";
+                cursor?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoundPartsPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    report_part_v1_businesses__business_id__parts_search__part_id__report_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                part_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PartReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_all_v1_businesses__business_id__parts_confirm_all_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConfirmedAllOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_parts_v1_businesses__business_id__parts_import_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PartImportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartImportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    replace_part_v1_businesses__business_id__parts__part_id__put: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                part_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PartIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    archive_part_v1_businesses__business_id__parts__part_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                part_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_part_v1_businesses__business_id__parts__part_id__confirm_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                part_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PartConfirmIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_quotes_v1_businesses__business_id__quotes_get: {
         parameters: {
             query?: {
@@ -14656,6 +15586,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HistoryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_supplier_v1_businesses__business_id__supplier_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupplierOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    apply_supplier_v1_businesses__business_id__supplier_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupplierOut"];
                 };
             };
             /** @description Validation Error */

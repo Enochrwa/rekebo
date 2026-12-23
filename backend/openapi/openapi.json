@@ -155,6 +155,130 @@
         "title": "AdminInvoiceOut",
         "type": "object"
       },
+      "AdminSupplierOut": {
+        "properties": {
+          "about": {
+            "default": "",
+            "title": "About",
+            "type": "string"
+          },
+          "applied_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied At"
+          },
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "business_name": {
+            "title": "Business Name",
+            "type": "string"
+          },
+          "contact_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Phone"
+          },
+          "delivers": {
+            "default": false,
+            "title": "Delivers",
+            "type": "boolean"
+          },
+          "delivery_note": {
+            "default": "",
+            "title": "Delivery Note",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "none",
+              "pending",
+              "approved",
+              "rejected",
+              "suspended"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "verification_tier": {
+            "title": "Verification Tier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "id",
+          "business_id",
+          "business_name",
+          "slug",
+          "verification_tier",
+          "contact_phone"
+        ],
+        "title": "AdminSupplierOut",
+        "type": "object"
+      },
+      "AdminSupplierPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AdminSupplierOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "AdminSupplierPage",
+        "type": "object"
+      },
       "AgentBusinessOut": {
         "properties": {
           "business_id": {
@@ -1794,6 +1918,19 @@
         "title": "ConfirmIn",
         "type": "object"
       },
+      "ConfirmedAllOut": {
+        "properties": {
+          "confirmed": {
+            "title": "Confirmed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "confirmed"
+        ],
+        "title": "ConfirmedAllOut",
+        "type": "object"
+      },
       "ConsentGrantIn": {
         "properties": {
           "granted": {
@@ -2837,6 +2974,48 @@
           "count"
         ],
         "title": "DeliveryStatOut",
+        "type": "object"
+      },
+      "DemandOut": {
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "category_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Name"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelRefOut"
+          },
+          "shops": {
+            "title": "Shops",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "model",
+          "category_id",
+          "category_name",
+          "shops"
+        ],
+        "title": "DemandOut",
         "type": "object"
       },
       "DeviceModelOut": {
@@ -4279,6 +4458,135 @@
           "severity"
         ],
         "title": "FindingOut",
+        "type": "object"
+      },
+      "FoundPartOut": {
+        "properties": {
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "fresh",
+              "ok",
+              "stale"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "last_confirmed_at": {
+            "format": "date-time",
+            "title": "Last Confirmed At",
+            "type": "string"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelRefOut"
+            },
+            "title": "Models",
+            "type": "array"
+          },
+          "part_grade": {
+            "enum": [
+              "genuine",
+              "oem",
+              "aftermarket_a",
+              "aftermarket_b",
+              "refurbished",
+              "used"
+            ],
+            "title": "Part Grade",
+            "type": "string"
+          },
+          "price": {
+            "title": "Price",
+            "type": "integer"
+          },
+          "reported": {
+            "title": "Reported",
+            "type": "integer"
+          },
+          "stock_qty": {
+            "title": "Stock Qty",
+            "type": "integer"
+          },
+          "supplier": {
+            "$ref": "#/components/schemas/PartSupplierOut"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "warranty_days": {
+            "title": "Warranty Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "category_name",
+          "title",
+          "brand",
+          "part_grade",
+          "price",
+          "currency",
+          "stock_qty",
+          "warranty_days",
+          "last_confirmed_at",
+          "freshness",
+          "models",
+          "reported",
+          "supplier"
+        ],
+        "title": "FoundPartOut",
+        "type": "object"
+      },
+      "FoundPartsPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FoundPartOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "FoundPartsPage",
         "type": "object"
       },
       "FromTemplateIn": {
@@ -7448,6 +7756,25 @@
         "title": "ModelProfileOut",
         "type": "object"
       },
+      "ModelRefOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "ModelRefOut",
+        "type": "object"
+      },
       "ModelSummaryOut": {
         "properties": {
           "brand": {
@@ -8056,6 +8383,301 @@
         "title": "OtpVerifyIn",
         "type": "object"
       },
+      "PartConfirmIn": {
+        "properties": {
+          "stock_qty": {
+            "anyOf": [
+              {
+                "maximum": 100000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock Qty"
+          }
+        },
+        "title": "PartConfirmIn",
+        "type": "object"
+      },
+      "PartImportIn": {
+        "properties": {
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/PartIn"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "title": "PartImportIn",
+        "type": "object"
+      },
+      "PartImportOut": {
+        "properties": {
+          "created": {
+            "title": "Created",
+            "type": "integer"
+          },
+          "updated": {
+            "title": "Updated",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "created",
+          "updated"
+        ],
+        "title": "PartImportOut",
+        "type": "object"
+      },
+      "PartIn": {
+        "properties": {
+          "brand": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "model_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Model Ids",
+            "type": "array"
+          },
+          "part_grade": {
+            "enum": [
+              "genuine",
+              "oem",
+              "aftermarket_a",
+              "aftermarket_b",
+              "refurbished",
+              "used"
+            ],
+            "title": "Part Grade",
+            "type": "string"
+          },
+          "price": {
+            "maximum": 10000000.0,
+            "minimum": 1.0,
+            "title": "Price",
+            "type": "integer"
+          },
+          "sku": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku"
+          },
+          "stock_qty": {
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Stock Qty",
+            "type": "integer"
+          },
+          "title": {
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Title",
+            "type": "string"
+          },
+          "warranty_days": {
+            "default": 0,
+            "maximum": 730.0,
+            "minimum": 0.0,
+            "title": "Warranty Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category_id",
+          "title",
+          "part_grade",
+          "price",
+          "stock_qty"
+        ],
+        "title": "PartIn",
+        "type": "object"
+      },
+      "PartOut": {
+        "properties": {
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "fresh",
+              "ok",
+              "stale"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "last_confirmed_at": {
+            "format": "date-time",
+            "title": "Last Confirmed At",
+            "type": "string"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelRefOut"
+            },
+            "title": "Models",
+            "type": "array"
+          },
+          "part_grade": {
+            "enum": [
+              "genuine",
+              "oem",
+              "aftermarket_a",
+              "aftermarket_b",
+              "refurbished",
+              "used"
+            ],
+            "title": "Part Grade",
+            "type": "string"
+          },
+          "price": {
+            "title": "Price",
+            "type": "integer"
+          },
+          "reports": {
+            "items": {
+              "enum": [
+                "out_of_stock",
+                "wrong_price",
+                "wrong_model",
+                "no_answer"
+              ],
+              "type": "string"
+            },
+            "title": "Reports",
+            "type": "array"
+          },
+          "sku": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku"
+          },
+          "stock_qty": {
+            "title": "Stock Qty",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "warranty_days": {
+            "title": "Warranty Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "category_id",
+          "category_name",
+          "title",
+          "brand",
+          "sku",
+          "part_grade",
+          "price",
+          "currency",
+          "stock_qty",
+          "warranty_days",
+          "last_confirmed_at",
+          "freshness",
+          "models",
+          "reports"
+        ],
+        "title": "PartOut",
+        "type": "object"
+      },
+      "PartPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PartOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "PartPage",
+        "type": "object"
+      },
       "PartQualityOut": {
         "properties": {
           "grade": {
@@ -8081,6 +8703,112 @@
           "rank"
         ],
         "title": "PartQualityOut",
+        "type": "object"
+      },
+      "PartReportIn": {
+        "properties": {
+          "reason": {
+            "enum": [
+              "out_of_stock",
+              "wrong_price",
+              "wrong_model",
+              "no_answer"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "PartReportIn",
+        "type": "object"
+      },
+      "PartSupplierOut": {
+        "properties": {
+          "area_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Name"
+          },
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "contact_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Phone"
+          },
+          "delivers": {
+            "title": "Delivers",
+            "type": "boolean"
+          },
+          "delivery_note": {
+            "title": "Delivery Note",
+            "type": "string"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "verification_tier": {
+            "title": "Verification Tier",
+            "type": "string"
+          },
+          "whatsapp_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whatsapp Phone"
+          }
+        },
+        "required": [
+          "business_id",
+          "slug",
+          "name",
+          "verification_tier",
+          "area_name",
+          "contact_phone",
+          "whatsapp_phone",
+          "delivers",
+          "delivery_note",
+          "distance_m"
+        ],
+        "title": "PartSupplierOut",
         "type": "object"
       },
       "PassportEventOut": {
@@ -13823,6 +14551,126 @@
         "title": "SuggestionOut",
         "type": "object"
       },
+      "SupplierDecisionIn": {
+        "properties": {
+          "action": {
+            "enum": [
+              "approve",
+              "reject",
+              "suspend"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "incomplete",
+                  "not_a_parts_seller",
+                  "unreachable",
+                  "policy",
+                  "other"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "SupplierDecisionIn",
+        "type": "object"
+      },
+      "SupplierIn": {
+        "properties": {
+          "about": {
+            "maxLength": 300,
+            "minLength": 10,
+            "title": "About",
+            "type": "string"
+          },
+          "delivers": {
+            "default": false,
+            "title": "Delivers",
+            "type": "boolean"
+          },
+          "delivery_note": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Delivery Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "about"
+        ],
+        "title": "SupplierIn",
+        "type": "object"
+      },
+      "SupplierOut": {
+        "properties": {
+          "about": {
+            "default": "",
+            "title": "About",
+            "type": "string"
+          },
+          "applied_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied At"
+          },
+          "delivers": {
+            "default": false,
+            "title": "Delivers",
+            "type": "boolean"
+          },
+          "delivery_note": {
+            "default": "",
+            "title": "Delivery Note",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "status": {
+            "enum": [
+              "none",
+              "pending",
+              "approved",
+              "rejected",
+              "suspended"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "SupplierOut",
+        "type": "object"
+      },
       "TeamEndorsementOut": {
         "properties": {
           "created_at": {
@@ -17711,6 +18559,136 @@
         "summary": "Headline numbers for the admin home",
         "tags": [
           "admin"
+        ]
+      }
+    },
+    "/v1/admin/suppliers": {
+      "get": {
+        "operationId": "supplier_queue_v1_admin_suppliers_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "default": "pending",
+              "enum": [
+                "pending",
+                "approved",
+                "rejected",
+                "suspended"
+              ],
+              "title": "Status",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSupplierPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Supplier Queue",
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/v1/admin/suppliers/{supplier_id}/decision": {
+      "post": {
+        "operationId": "decide_supplier_v1_admin_suppliers__supplier_id__decision_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "supplier_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Supplier Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplierDecisionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSupplierOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Decide Supplier",
+        "tags": [
+          "parts"
         ]
       }
     },
@@ -22165,6 +23143,781 @@
         ]
       }
     },
+    "/v1/businesses/{business_id}/parts": {
+      "get": {
+        "operationId": "my_parts_v1_businesses__business_id__parts_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 60,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "stale",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Stale",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Parts",
+        "tags": [
+          "parts"
+        ]
+      },
+      "post": {
+        "operationId": "add_part_v1_businesses__business_id__parts_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Part",
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/parts-demand": {
+      "get": {
+        "operationId": "demand_v1_businesses__business_id__parts_demand_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DemandOut"
+                  },
+                  "title": "Response Demand V1 Businesses  Business Id  Parts Demand Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Parts other shops searched for in the last 30 days and did not find",
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/parts-search": {
+      "get": {
+        "operationId": "search_parts_v1_businesses__business_id__parts_search_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "model_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Model Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 60,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "grade",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "enum": [
+                      "genuine",
+                      "oem",
+                      "aftermarket_a",
+                      "aftermarket_b",
+                      "refurbished",
+                      "used"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Grade"
+            }
+          },
+          {
+            "in": "query",
+            "name": "in_stock",
+            "required": false,
+            "schema": {
+              "default": true,
+              "title": "In Stock",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "fresh",
+              "enum": [
+                "fresh",
+                "price"
+              ],
+              "title": "Sort",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FoundPartsPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Find a part by device model and name across approved suppliers",
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/parts-search/{part_id}/report": {
+      "post": {
+        "operationId": "report_part_v1_businesses__business_id__parts_search__part_id__report_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "part_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Part Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartReportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Tell a supplier their listing is wrong",
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/parts/confirm-all": {
+      "post": {
+        "operationId": "confirm_all_v1_businesses__business_id__parts_confirm_all_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfirmedAllOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Confirm All",
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/parts/import": {
+      "post": {
+        "operationId": "import_parts_v1_businesses__business_id__parts_import_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartImportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartImportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add or update a whole price list at once (matched by SKU)",
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/parts/{part_id}": {
+      "delete": {
+        "operationId": "archive_part_v1_businesses__business_id__parts__part_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "part_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Part Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Archive Part",
+        "tags": [
+          "parts"
+        ]
+      },
+      "put": {
+        "operationId": "replace_part_v1_businesses__business_id__parts__part_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "part_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Part Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Replace Part",
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/parts/{part_id}/confirm": {
+      "post": {
+        "operationId": "confirm_part_v1_businesses__business_id__parts__part_id__confirm_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "part_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Part Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartConfirmIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Still true: refresh the last-confirmed time (optionally with a new stock count)",
+        "tags": [
+          "parts"
+        ]
+      }
+    },
     "/v1/businesses/{business_id}/quotes": {
       "get": {
         "operationId": "list_quotes_v1_businesses__business_id__quotes_get",
@@ -23509,6 +25262,100 @@
         "summary": "Summaries",
         "tags": [
           "summaries"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/supplier": {
+      "get": {
+        "operationId": "my_supplier_v1_businesses__business_id__supplier_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplierOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Supplier",
+        "tags": [
+          "parts"
+        ]
+      },
+      "put": {
+        "operationId": "apply_supplier_v1_businesses__business_id__supplier_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplierIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplierOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Apply to supply parts, or edit the supplier details",
+        "tags": [
+          "parts"
         ]
       }
     },

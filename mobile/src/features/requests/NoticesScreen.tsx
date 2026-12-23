@@ -13,6 +13,10 @@ import { noticePath } from './model';
 type Prefs = components['schemas']['PreferencesOut'];
 type Channel = 'whatsapp' | 'sms';
 
+/** Notices carry ISO dates; show them the way the reader writes dates. */
+const noticeDate = (value: unknown): string =>
+  typeof value === 'string' && value ? new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(value)) : '';
+
 export function NoticesScreen() {
   const { t } = useI18n();
   const th = useTheme();
@@ -45,6 +49,7 @@ export function NoticesScreen() {
         const text = t(`notices.kinds.${n.kind.replace('.', '_')}${n.kind === 'message.new' ? (n.params['business_id'] ? '_shop' : '_customer') : ''}`, {
           code: String(n.params['code'] ?? ''), customers: String(n.params['customers'] ?? ''), item: String(n.params['item'] ?? ''), district: String(n.params['district'] ?? ''),
           count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''), amount: String(n.params['amount'] ?? ''),
+          date: noticeDate(n.params['date']), target: Number(n.params['target'] ?? 0),
         });
         return (
           <Card key={n.id} label={text} onPress={() => void open(n.id, n.kind, n.params, n.read)} testID={`notice-${n.id}`}>

@@ -89,7 +89,7 @@ containers = [
   "app.modules.media", "app.modules.audit", "app.modules.search", "app.modules.admin",
   "app.modules.conversations", "app.modules.technicians", "app.modules.disputes",
   "app.modules.summaries", "app.modules.privacy", "app.modules.intelligence",
-  "app.modules.impact",
+  "app.modules.impact", "app.modules.parts",
 ]
 
 [[tool.importlinter.contracts]]
@@ -190,6 +190,18 @@ source_modules = [
   "app.modules.geo",
 ]
 forbidden_modules = ["app.modules.media.repo", "app.modules.media.models", "app.modules.media.api"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Other modules reach parts only through its service facade"
+type = "forbidden"
+source_modules = [
+  "app.modules.audit", "app.modules.notifications", "app.modules.businesses",
+  "app.modules.catalog", "app.modules.devices", "app.modules.quotes", "app.modules.tickets",
+  "app.modules.requests", "app.modules.billing", "app.modules.admin", "app.modules.search",
+  "app.api", "app.workers",
+]
+forbidden_modules = ["app.modules.parts.repo", "app.modules.parts.models"]
 allow_indirect_imports = true
 
 [[tool.importlinter.contracts]]

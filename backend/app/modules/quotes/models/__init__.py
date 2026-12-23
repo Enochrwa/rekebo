@@ -29,6 +29,7 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
+from app.core.part_grades import PART_GRADES
 from app.db.base import Base, IdMixin, TimestampMixin
 
 QUOTE_STATUSES = (
@@ -43,7 +44,6 @@ QUOTE_STATUSES = (
 )
 LINE_KINDS = ("labour", "part", "other")
 # Ordered best to worst. The shop *declares* the grade; Truth Labels (S12) will say who vouched.
-PART_GRADES = ("genuine", "oem", "aftermarket_a", "aftermarket_b", "refurbished", "used")
 ATTRIBUTIONS = ("platform", "shop_owned")
 
 

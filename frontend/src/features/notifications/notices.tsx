@@ -26,6 +26,7 @@ const sprint8Href = (kind: string, p: Notice['params']): string | null => {
   if (kind === 'dispute.opened_for_customer' || kind === 'dispute.update_for_customer') return `/me/disputes/${String(p['dispute_id'])}`;
   if (kind === 'shop.weekly_summary') return `/shop/${String(p['business_id'])}/summary`;
   if (kind === 'privacy.export_ready') return '/account/privacy';
+  if (kind.startsWith('supplier.') || kind.startsWith('parts.')) return `/shop/${String(p['business_id'])}/supplier`;
   if (kind.startsWith('billing.')) return `/shop/${String(p['business_id'])}/billing`;
   if (kind.startsWith('reminder.')) return `/me/devices/${String(p['device_id'])}`;
   return null;
@@ -43,6 +44,10 @@ export const noticeHref = (n: Pick<Notice, 'kind' | 'params'>): string =>
   (n.kind === 'request.new'
     ? `/shop/${String(n.params['business_id'])}/requests/${String(n.params['request_id'])}`
     : `/me/requests/${String(n.params['request_id'])}`);
+
+/** Notices carry ISO dates; show them the way the reader writes dates. */
+const noticeDate = (value: unknown): string =>
+  typeof value === 'string' && value ? new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(value)) : '';
 
 export const toTime = (minutes: number): string =>
   `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
@@ -98,6 +103,7 @@ export function NoticeList() {
               {t(`notices.kinds.${n.kind.replace('.', '_')}${n.kind === 'message.new' ? (n.params['business_id'] ? '_shop' : '_customer') : ''}`, {
                 code: String(n.params['code'] ?? ''), customers: String(n.params['customers'] ?? ''), item: String(n.params['item'] ?? ''), district: String(n.params['district'] ?? ''),
                 count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''), amount: String(n.params['amount'] ?? ''),
+                date: noticeDate(n.params['date']), target: Number(n.params['target'] ?? 0),
               })}
             </Link>
           </li>

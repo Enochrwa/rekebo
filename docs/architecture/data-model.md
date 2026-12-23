@@ -112,3 +112,5 @@ Tables added by migration `20261217_0010`: `device_models`, `devices`, `device_o
 
 ## Sprint 13 (migration 0015)
 `billing_settings`, `billing_accounts`, `subscriptions`, `invoices`, `proof_windows`, `ledger_accounts`, `ledger_entries`. Shops read their own billing rows; only the system role writes. See [ADR-0032](../adr/0032-billing-manual-mobile-money.md).
+
+**Parts Radar (S14)** — `supplier_profiles(business_id, status[pending|approved|rejected|suspended], about, delivers, delivery_note)`, `supplier_parts(business_id, category_id, title, brand, sku, part_grade, price, currency, stock_qty, warranty_days, status, last_confirmed_at)`, `supplier_part_models(part_id, device_model_id)`, `part_reports(part_id, reporter_business_id, reason, resolved_at)`, `part_searches(business_id, device_model_id, category_id, day, unmet)`, `part_search_usage`. All carry `business_id` with forced RLS; only the system role writes. See [ADR-0033](../adr/0033-parts-radar.md).

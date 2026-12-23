@@ -92,3 +92,6 @@ New, additive: `GET /device-models`; `/me/devices` (register, list, get, patch, 
 
 ## Sprint 13 endpoints (billing)
 Public `GET /v1/plans`. Shop (`/v1/businesses/{id}`): `GET /subscription`, `POST /invoices`, `POST /invoices/{iid}/payment|cancel`, `PUT /subscription/cancellation` (owner writes; both POSTs that create state need `Idempotency-Key`). Staff (`/v1/admin/billing`, `billing.manage`): invoices queue, `confirm`, `reject`, `settings`, `plans/{code}`, `shops/{id}/end-pilot`, `ledger`.
+
+## Sprint 14 endpoints (Parts Radar)
+Nothing is public. Shop (`/v1/businesses/{id}`): `GET|PUT /supplier` (owner writes); `GET /parts`, `POST /parts` (`Idempotency-Key`), `PUT|DELETE /parts/{pid}`, `POST /parts/{pid}/confirm`, `POST /parts/confirm-all`, `POST /parts/import` (up to 100 rows, `Idempotency-Key`), `GET /parts-demand` (approved suppliers); `GET /parts-search`, `POST /parts-search/{pid}/report` (owner, manager, technician). Staff (`suppliers.manage`): `GET /v1/admin/suppliers`, `POST /v1/admin/suppliers/{sid}/decision`.

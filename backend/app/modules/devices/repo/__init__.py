@@ -31,6 +31,11 @@ async def models(
     return list((await session.execute(stmt)).scalars())
 
 
+async def models_by_ids(session: AsyncSession, ids: list[UUID]) -> list[DeviceModel]:
+    stmt = select(DeviceModel).where(DeviceModel.active, DeviceModel.id.in_(ids))
+    return list((await session.execute(stmt)).scalars())
+
+
 async def model(session: AsyncSession, model_id: UUID) -> DeviceModel | None:
     return await session.get(DeviceModel, model_id)
 
