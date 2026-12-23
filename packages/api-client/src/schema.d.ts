@@ -852,6 +852,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/advisor/repair-or-replace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Is this repair worth it? Figures you give, plus what Rekebo knows about your device */
+        post: operations["repair_or_replace_v1_advisor_repair_or_replace_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/agent/businesses/{business_id}": {
         parameters: {
             query?: never;
@@ -1817,6 +1834,160 @@ export interface paths {
         head?: never;
         /** Change a role (owner) */
         patch: operations["patch_member_v1_businesses__business_id__members__user_id__patch"];
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/part-asks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Asks */
+        get: operations["my_asks_v1_businesses__business_id__part_asks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/part-asks/{line_id}/collected": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask Collected */
+        post: operations["ask_collected_v1_businesses__business_id__part_asks__line_id__collected_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/part-asks/{line_id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decline Ask */
+        post: operations["decline_ask_v1_businesses__business_id__part_asks__line_id__decline_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/part-asks/{line_id}/hold": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hold Part */
+        post: operations["hold_part_v1_businesses__business_id__part_asks__line_id__hold_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/part-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Orders */
+        get: operations["my_orders_v1_businesses__business_id__part_orders_get"];
+        put?: never;
+        /** Ask up to five suppliers for a part */
+        post: operations["create_order_v1_businesses__business_id__part_orders_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/part-orders/{order_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Order */
+        get: operations["get_order_v1_businesses__business_id__part_orders__order_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/part-orders/{order_id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Choose one offer; the other suppliers get their stock back */
+        post: operations["accept_offer_v1_businesses__business_id__part_orders__order_id__accept_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/part-orders/{order_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Order */
+        post: operations["cancel_order_v1_businesses__business_id__part_orders__order_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/part-orders/{order_id}/collected": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Order Collected */
+        post: operations["order_collected_v1_businesses__business_id__part_orders__order_id__collected_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/v1/businesses/{business_id}/parts": {
@@ -3891,6 +4062,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/requests/{request_id}/recommendation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Which of your quotes suits what matters to you (signed in or guest) */
+        get: operations["my_recommendation_v1_me_requests__request_id__recommendation_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/requests/{request_id}/ticket": {
         parameters: {
             query?: never;
@@ -4506,6 +4694,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/requests/track/{token}/recommendation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Track Recommendation */
+        get: operations["track_recommendation_v1_public_requests_track__token__recommendation_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/requests/track/{token}/ticket": {
         parameters: {
             query?: never;
@@ -4761,6 +4966,14 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AcceptIn */
+        AcceptIn: {
+            /**
+             * Line Id
+             * Format: uuid
+             */
+            line_id: string;
+        };
         /** AcceptTransferIn */
         AcceptTransferIn: {
             /** Code */
@@ -4878,6 +5091,67 @@ export interface components {
             /** Next Cursor */
             next_cursor?: string | null;
         };
+        /** AdviceIn */
+        AdviceIn: {
+            /** Age Months */
+            age_months?: number | null;
+            /** Condition */
+            condition?: ("works_well" | "some_faults" | "many_faults") | null;
+            /**
+             * Device Id
+             * @description One of your registered devices.
+             */
+            device_id?: string | null;
+            /** Repair Cost */
+            repair_cost: number;
+            /**
+             * Replacement Cost
+             * @description What a comparable device would cost you today.
+             */
+            replacement_cost: number;
+        };
+        /** AdviceOut */
+        AdviceOut: {
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "low" | "medium";
+            /** Cost Percent */
+            cost_percent: number;
+            /**
+             * Method
+             * @default repair-replace-v1
+             */
+            method: string;
+            /** Reasons */
+            reasons: components["schemas"]["AdviceReasonOut"][];
+            /** Safety */
+            safety: string[];
+            /** Saving */
+            saving: number;
+            /**
+             * Truth Label
+             * @default estimated
+             * @constant
+             */
+            truth_label: "estimated";
+            /**
+             * Verdict
+             * @enum {string}
+             */
+            verdict: "repair" | "consider" | "replace";
+        };
+        /** AdviceReasonOut */
+        AdviceReasonOut: {
+            /** Code */
+            code: string;
+            /**
+             * Favours
+             * @enum {string}
+             */
+            favours: "repair" | "replace";
+        };
         /** AgentBusinessOut */
         AgentBusinessOut: {
             /**
@@ -4919,6 +5193,13 @@ export interface components {
             /** Accept */
             accept: boolean;
         };
+        /** AnswerRateOut */
+        AnswerRateOut: {
+            /** Answered */
+            answered: number;
+            /** Asked */
+            asked: number;
+        };
         /** AreaRef */
         AreaRef: {
             /**
@@ -4932,6 +5213,23 @@ export interface components {
             name: string;
             /** Parent Name */
             parent_name?: string | null;
+        };
+        /** AskingShopOut */
+        AskingShopOut: {
+            /** Area Name */
+            area_name: string | null;
+            /** Contact Phone */
+            contact_phone: string | null;
+            /** Distance M */
+            distance_m: number | null;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Verification Tier */
+            verification_tier: string;
+            /** Whatsapp Phone */
+            whatsapp_phone: string | null;
         };
         /** AssignIn */
         AssignIn: {
@@ -5795,6 +6093,14 @@ export interface components {
             /** Reason */
             reason?: ("id_unreadable" | "id_mismatch" | "premises_not_shown" | "duplicate" | "incomplete" | "other") | null;
         };
+        /** DeclineIn */
+        DeclineIn: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "out_of_stock" | "wrong_model" | "cannot_supply" | "other";
+        };
         /** DeleteIn */
         DeleteIn: {
             /**
@@ -6512,6 +6818,31 @@ export interface components {
             current: components["schemas"]["WeekOut"];
             /** Weeks */
             weeks: components["schemas"]["WeekOut"][];
+        };
+        /** HoldIn */
+        HoldIn: {
+            /**
+             * Hold Hours
+             * @default 24
+             */
+            hold_hours: number;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Part Grade
+             * @enum {string}
+             */
+            part_grade: "genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used";
+            /** Price */
+            price: number;
+            /**
+             * Warranty Days
+             * @default 0
+             */
+            warranty_days: number;
         };
         /** HourIn */
         HourIn: {
@@ -7676,6 +8007,39 @@ export interface components {
              */
             wanted: "redo" | "refund" | "partial_refund" | "apology" | "collect" | "other";
         };
+        /** OrderLineOut */
+        OrderLineOut: {
+            answer_rate: components["schemas"]["AnswerRateOut"] | null;
+            /** Decline Reason */
+            decline_reason: ("out_of_stock" | "wrong_model" | "cannot_supply" | "other") | null;
+            /** Held Qty */
+            held_qty: number;
+            /** Hold Until */
+            hold_until: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Listing Price */
+            listing_price: number | null;
+            /** Listing Title */
+            listing_title: string | null;
+            /** Note */
+            note: string;
+            /** Part Grade */
+            part_grade: ("genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used") | null;
+            /** Price */
+            price: number | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "asked" | "held" | "chosen" | "collected" | "declined" | "released";
+            supplier: components["schemas"]["PartSupplierOut"] | null;
+            /** Warranty Days */
+            warranty_days: number;
+        };
         /** OtpRequestIn */
         OtpRequestIn: {
             /**
@@ -7737,6 +8101,68 @@ export interface components {
             /** Phone */
             phone: string;
         };
+        /** PartAskOut */
+        PartAskOut: {
+            /** Category Name */
+            category_name: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Hold Until */
+            hold_until: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Listing Grade */
+            listing_grade: ("genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used") | null;
+            /** Listing Price */
+            listing_price: number | null;
+            /** Listing Stock */
+            listing_stock: number | null;
+            /** Listing Title */
+            listing_title: string | null;
+            /** Listing Warranty Days */
+            listing_warranty_days: number | null;
+            /** Max Price */
+            max_price: number | null;
+            /** Model Name */
+            model_name: string | null;
+            /** Note */
+            note: string;
+            /**
+             * Order Status
+             * @enum {string}
+             */
+            order_status: "open" | "reserved" | "collected" | "cancelled" | "expired";
+            /** Price */
+            price: number | null;
+            /** Quantity */
+            quantity: number;
+            shop: components["schemas"]["AskingShopOut"] | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "asked" | "held" | "chosen" | "collected" | "declined" | "released";
+            /** Title */
+            title: string;
+        };
+        /** PartAskPage */
+        PartAskPage: {
+            /** Items */
+            items: components["schemas"]["PartAskOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** PartConfirmIn */
         PartConfirmIn: {
             /** Stock Qty */
@@ -7783,6 +8209,84 @@ export interface components {
              * @default 0
              */
             warranty_days: number;
+        };
+        /** PartOrderIn */
+        PartOrderIn: {
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Max Price */
+            max_price?: number | null;
+            /** Model Id */
+            model_id?: string | null;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Part Ids
+             * @description Listings to ask about. Empty: Rekebo picks up to five suppliers.
+             */
+            part_ids?: string[];
+            /**
+             * Quantity
+             * @default 1
+             */
+            quantity: number;
+            /** Title */
+            title: string;
+        };
+        /** PartOrderOut */
+        PartOrderOut: {
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Category Name */
+            category_name: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lines */
+            lines: components["schemas"]["OrderLineOut"][];
+            /** Max Price */
+            max_price: number | null;
+            /** Model Name */
+            model_name: string | null;
+            /** Note */
+            note: string;
+            /** Quantity */
+            quantity: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "reserved" | "collected" | "cancelled" | "expired";
+            /** Title */
+            title: string;
+        };
+        /** PartOrderPage */
+        PartOrderPage: {
+            /** Items */
+            items: components["schemas"]["PartOrderOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
         };
         /** PartOut */
         PartOut: {
@@ -7984,6 +8488,18 @@ export interface components {
         PhotosIn: {
             /** Media Ids */
             media_ids: string[];
+        };
+        /** PickOut */
+        PickOut: {
+            /**
+             * Quote Id
+             * Format: uuid
+             */
+            quote_id: string;
+            /** Strengths */
+            strengths: ("price" | "parts" | "time" | "warranty" | "distance" | "trust")[];
+            /** Tradeoffs */
+            tradeoffs: ("price" | "parts" | "time" | "warranty" | "distance" | "trust")[];
         };
         /** PlanOut */
         PlanOut: {
@@ -8695,6 +9211,44 @@ export interface components {
              */
             id: string;
             upload: components["schemas"]["ReceiptTarget"];
+        };
+        /** RecommendationOut */
+        RecommendationOut: {
+            /** Available */
+            available: boolean;
+            /**
+             * Close Call
+             * @default false
+             */
+            close_call: boolean;
+            /**
+             * Method
+             * @default six-factor-v1
+             */
+            method: string;
+            /**
+             * Picks
+             * @default []
+             */
+            picks: components["schemas"]["PickOut"][];
+            /**
+             * Priority
+             * @enum {string}
+             */
+            priority: "balanced" | "price" | "quality" | "speed" | "nearby";
+            /**
+             * Truth Label
+             * @default estimated
+             * @constant
+             */
+            truth_label: "estimated";
+            /**
+             * Weights
+             * @default {}
+             */
+            weights: {
+                [key: string]: number;
+            };
         };
         /**
          * RefreshIn
@@ -12360,6 +12914,39 @@ export interface operations {
             };
         };
     };
+    repair_or_replace_v1_advisor_repair_or_replace_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdviceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     agent_get_business_v1_agent_businesses__business_id__get: {
         parameters: {
             query?: {
@@ -14554,6 +15141,355 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_asks_v1_businesses__business_id__part_asks_get: {
+        parameters: {
+            query?: {
+                state?: "active" | "closed";
+                cursor?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartAskPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ask_collected_v1_businesses__business_id__part_asks__line_id__collected_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                line_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decline_ask_v1_businesses__business_id__part_asks__line_id__decline_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                line_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeclineIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    hold_part_v1_businesses__business_id__part_asks__line_id__hold_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                line_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HoldIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_orders_v1_businesses__business_id__part_orders_get: {
+        parameters: {
+            query?: {
+                state?: "active" | "closed";
+                cursor?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartOrderPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_order_v1_businesses__business_id__part_orders_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PartOrderIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartOrderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_order_v1_businesses__business_id__part_orders__order_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                order_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartOrderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_offer_v1_businesses__business_id__part_orders__order_id__accept_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                order_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartOrderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_order_v1_businesses__business_id__part_orders__order_id__cancel_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                order_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartOrderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    order_collected_v1_businesses__business_id__part_orders__order_id__collected_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                order_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartOrderOut"];
+                };
             };
             /** @description Validation Error */
             422: {
@@ -19115,6 +20051,42 @@ export interface operations {
             };
         };
     };
+    my_recommendation_v1_me_requests__request_id__recommendation_get: {
+        parameters: {
+            query?: {
+                priority?: "balanced" | "price" | "quality" | "speed" | "nearby";
+                lang?: string;
+            };
+            header?: {
+                "X-Guest-Token"?: string | null;
+            };
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecommendationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     my_request_ticket_v1_me_requests__request_id__ticket_get: {
         parameters: {
             query?: {
@@ -20209,6 +21181,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CompareOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    track_recommendation_v1_public_requests_track__token__recommendation_get: {
+        parameters: {
+            query?: {
+                priority?: "balanced" | "price" | "quality" | "speed" | "nearby";
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecommendationOut"];
                 };
             };
             /** @description Validation Error */

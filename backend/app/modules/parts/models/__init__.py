@@ -168,3 +168,71 @@ class PartSearchUsage(IdMixin, TimestampMixin, Base):
     business_id: Mapped[UUID] = mapped_column(UUIDType, _fk("businesses"), nullable=False)
     window_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     searches: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+# --- reservations and requests to several suppliers (Sprint 15) -------------------------------
+
+REQUEST_STATUSES = ("open", "reserved", "collected", "cancelled", "expired")
+LINE_STATUSES = ("asked", "held", "chosen", "collected", "declined", "released")
+DECLINE_REASONS = ("out_of_stock", "wrong_model", "cannot_supply", "other")
+
+
+class PartRequest(IdMixin, TimestampMixin, Base):
+    """One part a shop needs, asked of up to five suppliers. Owned by the shop that asks."""
+
+    __tablename__ = "part_requests"
+    __table_args__ = (
+        CheckConstraint(_in("status", REQUEST_STATUSES), name="status"),
+        CheckConstraint("quantity BETWEEN 1 AND 20", name="quantity"),
+        CheckConstraint("max_price IS NULL OR max_price > 0", name="max_price"),
+        Index("ix_part_requests_business", "business_id", "status", "created_at"),
+        Index("ix_part_requests_open", "status", "expires_at"),
+    )
+
+    business_id: Mapped[UUID] = mapped_column(UUIDType, _fk("businesses"), nullable=False)
+    created_by_user_id: Mapped[UUID | None] = mapped_column(
+        UUIDType, _fk("users", ondelete="SET NULL")
+    )
+    category_id: Mapped[UUID] = mapped_column(UUIDType, _fk("categories"), nullable=False)
+    device_model_id: Mapped[UUID | None] = mapped_column(UUIDType, _fk("device_models"))
+    title: Mapped[str] = mapped_column(String(120), nullable=False)
+    quantity: Mapped[int] = mapped_column(Integer, nullable=False)
+    max_price: Mapped[int | None] = mapped_column(BigInteger)
+    note: Mapped[str] = mapped_column(String(200), nullable=False, server_default="")
+    status: Mapped[str] = mapped_column(String(10), nullable=False, server_default="open")
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PartRequestLine(IdMixin, TimestampMixin, Base):
+    """What one supplier was asked and what they answered. Owned by the supplier.
+
+    `held_qty` is stock taken off the listing for this shop: it goes back when the line is
+    released or declined, and stays off once collected."""
+
+    __tablename__ = "part_request_lines"
+    __table_args__ = (
+        CheckConstraint(_in("status", LINE_STATUSES), name="status"),
+        CheckConstraint("held_qty >= 0", name="held_qty"),
+        CheckConstraint("price IS NULL OR price > 0", name="price"),
+        UniqueConstraint("request_id", "business_id", name="uq_part_request_lines_request"),
+        Index("ix_part_request_lines_supplier", "business_id", "status", "created_at"),
+    )
+
+    business_id: Mapped[UUID] = mapped_column(UUIDType, _fk("businesses"), nullable=False)
+    requester_business_id: Mapped[UUID] = mapped_column(UUIDType, _fk("businesses"), nullable=False)
+    request_id: Mapped[UUID] = mapped_column(
+        UUIDType, _fk("part_requests", ondelete="CASCADE"), nullable=False
+    )
+    part_id: Mapped[UUID | None] = mapped_column(
+        UUIDType, _fk("supplier_parts", ondelete="SET NULL")
+    )
+    status: Mapped[str] = mapped_column(String(10), nullable=False, server_default="asked")
+    price: Mapped[int | None] = mapped_column(BigInteger)
+    part_grade: Mapped[str | None] = mapped_column(String(16))
+    warranty_days: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    held_qty: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    hold_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    decline_reason: Mapped[str | None] = mapped_column(String(16))
+    note: Mapped[str] = mapped_column(String(160), nullable=False, server_default="")
+    answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

@@ -229,3 +229,9 @@ async def test_client_config_advertises_push(make_env, monkeypatch) -> None:  # 
 
 async def test_client_config_cache_reset() -> None:
     get_settings.cache_clear()
+
+
+def test_part_request_alerts_open_the_right_side() -> None:
+    bid = "0190a0a0-0000-7000-8000-000000000001"
+    assert path_for("partreq.new", {"business_id": bid}) == f"/biz/{bid}/part-asks"
+    assert path_for("partorder.held", {"business_id": bid}) == f"/biz/{bid}/part-orders"
