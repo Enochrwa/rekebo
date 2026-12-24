@@ -1476,6 +1476,16 @@
       "not_enough_stock": "[rw-todo] Your listing does not have that many. Update the stock first.",
       "offer_invalid": "[rw-todo] Check the price, quality and time.",
       "reason_invalid": "[rw-todo] Choose a reason."
+    },
+    "payment": {
+      "unavailable": "[rw-todo] Online payment is not available. Pay by hand instead.",
+      "phone_invalid": "[rw-todo] Enter a Rwandan mobile number.",
+      "in_progress": "[rw-todo] A payment is still being confirmed. Wait a moment.",
+      "limit_reached": "[rw-todo] Too many payment prompts this hour. Try later or pay by hand.",
+      "not_found": "[rw-todo] We could not find that payment.",
+      "not_in_review": "[rw-todo] This payment has already been dealt with.",
+      "cannot_apply": "[rw-todo] This money does not fit the invoice. Refund it instead.",
+      "refund_ref_required": "[rw-todo] Enter the refund transaction ID."
     }
   },
   "requests": {
@@ -1648,7 +1658,9 @@
       "partorder_declined": "[rw-todo] A supplier cannot supply your part",
       "partorder_withdrawn": "[rw-todo] A supplier withdrew an offer",
       "partorder_expired": "[rw-todo] Your part request closed without a part",
-      "partorder_collected": "[rw-todo] Your supplier marked the part collected"
+      "partorder_collected": "[rw-todo] Your supplier marked the part collected",
+      "billing_payment_failed": "[rw-todo] Your mobile money payment did not go through",
+      "billing_payment_review": "[rw-todo] We received your payment and are checking it"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -3073,7 +3085,57 @@
       "endPilot": "[rw-todo] End a shop’s pilot",
       "shopId": "[rw-todo] Shop ID",
       "noticeDays": "[rw-todo] Days of notice (14 or more)",
-      "giveNotice": "[rw-todo] Give notice"
+      "giveNotice": "[rw-todo] Give notice",
+      "online": {
+        "review": "[rw-todo] Money received but not applied",
+        "reviewEmpty": "[rw-todo] Nothing to resolve.",
+        "pending": "[rw-todo] Waiting for the payer",
+        "pendingEmpty": "[rw-todo] No payment is waiting.",
+        "received": "[rw-todo] Received: {amount} (invoice {invoice})",
+        "providerRef": "[rw-todo] Provider reference: {ref}",
+        "apply": "[rw-todo] Use it to pay the invoice",
+        "refundRef": "[rw-todo] Refund transaction ID",
+        "refunded": "[rw-todo] I sent it back",
+        "check": "[rw-todo] Ask the provider",
+        "reason": {
+          "amount_mismatch": "[rw-todo] The amount does not match the invoice.",
+          "already_paid": "[rw-todo] The invoice was already paid.",
+          "invoice_cancelled": "[rw-todo] The invoice was cancelled.",
+          "manual_claim": "[rw-todo] The shop also says it paid by hand."
+        }
+      }
+    },
+    "online": {
+      "title": "[rw-todo] Pay with mobile money",
+      "intro": "[rw-todo] We send a prompt to your phone. You approve it with your PIN there — Rekebo never sees it.",
+      "phone": "[rw-todo] Number that pays (leave empty for your sign-in number)",
+      "send": "[rw-todo] Send the prompt for {amount}",
+      "waiting": "[rw-todo] Approve the prompt on the phone ending {last4}. This page updates by itself.",
+      "checkNow": "[rw-todo] Check now",
+      "byHand": "[rw-todo] Or pay by hand",
+      "review": "[rw-todo] We received money for this invoice and a person is checking it. Do not pay again.",
+      "receipt": "[rw-todo] Receipt",
+      "failed": {
+        "insufficient_funds": "[rw-todo] Not enough money on that mobile money account. Top up and try again.",
+        "declined": "[rw-todo] The payment was refused on the phone. You can try again.",
+        "timeout": "[rw-todo] The prompt was not approved in time. No money was taken. You can try again.",
+        "unreachable": "[rw-todo] That number could not be reached. Check it and try again.",
+        "other": "[rw-todo] The payment did not go through. Try again, or pay by hand."
+      }
+    },
+    "receipt": {
+      "title": "[rw-todo] Payment receipt",
+      "invoice": "[rw-todo] Invoice",
+      "shop": "[rw-todo] Shop",
+      "plan": "[rw-todo] Plan",
+      "months": "[rw-todo] Months",
+      "amount": "[rw-todo] Amount paid",
+      "paidOn": "[rw-todo] Paid on",
+      "method": "[rw-todo] Method",
+      "online": "[rw-todo] Mobile money, approved on the phone",
+      "manual": "[rw-todo] Mobile money, checked by Rekebo",
+      "print": "[rw-todo] Print",
+      "missing": "[rw-todo] There is no receipt for this invoice."
     }
   },
   "parts": {

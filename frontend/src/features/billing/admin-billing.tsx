@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { useAuthManager } from '@/features/auth/auth-provider';
 import { money } from '@/features/quotes/lib';
 import { problemRef } from '@/lib/api-errors';
+import { OnlinePayments } from './admin-online';
 
 type Invoice = components['schemas']['AdminInvoiceOut'];
 type Settings = components['schemas']['SettingsBody'];
@@ -118,6 +119,7 @@ export function AdminBilling() {
         {queue.data?.length === 0 ? <p className="text-sm text-gray-600">{tt('admin.empty')}</p> : null}
         <ul className="space-y-2">{queue.data?.map((row) => <Payment key={row.id} row={row} />)}</ul>
       </section>
+      <OnlinePayments />
       {plans.data?.filter((p) => p.code !== 'free' && p.code !== 'pilot').map((p) => <Offer key={p.code} plan={p} />)}
       {settings.data ? <SettingsForm initial={settings.data} /> : null}
       <EndPilot />

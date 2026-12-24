@@ -1476,6 +1476,16 @@
       "not_enough_stock": "Votre annonce n’en a pas autant. Mettez d’abord le stock à jour.",
       "offer_invalid": "Vérifiez le prix, la qualité et la durée.",
       "reason_invalid": "Choisissez une raison."
+    },
+    "payment": {
+      "unavailable": "Le paiement en ligne n’est pas disponible. Payez manuellement.",
+      "phone_invalid": "Saisissez un numéro mobile rwandais.",
+      "in_progress": "Un paiement est encore en cours de confirmation. Patientez un instant.",
+      "limit_reached": "Trop de demandes de paiement cette heure. Réessayez plus tard ou payez manuellement.",
+      "not_found": "Paiement introuvable.",
+      "not_in_review": "Ce paiement a déjà été traité.",
+      "cannot_apply": "Cette somme ne correspond pas à la facture. Remboursez-la.",
+      "refund_ref_required": "Saisissez l’ID du remboursement."
     }
   },
   "requests": {
@@ -1648,7 +1658,9 @@
       "partorder_declined": "Un fournisseur ne peut pas fournir votre pièce",
       "partorder_withdrawn": "Un fournisseur a retiré une offre",
       "partorder_expired": "Votre demande de pièce s’est clôturée sans pièce",
-      "partorder_collected": "Votre fournisseur a marqué la pièce récupérée"
+      "partorder_collected": "Votre fournisseur a marqué la pièce récupérée",
+      "billing_payment_failed": "Votre paiement mobile money n’a pas abouti",
+      "billing_payment_review": "Nous avons reçu votre paiement et le vérifions"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -3073,7 +3085,57 @@
       "endPilot": "Terminer le pilote d’une boutique",
       "shopId": "ID de la boutique",
       "noticeDays": "Jours de préavis (14 minimum)",
-      "giveNotice": "Donner le préavis"
+      "giveNotice": "Donner le préavis",
+      "online": {
+        "review": "Argent reçu mais non affecté",
+        "reviewEmpty": "Rien à régler.",
+        "pending": "En attente du payeur",
+        "pendingEmpty": "Aucun paiement en attente.",
+        "received": "Reçu : {amount} (facture {invoice})",
+        "providerRef": "Référence du prestataire : {ref}",
+        "apply": "L’utiliser pour payer la facture",
+        "refundRef": "ID de la transaction de remboursement",
+        "refunded": "Je l’ai remboursé",
+        "check": "Interroger le prestataire",
+        "reason": {
+          "amount_mismatch": "Le montant ne correspond pas à la facture.",
+          "already_paid": "La facture était déjà payée.",
+          "invoice_cancelled": "La facture a été annulée.",
+          "manual_claim": "La boutique dit aussi avoir payé manuellement."
+        }
+      }
+    },
+    "online": {
+      "title": "Payer avec mobile money",
+      "intro": "Nous envoyons une demande sur votre téléphone. Vous l’approuvez avec votre code PIN sur le téléphone — Rekebo ne le voit jamais.",
+      "phone": "Numéro qui paie (laissez vide pour votre numéro de connexion)",
+      "send": "Envoyer la demande de {amount}",
+      "waiting": "Approuvez la demande sur le téléphone finissant par {last4}. Cette page se met à jour toute seule.",
+      "checkNow": "Vérifier maintenant",
+      "byHand": "Ou payer manuellement",
+      "review": "Nous avons reçu de l’argent pour cette facture et une personne le vérifie. Ne payez pas une deuxième fois.",
+      "receipt": "Reçu",
+      "failed": {
+        "insufficient_funds": "Solde insuffisant sur ce compte mobile money. Rechargez et réessayez.",
+        "declined": "Le paiement a été refusé sur le téléphone. Vous pouvez réessayer.",
+        "timeout": "La demande n’a pas été approuvée à temps. Aucun argent n’a été prélevé. Vous pouvez réessayer.",
+        "unreachable": "Ce numéro est injoignable. Vérifiez-le et réessayez.",
+        "other": "Le paiement n’a pas abouti. Réessayez ou payez manuellement."
+      }
+    },
+    "receipt": {
+      "title": "Reçu de paiement",
+      "invoice": "Facture",
+      "shop": "Boutique",
+      "plan": "Formule",
+      "months": "Mois",
+      "amount": "Montant payé",
+      "paidOn": "Payé le",
+      "method": "Mode",
+      "online": "Mobile money, approuvé sur le téléphone",
+      "manual": "Mobile money, vérifié par Rekebo",
+      "print": "Imprimer",
+      "missing": "Il n’y a pas de reçu pour cette facture."
     }
   },
   "parts": {

@@ -1476,6 +1476,16 @@
       "not_enough_stock": "Your listing does not have that many. Update the stock first.",
       "offer_invalid": "Check the price, quality and time.",
       "reason_invalid": "Choose a reason."
+    },
+    "payment": {
+      "unavailable": "Online payment is not available. Pay by hand instead.",
+      "phone_invalid": "Enter a Rwandan mobile number.",
+      "in_progress": "A payment is still being confirmed. Wait a moment.",
+      "limit_reached": "Too many payment prompts this hour. Try later or pay by hand.",
+      "not_found": "We could not find that payment.",
+      "not_in_review": "This payment has already been dealt with.",
+      "cannot_apply": "This money does not fit the invoice. Refund it instead.",
+      "refund_ref_required": "Enter the refund transaction ID."
     }
   },
   "requests": {
@@ -1648,7 +1658,9 @@
       "partorder_declined": "A supplier cannot supply your part",
       "partorder_withdrawn": "A supplier withdrew an offer",
       "partorder_expired": "Your part request closed without a part",
-      "partorder_collected": "Your supplier marked the part collected"
+      "partorder_collected": "Your supplier marked the part collected",
+      "billing_payment_failed": "Your mobile money payment did not go through",
+      "billing_payment_review": "We received your payment and are checking it"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -3073,7 +3085,57 @@
       "endPilot": "End a shop’s pilot",
       "shopId": "Shop ID",
       "noticeDays": "Days of notice (14 or more)",
-      "giveNotice": "Give notice"
+      "giveNotice": "Give notice",
+      "online": {
+        "review": "Money received but not applied",
+        "reviewEmpty": "Nothing to resolve.",
+        "pending": "Waiting for the payer",
+        "pendingEmpty": "No payment is waiting.",
+        "received": "Received: {amount} (invoice {invoice})",
+        "providerRef": "Provider reference: {ref}",
+        "apply": "Use it to pay the invoice",
+        "refundRef": "Refund transaction ID",
+        "refunded": "I sent it back",
+        "check": "Ask the provider",
+        "reason": {
+          "amount_mismatch": "The amount does not match the invoice.",
+          "already_paid": "The invoice was already paid.",
+          "invoice_cancelled": "The invoice was cancelled.",
+          "manual_claim": "The shop also says it paid by hand."
+        }
+      }
+    },
+    "online": {
+      "title": "Pay with mobile money",
+      "intro": "We send a prompt to your phone. You approve it with your PIN there — Rekebo never sees it.",
+      "phone": "Number that pays (leave empty for your sign-in number)",
+      "send": "Send the prompt for {amount}",
+      "waiting": "Approve the prompt on the phone ending {last4}. This page updates by itself.",
+      "checkNow": "Check now",
+      "byHand": "Or pay by hand",
+      "review": "We received money for this invoice and a person is checking it. Do not pay again.",
+      "receipt": "Receipt",
+      "failed": {
+        "insufficient_funds": "Not enough money on that mobile money account. Top up and try again.",
+        "declined": "The payment was refused on the phone. You can try again.",
+        "timeout": "The prompt was not approved in time. No money was taken. You can try again.",
+        "unreachable": "That number could not be reached. Check it and try again.",
+        "other": "The payment did not go through. Try again, or pay by hand."
+      }
+    },
+    "receipt": {
+      "title": "Payment receipt",
+      "invoice": "Invoice",
+      "shop": "Shop",
+      "plan": "Plan",
+      "months": "Months",
+      "amount": "Amount paid",
+      "paidOn": "Paid on",
+      "method": "Method",
+      "online": "Mobile money, approved on the phone",
+      "manual": "Mobile money, checked by Rekebo",
+      "print": "Print",
+      "missing": "There is no receipt for this invoice."
     }
   },
   "parts": {
