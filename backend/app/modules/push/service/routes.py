@@ -32,7 +32,7 @@ def path_for(kind: str, ids: Mapping[str, object]) -> str:
         return f"/messages/{conversation}" if conversation else "/messages"
     if kind.startswith("dispute."):
         if shop_side and business and dispute:
-            return f"/biz/{business}/dispute?id={dispute}"
+            return f"/biz/{business}/dispute?did={dispute}"
         return f"/dispute?id={dispute}" if dispute and not shop_side else NOTICES
     if kind.startswith("ticket."):
         return f"/biz/{business}/repairs" if shop_side and business else "/repairs"

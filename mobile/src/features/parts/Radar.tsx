@@ -9,6 +9,8 @@ import { money } from '@/features/quotes/model';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { Banner, Button, Card, Chip, ErrorBanner, Heading, Muted, SwitchRow, TextField, useTheme } from '@/ui';
+import { OrderForm } from './OrderForm';
+import { togglePick } from './orders-model';
 import { CategoryChips, daysSince, GradeChips, ModelPicker, type Model } from './common';
 
 type Found = components['schemas']['FoundPartOut'];
@@ -34,6 +36,7 @@ export function PartsRadarScreen({ businessId }: { businessId: string }) {
   const [inStock, setInStock] = useState(true);
   const [sort, setSort] = useState<'fresh' | 'price'>('fresh');
   const [asked, setAsked] = useState<Asked | null>(null);
+  const [picked, setPicked] = useState<Found[]>([]);
 
   const results = useInfiniteQuery({
     queryKey: ['biz', businessId, 'parts-search', asked, locale],
@@ -43,7 +46,8 @@ export function PartsRadarScreen({ businessId }: { businessId: string }) {
     getNextPageParam: (l) => l.next_cursor ?? null,
   });
   const ready = !!(model[0] || category || q.trim());
-  const search = () =>
+  const search = () => {
+    setPicked([]);
     setAsked({
       ...(model[0] ? { model_id: model[0].id } : {}),
       ...(category ? { category_id: category } : {}),
@@ -52,6 +56,8 @@ export function PartsRadarScreen({ businessId }: { businessId: string }) {
       in_stock: inStock,
       sort,
     });
+  };
+  const tt = t as unknown as T;
   const items = results.data?.pages.flatMap((p) => p.items) ?? [];
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
@@ -70,13 +76,25 @@ export function PartsRadarScreen({ businessId }: { businessId: string }) {
       <Button title={t('parts.search')} testID="part-search" disabled={!ready} loading={results.isFetching && !results.isFetchingNextPage} onPress={search} />
       {results.error ? <ErrorBanner error={results.error} /> : null}
       {results.isSuccess && items.length === 0 ? <Banner>{`${t('parts.noResults')} ${t('parts.noResultsHint')}`}</Banner> : null}
-      {items.map((p) => <Result key={p.id} part={p} businessId={businessId} />)}
+      {items.map((p) => <Result key={p.id} part={p} businessId={businessId} picked={picked.some((x) => x.id === p.id)} onPick={() => setPicked((now) => togglePick(now, p))} />)}
+      {asked && results.isSuccess ? (
+        <OrderForm
+          key={picked[0]?.category_id ?? asked.category_id ?? ''}
+          businessId={businessId}
+          categoryId={picked[0]?.category_id ?? asked.category_id ?? ''}
+          modelId={asked.model_id}
+          partIds={picked.map((p) => p.id)}
+          defaultTitle={picked[0]?.title ?? [model[0]?.name, asked.q].filter(Boolean).join(' ')}
+          hint={picked.length ? tt('partOrders.askSelected', { count: picked.length }) : t('partOrders.askAuto')}
+          onSent={() => setPicked([])}
+        />
+      ) : null}
       {results.hasNextPage ? <Button title={t('requests.loadMore')} variant="secondary" onPress={() => void results.fetchNextPage()} /> : null}
     </ScrollView>
   );
 }
 
-function Result({ part, businessId }: { part: Found; businessId: string }) {
+function Result({ part, businessId, picked, onPick }: { part: Found; businessId: string; picked: boolean; onPick: () => void }) {
   const { t } = useI18n();
   const tt = t as unknown as T;
   const th = useTheme();
@@ -101,6 +119,8 @@ function Result({ part, businessId }: { part: Found; businessId: string }) {
         </Text>
         {s.contact_phone ? <Button title={t('parts.call')} testID={`call-${part.id}`} onPress={() => void Linking.openURL(`tel:${s.contact_phone}`)} /> : null}
         {whatsapp ? <Button title="WhatsApp" variant="secondary" testID={`whatsapp-${part.id}`} onPress={() => void Linking.openURL(`https://wa.me/${whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(tt('parts.whatsappText', { title: part.title }))}`)} /> : null}
+        {part.answer_rate ? <Muted>{tt('partOrders.answers', { ...part.answer_rate })}</Muted> : null}
+        <SwitchRow label={t('partOrders.select')} value={picked} onValueChange={onPick} />
         {report.isSuccess ? <Banner kind="success">{t('parts.reportSent')}</Banner> : null}
         {!report.isSuccess && !reporting ? <Button title={t('parts.reportPrompt')} variant="ghost" testID={`report-${part.id}`} onPress={() => setReporting(true)} /> : null}
         {!report.isSuccess && reporting ? REASONS.map((r) => <Button key={r} variant="ghost" title={tt(`parts.report.${r}`)} disabled={report.isPending} onPress={() => report.mutate(r)} testID={`reason-${r}`} />) : null}

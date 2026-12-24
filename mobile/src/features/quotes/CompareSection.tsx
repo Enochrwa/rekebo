@@ -6,6 +6,8 @@ import { OpenChatButton } from '@/features/conversations/OpenChatButton';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { Banner, Button, Card, ErrorBanner, Heading, Muted, useTheme } from '@/ui';
+import { Advisor } from '@/features/advisor/Advisor';
+import { Recommendation } from './Recommendation';
 import { duration, FACTORS, isOpenQuote, money, newKey, type CustomerQuote } from './model';
 
 /** The factors of every quote side by side. There is deliberately no combined score. */
@@ -55,6 +57,7 @@ export function CompareSection({ requestId, enabled }: { requestId: string; enab
   const auth = useAuthManager();
   const qc = useQueryClient();
   const [confirm, setConfirm] = useState<CustomerQuote | null>(null);
+  const [advising, setAdvising] = useState(false);
   const attempts = useRef(new Map<string, string>());
   const key = ['quotes', requestId, locale];
   const list = useQuery({
@@ -85,9 +88,14 @@ export function CompareSection({ requestId, enabled }: { requestId: string; enab
     <View style={{ gap: 12 }}>
       <Heading>{t('quotes.compareTitle')}</Heading>
       <Muted>{t('quotes.factorsHint')}</Muted>
+      {quotes.filter(isOpenQuote).length > 1 && !quotes.some((q) => q.status === 'approved') ? (
+        <Recommendation requestId={requestId} shops={Object.fromEntries(quotes.filter(isOpenQuote).map((q) => [q.id, q.shop.name]))} />
+      ) : null}
       {quotes.map((q) => (
         <QuoteCard key={q.id} q={q} busy={decide.isPending && decide.variables?.q.id === q.id} onApprove={() => setConfirm(q)} onDecline={() => decide.mutate({ q, action: 'decline' })} />
       ))}
+      {quotes.some(isOpenQuote) ? <Button title={t('advisor.open')} variant="ghost" onPress={() => setAdvising(!advising)} testID="open-advisor" /> : null}
+      {advising && quotes.some(isOpenQuote) ? <Advisor repairCost={Math.min(...quotes.filter(isOpenQuote).map((q) => q.total_amount))} /> : null}
       {confirm ? (
         <Banner kind="info">
           <View style={{ gap: 8 }}>

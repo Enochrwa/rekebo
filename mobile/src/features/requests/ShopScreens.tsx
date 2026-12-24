@@ -41,6 +41,8 @@ export function ShopInboxScreen({ businessId }: { businessId: string }) {
     refetchInterval: 60_000,
   });
   const h = home.data;
+  const shop = useQuery({ queryKey: ['biz', businessId], queryFn: () => call(auth.client.GET('/v1/businesses/{business_id}', { params: { path } })) });
+  const role = shop.data?.my_role;
   const unread = useUnreadMessages({ businessId });
   const accepting = inbox.data?.pages[0]?.accepting ?? true;
   const toggle = useMutation({
@@ -74,8 +76,18 @@ export function ShopInboxScreen({ businessId }: { businessId: string }) {
       <Button title={t('repairs.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/repairs`)} testID="open-repairs" />
       <Button title={t('disputes.shop.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/disputes`)} testID="open-disputes" />
       <Button title={t('summary.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/summary`)} testID="open-summary" />
-      <Button title={t('parts.findTitle')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/parts`)} testID="open-parts" />
-      <Button title={t('parts.supplierTitle')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/supplier`)} testID="open-supplier" />
+      {role && role !== 'cashier' ? (
+        <>
+          <Button title={t('parts.findTitle')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/parts`)} testID="open-parts" />
+          <Button title={t('partOrders.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/part-orders`)} testID="open-part-orders" />
+        </>
+      ) : null}
+      {role === 'owner' || role === 'manager' ? (
+        <>
+          <Button title={t('partOrders.asksTitle')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/part-asks`)} testID="open-part-asks" />
+          <Button title={t('parts.supplierTitle')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/supplier`)} testID="open-supplier" />
+        </>
+      ) : null}
       <Button title={t('billing.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/billing`)} testID="open-billing" />
       <Button title={t('shop.endorse.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/team`)} testID="open-team" />
       <Button title={t('passport.shop.shared')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/devices`)} testID="open-shared-devices" />

@@ -15,7 +15,7 @@ const ALLOWED: readonly RegExp[] = [
   /^\/dispute$/,
   /^\/technician$/,
   /^\/privacy$/,
-  new RegExp(`^/biz/${ID}/(requests|repairs|repair|quotes|messages|disputes|dispute|summary|devices|team|reviews|billing|parts|supplier)$`),
+  new RegExp(`^/biz/${ID}/(requests|repairs|repair|quotes|messages|disputes|dispute|summary|devices|team|reviews|billing|parts|supplier|part-orders|part-asks)$`),
   new RegExp(`^/biz/${ID}/requests/${ID}$`),
   new RegExp(`^/biz/${ID}/messages/${ID}$`),
 ];

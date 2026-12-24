@@ -95,3 +95,12 @@ Public `GET /v1/plans`. Shop (`/v1/businesses/{id}`): `GET /subscription`, `POST
 
 ## Sprint 14 endpoints (Parts Radar)
 Nothing is public. Shop (`/v1/businesses/{id}`): `GET|PUT /supplier` (owner writes); `GET /parts`, `POST /parts` (`Idempotency-Key`), `PUT|DELETE /parts/{pid}`, `POST /parts/{pid}/confirm`, `POST /parts/confirm-all`, `POST /parts/import` (up to 100 rows, `Idempotency-Key`), `GET /parts-demand` (approved suppliers); `GET /parts-search`, `POST /parts-search/{pid}/report` (owner, manager, technician). Staff (`suppliers.manage`): `GET /v1/admin/suppliers`, `POST /v1/admin/suppliers/{sid}/decision`.
+
+## Sprint 15 endpoints (requests, recommendation, advice)
+| Method and path (under `/v1`) | Who |
+|---|---|
+| `POST, GET /businesses/{id}/part-orders`, `GET .../{order_id}` | owner, manager, technician |
+| `POST /businesses/{id}/part-orders/{order_id}/accept`, `/cancel`, `/collected` | owner, manager, technician |
+| `GET /businesses/{id}/part-asks`, `POST .../{line_id}/hold`, `/decline`, `/collected` | supplier owner, manager |
+| `GET /me/requests/{id}/recommendation`, `GET /public/requests/track/{token}/recommendation` | the customer |
+| `POST /advisor/repair-or-replace` | anyone; `device_id` needs its signed-in owner |

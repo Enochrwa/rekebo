@@ -38,6 +38,9 @@ export default function AppLayout() {
       <Stack.Screen name="biz/[id]/summary" options={{ title: t('summary.title') }} />
       <Stack.Screen name="biz/[id]/team" options={{ title: t('shop.endorse.title') }} />
       <Stack.Screen name="biz/[id]/parts" options={{ title: t('parts.findTitle') }} />
+      <Stack.Screen name="biz/[id]/part-orders" options={{ title: t('partOrders.title') }} />
+      <Stack.Screen name="biz/[id]/part-asks" options={{ title: t('partOrders.asksTitle') }} />
+      <Stack.Screen name="advisor" options={{ title: t('advisor.title') }} />
       <Stack.Screen name="biz/[id]/supplier" options={{ title: t('parts.supplierTitle') }} />
       <Stack.Screen name="p/[code]" options={{ title: t('link.passportTitle') }} />
       <Stack.Screen name="t/[code]" options={{ title: t('link.technicianTitle') }} />
