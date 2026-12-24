@@ -756,7 +756,9 @@
       "summary": "[rw-todo] Summary",
       "billing": "[rw-todo] Plan",
       "findParts": "Shaka ibyuma",
-      "supplier": "Gucuruza ibyuma"
+      "supplier": "Gucuruza ibyuma",
+      "partOrders": "[rw-todo] Part requests",
+      "partAsks": "[rw-todo] Requests to you"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -1461,6 +1463,19 @@
       "import_too_big": "[rw-todo] Import 100 lines at most.",
       "search_needs_target": "[rw-todo] Choose a model or part type, or type a name.",
       "search_limit": "[rw-todo] Too many searches. Try again in an hour."
+    },
+    "partorder": {
+      "no_suppliers": "[rw-todo] No supplier lists this part type yet. Your search is still counted.",
+      "too_many_suppliers": "[rw-todo] Choose five suppliers at most.",
+      "limit_reached": "[rw-todo] You have too many open requests. Finish or cancel some.",
+      "daily_limit": "[rw-todo] You reached today’s limit of requests.",
+      "not_found": "[rw-todo] That request no longer exists.",
+      "wrong_state": "[rw-todo] This request changed. Refresh and look again.",
+      "hold_lapsed": "[rw-todo] That offer has run out. Ask again.",
+      "supplier_unavailable": "[rw-todo] That supplier is not available right now.",
+      "not_enough_stock": "[rw-todo] Your listing does not have that many. Update the stock first.",
+      "offer_invalid": "[rw-todo] Check the price, quality and time.",
+      "reason_invalid": "[rw-todo] Choose a reason."
     }
   },
   "requests": {
@@ -1624,7 +1639,16 @@
       "supplier_rejected": "[rw-todo] Your supplier application needs changes",
       "supplier_suspended": "[rw-todo] Your parts listings are paused",
       "parts_confirm_due": "[rw-todo] {count} part listing(s) need confirming",
-      "parts_reported": "[rw-todo] A shop reported a problem with one of your parts"
+      "parts_reported": "[rw-todo] A shop reported a problem with one of your parts",
+      "partreq_new": "[rw-todo] A shop is asking for one of your parts",
+      "partreq_chosen": "[rw-todo] A shop chose your offer",
+      "partreq_released": "[rw-todo] A set-aside part is free again",
+      "partreq_collected": "[rw-todo] A part request was marked collected",
+      "partorder_held": "[rw-todo] A supplier set a part aside for you",
+      "partorder_declined": "[rw-todo] A supplier cannot supply your part",
+      "partorder_withdrawn": "[rw-todo] A supplier withdrew an offer",
+      "partorder_expired": "[rw-todo] Your part request closed without a part",
+      "partorder_collected": "[rw-todo] Your supplier marked the part collected"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -3166,5 +3190,149 @@
       "rejected": "[rw-todo] Rejected",
       "suspended": "[rw-todo] Suspended"
     }
+  },
+  "partOrders": {
+    "title": "[rw-todo] Part requests",
+    "intro": "[rw-todo] Ask up to five suppliers at once. Each can set the part aside; you pick one offer.",
+    "new": "[rw-todo] Ask suppliers",
+    "askSelected": "[rw-todo] Ask {count} selected supplier(s)",
+    "askAuto": "[rw-todo] Or let Rekebo choose up to five suppliers for this part type.",
+    "select": "[rw-todo] Include in request",
+    "maxSelected": "[rw-todo] Five suppliers at most.",
+    "needCategory": "[rw-todo] Choose a part type first.",
+    "what": "[rw-todo] What do you need?",
+    "quantity": "[rw-todo] Quantity",
+    "maxPrice": "[rw-todo] Most you want to pay per part (optional)",
+    "note": "[rw-todo] Note for the suppliers (optional)",
+    "send": "[rw-todo] Send request",
+    "sent": "[rw-todo] Request sent to {count} supplier(s).",
+    "viewRequests": "[rw-todo] See your requests",
+    "active": "[rw-todo] Active",
+    "closed": "[rw-todo] Past",
+    "empty": "[rw-todo] No requests here.",
+    "summary": "[rw-todo] {quantity} × {category}",
+    "budget": "[rw-todo] Up to {price} each",
+    "closesAt": "[rw-todo] Waits for answers until {date}",
+    "listed": "[rw-todo] Listed at {price}",
+    "heldUntil": "[rw-todo] Set aside until {date}",
+    "overBudget": "[rw-todo] Above your price",
+    "answers": "[rw-todo] Answered {answered} of {asked} recent requests",
+    "accept": "[rw-todo] Choose this offer",
+    "cancel": "[rw-todo] Cancel request",
+    "collected": "[rw-todo] I have the part",
+    "status": {
+      "open": "[rw-todo] Waiting for offers",
+      "reserved": "[rw-todo] Reserved for you",
+      "collected": "[rw-todo] Collected",
+      "cancelled": "[rw-todo] Cancelled",
+      "expired": "[rw-todo] Closed without a part"
+    },
+    "line": {
+      "asked": "[rw-todo] No answer yet",
+      "held": "[rw-todo] Offer: set aside for you",
+      "chosen": "[rw-todo] Your choice",
+      "collected": "[rw-todo] Collected",
+      "declined": "[rw-todo] Cannot supply",
+      "released": "[rw-todo] Released"
+    },
+    "reason": {
+      "out_of_stock": "[rw-todo] Not in stock",
+      "wrong_model": "[rw-todo] Does not fit",
+      "cannot_supply": "[rw-todo] Cannot supply it now",
+      "other": "[rw-todo] Other reason"
+    },
+    "asksTitle": "[rw-todo] Requests to you",
+    "asksIntro": "[rw-todo] Shops asking for your parts. Setting a part aside takes it out of your stock until they decide.",
+    "yourListing": "[rw-todo] Your listing: {title} ({stock} left)",
+    "price": "[rw-todo] Your price per part (RWF)",
+    "holdFor": "[rw-todo] Keep it for",
+    "hours": "[rw-todo] {count} hours",
+    "warranty": "[rw-todo] Warranty (days)",
+    "message": "[rw-todo] Message (optional)",
+    "hold": "[rw-todo] Set aside for them",
+    "decline": "[rw-todo] I cannot supply it",
+    "markCollected": "[rw-todo] They collected it",
+    "askStatus": {
+      "asked": "[rw-todo] Needs your answer",
+      "held": "[rw-todo] Set aside, waiting for their choice",
+      "chosen": "[rw-todo] They chose you",
+      "collected": "[rw-todo] Collected",
+      "declined": "[rw-todo] You declined",
+      "released": "[rw-todo] No longer needed"
+    }
+  },
+  "recommend": {
+    "title": "[rw-todo] Which quote suits you?",
+    "intro": "[rw-todo] Pick what matters most. No shop can pay to move up.",
+    "first": "[rw-todo] Suggested: {shop}",
+    "closeCall": "[rw-todo] The first two are about equal. Choose the one you trust.",
+    "best": "[rw-todo] Best on: {factors}",
+    "weaker": "[rw-todo] Weaker on: {factors}",
+    "how": "[rw-todo] How this is worked out",
+    "weight": "[rw-todo] {factor}: {percent}%",
+    "estimate": "[rw-todo] An estimate from the quotes’ own figures. You decide.",
+    "priority": {
+      "balanced": "[rw-todo] Balanced",
+      "price": "[rw-todo] Price",
+      "quality": "[rw-todo] Quality",
+      "speed": "[rw-todo] Speed",
+      "nearby": "[rw-todo] Close by"
+    },
+    "factor": {
+      "price": "[rw-todo] price",
+      "parts": "[rw-todo] part quality",
+      "time": "[rw-todo] time",
+      "warranty": "[rw-todo] warranty",
+      "distance": "[rw-todo] distance",
+      "trust": "[rw-todo] shop track record"
+    }
+  },
+  "advisor": {
+    "title": "[rw-todo] Repair or replace?",
+    "intro": "[rw-todo] Enter what the repair costs and what a comparable device would cost you. We add what we know about your device.",
+    "repairCost": "[rw-todo] Repair price (RWF)",
+    "replacementCost": "[rw-todo] Price of a comparable device (RWF)",
+    "age": "[rw-todo] Age in months (optional)",
+    "condition": "[rw-todo] How is it apart from this fault?",
+    "conditions": {
+      "unknown": "[rw-todo] Not sure",
+      "works_well": "[rw-todo] Works well",
+      "some_faults": "[rw-todo] Some small faults",
+      "many_faults": "[rw-todo] Many faults"
+    },
+    "run": "[rw-todo] Get advice",
+    "verdict": {
+      "repair": "[rw-todo] Repairing looks worth it",
+      "consider": "[rw-todo] It could go either way",
+      "replace": "[rw-todo] Replacing looks better"
+    },
+    "percent": "[rw-todo] The repair is {percent}% of the price of a replacement.",
+    "saving": "[rw-todo] Repairing keeps {amount} in your pocket.",
+    "extra": "[rw-todo] Repairing costs {amount} more than replacing.",
+    "why": "[rw-todo] Why",
+    "reason": {
+      "cost_small": "[rw-todo] The repair is a small part of a replacement",
+      "cost_low": "[rw-todo] The repair is much cheaper than a replacement",
+      "cost_moderate": "[rw-todo] The repair is around half of a replacement",
+      "cost_high": "[rw-todo] The repair is close to the price of a replacement",
+      "cost_very_high": "[rw-todo] The repair costs most of a replacement or more",
+      "young": "[rw-todo] The device is under two years old",
+      "old": "[rw-todo] The device is over four years old",
+      "very_old": "[rw-todo] The device is over six years old",
+      "support_ended": "[rw-todo] The maker no longer sends updates",
+      "support_ending": "[rw-todo] Updates end within a year",
+      "repaired_before": "[rw-todo] It has been repaired more than once lately",
+      "repaired_often": "[rw-todo] It has needed many repairs lately",
+      "many_faults": "[rw-todo] It has several other faults",
+      "some_faults": "[rw-todo] It has other small faults",
+      "works_well": "[rw-todo] Otherwise it works well"
+    },
+    "battery": "[rw-todo] Your last health check reported a swollen battery. Stop charging it and have a shop remove it, whatever you decide.",
+    "backup": "[rw-todo] Before replacing: back up your data and erase the old device.",
+    "confidence": {
+      "low": "[rw-todo] Based mostly on price. Add age and condition for a firmer view.",
+      "medium": "[rw-todo] An estimate from the figures you gave and our records. You decide."
+    },
+    "open": "[rw-todo] Should I repair or replace?"
   }
 }

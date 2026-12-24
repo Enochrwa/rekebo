@@ -28,6 +28,7 @@ from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
 from app.modules.devices import service as devices
 from app.modules.parts import service as parts
+from app.modules.parts.service import orders
 from app.workers import parts as flows
 
 router = APIRouter(tags=["parts"])
@@ -152,8 +153,16 @@ class PartSupplierOut(BaseModel):
     distance_m: int | None
 
 
+class AnswerRateOut(BaseModel):
+    """How often this supplier answers requests (last 90 days)."""
+
+    asked: int
+    answered: int
+
+
 class FoundPartOut(BaseModel):
     id: UUID
+    category_id: UUID
     category_name: str
     title: str
     brand: str | None
@@ -167,6 +176,7 @@ class FoundPartOut(BaseModel):
     models: list[ModelRefOut]
     reported: int
     supplier: PartSupplierOut
+    answer_rate: AnswerRateOut | None = None
 
 
 class FoundPartsPage(BaseModel):
@@ -280,6 +290,13 @@ def _time_key(cursor: str | None) -> tuple[datetime, UUID] | None:
         return datetime.fromisoformat(data["k"]), UUID(data["id"])
     except (KeyError, ValueError, TypeError) as exc:
         raise AppError("pagination.invalid_cursor", status=400, title="Invalid cursor") from exc
+
+
+def answer_rate(counts: tuple[int, int] | None) -> AnswerRateOut | None:
+    """Fewer than three questions say nothing about anyone."""
+    if counts is None or counts[0] < 3:
+        return None
+    return AnswerRateOut(asked=counts[0], answered=counts[1])
 
 
 async def _active_shop(session: AsyncSession, business_id: UUID):  # type: ignore[no-untyped-def]
@@ -539,6 +556,7 @@ async def search_parts(
     ids = list({v.part.business_id for v in page})
     cards = await businesses.public_summaries(session, ctx, ids, lang=lang)
     profiles = await parts.profiles_for(session, ids)
+    rates = await orders.responsiveness(session, ids, now=now)
     models, cats = await _lookups(session, page, lang)
     here = (shop.lat, shop.lng) if shop.lat is not None and shop.lng is not None else None
     items: list[FoundPartOut] = []
@@ -561,6 +579,8 @@ async def search_parts(
             FoundPartOut.model_validate(
                 {
                     **_common(view, models, cats, now),
+                    "category_id": view.part.category_id,
+                    "answer_rate": answer_rate(rates.get(view.part.business_id)),
                     "reported": len(view.report_reasons),
                     "supplier": supplier,
                 }

@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import BusinessCtx
 from app.api.v1.parts import (
+    AnswerRateOut,
     Grade,
     IdemKey,
     LangQ,
@@ -26,6 +27,7 @@ from app.api.v1.parts import (
     _metres,
     _model_names,
     _time_key,
+    answer_rate,
 )
 from app.core.clock import utcnow
 from app.core.idempotency import begin_idempotent
@@ -55,11 +57,6 @@ class PartOrderIn(BaseModel):
         max_length=orders.MAX_SUPPLIERS,
         description="Listings to ask about. Empty: Rekebo picks up to five suppliers.",
     )
-
-
-class AnswerRateOut(BaseModel):
-    asked: int
-    answered: int
 
 
 class OrderLineOut(BaseModel):
@@ -206,7 +203,6 @@ async def _order_outs(
         lines = []
         for x in view.lines:
             part = view.parts.get(x.part_id) if x.part_id else None
-            rate = rates.get(x.business_id)
             fields = (
                 "id status price part_grade warranty_days held_qty hold_until decline_reason note"
             )
@@ -217,10 +213,7 @@ async def _order_outs(
                         "listing_title": part.title if part else None,
                         "listing_price": part.price if part else None,
                         "supplier": supplier(x.business_id),
-                        # Two questions say nothing about anyone.
-                        "answer_rate": AnswerRateOut(asked=rate[0], answered=rate[1])
-                        if rate and rate[0] >= 3
-                        else None,
+                        "answer_rate": answer_rate(rates.get(x.business_id)),
                     }
                 )
             )

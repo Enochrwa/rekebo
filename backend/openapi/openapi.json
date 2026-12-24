@@ -533,6 +533,7 @@
         "type": "object"
       },
       "AnswerRateOut": {
+        "description": "How often this supplier answers requests (last 90 days).",
         "properties": {
           "answered": {
             "title": "Answered",
@@ -4735,6 +4736,16 @@
       },
       "FoundPartOut": {
         "properties": {
+          "answer_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnswerRateOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "brand": {
             "anyOf": [
               {
@@ -4745,6 +4756,11 @@
               }
             ],
             "title": "Brand"
+          },
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
           },
           "category_name": {
             "title": "Category Name",
@@ -4818,6 +4834,7 @@
         },
         "required": [
           "id",
+          "category_id",
           "category_name",
           "title",
           "brand",

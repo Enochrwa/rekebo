@@ -5193,7 +5193,10 @@ export interface components {
             /** Accept */
             accept: boolean;
         };
-        /** AnswerRateOut */
+        /**
+         * AnswerRateOut
+         * @description How often this supplier answers requests (last 90 days).
+         */
         AnswerRateOut: {
             /** Answered */
             answered: number;
@@ -6609,8 +6612,14 @@ export interface components {
         };
         /** FoundPartOut */
         FoundPartOut: {
+            answer_rate?: components["schemas"]["AnswerRateOut"] | null;
             /** Brand */
             brand: string | null;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
             /** Category Name */
             category_name: string;
             /** Currency */

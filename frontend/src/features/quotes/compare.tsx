@@ -12,7 +12,9 @@ import { useAuthManager, useAuthState } from '@/features/auth/auth-provider';
 import { useOpenChat } from '@/features/conversations/customer-chat';
 import { problemRef } from '@/lib/api-errors';
 import { apiLang, publicClient } from '@/lib/public-client';
+import { Advisor } from '@/features/advisor/advisor';
 import { duration, FACTORS, isOpenQuote, money, type CustomerQuote } from './lib';
+import { Recommendation } from './recommendation';
 
 type Who = { kind: 'track'; token: string } | { kind: 'me' };
 
@@ -88,6 +90,8 @@ function QuoteCard({ q, onApprove, onDecline, busy, disabled }: { q: CustomerQuo
 export function QuoteCompare({ requestId, who, enabled }: { requestId: string; who: Who; enabled: boolean }) {
   const tq = useTranslations('quotes');
   const tr = useTranslations();
+  const ta = useTranslations('advisor');
+  const [advising, setAdvising] = useState(false);
   const auth = useAuthManager();
   const signedIn = useAuthState().status === 'authenticated';
   const qc = useQueryClient();
@@ -180,11 +184,20 @@ export function QuoteCompare({ requestId, who, enabled }: { requestId: string; w
       <h2 id="quotes-h" className="text-lg font-semibold">{tq('compareTitle')}</h2>
       <p className="text-sm text-gray-600">{tq('factorsHint')}</p>
       {list.isError ? <Alert kind="error">{tr('errors.generic')}</Alert> : null}
+      {quotes.filter(isOpenQuote).length > 1 && !quotes.some((q) => q.status === 'approved') ? (
+        <Recommendation requestId={requestId} {...(who.kind === 'track' ? { token: who.token } : {})} shops={Object.fromEntries(quotes.filter(isOpenQuote).map((q) => [q.id, q.shop.name]))} />
+      ) : null}
       <ul className="space-y-3">
         {quotes.map((q) => (
           <QuoteCard key={q.id} q={q} busy={busy && pending?.quote.id === q.id} disabled={busy || (pending !== null && pending.quote.id !== q.id)} onApprove={() => start(q, 'approve')} onDecline={() => start(q, 'decline')} />
         ))}
       </ul>
+      {quotes.some(isOpenQuote) ? (
+        <details className="rounded-lg border border-gray-200 px-3" onToggle={(e) => setAdvising(e.currentTarget.open)}>
+          <summary className="min-h-12 cursor-pointer content-center font-semibold">{ta('open')}</summary>
+          {advising ? <div className="pb-3"><Advisor repairCost={Math.min(...quotes.filter(isOpenQuote).map((q) => q.total_amount))} /></div> : null}
+        </details>
+      ) : null}
       {pending ? (
         <div role="dialog" aria-modal="false" aria-label={tq('approve')} className="space-y-3 rounded-lg border border-teal-600 p-3">
           {needsPhone ? (
