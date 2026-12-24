@@ -78,6 +78,11 @@ Status: `open` · `in progress` · `done (date, who)`.
 | H-60 | Translate the Sprint 15 strings into Kinyarwanda and check the French | Founder + copywriter | rw users of part requests and advice | No `[rw-todo]` in `partOrders`, `recommend`, `advisor` | open |
 | H-61 | Check the recommendation weights and advisor thresholds with technicians and customers | Founder | Trust in the advice | Feedback recorded, ADR-0034 updated | open |
 | H-62 | **Revoke the GitHub token pasted into the Sprint 15 chat** | Repo owner | Nothing technical; it has write access | Token shows revoked | open |
+| H-63 | **Revoke the GitHub token pasted into the Sprint 16 chat** | Repo owner | Nothing technical; it has write access | Token shows revoked | open |
+| H-64 | Choose a BNR-licensed aggregator, finish KYC, get sandbox keys (L-08); then write its adapter and run `tests/payments` against it | Founder + engineer | Real online payment | A sandbox charge with the chosen provider succeeds | open |
+| H-65 | Confirm with counsel the collection of Rekebo's own fees through the aggregator, and add it to the privacy notice (payer number goes to the provider) | Founder + counsel | Switching payment on in production | Advice recorded, notice updated | open |
+| H-66 | Translate the Sprint 16 strings into Kinyarwanda and check the French | Founder + copywriter | rw users of online payment | No `[rw-todo]` under `billing.online`, `billing.receipt` | open |
+| H-67 | Name who works the payment review queue and compares `psp_clearing` with provider settlements | Founder | Unapplied money being returned | Owner named in the payments runbook | open |
 
 ## F. Not a task, a reminder
 Passkeys (second factor on the device itself) were left out of Sprint 11 on purpose ([ADR-0029](../adr/0029-staff-second-step.md)). Revisit after launch when more staff are on modern phones.

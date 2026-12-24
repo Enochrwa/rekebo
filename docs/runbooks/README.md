@@ -16,5 +16,6 @@ Written for someone woken at night. Each one: **when**, **do this**, **how to kn
 | [breach-response.md](breach-response.md) | Personal data may have been exposed (NCSA clock: 48 h) |
 | [lost-mfa-device.md](lost-mfa-device.md) | A staff member lost the phone with their authenticator |
 | [onboard-new-vps.md](onboard-new-vps.md) | Adding or replacing an app, data or observability host |
+| [payments.md](payments.md) | Online payment stuck, unapplied money, callback failures |
 
 Drill log (paste the JSON printed by the scripts): [drill-log.md](drill-log.md).
