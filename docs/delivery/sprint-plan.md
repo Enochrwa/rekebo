@@ -255,6 +255,7 @@ Built — see [sprint-12-report.md](sprint-12-report.md) and the [S0–S12 retro
 > **S14 status 2026-12-23:** built, see [`sprint-14-report.md`](sprint-14-report.md). Recruiting suppliers is H-58.
 >
 > **S15 status 2026-12-24:** built, see [`sprint-15-report.md`](sprint-15-report.md).
+> **S16 status 2026-12-24:** built against a sandbox provider (no licensed aggregator yet, L-08), see [`sprint-16-report.md`](sprint-16-report.md).
 
 ## 5. Scope-cut ladder (apply in this order if behind)
 

@@ -3,6 +3,7 @@
 import { unwrap, type components } from '@rekebo/api-client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -10,6 +11,7 @@ import { useAuthManager } from '@/features/auth/auth-provider';
 import { useShop } from '@/features/dashboard/shop-shell';
 import { money } from '@/features/quotes/lib';
 import { problemRef } from '@/lib/api-errors';
+import { OnlinePay, inFlight } from './online-pay';
 import { PlanCard } from './plan-card';
 
 type Billing = components['schemas']['BillingOut'];
@@ -54,6 +56,11 @@ export function ShopBilling({ businessId }: { businessId: string }) {
   const b = view.data;
   const open = b?.open_invoice;
   const sub = b?.subscription;
+  // The newest attempt on the open invoice decides what the owner sees.
+  const attempt = open ? b?.payments?.find((p) => p.invoice_id === open.id) : undefined;
+  const asking = inFlight(attempt);
+  // Money we hold but have not applied: say so, and do not invite a second payment.
+  const held = attempt?.status === 'review' && !attempt.resolution;
   return (
     <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
       <h1 className="text-2xl font-bold">{tt('title')}</h1>
@@ -77,8 +84,11 @@ export function ShopBilling({ businessId }: { businessId: string }) {
             <section className="space-y-3 rounded-lg border border-teal-600 p-4" aria-labelledby="open-h">
               <h2 id="open-h" className="font-semibold">{tt('invoice', { ref: open.reference })} · {money(open.amount, open.currency)}</h2>
               {open.reject_reason ? <Alert kind="error">{tt(`reason.${open.reject_reason}` as never)}</Alert> : null}
-              {open.status === 'submitted' ? <Alert>{tt('waiting')}</Alert> : (
+              {held ? <Alert>{tt('online.review')}</Alert> : null}
+              {open.status === 'open' && owner && b.online_payment && !held ? <OnlinePay key={open.id} businessId={businessId} invoice={open} attempt={attempt} /> : null}
+              {open.status === 'submitted' ? <Alert>{tt('waiting')}</Alert> : asking || held ? null : (
                 <>
+                  {b.online_payment ? <h3 className="font-semibold">{tt('online.byHand')}</h3> : null}
                   <p className="text-sm">{b.pay_to.momo_pay_code ? tt('payHow', { amount: money(open.amount, open.currency), code: b.pay_to.momo_pay_code, name: b.pay_to.account_name, ref: open.reference }) : tt('payContact')}</p>
                   {owner ? (
                     <>
@@ -115,7 +125,7 @@ export function ShopBilling({ businessId }: { businessId: string }) {
           <section className="space-y-1">
             <h2 className="font-semibold">{tt('history')}</h2>
             {b.invoices.length === 0 ? <p className="text-sm text-gray-600">{tt('none')}</p> : (
-              <ul className="divide-y text-sm">{b.invoices.map((i) => <li key={i.id} className="flex justify-between py-2"><span>{i.reference} · {day(i.created_at)}</span><span>{money(i.amount, i.currency)} · {tt(`status.${i.status}`)}</span></li>)}</ul>
+              <ul className="divide-y text-sm">{b.invoices.map((i) => <li key={i.id} className="flex justify-between gap-2 py-2"><span>{i.reference} · {day(i.created_at)}</span><span>{money(i.amount, i.currency)} · {tt(`status.${i.status}`)}{i.status === 'paid' ? <> · <Link className="underline" href={`/shop/${businessId}/billing/receipt/${i.id}`}>{tt('online.receipt')}</Link></> : null}</span></li>)}</ul>
             )}
           </section>
         </>

@@ -26,7 +26,8 @@ async def test_advisor_is_open_but_a_device_needs_its_owner(make_env) -> None:  
 
 async def test_recommendation_follows_the_priority(make_env) -> None:  # type: ignore[no-untyped-def]
     at_daytime()
-    env = await make_env(otp_ip_limit=100)
+    # A wide fan-out: shops other tests leave in this district must not take these two's places.
+    env = await make_env(otp_ip_limit=100, request_fanout_size=500)
     shops, guest_token, _, request, _ = await matched_request(env, shops=2)
     request_id = request["id"]
     for (tokens, shop), total in zip(shops, (20000, 60000), strict=True):

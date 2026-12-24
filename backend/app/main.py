@@ -17,6 +17,7 @@ from app.api.v1 import (
     notifications,
     part_orders,
     parts,
+    payments,
     privacy,
     push,
     quotes,
@@ -36,10 +37,12 @@ from app.core.headers import BodyLimitMiddleware, SecurityHeadersMiddleware
 from app.core.logging import configure_logging
 from app.core.metrics import MetricsMiddleware
 from app.core.middleware import RequestContextMiddleware
+from app.core.payments import PaymentProvider
 from app.core.scanner import MalwareScanner
 from app.core.security import Hasher, build_keyring
 from app.core.storage import ObjectStorage
 from app.db.session import dispose_engine, get_sessionmaker
+from app.integrations.payments import build_payment_provider
 from app.integrations.registry import build_channel_registry
 from app.integrations.scanner import NoopScanner
 from app.integrations.storage import build_storage
@@ -68,7 +71,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     task: asyncio.Task[None] | None = None
     if settings.jobs_inline_in_api and settings.is_dev:
         registry = build_registry(build_deps(settings, app.state.identity.channels))
-        task = asyncio.create_task(run_dispatcher(settings, get_sessionmaker(), registry))
+        task = asyncio.create_task(
+            run_dispatcher(settings, get_sessionmaker(), registry, payments=app.state.payments)
+        )
     yield
     if task:
         task.cancel()
@@ -83,6 +88,7 @@ def create_app(
     channels: ChannelRegistry | None = None,
     storage: ObjectStorage | None = None,
     scanner: MalwareScanner | None = None,
+    payment_provider: PaymentProvider | None = None,
 ) -> FastAPI:
     settings = settings or get_settings()
     configure_logging(settings.log_level, json_output=settings.app_env != "local")
@@ -103,6 +109,7 @@ def create_app(
         channels=channels or build_channel_registry(settings),
         cipher=FieldCipher.from_settings(settings),
     )
+    app.state.payments = payment_provider or build_payment_provider(settings)
     storage = storage or build_storage(settings, hasher)
     media_ctx = MediaContext(settings=settings, storage=storage, scanner=scanner or NoopScanner())
     app.state.media = media_ctx
@@ -162,6 +169,7 @@ def create_app(
     v1.include_router(privacy.router)
     v1.include_router(intelligence.router)
     v1.include_router(billing.router)
+    v1.include_router(payments.router)
     v1.include_router(parts.router)
     v1.include_router(part_orders.router)
     v1.include_router(recommendations.router)

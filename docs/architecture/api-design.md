@@ -104,3 +104,6 @@ Nothing is public. Shop (`/v1/businesses/{id}`): `GET|PUT /supplier` (owner writ
 | `GET /businesses/{id}/part-asks`, `POST .../{line_id}/hold`, `/decline`, `/collected` | supplier owner, manager |
 | `GET /me/requests/{id}/recommendation`, `GET /public/requests/track/{token}/recommendation` | the customer |
 | `POST /advisor/repair-or-replace` | anyone; `device_id` needs its signed-in owner |
+
+## Sprint 16 endpoints (online payment)
+Shop (`/v1/businesses/{id}`): `POST /invoices/{iid}/payments` (owner, `Idempotency-Key`, optional `phone`), `POST /payments/{pid}/check` (owner, manager). `GET /subscription` adds `online_payment`, `payments` and each invoice's `paid_at`, `paid_via`. Provider: `POST /v1/webhooks/psp/{provider}` (signed; 200 once stored; 403 bad signature; 404 unless that provider is configured). Staff (`/v1/admin/billing`, `billing.manage`): `GET /payments?status=`, `POST /payments/{pid}/check|resolve`. See [ADR-0035](../adr/0035-online-payment-collection.md).

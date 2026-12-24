@@ -11,7 +11,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.uuid7 import uuid7
 from app.modules.ledger.models import LedgerAccount, LedgerEntry
 
-KINDS = {"receivable": "asset", "momo_clearing": "clearing", "subscription_revenue": "revenue"}
+KINDS = {
+    "receivable": "asset",
+    "momo_clearing": "clearing",
+    "subscription_revenue": "revenue",
+    # S16: money the payment provider has collected for us and not yet settled.
+    "psp_clearing": "clearing",
+    "psp_fees": "expense",
+    "unapplied_receipts": "liability",  # received, but no invoice could take it
+}
 
 
 @dataclass(frozen=True)

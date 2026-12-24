@@ -114,6 +114,13 @@ class Settings(BaseSettings):
     web_public_url: str = "http://localhost:3000"
     # Paying for a plan inside the mobile app; off until store policy is confirmed (ADR-0032).
     mobile_billing_payments_enabled: bool = False
+    # --- Online payment (S16, ADR-0035). `none` leaves only manual mobile money. The sandbox
+    # moves no money and is refused in production.
+    psp_provider: Literal["none", "sandbox"] = "none"
+    psp_webhook_secret: str | None = None  # verifies provider callbacks
+    psp_sandbox_fee_bps: int = Field(default=100, ge=0, le=1000)
+    psp_intent_ttl_seconds: int = Field(default=15 * 60, ge=60, le=24 * 60 * 60)
+    psp_hourly_limit: int = Field(default=5, ge=1)  # payment prompts one shop may send per hour
     # Sandbox first: Meta test number / Africa's Talking sandbox. Real traffic needs L-04.
     whatsapp_access_token: str | None = None
     whatsapp_phone_number_id: str | None = None
@@ -167,6 +174,10 @@ class Settings(BaseSettings):
     trusted_proxy_count: int = 0
 
     @property
+    def psp_signing_secret(self) -> str:
+        return self.psp_webhook_secret or "local-sandbox-only"  # required outside local/test
+
+    @property
     def is_production(self) -> bool:
         return self.app_env == "production"
 
@@ -187,6 +198,10 @@ class Settings(BaseSettings):
         if not self.is_dev:
             if self.otp_dev_fixed_code:
                 raise ValueError("OTP_DEV_FIXED_CODE is only allowed in local/test")
+            if self.psp_provider != "none" and len(self.psp_webhook_secret or "") < 32:
+                raise ValueError("PSP_WEBHOOK_SECRET (32+ characters) is required")
+            if self.psp_provider == "sandbox" and self.app_env == "production":
+                raise ValueError("PSP_PROVIDER=sandbox moves no money; not allowed in production")
             if self.otp_channel == "console":
                 raise ValueError("OTP_CHANNEL=console is only allowed in local/test")
             if not self.auth_hmac_key_base64:

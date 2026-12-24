@@ -132,12 +132,25 @@ async def unpaid(session: AsyncSession, business_id: UUID) -> Invoice | None:
 
 
 async def invoice_for_update(
-    session: AsyncSession, invoice_id: UUID, *, business_id: UUID | None = None
+    session: AsyncSession, invoice_id: UUID, *, business_id: UUID | None = None, fresh: bool = True
 ) -> Invoice:
-    stmt = select(Invoice).where(Invoice.id == invoice_id).with_for_update()
+    """Locked, and re-read even if this session saw the row before it was locked."""
+    stmt = (
+        select(Invoice)
+        .where(Invoice.id == invoice_id)
+        .with_for_update()
+        .execution_options(populate_existing=fresh)
+    )
     if business_id:
         stmt = stmt.where(Invoice.business_id == business_id)
     row = (await session.execute(stmt)).scalar_one_or_none()
+    if row is None:
+        raise NotFound("billing.invoice_not_found")
+    return row
+
+
+async def invoice(session: AsyncSession, invoice_id: UUID) -> Invoice:
+    row = await session.get(Invoice, invoice_id)
     if row is None:
         raise NotFound("billing.invoice_not_found")
     return row
@@ -224,21 +237,40 @@ async def confirm(
     actor_id: UUID,
     now: datetime,
 ) -> Subscription:
+    """Staff confirm a manual mobile-money payment."""
     if invoice.status != "submitted":
         raise _fail("billing.invoice_state", "There is no payment to confirm")
     if amount_received != invoice.amount:
         raise _fail("billing.amount_mismatch", "The amount received differs", 422)
-    invoice.status, invoice.paid_at, invoice.decided_by = "paid", now, actor_id
+    invoice.decided_by = actor_id
+    return await settle(
+        session, invoice, clearing="momo_clearing", ref_type="payment", ref_id=invoice.id, now=now
+    )
+
+
+async def settle(
+    session: AsyncSession,
+    invoice: Invoice,
+    *,
+    clearing: str,
+    ref_type: str,
+    ref_id: UUID,
+    now: datetime,
+) -> Subscription:
+    """Mark an unpaid invoice paid from money already received, and extend the subscription."""
+    if invoice.status not in UNPAID:
+        raise _fail("billing.invoice_state", "This invoice is not waiting for payment")
+    invoice.status, invoice.paid_at, invoice.reject_reason = "paid", now, None
     await ledger.post(
         session,
         lines=[
-            ledger.Line("momo_clearing", "debit"),
+            ledger.Line(clearing, "debit"),
             ledger.Line("receivable", "credit", invoice.business_id),
         ],
         amount=invoice.amount,
         currency=invoice.currency,
-        ref_type="payment",
-        ref_id=invoice.id,
+        ref_type=ref_type,
+        ref_id=ref_id,
         now=now,
     )
     sub = await subscription(session, invoice.business_id)

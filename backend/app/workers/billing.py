@@ -14,6 +14,7 @@ from app.modules.billing.models import ProofWindow
 from app.modules.billing.service import subscriptions as billing
 from app.modules.businesses import service as businesses
 from app.modules.notifications import service as notifications
+from app.modules.payments import service as payments
 from app.modules.requests import service as requests
 
 log = structlog.get_logger()
@@ -114,8 +115,15 @@ async def _advance(session: AsyncSession, sub_business_id: UUID, now: datetime) 
     key = f"{sub.id}:{sub.period_end.date()}"
     if now >= sub.period_end:
         pending = await billing.unpaid(session, sub.business_id)
-        # A payment waiting for our check never costs the shop its plan.
-        checking = pending is not None and pending.status == "submitted"
+        if pending is not None:  # hold it still: a provider callback may be settling it now
+            pending = await billing.invoice_for_update(session, pending.id)
+            if pending.status not in billing.UNPAID:
+                return  # just paid; the next sweep sees the new period
+        # A payment waiting for our check, or for the payer's answer, never costs the plan.
+        checking = pending is not None and (
+            pending.status == "submitted"
+            or await payments.in_flight(session, pending.id) is not None
+        )
         grace_over = (now - sub.period_end).days >= cfg.grace_days
         if not checking and (sub.cancel_at_period_end or grace_over):
             sub.status = "ended"

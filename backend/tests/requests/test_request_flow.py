@@ -119,7 +119,7 @@ async def test_guest_requests_merge_into_the_account(make_env) -> None:  # type:
 async def test_no_shop_means_unmatched_and_no_opt_in_means_silence(make_env) -> None:  # type: ignore[no-untyped-def]
     at_daytime()
     env = await make_env(otp_ip_limit=100)
-    token, _ = await guest(env)
+    token, phone = await guest(env)
     body = await request_body(env, district="NYAGATARE", notify_channels=[])
     r = await env.client.post(
         "/v1/requests", json=body, headers=headers(**{"X-Guest-Token": token})
@@ -128,7 +128,10 @@ async def test_no_shop_means_unmatched_and_no_opt_in_means_silence(make_env) -> 
     await worker.drain()
     tracked = (await env.client.get(f"/v1/public/requests/track/{r.json()['track_token']}")).json()
     assert tracked["status"] == "unmatched"
-    assert worker.sent == []
+    # The outbox is shared, so this worker may also send what earlier tests queued.
+    # Judge only what belongs to this guest and this request.
+    ours = (phone, r.json()["id"], r.json()["track_token"])
+    assert [m for m in worker.sent if any(x in f"{m.recipient} {m.variables}" for x in ours)] == []
 
 
 async def test_validation_idempotency_and_daily_limit(make_env) -> None:  # type: ignore[no-untyped-def]

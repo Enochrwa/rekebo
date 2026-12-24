@@ -106,6 +106,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/billing/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin Payments */
+        get: operations["admin_payments_v1_admin_billing_payments_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/payments/{payment_id}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin Check */
+        post: operations["admin_check_v1_admin_billing_payments__payment_id__check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/payments/{payment_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolve Payment
+         * @description Money that arrived but could not be applied: use it for the invoice, or record a refund.
+         */
+        post: operations["resolve_payment_v1_admin_billing_payments__payment_id__resolve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/billing/plans": {
         parameters: {
             query?: never;
@@ -1679,6 +1733,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/invoices/{invoice_id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start Payment
+         * @description Ask the provider to send an approval prompt to the payer's phone.
+         */
+        post: operations["start_payment_v1_businesses__business_id__invoices__invoice_id__payments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/items": {
         parameters: {
             query?: never;
@@ -2122,6 +2196,26 @@ export interface paths {
         put?: never;
         /** Still true: refresh the last-confirmed time (optionally with a new stock count) */
         post: operations["confirm_part_v1_businesses__business_id__parts__part_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/payments/{payment_id}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check Payment
+         * @description The state of one attempt, asking the provider first if it is still open and due.
+         */
+        post: operations["check_payment_v1_businesses__business_id__payments__payment_id__check_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4910,6 +5004,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/webhooks/psp/{provider_name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Psp Events
+         * @description Verify, store, and answer at once; the worker does the rest (api-design §5).
+         */
+        post: operations["psp_events_v1_webhooks_psp__provider_name__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/webhooks/sms-dlr": {
         parameters: {
             query?: never;
@@ -5027,6 +5141,10 @@ export interface components {
             momo_txn_id: string | null;
             /** Months */
             months: number;
+            /** Paid At */
+            paid_at: string | null;
+            /** Paid Via */
+            paid_via: ("manual" | "online") | null;
             /** Plan Code */
             plan_code: string;
             /** Reference */
@@ -5038,6 +5156,69 @@ export interface components {
              * @enum {string}
              */
             status: "open" | "submitted" | "paid" | "void";
+        };
+        /** AdminPaymentOut */
+        AdminPaymentOut: {
+            /** Amount */
+            amount: number;
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /** Business Name */
+            business_name: string;
+            /** Completed At */
+            completed_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Failure Code */
+            failure_code: string | null;
+            /** Fee */
+            fee: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Invoice Id
+             * Format: uuid
+             */
+            invoice_id: string;
+            /** Invoice Reference */
+            invoice_reference: string;
+            /** Phone Last4 */
+            phone_last4: string;
+            /** Provider */
+            provider: string;
+            /** Provider Ref */
+            provider_ref: string | null;
+            /** Received */
+            received: number | null;
+            /** Reference */
+            reference: string;
+            /** Resolution */
+            resolution: ("applied" | "refunded") | null;
+            /** Resolution Ref */
+            resolution_ref: string | null;
+            /** Review Reason */
+            review_reason: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "created" | "pending" | "succeeded" | "failed" | "expired" | "review";
         };
         /** AdminSupplierOut */
         AdminSupplierOut: {
@@ -5378,8 +5559,12 @@ export interface components {
             guarantee_months: components["schemas"]["WindowOut"][];
             /** Invoices */
             invoices: components["schemas"]["InvoiceOut"][];
+            /** Online Payment */
+            online_payment: boolean;
             open_invoice: components["schemas"]["InvoiceOut"] | null;
             pay_to: components["schemas"]["PayToOut"];
+            /** Payments */
+            payments: components["schemas"]["PaymentOut"][];
             /** Pilot Ends At */
             pilot_ends_at: string | null;
             /** Plan Code */
@@ -7047,6 +7232,10 @@ export interface components {
             momo_txn_id: string | null;
             /** Months */
             months: number;
+            /** Paid At */
+            paid_at: string | null;
+            /** Paid Via */
+            paid_via: ("manual" | "online") | null;
             /** Plan Code */
             plan_code: string;
             /** Reference */
@@ -8460,6 +8649,11 @@ export interface components {
                 [key: string]: string;
             };
         };
+        /** PayIn */
+        PayIn: {
+            /** Phone */
+            phone?: string | null;
+        };
         /** PayToOut */
         PayToOut: {
             /** Account Name */
@@ -8471,6 +8665,55 @@ export interface components {
         PaymentIn: {
             /** Momo Txn Id */
             momo_txn_id: string;
+        };
+        /**
+         * PaymentOut
+         * @description One attempt to pay an invoice online.
+         */
+        PaymentOut: {
+            /** Amount */
+            amount: number;
+            /** Completed At */
+            completed_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Failure Code */
+            failure_code: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Invoice Id
+             * Format: uuid
+             */
+            invoice_id: string;
+            /** Invoice Reference */
+            invoice_reference: string;
+            /** Phone Last4 */
+            phone_last4: string;
+            /** Reference */
+            reference: string;
+            /** Resolution */
+            resolution: ("applied" | "refunded") | null;
+            /** Review Reason */
+            review_reason: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "created" | "pending" | "succeeded" | "failed" | "expired" | "review";
         };
         /** PendingConsentOut */
         PendingConsentOut: {
@@ -9620,16 +9863,6 @@ export interface components {
             status: string;
             /** Urgency */
             urgency: string;
-        };
-        /** ResolveIn */
-        ResolveIn: {
-            /**
-             * Action
-             * @enum {string}
-             */
-            action: "dismiss" | "hide_review";
-            /** Hide Reason */
-            hide_reason?: ("abuse" | "not_a_customer" | "personal_data" | "spam" | "false_information" | "other") | null;
         };
         /** RespondIn */
         RespondIn: {
@@ -11046,6 +11279,16 @@ export interface components {
             /** Target */
             target: number;
         };
+        /** ResolveIn */
+        app__api__v1__payments__ResolveIn: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "apply" | "refunded";
+            /** Refund Ref */
+            refund_ref?: string | null;
+        };
         /** EvidenceIn */
         app__modules__businesses__schemas__verification__EvidenceIn: {
             /** Media Ids */
@@ -11117,6 +11360,16 @@ export interface components {
              * @enum {string}
              */
             visibility: "parties" | "staff";
+        };
+        /** ResolveIn */
+        app__modules__reviews__schemas__ResolveIn: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "dismiss" | "hide_review";
+            /** Hide Reason */
+            hide_reason?: ("abuse" | "not_a_customer" | "personal_data" | "spam" | "false_information" | "other") | null;
         };
         /** CategoryCount */
         app__modules__technicians__schemas__CategoryCount: {
@@ -11386,6 +11639,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BalanceOut"][];
+                };
+            };
+        };
+    };
+    admin_payments_v1_admin_billing_payments_get: {
+        parameters: {
+            query?: {
+                status?: "review" | "pending" | "created" | "succeeded" | "failed" | "expired";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPaymentOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_check_v1_admin_billing_payments__payment_id__check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                payment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPaymentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resolve_payment_v1_admin_billing_payments__payment_id__resolve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                payment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__api__v1__payments__ResolveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPaymentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -12414,7 +12764,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ResolveIn"];
+                "application/json": components["schemas"]["app__modules__reviews__schemas__ResolveIn"];
             };
         };
         responses: {
@@ -14709,6 +15059,44 @@ export interface operations {
             };
         };
     };
+    start_payment_v1_businesses__business_id__invoices__invoice_id__payments_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+                invoice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_items_v1_businesses__business_id__items_get: {
         parameters: {
             query?: {
@@ -15856,6 +16244,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PartOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_payment_v1_businesses__business_id__payments__payment_id__check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                payment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentOut"];
                 };
             };
             /** @description Validation Error */
@@ -21609,6 +22029,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    psp_events_v1_webhooks_psp__provider_name__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider_name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */
