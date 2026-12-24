@@ -24,6 +24,10 @@ PUBLIC: dict[tuple[str, str], str] = {
     ("GET", "/v1/device-catalogue"): "published Know-Your-Device pages",
     ("GET", "/v1/device-catalogue/{slug}"): "published profile only; drafts are 404",
     ("GET", "/v1/health-questions"): "static question list, no data",
+    (
+        "POST",
+        "/v1/advisor/repair-or-replace",
+    ): "pure rules on typed figures; a device needs sign-in",
     ("GET", "/v1/impact"): "aggregate estimate, suppressed below ten devices",
     ("GET", "/v1/plans"): "price list: what is on sale, no shop or personal data",
     ("GET", "/v1/businesses/slug-check"): "availability check while choosing a shop address",

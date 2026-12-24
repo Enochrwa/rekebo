@@ -5,6 +5,7 @@ import type { PartGradeCode } from '@rekebo/validators';
 import { useInfiniteQuery, useMutation } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState, type FormEvent } from 'react';
+import { OrderForm } from './order-form';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -37,6 +38,8 @@ export function PartsRadar({ businessId }: { businessId: string }) {
   const [inStock, setInStock] = useState(true);
   const [sort, setSort] = useState<Sort>('fresh');
   const [asked, setAsked] = useState<Asked | null>(null);
+  const ts = useTranslations('partOrders');
+  const [picked, setPicked] = useState<Found[]>([]);
 
   const results = useInfiniteQuery({
     queryKey: ['biz', businessId, 'parts-search', asked, lang],
@@ -51,6 +54,7 @@ export function PartsRadar({ businessId }: { businessId: string }) {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!ready) return;
+    setPicked([]);
     setAsked({
       ...(model[0] ? { model_id: model[0].id } : {}),
       ...(category ? { category_id: category } : {}),
@@ -61,6 +65,8 @@ export function PartsRadar({ businessId }: { businessId: string }) {
     });
   };
   const items = results.data?.pages.flatMap((p) => p.items) ?? [];
+  const toggle = (part: Found) =>
+    setPicked((now) => (now.some((x) => x.id === part.id) ? now.filter((x) => x.id !== part.id) : [...now.filter((x) => x.supplier.business_id !== part.supplier.business_id), part].slice(0, 5)));
   return (
     <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
       <h1 className="text-2xl font-bold">{tt('findTitle')}</h1>
@@ -83,8 +89,20 @@ export function PartsRadar({ businessId }: { businessId: string }) {
       <Problem error={results.error} />
       {results.isSuccess && items.length === 0 ? <Alert>{tt('noResults')} {tt('noResultsHint')}</Alert> : null}
       <ul className="space-y-3" aria-label={tr('parts.findTitle')}>
-        {items.map((p) => <Result key={p.id} part={p} businessId={businessId} />)}
+        {items.map((p) => <Result key={p.id} part={p} businessId={businessId} picked={picked.some((x) => x.id === p.id)} full={picked.length >= 5} onPick={() => toggle(p)} />)}
       </ul>
+      {asked && results.isSuccess ? (
+        <OrderForm
+          key={`${picked[0]?.category_id ?? asked.category_id ?? ''}`}
+          businessId={businessId}
+          categoryId={picked[0]?.category_id ?? asked.category_id ?? ''}
+          modelId={asked.model_id}
+          partIds={picked.map((p) => p.id)}
+          defaultTitle={picked[0]?.title ?? [model[0]?.name, asked.q].filter(Boolean).join(' ')}
+          hint={picked.length ? ts('askSelected', { count: picked.length }) : ts('askAuto')}
+          onSent={() => setPicked([])}
+        />
+      ) : null}
       {results.hasNextPage ? <Button variant="secondary" loading={results.isFetchingNextPage} onClick={() => void results.fetchNextPage()}>{tr('requests.loadMore')}</Button> : null}
     </main>
   );
@@ -92,7 +110,8 @@ export function PartsRadar({ businessId }: { businessId: string }) {
 
 const digits = (phone: string) => phone.replace(/\D/g, '');
 
-function Result({ part, businessId }: { part: Found; businessId: string }) {
+function Result({ part, businessId, picked, full, onPick }: { part: Found; businessId: string; picked: boolean; full: boolean; onPick: () => void }) {
+  const ts = useTranslations('partOrders');
   const tt = useTranslations('parts');
   const tq = useTranslations('quotes');
   const tr = useTranslations();
@@ -122,6 +141,8 @@ function Result({ part, businessId }: { part: Found; businessId: string }) {
         {s.contact_phone ? <a className="flex min-h-12 items-center text-teal-700 underline" href={`tel:${s.contact_phone}`}>{tt('call')}</a> : null}
         {whatsapp ? <a className="flex min-h-12 items-center text-teal-700 underline" target="_blank" rel="noreferrer" href={`https://wa.me/${digits(whatsapp)}?text=${encodeURIComponent(tt('whatsappText', { title: part.title }))}`}>WhatsApp</a> : null}
       </div>
+      {part.answer_rate ? <p className="text-sm text-gray-600">{ts('answers', part.answer_rate)}</p> : null}
+      <Checkbox label={ts('select')} checked={picked} disabled={!picked && full} onChange={onPick} />
       {report.isSuccess ? <Alert kind="success">{tt('reportSent')}</Alert> : (
         <details className="text-sm">
           <summary className="min-h-12 cursor-pointer content-center">{tt('reportPrompt')}</summary>

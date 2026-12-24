@@ -55,7 +55,7 @@ def test_paths_are_built_from_ids_only() -> None:
     )
     assert path_for("dispute.update_for_customer", {"dispute_id": "d1"}) == "/dispute?id=d1"
     assert path_for("dispute.update_for_shop", {"dispute_id": "d1", "business_id": bid}) == (
-        "/biz/b1/dispute?id=d1"
+        "/biz/b1/dispute?did=d1"
     )
     assert path_for("ticket.opened", {}) == "/repairs"
     assert path_for("privacy.export_ready", {}) == "/privacy"
@@ -229,3 +229,9 @@ async def test_client_config_advertises_push(make_env, monkeypatch) -> None:  # 
 
 async def test_client_config_cache_reset() -> None:
     get_settings.cache_clear()
+
+
+def test_part_request_alerts_open_the_right_side() -> None:
+    bid = "0190a0a0-0000-7000-8000-000000000001"
+    assert path_for("partreq.new", {"business_id": bid}) == f"/biz/{bid}/part-asks"
+    assert path_for("partorder.held", {"business_id": bid}) == f"/biz/{bid}/part-orders"

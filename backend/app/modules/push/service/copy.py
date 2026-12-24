@@ -64,6 +64,16 @@ _BY_PREFIX: Mapping[str, Words] = {
         "en": ("Your parts list", "Your parts list needs a look."),
         "fr": ("Votre liste de pièces", "Votre liste de pièces demande un coup d'œil."),
     },
+    "partreq.": {
+        "rw": ("Ibyuma bisimbura", "[rw-todo] Iduka rirasaba igikoresho ufite."),
+        "en": ("Part request", "There is news on a part request sent to you."),
+        "fr": ("Demande de pièce", "Du nouveau sur une demande de pièce reçue."),
+    },
+    "partorder.": {
+        "rw": ("Ibyuma bisimbura", "[rw-todo] Hari ibishya ku cyuma wasabye."),
+        "en": ("Your part request", "A supplier answered or your request changed."),
+        "fr": ("Votre demande de pièce", "Un fournisseur a répondu ou la demande a changé."),
+    },
     "privacy.export_ready": {
         "rw": ("Amakuru yawe", "Dosiye y'amakuru yawe irateguwe."),
         "en": ("Your data", "Your data export is ready."),
@@ -83,6 +93,8 @@ _TOPIC: tuple[tuple[str, str | None], ...] = (
     ("billing.", None),
     ("supplier.", None),
     ("parts.", None),
+    ("partreq.", None),
+    ("partorder.", None),
 )
 
 

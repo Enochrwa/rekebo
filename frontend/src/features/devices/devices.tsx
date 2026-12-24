@@ -402,6 +402,7 @@ export function DevicePage({ id }: { id: string }) {
         <p className="text-sm text-gray-600">{[d.category, ...identifierLines(d, t)].join(' · ')}</p>
         <p className="text-xs text-gray-600">{t(`passport.status.${d.status}`)}{d.provisional ? ` · ${t('passport.provisional')}` : ''}</p>
       </header>
+      {active ? <Link href={`/me/advisor?device=${d.id}`} className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-gray-300 px-4 font-semibold">{t('advisor.open')}</Link> : null}
       <ChainBadge chain={d.chain} t={t} />
       <Section title={t('passport.detail.history')}><Timeline events={d.events} t={t} /></Section>
       <Section title={t('passport.detail.public')}>

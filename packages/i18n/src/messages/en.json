@@ -756,7 +756,9 @@
       "summary": "Summary",
       "billing": "Plan",
       "findParts": "Find parts",
-      "supplier": "Supply parts"
+      "supplier": "Supply parts",
+      "partOrders": "Part requests",
+      "partAsks": "Requests to you"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -1461,6 +1463,19 @@
       "import_too_big": "Import 100 lines at most.",
       "search_needs_target": "Choose a model or part type, or type a name.",
       "search_limit": "Too many searches. Try again in an hour."
+    },
+    "partorder": {
+      "no_suppliers": "No supplier lists this part type yet. Your search is still counted.",
+      "too_many_suppliers": "Choose five suppliers at most.",
+      "limit_reached": "You have too many open requests. Finish or cancel some.",
+      "daily_limit": "You reached today’s limit of requests.",
+      "not_found": "That request no longer exists.",
+      "wrong_state": "This request changed. Refresh and look again.",
+      "hold_lapsed": "That offer has run out. Ask again.",
+      "supplier_unavailable": "That supplier is not available right now.",
+      "not_enough_stock": "Your listing does not have that many. Update the stock first.",
+      "offer_invalid": "Check the price, quality and time.",
+      "reason_invalid": "Choose a reason."
     }
   },
   "requests": {
@@ -1624,7 +1639,16 @@
       "supplier_rejected": "Your supplier application needs changes",
       "supplier_suspended": "Your parts listings are paused",
       "parts_confirm_due": "{count} part listing(s) need confirming",
-      "parts_reported": "A shop reported a problem with one of your parts"
+      "parts_reported": "A shop reported a problem with one of your parts",
+      "partreq_new": "A shop is asking for one of your parts",
+      "partreq_chosen": "A shop chose your offer",
+      "partreq_released": "A set-aside part is free again",
+      "partreq_collected": "A part request was marked collected",
+      "partorder_held": "A supplier set a part aside for you",
+      "partorder_declined": "A supplier cannot supply your part",
+      "partorder_withdrawn": "A supplier withdrew an offer",
+      "partorder_expired": "Your part request closed without a part",
+      "partorder_collected": "Your supplier marked the part collected"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -3166,5 +3190,149 @@
       "rejected": "Rejected",
       "suspended": "Suspended"
     }
+  },
+  "partOrders": {
+    "title": "Part requests",
+    "intro": "Ask up to five suppliers at once. Each can set the part aside; you pick one offer.",
+    "new": "Ask suppliers",
+    "askSelected": "Ask {count} selected supplier(s)",
+    "askAuto": "Or let Rekebo choose up to five suppliers for this part type.",
+    "select": "Include in request",
+    "maxSelected": "Five suppliers at most.",
+    "needCategory": "Choose a part type first.",
+    "what": "What do you need?",
+    "quantity": "Quantity",
+    "maxPrice": "Most you want to pay per part (optional)",
+    "note": "Note for the suppliers (optional)",
+    "send": "Send request",
+    "sent": "Request sent to {count} supplier(s).",
+    "viewRequests": "See your requests",
+    "active": "Active",
+    "closed": "Past",
+    "empty": "No requests here.",
+    "summary": "{quantity} × {category}",
+    "budget": "Up to {price} each",
+    "closesAt": "Waits for answers until {date}",
+    "listed": "Listed at {price}",
+    "heldUntil": "Set aside until {date}",
+    "overBudget": "Above your price",
+    "answers": "Answered {answered} of {asked} recent requests",
+    "accept": "Choose this offer",
+    "cancel": "Cancel request",
+    "collected": "I have the part",
+    "status": {
+      "open": "Waiting for offers",
+      "reserved": "Reserved for you",
+      "collected": "Collected",
+      "cancelled": "Cancelled",
+      "expired": "Closed without a part"
+    },
+    "line": {
+      "asked": "No answer yet",
+      "held": "Offer: set aside for you",
+      "chosen": "Your choice",
+      "collected": "Collected",
+      "declined": "Cannot supply",
+      "released": "Released"
+    },
+    "reason": {
+      "out_of_stock": "Not in stock",
+      "wrong_model": "Does not fit",
+      "cannot_supply": "Cannot supply it now",
+      "other": "Other reason"
+    },
+    "asksTitle": "Requests to you",
+    "asksIntro": "Shops asking for your parts. Setting a part aside takes it out of your stock until they decide.",
+    "yourListing": "Your listing: {title} ({stock} left)",
+    "price": "Your price per part (RWF)",
+    "holdFor": "Keep it for",
+    "hours": "{count} hours",
+    "warranty": "Warranty (days)",
+    "message": "Message (optional)",
+    "hold": "Set aside for them",
+    "decline": "I cannot supply it",
+    "markCollected": "They collected it",
+    "askStatus": {
+      "asked": "Needs your answer",
+      "held": "Set aside, waiting for their choice",
+      "chosen": "They chose you",
+      "collected": "Collected",
+      "declined": "You declined",
+      "released": "No longer needed"
+    }
+  },
+  "recommend": {
+    "title": "Which quote suits you?",
+    "intro": "Pick what matters most. No shop can pay to move up.",
+    "first": "Suggested: {shop}",
+    "closeCall": "The first two are about equal. Choose the one you trust.",
+    "best": "Best on: {factors}",
+    "weaker": "Weaker on: {factors}",
+    "how": "How this is worked out",
+    "weight": "{factor}: {percent}%",
+    "estimate": "An estimate from the quotes’ own figures. You decide.",
+    "priority": {
+      "balanced": "Balanced",
+      "price": "Price",
+      "quality": "Quality",
+      "speed": "Speed",
+      "nearby": "Close by"
+    },
+    "factor": {
+      "price": "price",
+      "parts": "part quality",
+      "time": "time",
+      "warranty": "warranty",
+      "distance": "distance",
+      "trust": "shop track record"
+    }
+  },
+  "advisor": {
+    "title": "Repair or replace?",
+    "intro": "Enter what the repair costs and what a comparable device would cost you. We add what we know about your device.",
+    "repairCost": "Repair price (RWF)",
+    "replacementCost": "Price of a comparable device (RWF)",
+    "age": "Age in months (optional)",
+    "condition": "How is it apart from this fault?",
+    "conditions": {
+      "unknown": "Not sure",
+      "works_well": "Works well",
+      "some_faults": "Some small faults",
+      "many_faults": "Many faults"
+    },
+    "run": "Get advice",
+    "verdict": {
+      "repair": "Repairing looks worth it",
+      "consider": "It could go either way",
+      "replace": "Replacing looks better"
+    },
+    "percent": "The repair is {percent}% of the price of a replacement.",
+    "saving": "Repairing keeps {amount} in your pocket.",
+    "extra": "Repairing costs {amount} more than replacing.",
+    "why": "Why",
+    "reason": {
+      "cost_small": "The repair is a small part of a replacement",
+      "cost_low": "The repair is much cheaper than a replacement",
+      "cost_moderate": "The repair is around half of a replacement",
+      "cost_high": "The repair is close to the price of a replacement",
+      "cost_very_high": "The repair costs most of a replacement or more",
+      "young": "The device is under two years old",
+      "old": "The device is over four years old",
+      "very_old": "The device is over six years old",
+      "support_ended": "The maker no longer sends updates",
+      "support_ending": "Updates end within a year",
+      "repaired_before": "It has been repaired more than once lately",
+      "repaired_often": "It has needed many repairs lately",
+      "many_faults": "It has several other faults",
+      "some_faults": "It has other small faults",
+      "works_well": "Otherwise it works well"
+    },
+    "battery": "Your last health check reported a swollen battery. Stop charging it and have a shop remove it, whatever you decide.",
+    "backup": "Before replacing: back up your data and erase the old device.",
+    "confidence": {
+      "low": "Based mostly on price. Add age and condition for a firmer view.",
+      "medium": "An estimate from the figures you gave and our records. You decide."
+    },
+    "open": "Should I repair or replace?"
   }
 }

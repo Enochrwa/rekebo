@@ -253,6 +253,8 @@ Built — see [sprint-12-report.md](sprint-12-report.md) and the [S0–S12 retro
 > **S13 status 2026-12-23:** built, see [`sprint-13-report.md`](sprint-13-report.md). Charging is not live until H-50 to H-55 are done.
 >
 > **S14 status 2026-12-23:** built, see [`sprint-14-report.md`](sprint-14-report.md). Recruiting suppliers is H-58.
+>
+> **S15 status 2026-12-24:** built, see [`sprint-15-report.md`](sprint-15-report.md).
 
 ## 5. Scope-cut ladder (apply in this order if behind)
 

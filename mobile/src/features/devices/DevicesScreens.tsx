@@ -140,6 +140,7 @@ export function DeviceScreen({ id }: { id: string }) {
   const th = useTheme();
   const auth = useAuthManager();
   const qc = useQueryClient();
+  const router = useRouter();
   const key = ['my-device', id, locale];
   const q = useQuery({ queryKey: key, queryFn: () => call(auth.client.GET('/v1/me/devices/{device_id}', { params: { path: { device_id: id }, query: { lang: locale as Lang } } })) });
   const path = { device_id: id };
@@ -178,6 +179,7 @@ export function DeviceScreen({ id }: { id: string }) {
       <Muted>{[d.category, ...identifierLines(d, tt)].join(' · ')}</Muted>
       <Muted>{`${t(`passport.status.${d.status}`)}${d.provisional ? ` · ${t('passport.provisional')}` : ''}`}</Muted>
       <ChainBadge chain={d.chain} />
+      {d.status === 'active' ? <Button title={t('advisor.open')} variant="secondary" onPress={() => push(router, `/advisor?device=${id}`)} testID="open-advisor" /> : null}
       {sub(t('passport.detail.history'))}
       <Timeline events={d.events} />
       {sub(t('passport.detail.public'))}

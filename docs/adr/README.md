@@ -37,3 +37,4 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0031](0031-intelligence-v1.md) | Intelligence v1: model profiles, truth labels, health checks, reminders, impact estimates |
 | [0032](0032-billing-manual-mobile-money.md) | Subscriptions by manual mobile money, Rekebo Proof, shop subdomains |
 | [0033](0033-parts-radar.md) | Parts Radar I: supplier onboarding, parts list with compatible models and last-confirmed time |
+| [0034](0034-reservations-and-recommendations.md) | Requests and reservations, six-factor recommendation, repair-or-replace advice |

@@ -19,6 +19,9 @@ def path_for(kind: str, ids: Mapping[str, object]) -> str:
     shop_side = kind.endswith("_for_shop") or kind == "request.new"
     if kind.startswith("billing."):
         return f"/biz/{business}/billing" if business else NOTICES
+    if kind.startswith(("partreq.", "partorder.")):
+        side = "part-asks" if kind.startswith("partreq.") else "part-orders"
+        return f"/biz/{business}/{side}" if business else NOTICES
     if kind.startswith(("supplier.", "parts.")):
         return f"/biz/{business}/supplier" if business else NOTICES
     if kind == "privacy.export_ready":
@@ -29,7 +32,7 @@ def path_for(kind: str, ids: Mapping[str, object]) -> str:
         return f"/messages/{conversation}" if conversation else "/messages"
     if kind.startswith("dispute."):
         if shop_side and business and dispute:
-            return f"/biz/{business}/dispute?id={dispute}"
+            return f"/biz/{business}/dispute?did={dispute}"
         return f"/dispute?id={dispute}" if dispute and not shop_side else NOTICES
     if kind.startswith("ticket."):
         return f"/biz/{business}/repairs" if shop_side and business else "/repairs"

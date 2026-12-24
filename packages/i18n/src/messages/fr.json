@@ -756,7 +756,9 @@
       "summary": "Bilan",
       "billing": "Offre",
       "findParts": "Trouver des pièces",
-      "supplier": "Vendre des pièces"
+      "supplier": "Vendre des pièces",
+      "partOrders": "Demandes de pièces",
+      "partAsks": "Demandes reçues"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -1461,6 +1463,19 @@
       "import_too_big": "Importez au plus 100 lignes.",
       "search_needs_target": "Choisissez un modèle ou un type, ou saisissez un nom.",
       "search_limit": "Trop de recherches. Réessayez dans une heure."
+    },
+    "partorder": {
+      "no_suppliers": "Aucun fournisseur ne propose encore ce type de pièce.",
+      "too_many_suppliers": "Choisissez cinq fournisseurs au maximum.",
+      "limit_reached": "Vous avez trop de demandes ouvertes. Terminez-en ou annulez-en.",
+      "daily_limit": "Vous avez atteint la limite de demandes du jour.",
+      "not_found": "Cette demande n’existe plus.",
+      "wrong_state": "Cette demande a changé. Actualisez et regardez à nouveau.",
+      "hold_lapsed": "Cette offre a expiré. Redemandez.",
+      "supplier_unavailable": "Ce fournisseur n’est pas disponible pour le moment.",
+      "not_enough_stock": "Votre annonce n’en a pas autant. Mettez d’abord le stock à jour.",
+      "offer_invalid": "Vérifiez le prix, la qualité et la durée.",
+      "reason_invalid": "Choisissez une raison."
     }
   },
   "requests": {
@@ -1624,7 +1639,16 @@
       "supplier_rejected": "Votre demande fournisseur doit être complétée",
       "supplier_suspended": "Vos annonces de pièces sont suspendues",
       "parts_confirm_due": "{count} annonce(s) de pièces à confirmer",
-      "parts_reported": "Un atelier a signalé un problème sur une de vos pièces"
+      "parts_reported": "Un atelier a signalé un problème sur une de vos pièces",
+      "partreq_new": "Une boutique demande une de vos pièces",
+      "partreq_chosen": "Une boutique a choisi votre offre",
+      "partreq_released": "Une pièce réservée est de nouveau libre",
+      "partreq_collected": "Une demande de pièce est marquée récupérée",
+      "partorder_held": "Un fournisseur vous a réservé une pièce",
+      "partorder_declined": "Un fournisseur ne peut pas fournir votre pièce",
+      "partorder_withdrawn": "Un fournisseur a retiré une offre",
+      "partorder_expired": "Votre demande de pièce s’est clôturée sans pièce",
+      "partorder_collected": "Votre fournisseur a marqué la pièce récupérée"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -3166,5 +3190,149 @@
       "rejected": "Refusés",
       "suspended": "Suspendus"
     }
+  },
+  "partOrders": {
+    "title": "Demandes de pièces",
+    "intro": "Demandez jusqu’à cinq fournisseurs à la fois. Chacun peut réserver la pièce ; vous choisissez une offre.",
+    "new": "Demander aux fournisseurs",
+    "askSelected": "Demander {count} fournisseur(s) choisi(s)",
+    "askAuto": "Ou laissez Rekebo choisir jusqu’à cinq fournisseurs pour ce type de pièce.",
+    "select": "Inclure dans la demande",
+    "maxSelected": "Cinq fournisseurs au maximum.",
+    "needCategory": "Choisissez d’abord un type de pièce.",
+    "what": "De quoi avez-vous besoin ?",
+    "quantity": "Quantité",
+    "maxPrice": "Prix maximum par pièce (facultatif)",
+    "note": "Note aux fournisseurs (facultatif)",
+    "send": "Envoyer la demande",
+    "sent": "Demande envoyée à {count} fournisseur(s).",
+    "viewRequests": "Voir vos demandes",
+    "active": "En cours",
+    "closed": "Passées",
+    "empty": "Aucune demande ici.",
+    "summary": "{quantity} × {category}",
+    "budget": "Jusqu’à {price} l’unité",
+    "closesAt": "Attend les réponses jusqu’au {date}",
+    "listed": "Affiché à {price}",
+    "heldUntil": "Réservé jusqu’au {date}",
+    "overBudget": "Au-dessus de votre prix",
+    "answers": "A répondu à {answered} demandes récentes sur {asked}",
+    "accept": "Choisir cette offre",
+    "cancel": "Annuler la demande",
+    "collected": "J’ai la pièce",
+    "status": {
+      "open": "En attente d’offres",
+      "reserved": "Réservée pour vous",
+      "collected": "Récupérée",
+      "cancelled": "Annulée",
+      "expired": "Clôturée sans pièce"
+    },
+    "line": {
+      "asked": "Pas encore de réponse",
+      "held": "Offre : réservée pour vous",
+      "chosen": "Votre choix",
+      "collected": "Récupérée",
+      "declined": "Ne peut pas fournir",
+      "released": "Libérée"
+    },
+    "reason": {
+      "out_of_stock": "Rupture de stock",
+      "wrong_model": "Ne convient pas",
+      "cannot_supply": "Ne peut pas la fournir maintenant",
+      "other": "Autre raison"
+    },
+    "asksTitle": "Demandes reçues",
+    "asksIntro": "Des boutiques demandent vos pièces. Réserver une pièce la retire de votre stock jusqu’à leur décision.",
+    "yourListing": "Votre annonce : {title} ({stock} restantes)",
+    "price": "Votre prix par pièce (RWF)",
+    "holdFor": "Garder pendant",
+    "hours": "{count} heures",
+    "warranty": "Garantie (jours)",
+    "message": "Message (facultatif)",
+    "hold": "Réserver pour eux",
+    "decline": "Je ne peux pas la fournir",
+    "markCollected": "Ils l’ont récupérée",
+    "askStatus": {
+      "asked": "Votre réponse est attendue",
+      "held": "Réservée, en attente de leur choix",
+      "chosen": "Ils vous ont choisi",
+      "collected": "Récupérée",
+      "declined": "Vous avez refusé",
+      "released": "Plus nécessaire"
+    }
+  },
+  "recommend": {
+    "title": "Quel devis vous convient ?",
+    "intro": "Choisissez ce qui compte le plus. Aucune boutique ne peut payer pour monter.",
+    "first": "Suggestion : {shop}",
+    "closeCall": "Les deux premiers sont à peu près égaux. Choisissez celui en qui vous avez confiance.",
+    "best": "Meilleur sur : {factors}",
+    "weaker": "Moins bon sur : {factors}",
+    "how": "Comment c’est calculé",
+    "weight": "{factor} : {percent} %",
+    "estimate": "Une estimation à partir des chiffres des devis. C’est vous qui décidez.",
+    "priority": {
+      "balanced": "Équilibré",
+      "price": "Prix",
+      "quality": "Qualité",
+      "speed": "Rapidité",
+      "nearby": "Proximité"
+    },
+    "factor": {
+      "price": "prix",
+      "parts": "qualité des pièces",
+      "time": "délai",
+      "warranty": "garantie",
+      "distance": "distance",
+      "trust": "antécédents de la boutique"
+    }
+  },
+  "advisor": {
+    "title": "Réparer ou remplacer ?",
+    "intro": "Indiquez le coût de la réparation et le prix d’un appareil comparable. Nous ajoutons ce que nous savons de votre appareil.",
+    "repairCost": "Prix de la réparation (RWF)",
+    "replacementCost": "Prix d’un appareil comparable (RWF)",
+    "age": "Âge en mois (facultatif)",
+    "condition": "Et à part cette panne ?",
+    "conditions": {
+      "unknown": "Je ne sais pas",
+      "works_well": "Fonctionne bien",
+      "some_faults": "Quelques petits défauts",
+      "many_faults": "Beaucoup de défauts"
+    },
+    "run": "Obtenir un avis",
+    "verdict": {
+      "repair": "La réparation semble en valoir la peine",
+      "consider": "Les deux se défendent",
+      "replace": "Le remplacement semble préférable"
+    },
+    "percent": "La réparation coûte {percent} % du prix d’un remplacement.",
+    "saving": "Réparer vous fait économiser {amount}.",
+    "extra": "Réparer coûte {amount} de plus que remplacer.",
+    "why": "Pourquoi",
+    "reason": {
+      "cost_small": "La réparation est une petite part d’un remplacement",
+      "cost_low": "La réparation est bien moins chère qu’un remplacement",
+      "cost_moderate": "La réparation coûte environ la moitié d’un remplacement",
+      "cost_high": "La réparation approche le prix d’un remplacement",
+      "cost_very_high": "La réparation coûte presque autant qu’un remplacement ou plus",
+      "young": "L’appareil a moins de deux ans",
+      "old": "L’appareil a plus de quatre ans",
+      "very_old": "L’appareil a plus de six ans",
+      "support_ended": "Le fabricant n’envoie plus de mises à jour",
+      "support_ending": "Les mises à jour s’arrêtent dans l’année",
+      "repaired_before": "Il a été réparé plusieurs fois récemment",
+      "repaired_often": "Il a eu beaucoup de réparations récemment",
+      "many_faults": "Il a plusieurs autres défauts",
+      "some_faults": "Il a d’autres petits défauts",
+      "works_well": "Sinon il fonctionne bien"
+    },
+    "battery": "Votre dernier contrôle signalait une batterie gonflée. Ne la rechargez plus et faites-la retirer par une boutique, quoi que vous décidiez.",
+    "backup": "Avant de remplacer : sauvegardez vos données et effacez l’ancien appareil.",
+    "confidence": {
+      "low": "Basé surtout sur le prix. Ajoutez l’âge et l’état pour un avis plus sûr.",
+      "medium": "Une estimation à partir de vos chiffres et de nos dossiers. C’est vous qui décidez."
+    },
+    "open": "Réparer ou remplacer ?"
   }
 }

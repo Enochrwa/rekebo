@@ -75,6 +75,9 @@ Status: `open` · `in progress` · `done (date, who)`.
 | H-57 | WhatsApp or SMS billing reminders: decide and get templates approved (today: in-app and push only) | Founder | Off-app reminders | Decision recorded | open |
 | H-58 | Recruit and vet the first parts suppliers (Stage 5 gate: 50); decide what a moderator checks before approving | Founder | Parts Radar being useful | First suppliers approved, criteria written down | open |
 | H-59 | **Revoke the GitHub token pasted into the Sprint 14 chat** (and any still open from H-01, H-47, H-48) | Repo owner | Nothing technical; it has write access | Token shows revoked | open |
+| H-60 | Translate the Sprint 15 strings into Kinyarwanda and check the French | Founder + copywriter | rw users of part requests and advice | No `[rw-todo]` in `partOrders`, `recommend`, `advisor` | open |
+| H-61 | Check the recommendation weights and advisor thresholds with technicians and customers | Founder | Trust in the advice | Feedback recorded, ADR-0034 updated | open |
+| H-62 | **Revoke the GitHub token pasted into the Sprint 15 chat** | Repo owner | Nothing technical; it has write access | Token shows revoked | open |
 
 ## F. Not a task, a reminder
 Passkeys (second factor on the device itself) were left out of Sprint 11 on purpose ([ADR-0029](../adr/0029-staff-second-step.md)). Revisit after launch when more staff are on modern phones.

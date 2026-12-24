@@ -231,6 +231,12 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 "(gen_random_uuid(), :b, (SELECT id FROM device_models LIMIT 1), current_date, true)",
                 "INSERT INTO part_search_usage (id, business_id, window_start, searches) VALUES "
                 "(gen_random_uuid(), :b, date_trunc('hour', now()), 1)",
+                # Sprint 15: requests to suppliers
+                "INSERT INTO part_requests (id, business_id, category_id, title, quantity, expires_at) "
+                "VALUES (gen_random_uuid(), :b, (SELECT id FROM categories WHERE slug = 'screens'), "
+                "'A screen', 1, now())",
+                "INSERT INTO part_request_lines (id, business_id, requester_business_id, request_id) "
+                "VALUES (gen_random_uuid(), :b, :b, (SELECT id FROM part_requests WHERE business_id = :b))",
             ):
                 await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:
