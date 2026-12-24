@@ -1,13 +1,14 @@
 import type { components } from '@rekebo/api-client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, Share, Text, View } from 'react-native';
 import { useAuthManager } from '@/auth/auth-provider';
 import { type T } from '@/features/devices/model';
 import { money } from '@/features/quotes/model';
 import { call } from '@/lib/call';
 import { useFlags } from '@/lib/client-config';
 import { useI18n } from '@/lib/i18n';
+import { OnlinePay, inFlight } from './OnlinePay';
 import { Banner, Button, Card, Chip, ErrorBanner, Heading, Loading, Muted, RetryBlock, TextField, useTheme } from '@/ui';
 
 type BillingView = components['schemas']['BillingOut'];
@@ -48,6 +49,11 @@ export function BillingScreen({ businessId }: { businessId: string }) {
   const b = view.data;
   const open = b?.open_invoice;
   const sub = b?.subscription;
+  // The newest attempt on the open invoice decides what the owner sees.
+  const attempt = open ? b?.payments?.find((p) => p.invoice_id === open.id) : undefined;
+  const asking = inFlight(attempt);
+  // Money we hold but have not applied: say so, and do not invite a second payment.
+  const held = attempt?.status === 'review' && !attempt.resolution;
 
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
@@ -76,8 +82,11 @@ export function BillingScreen({ businessId }: { businessId: string }) {
                 <Text style={{ color: th.text, fontWeight: '700' }}>{`${tt('billing.invoice', { ref: open.reference })} · ${money(open.amount)}`}</Text>
                 {open.reject_reason ? <Banner kind="error">{tt(`billing.reason.${open.reject_reason}`)}</Banner> : null}
                 {open.status === 'submitted' ? <Muted>{t('billing.waiting')}</Muted> : null}
-                {open.status === 'open' && canPay ? (
+                {held ? <Banner>{t('billing.online.review')}</Banner> : null}
+                {open.status === 'open' && canPay && owner && b.online_payment && !held ? <OnlinePay key={open.id} businessId={businessId} invoice={open} attempt={attempt} newKey={newKey} /> : null}
+                {open.status === 'open' && canPay && !asking && !held ? (
                   <>
+                    {b.online_payment ? <Text accessibilityRole="header" style={{ color: th.text, fontWeight: '700' }}>{t('billing.online.byHand')}</Text> : null}
                     <Muted>{b.pay_to.momo_pay_code ? tt('billing.payHow', { amount: money(open.amount), code: b.pay_to.momo_pay_code, name: b.pay_to.account_name, ref: open.reference }) : t('billing.payContact')}</Muted>
                     {owner ? (
                       <>
@@ -107,7 +116,28 @@ export function BillingScreen({ businessId }: { businessId: string }) {
           {b.guarantee_months.map((w) => <Muted key={w.starts_at}>{`${day(w.starts_at)} – ${day(w.ends_at)}: ${tt(`billing.window.${w.status}`)}`}</Muted>)}
           <Text accessibilityRole="header" style={{ color: th.text, fontWeight: '700' }}>{t('billing.history')}</Text>
           {b.invoices.length === 0 ? <Muted>{t('billing.none')}</Muted> : null}
-          {b.invoices.map((i) => <Muted key={i.id}>{`${i.reference} · ${day(i.created_at)} · ${money(i.amount)} · ${tt(`billing.status.${i.status}`)}`}</Muted>)}
+          {b.invoices.map((i) => (
+            <View key={i.id} style={{ gap: 4 }}>
+              <Muted>{`${i.reference} · ${day(i.created_at)} · ${money(i.amount)} · ${tt(`billing.status.${i.status}`)}`}</Muted>
+              {i.status === 'paid' && i.paid_at ? (
+                <Button
+                  variant="ghost"
+                  testID={`receipt-${i.id}`}
+                  title={`${t('billing.online.receipt')} ${i.reference}`}
+                  onPress={() => void Share.share({ message: [
+                    t('billing.receipt.title'),
+                    `${t('billing.receipt.shop')}: ${shop.data?.name ?? ''}`,
+                    `${t('billing.receipt.invoice')}: ${i.reference}`,
+                    `${t('billing.receipt.plan')}: ${tt(`billing.plan.${i.plan_code}`)}`,
+                    `${t('billing.receipt.months')}: ${i.months}`,
+                    `${t('billing.receipt.amount')}: ${money(i.amount)}`,
+                    `${t('billing.receipt.paidOn')}: ${day(i.paid_at!)}`,
+                    `${t('billing.receipt.method')}: ${t(i.paid_via === 'online' ? 'billing.receipt.online' : 'billing.receipt.manual')}`,
+                  ].join('\n') })}
+                />
+              ) : null}
+            </View>
+          ))}
         </>
       ) : null}
     </ScrollView>
