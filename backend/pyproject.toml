@@ -83,6 +83,7 @@ name = "Layers inside a module: api -> service -> repo -> models"
 type = "layers"
 layers = ["api", "service", "repo", "models"]
 containers = [
+  "app.modules.payments", "app.modules.ledger", "app.modules.billing",
   "app.modules.identity", "app.modules.businesses", "app.modules.catalog",
   "app.modules.requests", "app.modules.quotes", "app.modules.tickets", "app.modules.reviews",
   "app.modules.devices", "app.modules.passport", "app.modules.notifications",
@@ -225,6 +226,24 @@ source_modules = [
 ]
 forbidden_modules = ["app.modules.billing.repo", "app.modules.billing.models", "app.modules.billing.api"]
 allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Other modules reach payments only through its service facade"
+type = "forbidden"
+source_modules = [
+  "app.modules.audit", "app.modules.notifications", "app.modules.businesses",
+  "app.modules.catalog", "app.modules.devices", "app.modules.quotes", "app.modules.tickets",
+  "app.modules.requests", "app.modules.billing", "app.modules.ledger", "app.modules.admin",
+  "app.api", "app.workers",
+]
+forbidden_modules = ["app.modules.payments.models"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Payments knows nothing of plans or invoices"
+type = "forbidden"
+source_modules = ["app.modules.payments"]
+forbidden_modules = ["app.modules.billing", "app.modules.ledger", "app.modules.businesses"]
 
 [[tool.importlinter.contracts]]
 name = "Other modules reach geo only through its service facade"

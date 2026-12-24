@@ -40,6 +40,7 @@ from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
 from app.modules.tickets.service import pure as ticket_rules
 from app.workers import chat_alerts, passport_bridge
+from app.workers import payments as collection
 from app.workers.dispatcher import HandlerRegistry, RetryLater
 
 REVIEW_INVITE = "ticket.review_invite"
@@ -642,6 +643,10 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
         if outcome.failed and not outcome.sent:
             raise RetryLater("push_unavailable")
 
+    async def payment_event(session: AsyncSession, payload: dict[str, object]) -> None:
+        await collection.process_event(session, UUID(str(payload["event_row_id"])))
+
+    registry.register(collection.EVENT_TOPIC, payment_event)
     registry.register(push.SEND_TOPIC, push_send)
     registry.register(requests.CREATED, request_created)
     registry.register(requests.RECIPIENT_ADDED, recipient_added)

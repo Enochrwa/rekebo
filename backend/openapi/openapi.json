@@ -121,6 +121,33 @@
             "title": "Months",
             "type": "integer"
           },
+          "paid_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid At"
+          },
+          "paid_via": {
+            "anyOf": [
+              {
+                "enum": [
+                  "manual",
+                  "online"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid Via"
+          },
           "plan_code": {
             "title": "Plan Code",
             "type": "string"
@@ -163,10 +190,192 @@
           "created_at",
           "momo_txn_id",
           "reject_reason",
+          "paid_at",
+          "paid_via",
           "business_id",
           "business_name"
         ],
         "title": "AdminInvoiceOut",
+        "type": "object"
+      },
+      "AdminPaymentOut": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "business_name": {
+            "title": "Business Name",
+            "type": "string"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "failure_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Code"
+          },
+          "fee": {
+            "title": "Fee",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "invoice_id": {
+            "format": "uuid",
+            "title": "Invoice Id",
+            "type": "string"
+          },
+          "invoice_reference": {
+            "title": "Invoice Reference",
+            "type": "string"
+          },
+          "phone_last4": {
+            "title": "Phone Last4",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "provider_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Ref"
+          },
+          "received": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "enum": [
+                  "applied",
+                  "refunded"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution"
+          },
+          "resolution_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution Ref"
+          },
+          "review_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Reason"
+          },
+          "status": {
+            "enum": [
+              "created",
+              "pending",
+              "succeeded",
+              "failed",
+              "expired",
+              "review"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "invoice_id",
+          "invoice_reference",
+          "reference",
+          "amount",
+          "currency",
+          "status",
+          "failure_code",
+          "review_reason",
+          "resolution",
+          "phone_last4",
+          "expires_at",
+          "created_at",
+          "completed_at",
+          "business_id",
+          "business_name",
+          "provider",
+          "provider_ref",
+          "received",
+          "fee",
+          "resolution_ref"
+        ],
+        "title": "AdminPaymentOut",
         "type": "object"
       },
       "AdminSupplierOut": {
@@ -991,6 +1200,10 @@
             "title": "Invoices",
             "type": "array"
           },
+          "online_payment": {
+            "title": "Online Payment",
+            "type": "boolean"
+          },
           "open_invoice": {
             "anyOf": [
               {
@@ -1003,6 +1216,13 @@
           },
           "pay_to": {
             "$ref": "#/components/schemas/PayToOut"
+          },
+          "payments": {
+            "items": {
+              "$ref": "#/components/schemas/PaymentOut"
+            },
+            "title": "Payments",
+            "type": "array"
           },
           "pilot_ends_at": {
             "anyOf": [
@@ -1042,7 +1262,9 @@
           "pay_to",
           "open_invoice",
           "invoices",
-          "guarantee_months"
+          "guarantee_months",
+          "online_payment",
+          "payments"
         ],
         "title": "BillingOut",
         "type": "object"
@@ -5875,6 +6097,33 @@
             "title": "Months",
             "type": "integer"
           },
+          "paid_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid At"
+          },
+          "paid_via": {
+            "anyOf": [
+              {
+                "enum": [
+                  "manual",
+                  "online"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid Via"
+          },
           "plan_code": {
             "title": "Plan Code",
             "type": "string"
@@ -5916,7 +6165,9 @@
           "due_at",
           "created_at",
           "momo_txn_id",
-          "reject_reason"
+          "reject_reason",
+          "paid_at",
+          "paid_via"
         ],
         "title": "InvoiceOut",
         "type": "object"
@@ -9843,6 +10094,24 @@
         "title": "PassportKeysOut",
         "type": "object"
       },
+      "PayIn": {
+        "properties": {
+          "phone": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          }
+        },
+        "title": "PayIn",
+        "type": "object"
+      },
       "PayToOut": {
         "properties": {
           "account_name": {
@@ -9874,6 +10143,130 @@
           "momo_txn_id"
         ],
         "title": "PaymentIn",
+        "type": "object"
+      },
+      "PaymentOut": {
+        "description": "One attempt to pay an invoice online.",
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "failure_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Code"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "invoice_id": {
+            "format": "uuid",
+            "title": "Invoice Id",
+            "type": "string"
+          },
+          "invoice_reference": {
+            "title": "Invoice Reference",
+            "type": "string"
+          },
+          "phone_last4": {
+            "title": "Phone Last4",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "enum": [
+                  "applied",
+                  "refunded"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution"
+          },
+          "review_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Reason"
+          },
+          "status": {
+            "enum": [
+              "created",
+              "pending",
+              "succeeded",
+              "failed",
+              "expired",
+              "review"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "invoice_id",
+          "invoice_reference",
+          "reference",
+          "amount",
+          "currency",
+          "status",
+          "failure_code",
+          "review_reason",
+          "resolution",
+          "phone_last4",
+          "expires_at",
+          "created_at",
+          "completed_at"
+        ],
+        "title": "PaymentOut",
         "type": "object"
       },
       "PendingConsentOut": {
@@ -13062,42 +13455,6 @@
           "expires_at"
         ],
         "title": "RequestSummaryOut",
-        "type": "object"
-      },
-      "ResolveIn": {
-        "properties": {
-          "action": {
-            "enum": [
-              "dismiss",
-              "hide_review"
-            ],
-            "title": "Action",
-            "type": "string"
-          },
-          "hide_reason": {
-            "anyOf": [
-              {
-                "enum": [
-                  "abuse",
-                  "not_a_customer",
-                  "personal_data",
-                  "spam",
-                  "false_information",
-                  "other"
-                ],
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Hide Reason"
-          }
-        },
-        "required": [
-          "action"
-        ],
-        "title": "ResolveIn",
         "type": "object"
       },
       "RespondIn": {
@@ -17108,6 +17465,36 @@
         "title": "WindowOut",
         "type": "object"
       },
+      "app__api__v1__payments__ResolveIn": {
+        "properties": {
+          "action": {
+            "enum": [
+              "apply",
+              "refunded"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "refund_ref": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "minLength": 4,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refund Ref"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "ResolveIn",
+        "type": "object"
+      },
       "app__modules__businesses__schemas__verification__EvidenceIn": {
         "properties": {
           "media_ids": {
@@ -17266,6 +17653,42 @@
           "created_at"
         ],
         "title": "EventOut",
+        "type": "object"
+      },
+      "app__modules__reviews__schemas__ResolveIn": {
+        "properties": {
+          "action": {
+            "enum": [
+              "dismiss",
+              "hide_review"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "hide_reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "abuse",
+                  "not_a_customer",
+                  "personal_data",
+                  "spam",
+                  "false_information",
+                  "other"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hide Reason"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "ResolveIn",
         "type": "object"
       },
       "app__modules__technicians__schemas__CategoryCount": {
@@ -17861,6 +18284,158 @@
         "summary": "Ledger Balance",
         "tags": [
           "billing"
+        ]
+      }
+    },
+    "/v1/admin/billing/payments": {
+      "get": {
+        "operationId": "admin_payments_v1_admin_billing_payments_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "default": "review",
+              "enum": [
+                "review",
+                "pending",
+                "created",
+                "succeeded",
+                "failed",
+                "expired"
+              ],
+              "title": "Status",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminPaymentOut"
+                  },
+                  "title": "Response Admin Payments V1 Admin Billing Payments Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Admin Payments",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/v1/admin/billing/payments/{payment_id}/check": {
+      "post": {
+        "operationId": "admin_check_v1_admin_billing_payments__payment_id__check_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "payment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Payment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPaymentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Admin Check",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/v1/admin/billing/payments/{payment_id}/resolve": {
+      "post": {
+        "description": "Money that arrived but could not be applied: use it for the invoice, or record a refund.",
+        "operationId": "resolve_payment_v1_admin_billing_payments__payment_id__resolve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "payment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Payment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/app__api__v1__payments__ResolveIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPaymentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resolve Payment",
+        "tags": [
+          "payments"
         ]
       }
     },
@@ -19421,7 +19996,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ResolveIn"
+                "$ref": "#/components/schemas/app__modules__reviews__schemas__ResolveIn"
               }
             }
           },
@@ -23330,6 +23905,79 @@
         ]
       }
     },
+    "/v1/businesses/{business_id}/invoices/{invoice_id}/payments": {
+      "post": {
+        "description": "Ask the provider to send an approval prompt to the payer's phone.",
+        "operationId": "start_payment_v1_businesses__business_id__invoices__invoice_id__payments_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "invoice_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invoice Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Payment",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
     "/v1/businesses/{business_id}/items": {
       "get": {
         "operationId": "list_items_v1_businesses__business_id__items_get",
@@ -25653,6 +26301,60 @@
         "summary": "Still true: refresh the last-confirmed time (optionally with a new stock count)",
         "tags": [
           "parts"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/payments/{payment_id}/check": {
+      "post": {
+        "description": "The state of one attempt, asking the provider first if it is still open and due.",
+        "operationId": "check_payment_v1_businesses__business_id__payments__payment_id__check_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "payment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Payment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Check Payment",
+        "tags": [
+          "payments"
         ]
       }
     },
@@ -35600,6 +36302,48 @@
         "summary": "Create Review",
         "tags": [
           "tickets"
+        ]
+      }
+    },
+    "/v1/webhooks/psp/{provider_name}": {
+      "post": {
+        "description": "Verify, store, and answer at once; the worker does the rest (api-design \u00a75).",
+        "operationId": "psp_events_v1_webhooks_psp__provider_name__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "provider_name",
+            "required": true,
+            "schema": {
+              "title": "Provider Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Psp Events",
+        "tags": [
+          "payments",
+          "webhooks"
         ]
       }
     },

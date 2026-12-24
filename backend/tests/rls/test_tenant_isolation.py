@@ -237,6 +237,10 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 "'A screen', 1, now())",
                 "INSERT INTO part_request_lines (id, business_id, requester_business_id, request_id) "
                 "VALUES (gen_random_uuid(), :b, :b, (SELECT id FROM part_requests WHERE business_id = :b))",
+                # Sprint 16: online payment attempts
+                "INSERT INTO payment_intents (id, business_id, invoice_id, provider, reference, amount, "
+                "currency, expires_at) VALUES (gen_random_uuid(), :b, (SELECT id FROM invoices WHERE "
+                "reference = :code), 'sandbox', CAST(:code AS varchar), 100, 'RWF', now())",
             ):
                 await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:

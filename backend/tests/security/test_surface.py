@@ -36,6 +36,7 @@ PUBLIC: dict[tuple[str, str], str] = {
     ("POST", "/v1/webhooks/whatsapp"): "signature-verified provider callback",
     ("POST", "/v1/webhooks/sms-inbound"): "signature-verified provider callback",
     ("POST", "/v1/webhooks/sms-dlr"): "signature-verified provider callback",
+    ("POST", "/v1/webhooks/psp/{provider_name}"): "signature-verified provider callback",
 }
 # Guest-capable routes: a signed-in user OR a phone-verified guest token / capability link is
 # checked inside the service (covered by the guest-flow tests). They must still never 5xx.

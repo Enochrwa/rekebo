@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, Query, Response
+from fastapi import APIRouter, Depends, Header, Query, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -19,7 +19,9 @@ from app.modules.billing import service as entitlements
 from app.modules.billing.service import subscriptions as billing
 from app.modules.businesses import service as businesses
 from app.modules.ledger import service as ledger
+from app.modules.payments import service as payments
 from app.workers import billing as flows
+from app.workers import payments as collection
 
 router = APIRouter(tags=["billing"])
 
@@ -27,6 +29,13 @@ Readers = Annotated[BusinessPrincipal, Depends(require_membership("owner", "mana
 Owner = Annotated[BusinessPrincipal, Depends(require_membership("owner"))]
 Staff = Annotated[StaffPrincipal, Depends(require_permission("billing.manage"))]
 IdemKey = Annotated[str, Header(alias="Idempotency-Key")]
+
+
+def _online(request: Request) -> bool:
+    return request.app.state.payments is not None
+
+
+Online = Annotated[bool, Depends(_online)]
 
 
 class PlanOut(BaseModel):
@@ -49,6 +58,37 @@ class InvoiceOut(BaseModel):
     created_at: datetime
     momo_txn_id: str | None
     reject_reason: str | None
+    paid_at: datetime | None
+    paid_via: Literal["manual", "online"] | None
+
+
+class PaymentOut(BaseModel):
+    """One attempt to pay an invoice online."""
+
+    id: UUID
+    invoice_id: UUID
+    invoice_reference: str
+    reference: str
+    amount: int
+    currency: str
+    status: Literal["created", "pending", "succeeded", "failed", "expired", "review"]
+    failure_code: str | None
+    review_reason: str | None
+    resolution: Literal["applied", "refunded"] | None
+    phone_last4: str
+    expires_at: datetime
+    created_at: datetime
+    completed_at: datetime | None
+
+
+def payment_out(intent: Any, invoice_reference: str) -> PaymentOut:
+    names = (
+        "id invoice_id reference amount currency status failure_code review_reason resolution "
+        "phone_last4 expires_at created_at completed_at"
+    )
+    return PaymentOut(
+        **{f: getattr(intent, f) for f in names.split()}, invoice_reference=invoice_reference
+    )
 
 
 class SubscriptionOut(BaseModel):
@@ -87,6 +127,8 @@ class BillingOut(BaseModel):
     open_invoice: InvoiceOut | None
     invoices: list[InvoiceOut]
     guarantee_months: list[WindowOut]
+    online_payment: bool  # a payment provider is configured
+    payments: list[PaymentOut]  # latest online attempts, newest first
 
 
 class InvoiceIn(BaseModel):
@@ -143,11 +185,19 @@ async def _codes(session: AsyncSession) -> dict[UUID, str]:
     return {p.id: p.code for p in await billing.plans(session)}
 
 
-def _invoice(row: Any, codes: dict[UUID, str]) -> dict[str, Any]:
+def _invoice(row: Any, codes: dict[UUID, str], online: set[UUID] | None = None) -> dict[str, Any]:
     fields = (
-        "id reference months amount currency status due_at created_at momo_txn_id reject_reason"
+        "id reference months amount currency status due_at created_at momo_txn_id reject_reason "
+        "paid_at"
     )
-    return {**{f: getattr(row, f) for f in fields.split()}, "plan_code": codes[row.plan_id]}
+    via = None
+    if row.status == "paid":
+        via = "online" if row.id in (online or set()) else "manual"
+    return {
+        **{f: getattr(row, f) for f in fields.split()},
+        "plan_code": codes[row.plan_id],
+        "paid_via": via,
+    }
 
 
 async def _plan_out(session: AsyncSession, plan: Any) -> PlanOut:
@@ -160,7 +210,7 @@ async def _plan_out(session: AsyncSession, plan: Any) -> PlanOut:
     )
 
 
-async def _overview(session: AsyncSession, business_id: UUID) -> BillingOut:
+async def _overview(session: AsyncSession, business_id: UUID, online: bool) -> BillingOut:
     """Inside the system context."""
     now = utcnow()
     codes = await _codes(session)
@@ -170,7 +220,13 @@ async def _overview(session: AsyncSession, business_id: UUID) -> BillingOut:
     account = await billing.account(session, business_id)
     sub = await billing.subscription(session, business_id)
     pending = await billing.unpaid(session, business_id)
+    history = await billing.invoices(session, business_id)
+    paid_online = await payments.paid_online(session, [i.id for i in history])
+    references = {i.id: i.reference for i in history}
+    attempts = await payments.for_business(session, business_id, limit=5)
     return BillingOut(
+        online_payment=online,
+        payments=[payment_out(a, references.get(a.invoice_id) or "") for a in attempts],
         plan_code=codes[shop.plan_id],
         pilot_ends_at=account.pilot_ends_at,
         subscription=SubscriptionOut(
@@ -189,9 +245,7 @@ async def _overview(session: AsyncSession, business_id: UUID) -> BillingOut:
         ),
         pay_to=PayToOut(momo_pay_code=cfg.momo_pay_code, account_name=cfg.momo_account_name),
         open_invoice=InvoiceOut(**_invoice(pending, codes)) if pending else None,
-        invoices=[
-            InvoiceOut(**_invoice(i, codes)) for i in await billing.invoices(session, business_id)
-        ],
+        invoices=[InvoiceOut(**_invoice(i, codes, paid_online)) for i in history],
         guarantee_months=[
             WindowOut.model_validate(w, from_attributes=True)
             for w in await billing.windows(session, business_id)
@@ -211,14 +265,21 @@ async def list_plans(session: DbSession, response: Response) -> list[PlanOut]:
 
 
 @router.get("/businesses/{business_id}/subscription", response_model=BillingOut)
-async def get_billing(business_id: UUID, me: Readers, session: DbSession) -> BillingOut:
+async def get_billing(
+    business_id: UUID, me: Readers, session: DbSession, online: Online
+) -> BillingOut:
     async with system_context(session):
-        return await _overview(session, business_id)
+        return await _overview(session, business_id, online)
 
 
 @router.post("/businesses/{business_id}/invoices", response_model=BillingOut, status_code=201)
 async def create_invoice(
-    business_id: UUID, body: InvoiceIn, me: Owner, session: DbSession, key: IdemKey
+    business_id: UUID,
+    body: InvoiceIn,
+    me: Owner,
+    session: DbSession,
+    key: IdemKey,
+    online: Online,
 ) -> Any:
     handle = await begin_idempotent(
         session,
@@ -249,7 +310,7 @@ async def create_invoice(
             entity_id=invoice.id,
             actor_user_id=me.user_id,
         )
-        out = await _overview(session, business_id)
+        out = await _overview(session, business_id, online)
     await handle.complete(201, out.model_dump(mode="json"))
     return out
 
@@ -262,6 +323,7 @@ async def submit_payment(
     me: Owner,
     session: DbSession,
     key: IdemKey,
+    online: Online,
 ) -> Any:
     handle = await begin_idempotent(
         session,
@@ -273,6 +335,7 @@ async def submit_payment(
         return handle.replay.body
     async with system_context(session):
         invoice = await billing.invoice_for_update(session, invoice_id, business_id=business_id)
+        await payments.require_not_in_flight(session, invoice.id)
         await billing.submit_payment(session, invoice, momo_txn_id=body.momo_txn_id, now=utcnow())
         await audit.record(
             session,
@@ -281,25 +344,26 @@ async def submit_payment(
             entity_id=invoice.id,
             actor_user_id=me.user_id,
         )
-        out = await _overview(session, business_id)
+        out = await _overview(session, business_id, online)
     await handle.complete(200, out.model_dump(mode="json"))
     return out
 
 
 @router.post("/businesses/{business_id}/invoices/{invoice_id}/cancel", response_model=BillingOut)
 async def cancel_invoice(
-    business_id: UUID, invoice_id: UUID, me: Owner, session: DbSession
+    business_id: UUID, invoice_id: UUID, me: Owner, session: DbSession, online: Online
 ) -> BillingOut:
     async with system_context(session):
         invoice = await billing.invoice_for_update(session, invoice_id, business_id=business_id)
         if invoice.status != "void":  # repeating a cancel is harmless
+            await payments.require_not_in_flight(session, invoice.id)
             await billing.void(session, invoice, now=utcnow())
-        return await _overview(session, business_id)
+        return await _overview(session, business_id, online)
 
 
 @router.put("/businesses/{business_id}/subscription/cancellation", response_model=BillingOut)
 async def set_cancellation(
-    business_id: UUID, body: CancelIn, me: Owner, session: DbSession
+    business_id: UUID, body: CancelIn, me: Owner, session: DbSession, online: Online
 ) -> BillingOut:
     async with system_context(session):
         sub = await billing.subscription(session, business_id)
@@ -307,7 +371,14 @@ async def set_cancellation(
             raise NotFound("billing.no_subscription")
         sub.cancel_at_period_end = body.cancel
         pending = await billing.unpaid(session, business_id)
-        if body.cancel and pending is not None and pending.status == "open":
+        if body.cancel and pending is not None:
+            pending = await billing.invoice_for_update(session, pending.id)
+        if (
+            body.cancel
+            and pending is not None
+            and pending.status == "open"
+            and not await payments.in_flight(session, pending.id)
+        ):
             await billing.void(session, pending, now=utcnow())
         await audit.record(
             session,
@@ -316,7 +387,7 @@ async def set_cancellation(
             entity_id=sub.id,
             actor_user_id=me.user_id,
         )
-        return await _overview(session, business_id)
+        return await _overview(session, business_id, online)
 
 
 # --- staff --------------------------------------------------------------------------------------
@@ -361,15 +432,7 @@ async def confirm_payment(invoice_id: UUID, body: ConfirmIn, me: Staff, session:
         sub = await billing.confirm(
             session, invoice, amount_received=body.amount_received, actor_id=me.user_id, now=now
         )
-        await flows.apply_plan_id(session, invoice.business_id, sub.plan_id)
-        (await billing.account(session, invoice.business_id)).pilot_ends_at = None
-        await flows.notify(
-            session,
-            invoice.business_id,
-            "billing.payment_confirmed",
-            dedupe=str(invoice.id),
-            amount=invoice.amount,
-        )
+        await collection.after_payment(session, invoice, sub.plan_id)
         await audit.record(
             session,
             action="billing.payment_confirmed",

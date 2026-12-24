@@ -11,6 +11,7 @@ from app.core.config import Settings, get_settings
 from app.core.security import Hasher
 from app.db.platform import OutboxEvent
 from app.db.rls import system_context
+from app.integrations.payments import build_payment_provider
 from app.integrations.registry import build_channel_registry
 from app.integrations.storage import build_storage
 from app.modules.conversations import service as conversations
@@ -23,6 +24,7 @@ from app.modules.requests import service as requests
 from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
 from app.workers import billing, data_rights, part_orders, parts, passport_bridge, reminders
+from app.workers import payments as collection
 
 log = structlog.get_logger()
 KEEP_PROCESSED = timedelta(days=7)
@@ -80,6 +82,11 @@ async def sweep(
         await reminders.plan(session, now=now)
     async with sessions() as session, session.begin():
         reminded = await reminders.deliver(session, notify_ctx, now=now)
+    # Before billing: an answer waiting at the provider must land before anything lapses.
+    checked = await collection.poll(sessions, build_payment_provider(settings))
+    log.info("payments_poll", **checked)
+    async with sessions() as session, session.begin(), system_context(session):
+        await collection.sweep(session, now=now)
     async with sessions() as session, session.begin(), system_context(session):
         billed = await billing.sweep(session, now=now)
     log.info("billing_sweep", **billed)
