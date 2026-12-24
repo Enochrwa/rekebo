@@ -121,6 +121,7 @@ async def test_no_shop_means_unmatched_and_no_opt_in_means_silence(make_env) -> 
     env = await make_env(otp_ip_limit=100)
     token, _ = await guest(env)
     body = await request_body(env, district="NYAGATARE", notify_channels=[])
+    await Worker(env).drain()  # whatever earlier tests left queued is not this request's doing
     r = await env.client.post(
         "/v1/requests", json=body, headers=headers(**{"X-Guest-Token": token})
     )
