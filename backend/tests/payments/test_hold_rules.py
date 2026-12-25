@@ -5,6 +5,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from app.modules.payments.service import hold_rules as rules
 from app.modules.payments.service import reconcile
+from app.modules.push.service.routes import path_for
 
 NOW = datetime(2027, 8, 2, 9, tzinfo=UTC)
 GRACE = timedelta(hours=48)
@@ -72,3 +73,9 @@ def test_reconciliation_names_every_kind_of_difference() -> None:
 def test_a_bad_file_is_refused_whole(text: str) -> None:
     with pytest.raises(reconcile.BadFile):
         reconcile.parse(text)
+
+
+def test_a_deposit_push_opens_the_right_screen() -> None:
+    ids = {"business_id": "b1", "ticket_id": "t1", "request_id": "r1"}
+    assert path_for("hold.shop_funded", ids) == "/biz/b1/repair?ticketId=t1"
+    assert path_for("hold.funded", ids) == "/requests/r1"

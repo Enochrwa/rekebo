@@ -7,6 +7,7 @@ import { type T } from '@/features/devices/model';
 import { money } from '@/features/quotes/model';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
+import { AdminMoney } from './AdminMoney';
 import { OnlinePayments } from './AdminOnline';
 import { Button, Card, ErrorBanner, Heading, Loading, Muted, TextField, useTheme } from '@/ui';
 
@@ -55,6 +56,7 @@ export function AdminPaymentsScreen() {
       {queue.isSuccess && rows.length === 0 ? <Muted>{t('billing.admin.empty')}</Muted> : null}
       {rows.map((row) => <Payment key={row.id} row={row} />)}
       <OnlinePayments />
+      <AdminMoney />
     </ScrollView>
   );
 }
