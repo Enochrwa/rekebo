@@ -688,6 +688,12 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
     registry.register(tickets.COLLECTED, holding(collected))
     registry.register(REVIEW_INVITE, review_invite)
     registry.register(reviews.CREATED, review_created)
+
+    async def acknowledged(session: AsyncSession, payload: dict[str, object]) -> None:
+        """Nobody is told when a moderator hides a review; without a handler the event used to
+        end up in the dead letters."""
+
+    registry.register(reviews.HIDDEN, acknowledged)
     registry.register(conversations.MESSAGE_SENT, message_sent)
     registry.register(disputes.OPENED, dispute_opened)
     registry.register(disputes.UPDATED, dispute_updated)
