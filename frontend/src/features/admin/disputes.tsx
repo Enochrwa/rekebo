@@ -1,5 +1,6 @@
 'use client';
 
+import { DisputeMoney } from '@/features/billing/admin-money';
 import { unwrap } from '@rekebo/api-client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
@@ -112,6 +113,7 @@ export function AdminDisputeDetail({ disputeId }: { disputeId: string }) {
     <main className="space-y-4 p-4 pb-16">
       <Link href="/admin/disputes" className="inline-flex min-h-12 items-center text-teal-700">← {tt('back')}</Link>
       <CaseView queryKey={key} api={api} extra={(d) => <Tools d={d as StaffDispute} id={disputeId} />} />
+      <DisputeMoney disputeId={disputeId} />
     </main>
   );
 }

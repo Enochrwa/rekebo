@@ -3694,6 +3694,78 @@
         "title": "DepositOut",
         "type": "object"
       },
+      "DepositPayIn": {
+        "properties": {
+          "phone": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          }
+        },
+        "title": "DepositPayIn",
+        "type": "object"
+      },
+      "DepositRefundIn": {
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          }
+        },
+        "title": "DepositRefundIn",
+        "type": "object"
+      },
+      "DepositRequestIn": {
+        "properties": {
+          "amount": {
+            "maximum": 100000000.0,
+            "minimum": 500.0,
+            "title": "Amount",
+            "type": "integer"
+          },
+          "milestone": {
+            "enum": [
+              "parts",
+              "completion"
+            ],
+            "title": "Milestone",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 140,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "required": [
+          "amount",
+          "milestone"
+        ],
+        "title": "DepositRequestIn",
+        "type": "object"
+      },
       "DeviceModelOut": {
         "properties": {
           "brand": {
@@ -4999,89 +5071,6 @@
           "count"
         ],
         "title": "EvidencePhoto",
-        "type": "object"
-      },
-      "ExceptionOut": {
-        "properties": {
-          "amount": {
-            "title": "Amount",
-            "type": "integer"
-          },
-          "business_name": {
-            "title": "Business Name",
-            "type": "string"
-          },
-          "currency": {
-            "title": "Currency",
-            "type": "string"
-          },
-          "deposit_reference": {
-            "title": "Deposit Reference",
-            "type": "string"
-          },
-          "dispute_id": {
-            "anyOf": [
-              {
-                "format": "uuid",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Dispute Id"
-          },
-          "failure_code": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Failure Code"
-          },
-          "kind": {
-            "enum": [
-              "failed_transfer",
-              "awaiting_settlement"
-            ],
-            "title": "Kind",
-            "type": "string"
-          },
-          "transfer_id": {
-            "anyOf": [
-              {
-                "format": "uuid",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Transfer Id"
-          },
-          "transfer_kind": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Transfer Kind"
-          }
-        },
-        "required": [
-          "kind",
-          "business_name",
-          "amount",
-          "currency",
-          "deposit_reference"
-        ],
-        "title": "ExceptionOut",
         "type": "object"
       },
       "ExportOut": {
@@ -6579,11 +6568,183 @@
         "title": "ItemIn",
         "type": "object"
       },
+      "ItemOut": {
+        "properties": {
+          "attributes": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Attributes",
+            "type": "object"
+          },
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/components/schemas/CategoryRef"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "freshness": {
+            "enum": [
+              "fresh",
+              "ok",
+              "stale"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lang": {
+            "title": "Lang",
+            "type": "string"
+          },
+          "last_confirmed_at": {
+            "format": "date-time",
+            "title": "Last Confirmed At",
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/MediaRef"
+            },
+            "title": "Photos",
+            "type": "array"
+          },
+          "price_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Max"
+          },
+          "price_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Min"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "stock": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock"
+          },
+          "template_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "service",
+              "product",
+              "part",
+              "device"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "business_id",
+          "type",
+          "category",
+          "title",
+          "description",
+          "lang",
+          "price_min",
+          "price_max",
+          "currency",
+          "grade",
+          "stock",
+          "status",
+          "last_confirmed_at",
+          "freshness",
+          "photos",
+          "attributes",
+          "template_id",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ItemOut",
+        "type": "object"
+      },
       "ItemPage": {
         "properties": {
           "items": {
             "items": {
-              "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
+              "$ref": "#/components/schemas/ItemOut"
             },
             "title": "Items",
             "type": "array"
@@ -8636,6 +8797,89 @@
         "title": "ModerationThreadOut",
         "type": "object"
       },
+      "MoneyExceptionOut": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "business_name": {
+            "title": "Business Name",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "deposit_reference": {
+            "title": "Deposit Reference",
+            "type": "string"
+          },
+          "dispute_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dispute Id"
+          },
+          "failure_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Code"
+          },
+          "kind": {
+            "enum": [
+              "failed_transfer",
+              "awaiting_settlement"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "transfer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transfer Id"
+          },
+          "transfer_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transfer Kind"
+          }
+        },
+        "required": [
+          "kind",
+          "business_name",
+          "amount",
+          "currency",
+          "deposit_reference"
+        ],
+        "title": "MoneyExceptionOut",
+        "type": "object"
+      },
       "MyBusinessOut": {
         "properties": {
           "id": {
@@ -8749,6 +8993,21 @@
           "name"
         ],
         "title": "NewModelIn",
+        "type": "object"
+      },
+      "NoteIn": {
+        "properties": {
+          "body": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Body",
+            "type": "string"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "title": "NoteIn",
         "type": "object"
       },
       "NoteOut": {
@@ -12538,6 +12797,149 @@
         "title": "ReconcileIn",
         "type": "object"
       },
+      "ReconciliationItemOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "issue": {
+            "title": "Issue",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "ours": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ours"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "theirs": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theirs"
+          }
+        },
+        "required": [
+          "id",
+          "reference",
+          "issue",
+          "ours",
+          "theirs",
+          "note",
+          "resolved_at"
+        ],
+        "title": "ReconciliationItemOut",
+        "type": "object"
+      },
+      "ReconciliationNoteIn": {
+        "properties": {
+          "note": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "title": "ReconciliationNoteIn",
+        "type": "object"
+      },
+      "ReconciliationRunOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "issues": {
+            "title": "Issues",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ReconciliationItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "matched": {
+            "title": "Matched",
+            "type": "integer"
+          },
+          "open_issues": {
+            "title": "Open Issues",
+            "type": "integer"
+          },
+          "period_from": {
+            "format": "date",
+            "title": "Period From",
+            "type": "string"
+          },
+          "period_to": {
+            "format": "date",
+            "title": "Period To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "period_from",
+          "period_to",
+          "matched",
+          "issues",
+          "open_issues",
+          "created_at",
+          "items"
+        ],
+        "title": "ReconciliationRunOut",
+        "type": "object"
+      },
       "RefreshIn": {
         "description": "Mobile sends the token in the body; web relies on the httpOnly cookie (+ CSRF header).",
         "properties": {
@@ -12555,24 +12957,6 @@
           }
         },
         "title": "RefreshIn",
-        "type": "object"
-      },
-      "RefundIn": {
-        "properties": {
-          "amount": {
-            "anyOf": [
-              {
-                "minimum": 1.0,
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Amount"
-          }
-        },
-        "title": "RefundIn",
         "type": "object"
       },
       "RegisterDeviceIn": {
@@ -13270,42 +13654,6 @@
           "events"
         ],
         "title": "RequestDetailOut",
-        "type": "object"
-      },
-      "RequestIn": {
-        "properties": {
-          "amount": {
-            "maximum": 100000000.0,
-            "minimum": 500.0,
-            "title": "Amount",
-            "type": "integer"
-          },
-          "milestone": {
-            "enum": [
-              "parts",
-              "completion"
-            ],
-            "title": "Milestone",
-            "type": "string"
-          },
-          "note": {
-            "anyOf": [
-              {
-                "maxLength": 140,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Note"
-          }
-        },
-        "required": [
-          "amount",
-          "milestone"
-        ],
-        "title": "RequestIn",
         "type": "object"
       },
       "RequestOut": {
@@ -14071,61 +14419,6 @@
         "title": "RoleRevokeIn",
         "type": "object"
       },
-      "RunOut": {
-        "properties": {
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "issues": {
-            "title": "Issues",
-            "type": "integer"
-          },
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/app__api__v1__deposits__ItemOut"
-            },
-            "title": "Items",
-            "type": "array"
-          },
-          "matched": {
-            "title": "Matched",
-            "type": "integer"
-          },
-          "open_issues": {
-            "title": "Open Issues",
-            "type": "integer"
-          },
-          "period_from": {
-            "format": "date",
-            "title": "Period From",
-            "type": "string"
-          },
-          "period_to": {
-            "format": "date",
-            "title": "Period To",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "period_from",
-          "period_to",
-          "matched",
-          "issues",
-          "open_issues",
-          "created_at",
-          "items"
-        ],
-        "title": "RunOut",
-        "type": "object"
-      },
       "SavedReplyIn": {
         "properties": {
           "body": {
@@ -14436,7 +14729,7 @@
         "title": "SettingsBody",
         "type": "object"
       },
-      "SettleIn": {
+      "SettlementIn": {
         "properties": {
           "refund_amount": {
             "minimum": 0.0,
@@ -14447,7 +14740,7 @@
         "required": [
           "refund_amount"
         ],
-        "title": "SettleIn",
+        "title": "SettlementIn",
         "type": "object"
       },
       "SettlementOut": {
@@ -16618,6 +16911,11 @@
             "title": "Currency",
             "type": "string"
           },
+          "deposit_waiting": {
+            "default": false,
+            "title": "Deposit Waiting",
+            "type": "boolean"
+          },
           "etag": {
             "title": "Etag",
             "type": "string"
@@ -17812,94 +18110,6 @@
         "title": "WindowOut",
         "type": "object"
       },
-      "app__api__v1__deposits__ItemOut": {
-        "properties": {
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "issue": {
-            "title": "Issue",
-            "type": "string"
-          },
-          "note": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Note"
-          },
-          "ours": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Ours"
-          },
-          "reference": {
-            "title": "Reference",
-            "type": "string"
-          },
-          "resolved_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Resolved At"
-          },
-          "theirs": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Theirs"
-          }
-        },
-        "required": [
-          "id",
-          "reference",
-          "issue",
-          "ours",
-          "theirs",
-          "note",
-          "resolved_at"
-        ],
-        "title": "ItemOut",
-        "type": "object"
-      },
-      "app__api__v1__deposits__NoteIn": {
-        "properties": {
-          "note": {
-            "maxLength": 200,
-            "minLength": 3,
-            "title": "Note",
-            "type": "string"
-          }
-        },
-        "required": [
-          "note"
-        ],
-        "title": "NoteIn",
-        "type": "object"
-      },
       "app__api__v1__payments__ResolveIn": {
         "properties": {
           "action": {
@@ -18020,193 +18230,6 @@
           "qa_state"
         ],
         "title": "QueueItemOut",
-        "type": "object"
-      },
-      "app__modules__catalog__schemas__ItemOut": {
-        "properties": {
-          "attributes": {
-            "additionalProperties": {
-              "type": "string"
-            },
-            "title": "Attributes",
-            "type": "object"
-          },
-          "business_id": {
-            "format": "uuid",
-            "title": "Business Id",
-            "type": "string"
-          },
-          "category": {
-            "$ref": "#/components/schemas/CategoryRef"
-          },
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "currency": {
-            "title": "Currency",
-            "type": "string"
-          },
-          "description": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Description"
-          },
-          "freshness": {
-            "enum": [
-              "fresh",
-              "ok",
-              "stale"
-            ],
-            "title": "Freshness",
-            "type": "string"
-          },
-          "grade": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Grade"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "lang": {
-            "title": "Lang",
-            "type": "string"
-          },
-          "last_confirmed_at": {
-            "format": "date-time",
-            "title": "Last Confirmed At",
-            "type": "string"
-          },
-          "photos": {
-            "items": {
-              "$ref": "#/components/schemas/MediaRef"
-            },
-            "title": "Photos",
-            "type": "array"
-          },
-          "price_max": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Price Max"
-          },
-          "price_min": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Price Min"
-          },
-          "status": {
-            "title": "Status",
-            "type": "string"
-          },
-          "stock": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Stock"
-          },
-          "template_id": {
-            "anyOf": [
-              {
-                "format": "uuid",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Template Id"
-          },
-          "title": {
-            "title": "Title",
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "service",
-              "product",
-              "part",
-              "device"
-            ],
-            "title": "Type",
-            "type": "string"
-          },
-          "updated_at": {
-            "format": "date-time",
-            "title": "Updated At",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "business_id",
-          "type",
-          "category",
-          "title",
-          "description",
-          "lang",
-          "price_min",
-          "price_max",
-          "currency",
-          "grade",
-          "stock",
-          "status",
-          "last_confirmed_at",
-          "freshness",
-          "photos",
-          "attributes",
-          "template_id",
-          "created_at",
-          "updated_at"
-        ],
-        "title": "ItemOut",
-        "type": "object"
-      },
-      "app__modules__devices__schemas__NoteIn": {
-        "properties": {
-          "body": {
-            "maxLength": 500,
-            "minLength": 1,
-            "title": "Body",
-            "type": "string"
-          }
-        },
-        "required": [
-          "body"
-        ],
-        "title": "NoteIn",
         "type": "object"
       },
       "app__modules__disputes__schemas__EventOut": {
@@ -18774,7 +18797,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/ExceptionOut"
+                    "$ref": "#/components/schemas/MoneyExceptionOut"
                   },
                   "title": "Response Exceptions V1 Admin Billing Deposits Exceptions Get",
                   "type": "array"
@@ -19253,7 +19276,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/app__api__v1__deposits__NoteIn"
+                "$ref": "#/components/schemas/ReconciliationNoteIn"
               }
             }
           },
@@ -19264,7 +19287,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__api__v1__deposits__ItemOut"
+                  "$ref": "#/components/schemas/ReconciliationItemOut"
                 }
               }
             },
@@ -19296,7 +19319,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/RunOut"
+                    "$ref": "#/components/schemas/ReconciliationRunOut"
                   },
                   "title": "Response Reconciliations V1 Admin Billing Reconciliations Get",
                   "type": "array"
@@ -19328,7 +19351,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RunOut"
+                  "$ref": "#/components/schemas/ReconciliationRunOut"
                 }
               }
             },
@@ -19371,7 +19394,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RunOut"
+                  "$ref": "#/components/schemas/ReconciliationRunOut"
                 }
               }
             },
@@ -20291,7 +20314,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SettleIn"
+                "$ref": "#/components/schemas/SettlementIn"
               }
             }
           },
@@ -22064,7 +22087,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
+                  "$ref": "#/components/schemas/ItemOut"
                 }
               }
             },
@@ -23875,7 +23898,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RefundIn"
+                "$ref": "#/components/schemas/DepositRefundIn"
               }
             }
           },
@@ -25359,7 +25382,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
+                  "$ref": "#/components/schemas/ItemOut"
                 }
               }
             },
@@ -25470,7 +25493,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
+                  "$ref": "#/components/schemas/ItemOut"
                 }
               }
             },
@@ -25578,7 +25601,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
+                  "$ref": "#/components/schemas/ItemOut"
                 }
               }
             },
@@ -25650,7 +25673,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
+                  "$ref": "#/components/schemas/ItemOut"
                 }
               }
             },
@@ -25714,7 +25737,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
+                  "$ref": "#/components/schemas/ItemOut"
                 }
               }
             },
@@ -25788,7 +25811,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
+                  "$ref": "#/components/schemas/ItemOut"
                 }
               }
             },
@@ -25862,7 +25885,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
+                  "$ref": "#/components/schemas/ItemOut"
                 }
               }
             },
@@ -29470,7 +29493,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RequestIn"
+                "$ref": "#/components/schemas/DepositRequestIn"
               }
             }
           },
@@ -32391,7 +32414,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PayIn"
+                "$ref": "#/components/schemas/DepositPayIn"
               }
             }
           },
@@ -33179,7 +33202,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/app__modules__devices__schemas__NoteIn"
+                "$ref": "#/components/schemas/NoteIn"
               }
             }
           },

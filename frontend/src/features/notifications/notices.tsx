@@ -29,6 +29,8 @@ const sprint8Href = (kind: string, p: Notice['params']): string | null => {
   if (kind.startsWith('partorder.')) return `/shop/${String(p['business_id'])}/part-orders`;
   if (kind.startsWith('partreq.')) return `/shop/${String(p['business_id'])}/part-asks`;
   if (kind.startsWith('supplier.') || kind.startsWith('parts.')) return `/shop/${String(p['business_id'])}/supplier`;
+  if (kind.startsWith('hold.shop_')) return `/shop/${String(p['business_id'])}/repairs/${String(p['ticket_id'])}`;
+  if (kind.startsWith('hold.')) return `/me/requests/${String(p['request_id'])}`;
   if (kind.startsWith('billing.')) return `/shop/${String(p['business_id'])}/billing`;
   if (kind.startsWith('reminder.')) return `/me/devices/${String(p['device_id'])}`;
   return null;

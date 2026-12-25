@@ -6697,6 +6697,28 @@ export interface components {
              */
             ticket_id: string;
         };
+        /** DepositPayIn */
+        DepositPayIn: {
+            /** Phone */
+            phone?: string | null;
+        };
+        /** DepositRefundIn */
+        DepositRefundIn: {
+            /** Amount */
+            amount?: number | null;
+        };
+        /** DepositRequestIn */
+        DepositRequestIn: {
+            /** Amount */
+            amount: number;
+            /**
+             * Milestone
+             * @enum {string}
+             */
+            milestone: "parts" | "completion";
+            /** Note */
+            note?: string | null;
+        };
         /** DeviceModelOut */
         DeviceModelOut: {
             /** Brand */
@@ -7113,30 +7135,6 @@ export interface components {
             count: number;
             /** Stage */
             stage: string;
-        };
-        /** ExceptionOut */
-        ExceptionOut: {
-            /** Amount */
-            amount: number;
-            /** Business Name */
-            business_name: string;
-            /** Currency */
-            currency: string;
-            /** Deposit Reference */
-            deposit_reference: string;
-            /** Dispute Id */
-            dispute_id?: string | null;
-            /** Failure Code */
-            failure_code?: string | null;
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "failed_transfer" | "awaiting_settlement";
-            /** Transfer Id */
-            transfer_id?: string | null;
-            /** Transfer Kind */
-            transfer_kind?: string | null;
         };
         /** ExportOut */
         ExportOut: {
@@ -7680,10 +7678,75 @@ export interface components {
              */
             type: "service" | "product" | "part" | "device";
         };
+        /** ItemOut */
+        ItemOut: {
+            /** Attributes */
+            attributes: {
+                [key: string]: string;
+            };
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            category: components["schemas"]["CategoryRef"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency: string;
+            /** Description */
+            description: string | null;
+            /**
+             * Freshness
+             * @enum {string}
+             */
+            freshness: "fresh" | "ok" | "stale";
+            /** Grade */
+            grade: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lang */
+            lang: string;
+            /**
+             * Last Confirmed At
+             * Format: date-time
+             */
+            last_confirmed_at: string;
+            /** Photos */
+            photos: components["schemas"]["MediaRef"][];
+            /** Price Max */
+            price_max: number | null;
+            /** Price Min */
+            price_min: number | null;
+            /** Status */
+            status: string;
+            /** Stock */
+            stock: number | null;
+            /** Template Id */
+            template_id: string | null;
+            /** Title */
+            title: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "service" | "product" | "part" | "device";
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
         /** ItemPage */
         ItemPage: {
             /** Items */
-            items: components["schemas"]["app__modules__catalog__schemas__ItemOut"][];
+            items: components["schemas"]["ItemOut"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -8407,6 +8470,30 @@ export interface components {
             /** Shop Name */
             shop_name: string;
         };
+        /** MoneyExceptionOut */
+        MoneyExceptionOut: {
+            /** Amount */
+            amount: number;
+            /** Business Name */
+            business_name: string;
+            /** Currency */
+            currency: string;
+            /** Deposit Reference */
+            deposit_reference: string;
+            /** Dispute Id */
+            dispute_id?: string | null;
+            /** Failure Code */
+            failure_code?: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "failed_transfer" | "awaiting_settlement";
+            /** Transfer Id */
+            transfer_id?: string | null;
+            /** Transfer Kind */
+            transfer_kind?: string | null;
+        };
         /** MyBusinessOut */
         MyBusinessOut: {
             /**
@@ -8445,6 +8532,11 @@ export interface components {
             category_id: string;
             /** Name */
             name: string;
+        };
+        /** NoteIn */
+        NoteIn: {
+            /** Body */
+            body: string;
         };
         /** NoteOut */
         NoteOut: {
@@ -9840,6 +9932,62 @@ export interface components {
              */
             period_to: string;
         };
+        /** ReconciliationItemOut */
+        ReconciliationItemOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Issue */
+            issue: string;
+            /** Note */
+            note: string | null;
+            /** Ours */
+            ours: number | null;
+            /** Reference */
+            reference: string;
+            /** Resolved At */
+            resolved_at: string | null;
+            /** Theirs */
+            theirs: number | null;
+        };
+        /** ReconciliationNoteIn */
+        ReconciliationNoteIn: {
+            /** Note */
+            note: string;
+        };
+        /** ReconciliationRunOut */
+        ReconciliationRunOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Issues */
+            issues: number;
+            /** Items */
+            items: components["schemas"]["ReconciliationItemOut"][];
+            /** Matched */
+            matched: number;
+            /** Open Issues */
+            open_issues: number;
+            /**
+             * Period From
+             * Format: date
+             */
+            period_from: string;
+            /**
+             * Period To
+             * Format: date
+             */
+            period_to: string;
+        };
         /**
          * RefreshIn
          * @description Mobile sends the token in the body; web relies on the httpOnly cookie (+ CSRF header).
@@ -9847,11 +9995,6 @@ export interface components {
         RefreshIn: {
             /** Refresh Token */
             refresh_token?: string | null;
-        };
-        /** RefundIn */
-        RefundIn: {
-            /** Amount */
-            amount?: number | null;
         };
         /** RegisterDeviceIn */
         RegisterDeviceIn: {
@@ -10086,18 +10229,6 @@ export interface components {
             evidence: components["schemas"]["EvidenceFileOut"][];
             premises_check: components["schemas"]["PremisesCheckOut"] | null;
             request: components["schemas"]["VerificationRequestOut"];
-        };
-        /** RequestIn */
-        RequestIn: {
-            /** Amount */
-            amount: number;
-            /**
-             * Milestone
-             * @enum {string}
-             */
-            milestone: "parts" | "completion";
-            /** Note */
-            note?: string | null;
         };
         /** RequestOut */
         RequestOut: {
@@ -10396,37 +10527,6 @@ export interface components {
              */
             user_id: string;
         };
-        /** RunOut */
-        RunOut: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Issues */
-            issues: number;
-            /** Items */
-            items: components["schemas"]["app__api__v1__deposits__ItemOut"][];
-            /** Matched */
-            matched: number;
-            /** Open Issues */
-            open_issues: number;
-            /**
-             * Period From
-             * Format: date
-             */
-            period_from: string;
-            /**
-             * Period To
-             * Format: date
-             */
-            period_to: string;
-        };
         /** SavedReplyIn */
         SavedReplyIn: {
             /** Body */
@@ -10524,8 +10624,8 @@ export interface components {
             /** Unlock Enquiries */
             unlock_enquiries: number;
         };
-        /** SettleIn */
-        SettleIn: {
+        /** SettlementIn */
+        SettlementIn: {
             /** Refund Amount */
             refund_amount: number;
         };
@@ -11310,6 +11410,11 @@ export interface components {
             collection_basis: ("customer" | "auto") | null;
             /** Currency */
             currency: string;
+            /**
+             * Deposit Waiting
+             * @default false
+             */
+            deposit_waiting: boolean;
             /** Etag */
             etag: string;
             /** Events */
@@ -11714,31 +11819,6 @@ export interface components {
             /** Target */
             target: number;
         };
-        /** ItemOut */
-        app__api__v1__deposits__ItemOut: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Issue */
-            issue: string;
-            /** Note */
-            note: string | null;
-            /** Ours */
-            ours: number | null;
-            /** Reference */
-            reference: string;
-            /** Resolved At */
-            resolved_at: string | null;
-            /** Theirs */
-            theirs: number | null;
-        };
-        /** NoteIn */
-        app__api__v1__deposits__NoteIn: {
-            /** Note */
-            note: string;
-        };
         /** ResolveIn */
         app__api__v1__payments__ResolveIn: {
             /**
@@ -11787,76 +11867,6 @@ export interface components {
             source: string;
             /** Status */
             status: string;
-        };
-        /** ItemOut */
-        app__modules__catalog__schemas__ItemOut: {
-            /** Attributes */
-            attributes: {
-                [key: string]: string;
-            };
-            /**
-             * Business Id
-             * Format: uuid
-             */
-            business_id: string;
-            category: components["schemas"]["CategoryRef"];
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Currency */
-            currency: string;
-            /** Description */
-            description: string | null;
-            /**
-             * Freshness
-             * @enum {string}
-             */
-            freshness: "fresh" | "ok" | "stale";
-            /** Grade */
-            grade: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Lang */
-            lang: string;
-            /**
-             * Last Confirmed At
-             * Format: date-time
-             */
-            last_confirmed_at: string;
-            /** Photos */
-            photos: components["schemas"]["MediaRef"][];
-            /** Price Max */
-            price_max: number | null;
-            /** Price Min */
-            price_min: number | null;
-            /** Status */
-            status: string;
-            /** Stock */
-            stock: number | null;
-            /** Template Id */
-            template_id: string | null;
-            /** Title */
-            title: string;
-            /**
-             * Type
-             * @enum {string}
-             */
-            type: "service" | "product" | "part" | "device";
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
-        };
-        /** NoteIn */
-        app__modules__devices__schemas__NoteIn: {
-            /** Body */
-            body: string;
         };
         /** EventOut */
         app__modules__disputes__schemas__EventOut: {
@@ -12091,7 +12101,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ExceptionOut"][];
+                    "application/json": components["schemas"]["MoneyExceptionOut"][];
                 };
             };
         };
@@ -12407,7 +12417,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["app__api__v1__deposits__NoteIn"];
+                "application/json": components["schemas"]["ReconciliationNoteIn"];
             };
         };
         responses: {
@@ -12417,7 +12427,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__api__v1__deposits__ItemOut"];
+                    "application/json": components["schemas"]["ReconciliationItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -12446,7 +12456,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["RunOut"][];
+                    "application/json": components["schemas"]["ReconciliationRunOut"][];
                 };
             };
         };
@@ -12470,7 +12480,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["RunOut"];
+                    "application/json": components["schemas"]["ReconciliationRunOut"];
                 };
             };
             /** @description Validation Error */
@@ -12501,7 +12511,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["RunOut"];
+                    "application/json": components["schemas"]["ReconciliationRunOut"];
                 };
             };
             /** @description Validation Error */
@@ -13129,7 +13139,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["SettleIn"];
+                "application/json": components["schemas"]["SettlementIn"];
             };
         };
         responses: {
@@ -14247,7 +14257,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
+                    "application/json": components["schemas"]["ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -15270,7 +15280,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["RefundIn"];
+                "application/json": components["schemas"]["DepositRefundIn"];
             };
         };
         responses: {
@@ -16077,7 +16087,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
+                    "application/json": components["schemas"]["ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -16147,7 +16157,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
+                    "application/json": components["schemas"]["ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -16181,7 +16191,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
+                    "application/json": components["schemas"]["ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -16249,7 +16259,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
+                    "application/json": components["schemas"]["ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -16283,7 +16293,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
+                    "application/json": components["schemas"]["ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -16321,7 +16331,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
+                    "application/json": components["schemas"]["ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -16359,7 +16369,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
+                    "application/json": components["schemas"]["ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -18200,7 +18210,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["RequestIn"];
+                "application/json": components["schemas"]["DepositRequestIn"];
             };
         };
         responses: {
@@ -19885,7 +19895,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["PayIn"];
+                "application/json": components["schemas"]["DepositPayIn"];
             };
         };
         responses: {
@@ -20365,7 +20375,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["app__modules__devices__schemas__NoteIn"];
+                "application/json": components["schemas"]["NoteIn"];
             };
         };
         responses: {

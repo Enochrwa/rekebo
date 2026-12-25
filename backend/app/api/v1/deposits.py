@@ -105,17 +105,17 @@ class ShopDepositsOut(BaseModel):
     items: list[DepositOut]
 
 
-class RequestIn(BaseModel):
+class DepositRequestIn(BaseModel):
     amount: int = Field(ge=rules.MIN_DEPOSIT, le=100_000_000)
     milestone: Milestone
     note: str | None = Field(default=None, max_length=140)
 
 
-class PayIn(BaseModel):
+class DepositPayIn(BaseModel):
     phone: str | None = Field(default=None, max_length=32)
 
 
-class RefundIn(BaseModel):
+class DepositRefundIn(BaseModel):
     amount: int | None = Field(default=None, ge=1)  # default: everything still held
 
 
@@ -224,7 +224,7 @@ async def shop_ticket_deposits(
 async def request_deposit(
     business_id: UUID,
     ticket_id: UUID,
-    body: RequestIn,
+    body: DepositRequestIn,
     me: Members,
     session: DbSession,
     request: Request,
@@ -324,7 +324,7 @@ async def cancel_deposit(
 async def shop_refund(
     business_id: UUID,
     deposit_id: UUID,
-    body: RefundIn,
+    body: DepositRefundIn,
     me: Members,
     session: DbSession,
     request: Request,
@@ -406,7 +406,7 @@ async def my_ticket_deposits(
 @router.post("/me/deposits/{deposit_id}/pay", response_model=DepositOut, status_code=201)
 async def pay_deposit(
     deposit_id: UUID,
-    body: PayIn,
+    body: DepositPayIn,
     me: CurrentPrincipal,
     session: DbSession,
     request: Request,
@@ -553,7 +553,7 @@ class SettlementOut(BaseModel):
     items: list[DepositOut]
 
 
-class SettleIn(BaseModel):
+class SettlementIn(BaseModel):
     refund_amount: int = Field(ge=0)
 
 
@@ -591,7 +591,7 @@ async def settlement(dispute_id: UUID, me: Staff, session: DbSession) -> Settlem
 @router.post("/admin/disputes/{dispute_id}/settlement", response_model=SettlementOut)
 async def settle(
     dispute_id: UUID,
-    body: SettleIn,
+    body: SettlementIn,
     me: Staff,
     session: DbSession,
     provider: Annotated[PaymentProvider, Depends(_provider)],
@@ -647,7 +647,7 @@ async def settle(
 # --- staff: money that needs a person ---------------------------------------
 
 
-class ExceptionOut(BaseModel):
+class MoneyExceptionOut(BaseModel):
     kind: Literal["failed_transfer", "awaiting_settlement"]
     business_name: str
     amount: int
@@ -659,17 +659,17 @@ class ExceptionOut(BaseModel):
     dispute_id: UUID | None = None
 
 
-@router.get("/admin/billing/deposits/exceptions", response_model=list[ExceptionOut])
-async def exceptions(me: Staff, session: DbSession) -> list[ExceptionOut]:
+@router.get("/admin/billing/deposits/exceptions", response_model=list[MoneyExceptionOut])
+async def exceptions(me: Staff, session: DbSession) -> list[MoneyExceptionOut]:
     """Failed releases and refunds, then decided cases whose money is still on hold."""
-    out: list[ExceptionOut] = []
+    out: list[MoneyExceptionOut] = []
     async with system_context(session):
         for t in await holds.failed(session):
             assert t.deposit_id
             d = await holds.get(session, t.deposit_id)
             shop = await businesses.get_business(session, d.business_id)
             out.append(
-                ExceptionOut(
+                MoneyExceptionOut(
                     kind="failed_transfer",
                     business_name=shop.name,
                     amount=t.amount,
@@ -691,7 +691,7 @@ async def exceptions(me: Staff, session: DbSession) -> list[ExceptionOut]:
             if free > 0:
                 shop = await businesses.get_business(session, d.business_id)
                 out.append(
-                    ExceptionOut(
+                    MoneyExceptionOut(
                         kind="awaiting_settlement",
                         business_name=shop.name,
                         amount=free,
@@ -764,7 +764,7 @@ class ReconcileIn(BaseModel):
     csv: str = Field(min_length=1, max_length=600_000)
 
 
-class ItemOut(BaseModel):
+class ReconciliationItemOut(BaseModel):
     id: UUID
     reference: str
     issue: str
@@ -774,7 +774,7 @@ class ItemOut(BaseModel):
     resolved_at: datetime | None
 
 
-class RunOut(BaseModel):
+class ReconciliationRunOut(BaseModel):
     id: UUID
     period_from: date
     period_to: date
@@ -782,7 +782,7 @@ class RunOut(BaseModel):
     issues: int
     open_issues: int
     created_at: datetime
-    items: list[ItemOut]
+    items: list[ReconciliationItemOut]
 
 
 class BookCheckOut(BaseModel):
@@ -792,11 +792,13 @@ class BookCheckOut(BaseModel):
     ok: bool
 
 
-class NoteIn(BaseModel):
+class ReconciliationNoteIn(BaseModel):
     note: str = Field(min_length=3, max_length=200)
 
 
-async def _run_out(session: AsyncSession, run: ReconciliationRun, *, items: bool) -> RunOut:
+async def _run_out(
+    session: AsyncSession, run: ReconciliationRun, *, items: bool
+) -> ReconciliationRunOut:
     rows = (
         (
             await session.execute(
@@ -808,7 +810,7 @@ async def _run_out(session: AsyncSession, run: ReconciliationRun, *, items: bool
         .scalars()
         .all()
     )
-    return RunOut(
+    return ReconciliationRunOut(
         id=run.id,
         period_from=run.period_from,
         period_to=run.period_to,
@@ -816,17 +818,19 @@ async def _run_out(session: AsyncSession, run: ReconciliationRun, *, items: bool
         issues=run.issues,
         open_issues=sum(1 for r in rows if r.resolved_at is None),
         created_at=run.created_at,
-        items=[ItemOut.model_validate(r, from_attributes=True) for r in rows] if items else [],
+        items=[ReconciliationItemOut.model_validate(r, from_attributes=True) for r in rows]
+        if items
+        else [],
     )
 
 
-@router.post("/admin/billing/reconciliations", response_model=RunOut, status_code=201)
+@router.post("/admin/billing/reconciliations", response_model=ReconciliationRunOut, status_code=201)
 async def reconcile(
     body: ReconcileIn,
     me: Staff,
     session: DbSession,
     provider: Annotated[PaymentProvider, Depends(_provider)],
-) -> RunOut:
+) -> ReconciliationRunOut:
     async with system_context(session):
         run = await reconciliation.run(
             session,
@@ -848,8 +852,8 @@ async def reconcile(
         return await _run_out(session, run, items=True)
 
 
-@router.get("/admin/billing/reconciliations", response_model=list[RunOut])
-async def reconciliations(me: Staff, session: DbSession) -> list[RunOut]:
+@router.get("/admin/billing/reconciliations", response_model=list[ReconciliationRunOut])
+async def reconciliations(me: Staff, session: DbSession) -> list[ReconciliationRunOut]:
     async with system_context(session):
         rows = await session.execute(
             select(ReconciliationRun).order_by(ReconciliationRun.created_at.desc()).limit(20)
@@ -857,8 +861,8 @@ async def reconciliations(me: Staff, session: DbSession) -> list[RunOut]:
         return [await _run_out(session, r, items=False) for r in rows.scalars()]
 
 
-@router.get("/admin/billing/reconciliations/{run_id}", response_model=RunOut)
-async def reconciliation_run(run_id: UUID, me: Staff, session: DbSession) -> RunOut:
+@router.get("/admin/billing/reconciliations/{run_id}", response_model=ReconciliationRunOut)
+async def reconciliation_run(run_id: UUID, me: Staff, session: DbSession) -> ReconciliationRunOut:
     async with system_context(session):
         run = await session.get(ReconciliationRun, run_id)
         if run is None:
@@ -866,8 +870,12 @@ async def reconciliation_run(run_id: UUID, me: Staff, session: DbSession) -> Run
         return await _run_out(session, run, items=True)
 
 
-@router.post("/admin/billing/reconciliation-items/{item_id}/resolve", response_model=ItemOut)
-async def resolve_item(item_id: UUID, body: NoteIn, me: Staff, session: DbSession) -> ItemOut:
+@router.post(
+    "/admin/billing/reconciliation-items/{item_id}/resolve", response_model=ReconciliationItemOut
+)
+async def resolve_item(
+    item_id: UUID, body: ReconciliationNoteIn, me: Staff, session: DbSession
+) -> ReconciliationItemOut:
     """Record what was done about a difference. This changes no books."""
     async with system_context(session):
         item = await session.get(ReconciliationItem, item_id, with_for_update=True)
@@ -877,7 +885,7 @@ async def resolve_item(item_id: UUID, body: NoteIn, me: Staff, session: DbSessio
             raise AppError("reconciliation.already_resolved", status=409, title="Already closed")
         item.note, item.resolved_by, item.resolved_at = body.note.strip(), me.user_id, utcnow()
         await session.flush()
-        return ItemOut.model_validate(item, from_attributes=True)
+        return ReconciliationItemOut.model_validate(item, from_attributes=True)
 
 
 @router.get("/admin/billing/books", response_model=list[BookCheckOut])

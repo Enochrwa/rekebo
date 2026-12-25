@@ -1,5 +1,6 @@
 'use client';
 
+import { DepositStatement } from '@/features/deposits/deposits';
 import { unwrap, type components } from '@rekebo/api-client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
@@ -130,6 +131,7 @@ export function ShopBilling({ businessId }: { businessId: string }) {
           </section>
         </>
       ) : null}
+      <DepositStatement businessId={businessId} />
     </main>
   );
 }

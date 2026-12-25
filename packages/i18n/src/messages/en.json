@@ -1485,7 +1485,27 @@
       "not_found": "We could not find that payment.",
       "not_in_review": "This payment has already been dealt with.",
       "cannot_apply": "This money does not fit the invoice. Refund it instead.",
-      "refund_ref_required": "Enter the refund transaction ID."
+      "refund_ref_required": "Enter the refund transaction ID.",
+      "refund_in_progress": "A refund is already on its way.",
+      "cannot_refund": "Refund this one by hand."
+    },
+    "deposit": {
+      "unavailable": "Deposits are not available.",
+      "not_found": "That deposit does not exist.",
+      "over_limit": "That is more than can be held or shared here.",
+      "state": "This deposit can no longer be changed that way.",
+      "not_enough_held": "Not that much is being held.",
+      "disputed": "A case is open on this repair.",
+      "nothing_to_settle": "There is nothing to share yet."
+    },
+    "reconciliation": {
+      "period_invalid": "Pick a period of up to 31 days.",
+      "file_invalid": "The file is not in the expected shape.",
+      "not_found": "Not found.",
+      "already_resolved": "Already closed."
+    },
+    "transfer": {
+      "not_found": "That transfer does not exist."
     }
   },
   "requests": {
@@ -1660,7 +1680,17 @@
       "partorder_expired": "Your part request closed without a part",
       "partorder_collected": "Your supplier marked the part collected",
       "billing_payment_failed": "Your mobile money payment did not go through",
-      "billing_payment_review": "We received your payment and are checking it"
+      "billing_payment_review": "We received your payment and are checking it",
+      "hold_requested": "A shop asks for a deposit",
+      "hold_payment_failed": "Your deposit payment did not go through",
+      "hold_funded": "Your deposit is on hold",
+      "hold_release_scheduled": "Your deposit goes to the shop soon",
+      "hold_released": "Your deposit was paid to the shop",
+      "hold_refunded": "Your deposit is being returned to you",
+      "hold_shop_funded": "A customer’s deposit is on hold",
+      "hold_shop_released": "A deposit was paid to you",
+      "hold_shop_refunded": "A deposit was returned to the customer",
+      "hold_shop_problem": "A deposit payout is delayed"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -3396,5 +3426,97 @@
       "medium": "An estimate from the figures you gave and our records. You decide."
     },
     "open": "Should I repair or replace?"
+  },
+  "deposits": {
+    "title": "Deposit on hold",
+    "explain": "The payment provider holds this money. The shop gets it when the milestone is reached, and you can object first by opening a case.",
+    "signIn": "The shop asks for a deposit. Sign in with your phone number to see it and pay.",
+    "milestone": {
+      "parts": "For the part",
+      "completion": "For the finished repair"
+    },
+    "state": {
+      "requested": "Waiting for payment",
+      "paying": "Waiting for approval on the phone",
+      "held": "On hold",
+      "disputed": "Frozen while the case is open",
+      "releasing": "Being paid to the shop",
+      "released": "Paid to the shop",
+      "refunding": "Being returned",
+      "refunded": "Returned to the customer",
+      "split": "Shared between customer and shop",
+      "stuck": "Delayed: our team is checking",
+      "cancelled": "Cancelled"
+    },
+    "failed": {
+      "insufficient_funds": "Not enough money on that number.",
+      "declined": "The prompt was refused.",
+      "timeout": "The prompt was not answered in time.",
+      "unreachable": "That number could not be reached.",
+      "other": "The payment did not go through."
+    },
+    "phone": "Number that pays",
+    "pay": "Send the prompt for {amount}",
+    "checkNow": "Check now",
+    "releaseAt": "Goes to the shop on {date} unless you open a case.",
+    "release": "Give it to the shop now",
+    "releaseSure": "This cannot be undone. Release {amount}?",
+    "confirmRelease": "Yes, release it",
+    "stillHeld": "Still on hold: {amount}",
+    "toShop": "To the shop: {amount}",
+    "returned": "Returned: {amount}",
+    "request": "Ask for a deposit",
+    "amount": "Amount (RWF)",
+    "upTo": "Up to {amount}",
+    "note": "What it is for (optional)",
+    "send": "Ask the customer",
+    "cancel": "Cancel the request",
+    "refund": "Return money",
+    "refundAmount": "Amount to return (empty for all)",
+    "statement": "Deposits",
+    "held": "On hold",
+    "releasedTotal": "Paid to you",
+    "refundedTotal": "Returned",
+    "none": "No deposits yet.",
+    "admin": {
+      "title": "Deposits needing a person",
+      "empty": "Nothing waiting.",
+      "failed_transfer": "A release or refund failed",
+      "awaiting_settlement": "A decided case still holds money",
+      "retry": "Try again",
+      "openCase": "Open the case",
+      "settleTitle": "Held money in this case",
+      "settleHelp": "Enter what goes back to the customer. The rest goes to the shop.",
+      "refundToCustomer": "Return to customer (RWF)",
+      "settle": "Share the money",
+      "decideFirst": "The money can be shared once the case is decided.",
+      "refundViaProvider": "Refund through the provider"
+    },
+    "recon": {
+      "title": "Reconciliation",
+      "help": "Paste the provider’s CSV: reference,type,status,amount,fee,currency",
+      "from": "From",
+      "to": "To",
+      "run": "Compare",
+      "summary": "{matched} matched, {open} open differences",
+      "ours": "Ours: {value}",
+      "theirs": "Theirs: {value}",
+      "note": "What was done",
+      "close": "Close",
+      "issue": {
+        "missing_here": "Not in our records",
+        "missing_at_provider": "Not in the provider’s file",
+        "state_mismatch": "We have it in another state",
+        "type_mismatch": "Different kind of movement",
+        "amount_mismatch": "Amounts differ",
+        "fee_mismatch": "Fees differ",
+        "duplicate": "Listed twice"
+      }
+    },
+    "books": {
+      "title": "Books check",
+      "ok": "The books agree.",
+      "mismatch": "{check}: expected {expected}, found {actual}"
+    }
   }
 }

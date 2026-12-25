@@ -25,11 +25,13 @@ from app.core.clock import utcnow
 from app.core.errors import AppError, NotFound
 from app.core.pagination import encode_cursor
 from app.core.preconditions import etag
+from app.db.rls import system_context
 from app.db.session import DbSession
 from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
 from app.modules.conversations import service as conversations
 from app.modules.devices import service as devices
+from app.modules.payments.service import holds
 from app.modules.quotes import service as quotes
 from app.modules.requests import service as requests
 from app.modules.reviews import service as reviews
@@ -192,8 +194,11 @@ async def _detail(
             blocker = "review.no_evidence"
         else:
             can_review = True
+    async with system_context(session):
+        asked = any(d.status == "requested" for d in await holds.for_ticket(session, t.id))
     return TicketOut(
         **summary.model_dump(),
+        deposit_waiting=asked and audience == "customer",
         walk_in=t.walk_in,
         received_at=t.received_at,
         handed_over_at=t.handed_over_at,

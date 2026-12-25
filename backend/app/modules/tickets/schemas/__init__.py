@@ -84,6 +84,7 @@ class TicketSummaryOut(BaseModel):
 
 
 class TicketOut(TicketSummaryOut):
+    deposit_waiting: bool = False  # a shop asked for money to be put on hold (S17)
     walk_in: bool
     received_at: datetime | None
     handed_over_at: datetime | None
