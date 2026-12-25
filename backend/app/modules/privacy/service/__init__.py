@@ -47,6 +47,11 @@ EXPORT_SPEC: tuple[tuple[str, str], ...] = (
     ("quotes_received", "quotes t WHERE t.customer_ref = :r AND t.status <> 'draft'"),
     ("repairs", "tickets t WHERE t.customer_ref = :r"),
     ("reviews", "reviews t WHERE t.customer_ref = :r"),
+    ("deposits", "deposits t WHERE t.customer_ref = :r"),
+    (
+        "deposit_payments",
+        "money_transfers t JOIN deposits d ON d.id = t.deposit_id WHERE d.customer_ref = :r",
+    ),
     ("conversations", "conversations t WHERE t.customer_ref = :r"),
     (
         "messages",
@@ -192,6 +197,12 @@ async def blockers(session: AsyncSession, user_id: UUID) -> list[str]:
         (
             "open_dispute",
             f"SELECT 1 FROM disputes WHERE customer_ref = :r AND status IN {OPEN_DISPUTE}",  # noqa: S608,
+        ),
+        (
+            "held_deposit",
+            "SELECT 1 FROM deposits d WHERE d.customer_ref = :r AND (d.status = 'held' "
+            "OR EXISTS (SELECT 1 FROM money_transfers t WHERE t.deposit_id = d.id "
+            "AND t.status IN ('created','pending')))",
         ),
         (
             "sole_shop_owner",

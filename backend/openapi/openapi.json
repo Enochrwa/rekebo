@@ -1269,6 +1269,34 @@
         "title": "BillingOut",
         "type": "object"
       },
+      "BookCheckOut": {
+        "properties": {
+          "actual": {
+            "title": "Actual",
+            "type": "integer"
+          },
+          "check": {
+            "title": "Check",
+            "type": "string"
+          },
+          "expected": {
+            "title": "Expected",
+            "type": "integer"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "check",
+          "expected",
+          "actual",
+          "ok"
+        ],
+        "title": "BookCheckOut",
+        "type": "object"
+      },
       "BundleOut": {
         "properties": {
           "approved_at": {
@@ -3514,6 +3542,158 @@
         "title": "DemandOut",
         "type": "object"
       },
+      "DepositOut": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "can_cancel": {
+            "title": "Can Cancel",
+            "type": "boolean"
+          },
+          "can_pay": {
+            "title": "Can Pay",
+            "type": "boolean"
+          },
+          "can_refund": {
+            "title": "Can Refund",
+            "type": "boolean"
+          },
+          "can_release": {
+            "title": "Can Release",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "failure_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Code"
+          },
+          "held": {
+            "title": "Held",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "milestone": {
+            "enum": [
+              "parts",
+              "completion"
+            ],
+            "title": "Milestone",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "phone_last4": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone Last4"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "refunded_amount": {
+            "title": "Refunded Amount",
+            "type": "integer"
+          },
+          "release_due_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Due At"
+          },
+          "released_amount": {
+            "title": "Released Amount",
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "requested",
+              "paying",
+              "held",
+              "disputed",
+              "releasing",
+              "released",
+              "refunding",
+              "refunded",
+              "split",
+              "stuck",
+              "cancelled"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "ticket_id": {
+            "format": "uuid",
+            "title": "Ticket Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ticket_id",
+          "reference",
+          "milestone",
+          "amount",
+          "currency",
+          "note",
+          "state",
+          "held",
+          "released_amount",
+          "refunded_amount",
+          "release_due_at",
+          "failure_code",
+          "phone_last4",
+          "created_at",
+          "can_pay",
+          "can_release",
+          "can_cancel",
+          "can_refund"
+        ],
+        "title": "DepositOut",
+        "type": "object"
+      },
       "DeviceModelOut": {
         "properties": {
           "brand": {
@@ -4819,6 +4999,89 @@
           "count"
         ],
         "title": "EvidencePhoto",
+        "type": "object"
+      },
+      "ExceptionOut": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "business_name": {
+            "title": "Business Name",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "deposit_reference": {
+            "title": "Deposit Reference",
+            "type": "string"
+          },
+          "dispute_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dispute Id"
+          },
+          "failure_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Code"
+          },
+          "kind": {
+            "enum": [
+              "failed_transfer",
+              "awaiting_settlement"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "transfer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transfer Id"
+          },
+          "transfer_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transfer Kind"
+          }
+        },
+        "required": [
+          "kind",
+          "business_name",
+          "amount",
+          "currency",
+          "deposit_reference"
+        ],
+        "title": "ExceptionOut",
         "type": "object"
       },
       "ExportOut": {
@@ -6316,183 +6579,11 @@
         "title": "ItemIn",
         "type": "object"
       },
-      "ItemOut": {
-        "properties": {
-          "attributes": {
-            "additionalProperties": {
-              "type": "string"
-            },
-            "title": "Attributes",
-            "type": "object"
-          },
-          "business_id": {
-            "format": "uuid",
-            "title": "Business Id",
-            "type": "string"
-          },
-          "category": {
-            "$ref": "#/components/schemas/CategoryRef"
-          },
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "currency": {
-            "title": "Currency",
-            "type": "string"
-          },
-          "description": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Description"
-          },
-          "freshness": {
-            "enum": [
-              "fresh",
-              "ok",
-              "stale"
-            ],
-            "title": "Freshness",
-            "type": "string"
-          },
-          "grade": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Grade"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "lang": {
-            "title": "Lang",
-            "type": "string"
-          },
-          "last_confirmed_at": {
-            "format": "date-time",
-            "title": "Last Confirmed At",
-            "type": "string"
-          },
-          "photos": {
-            "items": {
-              "$ref": "#/components/schemas/MediaRef"
-            },
-            "title": "Photos",
-            "type": "array"
-          },
-          "price_max": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Price Max"
-          },
-          "price_min": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Price Min"
-          },
-          "status": {
-            "title": "Status",
-            "type": "string"
-          },
-          "stock": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Stock"
-          },
-          "template_id": {
-            "anyOf": [
-              {
-                "format": "uuid",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Template Id"
-          },
-          "title": {
-            "title": "Title",
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "service",
-              "product",
-              "part",
-              "device"
-            ],
-            "title": "Type",
-            "type": "string"
-          },
-          "updated_at": {
-            "format": "date-time",
-            "title": "Updated At",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "business_id",
-          "type",
-          "category",
-          "title",
-          "description",
-          "lang",
-          "price_min",
-          "price_max",
-          "currency",
-          "grade",
-          "stock",
-          "status",
-          "last_confirmed_at",
-          "freshness",
-          "photos",
-          "attributes",
-          "template_id",
-          "created_at",
-          "updated_at"
-        ],
-        "title": "ItemOut",
-        "type": "object"
-      },
       "ItemPage": {
         "properties": {
           "items": {
             "items": {
-              "$ref": "#/components/schemas/ItemOut"
+              "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
             },
             "title": "Items",
             "type": "array"
@@ -8658,21 +8749,6 @@
           "name"
         ],
         "title": "NewModelIn",
-        "type": "object"
-      },
-      "NoteIn": {
-        "properties": {
-          "body": {
-            "maxLength": 500,
-            "minLength": 1,
-            "title": "Body",
-            "type": "string"
-          }
-        },
-        "required": [
-          "body"
-        ],
-        "title": "NoteIn",
         "type": "object"
       },
       "NoteOut": {
@@ -12435,6 +12511,33 @@
         "title": "RecommendationOut",
         "type": "object"
       },
+      "ReconcileIn": {
+        "properties": {
+          "csv": {
+            "maxLength": 600000,
+            "minLength": 1,
+            "title": "Csv",
+            "type": "string"
+          },
+          "period_from": {
+            "format": "date",
+            "title": "Period From",
+            "type": "string"
+          },
+          "period_to": {
+            "format": "date",
+            "title": "Period To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "period_from",
+          "period_to",
+          "csv"
+        ],
+        "title": "ReconcileIn",
+        "type": "object"
+      },
       "RefreshIn": {
         "description": "Mobile sends the token in the body; web relies on the httpOnly cookie (+ CSRF header).",
         "properties": {
@@ -12452,6 +12555,24 @@
           }
         },
         "title": "RefreshIn",
+        "type": "object"
+      },
+      "RefundIn": {
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          }
+        },
+        "title": "RefundIn",
         "type": "object"
       },
       "RegisterDeviceIn": {
@@ -13149,6 +13270,42 @@
           "events"
         ],
         "title": "RequestDetailOut",
+        "type": "object"
+      },
+      "RequestIn": {
+        "properties": {
+          "amount": {
+            "maximum": 100000000.0,
+            "minimum": 500.0,
+            "title": "Amount",
+            "type": "integer"
+          },
+          "milestone": {
+            "enum": [
+              "parts",
+              "completion"
+            ],
+            "title": "Milestone",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 140,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "required": [
+          "amount",
+          "milestone"
+        ],
+        "title": "RequestIn",
         "type": "object"
       },
       "RequestOut": {
@@ -13914,6 +14071,61 @@
         "title": "RoleRevokeIn",
         "type": "object"
       },
+      "RunOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "issues": {
+            "title": "Issues",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/app__api__v1__deposits__ItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "matched": {
+            "title": "Matched",
+            "type": "integer"
+          },
+          "open_issues": {
+            "title": "Open Issues",
+            "type": "integer"
+          },
+          "period_from": {
+            "format": "date",
+            "title": "Period From",
+            "type": "string"
+          },
+          "period_to": {
+            "format": "date",
+            "title": "Period To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "period_from",
+          "period_to",
+          "matched",
+          "issues",
+          "open_issues",
+          "created_at",
+          "items"
+        ],
+        "title": "RunOut",
+        "type": "object"
+      },
       "SavedReplyIn": {
         "properties": {
           "body": {
@@ -14222,6 +14434,79 @@
           "momo_account_name"
         ],
         "title": "SettingsBody",
+        "type": "object"
+      },
+      "SettleIn": {
+        "properties": {
+          "refund_amount": {
+            "minimum": 0.0,
+            "title": "Refund Amount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "refund_amount"
+        ],
+        "title": "SettleIn",
+        "type": "object"
+      },
+      "SettlementOut": {
+        "properties": {
+          "can_settle": {
+            "title": "Can Settle",
+            "type": "boolean"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "dispute_id": {
+            "format": "uuid",
+            "title": "Dispute Id",
+            "type": "string"
+          },
+          "held": {
+            "title": "Held",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DepositOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "wanted": {
+            "title": "Wanted",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dispute_id",
+          "status",
+          "outcome",
+          "wanted",
+          "held",
+          "currency",
+          "can_settle",
+          "items"
+        ],
+        "title": "SettlementOut",
         "type": "object"
       },
       "ShareCreatedOut": {
@@ -14587,6 +14872,37 @@
           "request_id"
         ],
         "title": "ShopConversationStartIn",
+        "type": "object"
+      },
+      "ShopDepositsOut": {
+        "properties": {
+          "held_total": {
+            "title": "Held Total",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DepositOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "refunded_total": {
+            "title": "Refunded Total",
+            "type": "integer"
+          },
+          "released_total": {
+            "title": "Released Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "held_total",
+          "released_total",
+          "refunded_total",
+          "items"
+        ],
+        "title": "ShopDepositsOut",
         "type": "object"
       },
       "ShopDeviceOut": {
@@ -16167,6 +16483,37 @@
         "title": "TemplateOut",
         "type": "object"
       },
+      "TicketDepositsOut": {
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DepositOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "max_completion": {
+            "title": "Max Completion",
+            "type": "integer"
+          },
+          "max_parts": {
+            "title": "Max Parts",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "enabled",
+          "items",
+          "max_parts",
+          "max_completion"
+        ],
+        "title": "TicketDepositsOut",
+        "type": "object"
+      },
       "TicketDeviceOut": {
         "properties": {
           "device_id": {
@@ -17465,6 +17812,94 @@
         "title": "WindowOut",
         "type": "object"
       },
+      "app__api__v1__deposits__ItemOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "issue": {
+            "title": "Issue",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "ours": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ours"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "theirs": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theirs"
+          }
+        },
+        "required": [
+          "id",
+          "reference",
+          "issue",
+          "ours",
+          "theirs",
+          "note",
+          "resolved_at"
+        ],
+        "title": "ItemOut",
+        "type": "object"
+      },
+      "app__api__v1__deposits__NoteIn": {
+        "properties": {
+          "note": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "title": "NoteIn",
+        "type": "object"
+      },
       "app__api__v1__payments__ResolveIn": {
         "properties": {
           "action": {
@@ -17585,6 +18020,193 @@
           "qa_state"
         ],
         "title": "QueueItemOut",
+        "type": "object"
+      },
+      "app__modules__catalog__schemas__ItemOut": {
+        "properties": {
+          "attributes": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Attributes",
+            "type": "object"
+          },
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/components/schemas/CategoryRef"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "freshness": {
+            "enum": [
+              "fresh",
+              "ok",
+              "stale"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lang": {
+            "title": "Lang",
+            "type": "string"
+          },
+          "last_confirmed_at": {
+            "format": "date-time",
+            "title": "Last Confirmed At",
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/MediaRef"
+            },
+            "title": "Photos",
+            "type": "array"
+          },
+          "price_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Max"
+          },
+          "price_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Min"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "stock": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock"
+          },
+          "template_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "service",
+              "product",
+              "part",
+              "device"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "business_id",
+          "type",
+          "category",
+          "title",
+          "description",
+          "lang",
+          "price_min",
+          "price_max",
+          "currency",
+          "grade",
+          "stock",
+          "status",
+          "last_confirmed_at",
+          "freshness",
+          "photos",
+          "attributes",
+          "template_id",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ItemOut",
+        "type": "object"
+      },
+      "app__modules__devices__schemas__NoteIn": {
+        "properties": {
+          "body": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Body",
+            "type": "string"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "title": "NoteIn",
         "type": "object"
       },
       "app__modules__disputes__schemas__EventOut": {
@@ -18117,6 +18739,57 @@
         ]
       }
     },
+    "/v1/admin/billing/books": {
+      "get": {
+        "operationId": "book_checks_v1_admin_billing_books_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BookCheckOut"
+                  },
+                  "title": "Response Book Checks V1 Admin Billing Books Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Book Checks",
+        "tags": [
+          "deposits"
+        ]
+      }
+    },
+    "/v1/admin/billing/deposits/exceptions": {
+      "get": {
+        "description": "Failed releases and refunds, then decided cases whose money is still on hold.",
+        "operationId": "exceptions_v1_admin_billing_deposits_exceptions_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExceptionOut"
+                  },
+                  "title": "Response Exceptions V1 Admin Billing Deposits Exceptions Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Exceptions",
+        "tags": [
+          "deposits"
+        ]
+      }
+    },
     "/v1/admin/billing/invoices": {
       "get": {
         "operationId": "admin_invoices_v1_admin_billing_invoices_get",
@@ -18385,6 +19058,50 @@
         ]
       }
     },
+    "/v1/admin/billing/payments/{payment_id}/refund": {
+      "post": {
+        "description": "Send an unapplied invoice payment back through the provider.",
+        "operationId": "refund_payment_v1_admin_billing_payments__payment_id__refund_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "payment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Payment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPaymentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Refund Payment",
+        "tags": [
+          "deposits"
+        ]
+      }
+    },
     "/v1/admin/billing/payments/{payment_id}/resolve": {
       "post": {
         "description": "Money that arrived but could not be applied: use it for the invoice, or record a refund.",
@@ -18516,6 +19233,167 @@
         ]
       }
     },
+    "/v1/admin/billing/reconciliation-items/{item_id}/resolve": {
+      "post": {
+        "description": "Record what was done about a difference. This changes no books.",
+        "operationId": "resolve_item_v1_admin_billing_reconciliation_items__item_id__resolve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Item Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/app__api__v1__deposits__NoteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/app__api__v1__deposits__ItemOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resolve Item",
+        "tags": [
+          "deposits"
+        ]
+      }
+    },
+    "/v1/admin/billing/reconciliations": {
+      "get": {
+        "operationId": "reconciliations_v1_admin_billing_reconciliations_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RunOut"
+                  },
+                  "title": "Response Reconciliations V1 Admin Billing Reconciliations Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Reconciliations",
+        "tags": [
+          "deposits"
+        ]
+      },
+      "post": {
+        "operationId": "reconcile_v1_admin_billing_reconciliations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReconcileIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reconcile",
+        "tags": [
+          "deposits"
+        ]
+      }
+    },
+    "/v1/admin/billing/reconciliations/{run_id}": {
+      "get": {
+        "operationId": "reconciliation_run_v1_admin_billing_reconciliations__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reconciliation Run",
+        "tags": [
+          "deposits"
+        ]
+      }
+    },
     "/v1/admin/billing/settings": {
       "get": {
         "operationId": "get_settings_v1_admin_billing_settings_get",
@@ -18620,6 +19498,42 @@
         "summary": "End Pilot",
         "tags": [
           "billing"
+        ]
+      }
+    },
+    "/v1/admin/billing/transfers/{transfer_id}/retry": {
+      "post": {
+        "operationId": "retry_transfer_v1_admin_billing_transfers__transfer_id__retry_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "transfer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Transfer Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retry Transfer",
+        "tags": [
+          "deposits"
         ]
       }
     },
@@ -19313,6 +20227,101 @@
         "summary": "Staff Propose",
         "tags": [
           "disputes"
+        ]
+      }
+    },
+    "/v1/admin/disputes/{dispute_id}/settlement": {
+      "get": {
+        "operationId": "settlement_v1_admin_disputes__dispute_id__settlement_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Settlement",
+        "tags": [
+          "deposits"
+        ]
+      },
+      "post": {
+        "description": "Share the held money of a decided case between the customer and the shop.",
+        "operationId": "settle_v1_admin_disputes__dispute_id__settlement_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Dispute Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettleIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Settle",
+        "tags": [
+          "deposits"
         ]
       }
     },
@@ -21055,7 +22064,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemOut"
+                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
                 }
               }
             },
@@ -22719,6 +23728,187 @@
         ]
       }
     },
+    "/v1/businesses/{business_id}/deposits": {
+      "get": {
+        "operationId": "shop_deposits_v1_businesses__business_id__deposits_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopDepositsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Deposits",
+        "tags": [
+          "deposits"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/deposits/{deposit_id}/cancel": {
+      "post": {
+        "operationId": "cancel_deposit_v1_businesses__business_id__deposits__deposit_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deposit_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deposit Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepositOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Deposit",
+        "tags": [
+          "deposits"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/deposits/{deposit_id}/refund": {
+      "post": {
+        "description": "Give held money back. Always allowed: it only moves towards the customer.",
+        "operationId": "shop_refund_v1_businesses__business_id__deposits__deposit_id__refund_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deposit_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deposit Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefundIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepositOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Refund",
+        "tags": [
+          "deposits"
+        ]
+      }
+    },
     "/v1/businesses/{business_id}/devices/{device_id}": {
       "get": {
         "operationId": "shop_device_v1_businesses__business_id__devices__device_id__get",
@@ -24169,7 +25359,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemOut"
+                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
                 }
               }
             },
@@ -24280,7 +25470,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemOut"
+                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
                 }
               }
             },
@@ -24388,7 +25578,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemOut"
+                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
                 }
               }
             },
@@ -24460,7 +25650,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemOut"
+                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
                 }
               }
             },
@@ -24524,7 +25714,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemOut"
+                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
                 }
               }
             },
@@ -24598,7 +25788,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemOut"
+                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
                 }
               }
             },
@@ -24672,7 +25862,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ItemOut"
+                  "$ref": "#/components/schemas/app__modules__catalog__schemas__ItemOut"
                 }
               }
             },
@@ -28190,6 +29380,130 @@
         ]
       }
     },
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/deposits": {
+      "get": {
+        "operationId": "shop_ticket_deposits_v1_businesses__business_id__tickets__ticket_id__deposits_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketDepositsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Ticket Deposits",
+        "tags": [
+          "deposits"
+        ]
+      },
+      "post": {
+        "description": "Ask the customer to put money on hold for a milestone.",
+        "operationId": "request_deposit_v1_businesses__business_id__tickets__ticket_id__deposits_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketDepositsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Request Deposit",
+        "tags": [
+          "deposits"
+        ]
+      }
+    },
     "/v1/businesses/{business_id}/tickets/{ticket_id}/device": {
       "get": {
         "operationId": "ticket_device_v1_businesses__business_id__tickets__ticket_id__device_get",
@@ -31004,6 +32318,166 @@
         ]
       }
     },
+    "/v1/me/deposits/{deposit_id}/check": {
+      "post": {
+        "description": "Screens poll this while the prompt is on the customer's phone.",
+        "operationId": "check_deposit_v1_me_deposits__deposit_id__check_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deposit_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deposit Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepositOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Check Deposit",
+        "tags": [
+          "deposits"
+        ]
+      }
+    },
+    "/v1/me/deposits/{deposit_id}/pay": {
+      "post": {
+        "description": "Send the approval prompt. The provider holds what the customer approves.",
+        "operationId": "pay_deposit_v1_me_deposits__deposit_id__pay_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deposit_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deposit Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepositOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Pay Deposit",
+        "tags": [
+          "deposits"
+        ]
+      }
+    },
+    "/v1/me/deposits/{deposit_id}/release": {
+      "post": {
+        "description": "The customer is satisfied early and lets the shop have the money.",
+        "operationId": "release_deposit_v1_me_deposits__deposit_id__release_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deposit_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deposit Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepositOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Release Deposit",
+        "tags": [
+          "deposits"
+        ]
+      }
+    },
     "/v1/me/devices": {
       "get": {
         "operationId": "my_devices_v1_me_devices_get",
@@ -31705,7 +33179,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/NoteIn"
+                "$ref": "#/components/schemas/app__modules__devices__schemas__NoteIn"
               }
             }
           },
@@ -34211,6 +35685,49 @@
         "summary": "Confirm Collection",
         "tags": [
           "tickets"
+        ]
+      }
+    },
+    "/v1/me/tickets/{ticket_id}/deposits": {
+      "get": {
+        "operationId": "my_ticket_deposits_v1_me_tickets__ticket_id__deposits_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketDepositsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Ticket Deposits",
+        "tags": [
+          "deposits"
         ]
       }
     },

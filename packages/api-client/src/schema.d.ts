@@ -38,6 +38,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/billing/books": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Book Checks */
+        get: operations["book_checks_v1_admin_billing_books_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/deposits/exceptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Exceptions
+         * @description Failed releases and refunds, then decided cases whose money is still on hold.
+         */
+        get: operations["exceptions_v1_admin_billing_deposits_exceptions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/billing/invoices": {
         parameters: {
             query?: never;
@@ -140,6 +177,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/billing/payments/{payment_id}/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refund Payment
+         * @description Send an unapplied invoice payment back through the provider.
+         */
+        post: operations["refund_payment_v1_admin_billing_payments__payment_id__refund_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/billing/payments/{payment_id}/resolve": {
         parameters: {
             query?: never;
@@ -194,6 +251,61 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/billing/reconciliation-items/{item_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolve Item
+         * @description Record what was done about a difference. This changes no books.
+         */
+        post: operations["resolve_item_v1_admin_billing_reconciliation_items__item_id__resolve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/reconciliations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reconciliations */
+        get: operations["reconciliations_v1_admin_billing_reconciliations_get"];
+        put?: never;
+        /** Reconcile */
+        post: operations["reconcile_v1_admin_billing_reconciliations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/reconciliations/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reconciliation Run */
+        get: operations["reconciliation_run_v1_admin_billing_reconciliations__run_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/billing/settings": {
         parameters: {
             query?: never;
@@ -226,6 +338,23 @@ export interface paths {
          * @description Give a pilot shop notice. It moves to the free plan later, and only once proven.
          */
         post: operations["end_pilot_v1_admin_billing_shops__business_id__end_pilot_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/transfers/{transfer_id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Retry Transfer */
+        post: operations["retry_transfer_v1_admin_billing_transfers__transfer_id__retry_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -448,6 +577,27 @@ export interface paths {
         put?: never;
         /** Staff Propose */
         post: operations["staff_propose_v1_admin_disputes__dispute_id__propose_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/disputes/{dispute_id}/settlement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Settlement */
+        get: operations["settlement_v1_admin_disputes__dispute_id__settlement_get"];
+        put?: never;
+        /**
+         * Settle
+         * @description Share the held money of a decided case between the customer and the shop.
+         */
+        post: operations["settle_v1_admin_disputes__dispute_id__settlement_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1403,6 +1553,60 @@ export interface paths {
         get: operations["dashboard_v1_businesses__business_id__dashboard_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/deposits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Deposits */
+        get: operations["shop_deposits_v1_businesses__business_id__deposits_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/deposits/{deposit_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Deposit */
+        post: operations["cancel_deposit_v1_businesses__business_id__deposits__deposit_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/deposits/{deposit_id}/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Shop Refund
+         * @description Give held money back. Always allowed: it only moves towards the customer.
+         */
+        post: operations["shop_refund_v1_businesses__business_id__deposits__deposit_id__refund_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2620,6 +2824,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/deposits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Ticket Deposits */
+        get: operations["shop_ticket_deposits_v1_businesses__business_id__tickets__ticket_id__deposits_get"];
+        put?: never;
+        /**
+         * Request Deposit
+         * @description Ask the customer to put money on hold for a milestone.
+         */
+        post: operations["request_deposit_v1_businesses__business_id__tickets__ticket_id__deposits_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/tickets/{ticket_id}/device": {
         parameters: {
             query?: never;
@@ -3404,6 +3629,66 @@ export interface paths {
         post: operations["request_deletion_v1_me_delete_post"];
         /** Cancel Deletion */
         delete: operations["cancel_deletion_v1_me_delete_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/deposits/{deposit_id}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check Deposit
+         * @description Screens poll this while the prompt is on the customer's phone.
+         */
+        post: operations["check_deposit_v1_me_deposits__deposit_id__check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/deposits/{deposit_id}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pay Deposit
+         * @description Send the approval prompt. The provider holds what the customer approves.
+         */
+        post: operations["pay_deposit_v1_me_deposits__deposit_id__pay_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/deposits/{deposit_id}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Release Deposit
+         * @description The customer is satisfied early and lets the shop have the money.
+         */
+        post: operations["release_deposit_v1_me_deposits__deposit_id__release_post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -4359,6 +4644,23 @@ export interface paths {
         put?: never;
         /** Confirm Collection */
         post: operations["confirm_collection_v1_me_tickets__ticket_id__confirm_collection_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/tickets/{ticket_id}/deposits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Ticket Deposits */
+        get: operations["my_ticket_deposits_v1_me_tickets__ticket_id__deposits_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -5572,6 +5874,17 @@ export interface components {
             proof: components["schemas"]["ProofOut"];
             subscription: components["schemas"]["SubscriptionOut"] | null;
         };
+        /** BookCheckOut */
+        BookCheckOut: {
+            /** Actual */
+            actual: number;
+            /** Check */
+            check: string;
+            /** Expected */
+            expected: number;
+            /** Ok */
+            ok: boolean;
+        };
         /** BundleOut */
         BundleOut: {
             /** Approved At */
@@ -6328,6 +6641,62 @@ export interface components {
             /** Shops */
             shops: number;
         };
+        /** DepositOut */
+        DepositOut: {
+            /** Amount */
+            amount: number;
+            /** Can Cancel */
+            can_cancel: boolean;
+            /** Can Pay */
+            can_pay: boolean;
+            /** Can Refund */
+            can_refund: boolean;
+            /** Can Release */
+            can_release: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency: string;
+            /** Failure Code */
+            failure_code: string | null;
+            /** Held */
+            held: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Milestone
+             * @enum {string}
+             */
+            milestone: "parts" | "completion";
+            /** Note */
+            note: string | null;
+            /** Phone Last4 */
+            phone_last4: string | null;
+            /** Reference */
+            reference: string;
+            /** Refunded Amount */
+            refunded_amount: number;
+            /** Release Due At */
+            release_due_at: string | null;
+            /** Released Amount */
+            released_amount: number;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "requested" | "paying" | "held" | "disputed" | "releasing" | "released" | "refunding" | "refunded" | "split" | "stuck" | "cancelled";
+            /**
+             * Ticket Id
+             * Format: uuid
+             */
+            ticket_id: string;
+        };
         /** DeviceModelOut */
         DeviceModelOut: {
             /** Brand */
@@ -6744,6 +7113,30 @@ export interface components {
             count: number;
             /** Stage */
             stage: string;
+        };
+        /** ExceptionOut */
+        ExceptionOut: {
+            /** Amount */
+            amount: number;
+            /** Business Name */
+            business_name: string;
+            /** Currency */
+            currency: string;
+            /** Deposit Reference */
+            deposit_reference: string;
+            /** Dispute Id */
+            dispute_id?: string | null;
+            /** Failure Code */
+            failure_code?: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "failed_transfer" | "awaiting_settlement";
+            /** Transfer Id */
+            transfer_id?: string | null;
+            /** Transfer Kind */
+            transfer_kind?: string | null;
         };
         /** ExportOut */
         ExportOut: {
@@ -7287,75 +7680,10 @@ export interface components {
              */
             type: "service" | "product" | "part" | "device";
         };
-        /** ItemOut */
-        ItemOut: {
-            /** Attributes */
-            attributes: {
-                [key: string]: string;
-            };
-            /**
-             * Business Id
-             * Format: uuid
-             */
-            business_id: string;
-            category: components["schemas"]["CategoryRef"];
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Currency */
-            currency: string;
-            /** Description */
-            description: string | null;
-            /**
-             * Freshness
-             * @enum {string}
-             */
-            freshness: "fresh" | "ok" | "stale";
-            /** Grade */
-            grade: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Lang */
-            lang: string;
-            /**
-             * Last Confirmed At
-             * Format: date-time
-             */
-            last_confirmed_at: string;
-            /** Photos */
-            photos: components["schemas"]["MediaRef"][];
-            /** Price Max */
-            price_max: number | null;
-            /** Price Min */
-            price_min: number | null;
-            /** Status */
-            status: string;
-            /** Stock */
-            stock: number | null;
-            /** Template Id */
-            template_id: string | null;
-            /** Title */
-            title: string;
-            /**
-             * Type
-             * @enum {string}
-             */
-            type: "service" | "product" | "part" | "device";
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
-        };
         /** ItemPage */
         ItemPage: {
             /** Items */
-            items: components["schemas"]["ItemOut"][];
+            items: components["schemas"]["app__modules__catalog__schemas__ItemOut"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -8117,11 +8445,6 @@ export interface components {
             category_id: string;
             /** Name */
             name: string;
-        };
-        /** NoteIn */
-        NoteIn: {
-            /** Body */
-            body: string;
         };
         /** NoteOut */
         NoteOut: {
@@ -9502,6 +9825,21 @@ export interface components {
                 [key: string]: number;
             };
         };
+        /** ReconcileIn */
+        ReconcileIn: {
+            /** Csv */
+            csv: string;
+            /**
+             * Period From
+             * Format: date
+             */
+            period_from: string;
+            /**
+             * Period To
+             * Format: date
+             */
+            period_to: string;
+        };
         /**
          * RefreshIn
          * @description Mobile sends the token in the body; web relies on the httpOnly cookie (+ CSRF header).
@@ -9509,6 +9847,11 @@ export interface components {
         RefreshIn: {
             /** Refresh Token */
             refresh_token?: string | null;
+        };
+        /** RefundIn */
+        RefundIn: {
+            /** Amount */
+            amount?: number | null;
         };
         /** RegisterDeviceIn */
         RegisterDeviceIn: {
@@ -9743,6 +10086,18 @@ export interface components {
             evidence: components["schemas"]["EvidenceFileOut"][];
             premises_check: components["schemas"]["PremisesCheckOut"] | null;
             request: components["schemas"]["VerificationRequestOut"];
+        };
+        /** RequestIn */
+        RequestIn: {
+            /** Amount */
+            amount: number;
+            /**
+             * Milestone
+             * @enum {string}
+             */
+            milestone: "parts" | "completion";
+            /** Note */
+            note?: string | null;
         };
         /** RequestOut */
         RequestOut: {
@@ -10041,6 +10396,37 @@ export interface components {
              */
             user_id: string;
         };
+        /** RunOut */
+        RunOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Issues */
+            issues: number;
+            /** Items */
+            items: components["schemas"]["app__api__v1__deposits__ItemOut"][];
+            /** Matched */
+            matched: number;
+            /** Open Issues */
+            open_issues: number;
+            /**
+             * Period From
+             * Format: date
+             */
+            period_from: string;
+            /**
+             * Period To
+             * Format: date
+             */
+            period_to: string;
+        };
         /** SavedReplyIn */
         SavedReplyIn: {
             /** Body */
@@ -10137,6 +10523,33 @@ export interface components {
             monthly_guarantee: number;
             /** Unlock Enquiries */
             unlock_enquiries: number;
+        };
+        /** SettleIn */
+        SettleIn: {
+            /** Refund Amount */
+            refund_amount: number;
+        };
+        /** SettlementOut */
+        SettlementOut: {
+            /** Can Settle */
+            can_settle: boolean;
+            /** Currency */
+            currency: string;
+            /**
+             * Dispute Id
+             * Format: uuid
+             */
+            dispute_id: string;
+            /** Held */
+            held: number;
+            /** Items */
+            items: components["schemas"]["DepositOut"][];
+            /** Outcome */
+            outcome: string | null;
+            /** Status */
+            status: string;
+            /** Wanted */
+            wanted: string;
         };
         /** ShareCreatedOut */
         ShareCreatedOut: {
@@ -10255,6 +10668,17 @@ export interface components {
              * Format: uuid
              */
             request_id: string;
+        };
+        /** ShopDepositsOut */
+        ShopDepositsOut: {
+            /** Held Total */
+            held_total: number;
+            /** Items */
+            items: components["schemas"]["DepositOut"][];
+            /** Refunded Total */
+            refunded_total: number;
+            /** Released Total */
+            released_total: number;
         };
         /**
          * ShopDeviceOut
@@ -10838,6 +11262,17 @@ export interface components {
              */
             type: "service" | "product" | "part" | "device";
         };
+        /** TicketDepositsOut */
+        TicketDepositsOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Items */
+            items: components["schemas"]["DepositOut"][];
+            /** Max Completion */
+            max_completion: number;
+            /** Max Parts */
+            max_parts: number;
+        };
         /** TicketDeviceOut */
         TicketDeviceOut: {
             /** Device Id */
@@ -11279,6 +11714,31 @@ export interface components {
             /** Target */
             target: number;
         };
+        /** ItemOut */
+        app__api__v1__deposits__ItemOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Issue */
+            issue: string;
+            /** Note */
+            note: string | null;
+            /** Ours */
+            ours: number | null;
+            /** Reference */
+            reference: string;
+            /** Resolved At */
+            resolved_at: string | null;
+            /** Theirs */
+            theirs: number | null;
+        };
+        /** NoteIn */
+        app__api__v1__deposits__NoteIn: {
+            /** Note */
+            note: string;
+        };
         /** ResolveIn */
         app__api__v1__payments__ResolveIn: {
             /**
@@ -11327,6 +11787,76 @@ export interface components {
             source: string;
             /** Status */
             status: string;
+        };
+        /** ItemOut */
+        app__modules__catalog__schemas__ItemOut: {
+            /** Attributes */
+            attributes: {
+                [key: string]: string;
+            };
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            category: components["schemas"]["CategoryRef"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency: string;
+            /** Description */
+            description: string | null;
+            /**
+             * Freshness
+             * @enum {string}
+             */
+            freshness: "fresh" | "ok" | "stale";
+            /** Grade */
+            grade: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lang */
+            lang: string;
+            /**
+             * Last Confirmed At
+             * Format: date-time
+             */
+            last_confirmed_at: string;
+            /** Photos */
+            photos: components["schemas"]["MediaRef"][];
+            /** Price Max */
+            price_max: number | null;
+            /** Price Min */
+            price_min: number | null;
+            /** Status */
+            status: string;
+            /** Stock */
+            stock: number | null;
+            /** Template Id */
+            template_id: string | null;
+            /** Title */
+            title: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "service" | "product" | "part" | "device";
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** NoteIn */
+        app__modules__devices__schemas__NoteIn: {
+            /** Body */
+            body: string;
         };
         /** EventOut */
         app__modules__disputes__schemas__EventOut: {
@@ -11526,6 +12056,46 @@ export interface operations {
             };
         };
     };
+    book_checks_v1_admin_billing_books_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BookCheckOut"][];
+                };
+            };
+        };
+    };
+    exceptions_v1_admin_billing_deposits_exceptions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExceptionOut"][];
+                };
+            };
+        };
+    };
     admin_invoices_v1_admin_billing_invoices_get: {
         parameters: {
             query?: {
@@ -11705,6 +12275,37 @@ export interface operations {
             };
         };
     };
+    refund_payment_v1_admin_billing_payments__payment_id__refund_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                payment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPaymentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     resolve_payment_v1_admin_billing_payments__payment_id__resolve_post: {
         parameters: {
             query?: never;
@@ -11795,6 +12396,125 @@ export interface operations {
             };
         };
     };
+    resolve_item_v1_admin_billing_reconciliation_items__item_id__resolve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__api__v1__deposits__NoteIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__api__v1__deposits__ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reconciliations_v1_admin_billing_reconciliations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOut"][];
+                };
+            };
+        };
+    };
+    reconcile_v1_admin_billing_reconciliations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReconcileIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reconciliation_run_v1_admin_billing_reconciliations__run_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_settings_v1_admin_billing_settings_get: {
         parameters: {
             query?: never;
@@ -11862,6 +12582,35 @@ export interface operations {
                 "application/json": components["schemas"]["EndPilotIn"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    retry_transfer_v1_admin_billing_transfers__transfer_id__retry_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transfer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             204: {
@@ -12325,6 +13074,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StaffDisputeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    settlement_v1_admin_disputes__dispute_id__settlement_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dispute_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettlementOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    settle_v1_admin_disputes__dispute_id__settlement_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dispute_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettleIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettlementOut"];
                 };
             };
             /** @description Validation Error */
@@ -13432,7 +14247,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ItemOut"];
+                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -14376,6 +15191,109 @@ export interface operations {
             };
         };
     };
+    shop_deposits_v1_businesses__business_id__deposits_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopDepositsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_deposit_v1_businesses__business_id__deposits__deposit_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                deposit_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepositOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_refund_v1_businesses__business_id__deposits__deposit_id__refund_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+                deposit_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefundIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepositOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     shop_device_v1_businesses__business_id__devices__device_id__get: {
         parameters: {
             query?: {
@@ -15159,7 +16077,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ItemOut"];
+                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -15229,7 +16147,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ItemOut"];
+                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -15263,7 +16181,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ItemOut"];
+                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -15331,7 +16249,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ItemOut"];
+                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -15365,7 +16283,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ItemOut"];
+                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -15403,7 +16321,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ItemOut"];
+                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -15441,7 +16359,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ItemOut"];
+                    "application/json": components["schemas"]["app__modules__catalog__schemas__ItemOut"];
                 };
             };
             /** @description Validation Error */
@@ -17236,6 +18154,76 @@ export interface operations {
             };
         };
     };
+    shop_ticket_deposits_v1_businesses__business_id__tickets__ticket_id__deposits_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketDepositsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    request_deposit_v1_businesses__business_id__tickets__ticket_id__deposits_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketDepositsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     ticket_device_v1_businesses__business_id__tickets__ticket_id__device_get: {
         parameters: {
             query?: never;
@@ -18853,6 +19841,107 @@ export interface operations {
             };
         };
     };
+    check_deposit_v1_me_deposits__deposit_id__check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                deposit_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepositOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pay_deposit_v1_me_deposits__deposit_id__pay_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                deposit_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepositOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    release_deposit_v1_me_deposits__deposit_id__release_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                deposit_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepositOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     my_devices_v1_me_devices_get: {
         parameters: {
             query?: {
@@ -19276,7 +20365,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["NoteIn"];
+                "application/json": components["schemas"]["app__modules__devices__schemas__NoteIn"];
             };
         };
         responses: {
@@ -20893,6 +21982,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TicketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_ticket_deposits_v1_me_tickets__ticket_id__deposits_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketDepositsOut"];
                 };
             };
             /** @description Validation Error */

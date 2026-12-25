@@ -9,6 +9,7 @@ staff, so a shop never learns who reported it.
 from datetime import datetime
 from uuid import UUID
 
+from sqlalchemy import update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -322,3 +323,11 @@ async def platform_stats(session: AsyncSession, since: datetime) -> dict[str, ob
 async def load_for_worker(session: AsyncSession, review_id: UUID) -> Review | None:
     async with system_context(session):
         return await repo.get(session, review_id)
+
+
+async def claim_guest_reviews(session: AsyncSession, *, guest_ref: str, user_ref: str) -> None:
+    """After sign-in: reviews of the guest identity of this phone become the account's."""
+    async with system_context(session):
+        await session.execute(
+            update(Review).where(Review.customer_ref == guest_ref).values(customer_ref=user_ref)
+        )

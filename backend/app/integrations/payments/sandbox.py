@@ -8,6 +8,8 @@ by the last four digits of the payer's number and written into the provider refe
     ...0002  the payer refuses the prompt       -> failed (declined)
     ...0003  the payer never answers            -> stays pending until it expires
     ...0004  the provider refuses the request   -> not accepted
+    ...0005  a release TO this number is refused (the shop's payout number)
+    ...0006  the payer approves, but the money cannot be sent back automatically
     others   the payer approves                 -> succeeded on the first status check
 
 Callbacks are signed like a real provider's: `X-Sandbox-Signature: t=<unix>,v1=<hex>`, an
@@ -28,11 +30,12 @@ from app.core.payments import (
     CollectionResult,
     ProviderEvent,
     ProviderStatus,
+    TransferRequest,
 )
 
 SIGNATURE_HEADER = "x-sandbox-signature"
 TOLERANCE_SECONDS = 300
-_OUTCOMES = {"0001": "nofunds", "0002": "declined", "0003": "wait"}
+_OUTCOMES = {"0001": "nofunds", "0002": "declined", "0003": "wait", "0006": "noreturn"}
 _STATES = ("pending", "succeeded", "failed")
 
 
@@ -60,12 +63,22 @@ class SandboxProvider:
         ref = f"sbx_{outcome}_{request.amount}_{request.currency}_{request.reference}"
         return CollectionResult(accepted=True, provider_ref=ref)
 
+    async def transfer(self, request: TransferRequest) -> CollectionResult:
+        if request.kind == "release" and (request.phone or "").endswith("0005"):
+            return CollectionResult(accepted=False, failure_code="unreachable")
+        if request.kind == "refund" and request.collection_ref.startswith("sbx_noreturn_"):
+            return CollectionResult(accepted=False, failure_code="other")
+        ref = f"sbx_out_{request.amount}_{request.currency}_{request.reference}"
+        return CollectionResult(accepted=True, provider_ref=ref)
+
     async def status(self, *, reference: str, provider_ref: str | None) -> ProviderStatus:
         parts = (provider_ref or "").split("_", 4)
         if len(parts) != 5 or parts[0] != "sbx" or parts[4] != reference:
             return ProviderStatus(state="pending")  # never reached us: unknown
         outcome, amount, currency = parts[1], int(parts[2]), parts[3]
-        if outcome == "ok":
+        if outcome == "out":  # a release or refund: no fee
+            return ProviderStatus(state="succeeded", amount=amount, currency=currency)
+        if outcome in ("ok", "noreturn"):
             return ProviderStatus(
                 state="succeeded", amount=amount, currency=currency, fee=self._fee(amount)
             )

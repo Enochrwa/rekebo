@@ -120,6 +120,11 @@ class Settings(BaseSettings):
     psp_webhook_secret: str | None = None  # verifies provider callbacks
     psp_sandbox_fee_bps: int = Field(default=100, ge=0, le=1000)
     psp_intent_ttl_seconds: int = Field(default=15 * 60, ge=60, le=24 * 60 * 60)
+    # S17: deposits held by the provider against a repair (ADR-0036). Off by default; money
+    # already held can always be released or returned, even when this is off.
+    psp_holds_enabled: bool = False
+    hold_parts_max_percent: int = Field(default=70, ge=1, le=100)
+    hold_release_grace_hours: int = Field(default=48, ge=0, le=14 * 24)
     psp_hourly_limit: int = Field(default=5, ge=1)  # payment prompts one shop may send per hour
     # Sandbox first: Meta test number / Africa's Talking sandbox. Real traffic needs L-04.
     whatsapp_access_token: str | None = None
@@ -200,6 +205,8 @@ class Settings(BaseSettings):
                 raise ValueError("OTP_DEV_FIXED_CODE is only allowed in local/test")
             if self.psp_provider != "none" and len(self.psp_webhook_secret or "") < 32:
                 raise ValueError("PSP_WEBHOOK_SECRET (32+ characters) is required")
+            if self.psp_holds_enabled and self.psp_provider == "none":
+                raise ValueError("PSP_HOLDS_ENABLED needs a PSP_PROVIDER")
             if self.psp_provider == "sandbox" and self.app_env == "production":
                 raise ValueError("PSP_PROVIDER=sandbox moves no money; not allowed in production")
             if self.otp_channel == "console":

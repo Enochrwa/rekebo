@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from typing import Any
 from uuid import UUID
 
+from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.canonical_json import canonical_json
@@ -506,3 +507,16 @@ async def sweep(session: AsyncSession, *, now: datetime) -> tuple[int, int]:
             await _tell(session, dispute, kind="resolved", to=("customer", "shop"))
             closed += 1
     return escalated, closed
+
+
+async def claim_guest_cases(session: AsyncSession, *, guest_ref: str, user_ref: str) -> None:
+    """After sign-in: cases of the guest identity of this phone become the account's."""
+    async with system_context(session):
+        await session.execute(
+            update(Dispute).where(Dispute.customer_ref == guest_ref).values(customer_ref=user_ref)
+        )
+        await session.execute(
+            update(DisputeEvent)
+            .where(DisputeEvent.customer_ref == guest_ref)
+            .values(customer_ref=user_ref)
+        )

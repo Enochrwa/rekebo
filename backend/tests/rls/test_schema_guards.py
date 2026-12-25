@@ -34,6 +34,8 @@ TENANCY_EXEMPT: dict[str, str] = {
     "reports": "visible to the reporter and staff only (subject_business_id points at the shop)",
     "plan_capabilities": "global catalogue",
     "payment_provider_events": "provider callbacks: FORCED RLS, system role only (tests/payments)",
+    "reconciliation_runs": "platform books: FORCED RLS, system role only (tests/payments)",
+    "reconciliation_items": "platform books: FORCED RLS, system role only (tests/payments)",
     "billing_settings": "one platform row; written only by billing.manage staff",
     "ledger_accounts": "platform books: FORCED RLS, system role only (tests/billing)",
     "ledger_entries": "platform books: append-only, system role only (tests/billing)",

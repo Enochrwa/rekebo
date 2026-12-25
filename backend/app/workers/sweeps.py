@@ -23,7 +23,16 @@ from app.modules.quotes import service as quotes
 from app.modules.requests import service as requests
 from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
-from app.workers import billing, data_rights, part_orders, parts, passport_bridge, reminders
+from app.workers import (
+    billing,
+    data_rights,
+    part_orders,
+    parts,
+    passport_bridge,
+    reconciliation,
+    reminders,
+)
+from app.workers import holds as deposits
 from app.workers import payments as collection
 
 log = structlog.get_logger()
@@ -85,6 +94,10 @@ async def sweep(
     # Before billing: an answer waiting at the provider must land before anything lapses.
     checked = await collection.poll(sessions, build_payment_provider(settings))
     log.info("payments_poll", **checked)
+    provider = None if settings.psp_provider == "none" else settings.psp_provider
+    log.info("deposits_sweep", looked_at=await deposits.sweep(sessions, settings, provider))
+    async with sessions() as session, session.begin(), system_context(session):
+        await reconciliation.report_books(session)
     async with sessions() as session, session.begin(), system_context(session):
         await collection.sweep(session, now=now)
     async with sessions() as session, session.begin(), system_context(session):

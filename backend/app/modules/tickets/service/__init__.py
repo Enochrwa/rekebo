@@ -20,6 +20,7 @@ from uuid import UUID
 
 import segno
 from PIL import Image, ImageDraw, ImageFont
+from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings
@@ -512,6 +513,11 @@ async def evidence_out(
     return out
 
 
+async def parts_evidence(session: AsyncSession, ticket_id: UUID) -> bool:
+    """A photo of the part is on the repair (and has not been removed)."""
+    return await repo.has_stage(session, ticket_id, "parts")
+
+
 async def evidence_total(session: AsyncSession, ticket_id: UUID) -> int:
     total, _ = await repo.media_counts(session, ticket_id)
     return total
@@ -716,3 +722,11 @@ async def customer_ticket_for_request(
     if ticket is None or ticket.customer_ref != customer_ref:
         raise NotFound("ticket.not_found")
     return ticket
+
+
+async def claim_guest_tickets(session: AsyncSession, *, guest_ref: str, user_ref: str) -> None:
+    """After sign-in: repairs of the guest identity of this phone become the account's."""
+    async with system_context(session):
+        await session.execute(
+            update(Ticket).where(Ticket.customer_ref == guest_ref).values(customer_ref=user_ref)
+        )
