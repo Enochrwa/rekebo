@@ -8,7 +8,7 @@ Status: accepted (Sprint 17). Builds on [ADR-0013](0013-payments-and-ledger.md) 
 The licensed provider does. Rekebo records and instructs (`collect` with `hold`, then `release` or
 `refund`). The ledger carries a memorandum pair, `psp_hold` and `hold_obligation`, so the books can be
 checked against what the provider holds. It is never Rekebo's money. Rekebo bears the provider fee
-until commission exists (S18).
+until commission exists (S18, [ADR-0037](0037-commission-payouts-stage-gate.md)).
 
 ## Rules
 The principle: either side may give money up, neither can take it alone.

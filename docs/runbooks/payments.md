@@ -43,3 +43,19 @@ compare `money_transfers` with `ledger_entries` for the deposit, and escalate. N
 
 **Reconciliation**: daily, paste yesterday's settlement CSV in admin billing and close each difference
 with a note. `missing_here` means money moved that Rekebo does not know about: treat as urgent.
+
+## Commission (S18)
+**Switch on:** a real provider that splits releases, legal review of the terms, then
+`COMMISSION_ENABLED=true` with `PSP_HOLDS_ENABLED=true`. Owners accept the terms before their next
+platform deposit. **Switch off:** new deposits carry nothing; deposits already asked for keep their rate.
+
+**Do not roll migration 0020 back** once commission has been charged.
+
+**A shop challenges a charge** (admin commission): check whether the customer had a collected repair
+there before, or was served at the counter. If upheld and money is owed, send it in the provider's
+dashboard first, then record its reference. Never record before sending.
+
+**Attribution fault** (`attribution_fault` in logs): stop, do not edit snapshots or ledger rows,
+compare the transfer with its quote snapshot and escalate. Give money back through a challenge.
+
+**Stage 6 gate:** read it weekly. "Not enough data" is not a pass.
