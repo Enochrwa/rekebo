@@ -6,7 +6,7 @@ import { call } from './call';
 export const MAX_EDGE = 1600;
 export const JPEG_QUALITY = 0.7;
 
-export type PhotoPurpose = 'shop_photo' | 'evidence' | 'request_photo';
+export type PhotoPurpose = 'shop_photo' | 'evidence' | 'request_photo' | 'listing_photo';
 
 export interface Uploaded {
   id: string;

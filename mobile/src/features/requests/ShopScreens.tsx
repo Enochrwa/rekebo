@@ -80,6 +80,7 @@ export function ShopInboxScreen({ businessId }: { businessId: string }) {
         <>
           <Button title={t('parts.findTitle')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/parts`)} testID="open-parts" />
           <Button title={t('partOrders.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/part-orders`)} testID="open-part-orders" />
+          <Button title={t('market.sellTitle')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/sell`)} testID="open-sell" />
         </>
       ) : null}
       {role === 'owner' || role === 'manager' ? (
