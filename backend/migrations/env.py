@@ -21,6 +21,7 @@ import app.modules.notifications.models
 import app.modules.parts.models
 import app.modules.passport.models
 import app.modules.payments.models
+import app.modules.payments.models.holds
 import app.modules.privacy.models
 import app.modules.push.models
 import app.modules.quotes.models

@@ -27,7 +27,9 @@ from app.modules.billing.models import Invoice
 from app.modules.billing.service import subscriptions as billing
 from app.modules.ledger import service as ledger
 from app.modules.payments import service as payments
+from app.modules.payments.service import holds
 from app.workers import billing as flows
+from app.workers import holds as deposits
 
 log = structlog.get_logger()
 EVENT_TOPIC = "payments.event"
@@ -166,12 +168,14 @@ async def resolve(
     now: datetime,
 ) -> payments.PaymentIntent:
     """Staff close a payment that could not be applied: put it on the invoice, or record that it
-    was sent back. The refund itself happens in the provider's dashboard (S17 automates it)."""
+    was sent back by hand (`order_refund` sends it through the provider instead)."""
     peek = await payments.get(session, intent_id)
     invoice = await billing.invoice_for_update(session, peek.invoice_id)
     intent = await payments.get(session, intent_id, lock=True)
     if intent.status != "review" or intent.resolution or intent.received is None:
         raise AppError("payment.not_in_review", status=409, title="Nothing to resolve")
+    if await holds.open_refund_of_intent(session, intent.id):
+        raise AppError("payment.refund_in_progress", status=409, title="A refund is on its way")
     if action == "apply":
         if invoice.status not in billing.UNPAID or intent.received != invoice.amount:
             raise AppError(
@@ -202,6 +206,33 @@ async def resolve(
     intent.resolved_by = actor_id
     await session.flush()
     return intent
+
+
+async def order_refund(
+    session: AsyncSession, intent_id: UUID, *, actor_id: UUID, now: datetime
+) -> None:
+    """S17: send unapplied money back through the provider. It is marked refunded, and booked,
+    only when the provider confirms."""
+    intent = await payments.get(session, intent_id, lock=True)
+    if intent.status != "review" or intent.resolution or intent.received is None:
+        raise AppError("payment.not_in_review", status=409, title="Nothing to resolve")
+    if intent.currency != "RWF" or intent.review_reason is None:
+        raise AppError("payment.cannot_refund", status=409, title="Refund this one by hand")
+    if await holds.open_refund_of_intent(session, intent.id):
+        raise AppError("payment.refund_in_progress", status=409, title="A refund is on its way")
+    await holds.add(
+        session,
+        business_id=intent.business_id,
+        intent_id=intent.id,
+        kind="refund",
+        reason="staff",
+        provider=intent.provider,
+        amount=intent.received,
+        currency=intent.currency,
+        now=now,
+        ttl=deposits.SEND_TTL,
+        initiated_by=actor_id,
+    )
 
 
 # --- talking to the provider ---------------------------------------------------------------------
@@ -279,7 +310,8 @@ async def poll(
         except Exception as exc:
             done["failed"] += 1
             log.error("payment_check_failed", exc_type=type(exc).__name__)
-    return done
+    money = await deposits.poll(sessions, provider)  # S17: holds, releases and refunds
+    return {k: done[k] + money[k] for k in done}
 
 
 async def queue_event(session: AsyncSession, row_id: UUID) -> None:
@@ -294,7 +326,14 @@ async def process_event(session: AsyncSession, row_id: UUID) -> None:
         if record is None or record.processed_at is not None:
             return
         intent = await payments.by_reference(session, record.provider, record.reference)
-        if intent is None:
+        moved = (
+            None if intent else await holds.by_reference(session, record.provider, record.reference)
+        )
+        if moved is not None:
+            record.outcome = await deposits.apply_status(
+                session, moved.id, payments.status_of(record), now=now
+            )
+        elif intent is None:
             record.outcome = "unknown_reference"
             log.warning("payment_event_unknown_reference", provider=record.provider)
         else:

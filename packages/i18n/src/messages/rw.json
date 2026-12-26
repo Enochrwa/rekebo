@@ -1485,7 +1485,27 @@
       "not_found": "[rw-todo] We could not find that payment.",
       "not_in_review": "[rw-todo] This payment has already been dealt with.",
       "cannot_apply": "[rw-todo] This money does not fit the invoice. Refund it instead.",
-      "refund_ref_required": "[rw-todo] Enter the refund transaction ID."
+      "refund_ref_required": "[rw-todo] Enter the refund transaction ID.",
+      "refund_in_progress": "[rw-todo] A refund is already on its way.",
+      "cannot_refund": "[rw-todo] Refund this one by hand."
+    },
+    "deposit": {
+      "unavailable": "[rw-todo] Deposits are not available.",
+      "not_found": "[rw-todo] That deposit does not exist.",
+      "over_limit": "[rw-todo] That is more than can be held or shared here.",
+      "state": "[rw-todo] This deposit can no longer be changed that way.",
+      "not_enough_held": "[rw-todo] Not that much is being held.",
+      "disputed": "[rw-todo] A case is open on this repair.",
+      "nothing_to_settle": "[rw-todo] There is nothing to share yet."
+    },
+    "reconciliation": {
+      "period_invalid": "[rw-todo] Pick a period of up to 31 days.",
+      "file_invalid": "[rw-todo] The file is not in the expected shape.",
+      "not_found": "[rw-todo] Not found.",
+      "already_resolved": "[rw-todo] Already closed."
+    },
+    "transfer": {
+      "not_found": "[rw-todo] That transfer does not exist."
     }
   },
   "requests": {
@@ -1660,7 +1680,17 @@
       "partorder_expired": "[rw-todo] Your part request closed without a part",
       "partorder_collected": "[rw-todo] Your supplier marked the part collected",
       "billing_payment_failed": "[rw-todo] Your mobile money payment did not go through",
-      "billing_payment_review": "[rw-todo] We received your payment and are checking it"
+      "billing_payment_review": "[rw-todo] We received your payment and are checking it",
+      "hold_requested": "[rw-todo] A shop asks for a deposit",
+      "hold_payment_failed": "[rw-todo] Your deposit payment did not go through",
+      "hold_funded": "[rw-todo] Your deposit is on hold",
+      "hold_release_scheduled": "[rw-todo] Your deposit goes to the shop soon",
+      "hold_released": "[rw-todo] Your deposit was paid to the shop",
+      "hold_refunded": "[rw-todo] Your deposit is being returned to you",
+      "hold_shop_funded": "[rw-todo] A customer’s deposit is on hold",
+      "hold_shop_released": "[rw-todo] A deposit was paid to you",
+      "hold_shop_refunded": "[rw-todo] A deposit was returned to the customer",
+      "hold_shop_problem": "[rw-todo] A deposit payout is delayed"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -3396,5 +3426,97 @@
       "medium": "[rw-todo] An estimate from the figures you gave and our records. You decide."
     },
     "open": "[rw-todo] Should I repair or replace?"
+  },
+  "deposits": {
+    "title": "[rw-todo] Deposit on hold",
+    "explain": "[rw-todo] The payment provider holds this money. The shop gets it when the milestone is reached, and you can object first by opening a case.",
+    "signIn": "[rw-todo] The shop asks for a deposit. Sign in with your phone number to see it and pay.",
+    "milestone": {
+      "parts": "[rw-todo] For the part",
+      "completion": "[rw-todo] For the finished repair"
+    },
+    "state": {
+      "requested": "[rw-todo] Waiting for payment",
+      "paying": "[rw-todo] Waiting for approval on the phone",
+      "held": "[rw-todo] On hold",
+      "disputed": "[rw-todo] Frozen while the case is open",
+      "releasing": "[rw-todo] Being paid to the shop",
+      "released": "[rw-todo] Paid to the shop",
+      "refunding": "[rw-todo] Being returned",
+      "refunded": "[rw-todo] Returned to the customer",
+      "split": "[rw-todo] Shared between customer and shop",
+      "stuck": "[rw-todo] Delayed: our team is checking",
+      "cancelled": "[rw-todo] Cancelled"
+    },
+    "failed": {
+      "insufficient_funds": "[rw-todo] Not enough money on that number.",
+      "declined": "[rw-todo] The prompt was refused.",
+      "timeout": "[rw-todo] The prompt was not answered in time.",
+      "unreachable": "[rw-todo] That number could not be reached.",
+      "other": "[rw-todo] The payment did not go through."
+    },
+    "phone": "[rw-todo] Number that pays",
+    "pay": "[rw-todo] Send the prompt for {amount}",
+    "checkNow": "[rw-todo] Check now",
+    "releaseAt": "[rw-todo] Goes to the shop on {date} unless you open a case.",
+    "release": "[rw-todo] Give it to the shop now",
+    "releaseSure": "[rw-todo] This cannot be undone. Release {amount}?",
+    "confirmRelease": "[rw-todo] Yes, release it",
+    "stillHeld": "[rw-todo] Still on hold: {amount}",
+    "toShop": "[rw-todo] To the shop: {amount}",
+    "returned": "[rw-todo] Returned: {amount}",
+    "request": "[rw-todo] Ask for a deposit",
+    "amount": "[rw-todo] Amount (RWF)",
+    "upTo": "[rw-todo] Up to {amount}",
+    "note": "[rw-todo] What it is for (optional)",
+    "send": "[rw-todo] Ask the customer",
+    "cancel": "[rw-todo] Cancel the request",
+    "refund": "[rw-todo] Return money",
+    "refundAmount": "[rw-todo] Amount to return (empty for all)",
+    "statement": "[rw-todo] Deposits",
+    "held": "[rw-todo] On hold",
+    "releasedTotal": "[rw-todo] Paid to you",
+    "refundedTotal": "[rw-todo] Returned",
+    "none": "[rw-todo] No deposits yet.",
+    "admin": {
+      "title": "[rw-todo] Deposits needing a person",
+      "empty": "[rw-todo] Nothing waiting.",
+      "failed_transfer": "[rw-todo] A release or refund failed",
+      "awaiting_settlement": "[rw-todo] A decided case still holds money",
+      "retry": "[rw-todo] Try again",
+      "openCase": "[rw-todo] Open the case",
+      "settleTitle": "[rw-todo] Held money in this case",
+      "settleHelp": "[rw-todo] Enter what goes back to the customer. The rest goes to the shop.",
+      "refundToCustomer": "[rw-todo] Return to customer (RWF)",
+      "settle": "[rw-todo] Share the money",
+      "decideFirst": "[rw-todo] The money can be shared once the case is decided.",
+      "refundViaProvider": "[rw-todo] Refund through the provider"
+    },
+    "recon": {
+      "title": "[rw-todo] Reconciliation",
+      "help": "[rw-todo] Paste the provider’s CSV: reference,type,status,amount,fee,currency",
+      "from": "[rw-todo] From",
+      "to": "[rw-todo] To",
+      "run": "[rw-todo] Compare",
+      "summary": "[rw-todo] {matched} matched, {open} open differences",
+      "ours": "[rw-todo] Ours: {value}",
+      "theirs": "[rw-todo] Theirs: {value}",
+      "note": "[rw-todo] What was done",
+      "close": "[rw-todo] Close",
+      "issue": {
+        "missing_here": "[rw-todo] Not in our records",
+        "missing_at_provider": "[rw-todo] Not in the provider’s file",
+        "state_mismatch": "[rw-todo] We have it in another state",
+        "type_mismatch": "[rw-todo] Different kind of movement",
+        "amount_mismatch": "[rw-todo] Amounts differ",
+        "fee_mismatch": "[rw-todo] Fees differ",
+        "duplicate": "[rw-todo] Listed twice"
+      }
+    },
+    "books": {
+      "title": "[rw-todo] Books check",
+      "ok": "[rw-todo] The books agree.",
+      "mismatch": "[rw-todo] {check}: expected {expected}, found {actual}"
+    }
   }
 }

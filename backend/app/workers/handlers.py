@@ -40,8 +40,9 @@ from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
 from app.modules.tickets.service import pure as ticket_rules
 from app.workers import chat_alerts, passport_bridge
+from app.workers import holds as deposits
 from app.workers import payments as collection
-from app.workers.dispatcher import HandlerRegistry, RetryLater
+from app.workers.dispatcher import Handler, HandlerRegistry, RetryLater
 
 REVIEW_INVITE = "ticket.review_invite"
 
@@ -646,6 +647,22 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
     async def payment_event(session: AsyncSession, payload: dict[str, object]) -> None:
         await collection.process_event(session, UUID(str(payload["event_row_id"])))
 
+    def holding(inner: Handler) -> Handler:
+        """S17: a repair that moved may make held money due, or send it back."""
+
+        async def run(session: AsyncSession, payload: dict[str, object]) -> None:
+            await inner(session, payload)
+            await deposits.advance_ticket(
+                session,
+                UUID(str(payload["ticket_id"])),
+                settings=deps.requests.settings,
+                provider=None
+                if deps.requests.settings.psp_provider == "none"
+                else deps.requests.settings.psp_provider,
+            )
+
+        return run
+
     registry.register(collection.EVENT_TOPIC, payment_event)
     registry.register(push.SEND_TOPIC, push_send)
     registry.register(requests.CREATED, request_created)
@@ -659,8 +676,8 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
     registry.register(quotes.EXPIRED, quote_expired)
     registry.register(requests.CANCELLED, request_cancelled)
     registry.register(tickets.OPENED, ticket_opened)
-    registry.register(tickets.STATUS_CHANGED, ticket_status_changed)
-    registry.register(tickets.CANCELLED, ticket_cancelled)
+    registry.register(tickets.STATUS_CHANGED, holding(ticket_status_changed))
+    registry.register(tickets.CANCELLED, holding(ticket_cancelled))
     registry.register(tickets.HANDED_OVER, ticket_handed_over)
 
     async def collected(session: AsyncSession, payload: dict[str, object]) -> None:
@@ -668,9 +685,16 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
         await record_passport(session, payload)
         await ticket_collected(session, payload)
 
-    registry.register(tickets.COLLECTED, collected)
+    registry.register(tickets.COLLECTED, holding(collected))
     registry.register(REVIEW_INVITE, review_invite)
     registry.register(reviews.CREATED, review_created)
+
+    async def acknowledged(session: AsyncSession, payload: dict[str, object]) -> None:
+        """Nobody is told when a review is hidden or replied to; without a handler these events
+        used to end up in the dead letters."""
+
+    registry.register(reviews.HIDDEN, acknowledged)
+    registry.register(reviews.REPLIED, acknowledged)
     registry.register(conversations.MESSAGE_SENT, message_sent)
     registry.register(disputes.OPENED, dispute_opened)
     registry.register(disputes.UPDATED, dispute_updated)

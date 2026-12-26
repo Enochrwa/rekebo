@@ -292,3 +292,16 @@ async def awaiting_confirmation(session: AsyncSession, business_id: UUID) -> int
         )
     )
     return int(rows.scalar_one())
+
+
+async def has_stage(session: AsyncSession, ticket_id: UUID, stage: str) -> bool:
+    found = await session.execute(
+        select(TicketMedia.id)
+        .where(
+            TicketMedia.ticket_id == ticket_id,
+            TicketMedia.stage == stage,
+            TicketMedia.removed_at.is_(None),
+        )
+        .limit(1)
+    )
+    return found.first() is not None

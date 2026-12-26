@@ -33,6 +33,7 @@ function Item({ row }: { row: Row }) {
             <Muted>{tt(`billing.admin.online.reason.${row.review_reason}`)}</Muted>
             {row.received !== null ? <Muted>{tt('billing.admin.online.received', { amount: money(row.received), invoice: row.invoice_reference })}</Muted> : null}
             <Button variant="secondary" title={t('billing.admin.online.apply')} loading={act.isPending} onPress={() => resolve('apply')} />
+            <Button variant="secondary" title={tt('deposits.admin.refundViaProvider')} loading={act.isPending} onPress={() => act.mutate(() => call(auth.client.POST('/v1/admin/billing/payments/{payment_id}/refund', { params: { path } })))} />
             <TextField label={t('billing.admin.online.refundRef')} value={ref} onChangeText={setRef} maxLength={40} autoCapitalize="characters" autoCorrect={false} />
             <Button variant="danger" testID={`refunded-${row.id}`} title={t('billing.admin.online.refunded')} disabled={ref.trim().length < 4} loading={act.isPending} onPress={() => resolve('refunded')} />
           </>

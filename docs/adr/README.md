@@ -39,3 +39,4 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0033](0033-parts-radar.md) | Parts Radar I: supplier onboarding, parts list with compatible models and last-confirmed time |
 | [0034](0034-reservations-and-recommendations.md) | Requests and reservations, six-factor recommendation, repair-or-replace advice |
 | [0035](0035-online-payment-collection.md) | Online payment collection: provider port, sandbox, signed callbacks, ledger postings |
+| [0036](0036-deposits-reconciliation.md) | Deposits held by the provider, dispute settlement, reconciliation |

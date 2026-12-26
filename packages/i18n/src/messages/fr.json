@@ -1485,7 +1485,27 @@
       "not_found": "Paiement introuvable.",
       "not_in_review": "Ce paiement a déjà été traité.",
       "cannot_apply": "Cette somme ne correspond pas à la facture. Remboursez-la.",
-      "refund_ref_required": "Saisissez l’ID du remboursement."
+      "refund_ref_required": "Saisissez l’ID du remboursement.",
+      "refund_in_progress": "Un remboursement est déjà en cours.",
+      "cannot_refund": "Remboursez celui-ci à la main."
+    },
+    "deposit": {
+      "unavailable": "Les acomptes ne sont pas disponibles.",
+      "not_found": "Cet acompte n’existe pas.",
+      "over_limit": "Ce montant dépasse ce qui est possible.",
+      "state": "Cet acompte ne peut plus être modifié ainsi.",
+      "not_enough_held": "Il n’y a pas autant d’argent bloqué.",
+      "disputed": "Un litige est ouvert sur cette réparation.",
+      "nothing_to_settle": "Rien à partager pour l’instant."
+    },
+    "reconciliation": {
+      "period_invalid": "Choisissez une période de 31 jours au plus.",
+      "file_invalid": "Le fichier n’a pas le format attendu.",
+      "not_found": "Introuvable.",
+      "already_resolved": "Déjà clos."
+    },
+    "transfer": {
+      "not_found": "Ce transfert n’existe pas."
     }
   },
   "requests": {
@@ -1660,7 +1680,17 @@
       "partorder_expired": "Votre demande de pièce s’est clôturée sans pièce",
       "partorder_collected": "Votre fournisseur a marqué la pièce récupérée",
       "billing_payment_failed": "Votre paiement mobile money n’a pas abouti",
-      "billing_payment_review": "Nous avons reçu votre paiement et le vérifions"
+      "billing_payment_review": "Nous avons reçu votre paiement et le vérifions",
+      "hold_requested": "Une boutique demande un acompte",
+      "hold_payment_failed": "Le paiement de votre acompte a échoué",
+      "hold_funded": "Votre acompte est bloqué",
+      "hold_release_scheduled": "Votre acompte ira bientôt à la boutique",
+      "hold_released": "Votre acompte a été versé à la boutique",
+      "hold_refunded": "Votre acompte vous a été remboursé",
+      "hold_shop_funded": "L’acompte d’un client est bloqué",
+      "hold_shop_released": "Un acompte vous a été versé",
+      "hold_shop_refunded": "Un acompte a été remboursé au client",
+      "hold_shop_problem": "Un versement d’acompte est retardé"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -3396,5 +3426,97 @@
       "medium": "Une estimation à partir de vos chiffres et de nos dossiers. C’est vous qui décidez."
     },
     "open": "Réparer ou remplacer ?"
+  },
+  "deposits": {
+    "title": "Acompte bloqué",
+    "explain": "Le prestataire de paiement bloque cet argent. La boutique le reçoit quand l’étape est atteinte, et vous pouvez d’abord vous y opposer en ouvrant un litige.",
+    "signIn": "La boutique demande un acompte. Connectez-vous avec votre numéro pour le voir et payer.",
+    "milestone": {
+      "parts": "Pour la pièce",
+      "completion": "Pour la réparation terminée"
+    },
+    "state": {
+      "requested": "En attente de paiement",
+      "paying": "En attente de validation sur le téléphone",
+      "held": "Bloqué",
+      "disputed": "Gelé tant que le litige est ouvert",
+      "releasing": "Versement à la boutique en cours",
+      "released": "Versé à la boutique",
+      "refunding": "Remboursement en cours",
+      "refunded": "Remboursé au client",
+      "split": "Partagé entre le client et la boutique",
+      "stuck": "Retardé : notre équipe vérifie",
+      "cancelled": "Annulé"
+    },
+    "failed": {
+      "insufficient_funds": "Solde insuffisant sur ce numéro.",
+      "declined": "La demande a été refusée.",
+      "timeout": "La demande est restée sans réponse.",
+      "unreachable": "Numéro injoignable.",
+      "other": "Le paiement n’a pas abouti."
+    },
+    "phone": "Numéro qui paie",
+    "pay": "Envoyer la demande de {amount}",
+    "checkNow": "Vérifier",
+    "releaseAt": "Ira à la boutique le {date} sauf si vous ouvrez un litige.",
+    "release": "Verser à la boutique maintenant",
+    "releaseSure": "Action définitive. Verser {amount} ?",
+    "confirmRelease": "Oui, verser",
+    "stillHeld": "Encore bloqué : {amount}",
+    "toShop": "À la boutique : {amount}",
+    "returned": "Remboursé : {amount}",
+    "request": "Demander un acompte",
+    "amount": "Montant (RWF)",
+    "upTo": "Jusqu’à {amount}",
+    "note": "Motif (facultatif)",
+    "send": "Demander au client",
+    "cancel": "Annuler la demande",
+    "refund": "Rembourser",
+    "refundAmount": "Montant à rembourser (vide pour tout)",
+    "statement": "Acomptes",
+    "held": "Bloqué",
+    "releasedTotal": "Versé",
+    "refundedTotal": "Remboursé",
+    "none": "Aucun acompte pour l’instant.",
+    "admin": {
+      "title": "Acomptes à traiter",
+      "empty": "Rien en attente.",
+      "failed_transfer": "Un versement ou remboursement a échoué",
+      "awaiting_settlement": "Un litige tranché bloque encore de l’argent",
+      "retry": "Réessayer",
+      "openCase": "Ouvrir le litige",
+      "settleTitle": "Argent bloqué dans ce litige",
+      "settleHelp": "Indiquez ce qui revient au client. Le reste va à la boutique.",
+      "refundToCustomer": "À rendre au client (RWF)",
+      "settle": "Partager l’argent",
+      "decideFirst": "L’argent pourra être partagé une fois le litige tranché.",
+      "refundViaProvider": "Rembourser via le prestataire"
+    },
+    "recon": {
+      "title": "Rapprochement",
+      "help": "Collez le CSV du prestataire : reference,type,status,amount,fee,currency",
+      "from": "Du",
+      "to": "Au",
+      "run": "Comparer",
+      "summary": "{matched} concordants, {open} écarts ouverts",
+      "ours": "Nous : {value}",
+      "theirs": "Eux : {value}",
+      "note": "Ce qui a été fait",
+      "close": "Clore",
+      "issue": {
+        "missing_here": "Absent chez nous",
+        "missing_at_provider": "Absent du fichier",
+        "state_mismatch": "État différent chez nous",
+        "type_mismatch": "Type de mouvement différent",
+        "amount_mismatch": "Montants différents",
+        "fee_mismatch": "Frais différents",
+        "duplicate": "En double"
+      }
+    },
+    "books": {
+      "title": "Contrôle des comptes",
+      "ok": "Les comptes concordent.",
+      "mismatch": "{check} : attendu {expected}, trouvé {actual}"
+    }
   }
 }

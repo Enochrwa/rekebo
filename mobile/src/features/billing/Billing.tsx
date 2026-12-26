@@ -10,6 +10,7 @@ import { useFlags } from '@/lib/client-config';
 import { useI18n } from '@/lib/i18n';
 import { OnlinePay, inFlight } from './OnlinePay';
 import { Banner, Button, Card, Chip, ErrorBanner, Heading, Loading, Muted, RetryBlock, TextField, useTheme } from '@/ui';
+import { DepositStatement } from '@/features/deposits/Deposits';
 
 type BillingView = components['schemas']['BillingOut'];
 const day = (iso: string) => new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(iso));
@@ -140,6 +141,7 @@ export function BillingScreen({ businessId }: { businessId: string }) {
           ))}
         </>
       ) : null}
+      <DepositStatement businessId={businessId} />
     </ScrollView>
   );
 }

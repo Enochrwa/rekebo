@@ -28,3 +28,18 @@ still settle the attempt.
 Admin billing shows balances. `psp_clearing` is what the provider owes Rekebo; compare it with the
 provider's settlements by hand until Sprint 17. `unapplied_receipts` should be zero when the queue is
 empty.
+
+## Deposits (S17)
+`PSP_HOLDS_ENABLED=true` switches them on; `PSP_PROVIDER` must be set. Switching off stops new
+deposits only. Never unset the provider while money is held.
+
+**A release or refund failed** (staff money queue): check the reason in the provider's dashboard
+first. Retry from the queue only if the provider shows no movement for that `MOV-` reference.
+
+**A decided case still holds money**: open the case, agree the split with the decision, share it once.
+
+**Books mismatch** (`books_mismatch` in logs, or the books check is red): stop settling and retrying,
+compare `money_transfers` with `ledger_entries` for the deposit, and escalate. Never edit ledger rows.
+
+**Reconciliation**: daily, paste yesterday's settlement CSV in admin billing and close each difference
+with a note. `missing_here` means money moved that Rekebo does not know about: treat as urgent.

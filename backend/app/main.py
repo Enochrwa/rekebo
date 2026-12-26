@@ -9,6 +9,7 @@ from app.api.metrics import router as metrics_router
 from app.api.v1 import (
     billing,
     conversations,
+    deposits,
     devices,
     discovery,
     disputes,
@@ -170,6 +171,7 @@ def create_app(
     v1.include_router(intelligence.router)
     v1.include_router(billing.router)
     v1.include_router(payments.router)
+    v1.include_router(deposits.router)
     v1.include_router(parts.router)
     v1.include_router(part_orders.router)
     v1.include_router(recommendations.router)

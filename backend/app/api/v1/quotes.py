@@ -29,8 +29,10 @@ from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
 from app.modules.conversations import service as conversations
 from app.modules.devices import service as devices
+from app.modules.disputes import service as disputes
 from app.modules.geo import service as geo
 from app.modules.identity import service as identity
+from app.modules.payments.service import holds
 from app.modules.quotes import service
 from app.modules.quotes.schemas import (
     CompareOut,
@@ -51,6 +53,8 @@ from app.modules.quotes.schemas import (
 )
 from app.modules.quotes.service import pure
 from app.modules.requests import service as requests
+from app.modules.reviews import service as reviews
+from app.modules.tickets import service as tickets
 
 Quote = Any  # ORM rows are opaque here: the service facade owns the models
 QuoteLine = Any
@@ -504,6 +508,14 @@ async def _who(
                 guest_ref=requests.guest_ref(ctx.requests, phone),
                 user_ref=requests.user_ref(principal.user_id),
             )
+            # Repairs, cases and reviews follow too (the ticket and review guards allow only
+            # this column to move).
+            guest = requests.guest_ref(ctx.requests, phone)
+            mine = requests.user_ref(principal.user_id)
+            await tickets.claim_guest_tickets(session, guest_ref=guest, user_ref=mine)
+            await disputes.claim_guest_cases(session, guest_ref=guest, user_ref=mine)
+            await reviews.claim_guest_reviews(session, guest_ref=guest, user_ref=mine)
+            await holds.claim_guest(session, guest_ref=guest, user_ref=mine)
             await devices.claim_guest_devices(
                 session,
                 guest_ref=requests.guest_ref(ctx.requests, phone),

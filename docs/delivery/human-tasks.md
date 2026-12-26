@@ -83,6 +83,12 @@ Status: `open` · `in progress` · `done (date, who)`.
 | H-65 | Confirm with counsel the collection of Rekebo's own fees through the aggregator, and add it to the privacy notice (payer number goes to the provider) | Founder + counsel | Switching payment on in production | Advice recorded, notice updated | open |
 | H-66 | Translate the Sprint 16 strings into Kinyarwanda and check the French | Founder + copywriter | rw users of online payment | No `[rw-todo]` under `billing.online`, `billing.receipt` | open |
 | H-67 | Name who works the payment review queue and compares `psp_clearing` with provider settlements | Founder | Unapplied money being returned | Owner named in the payments runbook | open |
+| H-68 | **Revoke the GitHub token pasted into the Sprint 17 chat** | Repo owner | Nothing technical; it has write access | Token shows revoked | open |
+| H-69 | Confirm the chosen aggregator can hold, release and refund, honours our reference as an idempotency key, and pays shops directly (L-08) | Founder + engineer | Deposits in production | Written confirmation, adapter passes `tests/payments` | open |
+| H-70 | Counsel: deposits and dispute splits under BNR rules; terms for the 48-hour release, cancellation refunds and who pays fees | Founder + counsel | Deposits in production | Advice recorded, terms published | open |
+| H-71 | Decide with shops: parts cap (70%), grace period (48 h), refund of all held money on any cancellation | Founder | Fair deposits | Decision recorded in ADR-0036 | open |
+| H-72 | Translate the Sprint 17 strings into Kinyarwanda and check the French | Founder + copywriter | rw users of deposits | No `[rw-todo]` under `deposits` and the new notices and errors | open |
+| H-73 | Name who works the staff money queue and daily reconciliation | Founder | Stuck money | Owner named in the payments runbook | open |
 
 ## F. Not a task, a reminder
 Passkeys (second factor on the device itself) were left out of Sprint 11 on purpose ([ADR-0029](../adr/0029-staff-second-step.md)). Revisit after launch when more staff are on modern phones.

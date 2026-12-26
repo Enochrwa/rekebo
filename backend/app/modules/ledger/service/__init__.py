@@ -1,5 +1,6 @@
-"""Double-entry ledger (ADR-0013). Rekebo holds no customer funds: these books cover its own
-subscription income only. Callers run inside the RLS system context."""
+"""Double-entry ledger (ADR-0013). Rekebo holds no customer funds. These books cover its own
+subscription income, plus a memorandum pair that mirrors deposits the payment provider is holding
+(ADR-0036). Callers run inside the RLS system context."""
 
 from dataclasses import dataclass
 from datetime import datetime
@@ -19,6 +20,9 @@ KINDS = {
     "psp_clearing": "clearing",
     "psp_fees": "expense",
     "unapplied_receipts": "liability",  # received, but no invoice could take it
+    # S17: memorandum pair for deposits. The provider, not Rekebo, holds this money.
+    "psp_hold": "clearing",
+    "hold_obligation": "liability",
 }
 
 

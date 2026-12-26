@@ -22,6 +22,21 @@ class CollectionRequest:
     currency: str
     phone: str = field(repr=False)  # E.164; never stored whole, never logged
     description: str
+    # S17: ask the provider to keep the money on hold until told to release or return it.
+    hold: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class TransferRequest:
+    """Move money the provider holds: `release` pays the shop, `refund` returns it to the payer.
+    Providers must treat `reference` as an idempotency key: a resend never moves money twice."""
+
+    reference: str
+    kind: Literal["release", "refund"]
+    collection_ref: str  # the provider's reference of the money being moved
+    amount: int
+    currency: str
+    phone: str | None = field(default=None, repr=False)  # the payee, for a release
 
 
 @dataclass(frozen=True, slots=True)
@@ -71,6 +86,8 @@ class PaymentProvider(Protocol):
     name: str
 
     async def collect(self, request: CollectionRequest) -> CollectionResult: ...
+
+    async def transfer(self, request: TransferRequest) -> CollectionResult: ...
 
     async def status(self, *, reference: str, provider_ref: str | None) -> ProviderStatus: ...
 

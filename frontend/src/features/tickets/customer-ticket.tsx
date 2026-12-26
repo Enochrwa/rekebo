@@ -1,5 +1,6 @@
 'use client';
 
+import { CustomerDeposits } from '@/features/deposits/deposits';
 import { unwrap } from '@rekebo/api-client';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
@@ -93,6 +94,7 @@ export function TicketPanel({ requestId, who, enabled }: { requestId: string; wh
       <p className="text-sm"><strong>{tt('warranty.title')}:</strong> <WarrantyLine w={x.warranty} /></p>
 
       {useMe ? <LinkDevice requestId={requestId} /> : null}
+      {signedIn ? <CustomerDeposits ticketId={x.id} /> : x.deposit_waiting ? <Alert><Link className="underline" href="/login">{tr('deposits.signIn')}</Link></Alert> : null}
 
       {x.evidence.length > 0 ? (
         <div className="space-y-2">

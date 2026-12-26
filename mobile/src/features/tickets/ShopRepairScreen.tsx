@@ -13,6 +13,7 @@ import { ShopTicketDevice } from '@/features/devices/RepairDevice';
 import { ShopOpenDispute } from '@/features/disputes/DisputeScreens';
 import { CANCEL_REASONS, STAGES, canCancel, openWarranty, primaryStep } from './model';
 import { ProgressBar } from './ProgressBar';
+import { ShopTicketDeposits } from '@/features/deposits/Deposits';
 
 type Stage = (typeof STAGES)[number];
 type Cancel = (typeof CANCEL_REASONS)[number];
@@ -93,6 +94,8 @@ export function ShopRepairScreen({ businessId, ticketId }: { businessId: string;
         </Card>
       ) : null}
       {x.status === 'ready' && x.handed_over_at ? <Banner kind="info">{t('repairs.handover.waiting')}</Banner> : null}
+
+      <ShopTicketDeposits businessId={businessId} ticketId={ticketId} />
 
       {!final ? (
         <Card>

@@ -35,6 +35,7 @@ function Item({ row }: { row: Row }) {
             <>
               <Button variant="secondary" loading={act.isPending} onClick={() => resolve('apply')}>{tt('apply')}</Button>
               <label className="block text-sm font-medium">{tt('refundRef')}<input value={ref} onChange={(e) => setRef(e.target.value)} maxLength={40} className="mt-1 min-h-12 w-full rounded-lg border border-gray-300 px-3" /></label>
+              <Button variant="secondary" loading={act.isPending} onClick={() => act.mutate(async () => unwrap(await auth.client.POST('/v1/admin/billing/payments/{payment_id}/refund', { params: { path } })))}>{tr('deposits.admin.refundViaProvider')}</Button>
               <Button variant="danger" disabled={ref.trim().length < 4} loading={act.isPending} onClick={() => resolve('refunded')}>{tt('refunded')}</Button>
             </>
           )}

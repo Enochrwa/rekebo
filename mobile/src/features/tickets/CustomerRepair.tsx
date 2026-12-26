@@ -9,6 +9,7 @@ import { CustomerDisputeSection } from '@/features/disputes/DisputeScreens';
 import { Banner, Button, Card, Chip, ErrorBanner, Heading, Muted, TextField, useTheme } from '@/ui';
 import { REPORT_REASONS, openWarranty } from './model';
 import { ProgressBar } from './ProgressBar';
+import { CustomerDeposits } from '@/features/deposits/Deposits';
 
 type Lang = 'rw' | 'en' | 'fr';
 
@@ -108,6 +109,8 @@ export function TicketSection({ requestId, enabled }: { requestId: string; enabl
             <Button title={t('reviews.send')} disabled={rating < 1} loading={review.isPending} onPress={() => review.mutate()} testID="send-review" />
           </View>
         ) : x.review_blocker ? <Muted>{t(`reviews.blocker.${x.review_blocker}`)}</Muted> : null}
+
+        <CustomerDeposits ticketId={x.id} />
 
         {x.status !== 'cancelled' ? <CustomerDisputeSection ticketId={x.id} /> : null}
 

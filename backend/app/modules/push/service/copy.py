@@ -49,6 +49,11 @@ _BY_PREFIX: Mapping[str, Words] = {
         "en": ("Reminder", "Time to look after one of your devices."),
         "fr": ("Rappel", "Il est temps de prendre soin d'un de vos appareils."),
     },
+    "hold.": {
+        "rw": ("Amafaranga", "[rw-todo] Hari ibishya ku mafaranga y'igarantiri."),
+        "en": ("Deposit", "There is an update on a repair deposit."),
+        "fr": ("Acompte", "Il y a du nouveau sur un acompte de réparation."),
+    },
     "billing.": {
         "rw": ("Kwishyura", "[rw-todo] Hari ibishya ku kwishyura kwa konti y'iduka."),
         "en": ("Billing", "There is an update on your shop's plan."),
@@ -91,6 +96,7 @@ _TOPIC: tuple[tuple[str, str | None], ...] = (
     ("dispute.", None),
     ("privacy.", None),
     ("billing.", None),
+    ("hold.", None),
     ("supplier.", None),
     ("parts.", None),
     ("partreq.", None),

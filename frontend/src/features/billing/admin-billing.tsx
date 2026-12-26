@@ -1,5 +1,6 @@
 'use client';
 
+import { AdminMoney } from './admin-money';
 import { unwrap, type components } from '@rekebo/api-client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
@@ -120,6 +121,7 @@ export function AdminBilling() {
         <ul className="space-y-2">{queue.data?.map((row) => <Payment key={row.id} row={row} />)}</ul>
       </section>
       <OnlinePayments />
+      <AdminMoney />
       {plans.data?.filter((p) => p.code !== 'free' && p.code !== 'pilot').map((p) => <Offer key={p.code} plan={p} />)}
       {settings.data ? <SettingsForm initial={settings.data} /> : null}
       <EndPilot />
