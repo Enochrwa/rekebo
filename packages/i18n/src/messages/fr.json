@@ -462,7 +462,8 @@
     "notices": "Alertes",
     "repairs": "Mes réparations",
     "messages": "Messages",
-    "devices": "Mes appareils"
+    "devices": "Mes appareils",
+    "market": "Occasion"
   },
   "wizard": {
     "title": "Ouvrez votre boutique sur Rekebo",
@@ -759,7 +760,8 @@
       "supplier": "Vendre des pièces",
       "partOrders": "Demandes de pièces",
       "partAsks": "Demandes reçues",
-      "payouts": "Versements"
+      "payouts": "Versements",
+      "sell": "Vendre des appareils"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -894,7 +896,8 @@
       "models": "Modèles d’appareils",
       "billing": "Facturation",
       "suppliers": "Fournisseurs",
-      "commission": "Commission"
+      "commission": "Commission",
+      "listings": "Annonces"
     },
     "stats": {
       "shops": "Boutiques",
@@ -1519,6 +1522,24 @@
       "nothing_owed": "Plus rien à rendre.",
       "reference_used": "Cette référence est déjà enregistrée.",
       "review_not_found": "Contestation introuvable."
+    },
+    "listing": {
+      "not_found": "Cette annonce n’est plus disponible.",
+      "grade_too_high": "Vos réponses ne permettent pas cette note.",
+      "defects_required": "Décrivez les défauts d’un appareil noté D.",
+      "photos_required": "Ajoutez au moins 2 photos.",
+      "too_many_photos": "8 photos au maximum.",
+      "category_invalid": "Choisissez un type d’appareil.",
+      "device_already_listed": "Cet appareil est déjà en vente.",
+      "device_moved": "Cet appareil appartient maintenant à quelqu’un d’autre.",
+      "transfer_pending": "Un transfert de cet appareil est en attente. Annulez-le d’abord.",
+      "seller_must_hold": "Seule la personne qui détient le Passeport peut le faire.",
+      "wrong_state": "Impossible dans l’état actuel de l’annonce.",
+      "limit_reached": "Votre boutique a atteint la limite d’annonces.",
+      "verification_required": "Seules les boutiques vérifiées peuvent enregistrer une inspection.",
+      "already_reported": "Vous avez déjà signalé cette annonce.",
+      "own": "Vous ne pouvez pas signaler votre propre annonce.",
+      "sale_already_verified": "L’acheteur a déjà confirmé la vente."
     }
   },
   "requests": {
@@ -1705,7 +1726,9 @@
       "hold_shop_refunded": "Un acompte a été remboursé au client",
       "hold_shop_problem": "Un versement d’acompte est retardé",
       "commission_upheld": "Votre contestation de commission est acceptée",
-      "commission_rejected": "Votre contestation de commission est refusée"
+      "commission_rejected": "Votre contestation de commission est refusée",
+      "listing_hidden": "Une annonce a été masquée pour vérification",
+      "listing_confirm_due": "{count} annonce(s) à confirmer"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -3624,5 +3647,117 @@
       },
       "value": "Actuel : {value} · échantillon : {sample}"
     }
+  },
+  "market": {
+    "title": "Appareils d’occasion",
+    "intro": "Chaque note montre ce que dit le vendeur, et ce qu’une inspection a constaté s’il y en a eu une.",
+    "browse": "Voir les appareils d’occasion",
+    "search": "Rechercher",
+    "anyCategory": "Tous les appareils",
+    "anyGrade": "Toutes les notes",
+    "maxPrice": "Prix maximum (RWF)",
+    "inspectedOnly": "Inspectés seulement",
+    "empty": "Rien ne correspond. Essayez avec moins de filtres.",
+    "more": "Voir plus",
+    "sellerSays": "Le vendeur dit",
+    "inspection": "Inspection",
+    "notInspected": "Non inspecté",
+    "gradeN": "Note {grade}",
+    "grade": {
+      "a": "Comme neuf",
+      "b": "Légères traces",
+      "c": "Usé ou petits défauts",
+      "d": "Endommagé ou en panne"
+    },
+    "warranty": "Garantie boutique de {days} jours",
+    "noWarranty": "Sans garantie",
+    "defects": "Problèmes connus",
+    "partsReplaced": "Pièces remplacées",
+    "about": "Description",
+    "passport": "Voir l’historique des réparations",
+    "call": "Appeler la boutique",
+    "whatsapp": "WhatsApp",
+    "safety": "Voyez l’appareil fonctionner avant de payer. S’il a un Passeport, demandez le code de remise.",
+    "report": "Signaler cette annonce",
+    "reported": "Merci. Nous allons vérifier.",
+    "signInToReport": "Connectez-vous pour signaler une annonce.",
+    "reason": {
+      "not_as_described": "Pas conforme",
+      "suspected_stolen": "Peut-être volé",
+      "scam": "Ressemble à une arnaque",
+      "already_sold": "Déjà vendu",
+      "other": "Autre chose"
+    },
+    "checks": {
+      "powers_on": "S’allume",
+      "screen": "Écran",
+      "body": "Boîtier",
+      "battery": "Batterie",
+      "functions": "Boutons, caméras, son, réseau"
+    },
+    "value": {
+      "yes": "Oui",
+      "no": "Non",
+      "flawless": "Aucune trace",
+      "light_marks": "Légères traces",
+      "scratched": "Rayé",
+      "cracked": "Fissuré",
+      "none": "Aucun",
+      "worn": "Usé",
+      "damaged": "Cabossé ou cassé",
+      "good": "Bonne",
+      "fair": "Moyenne",
+      "weak": "Faible",
+      "unknown": "Non testée",
+      "all_work": "Tout fonctionne",
+      "minor_fault": "Petit défaut",
+      "major_fault": "Gros défaut"
+    },
+    "sellTitle": "Appareils à vendre",
+    "add": "Ajouter un appareil",
+    "edit": "Modifier",
+    "cancel": "Annuler",
+    "save": "Enregistrer le brouillon",
+    "saveChanges": "Enregistrer",
+    "noListings": "Aucun appareil en vente.",
+    "passportDevice": "Passeport (parmi vos appareils)",
+    "noPassport": "Sans Passeport",
+    "passportHint": "Avec un Passeport, l’acheteur peut confirmer la vente.",
+    "category": "Type d’appareil",
+    "name": "Titre",
+    "price": "Prix (RWF)",
+    "warrantyDays": "Garantie en jours",
+    "yourGrade": "Votre note",
+    "supports": "Vos réponses permettent la note {grade} ou moins.",
+    "photos": "Photos (au moins 2)",
+    "photoHint": "Montrez l’écran et l’arrière. Masquez les informations personnelles.",
+    "status": {
+      "draft": "Brouillon",
+      "published": "En vente",
+      "sold": "Vendu",
+      "withdrawn": "Retiré"
+    },
+    "publish": "Publier",
+    "stillThere": "Toujours en vente",
+    "withdraw": "Retirer",
+    "sold": "Marquer vendu",
+    "expired": "Les acheteurs ne la voient plus. Confirmez qu’elle est toujours disponible.",
+    "hidden": "Masquée pendant la vérification des signalements.",
+    "inspect": "Enregistrer une inspection",
+    "saveInspection": "Enregistrer l’inspection",
+    "handover": "Code de remise : {code}",
+    "handoverHint": "L’acheteur le saisit dans Mes appareils pour reprendre le Passeport.",
+    "newCode": "Nouveau code de remise",
+    "verifiedSale": "Vente confirmée par l’acheteur",
+    "awaitingBuyer": "En attente de confirmation de l’acheteur",
+    "adminTitle": "Annonces signalées",
+    "tab": {
+      "reported": "Signalées",
+      "hidden": "Masquées"
+    },
+    "hide": "Masquer",
+    "restore": "Rétablir",
+    "queueEmpty": "Rien à vérifier.",
+    "numbers": "Ventes vérifiées : {verified} sur {target}. En vente : {published}. Marquées vendues : {sold}."
   }
 }
