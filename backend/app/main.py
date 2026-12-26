@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.metrics import router as metrics_router
 from app.api.v1 import (
     billing,
+    commission,
     conversations,
     deposits,
     devices,
@@ -172,6 +173,7 @@ def create_app(
     v1.include_router(billing.router)
     v1.include_router(payments.router)
     v1.include_router(deposits.router)
+    v1.include_router(commission.router)
     v1.include_router(parts.router)
     v1.include_router(part_orders.router)
     v1.include_router(recommendations.router)

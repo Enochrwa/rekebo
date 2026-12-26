@@ -29,8 +29,9 @@ from app.modules.identity import service as identity
 from app.modules.ledger import service as ledger
 from app.modules.notifications import service as notifications
 from app.modules.payments import service as payments
+from app.modules.payments.service import commission as commissions
+from app.modules.payments.service import commission_rules, holds
 from app.modules.payments.service import hold_rules as rules
-from app.modules.payments.service import holds
 from app.modules.tickets import service as tickets
 
 log = structlog.get_logger()
@@ -122,6 +123,22 @@ async def queue_out(
     """Order a release or a refund. The caller holds the deposit lock; the next poll sends it."""
     if amount <= 0 or amount > await unallocated(session, deposit):
         raise AppError("deposit.not_enough_held", status=409, title="Not that much is being held")
+    share = 0
+    if (
+        kind == "release"
+        and deposit.commission_bps
+        and not await commissions.waived(session, deposit.ticket_id)
+    ):
+        counted = ("succeeded", *payments.OPEN)
+        share = commission_rules.on_release(
+            bps=deposit.commission_bps,
+            amount=amount,
+            earlier=[
+                (t.amount, t.commission)
+                for t in await holds.transfers_of(session, deposit.id)
+                if t.kind == "release" and t.status in counted
+            ],
+        )
     deposit.stuck = None
     deposit.updated_at = now
     row = await holds.add(
@@ -137,6 +154,7 @@ async def queue_out(
         ttl=SEND_TTL,
         initiated_by=actor_id,
     )
+    row.commission = share
     await audit.record(
         session,
         action=f"deposit.{kind}_ordered",
@@ -298,6 +316,17 @@ async def apply_status(
         await _post(
             session, row, f"hold_{row.kind}", "hold_obligation", "psp_hold", row.amount, now
         )
+        if released and row.commission:
+            await _post(
+                session,
+                row,
+                "commission",
+                "psp_clearing",
+                "commission_revenue",
+                row.commission,
+                now,
+            )
+            metrics.inc("rekebo_commission_charges_total")
         deposit.updated_at = now
         left = deposit.funded_amount - deposit.released_amount - deposit.refunded_amount
         if deposit.status == "held" and left == 0:
@@ -322,7 +351,7 @@ async def apply_status(
     deposit.updated_at = now
     await _post(session, row, "hold_collect", "psp_hold", "hold_obligation", status.amount, now)
     fee = min(status.fee, status.amount)
-    if fee > 0:  # Rekebo bears the provider's charge; commission is Sprint 18
+    if fee > 0:  # Rekebo bears the provider's charge; commission comes at release
         row.fee = fee
         await _post(session, row, "psp_fee", "psp_fees", "psp_clearing", fee, now)
     metrics.inc("rekebo_money_transfers_total", kind="collect", outcome="succeeded")
@@ -367,6 +396,24 @@ async def record_sent(
     row.provider_ref = row.provider_ref or result.provider_ref
     if row.status == "created":
         row.status = "pending"
+
+
+async def book_rebate(
+    session: AsyncSession, rebate_id: UUID, *, amount: int, currency: str, now: datetime
+) -> None:
+    """Commission given back by hand reduces revenue and what the provider owes us."""
+    await ledger.post(
+        session,
+        lines=[
+            ledger.Line("commission_revenue", "debit"),
+            ledger.Line("psp_clearing", "credit"),
+        ],
+        amount=amount,
+        currency=currency,
+        ref_type="commission_rebate",
+        ref_id=rebate_id,
+        now=now,
+    )
 
 
 # --- the poll -------------------------------------------------------------------------------------
@@ -420,6 +467,7 @@ async def _instruction(session: AsyncSession, transfer_id: UUID) -> TransferRequ
         amount=row.amount,
         currency=row.currency,
         phone=phone,
+        commission=row.commission,
     )
 
 

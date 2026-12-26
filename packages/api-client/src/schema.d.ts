@@ -55,6 +55,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/billing/commission": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin Commission */
+        get: operations["admin_commission_v1_admin_billing_commission_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/commission/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Attribution Audit */
+        get: operations["attribution_audit_v1_admin_billing_commission_audit_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/commission/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Commission */
+        get: operations["export_commission_v1_admin_billing_commission_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/commission/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Commission Reviews */
+        get: operations["commission_reviews_v1_admin_billing_commission_reviews_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/commission/reviews/{review_id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Review */
+        post: operations["decide_review_v1_admin_billing_commission_reviews__review_id__decide_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/commission/reviews/{review_id}/rebate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record Rebate
+         * @description Record money already sent back in the provider's dashboard. Never before it was sent.
+         */
+        post: operations["record_rebate_v1_admin_billing_commission_reviews__review_id__rebate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/billing/deposits/exceptions": {
         parameters: {
             query?: never;
@@ -338,6 +443,23 @@ export interface paths {
          * @description Give a pilot shop notice. It moves to the free plan later, and only once proven.
          */
         post: operations["end_pilot_v1_admin_billing_shops__business_id__end_pilot_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/billing/stage-gate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stage Gate */
+        get: operations["stage_gate_v1_admin_billing_stage_gate_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1363,6 +1485,43 @@ export interface paths {
         get: operations["attribution_v1_businesses__business_id__attribution_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/commission": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Commission Terms */
+        get: operations["commission_terms_v1_businesses__business_id__commission_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/commission/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept Terms
+         * @description The owner accepts exactly the wording and rate on the screen.
+         */
+        post: operations["accept_terms_v1_businesses__business_id__commission_accept_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2426,6 +2585,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/payouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payouts */
+        get: operations["payouts_v1_businesses__business_id__payouts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/payouts/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Payouts */
+        get: operations["export_payouts_v1_businesses__business_id__payouts_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/quotes": {
         parameters: {
             query?: never;
@@ -2818,6 +3011,43 @@ export interface paths {
         put?: never;
         /** Shop Assign */
         post: operations["shop_assign_v1_businesses__business_id__tickets__ticket_id__assign_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/commission": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ticket Commission */
+        get: operations["ticket_commission_v1_businesses__business_id__tickets__ticket_id__commission_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/commission/challenge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Challenge
+         * @description "This was my own customer." Staff decide; releases are charged as usual meanwhile.
+         */
+        post: operations["challenge_v1_businesses__business_id__tickets__ticket_id__commission_challenge_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5411,6 +5641,18 @@ export interface components {
             /** Parent Id */
             parent_id: string | null;
         };
+        /** AdminCommissionOut */
+        AdminCommissionOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Month */
+            month: string;
+            /** Rate Bps */
+            rate_bps: number;
+            /** Shops */
+            shops: components["schemas"]["ShopCommissionRowOut"][];
+            totals: components["schemas"]["PayoutTotalsOut"];
+        };
         /** AdminInvoiceOut */
         AdminInvoiceOut: {
             /** Amount */
@@ -5755,6 +5997,15 @@ export interface components {
             /** Total Amount */
             total_amount: number;
         };
+        /** AttributionAuditOut */
+        AttributionAuditOut: {
+            /** Checked */
+            checked: number;
+            /** Faults */
+            faults: number;
+            /** Problems */
+            problems: components["schemas"]["AuditFindingOut"][];
+        };
         /** AttributionOut */
         AttributionOut: {
             /** Jobs */
@@ -5804,6 +6055,24 @@ export interface components {
             meta: {
                 [key: string]: unknown;
             };
+        };
+        /** AuditFindingOut */
+        AuditFindingOut: {
+            /** Actual */
+            actual: string;
+            /** Business Name */
+            business_name: string;
+            /** Expected */
+            expected: string;
+            /** Kind */
+            kind: string;
+            /** Reference */
+            reference: string;
+            /**
+             * Severity
+             * @enum {string}
+             */
+            severity: "fault" | "check";
         };
         /** AuditPage */
         AuditPage: {
@@ -6197,6 +6466,98 @@ export interface components {
             /** Store Url */
             store_url?: string | null;
         };
+        /** CommissionAcceptIn */
+        CommissionAcceptIn: {
+            /** Rate Bps */
+            rate_bps: number;
+            /** Version */
+            version: string;
+        };
+        /** CommissionChallengeIn */
+        CommissionChallengeIn: {
+            /** Note */
+            note: string;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "own_customer" | "walk_in" | "repeat_customer" | "other";
+        };
+        /** CommissionDecisionIn */
+        CommissionDecisionIn: {
+            /** Note */
+            note: string;
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "upheld" | "rejected";
+        };
+        /** CommissionRebateIn */
+        CommissionRebateIn: {
+            /** Provider Ref */
+            provider_ref: string;
+        };
+        /** CommissionReviewOut */
+        CommissionReviewOut: {
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /** Business Name */
+            business_name: string;
+            /** Charged */
+            charged: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Decided At */
+            decided_at: string | null;
+            /** Decision Note */
+            decision_note: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Note */
+            note: string;
+            /** Owed */
+            owed: number;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "own_customer" | "walk_in" | "repeat_customer" | "other";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "upheld" | "rejected";
+            /**
+             * Ticket Id
+             * Format: uuid
+             */
+            ticket_id: string;
+        };
+        /** CommissionTermsOut */
+        CommissionTermsOut: {
+            /** Accepted */
+            accepted: boolean;
+            /** Accepted At */
+            accepted_at: string | null;
+            /** Can Accept */
+            can_accept: boolean;
+            /** Enabled */
+            enabled: boolean;
+            /** Rate Bps */
+            rate_bps: number;
+            /** Version */
+            version: string;
+        };
         /** CompareOut */
         CompareOut: {
             /** Approved Quote Id */
@@ -6437,6 +6798,13 @@ export interface components {
             /** Csrf Token */
             csrf_token: string | null;
         };
+        /** CsvOut */
+        CsvOut: {
+            /** Csv */
+            csv: string;
+            /** Filename */
+            filename: string;
+        };
         /**
          * CuratedModelOut
          * @description Curation view: every model, with its profile (draft or published) when there is one.
@@ -6653,6 +7021,10 @@ export interface components {
             can_refund: boolean;
             /** Can Release */
             can_release: boolean;
+            /** Commission Bps */
+            commission_bps: number | null;
+            /** Commission Charged */
+            commission_charged: number | null;
             /**
              * Created At
              * Format: date-time
@@ -7268,6 +7640,22 @@ export interface components {
              * Format: uuid
              */
             template_id: string;
+        };
+        /** GateCheckOut */
+        GateCheckOut: {
+            /** Key */
+            key: string;
+            /** Sample */
+            sample: number | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pass" | "fail" | "not_enough_data";
+            /** Target */
+            target: number | null;
+            /** Value */
+            value: number | null;
         };
         /** GateOut */
         GateOut: {
@@ -9130,6 +9518,64 @@ export interface components {
              */
             status: "created" | "pending" | "succeeded" | "failed" | "expired" | "review";
         };
+        /** PayoutLineOut */
+        PayoutLineOut: {
+            /** Amount */
+            amount: number;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Commission */
+            commission: number;
+            /** Deposit Reference */
+            deposit_reference: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "release" | "refund";
+            /**
+             * Milestone
+             * @enum {string}
+             */
+            milestone: "parts" | "completion";
+            /** Net */
+            net: number;
+            /** Rate Bps */
+            rate_bps: number;
+            /** Reference */
+            reference: string;
+            /**
+             * Ticket Id
+             * Format: uuid
+             */
+            ticket_id: string;
+        };
+        /** PayoutReportOut */
+        PayoutReportOut: {
+            /** Currency */
+            currency: string;
+            /** Lines */
+            lines: components["schemas"]["PayoutLineOut"][];
+            /** Month */
+            month: string;
+            totals: components["schemas"]["PayoutTotalsOut"];
+        };
+        /** PayoutTotalsOut */
+        PayoutTotalsOut: {
+            /** Commission */
+            commission: number;
+            /** Gross */
+            gross: number;
+            /** Net */
+            net: number;
+            /** Rebated */
+            rebated: number;
+            /** Refunded */
+            refunded: number;
+        };
         /** PendingConsentOut */
         PendingConsentOut: {
             /** Purpose */
@@ -10761,6 +11207,22 @@ export interface components {
              */
             status: "active" | "disposed";
         };
+        /** ShopCommissionRowOut */
+        ShopCommissionRowOut: {
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /** Business Name */
+            business_name: string;
+            /** Commission */
+            commission: number;
+            /** Gross */
+            gross: number;
+            /** Rebated */
+            rebated: number;
+        };
         /** ShopConversationStartIn */
         ShopConversationStartIn: {
             /**
@@ -10771,6 +11233,8 @@ export interface components {
         };
         /** ShopDepositsOut */
         ShopDepositsOut: {
+            /** Commission Total */
+            commission_total: number;
             /** Held Total */
             held_total: number;
             /** Items */
@@ -11191,6 +11655,13 @@ export interface components {
              */
             to_parties: boolean;
         };
+        /** StageGateOut */
+        StageGateOut: {
+            /** Checks */
+            checks: components["schemas"]["GateCheckOut"][];
+            /** Passed */
+            passed: boolean;
+        };
         /** StatementIn */
         StatementIn: {
             /** Body */
@@ -11362,8 +11833,34 @@ export interface components {
              */
             type: "service" | "product" | "part" | "device";
         };
+        /** TicketCommissionOut */
+        TicketCommissionOut: {
+            /**
+             * Attribution
+             * @enum {string}
+             */
+            attribution: "platform" | "shop_owned";
+            /** Basis */
+            basis: string;
+            /** Can Challenge */
+            can_challenge: boolean;
+            /** Charged */
+            charged: number;
+            /** Rate Bps */
+            rate_bps: number;
+            review: components["schemas"]["CommissionReviewOut"] | null;
+            /** Terms Required */
+            terms_required: boolean;
+        };
         /** TicketDepositsOut */
         TicketDepositsOut: {
+            /** Commission Bps */
+            commission_bps?: number | null;
+            /**
+             * Commission Terms Required
+             * @default false
+             */
+            commission_terms_required: boolean;
             /** Enabled */
             enabled: boolean;
             /** Items */
@@ -12086,6 +12583,178 @@ export interface operations {
             };
         };
     };
+    admin_commission_v1_admin_billing_commission_get: {
+        parameters: {
+            query: {
+                month: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCommissionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    attribution_audit_v1_admin_billing_commission_audit_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttributionAuditOut"];
+                };
+            };
+        };
+    };
+    export_commission_v1_admin_billing_commission_export_get: {
+        parameters: {
+            query: {
+                month: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsvOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    commission_reviews_v1_admin_billing_commission_reviews_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommissionReviewOut"][];
+                };
+            };
+        };
+    };
+    decide_review_v1_admin_billing_commission_reviews__review_id__decide_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                review_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommissionDecisionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommissionReviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_rebate_v1_admin_billing_commission_reviews__review_id__rebate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                review_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommissionRebateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommissionReviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     exceptions_v1_admin_billing_deposits_exceptions_get: {
         parameters: {
             query?: never;
@@ -12607,6 +13276,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    stage_gate_v1_admin_billing_stage_gate_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StageGateOut"];
                 };
             };
         };
@@ -14715,6 +15404,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AttributionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    commission_terms_v1_businesses__business_id__commission_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommissionTermsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_terms_v1_businesses__business_id__commission_accept_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommissionAcceptIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommissionTermsOut"];
                 };
             };
             /** @description Validation Error */
@@ -17217,6 +17972,72 @@ export interface operations {
             };
         };
     };
+    payouts_v1_businesses__business_id__payouts_get: {
+        parameters: {
+            query: {
+                month: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayoutReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_payouts_v1_businesses__business_id__payouts_export_get: {
+        parameters: {
+            query: {
+                month: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsvOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_quotes_v1_businesses__business_id__quotes_get: {
         parameters: {
             query?: {
@@ -18151,6 +18972,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TicketOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ticket_commission_v1_businesses__business_id__tickets__ticket_id__commission_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketCommissionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    challenge_v1_businesses__business_id__tickets__ticket_id__commission_challenge_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommissionChallengeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketCommissionOut"];
                 };
             };
             /** @description Validation Error */

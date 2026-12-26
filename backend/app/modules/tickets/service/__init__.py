@@ -20,7 +20,7 @@ from uuid import UUID
 
 import segno
 from PIL import Image, ImageDraw, ImageFont
-from sqlalchemy import update
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings
@@ -147,6 +147,26 @@ async def customer_ticket(
     if ticket is None or ticket.customer_ref != customer_ref:
         raise NotFound("ticket.not_found")
     return ticket
+
+
+async def completed_with_shop(
+    session: AsyncSession,
+    *,
+    customer_ref: str,
+    business_id: UUID,
+    since: datetime,
+    before: datetime | None = None,
+) -> bool:
+    """A repair this customer collected from this shop (PRD §5.1). Call in the system context."""
+    stmt = select(Ticket.id).where(
+        Ticket.business_id == business_id,
+        Ticket.customer_ref == customer_ref,
+        Ticket.status == "collected",
+        Ticket.collected_at >= since,
+    )
+    if before is not None:
+        stmt = stmt.where(Ticket.collected_at < before)
+    return (await session.execute(stmt.limit(1))).first() is not None
 
 
 async def load_for_worker(session: AsyncSession, ticket_id: UUID) -> Ticket | None:

@@ -123,6 +123,9 @@ class Settings(BaseSettings):
     # S17: deposits held by the provider against a repair (ADR-0036). Off by default; money
     # already held can always be released or returned, even when this is off.
     psp_holds_enabled: bool = False
+    # S18: off until the Stage 6 decision (ADR-0037). Applies only to deposits asked for later.
+    commission_enabled: bool = False
+    commission_bps: int = Field(default=200, ge=1, le=1000)
     hold_parts_max_percent: int = Field(default=70, ge=1, le=100)
     hold_release_grace_hours: int = Field(default=48, ge=0, le=14 * 24)
     psp_hourly_limit: int = Field(default=5, ge=1)  # payment prompts one shop may send per hour
@@ -207,6 +210,8 @@ class Settings(BaseSettings):
                 raise ValueError("PSP_WEBHOOK_SECRET (32+ characters) is required")
             if self.psp_holds_enabled and self.psp_provider == "none":
                 raise ValueError("PSP_HOLDS_ENABLED needs a PSP_PROVIDER")
+            if self.commission_enabled and not self.psp_holds_enabled:
+                raise ValueError("COMMISSION_ENABLED requires PSP_HOLDS_ENABLED")
             if self.psp_provider == "sandbox" and self.app_env == "production":
                 raise ValueError("PSP_PROVIDER=sandbox moves no money; not allowed in production")
             if self.otp_channel == "console":

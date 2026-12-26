@@ -68,6 +68,8 @@ class SandboxProvider:
             return CollectionResult(accepted=False, failure_code="unreachable")
         if request.kind == "refund" and request.collection_ref.startswith("sbx_noreturn_"):
             return CollectionResult(accepted=False, failure_code="other")
+        if not 0 <= request.commission <= request.amount:
+            return CollectionResult(accepted=False, failure_code="other")
         ref = f"sbx_out_{request.amount}_{request.currency}_{request.reference}"
         return CollectionResult(accepted=True, provider_ref=ref)
 

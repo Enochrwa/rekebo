@@ -46,6 +46,9 @@ class Deposit(IdMixin, TimestampMixin, Base):
     stuck: Mapped[str | None] = mapped_column(String(30))  # a transfer failed: a person must act
     settled_dispute_id: Mapped[UUID | None] = _uuid(nullable=True)
     expires_at: Mapped[datetime] = _when(nullable=False)
+    # S18: the terms the shop saw when it asked. Frozen by a database trigger.
+    commission_bps: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    commission_basis: Mapped[str | None] = mapped_column(String(32))
 
 
 class MoneyTransfer(IdMixin, TimestampMixin, Base):
@@ -66,6 +69,8 @@ class MoneyTransfer(IdMixin, TimestampMixin, Base):
     currency: Mapped[str] = mapped_column(String(3), nullable=False)
     received: Mapped[int | None] = mapped_column(BigInteger)
     fee: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default="0")
+    # S18: Rekebo's share of a release; the payee receives `amount - commission`.
+    commission: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default="0")
     status: Mapped[str] = mapped_column(String(10), nullable=False, server_default="created")
     failure_code: Mapped[str | None] = mapped_column(String(30))
     phone_last4: Mapped[str] = mapped_column(String(4), nullable=False, server_default="")

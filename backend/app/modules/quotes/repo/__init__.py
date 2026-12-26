@@ -129,10 +129,15 @@ async def snapshot_for_quote(session: AsyncSession, quote_id: UUID) -> QuoteSnap
 
 
 async def prior_approval_with_shop(
-    session: AsyncSession, *, customer_ref: str, business_id: UUID, since: datetime
+    session: AsyncSession,
+    *,
+    customer_ref: str,
+    business_id: UUID,
+    since: datetime,
+    before: datetime | None = None,
 ) -> bool:
-    """A customer who already approved this shop's quote in the last 12 months is the shop's own
-    customer (PRD §5.1). Until tickets exist (S6) an approval is the closest proof of a job."""
+    """Whether the customer approved this shop before. Only the audit of snapshots written before
+    S18 uses it: new approvals ask for a completed job."""
     rows = await session.execute(
         select(func.count())
         .select_from(QuoteSnapshot)
@@ -140,9 +145,23 @@ async def prior_approval_with_shop(
             QuoteSnapshot.business_id == business_id,
             QuoteSnapshot.approved_by_ref == customer_ref,
             QuoteSnapshot.approved_at >= since,
+            *([] if before is None else [QuoteSnapshot.approved_at < before]),
         )
     )
     return int(rows.scalar_one()) > 0
+
+
+async def audit_rows(
+    session: AsyncSession, *, since: datetime, limit: int
+) -> list[tuple[QuoteSnapshot, bool, str]]:
+    rows = await session.execute(
+        select(QuoteSnapshot, Quote.walk_in, Quote.customer_ref)
+        .join(Quote, Quote.id == QuoteSnapshot.quote_id)
+        .where(QuoteSnapshot.approved_at >= since)
+        .order_by(QuoteSnapshot.approved_at.desc())
+        .limit(limit)
+    )
+    return [(s, walk_in, ref) for s, walk_in, ref in rows.all()]
 
 
 async def close_others(
