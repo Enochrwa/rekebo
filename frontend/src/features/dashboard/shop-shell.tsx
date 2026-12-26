@@ -58,6 +58,7 @@ function ShopFrame({ id, children }: { id: string; children: ReactNode }) {
     { key: 'supplier', href: `/shop/${id}/supplier`, show: manage },
     { key: 'catalogue', href: `/shop/${id}/catalogue`, show: manage },
     { key: 'verification', href: `/shop/${id}/verification`, show: manage },
+    { key: 'payouts', href: `/shop/${id}/payouts`, show: manage },
     { key: 'billing', href: `/shop/${id}/billing`, show: manage },
   ].filter((x) => x.show);
   return (

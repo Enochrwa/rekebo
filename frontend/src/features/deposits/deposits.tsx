@@ -7,6 +7,7 @@ import { useRef, useState } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useAuthManager } from '@/features/auth/auth-provider';
+import { cut, rate } from '@/features/commission/lib';
 import { money } from '@/features/quotes/lib';
 import { problemRef } from '@/lib/api-errors';
 
@@ -33,6 +34,7 @@ function Problem({ error }: { error: unknown }) {
 
 export function DepositSummary({ d }: { d: Deposit }) {
   const tt = useTranslations('deposits');
+  const tc = useTranslations('commission');
   return (
     <>
       <p className="font-semibold">{tt(`milestone.${d.milestone}`)} · {money(d.amount, d.currency)}</p>
@@ -41,6 +43,7 @@ export function DepositSummary({ d }: { d: Deposit }) {
       {d.held > 0 && d.held !== d.amount ? <p className="text-sm">{tt('stillHeld', { amount: money(d.held, d.currency) })}</p> : null}
       {d.released_amount > 0 ? <p className="text-sm">{tt('toShop', { amount: money(d.released_amount, d.currency) })}</p> : null}
       {d.refunded_amount > 0 ? <p className="text-sm">{tt('returned', { amount: money(d.refunded_amount, d.currency) })}</p> : null}
+      {d.commission_charged ? <p className="text-sm">{tc('taken', { amount: money(d.commission_charged, d.currency) })}</p> : null}
       <p className="text-xs text-gray-500">{d.reference}</p>
     </>
   );
@@ -163,8 +166,9 @@ function ShopDeposit({ businessId, d, refresh }: { businessId: string; d: Deposi
   );
 }
 
-function AskForm({ businessId, ticketId, limits, refresh }: { businessId: string; ticketId: string; limits: Record<Milestone, number>; refresh: () => Promise<unknown> }) {
+function AskForm({ businessId, ticketId, limits, bps, blocked, refresh }: { businessId: string; ticketId: string; limits: Record<Milestone, number>; bps: number; blocked: boolean; refresh: () => Promise<unknown> }) {
   const tt = useTranslations('deposits');
+  const tc = useTranslations('commission');
   const auth = useAuthManager();
   const keys = useKeys();
   const open = (['parts', 'completion'] as const).filter((m) => limits[m] > 0);
@@ -195,8 +199,9 @@ function AskForm({ businessId, ticketId, limits, refresh }: { businessId: string
       <label className="block text-sm font-medium">{tt('note')}
         <input value={note} maxLength={140} onChange={(e) => setNote(e.target.value)} className={INPUT} />
       </label>
+      {bps && Number(amount) > 0 ? <p className="text-sm">{tc('willTake', { rate: rate(bps), amount: money(cut(Number(amount), bps), 'RWF') })}</p> : null}
       <Problem error={ask.error} />
-      <Button loading={ask.isPending} disabled={Number(amount) < 500 || Number(amount) > limits[milestone]} onClick={() => ask.mutate()}>{tt('send')}</Button>
+      <Button loading={ask.isPending} disabled={blocked || Number(amount) < 500 || Number(amount) > limits[milestone]} onClick={() => ask.mutate()}>{tt('send')}</Button>
     </fieldset>
   );
 }
@@ -221,13 +226,14 @@ export function ShopTicketDeposits({ businessId, ticketId }: { businessId: strin
     <section aria-labelledby="sdep-h" className="space-y-2">
       <h2 id="sdep-h" className="font-semibold">{tt('title')}</h2>
       <ul className="space-y-2">{v.items.map((d) => <ShopDeposit key={d.id} businessId={businessId} d={d} refresh={refresh} />)}</ul>
-      {canAsk ? <AskForm businessId={businessId} ticketId={ticketId} limits={{ parts: v.max_parts, completion: v.max_completion }} refresh={refresh} /> : null}
+      {canAsk ? <AskForm businessId={businessId} ticketId={ticketId} limits={{ parts: v.max_parts, completion: v.max_completion }} bps={v.commission_bps ?? 0} blocked={!!v.commission_terms_required} refresh={refresh} /> : null}
     </section>
   );
 }
 
 export function DepositStatement({ businessId }: { businessId: string }) {
   const tt = useTranslations('deposits');
+  const tc = useTranslations('commission');
   const auth = useAuthManager();
   const query = useQuery({
     queryKey: ['deposits', 'statement', businessId],
@@ -238,9 +244,9 @@ export function DepositStatement({ businessId }: { businessId: string }) {
   return (
     <section aria-labelledby="stm-h" className="space-y-2">
       <h2 id="stm-h" className="font-semibold">{tt('statement')}</h2>
-      <dl className="grid grid-cols-3 gap-2 text-sm">
-        {([['held', v.held_total], ['releasedTotal', v.released_total], ['refundedTotal', v.refunded_total]] as const).map(([label, total]) => (
-          <div key={label}><dt className="text-gray-600">{tt(label)}</dt><dd className="font-semibold">{money(total, 'RWF')}</dd></div>
+      <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
+        {([['held', v.held_total], ['releasedTotal', v.released_total], ['refundedTotal', v.refunded_total], ['takenTotal', v.commission_total]] as const).map(([label, total]) => (
+          <div key={label}><dt className="text-gray-600">{label === 'takenTotal' ? tc(label) : tt(label)}</dt><dd className="font-semibold">{money(total, 'RWF')}</dd></div>
         ))}
       </dl>
       {v.items.length === 0 ? <p className="text-sm text-gray-600">{tt('none')}</p> : null}

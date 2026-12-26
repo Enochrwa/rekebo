@@ -1,5 +1,6 @@
 'use client';
 
+import { TicketCommission } from '@/features/commission/shop';
 import { ShopTicketDeposits } from '@/features/deposits/deposits';
 import { unwrap } from '@rekebo/api-client';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -210,6 +211,7 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
       {x.status === 'ready' || x.status === 'collected' ? <ShopOpenDispute businessId={businessId} ticketId={ticketId} /> : null}
 
       <ShopTicketDeposits businessId={businessId} ticketId={ticketId} />
+      <TicketCommission businessId={businessId} ticketId={ticketId} />
 
       <section aria-labelledby="ev-h" className="space-y-3">
         <h3 id="ev-h" className="text-lg font-semibold">{tt('evidence.title')}</h3>
