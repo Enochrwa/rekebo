@@ -40,6 +40,10 @@ export default function AppLayout() {
       <Stack.Screen name="biz/[id]/parts" options={{ title: t('parts.findTitle') }} />
       <Stack.Screen name="biz/[id]/part-orders" options={{ title: t('partOrders.title') }} />
       <Stack.Screen name="biz/[id]/part-asks" options={{ title: t('partOrders.asksTitle') }} />
+      <Stack.Screen name="market/index" options={{ title: t('market.title') }} />
+      <Stack.Screen name="market/[id]" options={{ title: t('market.title') }} />
+      <Stack.Screen name="biz/[id]/sell" options={{ title: t('market.sellTitle') }} />
+      <Stack.Screen name="admin/listings" options={{ title: t('market.adminTitle') }} />
       <Stack.Screen name="advisor" options={{ title: t('advisor.title') }} />
       <Stack.Screen name="biz/[id]/supplier" options={{ title: t('parts.supplierTitle') }} />
       <Stack.Screen name="p/[code]" options={{ title: t('link.passportTitle') }} />

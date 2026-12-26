@@ -13,7 +13,7 @@ export interface NavEntry { href: string; label: string; badge?: number }
 
 /** Role-aware entries (pure, so it can be tested): everyone gets Find; the rest follow the session. */
 export function navEntries(roles: readonly string[] | null, authed: boolean, claimCount: number, unread = 0, unreadMessages = 0): { key: string; href: string; badge?: number }[] {
-  const entries: { key: string; href: string; badge?: number }[] = [{ key: 'find', href: '/find' }, { key: 'request', href: '/request' }];
+  const entries: { key: string; href: string; badge?: number }[] = [{ key: 'find', href: '/find' }, { key: 'market', href: '/marketplace' }, { key: 'request', href: '/request' }];
   if (!authed) return [...entries, { key: 'signIn', href: '/login' }];
   entries.push({ key: 'requests', href: '/me/requests' });
   entries.push({ key: 'repairs', href: '/me/repairs' });

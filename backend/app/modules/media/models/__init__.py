@@ -26,6 +26,7 @@ PURPOSES = (
     "evidence",
     "message_photo",
     "receipt",
+    "listing_photo",
 )
 STATUSES = ("pending", "ready", "rejected")
 
@@ -39,7 +40,7 @@ class MediaAsset(IdMixin, TimestampMixin, Base):
     __table_args__ = (
         CheckConstraint(
             "purpose IN ('shop_logo','shop_cover','shop_photo','request_photo','evidence',"
-            "'message_photo','receipt')",
+            "'message_photo','receipt','listing_photo')",
             name="purpose",
         ),
         CheckConstraint("classification IN ('C0','C2')", name="classification"),

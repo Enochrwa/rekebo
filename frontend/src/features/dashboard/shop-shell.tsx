@@ -56,6 +56,7 @@ function ShopFrame({ id, children }: { id: string; children: ReactNode }) {
     { key: 'partOrders', href: `/shop/${id}/part-orders`, show: !!b.my_role && b.my_role !== 'cashier' },
     { key: 'partAsks', href: `/shop/${id}/part-asks`, show: manage },
     { key: 'supplier', href: `/shop/${id}/supplier`, show: manage },
+    { key: 'sell', href: `/shop/${id}/sell`, show: !!b.my_role && b.my_role !== 'cashier' },
     { key: 'catalogue', href: `/shop/${id}/catalogue`, show: manage },
     { key: 'verification', href: `/shop/${id}/verification`, show: manage },
     { key: 'payouts', href: `/shop/${id}/payouts`, show: manage },

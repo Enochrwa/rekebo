@@ -32,6 +32,7 @@ PURPOSE_POLICY: dict[str, tuple[str, str]] = {
     "shop_logo": ("C0", PUBLIC),
     "shop_cover": ("C0", PUBLIC),
     "shop_photo": ("C0", PUBLIC),
+    "listing_photo": ("C0", PUBLIC),
     "request_photo": ("C2", PRIVATE),
     "evidence": ("C2", PRIVATE),
     "message_photo": ("C2", PRIVATE),

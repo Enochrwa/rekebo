@@ -27,6 +27,7 @@ from app.workers import (
     billing,
     commission,
     data_rights,
+    marketplace,
     part_orders,
     parts,
     passport_bridge,
@@ -111,6 +112,9 @@ async def sweep(
     async with sessions() as session, session.begin(), system_context(session):
         lapsed = await part_orders.sweep(session, now=now)
     log.info("part_orders_sweep", events=lapsed)
+    async with sessions() as session, session.begin(), system_context(session):
+        quiet = await marketplace.sweep(session, now=now)
+    log.info("marketplace_sweep", shops_reminded=quiet)
     log.info(
         "sweep_done",
         reminders_sent=reminded,

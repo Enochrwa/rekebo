@@ -29,6 +29,8 @@ def path_for(kind: str, ids: Mapping[str, object]) -> str:
         return f"/biz/{business}/{side}" if business else NOTICES
     if kind.startswith(("supplier.", "parts.")):
         return f"/biz/{business}/supplier" if business else NOTICES
+    if kind.startswith("listing."):
+        return f"/biz/{business}/sell" if business else NOTICES
     if kind == "privacy.export_ready":
         return "/privacy"
     if kind.startswith("message."):
