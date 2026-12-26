@@ -39,6 +39,7 @@ export default function Account() {
       <Button variant="secondary" title={t('privacy.link')} onPress={() => push(router, '/privacy')} testID="open-privacy" />
       {canCurate(user?.roles) ? <Button variant="secondary" title={t('care.admin.title')} onPress={() => push(router, '/admin/models')} testID="open-curation" /> : null}
       {canManageBilling(user?.roles) ? <Button variant="secondary" title={t('billing.admin.queue')} onPress={() => push(router, '/admin/billing')} testID="open-payments" /> : null}
+      {canManageBilling(user?.roles) ? <Button variant="secondary" title={t('commission.admin.title')} onPress={() => push(router, '/admin/commission')} testID="open-commission" /> : null}
       {canManageSuppliers(user?.roles) ? <Button variant="secondary" title={t('admin.nav.suppliers')} onPress={() => push(router, '/admin/suppliers')} testID="open-suppliers" /> : null}
       {(['privacy', 'terms'] as const).map((doc) => (
         <Button key={doc} variant="ghost" title={t(`legal.${doc}.title`)} onPress={() => void Linking.openURL(`${WEB}/legal/${doc}`)} testID={`legal-${doc}`} />

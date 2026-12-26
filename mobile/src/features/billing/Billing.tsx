@@ -10,6 +10,8 @@ import { useFlags } from '@/lib/client-config';
 import { useI18n } from '@/lib/i18n';
 import { OnlinePay, inFlight } from './OnlinePay';
 import { Banner, Button, Card, Chip, ErrorBanner, Heading, Loading, Muted, RetryBlock, TextField, useTheme } from '@/ui';
+import { useRouter } from 'expo-router';
+import { push } from '@/lib/nav';
 import { DepositStatement } from '@/features/deposits/Deposits';
 
 type BillingView = components['schemas']['BillingOut'];
@@ -19,6 +21,7 @@ const newKey = () => `m-${Date.now().toString(36)}-${Math.random().toString(36).
 /** A shop's plan, guarantee and invoices. Paying from inside the app is behind a server flag that is
  * off by default: app stores restrict selling subscriptions outside their own billing (ADR-0032). */
 export function BillingScreen({ businessId }: { businessId: string }) {
+  const router = useRouter();
   const { t } = useI18n();
   const tt = t as unknown as T;
   const th = useTheme();
@@ -142,6 +145,7 @@ export function BillingScreen({ businessId }: { businessId: string }) {
         </>
       ) : null}
       <DepositStatement businessId={businessId} />
+      <Button testID="open-payouts" variant="secondary" title={tt('commission.payouts')} onPress={() => push(router, `/biz/${businessId}/payouts`)} />
     </ScrollView>
   );
 }
