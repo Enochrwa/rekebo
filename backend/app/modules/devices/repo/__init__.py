@@ -303,3 +303,10 @@ async def ids_of_model(session: AsyncSession, model_id: UUID) -> list[UUID]:
 async def devices_by_id(session: AsyncSession, ids: list[UUID]) -> list[Device]:
     stmt = select(Device).where(Device.id.in_(ids))
     return list((await session.execute(stmt)).scalars())
+
+
+async def accepted_transfers(session: AsyncSession, ids: list[UUID]) -> set[UUID]:
+    query = select(DeviceTransfer.id).where(
+        DeviceTransfer.id.in_(ids), DeviceTransfer.accepted_at.is_not(None)
+    )
+    return set((await session.execute(query)).scalars())

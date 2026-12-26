@@ -1,0 +1,202 @@
+[
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "flawless",
+      "battery": "good",
+      "functions": "all_work"
+    },
+    "grade": "a"
+  },
+  {
+    "checks": {
+      "powers_on": false,
+      "screen": "flawless",
+      "body": "flawless",
+      "battery": "good",
+      "functions": "all_work"
+    },
+    "grade": "d"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "flawless",
+      "battery": "good",
+      "functions": "all_work"
+    },
+    "grade": "a"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "light_marks",
+      "body": "flawless",
+      "battery": "good",
+      "functions": "all_work"
+    },
+    "grade": "b"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "scratched",
+      "body": "flawless",
+      "battery": "good",
+      "functions": "all_work"
+    },
+    "grade": "c"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "cracked",
+      "body": "flawless",
+      "battery": "good",
+      "functions": "all_work"
+    },
+    "grade": "d"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "none",
+      "body": "flawless",
+      "battery": "good",
+      "functions": "all_work"
+    },
+    "grade": "a"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "flawless",
+      "battery": "good",
+      "functions": "all_work"
+    },
+    "grade": "a"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "light_marks",
+      "battery": "good",
+      "functions": "all_work"
+    },
+    "grade": "b"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "worn",
+      "battery": "good",
+      "functions": "all_work"
+    },
+    "grade": "c"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "damaged",
+      "battery": "good",
+      "functions": "all_work"
+    },
+    "grade": "d"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "flawless",
+      "battery": "good",
+      "functions": "all_work"
+    },
+    "grade": "a"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "flawless",
+      "battery": "fair",
+      "functions": "all_work"
+    },
+    "grade": "b"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "flawless",
+      "battery": "weak",
+      "functions": "all_work"
+    },
+    "grade": "c"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "flawless",
+      "battery": "unknown",
+      "functions": "all_work"
+    },
+    "grade": "b"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "flawless",
+      "battery": "none",
+      "functions": "all_work"
+    },
+    "grade": "a"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "flawless",
+      "battery": "good",
+      "functions": "all_work"
+    },
+    "grade": "a"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "flawless",
+      "battery": "good",
+      "functions": "minor_fault"
+    },
+    "grade": "c"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "flawless",
+      "body": "flawless",
+      "battery": "good",
+      "functions": "major_fault"
+    },
+    "grade": "d"
+  },
+  {
+    "checks": {
+      "powers_on": true,
+      "screen": "light_marks",
+      "body": "flawless",
+      "battery": "weak",
+      "functions": "all_work"
+    },
+    "grade": "c"
+  }
+]

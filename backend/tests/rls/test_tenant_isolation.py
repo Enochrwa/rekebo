@@ -260,6 +260,12 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 "provider_ref, created_at) VALUES (gen_random_uuid(), :b, (SELECT id FROM "
                 "commission_reviews WHERE business_id = :b), 10, 'XTS', CAST(:code AS varchar), "
                 "now())",
+                # Sprint 19: a listing and a report about it
+                "INSERT INTO device_listings (id, business_id, category_id, title, price, declared_grade, "
+                "declared_checks) VALUES (gen_random_uuid(), :b, (SELECT id FROM categories WHERE "
+                "slug = 'smartphones'), 'A used phone', 100, 'a', '{}'::jsonb)",
+                "INSERT INTO listing_reports (id, business_id, listing_id, reason) VALUES "
+                "(gen_random_uuid(), :b, (SELECT id FROM device_listings WHERE business_id = :b), 'other')",
             ):
                 await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:
