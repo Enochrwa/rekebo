@@ -758,7 +758,8 @@
       "findParts": "Trouver des pièces",
       "supplier": "Vendre des pièces",
       "partOrders": "Demandes de pièces",
-      "partAsks": "Demandes reçues"
+      "partAsks": "Demandes reçues",
+      "payouts": "Versements"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -892,7 +893,8 @@
       "gate": "Seuil",
       "models": "Modèles d’appareils",
       "billing": "Facturation",
-      "suppliers": "Fournisseurs"
+      "suppliers": "Fournisseurs",
+      "commission": "Commission"
     },
     "stats": {
       "shops": "Boutiques",
@@ -1324,7 +1326,8 @@
       "not_a_review": "Ce signalement concerne une boutique, pas un avis.",
       "invalid_action": "Action inconnue.",
       "own_message": "Vous ne pouvez pas signaler votre propre message.",
-      "not_a_message": "Ce signalement ne concerne pas un message."
+      "not_a_message": "Ce signalement ne concerne pas un message.",
+      "month_invalid": "Choisissez un mois."
     },
     "conversation": {
       "closed": "Cette discussion est fermée.",
@@ -1506,6 +1509,16 @@
     },
     "transfer": {
       "not_found": "Ce transfert n’existe pas."
+    },
+    "commission": {
+      "terms_required": "Le propriétaire doit d’abord accepter les conditions de commission.",
+      "off": "La commission n’est pas activée.",
+      "terms_changed": "Les conditions ont changé. Relisez-les.",
+      "not_challengeable": "Rien à contester sur cette réparation.",
+      "already_decided": "Déjà tranché.",
+      "nothing_owed": "Plus rien à rendre.",
+      "reference_used": "Cette référence est déjà enregistrée.",
+      "review_not_found": "Contestation introuvable."
     }
   },
   "requests": {
@@ -1690,7 +1703,9 @@
       "hold_shop_funded": "L’acompte d’un client est bloqué",
       "hold_shop_released": "Un acompte vous a été versé",
       "hold_shop_refunded": "Un acompte a été remboursé au client",
-      "hold_shop_problem": "Un versement d’acompte est retardé"
+      "hold_shop_problem": "Un versement d’acompte est retardé",
+      "commission_upheld": "Votre contestation de commission est acceptée",
+      "commission_rejected": "Votre contestation de commission est refusée"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -3494,7 +3509,7 @@
     },
     "recon": {
       "title": "Rapprochement",
-      "help": "Collez le CSV du prestataire : reference,type,status,amount,fee,currency",
+      "help": "Collez le CSV du prestataire : reference,type,status,amount,fee,currency (et commission, s’il l’indique)",
       "from": "Du",
       "to": "Au",
       "run": "Comparer",
@@ -3510,13 +3525,104 @@
         "type_mismatch": "Type de mouvement différent",
         "amount_mismatch": "Montants différents",
         "fee_mismatch": "Frais différents",
-        "duplicate": "En double"
+        "duplicate": "En double",
+        "commission_mismatch": "Commissions différentes"
       }
     },
     "books": {
       "title": "Contrôle des comptes",
       "ok": "Les comptes concordent.",
       "mismatch": "{check} : attendu {expected}, trouvé {actual}"
+    }
+  },
+  "commission": {
+    "title": "Commission",
+    "terms": "Quand un acompte vous est versé pour un travail apporté par Rekebo, Rekebo en garde {rate}. Vos propres clients, les clients au comptoir et les remboursements ne coûtent rien.",
+    "accept": "J’accepte une commission de {rate}",
+    "accepted": "Acceptée le {date}",
+    "ownerOnly": "Seul le propriétaire peut accepter ces conditions.",
+    "willTake": "Rekebo a apporté ce travail : {rate} ({amount}) sont retenus au versement.",
+    "none": "Aucune commission sur cette réparation.",
+    "rateLine": "Taux de commission : {rate}",
+    "taken": "Commission retenue : {amount}",
+    "takenTotal": "Commission à ce jour",
+    "challenge": "C’était mon propre client",
+    "challengeHelp": "Notre équipe vérifie. Si vous avez raison, la commission de cette réparation est rendue.",
+    "reasonLabel": "Pourquoi",
+    "note": "Expliquez (10 caractères au moins)",
+    "send": "Envoyer pour vérification",
+    "reason": {
+      "own_customer": "Mon propre client",
+      "walk_in": "Il est venu au comptoir",
+      "repeat_customer": "J’ai déjà réparé pour lui",
+      "other": "Autre raison"
+    },
+    "status": {
+      "open": "En cours de vérification",
+      "upheld": "Accepté : pas de commission pour cette réparation",
+      "rejected": "Refusé : la commission reste"
+    },
+    "payouts": "Versements",
+    "month": "Mois",
+    "gross": "Libéré",
+    "commission": "Commission",
+    "returned": "Commission rendue",
+    "net": "Versé à vous",
+    "refunded": "Rendu aux clients",
+    "noLines": "Aucun mouvement ce mois-ci.",
+    "release": "Versement",
+    "refund": "Remboursement",
+    "download": "Télécharger le CSV",
+    "share": "Partager le CSV",
+    "notInvoice": "Ce relevé n’est pas une facture fiscale.",
+    "admin": {
+      "title": "Commission et étape 6",
+      "on": "Commission active à {rate}",
+      "off": "Commission désactivée",
+      "earned": "Perçue",
+      "released": "Libéré aux ateliers",
+      "reviews": "Contestations",
+      "noReviews": "Aucune contestation.",
+      "decisionNote": "Motif de la décision",
+      "uphold": "Donner raison à l’atelier",
+      "reject": "Maintenir la commission",
+      "owed": "À rendre : {amount}",
+      "rebateHelp": "Envoyez d’abord depuis le tableau de bord du prestataire, puis saisissez la référence.",
+      "providerRef": "Référence du prestataire",
+      "record": "Enregistrer comme envoyé",
+      "audit": "Audit d’attribution",
+      "auditSummary": "{checked} approbations vérifiées, {faults} anomalies",
+      "expected": "Attendu {expected}, trouvé {actual}",
+      "severity": {
+        "fault": "Anomalie",
+        "check": "À vérifier"
+      },
+      "kind": {
+        "hash_mismatch": "Approbation modifiée",
+        "rule_mismatch": "Indicateur contraire à la règle",
+        "charged_shop_owned": "Prélevé sur un client de l’atelier",
+        "overcharged": "Prélèvement supérieur au taux"
+      }
+    },
+    "gate": {
+      "title": "Critères de l’étape 6",
+      "passed": "Tous les critères sont remplis. La décision reste humaine.",
+      "notPassed": "Pas encore prêt.",
+      "status": {
+        "pass": "Réussi",
+        "fail": "Échec",
+        "not_enough_data": "Données insuffisantes"
+      },
+      "check": {
+        "completion": "Réparations payées terminées (plus de 90 %)",
+        "disputes": "Litiges sur réparations payées (moins de 2 %)",
+        "books": "Comptes équilibrés",
+        "reconciled": "Rapproché cette semaine, rien en attente",
+        "stuck_money": "Aucun argent bloqué",
+        "attribution": "Aucune anomalie d’attribution",
+        "real_provider": "Un vrai prestataire de paiement"
+      },
+      "value": "Actuel : {value} · échantillon : {sample}"
     }
   }
 }

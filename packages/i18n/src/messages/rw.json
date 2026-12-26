@@ -758,7 +758,8 @@
       "findParts": "Shaka ibyuma",
       "supplier": "Gucuruza ibyuma",
       "partOrders": "[rw-todo] Part requests",
-      "partAsks": "[rw-todo] Requests to you"
+      "partAsks": "[rw-todo] Requests to you",
+      "payouts": "[rw-todo] Payouts"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -892,7 +893,8 @@
       "gate": "[rw-todo] Gate",
       "models": "[rw-todo] Device models",
       "billing": "[rw-todo] Billing",
-      "suppliers": "Abacuruzi"
+      "suppliers": "Abacuruzi",
+      "commission": "[rw-todo] Commission"
     },
     "stats": {
       "shops": "[rw-todo] Shops",
@@ -1324,7 +1326,8 @@
       "not_a_review": "[rw-todo] This report is about a shop, not a review.",
       "invalid_action": "[rw-todo] Unknown action.",
       "own_message": "[rw-todo] You cannot report your own message.",
-      "not_a_message": "[rw-todo] This report is not about a message."
+      "not_a_message": "[rw-todo] This report is not about a message.",
+      "month_invalid": "[rw-todo] Pick a month."
     },
     "conversation": {
       "closed": "[rw-todo] This chat is closed.",
@@ -1506,6 +1509,16 @@
     },
     "transfer": {
       "not_found": "[rw-todo] That transfer does not exist."
+    },
+    "commission": {
+      "terms_required": "[rw-todo] The shop owner must accept the commission terms first.",
+      "off": "[rw-todo] Commission is not switched on.",
+      "terms_changed": "[rw-todo] The terms have changed. Read them again.",
+      "not_challengeable": "[rw-todo] There is nothing to challenge on this repair.",
+      "already_decided": "[rw-todo] This was already decided.",
+      "nothing_owed": "[rw-todo] Nothing is left to send back.",
+      "reference_used": "[rw-todo] That reference is already recorded.",
+      "review_not_found": "[rw-todo] This challenge was not found."
     }
   },
   "requests": {
@@ -1690,7 +1703,9 @@
       "hold_shop_funded": "[rw-todo] A customer’s deposit is on hold",
       "hold_shop_released": "[rw-todo] A deposit was paid to you",
       "hold_shop_refunded": "[rw-todo] A deposit was returned to the customer",
-      "hold_shop_problem": "[rw-todo] A deposit payout is delayed"
+      "hold_shop_problem": "[rw-todo] A deposit payout is delayed",
+      "commission_upheld": "[rw-todo] Your commission challenge was agreed",
+      "commission_rejected": "[rw-todo] Your commission challenge was not agreed"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -3494,7 +3509,7 @@
     },
     "recon": {
       "title": "[rw-todo] Reconciliation",
-      "help": "[rw-todo] Paste the provider’s CSV: reference,type,status,amount,fee,currency",
+      "help": "[rw-todo] Paste the provider’s CSV: reference,type,status,amount,fee,currency (and commission, if it lists it)",
       "from": "[rw-todo] From",
       "to": "[rw-todo] To",
       "run": "[rw-todo] Compare",
@@ -3510,13 +3525,104 @@
         "type_mismatch": "[rw-todo] Different kind of movement",
         "amount_mismatch": "[rw-todo] Amounts differ",
         "fee_mismatch": "[rw-todo] Fees differ",
-        "duplicate": "[rw-todo] Listed twice"
+        "duplicate": "[rw-todo] Listed twice",
+        "commission_mismatch": "[rw-todo] Commissions differ"
       }
     },
     "books": {
       "title": "[rw-todo] Books check",
       "ok": "[rw-todo] The books agree.",
       "mismatch": "[rw-todo] {check}: expected {expected}, found {actual}"
+    }
+  },
+  "commission": {
+    "title": "[rw-todo] Commission",
+    "terms": "[rw-todo] When a deposit is paid to you for a job that Rekebo brought you, Rekebo keeps {rate} of it. Your own customers, walk-ins and refunds cost nothing.",
+    "accept": "[rw-todo] I accept {rate} commission",
+    "accepted": "[rw-todo] Accepted on {date}",
+    "ownerOnly": "[rw-todo] Only the shop owner can accept these terms.",
+    "willTake": "[rw-todo] Rekebo brought this job: {rate} ({amount}) is kept when this is paid to you.",
+    "none": "[rw-todo] No commission on this repair.",
+    "rateLine": "[rw-todo] Commission rate: {rate}",
+    "taken": "[rw-todo] Commission taken: {amount}",
+    "takenTotal": "[rw-todo] Commission to date",
+    "challenge": "[rw-todo] This was my own customer",
+    "challengeHelp": "[rw-todo] Our team checks. If you are right, commission on this repair is returned.",
+    "reasonLabel": "[rw-todo] Why",
+    "note": "[rw-todo] Explain (at least 10 characters)",
+    "send": "[rw-todo] Send for checking",
+    "reason": {
+      "own_customer": "[rw-todo] My own customer",
+      "walk_in": "[rw-todo] They walked into my shop",
+      "repeat_customer": "[rw-todo] I repaired for them before",
+      "other": "[rw-todo] Another reason"
+    },
+    "status": {
+      "open": "[rw-todo] Being checked",
+      "upheld": "[rw-todo] Agreed: no commission on this repair",
+      "rejected": "[rw-todo] Not agreed: commission stays"
+    },
+    "payouts": "[rw-todo] Payouts",
+    "month": "[rw-todo] Month",
+    "gross": "[rw-todo] Released",
+    "commission": "[rw-todo] Commission",
+    "returned": "[rw-todo] Commission returned",
+    "net": "[rw-todo] Paid to you",
+    "refunded": "[rw-todo] Returned to customers",
+    "noLines": "[rw-todo] No money moved this month.",
+    "release": "[rw-todo] Paid to you",
+    "refund": "[rw-todo] Returned to customer",
+    "download": "[rw-todo] Download CSV",
+    "share": "[rw-todo] Share CSV",
+    "notInvoice": "[rw-todo] This statement is not a tax invoice.",
+    "admin": {
+      "title": "[rw-todo] Commission and Stage 6",
+      "on": "[rw-todo] Commission is on at {rate}",
+      "off": "[rw-todo] Commission is off",
+      "earned": "[rw-todo] Earned",
+      "released": "[rw-todo] Released to shops",
+      "reviews": "[rw-todo] Challenges",
+      "noReviews": "[rw-todo] No challenges.",
+      "decisionNote": "[rw-todo] Reason for the decision",
+      "uphold": "[rw-todo] Agree with the shop",
+      "reject": "[rw-todo] Keep the commission",
+      "owed": "[rw-todo] To send back: {amount}",
+      "rebateHelp": "[rw-todo] Send it in the provider’s dashboard first, then record the reference.",
+      "providerRef": "[rw-todo] Provider reference",
+      "record": "[rw-todo] Record as sent",
+      "audit": "[rw-todo] Attribution audit",
+      "auditSummary": "[rw-todo] {checked} approvals checked, {faults} faults",
+      "expected": "[rw-todo] Expected {expected}, found {actual}",
+      "severity": {
+        "fault": "[rw-todo] Fault",
+        "check": "[rw-todo] Please look"
+      },
+      "kind": {
+        "hash_mismatch": "[rw-todo] Approval record altered",
+        "rule_mismatch": "[rw-todo] Flag does not match the rule",
+        "charged_shop_owned": "[rw-todo] Charged on the shop’s own customer",
+        "overcharged": "[rw-todo] Charged more than the rate"
+      }
+    },
+    "gate": {
+      "title": "[rw-todo] Stage 6 gate",
+      "passed": "[rw-todo] All checks pass. A person still decides.",
+      "notPassed": "[rw-todo] Not ready yet.",
+      "status": {
+        "pass": "[rw-todo] Pass",
+        "fail": "[rw-todo] Fail",
+        "not_enough_data": "[rw-todo] Not enough data"
+      },
+      "check": {
+        "completion": "[rw-todo] Paid repairs completed (above 90%)",
+        "disputes": "[rw-todo] Disputes on paid repairs (below 2%)",
+        "books": "[rw-todo] Books agree",
+        "reconciled": "[rw-todo] Reconciled this week, nothing open",
+        "stuck_money": "[rw-todo] No stuck money",
+        "attribution": "[rw-todo] No attribution faults",
+        "real_provider": "[rw-todo] A real payment provider"
+      },
+      "value": "[rw-todo] Now: {value} · sample: {sample}"
     }
   }
 }

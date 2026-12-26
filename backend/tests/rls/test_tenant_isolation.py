@@ -250,6 +250,16 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 "provider, amount, currency, expires_at) VALUES (gen_random_uuid(), :b, (SELECT id "
                 "FROM deposits WHERE business_id = :b), 'collect', 'customer', "
                 "CAST(:code AS varchar), 'sandbox', 1000, 'RWF', now())",
+                # Sprint 18: accepted terms, a challenge and commission given back
+                "INSERT INTO commission_terms (id, business_id, version, rate_bps, accepted_at) "
+                "VALUES (gen_random_uuid(), :b, '2026-12', 200, now())",
+                "INSERT INTO commission_reviews (id, business_id, ticket_id, reason, note, "
+                "created_at) VALUES (gen_random_uuid(), :b, (SELECT id FROM tickets "
+                "WHERE business_id = :b LIMIT 1), 'other', CAST(:code AS varchar), now())",
+                "INSERT INTO commission_rebates (id, business_id, review_id, amount, currency, "
+                "provider_ref, created_at) VALUES (gen_random_uuid(), :b, (SELECT id FROM "
+                "commission_reviews WHERE business_id = :b), 10, 'XTS', CAST(:code AS varchar), "
+                "now())",
             ):
                 await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:

@@ -554,7 +554,7 @@ async def approve(
     lines = (await repo.lines(session, [quote.id]))[quote.id]
     shop = await businesses.get_business(session, quote.business_id)
     async with system_context(session):
-        repeat = await repo.prior_approval_with_shop(
+        repeat = await tickets.completed_with_shop(
             session,
             customer_ref=customer_ref,
             business_id=quote.business_id,
@@ -769,3 +769,32 @@ async def shop_counts(
 async def shop_waiting(session: AsyncSession, business_id: UUID) -> int:
     """Sent quotes still waiting for the customer to decide."""
     return await repo.shop_sent_count(session, business_id)
+
+
+# --- attribution audit (S18) -------------------------------------------------------------------
+
+
+async def snapshot(session: AsyncSession, snapshot_id: UUID) -> QuoteSnapshot | None:
+    """Call inside the system context."""
+    return await session.get(QuoteSnapshot, snapshot_id)
+
+
+async def audit_rows(
+    session: AsyncSession, *, since: datetime, limit: int
+) -> list[tuple[QuoteSnapshot, bool, str]]:
+    """(snapshot, walk-in, the quote's current customer reference), newest first. System context."""
+    return await repo.audit_rows(session, since=since, limit=limit)
+
+
+async def legacy_repeat(
+    session: AsyncSession,
+    *,
+    customer_ref: str,
+    business_id: UUID,
+    since: datetime,
+    before: datetime,
+) -> bool:
+    """The rule used before S18: an earlier approval, completed or not."""
+    return await repo.prior_approval_with_shop(
+        session, customer_ref=customer_ref, business_id=business_id, since=since, before=before
+    )

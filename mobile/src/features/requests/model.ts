@@ -53,6 +53,7 @@ const sprint8Path = (kind: string, p: Record<string, unknown>): string | null =>
   if (kind.startsWith('partorder.')) return `/biz/${String(p['business_id'])}/part-orders`;
   if (kind.startsWith('partreq.')) return `/biz/${String(p['business_id'])}/part-asks`;
   if (kind.startsWith('supplier.') || kind.startsWith('parts.')) return `/biz/${String(p['business_id'])}/supplier`;
+  if (kind.startsWith('commission.')) return `/biz/${String(p['business_id'])}/repair?ticketId=${String(p['ticket_id'])}`;
   if (kind.startsWith('hold.shop_')) return `/biz/${String(p['business_id'])}/repair?ticketId=${String(p['ticket_id'])}`;
   if (kind.startsWith('hold.')) return `/requests/${String(p['request_id'])}`;
   if (kind.startsWith('billing.')) return `/biz/${String(p['business_id'])}/billing`;

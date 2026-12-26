@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useAuthManager } from '@/auth/auth-provider';
 import { type T } from '@/features/devices/model';
+import { cut, rate } from '@/features/commission/model';
 import { money } from '@/features/quotes/model';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
@@ -41,6 +42,7 @@ export function DepositSummary({ d }: { d: Deposit }) {
       {d.held > 0 && d.held !== d.amount ? <Muted>{tt('deposits.stillHeld', { amount: money(d.held) })}</Muted> : null}
       {d.released_amount > 0 ? <Muted>{tt('deposits.toShop', { amount: money(d.released_amount) })}</Muted> : null}
       {d.refunded_amount > 0 ? <Muted>{tt('deposits.returned', { amount: money(d.refunded_amount) })}</Muted> : null}
+      {d.commission_charged ? <Muted>{tt('commission.taken', { amount: money(d.commission_charged) })}</Muted> : null}
       <Muted>{d.reference}</Muted>
     </View>
   );
@@ -164,7 +166,7 @@ function ShopDeposit({ businessId, d, refresh }: { businessId: string; d: Deposi
   );
 }
 
-function AskForm({ businessId, ticketId, limits, refresh }: { businessId: string; ticketId: string; limits: Record<Milestone, number>; refresh: () => Promise<unknown> }) {
+function AskForm({ businessId, ticketId, limits, bps, blocked, refresh }: { businessId: string; ticketId: string; limits: Record<Milestone, number>; bps: number; blocked: boolean; refresh: () => Promise<unknown> }) {
   const { tt } = useTt();
   const auth = useAuthManager();
   const keys = useKeys();
@@ -195,8 +197,9 @@ function AskForm({ businessId, ticketId, limits, refresh }: { businessId: string
         <Muted>{tt('deposits.upTo', { amount: money(limits[milestone]) })}</Muted>
         <TextField label={tt('deposits.amount')} value={amount} onChangeText={(v) => setAmount(digits(v))} keyboardType="number-pad" />
         <TextField label={tt('deposits.note')} value={note} onChangeText={setNote} maxLength={140} />
+        {bps && Number(amount) > 0 ? <Muted>{tt('commission.willTake', { rate: rate(bps), amount: money(cut(Number(amount), bps)) })}</Muted> : null}
         {ask.error ? <ErrorBanner error={ask.error} /> : null}
-        <Button testID="ask-deposit" title={tt('deposits.send')} disabled={Number(amount) < 500 || Number(amount) > limits[milestone]} loading={ask.isPending} onPress={() => ask.mutate()} />
+        <Button testID="ask-deposit" title={tt('deposits.send')} disabled={blocked || Number(amount) < 500 || Number(amount) > limits[milestone]} loading={ask.isPending} onPress={() => ask.mutate()} />
       </View>
     </Card>
   );
@@ -223,7 +226,7 @@ export function ShopTicketDeposits({ businessId, ticketId }: { businessId: strin
     <View style={{ gap: 8 }}>
       <Text accessibilityRole="header" style={{ color: th.text, fontWeight: '700' }}>{tt('deposits.title')}</Text>
       {v.items.map((d) => <ShopDeposit key={d.id} businessId={businessId} d={d} refresh={refresh} />)}
-      {canAsk ? <AskForm businessId={businessId} ticketId={ticketId} limits={{ parts: v.max_parts, completion: v.max_completion }} refresh={refresh} /> : null}
+      {canAsk ? <AskForm businessId={businessId} ticketId={ticketId} limits={{ parts: v.max_parts, completion: v.max_completion }} bps={v.commission_bps ?? 0} blocked={!!v.commission_terms_required} refresh={refresh} /> : null}
     </View>
   );
 }
@@ -241,7 +244,7 @@ export function DepositStatement({ businessId }: { businessId: string }) {
   return (
     <View style={{ gap: 8 }}>
       <Text accessibilityRole="header" style={{ color: th.text, fontWeight: '700' }}>{tt('deposits.statement')}</Text>
-      <Muted>{`${tt('deposits.held')}: ${money(v.held_total)} · ${tt('deposits.releasedTotal')}: ${money(v.released_total)} · ${tt('deposits.refundedTotal')}: ${money(v.refunded_total)}`}</Muted>
+      <Muted>{`${tt('deposits.held')}: ${money(v.held_total)} · ${tt('deposits.releasedTotal')}: ${money(v.released_total)} · ${tt('deposits.refundedTotal')}: ${money(v.refunded_total)} · ${tt('commission.takenTotal')}: ${money(v.commission_total ?? 0)}`}</Muted>
       {v.items.length === 0 ? <Muted>{tt('deposits.none')}</Muted> : null}
       {v.items.map((d) => <Card key={d.id}><DepositSummary d={d} /></Card>)}
     </View>

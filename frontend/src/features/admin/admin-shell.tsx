@@ -22,6 +22,7 @@ const SECTIONS: { key: string; href: string; perm: Permission }[] = [
   { key: 'kits', href: '/admin/kits', perm: 'qr_kits.manage' },
   { key: 'models', href: '/admin/models', perm: 'models.curate' },
   { key: 'billing', href: '/admin/billing', perm: 'billing.manage' },
+  { key: 'commission', href: '/admin/commission', perm: 'billing.manage' },
   { key: 'suppliers', href: '/admin/suppliers', perm: 'suppliers.manage' },
   { key: 'passport', href: '/admin/passport', perm: 'stats.read' },
   { key: 'gate', href: '/admin/gate', perm: 'business.moderate' },

@@ -758,7 +758,8 @@
       "findParts": "Find parts",
       "supplier": "Supply parts",
       "partOrders": "Part requests",
-      "partAsks": "Requests to you"
+      "partAsks": "Requests to you",
+      "payouts": "Payouts"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -892,7 +893,8 @@
       "gate": "Gate",
       "models": "Device models",
       "billing": "Billing",
-      "suppliers": "Suppliers"
+      "suppliers": "Suppliers",
+      "commission": "Commission"
     },
     "stats": {
       "shops": "Shops",
@@ -1324,7 +1326,8 @@
       "not_a_review": "This report is about a shop, not a review.",
       "invalid_action": "Unknown action.",
       "own_message": "You cannot report your own message.",
-      "not_a_message": "This report is not about a message."
+      "not_a_message": "This report is not about a message.",
+      "month_invalid": "Pick a month."
     },
     "conversation": {
       "closed": "This chat is closed.",
@@ -1506,6 +1509,16 @@
     },
     "transfer": {
       "not_found": "That transfer does not exist."
+    },
+    "commission": {
+      "terms_required": "The shop owner must accept the commission terms first.",
+      "off": "Commission is not switched on.",
+      "terms_changed": "The terms have changed. Read them again.",
+      "not_challengeable": "There is nothing to challenge on this repair.",
+      "already_decided": "This was already decided.",
+      "nothing_owed": "Nothing is left to send back.",
+      "reference_used": "That reference is already recorded.",
+      "review_not_found": "This challenge was not found."
     }
   },
   "requests": {
@@ -1690,7 +1703,9 @@
       "hold_shop_funded": "A customer’s deposit is on hold",
       "hold_shop_released": "A deposit was paid to you",
       "hold_shop_refunded": "A deposit was returned to the customer",
-      "hold_shop_problem": "A deposit payout is delayed"
+      "hold_shop_problem": "A deposit payout is delayed",
+      "commission_upheld": "Your commission challenge was agreed",
+      "commission_rejected": "Your commission challenge was not agreed"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -3494,7 +3509,7 @@
     },
     "recon": {
       "title": "Reconciliation",
-      "help": "Paste the provider’s CSV: reference,type,status,amount,fee,currency",
+      "help": "Paste the provider’s CSV: reference,type,status,amount,fee,currency (and commission, if it lists it)",
       "from": "From",
       "to": "To",
       "run": "Compare",
@@ -3510,13 +3525,104 @@
         "type_mismatch": "Different kind of movement",
         "amount_mismatch": "Amounts differ",
         "fee_mismatch": "Fees differ",
-        "duplicate": "Listed twice"
+        "duplicate": "Listed twice",
+        "commission_mismatch": "Commissions differ"
       }
     },
     "books": {
       "title": "Books check",
       "ok": "The books agree.",
       "mismatch": "{check}: expected {expected}, found {actual}"
+    }
+  },
+  "commission": {
+    "title": "Commission",
+    "terms": "When a deposit is paid to you for a job that Rekebo brought you, Rekebo keeps {rate} of it. Your own customers, walk-ins and refunds cost nothing.",
+    "accept": "I accept {rate} commission",
+    "accepted": "Accepted on {date}",
+    "ownerOnly": "Only the shop owner can accept these terms.",
+    "willTake": "Rekebo brought this job: {rate} ({amount}) is kept when this is paid to you.",
+    "none": "No commission on this repair.",
+    "rateLine": "Commission rate: {rate}",
+    "taken": "Commission taken: {amount}",
+    "takenTotal": "Commission to date",
+    "challenge": "This was my own customer",
+    "challengeHelp": "Our team checks. If you are right, commission on this repair is returned.",
+    "reasonLabel": "Why",
+    "note": "Explain (at least 10 characters)",
+    "send": "Send for checking",
+    "reason": {
+      "own_customer": "My own customer",
+      "walk_in": "They walked into my shop",
+      "repeat_customer": "I repaired for them before",
+      "other": "Another reason"
+    },
+    "status": {
+      "open": "Being checked",
+      "upheld": "Agreed: no commission on this repair",
+      "rejected": "Not agreed: commission stays"
+    },
+    "payouts": "Payouts",
+    "month": "Month",
+    "gross": "Released",
+    "commission": "Commission",
+    "returned": "Commission returned",
+    "net": "Paid to you",
+    "refunded": "Returned to customers",
+    "noLines": "No money moved this month.",
+    "release": "Paid to you",
+    "refund": "Returned to customer",
+    "download": "Download CSV",
+    "share": "Share CSV",
+    "notInvoice": "This statement is not a tax invoice.",
+    "admin": {
+      "title": "Commission and Stage 6",
+      "on": "Commission is on at {rate}",
+      "off": "Commission is off",
+      "earned": "Earned",
+      "released": "Released to shops",
+      "reviews": "Challenges",
+      "noReviews": "No challenges.",
+      "decisionNote": "Reason for the decision",
+      "uphold": "Agree with the shop",
+      "reject": "Keep the commission",
+      "owed": "To send back: {amount}",
+      "rebateHelp": "Send it in the provider’s dashboard first, then record the reference.",
+      "providerRef": "Provider reference",
+      "record": "Record as sent",
+      "audit": "Attribution audit",
+      "auditSummary": "{checked} approvals checked, {faults} faults",
+      "expected": "Expected {expected}, found {actual}",
+      "severity": {
+        "fault": "Fault",
+        "check": "Please look"
+      },
+      "kind": {
+        "hash_mismatch": "Approval record altered",
+        "rule_mismatch": "Flag does not match the rule",
+        "charged_shop_owned": "Charged on the shop’s own customer",
+        "overcharged": "Charged more than the rate"
+      }
+    },
+    "gate": {
+      "title": "Stage 6 gate",
+      "passed": "All checks pass. A person still decides.",
+      "notPassed": "Not ready yet.",
+      "status": {
+        "pass": "Pass",
+        "fail": "Fail",
+        "not_enough_data": "Not enough data"
+      },
+      "check": {
+        "completion": "Paid repairs completed (above 90%)",
+        "disputes": "Disputes on paid repairs (below 2%)",
+        "books": "Books agree",
+        "reconciled": "Reconciled this week, nothing open",
+        "stuck_money": "No stuck money",
+        "attribution": "No attribution faults",
+        "real_provider": "A real payment provider"
+      },
+      "value": "Now: {value} · sample: {sample}"
     }
   }
 }

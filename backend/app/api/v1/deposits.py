@@ -40,11 +40,13 @@ from app.modules.businesses import service as businesses
 from app.modules.disputes import service as disputes
 from app.modules.identity import service as identity
 from app.modules.payments import service as payments
+from app.modules.payments.service import commission as commission_rows
 from app.modules.payments.service import hold_rules as rules
 from app.modules.payments.service import holds
 from app.modules.payments.service.holds import ReconciliationItem, ReconciliationRun
 from app.modules.tickets import service as tickets
 from app.workers import billing as flows
+from app.workers import commission as commissions
 from app.workers import holds as deposits
 from app.workers import payments as collection
 from app.workers import reconciliation
@@ -89,6 +91,9 @@ class DepositOut(BaseModel):
     can_release: bool
     can_cancel: bool
     can_refund: bool
+    # S18, shown to the shop and staff only: the frozen rate and what has been taken so far.
+    commission_bps: int | None
+    commission_charged: int | None
 
 
 class TicketDepositsOut(BaseModel):
@@ -96,12 +101,16 @@ class TicketDepositsOut(BaseModel):
     items: list[DepositOut]
     max_parts: int  # the most a new parts deposit may ask; 0 when none may be opened
     max_completion: int
+    # S18, for the shop only: the rate a new request would carry, and whether to accept terms first.
+    commission_bps: int | None = None
+    commission_terms_required: bool = False
 
 
 class ShopDepositsOut(BaseModel):
     held_total: int
     released_total: int
     refunded_total: int
+    commission_total: int
     items: list[DepositOut]
 
 
@@ -170,6 +179,10 @@ async def _out(
         can_release=customer and deposit.status == "held" and free > 0 and not blocked,
         can_cancel=side == "shop" and deposit.status == "requested" and running is None,
         can_refund=side == "shop" and deposit.status == "held" and free > 0,
+        commission_bps=None if customer else deposit.commission_bps,
+        commission_charged=None
+        if customer
+        else sum(t.commission for t in transfers if t.status == "succeeded"),
     )
 
 
@@ -195,7 +208,17 @@ async def _ticket_view(
                 )
                 limits[milestone] = limit if limit >= rules.MIN_DEPOSIT else 0
         items = [await _out(session, d, side=side, enabled=enabled) for d in rows]
+        terms = None
+        if side == "shop":
+            terms = await commissions.terms_for(
+                session,
+                business_id=ticket.business_id,
+                ticket_id=ticket.id,
+                settings=request.app.state.settings,
+            )
     return TicketDepositsOut(
+        commission_bps=terms.bps if terms else None,
+        commission_terms_required=bool(terms and terms.bps and not terms.accepted),
         enabled=enabled,
         items=items,
         max_parts=limits["parts"],
@@ -255,7 +278,21 @@ async def request_deposit(
     owners = await businesses.member_ids(session, business_id, roles=("owner",))
     now = utcnow()
     async with system_context(session):
+        terms = await commissions.terms_for(
+            session,
+            business_id=business_id,
+            ticket_id=ticket.id,
+            settings=request.app.state.settings,
+        )
+        if terms.bps and not terms.accepted:
+            raise AppError(
+                "commission.terms_required",
+                status=409,
+                title="The owner must accept the commission terms first",
+            )
         deposit = holds.Deposit(
+            commission_bps=terms.bps,
+            commission_basis=terms.basis,
             business_id=business_id,
             ticket_id=ticket.id,
             reference=holds.new_reference("DEP"),
@@ -370,8 +407,18 @@ async def shop_deposits(
         held, released, refunded = await holds.totals(session, business_id)
         rows = await holds.for_business(session, business_id, limit=limit)
         items = [await _out(session, d, side="shop", enabled=_enabled(request)) for d in rows]
+        charged = sum(
+            m.commission
+            for m in await commission_rows.movements(
+                session, business_id=business_id, charged_only=True
+            )
+        )
     return ShopDepositsOut(
-        held_total=held, released_total=released, refunded_total=refunded, items=items
+        held_total=held,
+        released_total=released,
+        refunded_total=refunded,
+        commission_total=charged,
+        items=items,
     )
 
 

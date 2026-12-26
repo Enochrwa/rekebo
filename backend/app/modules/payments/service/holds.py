@@ -159,6 +159,14 @@ async def by_reference(
     ).scalar_one_or_none()
 
 
+async def by_reference_anywhere(session: AsyncSession, reference: str) -> bool:
+    """Whether a provider reference is already one of ours."""
+    found = await session.execute(
+        select(MoneyTransfer.id).where(MoneyTransfer.reference == reference).limit(1)
+    )
+    return found.first() is not None
+
+
 async def transfers_of(session: AsyncSession, deposit_id: UUID) -> list[MoneyTransfer]:
     rows = await session.execute(
         select(MoneyTransfer)

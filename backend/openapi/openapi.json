@@ -72,6 +72,41 @@
         "title": "AdminAreaOut",
         "type": "object"
       },
+      "AdminCommissionOut": {
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "rate_bps": {
+            "title": "Rate Bps",
+            "type": "integer"
+          },
+          "shops": {
+            "items": {
+              "$ref": "#/components/schemas/ShopCommissionRowOut"
+            },
+            "title": "Shops",
+            "type": "array"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/PayoutTotalsOut"
+          }
+        },
+        "required": [
+          "month",
+          "enabled",
+          "rate_bps",
+          "totals",
+          "shops"
+        ],
+        "title": "AdminCommissionOut",
+        "type": "object"
+      },
       "AdminInvoiceOut": {
         "properties": {
           "amount": {
@@ -956,6 +991,32 @@
         "title": "AttributedJobOut",
         "type": "object"
       },
+      "AttributionAuditOut": {
+        "properties": {
+          "checked": {
+            "title": "Checked",
+            "type": "integer"
+          },
+          "faults": {
+            "title": "Faults",
+            "type": "integer"
+          },
+          "problems": {
+            "items": {
+              "$ref": "#/components/schemas/AuditFindingOut"
+            },
+            "title": "Problems",
+            "type": "array"
+          }
+        },
+        "required": [
+          "checked",
+          "faults",
+          "problems"
+        ],
+        "title": "AttributionAuditOut",
+        "type": "object"
+      },
       "AttributionOut": {
         "properties": {
           "jobs": {
@@ -1069,6 +1130,48 @@
           "meta"
         ],
         "title": "AuditEntryOut",
+        "type": "object"
+      },
+      "AuditFindingOut": {
+        "properties": {
+          "actual": {
+            "title": "Actual",
+            "type": "string"
+          },
+          "business_name": {
+            "title": "Business Name",
+            "type": "string"
+          },
+          "expected": {
+            "title": "Expected",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "fault",
+              "check"
+            ],
+            "title": "Severity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "severity",
+          "business_name",
+          "reference",
+          "expected",
+          "actual"
+        ],
+        "title": "AuditFindingOut",
         "type": "object"
       },
       "AuditPage": {
@@ -2339,6 +2442,237 @@
         "title": "ClientConfig",
         "type": "object"
       },
+      "CommissionAcceptIn": {
+        "properties": {
+          "rate_bps": {
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Rate Bps",
+            "type": "integer"
+          },
+          "version": {
+            "maxLength": 10,
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "rate_bps"
+        ],
+        "title": "CommissionAcceptIn",
+        "type": "object"
+      },
+      "CommissionChallengeIn": {
+        "properties": {
+          "note": {
+            "maxLength": 300,
+            "minLength": 10,
+            "title": "Note",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "own_customer",
+              "walk_in",
+              "repeat_customer",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "note"
+        ],
+        "title": "CommissionChallengeIn",
+        "type": "object"
+      },
+      "CommissionDecisionIn": {
+        "properties": {
+          "note": {
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Note",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "upheld",
+              "rejected"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome",
+          "note"
+        ],
+        "title": "CommissionDecisionIn",
+        "type": "object"
+      },
+      "CommissionRebateIn": {
+        "properties": {
+          "provider_ref": {
+            "maxLength": 40,
+            "minLength": 4,
+            "pattern": "^[A-Za-z0-9._\\-]+$",
+            "title": "Provider Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider_ref"
+        ],
+        "title": "CommissionRebateIn",
+        "type": "object"
+      },
+      "CommissionReviewOut": {
+        "properties": {
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "business_name": {
+            "title": "Business Name",
+            "type": "string"
+          },
+          "charged": {
+            "title": "Charged",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "decided_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided At"
+          },
+          "decision_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Note"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "owed": {
+            "title": "Owed",
+            "type": "integer"
+          },
+          "reason": {
+            "enum": [
+              "own_customer",
+              "walk_in",
+              "repeat_customer",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "upheld",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "ticket_id": {
+            "format": "uuid",
+            "title": "Ticket Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ticket_id",
+          "business_id",
+          "business_name",
+          "reason",
+          "note",
+          "status",
+          "created_at",
+          "decided_at",
+          "decision_note",
+          "charged",
+          "owed"
+        ],
+        "title": "CommissionReviewOut",
+        "type": "object"
+      },
+      "CommissionTermsOut": {
+        "properties": {
+          "accepted": {
+            "title": "Accepted",
+            "type": "boolean"
+          },
+          "accepted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepted At"
+          },
+          "can_accept": {
+            "title": "Can Accept",
+            "type": "boolean"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "rate_bps": {
+            "title": "Rate Bps",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "enabled",
+          "rate_bps",
+          "version",
+          "accepted",
+          "accepted_at",
+          "can_accept"
+        ],
+        "title": "CommissionTermsOut",
+        "type": "object"
+      },
       "CompareOut": {
         "properties": {
           "approved_quote_id": {
@@ -2993,6 +3327,24 @@
         "title": "CsrfOut",
         "type": "object"
       },
+      "CsvOut": {
+        "properties": {
+          "csv": {
+            "title": "Csv",
+            "type": "string"
+          },
+          "filename": {
+            "title": "Filename",
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename",
+          "csv"
+        ],
+        "title": "CsvOut",
+        "type": "object"
+      },
       "CuratedModelOut": {
         "description": "Curation view: every model, with its profile (draft or published) when there is one.",
         "properties": {
@@ -3564,6 +3916,28 @@
             "title": "Can Release",
             "type": "boolean"
           },
+          "commission_bps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commission Bps"
+          },
+          "commission_charged": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commission Charged"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -3689,7 +4063,9 @@
           "can_pay",
           "can_release",
           "can_cancel",
-          "can_refund"
+          "can_refund",
+          "commission_bps",
+          "commission_charged"
         ],
         "title": "DepositOut",
         "type": "object"
@@ -5447,6 +5823,65 @@
           "template_id"
         ],
         "title": "FromTemplateIn",
+        "type": "object"
+      },
+      "GateCheckOut": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "sample": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "not_enough_data"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "value",
+          "target",
+          "sample"
+        ],
+        "title": "GateCheckOut",
         "type": "object"
       },
       "GateOut": {
@@ -10604,6 +11039,137 @@
         "title": "PaymentOut",
         "type": "object"
       },
+      "PayoutLineOut": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "commission": {
+            "title": "Commission",
+            "type": "integer"
+          },
+          "deposit_reference": {
+            "title": "Deposit Reference",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "release",
+              "refund"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "milestone": {
+            "enum": [
+              "parts",
+              "completion"
+            ],
+            "title": "Milestone",
+            "type": "string"
+          },
+          "net": {
+            "title": "Net",
+            "type": "integer"
+          },
+          "rate_bps": {
+            "title": "Rate Bps",
+            "type": "integer"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "ticket_id": {
+            "format": "uuid",
+            "title": "Ticket Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "kind",
+          "deposit_reference",
+          "reference",
+          "ticket_id",
+          "milestone",
+          "amount",
+          "commission",
+          "net",
+          "rate_bps"
+        ],
+        "title": "PayoutLineOut",
+        "type": "object"
+      },
+      "PayoutReportOut": {
+        "properties": {
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/PayoutLineOut"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/PayoutTotalsOut"
+          }
+        },
+        "required": [
+          "month",
+          "currency",
+          "totals",
+          "lines"
+        ],
+        "title": "PayoutReportOut",
+        "type": "object"
+      },
+      "PayoutTotalsOut": {
+        "properties": {
+          "commission": {
+            "title": "Commission",
+            "type": "integer"
+          },
+          "gross": {
+            "title": "Gross",
+            "type": "integer"
+          },
+          "net": {
+            "title": "Net",
+            "type": "integer"
+          },
+          "rebated": {
+            "title": "Rebated",
+            "type": "integer"
+          },
+          "refunded": {
+            "title": "Refunded",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "gross",
+          "commission",
+          "rebated",
+          "refunded",
+          "net"
+        ],
+        "title": "PayoutTotalsOut",
+        "type": "object"
+      },
       "PendingConsentOut": {
         "properties": {
           "purpose": {
@@ -15153,6 +15719,40 @@
         "title": "SharedPassportOut",
         "type": "object"
       },
+      "ShopCommissionRowOut": {
+        "properties": {
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "business_name": {
+            "title": "Business Name",
+            "type": "string"
+          },
+          "commission": {
+            "title": "Commission",
+            "type": "integer"
+          },
+          "gross": {
+            "title": "Gross",
+            "type": "integer"
+          },
+          "rebated": {
+            "title": "Rebated",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "business_id",
+          "business_name",
+          "gross",
+          "commission",
+          "rebated"
+        ],
+        "title": "ShopCommissionRowOut",
+        "type": "object"
+      },
       "ShopConversationStartIn": {
         "properties": {
           "request_id": {
@@ -15169,6 +15769,10 @@
       },
       "ShopDepositsOut": {
         "properties": {
+          "commission_total": {
+            "title": "Commission Total",
+            "type": "integer"
+          },
           "held_total": {
             "title": "Held Total",
             "type": "integer"
@@ -15193,6 +15797,7 @@
           "held_total",
           "released_total",
           "refunded_total",
+          "commission_total",
           "items"
         ],
         "title": "ShopDepositsOut",
@@ -16376,6 +16981,27 @@
         "title": "StaffNoteIn",
         "type": "object"
       },
+      "StageGateOut": {
+        "properties": {
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/GateCheckOut"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "passed",
+          "checks"
+        ],
+        "title": "StageGateOut",
+        "type": "object"
+      },
       "StatementIn": {
         "properties": {
           "body": {
@@ -16776,8 +17402,77 @@
         "title": "TemplateOut",
         "type": "object"
       },
+      "TicketCommissionOut": {
+        "properties": {
+          "attribution": {
+            "enum": [
+              "platform",
+              "shop_owned"
+            ],
+            "title": "Attribution",
+            "type": "string"
+          },
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "can_challenge": {
+            "title": "Can Challenge",
+            "type": "boolean"
+          },
+          "charged": {
+            "title": "Charged",
+            "type": "integer"
+          },
+          "rate_bps": {
+            "title": "Rate Bps",
+            "type": "integer"
+          },
+          "review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommissionReviewOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "terms_required": {
+            "title": "Terms Required",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "attribution",
+          "basis",
+          "rate_bps",
+          "charged",
+          "terms_required",
+          "can_challenge",
+          "review"
+        ],
+        "title": "TicketCommissionOut",
+        "type": "object"
+      },
       "TicketDepositsOut": {
         "properties": {
+          "commission_bps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commission Bps"
+          },
+          "commission_terms_required": {
+            "default": false,
+            "title": "Commission Terms Required",
+            "type": "boolean"
+          },
           "enabled": {
             "title": "Enabled",
             "type": "boolean"
@@ -18787,6 +19482,245 @@
         ]
       }
     },
+    "/v1/admin/billing/commission": {
+      "get": {
+        "operationId": "admin_commission_v1_admin_billing_commission_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "pattern": "^20\\d\\d-(0[1-9]|1[0-2])$",
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCommissionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Admin Commission",
+        "tags": [
+          "commission"
+        ]
+      }
+    },
+    "/v1/admin/billing/commission/audit": {
+      "get": {
+        "operationId": "attribution_audit_v1_admin_billing_commission_audit_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttributionAuditOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Attribution Audit",
+        "tags": [
+          "commission"
+        ]
+      }
+    },
+    "/v1/admin/billing/commission/export": {
+      "get": {
+        "operationId": "export_commission_v1_admin_billing_commission_export_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "pattern": "^20\\d\\d-(0[1-9]|1[0-2])$",
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsvOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Commission",
+        "tags": [
+          "commission"
+        ]
+      }
+    },
+    "/v1/admin/billing/commission/reviews": {
+      "get": {
+        "operationId": "commission_reviews_v1_admin_billing_commission_reviews_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CommissionReviewOut"
+                  },
+                  "title": "Response Commission Reviews V1 Admin Billing Commission Reviews Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Commission Reviews",
+        "tags": [
+          "commission"
+        ]
+      }
+    },
+    "/v1/admin/billing/commission/reviews/{review_id}/decide": {
+      "post": {
+        "operationId": "decide_review_v1_admin_billing_commission_reviews__review_id__decide_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "review_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Review Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommissionDecisionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommissionReviewOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Decide Review",
+        "tags": [
+          "commission"
+        ]
+      }
+    },
+    "/v1/admin/billing/commission/reviews/{review_id}/rebate": {
+      "post": {
+        "description": "Record money already sent back in the provider's dashboard. Never before it was sent.",
+        "operationId": "record_rebate_v1_admin_billing_commission_reviews__review_id__rebate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "review_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Review Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommissionRebateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommissionReviewOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Rebate",
+        "tags": [
+          "commission"
+        ]
+      }
+    },
     "/v1/admin/billing/deposits/exceptions": {
       "get": {
         "description": "Failed releases and refunds, then decided cases whose money is still on hold.",
@@ -19521,6 +20455,27 @@
         "summary": "End Pilot",
         "tags": [
           "billing"
+        ]
+      }
+    },
+    "/v1/admin/billing/stage-gate": {
+      "get": {
+        "operationId": "stage_gate_v1_admin_billing_stage_gate_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StageGateOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Stage Gate",
+        "tags": [
+          "commission"
         ]
       }
     },
@@ -22887,6 +23842,103 @@
         "summary": "Attribution",
         "tags": [
           "summaries"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/commission": {
+      "get": {
+        "operationId": "commission_terms_v1_businesses__business_id__commission_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommissionTermsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Commission Terms",
+        "tags": [
+          "commission"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/commission/accept": {
+      "post": {
+        "description": "The owner accepts exactly the wording and rate on the screen.",
+        "operationId": "accept_terms_v1_businesses__business_id__commission_accept_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommissionAcceptIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommissionTermsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Accept Terms",
+        "tags": [
+          "commission"
         ]
       }
     },
@@ -27571,6 +28623,112 @@
         ]
       }
     },
+    "/v1/businesses/{business_id}/payouts": {
+      "get": {
+        "operationId": "payouts_v1_businesses__business_id__payouts_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "pattern": "^20\\d\\d-(0[1-9]|1[0-2])$",
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayoutReportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Payouts",
+        "tags": [
+          "commission"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/payouts/export": {
+      "get": {
+        "operationId": "export_payouts_v1_businesses__business_id__payouts_export_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "pattern": "^20\\d\\d-(0[1-9]|1[0-2])$",
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsvOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Payouts",
+        "tags": [
+          "commission"
+        ]
+      }
+    },
     "/v1/businesses/{business_id}/quotes": {
       "get": {
         "operationId": "list_quotes_v1_businesses__business_id__quotes_get",
@@ -29400,6 +30558,123 @@
         "summary": "Shop Assign",
         "tags": [
           "tickets"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/commission": {
+      "get": {
+        "operationId": "ticket_commission_v1_businesses__business_id__tickets__ticket_id__commission_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketCommissionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ticket Commission",
+        "tags": [
+          "commission"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/tickets/{ticket_id}/commission/challenge": {
+      "post": {
+        "description": "\"This was my own customer.\" Staff decide; releases are charged as usual meanwhile.",
+        "operationId": "challenge_v1_businesses__business_id__tickets__ticket_id__commission_challenge_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommissionChallengeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketCommissionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Challenge",
+        "tags": [
+          "commission"
         ]
       }
     },

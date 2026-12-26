@@ -37,6 +37,8 @@ class TransferRequest:
     amount: int
     currency: str
     phone: str | None = field(default=None, repr=False)  # the payee, for a release
+    # S18: part of a release the provider settles to the platform; the payee gets the rest.
+    commission: int = 0
 
 
 @dataclass(frozen=True, slots=True)

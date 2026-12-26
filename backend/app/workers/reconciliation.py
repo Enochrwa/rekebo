@@ -14,6 +14,7 @@ from app.core.errors import AppError
 from app.core.metrics import registry as metrics
 from app.modules.ledger import service as ledger
 from app.modules.payments import service as payments
+from app.modules.payments.service import commission as commissions
 from app.modules.payments.service import reconcile
 from app.modules.payments.service.holds import (
     Deposit,
@@ -58,7 +59,12 @@ async def _ours(
     )
     for t in moved.scalars():
         amount = t.received if t.kind == "collect" and t.received is not None else t.amount
-        rows[t.reference] = reconcile.Row(t.reference, t.kind, amount, t.fee, t.currency)
+        rows[t.reference] = reconcile.Row(
+            t.reference, t.kind, amount, t.fee, t.currency, t.commission
+        )
+    # Commission given back by hand in the provider's dashboard (S18).
+    for r in await commissions.rebates(session, start=start, end=end):
+        rows[r.provider_ref] = reconcile.Row(r.provider_ref, "refund", r.amount, 0, r.currency, 0)
     return rows
 
 
@@ -154,7 +160,14 @@ async def books(session: AsyncSession) -> list[tuple[str, int, int]]:
             )
         ).scalar_one()
     )
+    earned = sum(
+        m.commission
+        for m in await commissions.movements(session, charged_only=True)
+        if m.currency == "RWF"
+    )
+    given_back = sum(r.amount for r in await commissions.rebates(session) if r.currency == "RWF")
     return [
+        ("commission_revenue", earned - given_back, -balance.get("commission_revenue", 0)),
         ("ledger_balances", 0, sum(balance.values())),
         ("provider_holds", held, balance.get("psp_hold", 0)),
         ("hold_obligation", held, -balance.get("hold_obligation", 0)),

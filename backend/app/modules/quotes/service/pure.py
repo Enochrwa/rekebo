@@ -60,14 +60,15 @@ def attribute(
     """PRD §5.1, written once on the snapshot and never recomputed.
 
     Shop-owned (0% commission): the shop opened the request for someone at its counter, or the
-    customer already approved this shop in the previous 12 months. Platform-attributed: the first
-    contact was a Rekebo request, within 30 days before approval. The shop's own QR/WhatsApp link
-    is a third origin that arrives with direct-request links; until then it cannot occur.
+    customer had a completed job with this shop in the previous 12 months.
+    Platform-attributed: the first contact was a Rekebo request, within 30 days before approval.
+    The shop's own QR/WhatsApp link is a third origin that arrives with direct-request links;
+    until then it cannot occur.
     """
     if walk_in:
         return Attribution("shop_owned", "walk_in")
     if repeat_customer:
-        return Attribution("shop_owned", "repeat_customer_12m")
+        return Attribution("shop_owned", "completed_job_12m")
     if approved_at - request_created_at > ATTRIBUTION_WINDOW:
         return Attribution("shop_owned", "outside_30_day_window")
     return Attribution("platform", "rekebo_request")

@@ -23,6 +23,8 @@ KINDS = {
     # S17: memorandum pair for deposits. The provider, not Rekebo, holds this money.
     "psp_hold": "clearing",
     "hold_obligation": "liability",
+    # S18: Rekebo's share of released deposits; the provider owes it to us until settlement.
+    "commission_revenue": "revenue",
 }
 
 

@@ -107,3 +107,11 @@ Nothing is public. Shop (`/v1/businesses/{id}`): `GET|PUT /supplier` (owner writ
 
 ## Sprint 16 endpoints (online payment)
 Shop (`/v1/businesses/{id}`): `POST /invoices/{iid}/payments` (owner, `Idempotency-Key`, optional `phone`), `POST /payments/{pid}/check` (owner, manager). `GET /subscription` adds `online_payment`, `payments` and each invoice's `paid_at`, `paid_via`. Provider: `POST /v1/webhooks/psp/{provider}` (signed; 200 once stored; 403 bad signature; 404 unless that provider is configured). Staff (`/v1/admin/billing`, `billing.manage`): `GET /payments?status=`, `POST /payments/{pid}/check|resolve`. See [ADR-0035](../adr/0035-online-payment-collection.md).
+
+## Commission (S18)
+| Endpoint | Who |
+|---|---|
+| `GET /businesses/{id}/commission`, `POST .../accept` | owner, manager; accept is owner only |
+| `GET /businesses/{id}/tickets/{ticket_id}/commission`, `POST .../challenge` | owner, manager |
+| `GET /businesses/{id}/payouts`, `.../export` | owner, manager |
+| `GET /admin/billing/commission`, `.../export`, `.../audit`, `.../reviews`, `POST .../{id}/decide`, `/rebate`, `GET /admin/billing/stage-gate` | `billing.manage` |

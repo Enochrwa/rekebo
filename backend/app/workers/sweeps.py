@@ -25,6 +25,7 @@ from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
 from app.workers import (
     billing,
+    commission,
     data_rights,
     part_orders,
     parts,
@@ -98,6 +99,7 @@ async def sweep(
     log.info("deposits_sweep", looked_at=await deposits.sweep(sessions, settings, provider))
     async with sessions() as session, session.begin(), system_context(session):
         await reconciliation.report_books(session)
+        await commission.report_audit(session, now=utcnow())
     async with sessions() as session, session.begin(), system_context(session):
         await collection.sweep(session, now=now)
     async with sessions() as session, session.begin(), system_context(session):
