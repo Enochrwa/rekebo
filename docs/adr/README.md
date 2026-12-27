@@ -41,3 +41,4 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0035](0035-online-payment-collection.md) | Online payment collection: provider port, sandbox, signed callbacks, ledger postings |
 | [0036](0036-deposits-reconciliation.md) | Deposits held by the provider, dispute settlement, reconciliation |
 | [0038](0038-second-life-listings.md) | Second-Life I: graded used-device listings, declared vs inspected, verified sales |
+| [0039](0039-trade-in-and-device-value.md) | Second-Life II: trade-in offers, device value ranges, resale share view |
