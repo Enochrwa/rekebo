@@ -30,6 +30,7 @@ from app.api.v1 import (
     summaries,
     technicians,
     tickets,
+    tradeins,
 )
 from app.core.channels import ChannelRegistry
 from app.core.config import Settings, get_settings
@@ -179,6 +180,7 @@ def create_app(
     v1.include_router(part_orders.router)
     v1.include_router(recommendations.router)
     v1.include_router(marketplace.router)
+    v1.include_router(tradeins.router)
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))
     app.include_router(v1)

@@ -266,6 +266,13 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 "slug = 'smartphones'), 'A used phone', 100, 'a', '{}'::jsonb)",
                 "INSERT INTO listing_reports (id, business_id, listing_id, reason) VALUES "
                 "(gen_random_uuid(), :b, (SELECT id FROM device_listings WHERE business_id = :b), 'other')",
+                # Sprint 20: a trade-in offer (the trade-in itself belongs to a person)
+                "INSERT INTO trade_ins (id, owner_ref, category_id, district_id, checks, grade, "
+                "expires_at) VALUES (:b, 'u:' || CAST(:code AS text), (SELECT id FROM categories "
+                "WHERE slug = 'smartphones'), (SELECT id FROM admin_areas WHERE level = 'district' "
+                "LIMIT 1), '{}'::jsonb, 'a', now())",
+                "INSERT INTO trade_in_offers (id, business_id, trade_in_id, amount) VALUES "
+                "(gen_random_uuid(), :b, :b, 100)",
             ):
                 await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:

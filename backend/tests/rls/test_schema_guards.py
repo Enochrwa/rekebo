@@ -61,6 +61,7 @@ TENANCY_EXEMPT: dict[str, str] = {
     "device_repairs": "owner-owned: FORCED RLS on owner_ref (business_ref names a participant)",
     "share_grants": "owner-owned: FORCED RLS on owner_ref",
     "device_transfers": "owner-owned: FORCED RLS on owner_ref",
+    "trade_ins": "person-owned: FORCED RLS, system role only (tests/marketplace/test_trade_ins)",
     "passport_events": "append-only history: FORCED RLS, written by the system role only",
     "passport_verifications": "integrity run log: system role only",
     "device_model_profiles": "global reference; FORCED RLS hides drafts (tests/intelligence)",

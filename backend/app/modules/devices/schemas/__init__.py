@@ -7,7 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 AcquiredFrom = Literal["shop_new", "shop_used", "private", "gift", "other"]
-Scope = Literal["identity", "health", "history"]
+Scope = Literal["identity", "health", "history", "value"]
 BatteryState = Literal["good", "drains_fast", "swollen", "replaced", "unknown"]
 ScreenState = Literal["intact", "scratched", "cracked"]
 Component = Literal[
@@ -196,7 +196,7 @@ class LinkedDeviceOut(BaseModel):
 
 
 class ShareIn(BaseModel):
-    scope: list[Scope] = Field(min_length=1, max_length=3)
+    scope: list[Scope] = Field(min_length=1, max_length=4)
     days: int = Field(default=7, ge=1, le=365)
     business_slug: str | None = Field(default=None, max_length=32)
 

@@ -2010,7 +2010,8 @@
               "enum": [
                 "identity",
                 "health",
-                "history"
+                "history",
+                "value"
               ],
               "type": "string"
             },
@@ -2769,6 +2770,21 @@
           "quotes"
         ],
         "title": "CompareOut",
+        "type": "object"
+      },
+      "CompleteIn": {
+        "properties": {
+          "code": {
+            "maxLength": 20,
+            "minLength": 6,
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "CompleteIn",
         "type": "object"
       },
       "ComponentStat": {
@@ -4618,6 +4634,116 @@
           "serial_last4"
         ],
         "title": "DeviceSummaryOut",
+        "type": "object"
+      },
+      "DeviceValueOut": {
+        "properties": {
+          "as_of": {
+            "format": "date",
+            "title": "As Of",
+            "type": "string"
+          },
+          "currency": {
+            "default": "RWF",
+            "title": "Currency",
+            "type": "string"
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "a",
+                  "b",
+                  "c",
+                  "d"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/ValuePointOut"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "minimum_observations": {
+            "title": "Minimum Observations",
+            "type": "integer"
+          },
+          "paid": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid"
+          },
+          "resale": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ValueRangeOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "enum": [
+              "ok",
+              "not_enough_data",
+              "no_model"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "trade_in": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ValueRangeOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "truth_label": {
+            "enum": [
+              "measured",
+              "inspected",
+              "reported",
+              "manufacturer",
+              "estimated"
+            ],
+            "title": "Truth Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "truth_label",
+          "method",
+          "as_of",
+          "grade",
+          "resale",
+          "trade_in",
+          "history",
+          "minimum_observations"
+        ],
+        "title": "DeviceValueOut",
         "type": "object"
       },
       "DisposeIn": {
@@ -9921,6 +10047,52 @@
         "title": "MyBusinessOut",
         "type": "object"
       },
+      "MyOfferOut": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "revised_amount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revised Amount"
+          },
+          "status": {
+            "enum": [
+              "offered",
+              "accepted",
+              "declined",
+              "withdrawn"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "currency",
+          "note",
+          "status",
+          "revised_amount"
+        ],
+        "title": "MyOfferOut",
+        "type": "object"
+      },
       "MyPassportOut": {
         "properties": {
           "preview": {
@@ -10114,26 +10286,6 @@
           "target"
         ],
         "title": "NumbersOut",
-        "type": "object"
-      },
-      "OfferIn": {
-        "properties": {
-          "is_active": {
-            "title": "Is Active",
-            "type": "boolean"
-          },
-          "price": {
-            "maximum": 10000000.0,
-            "minimum": 0.0,
-            "title": "Price",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "price",
-          "is_active"
-        ],
-        "title": "OfferIn",
         "type": "object"
       },
       "OnboardedOut": {
@@ -15106,6 +15258,30 @@
         "title": "RequestSummaryOut",
         "type": "object"
       },
+      "ResaleViewOut": {
+        "properties": {
+          "shop_records": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shop Records"
+          },
+          "value": {
+            "$ref": "#/components/schemas/DeviceValueOut"
+          }
+        },
+        "required": [
+          "value",
+          "shop_records"
+        ],
+        "title": "ResaleViewOut",
+        "type": "object"
+      },
       "RespondIn": {
         "properties": {
           "action": {
@@ -15397,6 +15573,19 @@
           "next_cursor"
         ],
         "title": "ReviewPage",
+        "type": "object"
+      },
+      "RevisionIn": {
+        "properties": {
+          "agree": {
+            "title": "Agree",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "agree"
+        ],
+        "title": "RevisionIn",
         "type": "object"
       },
       "RevokedOut": {
@@ -16004,7 +16193,8 @@
               "enum": [
                 "identity",
                 "health",
-                "history"
+                "history",
+                "value"
               ],
               "type": "string"
             },
@@ -16073,11 +16263,12 @@
               "enum": [
                 "identity",
                 "health",
-                "history"
+                "history",
+                "value"
               ],
               "type": "string"
             },
-            "maxItems": 3,
+            "maxItems": 4,
             "minItems": 1,
             "title": "Scope",
             "type": "array"
@@ -16147,7 +16338,8 @@
               "enum": [
                 "identity",
                 "health",
-                "history"
+                "history",
+                "value"
               ],
               "type": "string"
             },
@@ -16253,7 +16445,8 @@
               "enum": [
                 "identity",
                 "health",
-                "history"
+                "history",
+                "value"
               ],
               "type": "string"
             },
@@ -17394,6 +17587,137 @@
           "created_at"
         ],
         "title": "ShopRequestSummaryOut",
+        "type": "object"
+      },
+      "ShopTradeInOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "device": {
+            "$ref": "#/components/schemas/TradeInDeviceOut"
+          },
+          "district_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Name"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "my_offer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MyOfferOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "offer_count": {
+            "title": "Offer Count",
+            "type": "integer"
+          },
+          "received_device_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received Device Id"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "accepted",
+              "completed",
+              "cancelled",
+              "expired"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UpgradeTargetOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "device",
+          "district_name",
+          "note",
+          "target",
+          "my_offer",
+          "offer_count",
+          "created_at",
+          "expires_at",
+          "received_device_id"
+        ],
+        "title": "ShopTradeInOut",
+        "type": "object"
+      },
+      "ShopTradeInPage": {
+        "properties": {
+          "can_offer": {
+            "title": "Can Offer",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ShopTradeInOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items",
+          "can_offer"
+        ],
+        "title": "ShopTradeInPage",
         "type": "object"
       },
       "SlugChangeIn": {
@@ -18836,6 +19160,459 @@
         "title": "TierChangeIn",
         "type": "object"
       },
+      "TradeInChecks": {
+        "properties": {
+          "battery": {
+            "enum": [
+              "good",
+              "fair",
+              "weak",
+              "unknown",
+              "none"
+            ],
+            "title": "Battery",
+            "type": "string"
+          },
+          "body": {
+            "enum": [
+              "flawless",
+              "light_marks",
+              "worn",
+              "damaged"
+            ],
+            "title": "Body",
+            "type": "string"
+          },
+          "functions": {
+            "enum": [
+              "all_work",
+              "minor_fault",
+              "major_fault"
+            ],
+            "title": "Functions",
+            "type": "string"
+          },
+          "powers_on": {
+            "title": "Powers On",
+            "type": "boolean"
+          },
+          "screen": {
+            "enum": [
+              "flawless",
+              "light_marks",
+              "scratched",
+              "cracked",
+              "none"
+            ],
+            "title": "Screen",
+            "type": "string"
+          }
+        },
+        "required": [
+          "powers_on",
+          "screen",
+          "body",
+          "battery",
+          "functions"
+        ],
+        "title": "TradeInChecks",
+        "type": "object"
+      },
+      "TradeInCodeOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "expires_at"
+        ],
+        "title": "TradeInCodeOut",
+        "type": "object"
+      },
+      "TradeInDeviceOut": {
+        "properties": {
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "checks": {
+            "$ref": "#/components/schemas/TradeInChecks"
+          },
+          "grade": {
+            "enum": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "title": "Grade",
+            "type": "string"
+          },
+          "model_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Name"
+          },
+          "truth_label": {
+            "enum": [
+              "measured",
+              "inspected",
+              "reported",
+              "manufacturer",
+              "estimated"
+            ],
+            "title": "Truth Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category_name",
+          "model_name",
+          "grade",
+          "truth_label",
+          "checks"
+        ],
+        "title": "TradeInDeviceOut",
+        "type": "object"
+      },
+      "TradeInIn": {
+        "properties": {
+          "checks": {
+            "$ref": "#/components/schemas/TradeInChecks"
+          },
+          "device_id": {
+            "format": "uuid",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "district_id": {
+            "format": "uuid",
+            "title": "District Id",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Note",
+            "type": "string"
+          },
+          "target_listing_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Listing Id"
+          }
+        },
+        "required": [
+          "device_id",
+          "district_id",
+          "checks"
+        ],
+        "title": "TradeInIn",
+        "type": "object"
+      },
+      "TradeInOfferOut": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "revised_amount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revised Amount"
+          },
+          "revision_note": {
+            "title": "Revision Note",
+            "type": "string"
+          },
+          "shop": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TradeInShopCardOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "offered",
+              "accepted",
+              "declined",
+              "withdrawn"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "you_pay": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "You Pay"
+          }
+        },
+        "required": [
+          "id",
+          "shop",
+          "amount",
+          "currency",
+          "note",
+          "status",
+          "revised_amount",
+          "revision_note",
+          "you_pay"
+        ],
+        "title": "TradeInOfferOut",
+        "type": "object"
+      },
+      "TradeInOut": {
+        "properties": {
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "device": {
+            "$ref": "#/components/schemas/TradeInDeviceOut"
+          },
+          "device_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Id"
+          },
+          "district_id": {
+            "format": "uuid",
+            "title": "District Id",
+            "type": "string"
+          },
+          "district_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Name"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "offers": {
+            "items": {
+              "$ref": "#/components/schemas/TradeInOfferOut"
+            },
+            "title": "Offers",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "accepted",
+              "completed",
+              "cancelled",
+              "expired"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UpgradeTargetOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "device_id",
+          "device",
+          "district_id",
+          "district_name",
+          "note",
+          "target",
+          "offers",
+          "created_at",
+          "expires_at",
+          "completed_at"
+        ],
+        "title": "TradeInOut",
+        "type": "object"
+      },
+      "TradeInPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TradeInOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "TradeInPage",
+        "type": "object"
+      },
+      "TradeInShopCardOut": {
+        "properties": {
+          "area_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Name"
+          },
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "contact_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Phone"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "verification_tier": {
+            "title": "Verification Tier",
+            "type": "string"
+          },
+          "whatsapp_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whatsapp Phone"
+          }
+        },
+        "required": [
+          "business_id",
+          "slug",
+          "name",
+          "verification_tier",
+          "area_name",
+          "contact_phone",
+          "whatsapp_phone"
+        ],
+        "title": "TradeInShopCardOut",
+        "type": "object"
+      },
       "TransferOut": {
         "properties": {
           "code": {
@@ -19072,6 +19849,40 @@
         "title": "UpdateDeviceIn",
         "type": "object"
       },
+      "UpgradeTargetOut": {
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "listing_id": {
+            "format": "uuid",
+            "title": "Listing Id",
+            "type": "string"
+          },
+          "price": {
+            "title": "Price",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "listing_id",
+          "title",
+          "price",
+          "currency",
+          "available"
+        ],
+        "title": "UpgradeTargetOut",
+        "type": "object"
+      },
       "UploadTarget": {
         "properties": {
           "headers": {
@@ -19137,6 +19948,88 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "ValuePointOut": {
+        "properties": {
+          "high": {
+            "title": "High",
+            "type": "integer"
+          },
+          "low": {
+            "title": "Low",
+            "type": "integer"
+          },
+          "mid": {
+            "title": "Mid",
+            "type": "integer"
+          },
+          "on": {
+            "format": "date",
+            "title": "On",
+            "type": "string"
+          }
+        },
+        "required": [
+          "on",
+          "low",
+          "mid",
+          "high"
+        ],
+        "title": "ValuePointOut",
+        "type": "object"
+      },
+      "ValueRangeOut": {
+        "properties": {
+          "confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "high": {
+            "title": "High",
+            "type": "integer"
+          },
+          "low": {
+            "title": "Low",
+            "type": "integer"
+          },
+          "mid": {
+            "title": "Mid",
+            "type": "integer"
+          },
+          "observations": {
+            "title": "Observations",
+            "type": "integer"
+          },
+          "sales": {
+            "title": "Sales",
+            "type": "integer"
+          },
+          "same_grade": {
+            "title": "Same Grade",
+            "type": "boolean"
+          },
+          "shops": {
+            "title": "Shops",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "low",
+          "mid",
+          "high",
+          "confidence",
+          "observations",
+          "shops",
+          "sales",
+          "same_grade"
+        ],
+        "title": "ValueRangeOut",
         "type": "object"
       },
       "VariantOut": {
@@ -19662,6 +20555,26 @@
         "title": "WindowOut",
         "type": "object"
       },
+      "app__api__v1__billing__OfferIn": {
+        "properties": {
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "price": {
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Price",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "price",
+          "is_active"
+        ],
+        "title": "OfferIn",
+        "type": "object"
+      },
       "app__api__v1__payments__ResolveIn": {
         "properties": {
           "action": {
@@ -19690,6 +20603,27 @@
           "action"
         ],
         "title": "ResolveIn",
+        "type": "object"
+      },
+      "app__api__v1__tradeins__OfferIn": {
+        "properties": {
+          "amount": {
+            "maximum": 50000000.0,
+            "minimum": 1.0,
+            "title": "Amount",
+            "type": "integer"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "title": "OfferIn",
         "type": "object"
       },
       "app__modules__businesses__schemas__verification__EvidenceIn": {
@@ -21013,7 +21947,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/OfferIn"
+                "$ref": "#/components/schemas/app__api__v1__billing__OfferIn"
               }
             }
           },
@@ -30438,6 +31372,82 @@
         ]
       }
     },
+    "/v1/businesses/{business_id}/price-guide": {
+      "get": {
+        "description": "The same ranges an owner sees, for a shop pricing an offer or a listing.",
+        "operationId": "price_guide_v1_businesses__business_id__price_guide_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "device_model_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Device Model Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "grade",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "a",
+                    "b",
+                    "c",
+                    "d"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Grade"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceValueOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Price Guide",
+        "tags": [
+          "trade-in"
+        ]
+      }
+    },
     "/v1/businesses/{business_id}/quotes": {
       "get": {
         "operationId": "list_quotes_v1_businesses__business_id__quotes_get",
@@ -33065,6 +34075,433 @@
         "summary": "Shop Card",
         "tags": [
           "tickets"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/trade-ins": {
+      "get": {
+        "operationId": "shop_trade_ins_v1_businesses__business_id__trade_ins_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "view",
+            "required": false,
+            "schema": {
+              "default": "open",
+              "enum": [
+                "open",
+                "answered"
+              ],
+              "title": "View",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopTradeInPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Trade Ins",
+        "tags": [
+          "trade-in"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/trade-ins/{trade_in_id}": {
+      "get": {
+        "operationId": "shop_trade_in_v1_businesses__business_id__trade_ins__trade_in_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "trade_in_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Trade In Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopTradeInOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Trade In",
+        "tags": [
+          "trade-in"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/trade-ins/{trade_in_id}/complete": {
+      "post": {
+        "operationId": "complete_trade_in_v1_businesses__business_id__trade_ins__trade_in_id__complete_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "trade_in_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Trade In Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompleteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopTradeInOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Complete Trade In",
+        "tags": [
+          "trade-in"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/trade-ins/{trade_in_id}/offer": {
+      "delete": {
+        "operationId": "withdraw_offer_v1_businesses__business_id__trade_ins__trade_in_id__offer_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "trade_in_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Trade In Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Withdraw Offer",
+        "tags": [
+          "trade-in"
+        ]
+      },
+      "put": {
+        "operationId": "put_offer_v1_businesses__business_id__trade_ins__trade_in_id__offer_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "trade_in_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Trade In Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/app__api__v1__tradeins__OfferIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopTradeInOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Offer",
+        "tags": [
+          "trade-in"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/trade-ins/{trade_in_id}/revise": {
+      "post": {
+        "operationId": "revise_offer_v1_businesses__business_id__trade_ins__trade_in_id__revise_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "trade_in_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Trade In Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/app__api__v1__tradeins__OfferIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopTradeInOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Revise Offer",
+        "tags": [
+          "trade-in"
         ]
       }
     },
@@ -36533,6 +37970,71 @@
         ]
       }
     },
+    "/v1/me/devices/{device_id}/value": {
+      "get": {
+        "operationId": "device_value_v1_me_devices__device_id__value_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "device_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Device Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "grade",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "a",
+                    "b",
+                    "c",
+                    "d"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Grade"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceValueOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Device Value",
+        "tags": [
+          "trade-in"
+        ]
+      }
+    },
     "/v1/me/disputes": {
       "get": {
         "operationId": "customer_list_v1_me_disputes_get",
@@ -39006,6 +40508,419 @@
         ]
       }
     },
+    "/v1/me/trade-ins": {
+      "get": {
+        "operationId": "my_trade_ins_v1_me_trade_ins_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradeInPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Trade Ins",
+        "tags": [
+          "trade-in"
+        ]
+      },
+      "post": {
+        "operationId": "create_trade_in_v1_me_trade_ins_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TradeInIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradeInOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Trade In",
+        "tags": [
+          "trade-in"
+        ]
+      }
+    },
+    "/v1/me/trade-ins/{trade_in_id}": {
+      "get": {
+        "operationId": "my_trade_in_v1_me_trade_ins__trade_in_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "trade_in_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Trade In Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradeInOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Trade In",
+        "tags": [
+          "trade-in"
+        ]
+      }
+    },
+    "/v1/me/trade-ins/{trade_in_id}/cancel": {
+      "post": {
+        "operationId": "cancel_trade_in_v1_me_trade_ins__trade_in_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "trade_in_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Trade In Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradeInOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Trade In",
+        "tags": [
+          "trade-in"
+        ]
+      }
+    },
+    "/v1/me/trade-ins/{trade_in_id}/handover": {
+      "post": {
+        "operationId": "handover_code_v1_me_trade_ins__trade_in_id__handover_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "trade_in_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Trade In Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradeInCodeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Handover Code",
+        "tags": [
+          "trade-in"
+        ]
+      }
+    },
+    "/v1/me/trade-ins/{trade_in_id}/offers/{offer_id}/accept": {
+      "post": {
+        "operationId": "accept_offer_v1_me_trade_ins__trade_in_id__offers__offer_id__accept_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "trade_in_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Trade In Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "offer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Offer Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradeInOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Accept Offer",
+        "tags": [
+          "trade-in"
+        ]
+      }
+    },
+    "/v1/me/trade-ins/{trade_in_id}/revision": {
+      "post": {
+        "operationId": "answer_revision_v1_me_trade_ins__trade_in_id__revision_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "trade_in_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Trade In Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradeInOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Answer Revision",
+        "tags": [
+          "trade-in"
+        ]
+      }
+    },
     "/v1/media": {
       "post": {
         "description": "Returns a presigned URL. PUT the file bytes there with the returned headers, then call `POST /media/{id}/complete`. Only JPEG/PNG/WebP; metadata is stripped on completion.",
@@ -40625,6 +42540,49 @@
         "summary": "Shared Passport",
         "tags": [
           "devices"
+        ]
+      }
+    },
+    "/v1/public/shared/{token}/value": {
+      "get": {
+        "description": "Only when the owner chose to include the value in this link.",
+        "operationId": "shared_value_v1_public_shared__token__value_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResaleViewOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shared Value",
+        "tags": [
+          "trade-in"
         ]
       }
     },

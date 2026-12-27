@@ -1,10 +1,10 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import func, select, update
+from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.modules.marketplace.models import DeviceListing, ListingReport
+from app.modules.marketplace.models import DeviceListing, ListingReport, TradeIn, TradeInOffer
 
 
 async def get(
@@ -136,3 +136,143 @@ async def quiet(session: AsyncSession, *, confirmed_before: datetime) -> list[tu
         .group_by(DeviceListing.business_id)
     )
     return [(b, int(n)) for b, n in await session.execute(query)]
+
+
+# --- prices seen (value tracker) --------------------------------------------------------------
+
+
+async def priced_listings(
+    session: AsyncSession, model_id: UUID, *, since: datetime, fresh_after: datetime
+) -> list[DeviceListing]:
+    """Sold, or still for sale and confirmed lately. Reported (hidden) listings never count."""
+    query = (
+        select(DeviceListing)
+        .where(
+            DeviceListing.device_model_id == model_id,
+            DeviceListing.hidden_at.is_(None),
+            or_(
+                and_(DeviceListing.status == "sold", DeviceListing.sold_at > since),
+                and_(
+                    DeviceListing.status == "published",
+                    DeviceListing.confirmed_at > fresh_after,
+                ),
+            ),
+        )
+        .order_by(DeviceListing.id.desc())
+        .limit(500)
+    )
+    return list((await session.execute(query)).scalars())
+
+
+async def completed_trade_ins(
+    session: AsyncSession, model_id: UUID, *, since: datetime
+) -> list[tuple[TradeIn, TradeInOffer]]:
+    query = (
+        select(TradeIn, TradeInOffer)
+        .join(TradeInOffer, TradeInOffer.id == TradeIn.accepted_offer_id)
+        .where(
+            TradeIn.device_model_id == model_id,
+            TradeIn.status == "completed",
+            TradeIn.completed_at > since,
+        )
+        .order_by(TradeIn.id.desc())
+        .limit(500)
+    )
+    return [(t, o) for t, o in await session.execute(query)]
+
+
+# --- trade-ins --------------------------------------------------------------------------------
+
+
+async def trade_in(
+    session: AsyncSession, trade_in_id: UUID, *, lock: bool = False
+) -> TradeIn | None:
+    query = select(TradeIn).where(TradeIn.id == trade_in_id)
+    if lock:
+        query = query.with_for_update()
+    return (await session.execute(query)).scalar_one_or_none()
+
+
+async def trade_ins_of(
+    session: AsyncSession, owner_ref: str, *, before: UUID | None, limit: int
+) -> list[TradeIn]:
+    query = select(TradeIn).where(TradeIn.owner_ref == owner_ref)
+    if before:
+        query = query.where(TradeIn.id < before)
+    return list((await session.execute(query.order_by(TradeIn.id.desc()).limit(limit))).scalars())
+
+
+async def trade_in_counts(
+    session: AsyncSession, owner_ref: str, *, since: datetime
+) -> tuple[int, int]:
+    """(still running, started since `since`)."""
+    query = select(
+        func.count().filter(TradeIn.status.in_(("open", "accepted"))),
+        func.count().filter(TradeIn.created_at > since),
+    ).where(TradeIn.owner_ref == owner_ref)
+    live, recent = (await session.execute(query)).one()
+    return int(live), int(recent)
+
+
+async def board(
+    session: AsyncSession,
+    *,
+    district_id: UUID | None,
+    category_ids: list[UUID],
+    listing_ids_of: UUID,
+    now: datetime,
+    before: UUID | None,
+    limit: int,
+) -> list[TradeIn]:
+    """Open trade-ins a shop may answer: near it in its kind of work, or aimed at its stock."""
+    aimed = select(DeviceListing.id).where(DeviceListing.business_id == listing_ids_of)
+    local = and_(
+        TradeIn.target_listing_id.is_(None),
+        TradeIn.district_id == district_id,
+        TradeIn.category_id.in_(category_ids),
+    )
+    query = select(TradeIn).where(
+        TradeIn.status == "open",
+        TradeIn.expires_at > now,
+        or_(local, TradeIn.target_listing_id.in_(aimed)),
+    )
+    if before:
+        query = query.where(TradeIn.id < before)
+    return list((await session.execute(query.order_by(TradeIn.id.desc()).limit(limit))).scalars())
+
+
+async def answered_by(
+    session: AsyncSession, business_id: UUID, *, before: UUID | None, limit: int
+) -> list[TradeIn]:
+    mine = select(TradeInOffer.trade_in_id).where(
+        TradeInOffer.business_id == business_id, TradeInOffer.status != "withdrawn"
+    )
+    query = select(TradeIn).where(TradeIn.id.in_(mine))
+    if before:
+        query = query.where(TradeIn.id < before)
+    return list((await session.execute(query.order_by(TradeIn.id.desc()).limit(limit))).scalars())
+
+
+async def offers_of(session: AsyncSession, trade_in_ids: list[UUID]) -> list[TradeInOffer]:
+    query = (
+        select(TradeInOffer)
+        .where(TradeInOffer.trade_in_id.in_(trade_in_ids))
+        .order_by(TradeInOffer.id)
+    )
+    return list((await session.execute(query)).scalars())
+
+
+async def lapsing(session: AsyncSession) -> list[TradeIn]:
+    query = (
+        select(TradeIn)
+        .where(TradeIn.status.in_(("open", "accepted")))
+        .order_by(TradeIn.expires_at)
+        .limit(500)
+        .with_for_update(skip_locked=True)
+    )
+    return list((await session.execute(query)).scalars())
+
+
+async def completed_count(session: AsyncSession) -> int:
+    query = select(func.count()).where(TradeIn.status == "completed")
+    return int((await session.execute(query)).scalar_one())

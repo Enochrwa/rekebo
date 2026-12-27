@@ -33,6 +33,7 @@ from app.workers import (
     passport_bridge,
     reconciliation,
     reminders,
+    tradein,
 )
 from app.workers import holds as deposits
 from app.workers import payments as collection
@@ -114,6 +115,9 @@ async def sweep(
     log.info("part_orders_sweep", events=lapsed)
     async with sessions() as session, session.begin(), system_context(session):
         quiet = await marketplace.sweep(session, now=now)
+    async with sessions() as session, session.begin(), system_context(session):
+        closed_trades = await tradein.sweep(session, now=now)
+    log.info("trade_in_sweep", closed=closed_trades)
     log.info("marketplace_sweep", shops_reminded=quiet)
     log.info(
         "sweep_done",
