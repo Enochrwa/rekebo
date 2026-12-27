@@ -134,6 +134,12 @@ def _clean_identifiers(imei: str | None, serial: str | None) -> tuple[str | None
     return clean_imei, clean_serial
 
 
+def serial_key(ctx: DevicesContext, serial: str | None) -> bytes | None:
+    """How a serial is indexed, so a holder can spot one it already has without reading any."""
+    clean = pure.clean_serial(serial) if serial and serial.strip() else None
+    return ctx.cipher.blind_index("serial", clean) if clean else None
+
+
 async def _set_identifiers(
     session: AsyncSession,
     ctx: DevicesContext,
@@ -233,12 +239,16 @@ async def register(
     category_id: UUID,
     data: dict[str, Any],
     now: datetime,
+    organisation_limit: int | None = None,
 ) -> Device:
-    """`category_id` was already checked to be a device category."""
-    if await repo.owned_count(session, owner_ref) >= ctx.settings.device_limit:
+    """`category_id` was already checked to be a device category. With `organisation_limit` the
+    holder is an institution (`o:<id>`): its own cap replaces the personal ones, no person is
+    recorded as the holder, and `user_id` is only who wrote the Passport entry."""
+    limit = organisation_limit or ctx.settings.device_limit
+    if await repo.owned_count(session, owner_ref) >= limit:
         raise AppError("device.limit_reached", status=422, title="Device limit reached")
     since = now - timedelta(days=1)
-    if await repo.registrations_since(session, owner_ref, since) >= (
+    if organisation_limit is None and await repo.registrations_since(session, owner_ref, since) >= (
         ctx.settings.device_register_daily_limit
     ):
         raise TooManyRequests("device.daily_limit", retry_after=3600)
@@ -275,7 +285,7 @@ async def register(
                 id=uuid7(),
                 device_id=device.id,
                 owner_ref=owner_ref,
-                owner_user_id=user_id,
+                owner_user_id=None if organisation_limit else user_id,
                 source="registered",
                 valid_from=now,
                 nickname=(data.get("nickname") or "").strip() or None,
@@ -695,6 +705,83 @@ async def record_repair(
     return device
 
 
+async def record_group_repair(
+    session: AsyncSession,
+    ctx: DevicesContext,
+    *,
+    device_id: UUID,
+    job_ref: UUID,
+    business_id: UUID,
+    shop_tier: str,
+    warranty_days: int,
+    confirmed: bool,
+    occurred_at: datetime,
+    now: datetime,
+) -> bool:
+    """Work a shop did under a group quote (S21), written once the holder confirmed it or the
+    time to object ran out. The caller makes sure each job is written once."""
+    async with system_context(session):
+        device = await repo.device(session, device_id, lock=True)
+        if device is None or device.status == "retired":
+            return False
+        verified = pure.shop_is_verified(shop_tier)
+        await _write(
+            session,
+            ctx,
+            device,
+            type="repaired",
+            payload={
+                "job_ref": str(job_ref),
+                "shop_verified": verified,
+                "customer_confirmed": confirmed,
+                "evidence_photos": 0,
+                "warranty_days": warranty_days,
+            },
+            truth_label="inspected" if verified else "reported",
+            by_type="business",
+            by_id=business_id,
+            occurred_at=occurred_at,
+            now=now,
+        )
+    return True
+
+
+async def register_of(
+    session: AsyncSession, owner_ref: str
+) -> list[tuple[Device, DeviceOwnership]]:
+    """Everything an organisation holds now, disposed ones included. Never more than its cap."""
+    async with system_context(session):
+        return await repo.owned(session, owner_ref, before=None, limit=5000)
+
+
+async def models_of(
+    session: AsyncSession, ids: list[UUID]
+) -> dict[UUID, tuple[str | None, str | None]]:
+    """(brand, model) of each device. No identifiers."""
+    async with system_context(session):
+        rows = await repo.devices_by_id(session, list(set(ids)))
+    return {d.id: (d.brand, d.model_name) for d in rows}
+
+
+async def categories_of(session: AsyncSession, ids: list[UUID]) -> dict[UUID, UUID]:
+    async with system_context(session):
+        rows = await repo.devices_by_id(session, list(set(ids)))
+    return {d.id: d.category_id for d in rows}
+
+
+async def standing_repairs(
+    session: AsyncSession, device_ids: list[UUID]
+) -> list[tuple[UUID, datetime, int]]:
+    """(device, when, warranty days) for shop repairs no correction has withdrawn."""
+    if not device_ids:
+        return []
+    async with system_context(session):
+        events = await _standing_repairs(session, subject_ids=device_ids)
+    return [
+        (e.subject_id, e.occurred_at, int(str(e.payload.get("warranty_days") or 0))) for e in events
+    ]
+
+
 # --- shops -------------------------------------------------------------------------------------
 
 
@@ -1035,6 +1122,7 @@ async def accept_transfer(
     user_id: UUID,
     code: str,
     now: datetime,
+    organisation: bool = False,
 ) -> Device:
     """The next owner takes the device and its signed history, and nothing personal."""
     normal = normalise_public_code(code)
@@ -1062,7 +1150,7 @@ async def accept_transfer(
                 id=uuid7(),
                 device_id=device.id,
                 owner_ref=owner_ref,
-                owner_user_id=user_id,
+                owner_user_id=None if organisation else user_id,
                 source="transfer",
                 valid_from=now,
                 currency="RWF",

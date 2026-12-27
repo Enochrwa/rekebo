@@ -3,6 +3,7 @@
 from app.modules.catalog.service.categories import (
     CategoryNode,
     category_name,
+    device_categories,
     get_categories,
     require_active,
     tree,
@@ -41,6 +42,7 @@ __all__ = [
     "confirm_item",
     "create_from_template",
     "create_item",
+    "device_categories",
     "freshness",
     "get_categories",
     "get_item",

@@ -79,6 +79,11 @@ async def with_descendants(session: AsyncSession, category_id: UUID) -> list[UUI
     return list(out)
 
 
+async def device_categories(session: AsyncSession) -> list[Category]:
+    """Every active kind of device, for matching what a spreadsheet calls them."""
+    return [c for c in await repo.all_active(session) if c.kind == "device"]
+
+
 async def get_categories(session: AsyncSession, ids: list[UUID]) -> list[Category]:
     return await repo.get_many(session, ids)
 

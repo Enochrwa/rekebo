@@ -12,6 +12,7 @@ import app.modules.catalog.models
 import app.modules.conversations.models
 import app.modules.devices.models
 import app.modules.disputes.models
+import app.modules.fleet.models
 import app.modules.geo.models
 import app.modules.identity.models
 import app.modules.intelligence.models

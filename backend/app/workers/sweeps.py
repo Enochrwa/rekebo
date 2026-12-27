@@ -27,6 +27,7 @@ from app.workers import (
     billing,
     commission,
     data_rights,
+    fleet,
     marketplace,
     part_orders,
     parts,
@@ -118,6 +119,9 @@ async def sweep(
     async with sessions() as session, session.begin(), system_context(session):
         closed_trades = await tradein.sweep(session, now=now)
     log.info("trade_in_sweep", closed=closed_trades)
+    async with sessions() as session, session.begin(), system_context(session):
+        closed_fleet = await fleet.sweep(session, devices_ctx, now=now)
+    log.info("fleet_sweep", closed=closed_fleet)
     log.info("marketplace_sweep", shops_reminded=quiet)
     log.info(
         "sweep_done",

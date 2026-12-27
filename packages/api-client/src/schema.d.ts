@@ -726,6 +726,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/fleet/numbers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fleet Numbers */
+        get: operations["fleet_numbers_v1_admin_fleet_numbers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/listings": {
         parameters: {
             query?: never;
@@ -910,6 +927,57 @@ export interface paths {
         get: operations["notification_stats_v1_admin_notification_stats_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/organizations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Staff Organisations */
+        get: operations["staff_organisations_v1_admin_organizations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/organizations/{organization_id}/device-limit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Organisation Limit */
+        put: operations["set_organisation_limit_v1_admin_organizations__organization_id__device_limit_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/organizations/{organization_id}/verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verify Organisation */
+        post: operations["verify_organisation_v1_admin_organizations__organization_id__verification_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2005,6 +2073,75 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/fleet-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Requests */
+        get: operations["shop_requests_v1_businesses__business_id__fleet_requests_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/fleet-requests/{request_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Request */
+        get: operations["shop_request_v1_businesses__business_id__fleet_requests__request_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/fleet-requests/{request_id}/lines/{line_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Report Group Line */
+        post: operations["report_group_line_v1_businesses__business_id__fleet_requests__request_id__lines__line_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/fleet-requests/{request_id}/quote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Quote Group Request */
+        put: operations["quote_group_request_v1_businesses__business_id__fleet_requests__request_id__quote_put"];
+        post?: never;
+        /** Withdraw Group Quote */
+        delete: operations["withdraw_group_quote_v1_businesses__business_id__fleet_requests__request_id__quote_delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -4810,6 +4947,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/organization-invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Invitations */
+        get: operations["my_invitations_v1_me_organization_invitations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/organization-invitations/{invitation_id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept Invitation */
+        post: operations["accept_invitation_v1_me_organization_invitations__invitation_id__accept_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/organization-invitations/{invitation_id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decline Invitation */
+        post: operations["decline_invitation_v1_me_organization_invitations__invitation_id__decline_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/organizations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Organisations */
+        get: operations["my_organisations_v1_me_organizations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/privacy": {
         parameters: {
             query?: never;
@@ -5519,6 +5724,387 @@ export interface paths {
         get: operations["ready_v1_meta_ready_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Organisation */
+        post: operations["create_organisation_v1_organizations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Organisation */
+        get: operations["organisation_v1_organizations__organization_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Organisation */
+        patch: operations["update_organisation_v1_organizations__organization_id__patch"];
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Close Organisation */
+        post: operations["close_organisation_v1_organizations__organization_id__close_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Departments */
+        get: operations["departments_v1_organizations__organization_id__departments_get"];
+        put?: never;
+        /** Add Department */
+        post: operations["add_department_v1_organizations__organization_id__departments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/departments/{department_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Department */
+        delete: operations["remove_department_v1_organizations__organization_id__departments__department_id__delete"];
+        options?: never;
+        head?: never;
+        /** Rename Department */
+        patch: operations["rename_department_v1_organizations__organization_id__departments__department_id__patch"];
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fleet Devices */
+        get: operations["fleet_devices_v1_organizations__organization_id__devices_get"];
+        put?: never;
+        /** Add Fleet Device */
+        post: operations["add_fleet_device_v1_organizations__organization_id__devices_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/devices/receive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Receive Fleet Device */
+        post: operations["receive_fleet_device_v1_organizations__organization_id__devices_receive_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/devices/{device_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Fleet Device */
+        patch: operations["update_fleet_device_v1_organizations__organization_id__devices__device_id__patch"];
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/devices/{device_id}/dispose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dispose Fleet Device */
+        post: operations["dispose_fleet_device_v1_organizations__organization_id__devices__device_id__dispose_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/devices/{device_id}/transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Release Fleet Device */
+        post: operations["release_fleet_device_v1_organizations__organization_id__devices__device_id__transfer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Fleet */
+        get: operations["export_fleet_v1_organizations__organization_id__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Import Fleet Devices */
+        post: operations["import_fleet_devices_v1_organizations__organization_id__imports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Invitations */
+        get: operations["invitations_v1_organizations__organization_id__invitations_get"];
+        put?: never;
+        /** Invite */
+        post: operations["invite_v1_organizations__organization_id__invitations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/invitations/{invitation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Revoke Invitation */
+        delete: operations["revoke_invitation_v1_organizations__organization_id__invitations__invitation_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Members */
+        get: operations["members_v1_organizations__organization_id__members_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/members/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Member */
+        delete: operations["remove_member_v1_organizations__organization_id__members__user_id__delete"];
+        options?: never;
+        head?: never;
+        /** Change Member Role */
+        patch: operations["change_member_role_v1_organizations__organization_id__members__user_id__patch"];
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Department Report */
+        get: operations["department_report_v1_organizations__organization_id__report_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Group Requests */
+        get: operations["group_requests_v1_organizations__organization_id__requests_get"];
+        put?: never;
+        /** Create Group Request */
+        post: operations["create_group_request_v1_organizations__organization_id__requests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/requests/{request_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Group Request */
+        get: operations["group_request_v1_organizations__organization_id__requests__request_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/requests/{request_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Group Request */
+        post: operations["cancel_group_request_v1_organizations__organization_id__requests__request_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/requests/{request_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Group Work */
+        post: operations["confirm_group_work_v1_organizations__organization_id__requests__request_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organization_id}/requests/{request_id}/quotes/{quote_id}/award": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Award Group Quote */
+        post: operations["award_group_quote_v1_organizations__organization_id__requests__request_id__quotes__quote_id__award_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7101,11 +7687,6 @@ export interface components {
              */
             truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
         };
-        /** ConfirmIn */
-        ConfirmIn: {
-            /** Amount Received */
-            amount_received: number;
-        };
         /** ConfirmedAllOut */
         ConfirmedAllOut: {
             /** Confirmed */
@@ -7371,7 +7952,7 @@ export interface components {
              */
             id: string;
             /** Lines */
-            lines: components["schemas"]["LineOut"][];
+            lines: components["schemas"]["app__modules__quotes__schemas__LineOut"][];
             /** Note */
             note: string | null;
             /** @description null when the quote has no parts */
@@ -7539,6 +8120,21 @@ export interface components {
             /** Shops */
             shops: number;
         };
+        /** DepartmentIn */
+        DepartmentIn: {
+            /** Name */
+            name: string;
+        };
+        /** DepartmentOut */
+        DepartmentOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+        };
         /** DepositOut */
         DepositOut: {
             /** Amount */
@@ -7620,6 +8216,11 @@ export interface components {
             milestone: "parts" | "completion";
             /** Note */
             note?: string | null;
+        };
+        /** DeviceLimitIn */
+        DeviceLimitIn: {
+            /** Limit */
+            limit: number;
         };
         /** DeviceModelOut */
         DeviceModelOut: {
@@ -7769,6 +8370,14 @@ export interface components {
              * @enum {string}
              */
             truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
+        };
+        /** DisposeDeviceIn */
+        DisposeDeviceIn: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "recycled" | "discarded" | "lost" | "other";
         };
         /** DisposeIn */
         DisposeIn: {
@@ -8123,6 +8732,107 @@ export interface components {
              */
             severity: "watch" | "act";
         };
+        /** FleetDeviceIn */
+        FleetDeviceIn: {
+            /** Acquired On */
+            acquired_on?: string | null;
+            /** Asset Tag */
+            asset_tag?: string | null;
+            /** Brand */
+            brand?: string | null;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Custodian */
+            custodian?: string | null;
+            /** Department Id */
+            department_id?: string | null;
+            /** Imei */
+            imei?: string | null;
+            /** Model Id */
+            model_id?: string | null;
+            /** Model Name */
+            model_name?: string | null;
+            /** Price Amount */
+            price_amount?: number | null;
+            /** Serial */
+            serial?: string | null;
+        };
+        /** FleetDeviceOut */
+        FleetDeviceOut: {
+            /** Acquired On */
+            acquired_on: string | null;
+            /** Asset Tag */
+            asset_tag: string | null;
+            /** Brand */
+            brand: string | null;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Category Name */
+            category_name: string;
+            /** Custodian */
+            custodian: string | null;
+            /** Department Id */
+            department_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** In Request */
+            in_request: boolean;
+            /** Last Repair At */
+            last_repair_at: string | null;
+            /** Model Name */
+            model_name: string | null;
+            /** Passport Code */
+            passport_code: string;
+            /** Price Amount */
+            price_amount: number | null;
+            /** Repairs */
+            repairs: number;
+            /** Status */
+            status: string;
+        };
+        /** FleetDevicePage */
+        FleetDevicePage: {
+            /** Items */
+            items: components["schemas"]["FleetDeviceOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+            /** Total */
+            total: number;
+        };
+        /**
+         * FleetDevicePatch
+         * @description Only the fields present are changed; null clears one.
+         */
+        FleetDevicePatch: {
+            /** Asset Tag */
+            asset_tag?: string | null;
+            /** Custodian */
+            custodian?: string | null;
+            /** Department Id */
+            department_id?: string | null;
+        };
+        /** FleetNumbersOut */
+        FleetNumbersOut: {
+            /** Devices */
+            devices: number;
+            /** Organisations */
+            organisations: number;
+            /** Verified */
+            verified: number;
+            /** With Completed Work */
+            with_completed_work: number;
+            /** With Devices */
+            with_devices: number;
+        };
         /** FoundPartOut */
         FoundPartOut: {
             answer_rate?: components["schemas"]["AnswerRateOut"] | null;
@@ -8240,6 +8950,117 @@ export interface components {
             };
             /** Weekly Active Shops */
             weekly_active_shops: number;
+        };
+        /** GroupOut */
+        GroupOut: {
+            /** Devices */
+            devices: number;
+            /** Disposed */
+            disposed: number;
+            /** Id */
+            id: string | null;
+            /** In Request */
+            in_request: number;
+            /** Name */
+            name: string | null;
+            /** Repairs */
+            repairs: number;
+            /** Spend */
+            spend: number;
+        };
+        /** GroupQuoteOut */
+        GroupQuoteOut: {
+            /** Currency */
+            currency: string;
+            /** Days */
+            days: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lines */
+            lines: components["schemas"]["QuoteLineOut"][];
+            /** Note */
+            note: string;
+            /** Priced Devices */
+            priced_devices: number;
+            shop: components["schemas"]["ShopCardOut"] | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "offered" | "accepted" | "declined" | "withdrawn";
+            /** Total */
+            total: number;
+            /** Warranty Days */
+            warranty_days: number;
+        };
+        /** GroupRequestIn */
+        GroupRequestIn: {
+            /** District Id */
+            district_id?: string | null;
+            /** Lines */
+            lines: components["schemas"]["app__api__v1__fleet__LineIn"][];
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Title */
+            title: string;
+        };
+        /** GroupRequestOut */
+        GroupRequestOut: {
+            /** Accepted Quote Id */
+            accepted_quote_id: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * District Id
+             * Format: uuid
+             */
+            district_id: string;
+            /** District Name */
+            district_name: string | null;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lines */
+            lines: components["schemas"]["app__api__v1__fleet__LineOut"][];
+            /** Note */
+            note: string;
+            /**
+             * Organisation Id
+             * Format: uuid
+             */
+            organisation_id: string;
+            /** Quotes */
+            quotes: components["schemas"]["GroupQuoteOut"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "awarded" | "completed" | "cancelled" | "expired";
+            /** Title */
+            title: string;
+        };
+        /** GroupRequestPage */
+        GroupRequestPage: {
+            /** Items */
+            items: components["schemas"]["GroupRequestOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
         };
         /**
          * GuestCodeIn
@@ -8448,6 +9269,96 @@ export interface components {
              */
             truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
         };
+        /** ImportErrorOut */
+        ImportErrorOut: {
+            /** Code */
+            code: string;
+            /** Field */
+            field: string;
+            /** Row */
+            row: number;
+        };
+        /** ImportIn */
+        ImportIn: {
+            /**
+             * Dry Run
+             * @default true
+             */
+            dry_run: boolean;
+            /** Rows */
+            rows: components["schemas"]["ImportRowIn"][];
+            /**
+             * Skip Invalid
+             * @default false
+             */
+            skip_invalid: boolean;
+        };
+        /** ImportOut */
+        ImportOut: {
+            /** Created */
+            created: number;
+            /** Departments Added */
+            departments_added: string[];
+            /** Dry Run */
+            dry_run: boolean;
+            /** Errors */
+            errors: components["schemas"]["ImportErrorOut"][];
+            /** Total */
+            total: number;
+        };
+        /** ImportRowIn */
+        ImportRowIn: {
+            /**
+             * Acquired On
+             * @default
+             */
+            acquired_on: string;
+            /**
+             * Asset Tag
+             * @default
+             */
+            asset_tag: string;
+            /**
+             * Brand
+             * @default
+             */
+            brand: string;
+            /**
+             * Category
+             * @default
+             */
+            category: string;
+            /**
+             * Custodian
+             * @default
+             */
+            custodian: string;
+            /**
+             * Department
+             * @default
+             */
+            department: string;
+            /**
+             * Imei
+             * @default
+             */
+            imei: string;
+            /**
+             * Model
+             * @default
+             */
+            model: string;
+            /**
+             * Price
+             * @default
+             */
+            price: string;
+            /**
+             * Serial
+             * @default
+             */
+            serial: string;
+        };
         /**
          * InsightsOut
          * @description Insights v0 (S6-06): plain counts over a window, nothing predicted.
@@ -8530,39 +9441,15 @@ export interface components {
              */
             role: "manager" | "technician" | "cashier";
         };
-        /** InvitationOut */
-        InvitationOut: {
-            /**
-             * Business Id
-             * Format: uuid
-             */
-            business_id: string;
-            /** Business Name */
-            business_name?: string | null;
-            /** Business Slug */
-            business_slug?: string | null;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
-             * Expires At
-             * Format: date-time
-             */
-            expires_at: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Phone Masked */
-            phone_masked: string;
+        /** InviteIn */
+        InviteIn: {
+            /** Phone */
+            phone: string;
             /**
              * Role
              * @enum {string}
              */
-            role: "manager" | "technician" | "cashier";
+            role: "admin" | "manager" | "viewer";
         };
         /** InvoiceIn */
         InvoiceIn: {
@@ -8829,59 +9716,18 @@ export interface components {
              */
             rw: string;
         };
-        /** LineIn */
-        LineIn: {
-            /** Catalog Item Id */
-            catalog_item_id?: string | null;
-            /** Description */
-            description: string;
+        /** LineDoneIn */
+        LineDoneIn: {
             /**
-             * Kind
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Outcome
              * @enum {string}
              */
-            kind: "labour" | "part" | "other";
-            /**
-             * Part Grade
-             * @description Required for a part, forbidden otherwise
-             */
-            part_grade?: ("genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used") | null;
-            /**
-             * Quantity
-             * @default 1
-             */
-            quantity: number;
-            /**
-             * Unit Amount
-             * @description Whole RWF, no decimals
-             */
-            unit_amount: number;
-        };
-        /** LineOut */
-        LineOut: {
-            /** Amount */
-            amount: number;
-            /** Catalog Item Id */
-            catalog_item_id: string | null;
-            /** Description */
-            description: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "labour" | "part" | "other";
-            /** Part Grade */
-            part_grade: ("genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used") | null;
-            /** Position */
-            position: number;
-            /** Quantity */
-            quantity: number;
-            /** Unit Amount */
-            unit_amount: number;
+            outcome: "done" | "unrepairable";
         };
         /** LinkRepairIn */
         LinkRepairIn: {
@@ -9160,30 +10006,6 @@ export interface components {
                     [key: string]: unknown;
                 };
             };
-        };
-        /** MemberOut */
-        MemberOut: {
-            /** Display Name */
-            display_name: string | null;
-            /** Is Me */
-            is_me: boolean;
-            /** Phone Masked */
-            phone_masked: string | null;
-            /**
-             * Role
-             * @enum {string}
-             */
-            role: "owner" | "manager" | "technician" | "cashier";
-            /**
-             * Since
-             * Format: date-time
-             */
-            since: string;
-            /**
-             * User Id
-             * Format: uuid
-             */
-            user_id: string;
         };
         /** MessageIn */
         MessageIn: {
@@ -9651,6 +10473,31 @@ export interface components {
              */
             status: "offered" | "accepted" | "declined" | "withdrawn";
         };
+        /** MyOrgInvitationOut */
+        MyOrgInvitationOut: {
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Organisation Id
+             * Format: uuid
+             */
+            organisation_id: string;
+            /** Organisation Name */
+            organisation_name: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "admin" | "manager" | "viewer";
+        };
         /** MyPassportOut */
         MyPassportOut: {
             preview: components["schemas"]["PublicTechnicianOut"] | null;
@@ -9793,6 +10640,76 @@ export interface components {
             supplier: components["schemas"]["PartSupplierOut"] | null;
             /** Warranty Days */
             warranty_days: number;
+        };
+        /** OrganisationIn */
+        OrganisationIn: {
+            /** Contact Phone */
+            contact_phone: string;
+            /**
+             * District Id
+             * Format: uuid
+             */
+            district_id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "school" | "clinic" | "ngo" | "office";
+            /** Name */
+            name: string;
+        };
+        /** OrganisationOut */
+        OrganisationOut: {
+            /** Contact Phone */
+            contact_phone: string;
+            /** Device Limit */
+            device_limit: number;
+            /**
+             * District Id
+             * Format: uuid
+             */
+            district_id: string;
+            /** District Name */
+            district_name: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "school" | "clinic" | "ngo" | "office";
+            /** Max Devices Per Request */
+            max_devices_per_request: number;
+            /** Max Open Requests */
+            max_open_requests: number;
+            /**
+             * My Role
+             * @enum {string}
+             */
+            my_role: "admin" | "manager" | "viewer";
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "closed";
+            /** Verified */
+            verified: boolean;
+        };
+        /** OrganisationPatch */
+        OrganisationPatch: {
+            /** Contact Phone */
+            contact_phone?: string | null;
+            /** District Id */
+            district_id?: string | null;
+            /** Kind */
+            kind?: ("school" | "clinic" | "ngo" | "office") | null;
+            /** Name */
+            name?: string | null;
         };
         /** OtpRequestIn */
         OtpRequestIn: {
@@ -10838,7 +11755,7 @@ export interface components {
         /** QuoteCreateIn */
         QuoteCreateIn: {
             /** Lines */
-            lines: components["schemas"]["LineIn"][];
+            lines: components["schemas"]["app__modules__quotes__schemas__LineIn"][];
             /** Note */
             note?: string | null;
             /**
@@ -10865,7 +11782,7 @@ export interface components {
         /** QuoteDraftIn */
         QuoteDraftIn: {
             /** Lines */
-            lines: components["schemas"]["LineIn"][];
+            lines: components["schemas"]["app__modules__quotes__schemas__LineIn"][];
             /** Note */
             note?: string | null;
             /**
@@ -10883,6 +11800,33 @@ export interface components {
              * @description 0 = no warranty, said plainly
              */
             warranty_days: number;
+        };
+        /** QuoteIn */
+        QuoteIn: {
+            /** Days */
+            days: number;
+            /** Lines */
+            lines: components["schemas"]["QuoteLineOut"][];
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Warranty Days
+             * @default 0
+             */
+            warranty_days: number;
+        };
+        /** QuoteLineOut */
+        QuoteLineOut: {
+            /** Amount */
+            amount: number | null;
+            /**
+             * Line Id
+             * Format: uuid
+             */
+            line_id: string;
         };
         /** QuoteMetricsOut */
         QuoteMetricsOut: {
@@ -11078,6 +12022,15 @@ export interface components {
             id: string;
             upload: components["schemas"]["ReceiptTarget"];
         };
+        /** ReceiveIn */
+        ReceiveIn: {
+            /** Asset Tag */
+            asset_tag?: string | null;
+            /** Code */
+            code: string;
+            /** Department Id */
+            department_id?: string | null;
+        };
         /** RecommendationOut */
         RecommendationOut: {
             /** Available */
@@ -11232,6 +12185,16 @@ export interface components {
              */
             reason: "not_found" | "amount_mismatch" | "duplicate" | "other";
         };
+        /** ReleaseOut */
+        ReleaseOut: {
+            /** Code */
+            code: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+        };
         /** ReminderOut */
         ReminderOut: {
             /** Device */
@@ -11324,54 +12287,10 @@ export interface components {
              */
             subject_type: "review" | "business";
         };
-        /** ReportOut */
-        ReportOut: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Handled At */
-            handled_at: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Note */
-            note: string | null;
-            /** Outcome */
-            outcome: string | null;
-            /**
-             * Reason
-             * @enum {string}
-             */
-            reason: "abuse" | "false_information" | "not_a_customer" | "personal_data" | "spam" | "scam" | "other";
-            /**
-             * Status
-             * @enum {string}
-             */
-            status: "open" | "actioned" | "dismissed";
-            /**
-             * Subject Business Id
-             * Format: uuid
-             */
-            subject_business_id: string;
-            /**
-             * Subject Id
-             * Format: uuid
-             */
-            subject_id: string;
-            /**
-             * Subject Type
-             * @enum {string}
-             */
-            subject_type: "review" | "business";
-        };
         /** ReportPage */
         ReportPage: {
             /** Items */
-            items: components["schemas"]["ReportOut"][];
+            items: components["schemas"]["app__modules__reviews__schemas__ReportOut"][];
             /** Next Cursor */
             next_cursor: string | null;
             /** Open Count */
@@ -11724,6 +12643,14 @@ export interface components {
              */
             user_id: string;
         };
+        /** RoleIn */
+        RoleIn: {
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "admin" | "manager" | "viewer";
+        };
         /** RoleRevokeIn */
         RoleRevokeIn: {
             /**
@@ -11991,6 +12918,26 @@ export interface components {
              */
             value_included: boolean;
         };
+        /** ShopCardOut */
+        ShopCardOut: {
+            /** Area Name */
+            area_name: string | null;
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /** Contact Phone */
+            contact_phone: string | null;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Verification Tier */
+            verification_tier: string;
+            /** Whatsapp Phone */
+            whatsapp_phone: string | null;
+        };
         /** ShopCommissionRowOut */
         ShopCommissionRowOut: {
             /**
@@ -12234,7 +13181,7 @@ export interface components {
              */
             item: string;
             /** Lines */
-            lines: components["schemas"]["LineOut"][];
+            lines: components["schemas"]["app__modules__quotes__schemas__LineOut"][];
             /** Note */
             note: string | null;
             /** Public Code */
@@ -12286,54 +13233,6 @@ export interface components {
             name: string;
             /** Slug */
             slug: string;
-        };
-        /** ShopRequestOut */
-        ShopRequestOut: {
-            /** Category Name */
-            category_name: string;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Customer Phone */
-            customer_phone: string | null;
-            /** Decline Reason */
-            decline_reason: string | null;
-            /** Description */
-            description: string;
-            /** Distance M */
-            distance_m: number | null;
-            /** District Name */
-            district_name: string;
-            /** Fault Code */
-            fault_code: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** My Status */
-            my_status: string;
-            /** Photo Count */
-            photo_count: number;
-            /** Photos */
-            photos: components["schemas"]["PhotoOut"][];
-            /** Request Status */
-            request_status: string;
-            /** Share Phone */
-            share_phone: boolean;
-            /** Urgency */
-            urgency: string;
-        };
-        /** ShopRequestPage */
-        ShopRequestPage: {
-            /** Accepting */
-            accepting: boolean;
-            /** Items */
-            items: components["schemas"]["ShopRequestSummaryOut"][];
-            /** Next Cursor */
-            next_cursor?: string | null;
         };
         /** ShopRequestSummaryOut */
         ShopRequestSummaryOut: {
@@ -12557,6 +13456,48 @@ export interface components {
              * @default false
              */
             to_parties: boolean;
+        };
+        /** StaffOrganisationOut */
+        StaffOrganisationOut: {
+            /** Contact Phone */
+            contact_phone: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Device Limit */
+            device_limit: number;
+            /** Devices */
+            devices: number;
+            /** District Name */
+            district_name: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "school" | "clinic" | "ngo" | "office";
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "closed";
+            /** Verified */
+            verified: boolean;
+        };
+        /** StaffOrganisationPage */
+        StaffOrganisationPage: {
+            /** Items */
+            items: components["schemas"]["StaffOrganisationOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
         };
         /** StageGateOut */
         StageGateOut: {
@@ -13323,6 +14264,11 @@ export interface components {
             /** Tier Since */
             tier_since: string | null;
         };
+        /** VerifyOrganisationIn */
+        VerifyOrganisationIn: {
+            /** Verified */
+            verified: boolean;
+        };
         /** WalkInIn */
         WalkInIn: {
             /**
@@ -13345,7 +14291,7 @@ export interface components {
             /** Fault Code */
             fault_code?: string | null;
             /** Lines */
-            lines: components["schemas"]["LineIn"][];
+            lines: components["schemas"]["app__modules__quotes__schemas__LineIn"][];
             /** Note */
             note?: string | null;
             /**
@@ -13440,12 +14386,177 @@ export interface components {
             /** Target */
             target: number;
         };
+        /** ConfirmIn */
+        app__api__v1__billing__ConfirmIn: {
+            /** Amount Received */
+            amount_received: number;
+        };
         /** OfferIn */
         app__api__v1__billing__OfferIn: {
             /** Is Active */
             is_active: boolean;
             /** Price */
             price: number;
+        };
+        /** ConfirmIn */
+        app__api__v1__fleet__ConfirmIn: {
+            /** Agree */
+            agree: boolean;
+            /** Line Ids */
+            line_ids: string[];
+        };
+        /** InvitationOut */
+        app__api__v1__fleet__InvitationOut: {
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Phone Masked */
+            phone_masked: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "admin" | "manager" | "viewer";
+        };
+        /** LineIn */
+        app__api__v1__fleet__LineIn: {
+            /**
+             * Device Id
+             * Format: uuid
+             */
+            device_id: string;
+            /** Problem */
+            problem: string;
+        };
+        /** LineOut */
+        app__api__v1__fleet__LineOut: {
+            /** Brand */
+            brand: string | null;
+            /** Category Name */
+            category_name: string;
+            /** Confirmed At */
+            confirmed_at: string | null;
+            /** Device Id */
+            device_id: string | null;
+            /** Done At */
+            done_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Model Name */
+            model_name: string | null;
+            /** Problem */
+            problem: string;
+            /** Shop Note */
+            shop_note: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "done" | "unrepairable" | "confirmed" | "cancelled";
+        };
+        /** MemberOut */
+        app__api__v1__fleet__MemberOut: {
+            /** Display Name */
+            display_name: string | null;
+            /** Is Me */
+            is_me: boolean;
+            /** Phone Masked */
+            phone_masked: string | null;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "admin" | "manager" | "viewer";
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+        };
+        /** ReportOut */
+        app__api__v1__fleet__ReportOut: {
+            /** Categories */
+            categories: components["schemas"]["GroupOut"][];
+            /**
+             * Currency
+             * @default RWF
+             */
+            currency: string;
+            /** Departments */
+            departments: components["schemas"]["GroupOut"][];
+            /**
+             * Since
+             * Format: date
+             */
+            since: string;
+            total: components["schemas"]["GroupOut"];
+            /**
+             * Until
+             * Format: date
+             */
+            until: string;
+            /** Watch */
+            watch: components["schemas"]["FleetDeviceOut"][];
+        };
+        /** ShopRequestOut */
+        app__api__v1__fleet__ShopRequestOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** District Name */
+            district_name: string | null;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lines */
+            lines: components["schemas"]["app__api__v1__fleet__LineOut"][];
+            my_quote: components["schemas"]["GroupQuoteOut"] | null;
+            /** Note */
+            note: string;
+            /**
+             * Organisation Kind
+             * @enum {string}
+             */
+            organisation_kind: "school" | "clinic" | "ngo" | "office";
+            /** Organisation Name */
+            organisation_name: string | null;
+            /** Organisation Phone */
+            organisation_phone: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "awarded" | "completed" | "cancelled" | "expired";
+            /** Title */
+            title: string;
+        };
+        /** ShopRequestPage */
+        app__api__v1__fleet__ShopRequestPage: {
+            /** Can Quote */
+            can_quote: boolean;
+            /** Items */
+            items: components["schemas"]["app__api__v1__fleet__ShopRequestOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
         };
         /** ResolveIn */
         app__api__v1__payments__ResolveIn: {
@@ -13466,6 +14577,64 @@ export interface components {
              * @default
              */
             note: string;
+        };
+        /** InvitationOut */
+        app__modules__businesses__schemas__InvitationOut: {
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /** Business Name */
+            business_name?: string | null;
+            /** Business Slug */
+            business_slug?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Phone Masked */
+            phone_masked: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "manager" | "technician" | "cashier";
+        };
+        /** MemberOut */
+        app__modules__businesses__schemas__MemberOut: {
+            /** Display Name */
+            display_name: string | null;
+            /** Is Me */
+            is_me: boolean;
+            /** Phone Masked */
+            phone_masked: string | null;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "owner" | "manager" | "technician" | "cashier";
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
         };
         /** EvidenceIn */
         app__modules__businesses__schemas__verification__EvidenceIn: {
@@ -13538,6 +14707,152 @@ export interface components {
              * @enum {string}
              */
             visibility: "parties" | "staff";
+        };
+        /** LineIn */
+        app__modules__quotes__schemas__LineIn: {
+            /** Catalog Item Id */
+            catalog_item_id?: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "labour" | "part" | "other";
+            /**
+             * Part Grade
+             * @description Required for a part, forbidden otherwise
+             */
+            part_grade?: ("genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used") | null;
+            /**
+             * Quantity
+             * @default 1
+             */
+            quantity: number;
+            /**
+             * Unit Amount
+             * @description Whole RWF, no decimals
+             */
+            unit_amount: number;
+        };
+        /** LineOut */
+        app__modules__quotes__schemas__LineOut: {
+            /** Amount */
+            amount: number;
+            /** Catalog Item Id */
+            catalog_item_id: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "labour" | "part" | "other";
+            /** Part Grade */
+            part_grade: ("genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used") | null;
+            /** Position */
+            position: number;
+            /** Quantity */
+            quantity: number;
+            /** Unit Amount */
+            unit_amount: number;
+        };
+        /** ShopRequestOut */
+        app__modules__requests__schemas__ShopRequestOut: {
+            /** Category Name */
+            category_name: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Customer Phone */
+            customer_phone: string | null;
+            /** Decline Reason */
+            decline_reason: string | null;
+            /** Description */
+            description: string;
+            /** Distance M */
+            distance_m: number | null;
+            /** District Name */
+            district_name: string;
+            /** Fault Code */
+            fault_code: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** My Status */
+            my_status: string;
+            /** Photo Count */
+            photo_count: number;
+            /** Photos */
+            photos: components["schemas"]["PhotoOut"][];
+            /** Request Status */
+            request_status: string;
+            /** Share Phone */
+            share_phone: boolean;
+            /** Urgency */
+            urgency: string;
+        };
+        /** ShopRequestPage */
+        app__modules__requests__schemas__ShopRequestPage: {
+            /** Accepting */
+            accepting: boolean;
+            /** Items */
+            items: components["schemas"]["ShopRequestSummaryOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** ReportOut */
+        app__modules__reviews__schemas__ReportOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Handled At */
+            handled_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Note */
+            note: string | null;
+            /** Outcome */
+            outcome: string | null;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "abuse" | "false_information" | "not_a_customer" | "personal_data" | "spam" | "scam" | "other";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "actioned" | "dismissed";
+            /**
+             * Subject Business Id
+             * Format: uuid
+             */
+            subject_business_id: string;
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /**
+             * Subject Type
+             * @enum {string}
+             */
+            subject_type: "review" | "business";
         };
         /** ResolveIn */
         app__modules__reviews__schemas__ResolveIn: {
@@ -13958,7 +15273,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ConfirmIn"];
+                "application/json": components["schemas"]["app__api__v1__billing__ConfirmIn"];
             };
         };
         responses: {
@@ -14993,6 +16308,26 @@ export interface operations {
             };
         };
     };
+    fleet_numbers_v1_admin_fleet_numbers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FleetNumbersOut"];
+                };
+            };
+        };
+    };
     moderation_queue_v1_admin_listings_get: {
         parameters: {
             query?: {
@@ -15322,6 +16657,106 @@ export interface operations {
             };
         };
     };
+    staff_organisations_v1_admin_organizations_get: {
+        parameters: {
+            query?: {
+                unverified?: boolean;
+                before?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffOrganisationPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_organisation_limit_v1_admin_organizations__organization_id__device_limit_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeviceLimitIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    verify_organisation_v1_admin_organizations__organization_id__verification_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyOrganisationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     integrity_v1_admin_passport_integrity_get: {
         parameters: {
             query?: never;
@@ -15513,7 +16948,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ReportOut"];
+                    "application/json": components["schemas"]["app__modules__reviews__schemas__ReportOut"];
                 };
             };
             /** @description Validation Error */
@@ -17666,6 +19101,183 @@ export interface operations {
             };
         };
     };
+    shop_requests_v1_businesses__business_id__fleet_requests_get: {
+        parameters: {
+            query?: {
+                view?: "open" | "answered" | "won";
+                before?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__api__v1__fleet__ShopRequestPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_request_v1_businesses__business_id__fleet_requests__request_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__api__v1__fleet__ShopRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    report_group_line_v1_businesses__business_id__fleet_requests__request_id__lines__line_id__post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                request_id: string;
+                line_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LineDoneIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__api__v1__fleet__ShopRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    quote_group_request_v1_businesses__business_id__fleet_requests__request_id__quote_put: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuoteIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__api__v1__fleet__ShopRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    withdraw_group_quote_v1_businesses__business_id__fleet_requests__request_id__quote_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     put_hours_v1_businesses__business_id__hours_put: {
         parameters: {
             query?: never;
@@ -17781,7 +19393,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["InvitationOut"][];
+                    "application/json": components["schemas"]["app__modules__businesses__schemas__InvitationOut"][];
                 };
             };
             /** @description Validation Error */
@@ -17816,7 +19428,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["InvitationOut"];
+                    "application/json": components["schemas"]["app__modules__businesses__schemas__InvitationOut"];
                 };
             };
             /** @description Validation Error */
@@ -18733,7 +20345,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MemberOut"][];
+                    "application/json": components["schemas"]["app__modules__businesses__schemas__MemberOut"][];
                 };
             };
             /** @description Validation Error */
@@ -19967,7 +21579,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ShopRequestPage"];
+                    "application/json": components["schemas"]["app__modules__requests__schemas__ShopRequestPage"];
                 };
             };
             /** @description Validation Error */
@@ -20001,7 +21613,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ShopRequestOut"];
+                    "application/json": components["schemas"]["app__modules__requests__schemas__ShopRequestOut"];
                 };
             };
             /** @description Validation Error */
@@ -20071,7 +21683,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ShopRequestOut"];
+                    "application/json": components["schemas"]["app__modules__requests__schemas__ShopRequestOut"];
                 };
             };
             /** @description Validation Error */
@@ -23645,7 +25257,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["InvitationOut"][];
+                    "application/json": components["schemas"]["app__modules__businesses__schemas__InvitationOut"][];
                 };
             };
         };
@@ -23940,6 +25552,115 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_invitations_v1_me_organization_invitations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyOrgInvitationOut"][];
+                };
+            };
+        };
+    };
+    accept_invitation_v1_me_organization_invitations__invitation_id__accept_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invitation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decline_invitation_v1_me_organization_invitations__invitation_id__decline_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invitation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_organisations_v1_me_organizations_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganisationOut"][];
+                };
             };
             /** @description Validation Error */
             422: {
@@ -25369,6 +27090,1000 @@ export interface operations {
             };
         };
     };
+    create_organisation_v1_organizations_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrganisationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganisationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    organisation_v1_organizations__organization_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganisationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_organisation_v1_organizations__organization_id__patch: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrganisationPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganisationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    close_organisation_v1_organizations__organization_id__close_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    departments_v1_organizations__organization_id__departments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepartmentOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_department_v1_organizations__organization_id__departments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DepartmentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepartmentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_department_v1_organizations__organization_id__departments__department_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+                department_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rename_department_v1_organizations__organization_id__departments__department_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+                department_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DepartmentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepartmentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    fleet_devices_v1_organizations__organization_id__devices_get: {
+        parameters: {
+            query?: {
+                department_id?: string | null;
+                q?: string | null;
+                status?: ("active" | "disposed") | null;
+                before?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FleetDevicePage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_fleet_device_v1_organizations__organization_id__devices_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FleetDeviceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    receive_fleet_device_v1_organizations__organization_id__devices_receive_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReceiveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_fleet_device_v1_organizations__organization_id__devices__device_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FleetDevicePatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dispose_fleet_device_v1_organizations__organization_id__devices__device_id__dispose_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DisposeDeviceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    release_fleet_device_v1_organizations__organization_id__devices__device_id__transfer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReleaseOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_fleet_v1_organizations__organization_id__export_get: {
+        parameters: {
+            query?: {
+                kind?: "devices" | "departments";
+                since?: string | null;
+                until?: string | null;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsvOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_fleet_devices_v1_organizations__organization_id__imports_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    invitations_v1_organizations__organization_id__invitations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__api__v1__fleet__InvitationOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    invite_v1_organizations__organization_id__invitations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_invitation_v1_organizations__organization_id__invitations__invitation_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+                invitation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    members_v1_organizations__organization_id__members_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__api__v1__fleet__MemberOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_member_v1_organizations__organization_id__members__user_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_member_role_v1_organizations__organization_id__members__user_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoleIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    department_report_v1_organizations__organization_id__report_get: {
+        parameters: {
+            query?: {
+                since?: string | null;
+                until?: string | null;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__api__v1__fleet__ReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    group_requests_v1_organizations__organization_id__requests_get: {
+        parameters: {
+            query?: {
+                before?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupRequestPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_group_request_v1_organizations__organization_id__requests_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GroupRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    group_request_v1_organizations__organization_id__requests__request_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_group_request_v1_organizations__organization_id__requests__request_id__cancel_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_group_work_v1_organizations__organization_id__requests__request_id__confirm_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__api__v1__fleet__ConfirmIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    award_group_quote_v1_organizations__organization_id__requests__request_id__quotes__quote_id__award_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+                request_id: string;
+                quote_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_plans_v1_plans_get: {
         parameters: {
             query?: never;
@@ -26207,7 +28922,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ReportOut"];
+                    "application/json": components["schemas"]["app__modules__reviews__schemas__ReportOut"];
                 };
             };
             /** @description Validation Error */

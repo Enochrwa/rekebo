@@ -79,6 +79,21 @@ _BY_PREFIX: Mapping[str, Words] = {
         "en": ("Your trade-in", "There is news on your trade-in."),
         "fr": ("Votre reprise", "Il y a du nouveau sur votre reprise."),
     },
+    "fleet.shop_": {
+        "rw": ("Ibigo", "[rw-todo] Hari ibishya ku busabe bw'ikigo bwo gusana."),
+        "en": ("Group quotes", "There is news on an organisation's repair request."),
+        "fr": ("Devis groupés", "Il y a du nouveau sur une demande d'une organisation."),
+    },
+    "fleet.invited": {
+        "rw": ("Ikigo", "[rw-todo] Watumiwe mu kigo."),
+        "en": ("Organisation", "You have been invited to an organisation."),
+        "fr": ("Organisation", "Vous avez été invité dans une organisation."),
+    },
+    "fleet.": {
+        "rw": ("Ikigo", "[rw-todo] Hari ibishya ku busabe bw'ikigo cyawe."),
+        "en": ("Your organisation", "There is news on a group request."),
+        "fr": ("Votre organisation", "Il y a du nouveau sur une demande groupée."),
+    },
     "listing.": {
         "rw": ("Ibikoresho bigurishwa", "[rw-todo] Reba ibikoresho washyize ku isoko."),
         "en": ("Your listings", "A device you listed needs a look."),
@@ -117,6 +132,7 @@ _TOPIC: tuple[tuple[str, str | None], ...] = (
     ("partreq.", None),
     ("listing.", None),
     ("tradein.", None),
+    ("fleet.", None),
     ("partorder.", None),
 )
 
