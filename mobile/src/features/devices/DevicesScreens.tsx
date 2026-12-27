@@ -148,6 +148,7 @@ export function DeviceScreen({ id }: { id: string }) {
   const [health, setHealth] = useState(emptyRegisterForm);
   const [note, setNote] = useState('');
   const [scope, setScope] = useState<Scope[]>(['identity', 'history']);
+  const [includeValue, setIncludeValue] = useState(false);
   const [days, setDays] = useState('7');
   const [shop, setShop] = useState('');
   const [fresh, setFresh] = useState<string | null>(null);
@@ -161,7 +162,7 @@ export function DeviceScreen({ id }: { id: string }) {
   const addNote = useMutation({ mutationFn: () => call(auth.client.POST('/v1/me/devices/{device_id}/notes', { params: { path }, body: { body: note.trim() } })), onSuccess: () => { setNote(''); void refresh(); } });
   const delNote = useMutation({ mutationFn: (nid: string) => call(auth.client.DELETE('/v1/me/devices/{device_id}/notes/{note_id}', { params: { path: { ...path, note_id: nid } } })), onSuccess: () => void refresh() });
   const share = useMutation({
-    mutationFn: () => call(auth.client.POST('/v1/me/devices/{device_id}/share-grants', { params: { path }, body: { scope, days: Number(days) || 7, ...(shop.trim() ? { business_slug: shop.trim() } : {}) } })),
+    mutationFn: () => call(auth.client.POST('/v1/me/devices/{device_id}/share-grants', { params: { path }, body: { scope, include_value: includeValue, days: Number(days) || 7, ...(shop.trim() ? { business_slug: shop.trim() } : {}) } })),
     onSuccess: (g) => { setFresh(g.url ?? null); void qc.invalidateQueries({ queryKey: ['my-device-shares', id] }); },
   });
   const revoke = useMutation({ mutationFn: (gid: string) => call(auth.client.DELETE('/v1/me/devices/{device_id}/share-grants/{grant_id}', { params: { path: { ...path, grant_id: gid } } })), onSuccess: () => void qc.invalidateQueries({ queryKey: ['my-device-shares', id] }) });
@@ -204,6 +205,7 @@ export function DeviceScreen({ id }: { id: string }) {
           <Muted>{t('passport.share.help')}</Muted>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             {SCOPES.map((s) => <Chip key={s} label={t(`passport.share.scopes.${s}`)} selected={scope.includes(s)} onPress={() => setScope((c) => (c.includes(s) ? c.filter((x) => x !== s) : [...c, s]))} />)}
+            <Chip label={t('passport.share.scopes.value')} selected={includeValue} testID="include-value" onPress={() => setIncludeValue((v) => !v)} />
           </View>
           <TextField label={t('passport.share.days')} value={days} onChangeText={setDays} keyboardType="number-pad" />
           <TextField label={t('passport.share.shopSlug')} value={shop} onChangeText={setShop} autoCapitalize="none" />
@@ -216,7 +218,7 @@ export function DeviceScreen({ id }: { id: string }) {
           {(shares.data ?? []).map((g) => (
             <Card key={g.id}>
               <Text style={{ fontWeight: '700' }}>{g.shop ? t('passport.share.toShop', { shop: g.shop.name }) : t('passport.share.anyone')}</Text>
-              <Muted>{g.scope.map((s) => t(`passport.share.scopes.${s}`)).join(' · ')}</Muted>
+              <Muted>{[...g.scope, ...(g.value_included ? (['value'] as const) : [])].map((s) => t(`passport.share.scopes.${s}`)).join(' · ')}</Muted>
               <Muted>{g.active ? t('passport.share.active', { date: dayLabel(g.expires_at) }) : t('passport.share.ended')}</Muted>
               {g.active ? <Button title={t('passport.share.revoke')} variant="ghost" onPress={() => revoke.mutate(g.id)} /> : null}
             </Card>

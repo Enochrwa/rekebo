@@ -6804,7 +6804,7 @@ export interface components {
              */
             expires_at: string;
             /** Scope */
-            scope: ("identity" | "health" | "history" | "value")[];
+            scope: ("identity" | "health" | "history")[];
         };
         /**
          * BusinessUpdateIn
@@ -11890,10 +11890,15 @@ export interface components {
             /** Revoked At */
             revoked_at: string | null;
             /** Scope */
-            scope: ("identity" | "health" | "history" | "value")[];
+            scope: ("identity" | "health" | "history")[];
             shop: components["schemas"]["ShopMention"] | null;
             /** Url */
             url?: string | null;
+            /**
+             * Value Included
+             * @default false
+             */
+            value_included: boolean;
         };
         /** ShareIn */
         ShareIn: {
@@ -11904,8 +11909,13 @@ export interface components {
              * @default 7
              */
             days: number;
+            /**
+             * Include Value
+             * @default false
+             */
+            include_value: boolean;
             /** Scope */
-            scope: ("identity" | "health" | "history" | "value")[];
+            scope: ("identity" | "health" | "history")[];
         };
         /** ShareOut */
         ShareOut: {
@@ -11936,8 +11946,13 @@ export interface components {
             /** Revoked At */
             revoked_at: string | null;
             /** Scope */
-            scope: ("identity" | "health" | "history" | "value")[];
+            scope: ("identity" | "health" | "history")[];
             shop: components["schemas"]["ShopMention"] | null;
+            /**
+             * Value Included
+             * @default false
+             */
+            value_included: boolean;
         };
         /** SharedPassportOut */
         SharedPassportOut: {
@@ -11962,7 +11977,7 @@ export interface components {
             /** Public Code */
             public_code: string;
             /** Scope */
-            scope: ("identity" | "health" | "history" | "value")[];
+            scope: ("identity" | "health" | "history")[];
             /** Serial Last4 */
             serial_last4: string | null;
             /**
@@ -11970,6 +11985,11 @@ export interface components {
              * @enum {string}
              */
             status: "active" | "disposed";
+            /**
+             * Value Included
+             * @default false
+             */
+            value_included: boolean;
         };
         /** ShopCommissionRowOut */
         ShopCommissionRowOut: {

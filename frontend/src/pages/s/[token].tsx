@@ -26,7 +26,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, re
   else if (!r.data) throw new Error(`shared passport fetch failed: ${r.response.status}`);
   // The value is extra: if it cannot be read, the history the owner shared still shows.
   let resale: Resale | null = null;
-  if (r.data?.scope.includes('value')) {
+  if (r.data?.value_included) {
     const v = await client.GET('/v1/public/shared/{token}/value', { params: { path: { token: String(params?.token ?? '') } } }).catch(() => null);
     resale = v?.data ?? null;
   }

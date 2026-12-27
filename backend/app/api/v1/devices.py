@@ -456,12 +456,18 @@ async def delete_note(
 # --- sharing ------------------------------------------------------------------------------------
 
 
+def _scope(stored: list[str]) -> list[Any]:
+    """The parts of the Passport a grant opens. The value choice is reported on its own."""
+    return [s for s in stored if s != "value"]
+
+
 async def _share_out(session: AsyncSession, g: Any, now: datetime) -> ShareOut:
     return ShareOut(
         id=g.id,
         grantee_type=g.grantee_type,
         shop=await _shop(session, g.grantee_id) if g.grantee_id else None,
-        scope=g.scope,
+        scope=_scope(g.scope),
+        value_included="value" in g.scope,
         created_at=g.created_at,
         expires_at=g.expires_at,
         revoked_at=g.revoked_at,
@@ -502,7 +508,7 @@ async def create_share(
         ctx,
         owner_ref=ref,
         device_id=device_id,
-        scope=list(body.scope),
+        scope=[*body.scope, *(["value"] if body.include_value else [])],
         days=body.days,
         business_id=business_id,
         now=now,
@@ -671,7 +677,8 @@ async def shared_passport(
         brand=device.brand,
         model_name=device.model_name,
         status=device.status,
-        scope=grant.scope,
+        scope=_scope(grant.scope),
+        value_included="value" in grant.scope,
         expires_at=grant.expires_at,
         imei_last4=imei,
         serial_last4=serial,
@@ -743,7 +750,9 @@ async def shared_devices(
         if "identity" not in grant.scope:
             summary = summary.model_copy(update={"imei_last4": None, "serial_last4": None})
         out.append(
-            BusinessSharedOut(device=summary, scope=grant.scope, expires_at=grant.expires_at)
+            BusinessSharedOut(
+                device=summary, scope=_scope(grant.scope), expires_at=grant.expires_at
+            )
         )
     return out
 

@@ -254,16 +254,23 @@ async def test_value_comes_from_what_was_seen_here(make_env, admin_engine) -> No
     assert guide.json()["paid"] is None and guide.json()["state"] == "ok", guide.text
 
     # The resale view shows the value only when the owner put it in the link.
-    async def link(scope):  # type: ignore[no-untyped-def]
+    async def link(include_value):  # type: ignore[no-untyped-def]
         made = await _post(
-            env, owner, f"/me/devices/{device['id']}/share-grants", json={"scope": scope}
+            env,
+            owner,
+            f"/me/devices/{device['id']}/share-grants",
+            json={"scope": ["history"], "include_value": include_value},
         )
         assert made.status_code == 201, made.text
+        assert made.json()["scope"] == ["history"]
+        assert made.json()["value_included"] is include_value
         return made.json()["url"].rsplit("/", 1)[1]
 
-    without = await link(["history"])
+    without = await link(False)
     assert (await env.client.get(f"/v1/public/shared/{without}/value")).status_code == 404
-    with_value = await link(["history", "value"])
+    with_value = await link(True)
+    opened = (await env.client.get(f"/v1/public/shared/{with_value}")).json()
+    assert opened["scope"] == ["history"] and opened["value_included"] is True
     shared = (await env.client.get(f"/v1/public/shared/{with_value}/value")).json()
     assert shared["value"]["state"] == "ok" and shared["value"]["paid"] is None
     assert shared["shop_records"] == 0

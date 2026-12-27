@@ -55,7 +55,7 @@ export function SharedPassportScreen({ token }: { token: string }) {
   const resale = useQuery({
     queryKey: ['shared-passport-value', token],
     retry: false,
-    enabled: !!q.data?.scope.includes('value'),
+    enabled: !!q.data?.value_included,
     queryFn: () => call(auth.client.GET('/v1/public/shared/{token}/value', { params: { path: { token } } })),
   });
   if (q.isPending) return <Loading />;

@@ -2010,8 +2010,7 @@
               "enum": [
                 "identity",
                 "health",
-                "history",
-                "value"
+                "history"
               ],
               "type": "string"
             },
@@ -16198,8 +16197,7 @@
               "enum": [
                 "identity",
                 "health",
-                "history",
-                "value"
+                "history"
               ],
               "type": "string"
             },
@@ -16226,6 +16224,11 @@
               }
             ],
             "title": "Url"
+          },
+          "value_included": {
+            "default": false,
+            "title": "Value Included",
+            "type": "boolean"
           }
         },
         "required": [
@@ -16263,17 +16266,21 @@
             "title": "Days",
             "type": "integer"
           },
+          "include_value": {
+            "default": false,
+            "title": "Include Value",
+            "type": "boolean"
+          },
           "scope": {
             "items": {
               "enum": [
                 "identity",
                 "health",
-                "history",
-                "value"
+                "history"
               ],
               "type": "string"
             },
-            "maxItems": 4,
+            "maxItems": 3,
             "minItems": 1,
             "title": "Scope",
             "type": "array"
@@ -16343,8 +16350,7 @@
               "enum": [
                 "identity",
                 "health",
-                "history",
-                "value"
+                "history"
               ],
               "type": "string"
             },
@@ -16360,6 +16366,11 @@
                 "type": "null"
               }
             ]
+          },
+          "value_included": {
+            "default": false,
+            "title": "Value Included",
+            "type": "boolean"
           }
         },
         "required": [
@@ -16450,8 +16461,7 @@
               "enum": [
                 "identity",
                 "health",
-                "history",
-                "value"
+                "history"
               ],
               "type": "string"
             },
@@ -16476,6 +16486,11 @@
             ],
             "title": "Status",
             "type": "string"
+          },
+          "value_included": {
+            "default": false,
+            "title": "Value Included",
+            "type": "boolean"
           }
         },
         "required": [

@@ -138,4 +138,4 @@ Tables added by migration `20261217_0010`: `device_models`, `devices`, `device_o
 | `trade_ins` | A person's request for offers on a device: checklist, grade, district, optional upgrade target, state | Server code only |
 | `trade_in_offers` | A shop's offer and any revised amount | Shop reads its own; only server code writes |
 
-`share_grants.scope` also allows `value`. See [ADR-0039](../adr/0039-trade-in-and-device-value.md).
+`share_grants.scope` also stores `value`; the API reports it as `value_included`. See [ADR-0039](../adr/0039-trade-in-and-device-value.md).
