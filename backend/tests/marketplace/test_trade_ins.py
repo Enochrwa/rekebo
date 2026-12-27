@@ -13,8 +13,8 @@ from app.workers import tradein as flows
 from sqlalchemy import text
 
 from tests.conftest import auth, sign_in
-from tests.marketplace.test_listings import GOOD, _published, _shop, key
-from tests.s3 import category_id, lookups
+from tests.marketplace.test_listings import GOOD, _create, _published, _shop, key
+from tests.s3 import category_id, lookups, staff_sign_in
 
 pytestmark = pytest.mark.db
 
@@ -141,6 +141,11 @@ async def test_offer_accept_revise_and_hand_over(make_env, admin_engine) -> None
     listing = await _published(env, seller, shop, device_id=device["id"])
     assert listing["passport_code"] == device["public_code"]
 
+    staff = await staff_sign_in(env, admin_engine, "admin")
+    numbers = await env.client.get("/v1/admin/listings/numbers", headers=auth(staff))
+    assert numbers.json()["trade_ins_completed"] >= 1, numbers.text
+
+    seller = await sign_in(env, seller["phone"])
     staff_view = await env.client.get(f"{board}?view=answered", headers=auth(seller))
     assert trade["id"] in [i["id"] for i in staff_view.json()["items"]]
 
@@ -228,6 +233,15 @@ async def test_value_comes_from_what_was_seen_here(make_env, admin_engine) -> No
         tokens, shop = await _shop(env)
         for price in prices:
             await _published(env, tokens, shop, price=price, device_model_id=str(model))
+    tokens_x, shop_x = await _shop(env)
+    wrong = await _create(
+        env,
+        tokens_x,
+        shop_x,
+        category_id=await category_id(env, "laptops"),
+        device_model_id=str(model),
+    )
+    assert wrong.json()["code"] == "device.model_invalid", wrong.text
     known = (await env.client.get(f"{url}?grade=b", headers=auth(owner))).json()
     assert known["state"] == "ok", known
     assert known["resale"]["mid"] == 100_000 and known["resale"]["shops"] == 2

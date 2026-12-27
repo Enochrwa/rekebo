@@ -10274,6 +10274,10 @@
             "title": "Target",
             "type": "integer"
           },
+          "trade_ins_completed": {
+            "title": "Trade Ins Completed",
+            "type": "integer"
+          },
           "verified_sales": {
             "title": "Verified Sales",
             "type": "integer"
@@ -10283,7 +10287,8 @@
           "published",
           "sold",
           "verified_sales",
-          "target"
+          "target",
+          "trade_ins_completed"
         ],
         "title": "NumbersOut",
         "type": "object"

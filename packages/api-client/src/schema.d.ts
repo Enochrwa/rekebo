@@ -9726,6 +9726,8 @@ export interface components {
             sold: number;
             /** Target */
             target: number;
+            /** Trade Ins Completed */
+            trade_ins_completed: number;
             /** Verified Sales */
             verified_sales: number;
         };

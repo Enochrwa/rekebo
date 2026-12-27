@@ -3783,7 +3783,9 @@
     "hide": "Masquer",
     "restore": "Rétablir",
     "queueEmpty": "Rien à vérifier.",
-    "numbers": "Ventes vérifiées : {verified} sur {target}. En vente : {published}. Marquées vendues : {sold}."
+    "numbers": "Ventes vérifiées : {verified} sur {target}. En vente : {published}. Marquées vendues : {sold}. Reprises terminées : {trades}.",
+    "model": "Modèle",
+    "otherModel": "Pas dans la liste"
   },
   "tradeIn": {
     "title": "Reprises",

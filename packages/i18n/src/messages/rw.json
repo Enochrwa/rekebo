@@ -3783,7 +3783,9 @@
     "hide": "[rw-todo] Hide",
     "restore": "[rw-todo] Restore",
     "queueEmpty": "[rw-todo] Nothing to review.",
-    "numbers": "[rw-todo] Verified sales: {verified} of {target}. For sale: {published}. Marked sold: {sold}."
+    "numbers": "[rw-todo] Verified sales: {verified} of {target}. For sale: {published}. Marked sold: {sold}. Trade-ins completed: {trades}.",
+    "model": "[rw-todo] Model",
+    "otherModel": "[rw-todo] Not in the list"
   },
   "tradeIn": {
     "title": "[rw-todo] Trade-ins",

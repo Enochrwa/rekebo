@@ -33,7 +33,7 @@ export function ListingModeration() {
   return (
     <section className="space-y-3">
       <h2 className="text-xl font-bold">{t('market.adminTitle')}</h2>
-      {n ? <p className="text-sm">{t('market.numbers', { verified: n.verified_sales, target: n.target, published: n.published, sold: n.sold })}</p> : null}
+      {n ? <p className="text-sm">{t('market.numbers', { verified: n.verified_sales, target: n.target, published: n.published, sold: n.sold, trades: n.trade_ins_completed })}</p> : null}
       <div className="flex gap-2">
         {(['reported', 'hidden'] as const).map((s) => <Button key={s} variant={s === state ? 'primary' : 'secondary'} aria-pressed={s === state} onClick={() => setState(s)}>{t(`market.tab.${s}`)}</Button>)}
       </div>

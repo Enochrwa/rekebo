@@ -129,10 +129,11 @@ async def _resolve_device(
     if data.device_id is None:
         row.device_id, row.device_owner_ref = None, None
         row.category_id, row.device_model_id = data.category_id, data.device_model_id
-        if data.device_model_id and not await devices.models_by_ids(
-            session, [data.device_model_id]
-        ):
-            raise AppError("device.model_invalid", status=422, title="Unknown device model")
+        if data.device_model_id:
+            found = await devices.models_by_ids(session, [data.device_model_id])
+            # Values are compared per model, so a model of another kind of device is refused.
+            if not found or found[0].category_id != data.category_id:
+                raise AppError("device.model_invalid", status=422, title="Unknown device model")
         return
     if data.device_id != row.device_id:
         device, _ = await devices.get_mine(session, owner_ref, data.device_id)

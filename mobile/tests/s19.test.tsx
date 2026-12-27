@@ -73,7 +73,7 @@ it('lets a shop mark a device sold', async () => {
 });
 
 it('lets staff hide a reported listing, and only staff', async () => {
-  const { POST } = await mount(<AdminListingsScreen />, { '/v1/admin/listings': { items: [listing], next_cursor: null }, '/v1/admin/listings/numbers': { published: 1, sold: 0, verified_sales: 0, target: 200 } });
+  const { POST } = await mount(<AdminListingsScreen />, { '/v1/admin/listings': { items: [listing], next_cursor: null }, '/v1/admin/listings/numbers': { published: 1, sold: 0, verified_sales: 0, target: 200, trade_ins_completed: 0 } });
   await fireEvent.press(await screen.findByTestId('hide'));
   expect(POST.mock.calls[0]?.[1]).toMatchObject({ params: { path: { listing_id: 'l1', decision: 'hide' } } });
   expect(canModerateListings(['moderator'])).toBe(true);

@@ -129,16 +129,21 @@ function ListingForm({ businessId, listing, initialDevice, onDone, onCancel }: {
   const [about, setAbout] = useState(listing?.description ?? '');
   const [photos, setPhotos] = useState<Photo[]>(listing?.photos.map((p) => ({ id: p.id, uri: p.variants['w480']?.url ?? Object.values(p.variants)[0]?.url ?? '' })) ?? []);
   const intent = useRef({ for: '', key: '' });
+  const [model, setModel] = useState(listing?.device_model_id ?? '');
   const best = supportedGrade(checks);
   const grade = chosen && chosen >= best ? chosen : best;
   const linked = mine.data?.items.find((d) => d.id === device);
   const categoryId = linked?.category_id ?? category;
+  const models = useQuery({
+    queryKey: ['device-models', categoryId], enabled: !!categoryId && !device,
+    queryFn: () => call(auth.client.GET('/v1/device-models', { params: { query: { category_id: categoryId } } })),
+  });
   const save = useMutation({
     mutationFn: () => {
       const body: Body = {
         category_id: categoryId, title, price: Number(price), declared_grade: grade, checks,
         defects, parts_replaced: parts, description: about, warranty_days: Number(warranty || 0),
-        device_id: device || null, device_model_id: listing?.device_model_id ?? null, photo_ids: photos.map((p) => p.id),
+        device_id: device || null, device_model_id: model || null, photo_ids: photos.map((p) => p.id),
       };
       if (listing) return call(auth.client.PUT('/v1/businesses/{business_id}/listings/{listing_id}', { params: { path: { business_id: businessId, listing_id: listing.id } }, body }));
       const what = JSON.stringify(body);
@@ -159,7 +164,16 @@ function ListingForm({ businessId, listing, initialDevice, onDone, onCancel }: {
         <>
           <Muted>{tt('market.category')}</Muted>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }} accessibilityRole="radiogroup">
-            {kinds.map((c) => <Chip key={c.id} label={c.name} selected={category === c.id} testID={`category-${c.slug}`} onPress={() => setCategory(c.id)} />)}
+            {kinds.map((c) => <Chip key={c.id} label={c.name} selected={category === c.id} testID={`category-${c.slug}`} onPress={() => { setCategory(c.id); setModel(''); }} />)}
+          </View>
+        </>
+      ) : null}
+      {!device && Array.isArray(models.data) && models.data.length > 0 ? (
+        <>
+          <Muted>{tt('market.model')}</Muted>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }} accessibilityRole="radiogroup">
+            <Chip label={tt('market.otherModel')} selected={!model} onPress={() => setModel('')} />
+            {models.data.map((m) => <Chip key={m.id} label={`${m.brand} ${m.name}`} selected={model === m.id} testID={`model-${m.id}`} onPress={() => setModel(m.id)} />)}
           </View>
         </>
       ) : null}

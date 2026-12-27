@@ -3783,7 +3783,9 @@
     "hide": "Hide",
     "restore": "Restore",
     "queueEmpty": "Nothing to review.",
-    "numbers": "Verified sales: {verified} of {target}. For sale: {published}. Marked sold: {sold}."
+    "numbers": "Verified sales: {verified} of {target}. For sale: {published}. Marked sold: {sold}. Trade-ins completed: {trades}.",
+    "model": "Model",
+    "otherModel": "Not in the list"
   },
   "tradeIn": {
     "title": "Trade-ins",
