@@ -76,3 +76,4 @@ export * from './model-profile.ts';
 export * from './price-list.ts';
 export * from './grading.ts';
 export * from './tradein.ts';
+export * from './fleet.ts';
