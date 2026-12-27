@@ -115,3 +115,12 @@ Shop (`/v1/businesses/{id}`): `POST /invoices/{iid}/payments` (owner, `Idempoten
 | `GET /businesses/{id}/tickets/{ticket_id}/commission`, `POST .../challenge` | owner, manager |
 | `GET /businesses/{id}/payouts`, `.../export` | owner, manager |
 | `GET /admin/billing/commission`, `.../export`, `.../audit`, `.../reviews`, `POST .../{id}/decide`, `/rebate`, `GET /admin/billing/stage-gate` | `billing.manage` |
+
+## Sprint 19 endpoints (Second-Life)
+
+| Who | Endpoints |
+|---|---|
+| Anyone | `GET /v1/public/listings`, `GET /v1/public/listings/{id}` |
+| Signed in | `POST /v1/listings/{id}/reports` |
+| Shop | `GET, POST /v1/businesses/{id}/listings`; `GET, PUT .../{listingId}`; `POST .../publish, confirm, withdraw, inspection, sold, handover-code` |
+| Staff (`business.moderate`) | `GET /v1/admin/listings`, `GET /v1/admin/listings/numbers`, `POST /v1/admin/listings/{id}/hide or restore` |

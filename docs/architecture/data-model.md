@@ -121,3 +121,12 @@ Tables added by migration `20261217_0010`: `device_models`, `devices`, `device_o
 `payment_intents` (one attempt per invoice open at a time; `business_id`, forced RLS, shop reads, system writes) and `payment_provider_events` (system only; unique `(provider, event_id)`). New ledger accounts: `psp_clearing`, `psp_fees`, `unapplied_receipts`. See [ADR-0035](../adr/0035-online-payment-collection.md).
 
 **Commission (S18)** — `deposits.commission_bps, commission_basis` (frozen), `money_transfers.commission`, `commission_terms(business_id, version, rate_bps)`, `commission_reviews(business_id, ticket_id, status[open|upheld|rejected])`, `commission_rebates(business_id, review_id, amount, provider_ref)`. Forced RLS; only the system role writes. See [ADR-0037](../adr/0037-commission-payouts-stage-gate.md).
+
+## Sprint 19 (migration 0021): Second-Life
+
+| Table | Holds | Row security |
+|---|---|---|
+| `device_listings` | One used device for sale by a shop: declared checklist and grade, inspection, photos, optional Passport link and hand-over | Shop reads its own; only server code writes |
+| `listing_reports` | One open report per person per listing | Same |
+
+`media_assets.purpose` also allows `listing_photo` (public).

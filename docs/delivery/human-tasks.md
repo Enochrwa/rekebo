@@ -92,3 +92,7 @@ Status: `open` · `in progress` · `done (date, who)`.
 
 ## F. Not a task, a reminder
 Passkeys (second factor on the device itself) were left out of Sprint 11 on purpose ([ADR-0029](../adr/0029-staff-second-step.md)). Revisit after launch when more staff are on modern phones.
+| H-74 | Revoke the GitHub token pasted in chat for Sprint 19 | Founder | Repository safety | Token deleted in GitHub settings | open |
+| H-75 | Review ADR-0038, above all shops-only selling and self-inspection | Founder | Second-Life rules | ADR marked accepted or changed | open |
+| H-76 | Translate the Sprint 19 strings into Kinyarwanda and check the French | Founder + copywriter | rw buyers and sellers | No `[rw-todo]` under `market`, `problems.listing`, listing notices and push copy | open |
+| H-77 | Walk listing, photo upload, sale and hand-over on a real phone | Founder | Release confidence | Steps pass on Android | open |

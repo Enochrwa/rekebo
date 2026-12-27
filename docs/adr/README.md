@@ -40,3 +40,4 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0034](0034-reservations-and-recommendations.md) | Requests and reservations, six-factor recommendation, repair-or-replace advice |
 | [0035](0035-online-payment-collection.md) | Online payment collection: provider port, sandbox, signed callbacks, ledger postings |
 | [0036](0036-deposits-reconciliation.md) | Deposits held by the provider, dispute settlement, reconciliation |
+| [0038](0038-second-life-listings.md) | Second-Life I: graded used-device listings, declared vs inspected, verified sales |
