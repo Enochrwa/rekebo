@@ -5,7 +5,11 @@ from datetime import timedelta
 
 import pytest
 from app.core import clock
+from app.core.config import get_settings
+from app.core.security import Hasher
+from app.db.rls import system_context
 from app.db.session import get_sessionmaker
+from app.modules.privacy import service as privacy
 from app.workers import marketplace as flows
 from sqlalchemy import text
 
@@ -171,11 +175,8 @@ async def test_listings_lapse_until_confirmed(make_env, admin_engine) -> None:  
     listing = await _published(env, tokens, shop)
     clock.advance(timedelta(days=31))
     assert listing["id"] not in await _public_ids(env)
-    async with get_sessionmaker()() as s, s.begin():
-        from app.db.rls import system_context
-
-        async with system_context(s):
-            assert await flows.sweep(s, now=clock.utcnow()) >= 1
+    async with get_sessionmaker()() as s, s.begin(), system_context(s):
+        assert await flows.sweep(s, now=clock.utcnow()) >= 1
     tokens = await sign_in(env, tokens["phone"])
     mine = await env.client.get(f"/v1/businesses/{shop['id']}/listings", headers=auth(tokens))
     assert mine.json()["items"][0]["expired"] is True
@@ -296,3 +297,33 @@ async def test_row_security_isolates_listings(make_env, admin_engine, app_engine
     change = "UPDATE device_listings SET price = 1 WHERE id = :i"
     assert await visible(other_shop["id"], change) == 0
     assert await visible(other_shop["id"], "DELETE FROM device_listings WHERE id = :i") == 0
+
+
+async def test_a_buyers_report_follows_their_privacy_rights(make_env, admin_engine) -> None:  # type: ignore[no-untyped-def]
+    env = await make_env(otp_ip_limit=100)
+    tokens, shop = await _shop(env)
+    listing = await _published(env, tokens, shop)
+    buyer = await sign_in(env)
+    sent = await env.client.post(
+        f"/v1/listings/{listing['id']}/reports", json={"reason": "scam"}, headers=auth(buyer)
+    )
+    assert sent.status_code == 204
+    async with admin_engine.connect() as conn:
+        reporter = (
+            await conn.execute(
+                text("SELECT reporter_user_id FROM listing_reports WHERE listing_id = :i"),
+                {"i": listing["id"]},
+            )
+        ).scalar_one()
+    async with get_sessionmaker()() as s, s.begin():
+        data = await privacy.build_export(s, reporter, now=clock.utcnow())
+    assert "scam" in str(data)
+    async with get_sessionmaker()() as s, s.begin(), system_context(s):
+        hasher = Hasher.from_settings(get_settings())
+        await privacy.erase_rows(s, hasher, reporter, now=clock.utcnow())
+    async with admin_engine.connect() as conn:
+        left = await conn.execute(
+            text("SELECT reporter_user_id FROM listing_reports WHERE listing_id = :i"),
+            {"i": listing["id"]},
+        )
+        assert left.scalar_one() is None

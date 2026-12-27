@@ -78,6 +78,7 @@ EXPORT_SPEC: tuple[tuple[str, str], ...] = (
         "dispute_events t WHERE t.customer_ref = :r AND t.visibility = 'parties'",
     ),
     ("reports_filed", "reports t WHERE t.reporter_user_id = :u"),
+    ("listing_reports_filed", "listing_reports t WHERE t.reporter_user_id = :u"),
     ("uploaded_files", "media_assets t WHERE t.owner_user_id = :u"),
 )
 
@@ -345,6 +346,10 @@ async def erase_rows(
         "receipt_media_id = NULL WHERE owner_ref = :r",
     )
     await run("reports", "UPDATE reports SET reporter_user_id = NULL WHERE reporter_user_id = :u")
+    await run(
+        "listing_reports",
+        "UPDATE listing_reports SET reporter_user_id = NULL WHERE reporter_user_id = :u",
+    )
     await run(
         "users",
         "UPDATE users SET display_name = NULL, status = 'deleted', deleted_at = :n, "
