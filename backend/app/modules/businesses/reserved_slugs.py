@@ -50,6 +50,7 @@ ROUTES = frozenset(
         "feed",
         "files",
         "find",
+        "fleet",
         "ftp",
         "health",
         "help",

@@ -55,7 +55,22 @@ def _check(table: str, name: str, sql: str) -> sa.CheckConstraint:
     return sa.CheckConstraint(sql, name=op.f(f"ck_{table}_{name}"))
 
 
+def _slug_check(extra_excluded: frozenset[str] = frozenset()) -> None:
+    """`/fleet` is now a web route, so no shop may take it as its address."""
+    from app.modules.businesses.reserved_slugs import HARD_RESERVED, RESERVED_PREFIXES
+
+    reserved = ", ".join(f"'{w}'" for w in sorted(HARD_RESERVED - extra_excluded))
+    prefixes = " AND ".join(f"slug NOT LIKE '{p}%'" for p in RESERVED_PREFIXES)
+    op.execute("ALTER TABLE businesses DROP CONSTRAINT ck_businesses_slug_reserved")
+    # NOT VALID: a shop that claimed the word earlier keeps its printed address.
+    op.execute(
+        "ALTER TABLE businesses ADD CONSTRAINT ck_businesses_slug_reserved "
+        f"CHECK (slug <> ALL (ARRAY[{reserved}]) AND {prefixes}) NOT VALID"
+    )
+
+
 def upgrade() -> None:
+    _slug_check()
     op.create_table(
         "organizations",
         _id(),
@@ -235,5 +250,6 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    _slug_check(frozenset({"fleet"}))
     for table in reversed(TABLES):
         op.drop_table(table)
