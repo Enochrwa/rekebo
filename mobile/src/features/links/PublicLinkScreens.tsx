@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ScrollView, Text, View } from 'react-native';
 import { useAuthManager } from '@/auth/auth-provider';
 import { ChainBadge, Timeline } from '@/features/devices/Timeline';
+import { ValueSummary } from '@/features/tradein/Value';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { Banner, Card, Heading, Loading, Muted, RetryBlock, useTheme } from '@/ui';
@@ -51,6 +52,12 @@ export function SharedPassportScreen({ token }: { token: string }) {
     retry: false,
     queryFn: () => call(auth.client.GET('/v1/public/shared/{token}', { params: { path: { token }, query: { lang: locale as Lang } } })),
   });
+  const resale = useQuery({
+    queryKey: ['shared-passport-value', token],
+    retry: false,
+    enabled: !!q.data?.value_included,
+    queryFn: () => call(auth.client.GET('/v1/public/shared/{token}/value', { params: { path: { token } } })),
+  });
   if (q.isPending) return <Loading />;
   if (q.isError) return <Shell><Missing error={q.error} onRetry={() => void q.refetch()} /></Shell>;
   const d = q.data;
@@ -61,6 +68,8 @@ export function SharedPassportScreen({ token }: { token: string }) {
       <Muted>{[d.category, ...ends].join(' · ')}</Muted>
       <Muted>{t('link.expires', { date: new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(d.expires_at)) })}</Muted>
       <ChainBadge chain={d.chain} />
+      {resale.data ? <ValueSummary value={resale.data.value} /> : null}
+      {resale.data && resale.data.shop_records !== null ? <Muted>{t('value.shopRecords', { count: resale.data.shop_records })}</Muted> : null}
       <Timeline events={d.events} />
     </Shell>
   );

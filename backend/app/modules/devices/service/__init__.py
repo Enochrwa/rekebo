@@ -992,6 +992,22 @@ async def start_transfer(
     return transfer, code
 
 
+async def transfer_matches(
+    session: AsyncSession, transfer_id: UUID, code: str, *, now: datetime
+) -> bool:
+    """Is `code` the live one for this hand-over? Lets a flow refuse a code for another device."""
+    normal = normalise_public_code(code)
+    async with system_context(session):
+        found = await repo.transfer_by_code(session, _digest(normal)) if normal else None
+    return (
+        found is not None
+        and found.id == transfer_id
+        and found.cancelled_at is None
+        and found.accepted_at is None
+        and found.expires_at > now
+    )
+
+
 async def pending_transfer(
     session: AsyncSession, owner_ref: str, device_id: UUID, *, now: datetime
 ) -> DeviceTransfer | None:

@@ -761,7 +761,8 @@
       "partOrders": "[rw-todo] Part requests",
       "partAsks": "[rw-todo] Requests to you",
       "payouts": "[rw-todo] Payouts",
-      "sell": "[rw-todo] Sell devices"
+      "sell": "[rw-todo] Sell devices",
+      "tradeIns": "[rw-todo] Trade-ins"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -1540,6 +1541,22 @@
       "already_reported": "[rw-todo] You already reported this listing.",
       "own": "[rw-todo] You cannot report your own shop’s listing.",
       "sale_already_verified": "[rw-todo] The buyer has already confirmed this sale."
+    },
+    "tradein": {
+      "not_found": "[rw-todo] That trade-in is not available.",
+      "wrong_state": "[rw-todo] This trade-in has changed. Refresh and try again.",
+      "already_open": "[rw-todo] This device already has a trade-in open.",
+      "limit_reached": "[rw-todo] Finish one of your trade-ins first.",
+      "daily_limit": "[rw-todo] That is enough for today. Try again tomorrow.",
+      "transfer_pending": "[rw-todo] Cancel the open hand-over of this device first.",
+      "district_invalid": "[rw-todo] Choose a district.",
+      "own": "[rw-todo] This is your own shop or trade-in.",
+      "verification_required": "[rw-todo] Only verified shops can make offers.",
+      "enough_offers": "[rw-todo] This trade-in already has enough offers.",
+      "offer_not_found": "[rw-todo] That offer is no longer there.",
+      "same_amount": "[rw-todo] Enter a different amount.",
+      "revision_pending": "[rw-todo] The new amount has not been agreed yet.",
+      "code_wrong": "[rw-todo] That code does not match this trade-in."
     }
   },
   "requests": {
@@ -1728,7 +1745,14 @@
       "commission_upheld": "[rw-todo] Your commission challenge was agreed",
       "commission_rejected": "[rw-todo] Your commission challenge was not agreed",
       "listing_hidden": "[rw-todo] A listing was hidden for checking",
-      "listing_confirm_due": "[rw-todo] {count} listing(s) need confirming"
+      "listing_confirm_due": "[rw-todo] {count} listing(s) need confirming",
+      "tradein_offer": "[rw-todo] A shop made an offer for your device",
+      "tradein_revised": "[rw-todo] A shop changed its offer: please look",
+      "tradein_completed": "[rw-todo] Your trade-in is complete",
+      "tradein_closed": "[rw-todo] Your trade-in has ended",
+      "tradein_shop_new": "[rw-todo] A new trade-in is waiting for offers",
+      "tradein_shop_accepted": "[rw-todo] Your trade-in offer was accepted",
+      "tradein_shop_closed": "[rw-todo] A trade-in you answered has ended"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -2325,7 +2349,8 @@
       "scopes": {
         "identity": "[rw-todo] Make, model and last 4 digits",
         "health": "[rw-todo] Condition answers",
-        "history": "[rw-todo] Verified history"
+        "history": "[rw-todo] Verified history",
+        "value": "[rw-todo] Estimated resale value"
       }
     },
     "transfer": {
@@ -3758,6 +3783,92 @@
     "hide": "[rw-todo] Hide",
     "restore": "[rw-todo] Restore",
     "queueEmpty": "[rw-todo] Nothing to review.",
-    "numbers": "[rw-todo] Verified sales: {verified} of {target}. For sale: {published}. Marked sold: {sold}."
+    "numbers": "[rw-todo] Verified sales: {verified} of {target}. For sale: {published}. Marked sold: {sold}. Trade-ins completed: {trades}.",
+    "model": "[rw-todo] Model",
+    "otherModel": "[rw-todo] Not in the list"
+  },
+  "tradeIn": {
+    "title": "[rw-todo] Trade-ins",
+    "intro": "[rw-todo] Ask shops what they would pay for your device. You choose; nothing is paid through Rekebo.",
+    "start": "[rw-todo] Trade in this device",
+    "upgrade": "[rw-todo] Trade in towards this",
+    "upgradeFor": "[rw-todo] Upgrading to: {title}",
+    "upgradeGone": "[rw-todo] That device is no longer for sale.",
+    "youPay": "[rw-todo] You would pay about {amount}",
+    "device": "[rw-todo] Your device",
+    "chooseDevice": "[rw-todo] Choose a device",
+    "noDevices": "[rw-todo] Register a device first, so its Passport can change hands.",
+    "district": "[rw-todo] District",
+    "condition": "[rw-todo] Condition",
+    "note": "[rw-todo] Anything the shop should know",
+    "privacy": "[rw-todo] Shops see the device and its condition, never your name or number. Do not write them in the note.",
+    "send": "[rw-todo] Ask for offers",
+    "none": "[rw-todo] No trade-ins yet.",
+    "open": "[rw-todo] Open",
+    "more": "[rw-todo] Show more",
+    "until": "[rw-todo] Open until {date}",
+    "offers": "[rw-todo] Offers",
+    "offerCount": "[rw-todo] {count} offer(s)",
+    "accept": "[rw-todo] Accept this offer",
+    "accepted": "[rw-todo] Accepted",
+    "declined": "[rw-todo] Not chosen",
+    "offerNote": "[rw-todo] Offers are checked again when the shop sees the device.",
+    "revised": "[rw-todo] After seeing the device the shop offers {amount}.",
+    "agree": "[rw-todo] Agree to the new amount",
+    "refuse": "[rw-todo] Refuse and end",
+    "getCode": "[rw-todo] Get my hand-over code",
+    "code": "[rw-todo] Hand-over code: {code}",
+    "codeHint": "[rw-todo] Give it only at the shop counter, after you have the money or the new device.",
+    "cancel": "[rw-todo] Cancel this trade-in",
+    "status": {
+      "open": "[rw-todo] Waiting for offers",
+      "accepted": "[rw-todo] Offer accepted",
+      "completed": "[rw-todo] Completed",
+      "cancelled": "[rw-todo] Cancelled",
+      "expired": "[rw-todo] Expired"
+    },
+    "shop": {
+      "title": "[rw-todo] Trade-ins",
+      "toAnswer": "[rw-todo] To answer",
+      "answered": "[rw-todo] Answered",
+      "empty": "[rw-todo] Nothing here yet.",
+      "verify": "[rw-todo] Only verified shops can make offers.",
+      "sellerSays": "[rw-todo] As the owner describes it",
+      "amount": "[rw-todo] Your offer (RWF)",
+      "note": "[rw-todo] Note to the owner",
+      "send": "[rw-todo] Send offer",
+      "change": "[rw-todo] Change offer",
+      "withdraw": "[rw-todo] Withdraw offer",
+      "yours": "[rw-todo] Your offer: {amount}",
+      "waiting": "[rw-todo] Waiting for the owner to agree to {amount}",
+      "revise": "[rw-todo] Change the amount after inspection",
+      "enterCode": "[rw-todo] Owner’s hand-over code",
+      "complete": "[rw-todo] I have the device",
+      "received": "[rw-todo] You now hold this device and its Passport.",
+      "resell": "[rw-todo] List it for sale",
+      "guide": "[rw-todo] What similar devices go for"
+    }
+  },
+  "value": {
+    "title": "[rw-todo] Device value",
+    "intro": "[rw-todo] From prices seen on Rekebo for this model. An estimate, not an offer.",
+    "anyCondition": "[rw-todo] Any condition",
+    "resale": "[rw-todo] Resale",
+    "tradeIn": "[rw-todo] Shops paid for trade-ins",
+    "range": "[rw-todo] {low} to {high}",
+    "middle": "[rw-todo] Middle: {mid}",
+    "confidence": {
+      "low": "[rw-todo] Low confidence",
+      "medium": "[rw-todo] Medium confidence",
+      "high": "[rw-todo] High confidence"
+    },
+    "basis": "[rw-todo] {observations} prices from {shops} shops, {sales} of them paid",
+    "mixed": "[rw-todo] Too few in this condition, so all conditions are included.",
+    "asOf": "[rw-todo] As of {date}",
+    "history": "[rw-todo] Resale middle price by month",
+    "paid": "[rw-todo] You paid {amount}",
+    "notEnough": "[rw-todo] Not enough prices for this model yet. We show nothing rather than guess.",
+    "noModel": "[rw-todo] This device has no listed model, so it cannot be compared.",
+    "shopRecords": "[rw-todo] {count} record(s) written by shops"
   }
 }

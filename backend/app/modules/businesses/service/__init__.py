@@ -202,3 +202,8 @@ async def set_plan(session: AsyncSession, *, business_id: UUID, plan_id: UUID) -
     """Billing's only write into a shop. Caller must have set the RLS context to this shop."""
     (await get_business(session, business_id)).plan_id = plan_id
     await session.flush()
+
+
+async def category_ids(session: AsyncSession, business_id: UUID) -> list[UUID]:
+    """The kinds of work a shop does. Caller has proven membership."""
+    return await repo.category_ids_of(session, business_id)

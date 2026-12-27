@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Image, Linking, ScrollView, Text, View } from 'react-native';
 import { useAuthManager } from '@/auth/auth-provider';
@@ -6,6 +7,7 @@ import { type T } from '@/features/devices/model';
 import { money } from '@/features/quotes/model';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
+import { push } from '@/lib/nav';
 import { Banner, Button, Chip, ErrorBanner, Heading, Loading, Muted, RetryBlock, useTheme } from '@/ui';
 import { ChecksList, GradePair } from './common';
 
@@ -17,6 +19,7 @@ export function ListingScreen({ id }: { id: string }) {
   const tt = t as unknown as T;
   const th = useTheme();
   const auth = useAuthManager();
+  const router = useRouter();
   const [reporting, setReporting] = useState(false);
   const listing = useQuery({
     queryKey: ['market', 'listing', id, locale],
@@ -42,6 +45,7 @@ export function ListingScreen({ id }: { id: string }) {
           <Heading>{l.title}</Heading>
           <Text style={{ color: th.text, fontSize: 24, fontWeight: '700' }}>{money(l.price, l.currency)}</Text>
           <Muted>{l.warranty_days ? tt('market.warranty', { days: l.warranty_days }) : tt('market.noWarranty')}</Muted>
+          <Button title={tt('tradeIn.upgrade')} variant="secondary" testID="upgrade" onPress={() => push(router, `/trade-ins/new?listing=${l.id}`)} />
           <GradePair listing={l} />
           <ChecksList listing={l} />
           {l.defects ? <View><Heading>{tt('market.defects')}</Heading><Text style={text}>{l.defects}</Text></View> : null}

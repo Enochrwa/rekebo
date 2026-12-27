@@ -26,6 +26,7 @@ from app.modules.marketplace.models import (
     DeviceListing,
     ListingReport,
 )
+from app.modules.marketplace.service import tradein, valuation
 from app.modules.marketplace.service.grading import (
     GRADES,
     Checks,
@@ -54,6 +55,8 @@ __all__ = [
     "DeviceListing",
     "ListingFields",
     "supported_grade",
+    "tradein",
+    "valuation",
 ]
 
 
@@ -126,10 +129,11 @@ async def _resolve_device(
     if data.device_id is None:
         row.device_id, row.device_owner_ref = None, None
         row.category_id, row.device_model_id = data.category_id, data.device_model_id
-        if data.device_model_id and not await devices.models_by_ids(
-            session, [data.device_model_id]
-        ):
-            raise AppError("device.model_invalid", status=422, title="Unknown device model")
+        if data.device_model_id:
+            found = await devices.models_by_ids(session, [data.device_model_id])
+            # Values are compared per model, so a model of another kind of device is refused.
+            if not found or found[0].category_id != data.category_id:
+                raise AppError("device.model_invalid", status=422, title="Unknown device model")
         return
     if data.device_id != row.device_id:
         device, _ = await devices.get_mine(session, owner_ref, data.device_id)
@@ -454,6 +458,23 @@ async def public_one(session: AsyncSession, listing_id: UUID, *, now: datetime) 
     return row
 
 
+async def listing_brief(
+    session: AsyncSession, listing_id: UUID, *, now: datetime
+) -> tuple[DeviceListing, bool] | None:
+    """A listing someone is upgrading towards, and whether it can still be bought."""
+    async with system_context(session):
+        row = await repo.get(session, listing_id)
+    if row is None:
+        return None
+    available = (
+        row.status == "published"
+        and row.hidden_at is None
+        and is_current(row, now)
+        and bool(await _still_held(session, [row], now))
+    )
+    return row, available
+
+
 async def open_reports(session: AsyncSession, ids: list[UUID]) -> dict[UUID, list[str]]:
     if not ids:
         return {}
@@ -541,3 +562,37 @@ async def numbers(session: AsyncSession) -> SalesNumbers:
 async def quiet_shops(session: AsyncSession, *, now: datetime) -> list[tuple[UUID, int]]:
     """Shops with listings about to drop out of sight. Requires the system context."""
     return await repo.quiet(session, confirmed_before=now - REMIND_AFTER)
+
+
+# --- the value tracker ------------------------------------------------------------------------
+
+
+async def price_observations(
+    session: AsyncSession, model_id: UUID, *, now: datetime, exclude_device: UUID | None = None
+) -> list[valuation.Observation]:
+    """Every price seen for this model. No ids of people; the caller only publishes ranges."""
+    since = now - valuation.WINDOW - timedelta(days=31 * valuation.HISTORY_MONTHS)
+    async with system_context(session):
+        listings = await repo.priced_listings(
+            session, model_id, since=since, fresh_after=now - LIVE_FOR
+        )
+        trades = await repo.completed_trade_ins(session, model_id, since=since)
+    verified = await verified_among(session, listings)
+    out = []
+    for row in listings:
+        if exclude_device and row.device_id == exclude_device:
+            continue
+        if row.status == "sold":
+            kind: valuation.Kind = "verified_sale" if row.id in verified else "sale"
+            at = row.sold_at
+        else:
+            kind, at = "asking", row.published_at
+        if at is not None:
+            grade = row.inspected_grade or row.declared_grade
+            out.append(valuation.Observation(row.price, row.business_id, kind, grade, at))
+    out += [
+        valuation.Observation(o.amount, o.business_id, "trade", t.grade, t.completed_at)
+        for t, o in trades
+        if t.completed_at is not None and not (exclude_device and t.device_id == exclude_device)
+    ]
+    return out

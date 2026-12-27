@@ -761,7 +761,8 @@
       "partOrders": "Demandes de pièces",
       "partAsks": "Demandes reçues",
       "payouts": "Versements",
-      "sell": "Vendre des appareils"
+      "sell": "Vendre des appareils",
+      "tradeIns": "Reprises"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -1540,6 +1541,22 @@
       "already_reported": "Vous avez déjà signalé cette annonce.",
       "own": "Vous ne pouvez pas signaler votre propre annonce.",
       "sale_already_verified": "L’acheteur a déjà confirmé la vente."
+    },
+    "tradein": {
+      "not_found": "Cette reprise n’est pas disponible.",
+      "wrong_state": "Cette reprise a changé. Actualisez puis réessayez.",
+      "already_open": "Une reprise est déjà ouverte pour cet appareil.",
+      "limit_reached": "Terminez d’abord une de vos reprises.",
+      "daily_limit": "C’est assez pour aujourd’hui. Réessayez demain.",
+      "transfer_pending": "Annulez d’abord la remise en cours de cet appareil.",
+      "district_invalid": "Choisissez un district.",
+      "own": "C’est votre propre boutique ou reprise.",
+      "verification_required": "Seules les boutiques vérifiées peuvent faire des offres.",
+      "enough_offers": "Cette reprise a déjà assez d’offres.",
+      "offer_not_found": "Cette offre n’existe plus.",
+      "same_amount": "Saisissez un montant différent.",
+      "revision_pending": "Le nouveau montant n’est pas encore accepté.",
+      "code_wrong": "Ce code ne correspond pas à cette reprise."
     }
   },
   "requests": {
@@ -1728,7 +1745,14 @@
       "commission_upheld": "Votre contestation de commission est acceptée",
       "commission_rejected": "Votre contestation de commission est refusée",
       "listing_hidden": "Une annonce a été masquée pour vérification",
-      "listing_confirm_due": "{count} annonce(s) à confirmer"
+      "listing_confirm_due": "{count} annonce(s) à confirmer",
+      "tradein_offer": "Une boutique a fait une offre pour votre appareil",
+      "tradein_revised": "Une boutique a modifié son offre : à vérifier",
+      "tradein_completed": "Votre reprise est terminée",
+      "tradein_closed": "Votre reprise est close",
+      "tradein_shop_new": "Une nouvelle reprise attend des offres",
+      "tradein_shop_accepted": "Votre offre de reprise est acceptée",
+      "tradein_shop_closed": "Une reprise à laquelle vous avez répondu est close"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -2325,7 +2349,8 @@
       "scopes": {
         "identity": "Marque, modèle et 4 derniers chiffres",
         "health": "Réponses sur l'état",
-        "history": "Historique vérifié"
+        "history": "Historique vérifié",
+        "value": "Valeur de revente estimée"
       }
     },
     "transfer": {
@@ -3758,6 +3783,92 @@
     "hide": "Masquer",
     "restore": "Rétablir",
     "queueEmpty": "Rien à vérifier.",
-    "numbers": "Ventes vérifiées : {verified} sur {target}. En vente : {published}. Marquées vendues : {sold}."
+    "numbers": "Ventes vérifiées : {verified} sur {target}. En vente : {published}. Marquées vendues : {sold}. Reprises terminées : {trades}.",
+    "model": "Modèle",
+    "otherModel": "Pas dans la liste"
+  },
+  "tradeIn": {
+    "title": "Reprises",
+    "intro": "Demandez aux boutiques ce qu’elles paieraient pour votre appareil. Vous choisissez ; aucun paiement ne passe par Rekebo.",
+    "start": "Faire reprendre cet appareil",
+    "upgrade": "Échanger contre cet appareil",
+    "upgradeFor": "Échange contre : {title}",
+    "upgradeGone": "Cet appareil n’est plus en vente.",
+    "youPay": "Vous paieriez environ {amount}",
+    "device": "Votre appareil",
+    "chooseDevice": "Choisissez un appareil",
+    "noDevices": "Enregistrez d’abord un appareil pour que son passeport puisse changer de main.",
+    "district": "District",
+    "condition": "État",
+    "note": "Ce que la boutique doit savoir",
+    "privacy": "Les boutiques voient l’appareil et son état, jamais votre nom ni votre numéro. Ne les écrivez pas dans la note.",
+    "send": "Demander des offres",
+    "none": "Aucune reprise pour le moment.",
+    "open": "Ouvrir",
+    "more": "Voir plus",
+    "until": "Ouverte jusqu’au {date}",
+    "offers": "Offres",
+    "offerCount": "{count} offre(s)",
+    "accept": "Accepter cette offre",
+    "accepted": "Acceptée",
+    "declined": "Non retenue",
+    "offerNote": "Les offres sont revérifiées quand la boutique voit l’appareil.",
+    "revised": "Après avoir vu l’appareil, la boutique propose {amount}.",
+    "agree": "Accepter le nouveau montant",
+    "refuse": "Refuser et terminer",
+    "getCode": "Obtenir mon code de remise",
+    "code": "Code de remise : {code}",
+    "codeHint": "Donnez-le uniquement au comptoir, après avoir reçu l’argent ou le nouvel appareil.",
+    "cancel": "Annuler cette reprise",
+    "status": {
+      "open": "En attente d’offres",
+      "accepted": "Offre acceptée",
+      "completed": "Terminée",
+      "cancelled": "Annulée",
+      "expired": "Expirée"
+    },
+    "shop": {
+      "title": "Reprises",
+      "toAnswer": "À traiter",
+      "answered": "Traitées",
+      "empty": "Rien pour le moment.",
+      "verify": "Seules les boutiques vérifiées peuvent faire des offres.",
+      "sellerSays": "Selon la description du propriétaire",
+      "amount": "Votre offre (RWF)",
+      "note": "Note au propriétaire",
+      "send": "Envoyer l’offre",
+      "change": "Modifier l’offre",
+      "withdraw": "Retirer l’offre",
+      "yours": "Votre offre : {amount}",
+      "waiting": "En attente de l’accord du propriétaire pour {amount}",
+      "revise": "Modifier le montant après inspection",
+      "enterCode": "Code de remise du propriétaire",
+      "complete": "J’ai reçu l’appareil",
+      "received": "Vous détenez maintenant cet appareil et son passeport.",
+      "resell": "Le mettre en vente",
+      "guide": "Prix d’appareils similaires"
+    }
+  },
+  "value": {
+    "title": "Valeur de l’appareil",
+    "intro": "D’après les prix observés sur Rekebo pour ce modèle. Une estimation, pas une offre.",
+    "anyCondition": "Tout état",
+    "resale": "Revente",
+    "tradeIn": "Reprises payées par les boutiques",
+    "range": "De {low} à {high}",
+    "middle": "Médiane : {mid}",
+    "confidence": {
+      "low": "Confiance faible",
+      "medium": "Confiance moyenne",
+      "high": "Confiance élevée"
+    },
+    "basis": "{observations} prix de {shops} boutiques, dont {sales} payés",
+    "mixed": "Trop peu dans cet état : tous les états sont inclus.",
+    "asOf": "Au {date}",
+    "history": "Prix médian de revente par mois",
+    "paid": "Vous avez payé {amount}",
+    "notEnough": "Pas encore assez de prix pour ce modèle. Nous préférons ne rien afficher que deviner.",
+    "noModel": "Cet appareil n’a pas de modèle répertorié : comparaison impossible.",
+    "shopRecords": "{count} inscription(s) faite(s) par des boutiques"
   }
 }

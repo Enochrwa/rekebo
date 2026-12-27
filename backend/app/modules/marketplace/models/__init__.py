@@ -121,3 +121,78 @@ class ListingReport(IdMixin, TimestampMixin, Base):
     )
     reason: Mapped[str] = mapped_column(String(20), nullable=False)
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+TRADE_IN_STATUSES = ("open", "accepted", "completed", "cancelled", "expired")
+OFFER_STATUSES = ("offered", "accepted", "declined", "withdrawn")
+
+
+class TradeIn(IdMixin, TimestampMixin, Base):
+    """A person asking shops what they would pay for a device they hold (Sprint 20, ADR-0039).
+    It belongs to the person: no shop owns it, and it carries no name or phone number."""
+
+    __tablename__ = "trade_ins"
+    __table_args__ = (
+        CheckConstraint(_in("status", TRADE_IN_STATUSES), name="status"),
+        CheckConstraint("grade IN ('a','b','c','d')", name="grade"),
+        Index("ix_trade_ins_owner", "owner_ref", "id"),
+        Index("ix_trade_ins_board", "status", "district_id", "id"),
+        Index("ix_trade_ins_model", "device_model_id", "completed_at"),
+        Index(
+            "uq_trade_ins_device_live",
+            "device_id",
+            unique=True,
+            postgresql_where=text("status IN ('open','accepted') AND device_id IS NOT NULL"),
+        ),
+    )
+
+    owner_ref: Mapped[str] = mapped_column(String(80), nullable=False)
+    user_id: Mapped[UUID | None] = mapped_column(UUIDType, _fk("users", ondelete="SET NULL"))
+    device_id: Mapped[UUID | None] = mapped_column(UUIDType, _fk("devices", ondelete="SET NULL"))
+    category_id: Mapped[UUID] = mapped_column(UUIDType, _fk("categories"), nullable=False)
+    device_model_id: Mapped[UUID | None] = mapped_column(UUIDType, _fk("device_models"))
+    district_id: Mapped[UUID] = mapped_column(UUIDType, _fk("admin_areas"), nullable=False)
+    checks: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    grade: Mapped[str] = mapped_column(String(1), nullable=False)
+    note: Mapped[str] = mapped_column(String(300), nullable=False, server_default="")
+    target_listing_id: Mapped[UUID | None] = mapped_column(
+        UUIDType, _fk("device_listings", ondelete="SET NULL")
+    )
+    status: Mapped[str] = mapped_column(String(10), nullable=False, server_default="open")
+    accepted_offer_id: Mapped[UUID | None] = mapped_column(UUIDType)
+    transfer_id: Mapped[UUID | None] = mapped_column(
+        UUIDType, _fk("device_transfers", ondelete="SET NULL")
+    )
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class TradeInOffer(IdMixin, TimestampMixin, Base):
+    __tablename__ = "trade_in_offers"
+    __table_args__ = (
+        CheckConstraint(_in("status", OFFER_STATUSES), name="status"),
+        CheckConstraint("amount > 0", name="amount"),
+        CheckConstraint("revised_amount IS NULL OR revised_amount > 0", name="revised_amount"),
+        Index("ix_trade_in_offers_shop", "business_id", "trade_in_id"),
+        Index(
+            "uq_trade_in_offers_live",
+            "trade_in_id",
+            "business_id",
+            unique=True,
+            postgresql_where=text("status IN ('offered','accepted')"),
+        ),
+    )
+
+    business_id: Mapped[UUID] = mapped_column(UUIDType, _fk("businesses"), nullable=False)
+    trade_in_id: Mapped[UUID] = mapped_column(
+        UUIDType, _fk("trade_ins", ondelete="CASCADE"), nullable=False
+    )
+    created_by_user_id: Mapped[UUID | None] = mapped_column(
+        UUIDType, _fk("users", ondelete="SET NULL")
+    )
+    amount: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    currency: Mapped[str] = mapped_column(String(3), nullable=False, server_default="RWF")
+    note: Mapped[str] = mapped_column(String(300), nullable=False, server_default="")
+    status: Mapped[str] = mapped_column(String(10), nullable=False, server_default="offered")
+    revised_amount: Mapped[int | None] = mapped_column(BigInteger)
+    revision_note: Mapped[str] = mapped_column(String(300), nullable=False, server_default="")

@@ -197,6 +197,9 @@ class LinkedDeviceOut(BaseModel):
 
 class ShareIn(BaseModel):
     scope: list[Scope] = Field(min_length=1, max_length=3)
+    # Also show the estimated resale value (ADR-0039). Kept out of `scope`, whose values
+    # clients already in people's hands treat as a closed set.
+    include_value: bool = False
     days: int = Field(default=7, ge=1, le=365)
     business_slug: str | None = Field(default=None, max_length=32)
 
@@ -206,6 +209,7 @@ class ShareOut(BaseModel):
     grantee_type: Literal["link", "business"]
     shop: ShopMention | None
     scope: list[Scope]
+    value_included: bool = False
     created_at: datetime
     expires_at: datetime
     revoked_at: datetime | None
@@ -262,6 +266,7 @@ class SharedPassportOut(BaseModel):
     model_name: str | None
     status: Literal["active", "disposed"]
     scope: list[Scope]
+    value_included: bool = False
     expires_at: datetime
     imei_last4: str | None
     serial_last4: str | None

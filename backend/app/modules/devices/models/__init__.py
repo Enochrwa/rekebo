@@ -30,7 +30,7 @@ from app.db.base import Base, IdMixin, TimestampMixin
 DEVICE_STATUSES = ("active", "retired", "disposed")
 ACQUIRED_FROM = ("shop_new", "shop_used", "private", "gift", "other")
 OWNERSHIP_SOURCES = ("registered", "repair", "transfer")
-SCOPES = ("identity", "health", "history")
+SCOPES = ("identity", "health", "history", "value")
 GRANTEE_TYPES = ("link", "business")
 
 
@@ -196,7 +196,8 @@ class ShareGrant(IdMixin, Base):
             name="grantee",
         ),
         CheckConstraint(
-            "scope <@ ARRAY['identity','health','history']::varchar[] AND cardinality(scope) >= 1",
+            "scope <@ ARRAY['identity','health','history','value']::varchar[] "
+            "AND cardinality(scope) >= 1",
             name="scope",
         ),
         Index("uq_share_grants_token", "token_hash", unique=True),

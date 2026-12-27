@@ -19,7 +19,7 @@ import { ChecksFields, field, fieldLabel, GradePair, type ShopListing, type T } 
 type Body = components['schemas']['ListingIn'];
 const digits = (v: string) => v.replace(/\D/g, '');
 
-export function SellDesk({ businessId }: { businessId: string }) {
+export function SellDesk({ businessId, device }: { businessId: string; device?: string }) {
   const t = useTranslations() as unknown as T;
   const lang = useLocale() as 'en';
   const auth = useAuthManager();
@@ -27,7 +27,7 @@ export function SellDesk({ businessId }: { businessId: string }) {
   const shop = useShop(businessId).data;
   const manage = shop?.my_role === 'owner' || shop?.my_role === 'manager';
   const inspector = (manage || shop?.my_role === 'technician') && (shop?.verification_tier === 'verified' || shop?.verification_tier === 'trusted');
-  const [editing, setEditing] = useState<ShopListing | 'new' | null>(null);
+  const [editing, setEditing] = useState<ShopListing | 'new' | null>(device ? 'new' : null);
   const key = ['biz', businessId, 'listings'];
   const list = useInfiniteQuery({
     queryKey: [...key, lang],
@@ -42,7 +42,7 @@ export function SellDesk({ businessId }: { businessId: string }) {
     <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
       <h1 className="text-2xl font-bold">{t('market.sellTitle')}</h1>
       {editing ? (
-        <ListingForm key={editing === 'new' ? 'new' : editing.id} businessId={businessId} listing={editing === 'new' ? null : editing} onDone={done} onCancel={() => setEditing(null)} />
+        <ListingForm key={editing === 'new' ? 'new' : editing.id} businessId={businessId} listing={editing === 'new' ? null : editing} initialDevice={editing === 'new' ? (device ?? '') : ''} onDone={done} onCancel={() => setEditing(null)} />
       ) : manage ? <Button onClick={() => setEditing('new')}>{t('market.add')}</Button> : null}
       <Problem error={list.error} />
       {list.isSuccess && items.length === 0 ? <p className="text-sm text-gray-600">{t('market.noListings')}</p> : null}
@@ -110,11 +110,11 @@ function Row({ businessId, listing: l, manage, inspector, onEdit, onChanged }: {
   );
 }
 
-function ListingForm({ businessId, listing, onDone, onCancel }: { businessId: string; listing: ShopListing | null; onDone: () => void; onCancel: () => void }) {
+function ListingForm({ businessId, listing, initialDevice, onDone, onCancel }: { businessId: string; listing: ShopListing | null; initialDevice: string; onDone: () => void; onCancel: () => void }) {
   const t = useTranslations() as unknown as T;
   const auth = useAuthManager();
   const categories = useDeviceCategories();
-  const [device, setDevice] = useState(listing?.device_id ?? '');
+  const [device, setDevice] = useState(listing?.device_id ?? initialDevice);
   const [category, setCategory] = useState(listing?.category_id ?? '');
   const [title, setTitle] = useState(listing?.title ?? '');
   const [price, setPrice] = useState(listing ? String(listing.price) : '');
@@ -126,18 +126,23 @@ function ListingForm({ businessId, listing, onDone, onCancel }: { businessId: st
   const [about, setAbout] = useState(listing?.description ?? '');
   const [photos, setPhotos] = useState<Photo[]>(listing?.photos.map((p) => ({ id: p.id, previewUrl: pickVariant(p.variants, ['w480'])?.url ?? '' })) ?? []);
   const intent = useRef({ for: '', key: '' });
+  const [model, setModel] = useState(listing?.device_model_id ?? '');
   const mine = useQuery({ queryKey: ['me', 'devices'], queryFn: async () => unwrap(await auth.client.GET('/v1/me/devices', { params: { query: {} } })) });
   const best = supportedGrade(checks);
   // Never claim more than the answers support; a seller may still choose to claim less.
   const grade = chosen && chosen >= best ? chosen : best;
   const linked = mine.data?.items.find((d) => d.id === device);
   const categoryId = linked?.category_id ?? category;
+  const models = useQuery({
+    queryKey: ['device-models', categoryId], enabled: !!categoryId && !device,
+    queryFn: async () => unwrap(await auth.client.GET('/v1/device-models', { params: { query: { category_id: categoryId } } })),
+  });
   const save = useMutation({
     mutationFn: async () => {
       const body: Body = {
         category_id: categoryId, title, price: Number(price), declared_grade: grade, checks,
         defects, parts_replaced: parts, description: about, warranty_days: Number(warranty || 0),
-        device_id: device || null, device_model_id: listing?.device_model_id ?? null, photo_ids: photos.map((p) => p.id),
+        device_id: device || null, device_model_id: model || null, photo_ids: photos.map((p) => p.id),
       };
       if (listing) return unwrap(await auth.client.PUT('/v1/businesses/{business_id}/listings/{listing_id}', { params: { path: { business_id: businessId, listing_id: listing.id } }, body }));
       const what = JSON.stringify(body);
@@ -160,9 +165,17 @@ function ListingForm({ businessId, listing, onDone, onCancel }: { businessId: st
       <p className="text-sm text-gray-600">{t('market.passportHint')}</p>
       {!linked ? (
         <label className={fieldLabel}>{t('market.category')}
-          <select className={field} required value={category} onChange={(e) => setCategory(e.target.value)}>
+          <select className={field} required value={category} onChange={(e) => { setCategory(e.target.value); setModel(''); }}>
             <option value="">—</option>
             {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+        </label>
+      ) : null}
+      {!device && models.data?.length ? (
+        <label className={fieldLabel}>{t('market.model')}
+          <select className={field} value={model} onChange={(e) => setModel(e.target.value)}>
+            <option value="">{t('market.otherModel')}</option>
+            {models.data.map((m) => <option key={m.id} value={m.id}>{m.brand} {m.name}</option>)}
           </select>
         </label>
       ) : null}

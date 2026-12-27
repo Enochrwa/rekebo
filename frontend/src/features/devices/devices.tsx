@@ -10,6 +10,7 @@ import { useEffect, useId, useState } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
+import { ValueTracker } from '@/features/tradein/value';
 import { useAuthManager } from '@/features/auth/auth-provider';
 import { useCategories } from '@/features/common/categories';
 import { problemRef } from '@/lib/api-errors';
@@ -270,12 +271,13 @@ function ShareSection({ d }: { d: Device }) {
   const auth = useAuthManager();
   const qc = useQueryClient();
   const [scope, setScope] = useState<Scope[]>(['identity', 'history']);
+  const [includeValue, setIncludeValue] = useState(false);
   const [days, setDays] = useState('7');
   const [shop, setShop] = useState('');
   const [fresh, setFresh] = useState<string | null>(null);
   const list = useQuery({ queryKey: ['me', 'device', d.id, 'shares'], queryFn: async () => unwrap(await auth.client.GET('/v1/me/devices/{device_id}/share-grants', { params: { path: { device_id: d.id } } })) });
   const create = useMutation({
-    mutationFn: async () => unwrap(await auth.client.POST('/v1/me/devices/{device_id}/share-grants', { params: { path: { device_id: d.id } }, body: { scope, days: Number(days) || 7, ...(shop.trim() ? { business_slug: shop.trim().replace(/^\/+/, '') } : {}) } })),
+    mutationFn: async () => unwrap(await auth.client.POST('/v1/me/devices/{device_id}/share-grants', { params: { path: { device_id: d.id } }, body: { scope, include_value: includeValue, days: Number(days) || 7, ...(shop.trim() ? { business_slug: shop.trim().replace(/^\/+/, '') } : {}) } })),
     onSuccess: (g) => { setFresh(g.url ?? null); void qc.invalidateQueries({ queryKey: ['me', 'device', d.id, 'shares'] }); },
   });
   const revoke = useMutation({
@@ -291,6 +293,7 @@ function ShareSection({ d }: { d: Device }) {
         {SCOPES.map((s) => (
           <label key={s} className="flex min-h-12 items-center gap-3"><input type="checkbox" className="size-5" checked={scope.includes(s)} onChange={() => toggle(s)} />{t(`passport.share.scopes.${s}`)}</label>
         ))}
+          <label className="flex min-h-12 items-center gap-3"><input type="checkbox" className="size-5" checked={includeValue} onChange={(e) => setIncludeValue(e.target.checked)} />{t('passport.share.scopes.value')}</label>
       </fieldset>
       <Field label={t('passport.share.days')} inputMode="numeric" value={days} onChange={(e) => setDays(e.target.value)} />
       <Field label={t('passport.share.shopSlug')} value={shop} onChange={(e) => setShop(e.target.value)} />
@@ -311,7 +314,7 @@ function ShareSection({ d }: { d: Device }) {
         {(list.data ?? []).map((g) => (
           <li key={g.id} className="space-y-1 rounded-lg border border-gray-200 p-3 text-sm">
             <p className="font-semibold">{g.shop ? t('passport.share.toShop', { shop: g.shop.name }) : t('passport.share.anyone')}</p>
-            <p>{g.scope.map((s) => t(`passport.share.scopes.${s}`)).join(' · ')}</p>
+            <p>{[...g.scope, ...(g.value_included ? (['value'] as const) : [])].map((s) => t(`passport.share.scopes.${s}`)).join(' · ')}</p>
             <p className="text-gray-600">{g.active ? t('passport.share.active', { date: dayLabel(g.expires_at) }) : t('passport.share.ended')}{g.last_viewed_at ? ` · ${t('passport.share.viewed', { date: dayLabel(g.last_viewed_at) })}` : ''}</p>
             {g.active ? <button type="button" className="min-h-12 text-danger underline" onClick={() => revoke.mutate(g.id)}>{t('passport.share.revoke')}</button> : null}
           </li>
@@ -403,7 +406,10 @@ export function DevicePage({ id }: { id: string }) {
         <p className="text-xs text-gray-600">{t(`passport.status.${d.status}`)}{d.provisional ? ` · ${t('passport.provisional')}` : ''}</p>
       </header>
       {active ? <Link href={`/me/advisor?device=${d.id}`} className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-gray-300 px-4 font-semibold">{t('advisor.open')}</Link> : null}
+      {active ? <Link href={`/me/trade-ins/new?device=${d.id}`} className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-gray-300 px-4 font-semibold">{t('tradeIn.start')}</Link> : null}
+      <Link href="/me/trade-ins" className="block text-sm text-teal-800 underline">{t('tradeIn.title')}</Link>
       <ChainBadge chain={d.chain} t={t} />
+      {active ? <Section title={t('value.title')}><ValueTracker deviceId={d.id} /></Section> : null}
       <Section title={t('passport.detail.history')}><Timeline events={d.events} t={t} /></Section>
       <Section title={t('passport.detail.public')}>
         <p className="text-sm text-gray-600">{t('passport.detail.publicHelp')}</p>

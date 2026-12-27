@@ -33,7 +33,7 @@ export function AdminListingsScreen() {
   const n = numbers.data;
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 48 }}>
-      {n ? <Muted>{tt('market.numbers', { verified: n.verified_sales, target: n.target, published: n.published, sold: n.sold })}</Muted> : null}
+      {n ? <Muted>{tt('market.numbers', { verified: n.verified_sales, target: n.target, published: n.published, sold: n.sold, trades: n.trade_ins_completed })}</Muted> : null}
       <View style={{ flexDirection: 'row', gap: 8 }} accessibilityRole="radiogroup">
         {(['reported', 'hidden'] as const).map((s) => <Chip key={s} label={tt(`market.tab.${s}`)} selected={s === state} testID={`tab-${s}`} onPress={() => setState(s)} />)}
       </View>

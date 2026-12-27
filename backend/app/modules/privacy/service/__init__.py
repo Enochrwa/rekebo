@@ -79,6 +79,11 @@ EXPORT_SPEC: tuple[tuple[str, str], ...] = (
     ),
     ("reports_filed", "reports t WHERE t.reporter_user_id = :u"),
     ("listing_reports_filed", "listing_reports t WHERE t.reporter_user_id = :u"),
+    ("trade_ins", "trade_ins t WHERE t.owner_ref = :r"),
+    (
+        "trade_in_offers",
+        "trade_in_offers t JOIN trade_ins i ON i.id = t.trade_in_id WHERE i.owner_ref = :r",
+    ),
     ("uploaded_files", "media_assets t WHERE t.owner_user_id = :u"),
 )
 
@@ -349,6 +354,16 @@ async def erase_rows(
     await run(
         "listing_reports",
         "UPDATE listing_reports SET reporter_user_id = NULL WHERE reporter_user_id = :u",
+    )
+    # Running trade-ins go. Finished ones stay as prices paid, cut loose from the person.
+    await run("trade_ins", "DELETE FROM trade_ins WHERE owner_ref = :r AND status <> 'completed'")
+    await run(
+        "trade_ins_completed",
+        "UPDATE trade_ins SET owner_ref = 'erased', user_id = NULL, note = '' WHERE owner_ref = :r",
+    )
+    await run(
+        "trade_in_offers_made",
+        "UPDATE trade_in_offers SET created_by_user_id = NULL WHERE created_by_user_id = :u",
     )
     await run(
         "users",

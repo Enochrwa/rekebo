@@ -761,7 +761,8 @@
       "partOrders": "Part requests",
       "partAsks": "Requests to you",
       "payouts": "Payouts",
-      "sell": "Sell devices"
+      "sell": "Sell devices",
+      "tradeIns": "Trade-ins"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -1540,6 +1541,22 @@
       "already_reported": "You already reported this listing.",
       "own": "You cannot report your own shop’s listing.",
       "sale_already_verified": "The buyer has already confirmed this sale."
+    },
+    "tradein": {
+      "not_found": "That trade-in is not available.",
+      "wrong_state": "This trade-in has changed. Refresh and try again.",
+      "already_open": "This device already has a trade-in open.",
+      "limit_reached": "Finish one of your trade-ins first.",
+      "daily_limit": "That is enough for today. Try again tomorrow.",
+      "transfer_pending": "Cancel the open hand-over of this device first.",
+      "district_invalid": "Choose a district.",
+      "own": "This is your own shop or trade-in.",
+      "verification_required": "Only verified shops can make offers.",
+      "enough_offers": "This trade-in already has enough offers.",
+      "offer_not_found": "That offer is no longer there.",
+      "same_amount": "Enter a different amount.",
+      "revision_pending": "The new amount has not been agreed yet.",
+      "code_wrong": "That code does not match this trade-in."
     }
   },
   "requests": {
@@ -1728,7 +1745,14 @@
       "commission_upheld": "Your commission challenge was agreed",
       "commission_rejected": "Your commission challenge was not agreed",
       "listing_hidden": "A listing was hidden for checking",
-      "listing_confirm_due": "{count} listing(s) need confirming"
+      "listing_confirm_due": "{count} listing(s) need confirming",
+      "tradein_offer": "A shop made an offer for your device",
+      "tradein_revised": "A shop changed its offer: please look",
+      "tradein_completed": "Your trade-in is complete",
+      "tradein_closed": "Your trade-in has ended",
+      "tradein_shop_new": "A new trade-in is waiting for offers",
+      "tradein_shop_accepted": "Your trade-in offer was accepted",
+      "tradein_shop_closed": "A trade-in you answered has ended"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -2325,7 +2349,8 @@
       "scopes": {
         "identity": "Make, model and last 4 digits",
         "health": "Condition answers",
-        "history": "Verified history"
+        "history": "Verified history",
+        "value": "Estimated resale value"
       }
     },
     "transfer": {
@@ -3758,6 +3783,92 @@
     "hide": "Hide",
     "restore": "Restore",
     "queueEmpty": "Nothing to review.",
-    "numbers": "Verified sales: {verified} of {target}. For sale: {published}. Marked sold: {sold}."
+    "numbers": "Verified sales: {verified} of {target}. For sale: {published}. Marked sold: {sold}. Trade-ins completed: {trades}.",
+    "model": "Model",
+    "otherModel": "Not in the list"
+  },
+  "tradeIn": {
+    "title": "Trade-ins",
+    "intro": "Ask shops what they would pay for your device. You choose; nothing is paid through Rekebo.",
+    "start": "Trade in this device",
+    "upgrade": "Trade in towards this",
+    "upgradeFor": "Upgrading to: {title}",
+    "upgradeGone": "That device is no longer for sale.",
+    "youPay": "You would pay about {amount}",
+    "device": "Your device",
+    "chooseDevice": "Choose a device",
+    "noDevices": "Register a device first, so its Passport can change hands.",
+    "district": "District",
+    "condition": "Condition",
+    "note": "Anything the shop should know",
+    "privacy": "Shops see the device and its condition, never your name or number. Do not write them in the note.",
+    "send": "Ask for offers",
+    "none": "No trade-ins yet.",
+    "open": "Open",
+    "more": "Show more",
+    "until": "Open until {date}",
+    "offers": "Offers",
+    "offerCount": "{count} offer(s)",
+    "accept": "Accept this offer",
+    "accepted": "Accepted",
+    "declined": "Not chosen",
+    "offerNote": "Offers are checked again when the shop sees the device.",
+    "revised": "After seeing the device the shop offers {amount}.",
+    "agree": "Agree to the new amount",
+    "refuse": "Refuse and end",
+    "getCode": "Get my hand-over code",
+    "code": "Hand-over code: {code}",
+    "codeHint": "Give it only at the shop counter, after you have the money or the new device.",
+    "cancel": "Cancel this trade-in",
+    "status": {
+      "open": "Waiting for offers",
+      "accepted": "Offer accepted",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "expired": "Expired"
+    },
+    "shop": {
+      "title": "Trade-ins",
+      "toAnswer": "To answer",
+      "answered": "Answered",
+      "empty": "Nothing here yet.",
+      "verify": "Only verified shops can make offers.",
+      "sellerSays": "As the owner describes it",
+      "amount": "Your offer (RWF)",
+      "note": "Note to the owner",
+      "send": "Send offer",
+      "change": "Change offer",
+      "withdraw": "Withdraw offer",
+      "yours": "Your offer: {amount}",
+      "waiting": "Waiting for the owner to agree to {amount}",
+      "revise": "Change the amount after inspection",
+      "enterCode": "Owner’s hand-over code",
+      "complete": "I have the device",
+      "received": "You now hold this device and its Passport.",
+      "resell": "List it for sale",
+      "guide": "What similar devices go for"
+    }
+  },
+  "value": {
+    "title": "Device value",
+    "intro": "From prices seen on Rekebo for this model. An estimate, not an offer.",
+    "anyCondition": "Any condition",
+    "resale": "Resale",
+    "tradeIn": "Shops paid for trade-ins",
+    "range": "{low} to {high}",
+    "middle": "Middle: {mid}",
+    "confidence": {
+      "low": "Low confidence",
+      "medium": "Medium confidence",
+      "high": "High confidence"
+    },
+    "basis": "{observations} prices from {shops} shops, {sales} of them paid",
+    "mixed": "Too few in this condition, so all conditions are included.",
+    "asOf": "As of {date}",
+    "history": "Resale middle price by month",
+    "paid": "You paid {amount}",
+    "notEnough": "Not enough prices for this model yet. We show nothing rather than guess.",
+    "noModel": "This device has no listed model, so it cannot be compared.",
+    "shopRecords": "{count} record(s) written by shops"
   }
 }

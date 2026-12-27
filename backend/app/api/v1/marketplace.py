@@ -189,6 +189,7 @@ class NumbersOut(BaseModel):
     sold: int
     verified_sales: int
     target: int
+    trade_ins_completed: int
 
 
 # --- mapping --------------------------------------------------------------------------------
@@ -610,7 +611,11 @@ async def moderation_queue(
 
 @router.get("/admin/listings/numbers", response_model=NumbersOut)
 async def sales_numbers(who: Staff, session: DbSession) -> NumbersOut:
-    return NumbersOut(**asdict(await marketplace.numbers(session)), target=marketplace.SALES_GATE)
+    return NumbersOut(
+        **asdict(await marketplace.numbers(session)),
+        target=marketplace.SALES_GATE,
+        trade_ins_completed=await marketplace.tradein.completed_total(session),
+    )
 
 
 @router.post("/admin/listings/{listing_id}/{decision}", status_code=204, response_model=None)

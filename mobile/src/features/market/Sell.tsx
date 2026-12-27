@@ -16,7 +16,7 @@ import { ChecksFields, GradePair, type ShopListing } from './common';
 type Body = components['schemas']['ListingIn'];
 const digits = (v: string) => v.replace(/\D/g, '');
 
-export function SellScreen({ businessId }: { businessId: string }) {
+export function SellScreen({ businessId, device }: { businessId: string; device?: string }) {
   const { t, locale } = useI18n();
   const tt = t as unknown as T;
   const th = useTheme();
@@ -27,7 +27,7 @@ export function SellScreen({ businessId }: { businessId: string }) {
   const role = shop.data?.my_role;
   const manage = role === 'owner' || role === 'manager';
   const inspector = (manage || role === 'technician') && (shop.data?.verification_tier === 'verified' || shop.data?.verification_tier === 'trusted');
-  const [editing, setEditing] = useState<ShopListing | 'new' | null>(null);
+  const [editing, setEditing] = useState<ShopListing | 'new' | null>(device ? 'new' : null);
   const key = ['biz', businessId, 'listings'];
   const list = useInfiniteQuery({
     queryKey: [...key, locale],
@@ -41,7 +41,7 @@ export function SellScreen({ businessId }: { businessId: string }) {
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
       <Heading>{tt('market.sellTitle')}</Heading>
       {editing ? (
-        <ListingForm key={editing === 'new' ? 'new' : editing.id} businessId={businessId} listing={editing === 'new' ? null : editing} onDone={done} onCancel={() => setEditing(null)} />
+        <ListingForm key={editing === 'new' ? 'new' : editing.id} businessId={businessId} listing={editing === 'new' ? null : editing} initialDevice={editing === 'new' ? (device ?? '') : ''} onDone={done} onCancel={() => setEditing(null)} />
       ) : manage ? <Button title={tt('market.add')} testID="add-listing" onPress={() => setEditing('new')} /> : null}
       {list.isPending ? <Loading /> : null}
       {list.isError ? <RetryBlock error={list.error} hasCache={!!list.data} onRetry={() => void list.refetch()} /> : null}
@@ -108,7 +108,7 @@ function Row({ businessId, listing: l, manage, inspector, onEdit, onChanged }: {
   );
 }
 
-function ListingForm({ businessId, listing, onDone, onCancel }: { businessId: string; listing: ShopListing | null; onDone: () => void; onCancel: () => void }) {
+function ListingForm({ businessId, listing, initialDevice, onDone, onCancel }: { businessId: string; listing: ShopListing | null; initialDevice: string; onDone: () => void; onCancel: () => void }) {
   const { t, locale } = useI18n();
   const tt = t as unknown as T;
   const auth = useAuthManager();
@@ -117,7 +117,7 @@ function ListingForm({ businessId, listing, onDone, onCancel }: { businessId: st
   const flat = (nodes: Node[]): Node[] => nodes.flatMap((n) => [n, ...flat(n.children ?? [])]);
   const kinds = flat(categories.data ?? []).filter((c) => c.kind === 'device' && !c.children?.length);
   const mine = useQuery({ queryKey: ['my-devices-pick'], queryFn: () => call(auth.client.GET('/v1/me/devices', { params: { query: {} } })) });
-  const [device, setDevice] = useState(listing?.device_id ?? '');
+  const [device, setDevice] = useState(listing?.device_id ?? initialDevice);
   const [category, setCategory] = useState(listing?.category_id ?? '');
   const [title, setTitle] = useState(listing?.title ?? '');
   const [price, setPrice] = useState(listing ? String(listing.price) : '');
@@ -129,16 +129,21 @@ function ListingForm({ businessId, listing, onDone, onCancel }: { businessId: st
   const [about, setAbout] = useState(listing?.description ?? '');
   const [photos, setPhotos] = useState<Photo[]>(listing?.photos.map((p) => ({ id: p.id, uri: p.variants['w480']?.url ?? Object.values(p.variants)[0]?.url ?? '' })) ?? []);
   const intent = useRef({ for: '', key: '' });
+  const [model, setModel] = useState(listing?.device_model_id ?? '');
   const best = supportedGrade(checks);
   const grade = chosen && chosen >= best ? chosen : best;
   const linked = mine.data?.items.find((d) => d.id === device);
   const categoryId = linked?.category_id ?? category;
+  const models = useQuery({
+    queryKey: ['device-models', categoryId], enabled: !!categoryId && !device,
+    queryFn: () => call(auth.client.GET('/v1/device-models', { params: { query: { category_id: categoryId } } })),
+  });
   const save = useMutation({
     mutationFn: () => {
       const body: Body = {
         category_id: categoryId, title, price: Number(price), declared_grade: grade, checks,
         defects, parts_replaced: parts, description: about, warranty_days: Number(warranty || 0),
-        device_id: device || null, device_model_id: listing?.device_model_id ?? null, photo_ids: photos.map((p) => p.id),
+        device_id: device || null, device_model_id: model || null, photo_ids: photos.map((p) => p.id),
       };
       if (listing) return call(auth.client.PUT('/v1/businesses/{business_id}/listings/{listing_id}', { params: { path: { business_id: businessId, listing_id: listing.id } }, body }));
       const what = JSON.stringify(body);
@@ -159,7 +164,16 @@ function ListingForm({ businessId, listing, onDone, onCancel }: { businessId: st
         <>
           <Muted>{tt('market.category')}</Muted>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }} accessibilityRole="radiogroup">
-            {kinds.map((c) => <Chip key={c.id} label={c.name} selected={category === c.id} testID={`category-${c.slug}`} onPress={() => setCategory(c.id)} />)}
+            {kinds.map((c) => <Chip key={c.id} label={c.name} selected={category === c.id} testID={`category-${c.slug}`} onPress={() => { setCategory(c.id); setModel(''); }} />)}
+          </View>
+        </>
+      ) : null}
+      {!device && Array.isArray(models.data) && models.data.length > 0 ? (
+        <>
+          <Muted>{tt('market.model')}</Muted>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }} accessibilityRole="radiogroup">
+            <Chip label={tt('market.otherModel')} selected={!model} onPress={() => setModel('')} />
+            {models.data.map((m) => <Chip key={m.id} label={`${m.brand} ${m.name}`} selected={model === m.id} testID={`model-${m.id}`} onPress={() => setModel(m.id)} />)}
           </View>
         </>
       ) : null}

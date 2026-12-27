@@ -37,6 +37,7 @@ export default function Account() {
       {box.items.length > 0 ? <Button variant="secondary" title={t('outbox.link', { n: box.waiting })} onPress={() => push(router, '/outbox')} testID="account-open-outbox" /> : null}
       <Button variant="secondary" title={t('passport.title')} onPress={() => push(router, '/devices')} testID="account-open-devices" />
       <Button variant="secondary" title={t('market.browse')} onPress={() => push(router, '/market')} testID="account-open-market" />
+      <Button variant="secondary" title={t('tradeIn.title')} onPress={() => push(router, '/trade-ins')} testID="account-open-trade-ins" />
       <Button variant="secondary" title={t('technician.link')} onPress={() => push(router, '/technician')} testID="open-technician" />
       <Button variant="secondary" title={t('privacy.link')} onPress={() => push(router, '/privacy')} testID="open-privacy" />
       {canCurate(user?.roles) ? <Button variant="secondary" title={t('care.admin.title')} onPress={() => push(router, '/admin/models')} testID="open-curation" /> : null}

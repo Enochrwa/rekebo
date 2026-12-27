@@ -2808,6 +2808,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/price-guide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Price Guide
+         * @description The same ranges an owner sees, for a shop pricing an offer or a listing.
+         */
+        get: operations["price_guide_v1_businesses__business_id__price_guide_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/quotes": {
         parameters: {
             query?: never;
@@ -3394,6 +3414,92 @@ export interface paths {
         get: operations["shop_card_v1_businesses__business_id__tickets__ticket_id__warranty_card_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/trade-ins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Trade Ins */
+        get: operations["shop_trade_ins_v1_businesses__business_id__trade_ins_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/trade-ins/{trade_in_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Trade In */
+        get: operations["shop_trade_in_v1_businesses__business_id__trade_ins__trade_in_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/trade-ins/{trade_in_id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Complete Trade In */
+        post: operations["complete_trade_in_v1_businesses__business_id__trade_ins__trade_in_id__complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/trade-ins/{trade_in_id}/offer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Offer */
+        put: operations["put_offer_v1_businesses__business_id__trade_ins__trade_in_id__offer_put"];
+        post?: never;
+        /** Withdraw Offer */
+        delete: operations["withdraw_offer_v1_businesses__business_id__trade_ins__trade_in_id__offer_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/trade-ins/{trade_in_id}/revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revise Offer */
+        post: operations["revise_offer_v1_businesses__business_id__trade_ins__trade_in_id__revise_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4373,6 +4479,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/devices/{device_id}/value": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Device Value */
+        get: operations["device_value_v1_me_devices__device_id__value_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/disputes": {
         parameters: {
             query?: never;
@@ -5154,6 +5277,109 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/trade-ins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Trade Ins */
+        get: operations["my_trade_ins_v1_me_trade_ins_get"];
+        put?: never;
+        /** Create Trade In */
+        post: operations["create_trade_in_v1_me_trade_ins_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/trade-ins/{trade_in_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Trade In */
+        get: operations["my_trade_in_v1_me_trade_ins__trade_in_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/trade-ins/{trade_in_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Trade In */
+        post: operations["cancel_trade_in_v1_me_trade_ins__trade_in_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/trade-ins/{trade_in_id}/handover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Handover Code */
+        post: operations["handover_code_v1_me_trade_ins__trade_in_id__handover_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/trade-ins/{trade_in_id}/offers/{offer_id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept Offer */
+        post: operations["accept_offer_v1_me_trade_ins__trade_in_id__offers__offer_id__accept_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/trade-ins/{trade_in_id}/revision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Answer Revision */
+        post: operations["answer_revision_v1_me_trade_ins__trade_in_id__revision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/media": {
         parameters: {
             query?: never;
@@ -5643,6 +5869,26 @@ export interface paths {
         };
         /** Shared Passport */
         get: operations["shared_passport_v1_public_shared__token__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/shared/{token}/value": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Shared Value
+         * @description Only when the owner chose to include the value in this link.
+         */
+        get: operations["shared_value_v1_public_shared__token__value_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6837,6 +7083,11 @@ export interface components {
             /** Request Status */
             request_status: string;
         };
+        /** CompleteIn */
+        CompleteIn: {
+            /** Code */
+            code: string;
+        };
         /** ComponentStat */
         ComponentStat: {
             /** Component */
@@ -7483,6 +7734,41 @@ export interface components {
              * @enum {string}
              */
             status: "active" | "retired" | "disposed";
+        };
+        /** DeviceValueOut */
+        DeviceValueOut: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /**
+             * Currency
+             * @default RWF
+             */
+            currency: string;
+            /** Grade */
+            grade: ("a" | "b" | "c" | "d") | null;
+            /** History */
+            history: components["schemas"]["ValuePointOut"][];
+            /** Method */
+            method: string;
+            /** Minimum Observations */
+            minimum_observations: number;
+            /** Paid */
+            paid?: number | null;
+            resale: components["schemas"]["ValueRangeOut"] | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "ok" | "not_enough_data" | "no_model";
+            trade_in: components["schemas"]["ValueRangeOut"] | null;
+            /**
+             * Truth Label
+             * @enum {string}
+             */
+            truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
         };
         /** DisposeIn */
         DisposeIn: {
@@ -9349,6 +9635,22 @@ export interface components {
             /** Verification Tier */
             verification_tier: string;
         };
+        /** MyOfferOut */
+        MyOfferOut: {
+            /** Amount */
+            amount: number;
+            /** Currency */
+            currency: string;
+            /** Note */
+            note: string;
+            /** Revised Amount */
+            revised_amount: number | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "offered" | "accepted" | "declined" | "withdrawn";
+        };
         /** MyPassportOut */
         MyPassportOut: {
             preview: components["schemas"]["PublicTechnicianOut"] | null;
@@ -9424,15 +9726,10 @@ export interface components {
             sold: number;
             /** Target */
             target: number;
+            /** Trade Ins Completed */
+            trade_ins_completed: number;
             /** Verified Sales */
             verified_sales: number;
-        };
-        /** OfferIn */
-        OfferIn: {
-            /** Is Active */
-            is_active: boolean;
-            /** Price */
-            price: number;
         };
         /** OnboardedOut */
         OnboardedOut: {
@@ -11252,6 +11549,12 @@ export interface components {
             /** Urgency */
             urgency: string;
         };
+        /** ResaleViewOut */
+        ResaleViewOut: {
+            /** Shop Records */
+            shop_records: number | null;
+            value: components["schemas"]["DeviceValueOut"];
+        };
         /** RespondIn */
         RespondIn: {
             /**
@@ -11357,6 +11660,11 @@ export interface components {
             /** Next Cursor */
             next_cursor: string | null;
             summary: components["schemas"]["RatingSummaryOut"];
+        };
+        /** RevisionIn */
+        RevisionIn: {
+            /** Agree */
+            agree: boolean;
         };
         /** RevokedOut */
         RevokedOut: {
@@ -11586,6 +11894,11 @@ export interface components {
             shop: components["schemas"]["ShopMention"] | null;
             /** Url */
             url?: string | null;
+            /**
+             * Value Included
+             * @default false
+             */
+            value_included: boolean;
         };
         /** ShareIn */
         ShareIn: {
@@ -11596,6 +11909,11 @@ export interface components {
              * @default 7
              */
             days: number;
+            /**
+             * Include Value
+             * @default false
+             */
+            include_value: boolean;
             /** Scope */
             scope: ("identity" | "health" | "history")[];
         };
@@ -11630,6 +11948,11 @@ export interface components {
             /** Scope */
             scope: ("identity" | "health" | "history")[];
             shop: components["schemas"]["ShopMention"] | null;
+            /**
+             * Value Included
+             * @default false
+             */
+            value_included: boolean;
         };
         /** SharedPassportOut */
         SharedPassportOut: {
@@ -11662,6 +11985,11 @@ export interface components {
              * @enum {string}
              */
             status: "active" | "disposed";
+            /**
+             * Value Included
+             * @default false
+             */
+            value_included: boolean;
         };
         /** ShopCommissionRowOut */
         ShopCommissionRowOut: {
@@ -12037,6 +12365,49 @@ export interface components {
             request_status: string;
             /** Urgency */
             urgency: string;
+        };
+        /** ShopTradeInOut */
+        ShopTradeInOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            device: components["schemas"]["TradeInDeviceOut"];
+            /** District Name */
+            district_name: string | null;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            my_offer: components["schemas"]["MyOfferOut"] | null;
+            /** Note */
+            note: string;
+            /** Offer Count */
+            offer_count: number;
+            /** Received Device Id */
+            received_device_id: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "accepted" | "completed" | "cancelled" | "expired";
+            target: components["schemas"]["UpgradeTargetOut"] | null;
+        };
+        /** ShopTradeInPage */
+        ShopTradeInPage: {
+            /** Can Offer */
+            can_offer: boolean;
+            /** Items */
+            items: components["schemas"]["ShopTradeInOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
         };
         /** SlugChangeIn */
         SlugChangeIn: {
@@ -12566,6 +12937,175 @@ export interface components {
              */
             tier: "none" | "basic" | "verified" | "trusted";
         };
+        /** TradeInChecks */
+        TradeInChecks: {
+            /**
+             * Battery
+             * @enum {string}
+             */
+            battery: "good" | "fair" | "weak" | "unknown" | "none";
+            /**
+             * Body
+             * @enum {string}
+             */
+            body: "flawless" | "light_marks" | "worn" | "damaged";
+            /**
+             * Functions
+             * @enum {string}
+             */
+            functions: "all_work" | "minor_fault" | "major_fault";
+            /** Powers On */
+            powers_on: boolean;
+            /**
+             * Screen
+             * @enum {string}
+             */
+            screen: "flawless" | "light_marks" | "scratched" | "cracked" | "none";
+        };
+        /** TradeInCodeOut */
+        TradeInCodeOut: {
+            /** Code */
+            code: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+        };
+        /** TradeInDeviceOut */
+        TradeInDeviceOut: {
+            /** Category Name */
+            category_name: string;
+            checks: components["schemas"]["TradeInChecks"];
+            /** Device Model Id */
+            device_model_id: string | null;
+            /**
+             * Grade
+             * @enum {string}
+             */
+            grade: "a" | "b" | "c" | "d";
+            /** Model Name */
+            model_name: string | null;
+            /**
+             * Truth Label
+             * @enum {string}
+             */
+            truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
+        };
+        /** TradeInIn */
+        TradeInIn: {
+            checks: components["schemas"]["TradeInChecks"];
+            /**
+             * Device Id
+             * Format: uuid
+             */
+            device_id: string;
+            /**
+             * District Id
+             * Format: uuid
+             */
+            district_id: string;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Target Listing Id */
+            target_listing_id?: string | null;
+        };
+        /** TradeInOfferOut */
+        TradeInOfferOut: {
+            /** Amount */
+            amount: number;
+            /** Currency */
+            currency: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Note */
+            note: string;
+            /** Revised Amount */
+            revised_amount: number | null;
+            /** Revision Note */
+            revision_note: string;
+            shop: components["schemas"]["TradeInShopCardOut"] | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "offered" | "accepted" | "declined" | "withdrawn";
+            /** You Pay */
+            you_pay: number | null;
+        };
+        /** TradeInOut */
+        TradeInOut: {
+            /** Completed At */
+            completed_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            device: components["schemas"]["TradeInDeviceOut"];
+            /** Device Id */
+            device_id: string | null;
+            /**
+             * District Id
+             * Format: uuid
+             */
+            district_id: string;
+            /** District Name */
+            district_name: string | null;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Note */
+            note: string;
+            /** Offers */
+            offers: components["schemas"]["TradeInOfferOut"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "accepted" | "completed" | "cancelled" | "expired";
+            target: components["schemas"]["UpgradeTargetOut"] | null;
+        };
+        /** TradeInPage */
+        TradeInPage: {
+            /** Items */
+            items: components["schemas"]["TradeInOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** TradeInShopCardOut */
+        TradeInShopCardOut: {
+            /** Area Name */
+            area_name: string | null;
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /** Contact Phone */
+            contact_phone: string | null;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Verification Tier */
+            verification_tier: string;
+            /** Whatsapp Phone */
+            whatsapp_phone: string | null;
+        };
         /** TransferOut */
         TransferOut: {
             /** Code */
@@ -12623,6 +13163,22 @@ export interface components {
             /** Serial */
             serial?: string | null;
         };
+        /** UpgradeTargetOut */
+        UpgradeTargetOut: {
+            /** Available */
+            available: boolean;
+            /** Currency */
+            currency: string;
+            /**
+             * Listing Id
+             * Format: uuid
+             */
+            listing_id: string;
+            /** Price */
+            price: number;
+            /** Title */
+            title: string;
+        };
         /** UploadTarget */
         UploadTarget: {
             /** Headers */
@@ -12649,6 +13205,42 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** ValuePointOut */
+        ValuePointOut: {
+            /** High */
+            high: number;
+            /** Low */
+            low: number;
+            /** Mid */
+            mid: number;
+            /**
+             * On
+             * Format: date
+             */
+            on: string;
+        };
+        /** ValueRangeOut */
+        ValueRangeOut: {
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "low" | "medium" | "high";
+            /** High */
+            high: number;
+            /** Low */
+            low: number;
+            /** Mid */
+            mid: number;
+            /** Observations */
+            observations: number;
+            /** Sales */
+            sales: number;
+            /** Same Grade */
+            same_grade: boolean;
+            /** Shops */
+            shops: number;
         };
         /** VariantOut */
         VariantOut: {
@@ -12848,6 +13440,13 @@ export interface components {
             /** Target */
             target: number;
         };
+        /** OfferIn */
+        app__api__v1__billing__OfferIn: {
+            /** Is Active */
+            is_active: boolean;
+            /** Price */
+            price: number;
+        };
         /** ResolveIn */
         app__api__v1__payments__ResolveIn: {
             /**
@@ -12857,6 +13456,16 @@ export interface components {
             action: "apply" | "refunded";
             /** Refund Ref */
             refund_ref?: string | null;
+        };
+        /** OfferIn */
+        app__api__v1__tradeins__OfferIn: {
+            /** Amount */
+            amount: number;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
         };
         /** EvidenceIn */
         app__modules__businesses__schemas__verification__EvidenceIn: {
@@ -13583,7 +14192,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OfferIn"];
+                "application/json": components["schemas"]["app__api__v1__billing__OfferIn"];
             };
         };
         responses: {
@@ -19007,6 +19616,40 @@ export interface operations {
             };
         };
     };
+    price_guide_v1_businesses__business_id__price_guide_get: {
+        parameters: {
+            query: {
+                device_model_id: string;
+                grade?: ("a" | "b" | "c" | "d") | null;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceValueOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_quotes_v1_businesses__business_id__quotes_get: {
         parameters: {
             query?: {
@@ -20361,6 +21004,220 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_trade_ins_v1_businesses__business_id__trade_ins_get: {
+        parameters: {
+            query?: {
+                view?: "open" | "answered";
+                before?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopTradeInPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_trade_in_v1_businesses__business_id__trade_ins__trade_in_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                trade_in_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopTradeInOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    complete_trade_in_v1_businesses__business_id__trade_ins__trade_in_id__complete_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                trade_in_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompleteIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopTradeInOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_offer_v1_businesses__business_id__trade_ins__trade_in_id__offer_put: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                trade_in_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__api__v1__tradeins__OfferIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopTradeInOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    withdraw_offer_v1_businesses__business_id__trade_ins__trade_in_id__offer_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                trade_in_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revise_offer_v1_businesses__business_id__trade_ins__trade_in_id__revise_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                trade_in_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__api__v1__tradeins__OfferIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopTradeInOut"];
                 };
             };
             /** @description Validation Error */
@@ -22476,6 +23333,39 @@ export interface operations {
             };
         };
     };
+    device_value_v1_me_devices__device_id__value_get: {
+        parameters: {
+            query?: {
+                grade?: ("a" | "b" | "c" | "d") | null;
+            };
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceValueOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     customer_list_v1_me_disputes_get: {
         parameters: {
             query?: {
@@ -24035,6 +24925,244 @@ export interface operations {
             };
         };
     };
+    my_trade_ins_v1_me_trade_ins_get: {
+        parameters: {
+            query?: {
+                before?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TradeInPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_trade_in_v1_me_trade_ins_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TradeInIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TradeInOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_trade_in_v1_me_trade_ins__trade_in_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                trade_in_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TradeInOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_trade_in_v1_me_trade_ins__trade_in_id__cancel_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                trade_in_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TradeInOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    handover_code_v1_me_trade_ins__trade_in_id__handover_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                trade_in_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TradeInCodeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_offer_v1_me_trade_ins__trade_in_id__offers__offer_id__accept_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                trade_in_id: string;
+                offer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TradeInOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answer_revision_v1_me_trade_ins__trade_in_id__revision_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                trade_in_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevisionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TradeInOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     create_media_v1_media_post: {
         parameters: {
             query?: never;
@@ -24876,6 +26004,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SharedPassportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shared_value_v1_public_shared__token__value_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResaleViewOut"];
                 };
             };
             /** @description Validation Error */

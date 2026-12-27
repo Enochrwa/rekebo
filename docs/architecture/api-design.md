@@ -124,3 +124,11 @@ Shop (`/v1/businesses/{id}`): `POST /invoices/{iid}/payments` (owner, `Idempoten
 | Signed in | `POST /v1/listings/{id}/reports` |
 | Shop | `GET, POST /v1/businesses/{id}/listings`; `GET, PUT .../{listingId}`; `POST .../publish, confirm, withdraw, inspection, sold, handover-code` |
 | Staff (`business.moderate`) | `GET /v1/admin/listings`, `GET /v1/admin/listings/numbers`, `POST /v1/admin/listings/{id}/hide or restore` |
+
+## Sprint 20 endpoints (trade-in and value)
+
+| Who | Endpoints |
+|---|---|
+| Anyone with a link | `GET /v1/public/shared/{token}/value` |
+| Owner | `GET /v1/me/devices/{id}/value`; `GET, POST /v1/me/trade-ins`; `GET /v1/me/trade-ins/{id}`; `POST .../offers/{offerId}/accept`, `revision`, `handover`, `cancel` |
+| Shop | `GET /v1/businesses/{id}/trade-ins`, `GET .../{tradeInId}`; `PUT, DELETE .../offer`; `POST .../revise`, `complete`; `GET /v1/businesses/{id}/price-guide` |
