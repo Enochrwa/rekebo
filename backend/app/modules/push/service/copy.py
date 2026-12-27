@@ -69,6 +69,11 @@ _BY_PREFIX: Mapping[str, Words] = {
         "en": ("Your parts list", "Your parts list needs a look."),
         "fr": ("Votre liste de pièces", "Votre liste de pièces demande un coup d'œil."),
     },
+    "listing.": {
+        "rw": ("Ibikoresho bigurishwa", "[rw-todo] Reba ibikoresho washyize ku isoko."),
+        "en": ("Your listings", "A device you listed needs a look."),
+        "fr": ("Vos annonces", "Un appareil mis en vente demande un coup d'œil."),
+    },
     "partreq.": {
         "rw": ("Ibyuma bisimbura", "[rw-todo] Iduka rirasaba igikoresho ufite."),
         "en": ("Part request", "There is news on a part request sent to you."),
@@ -100,6 +105,7 @@ _TOPIC: tuple[tuple[str, str | None], ...] = (
     ("supplier.", None),
     ("parts.", None),
     ("partreq.", None),
+    ("listing.", None),
     ("partorder.", None),
 )
 

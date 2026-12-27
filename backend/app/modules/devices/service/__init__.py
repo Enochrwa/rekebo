@@ -924,6 +924,41 @@ async def open_link(
     return device, ownership, grant
 
 
+@dataclass(frozen=True)
+class Holding:
+    owner_ref: str | None
+    active: bool
+    transfer_pending: bool
+    public_code: str
+    public_history: bool
+
+
+async def holdings(session: AsyncSession, ids: list[UUID], *, now: datetime) -> dict[UUID, Holding]:
+    """For other modules that show a linked device: who holds each one now. No identifiers."""
+    out: dict[UUID, Holding] = {}
+    async with system_context(session):
+        for device_id in set(ids):
+            device = await repo.device(session, device_id)
+            if device is None:
+                continue
+            ownership = await repo.current_ownership(session, device_id)
+            transfer = await repo.open_transfer(session, device_id)
+            out[device_id] = Holding(
+                owner_ref=ownership.owner_ref if ownership else None,
+                active=device.status == "active",
+                transfer_pending=transfer is not None and transfer.expires_at > now,
+                public_code=device.public_code,
+                public_history=device.public_history,
+            )
+    return out
+
+
+async def accepted_transfers(session: AsyncSession, ids: list[UUID]) -> set[UUID]:
+    """Which of these hand-overs the next owner has taken up."""
+    async with system_context(session):
+        return await repo.accepted_transfers(session, ids)
+
+
 # --- transfer ----------------------------------------------------------------------------------
 
 

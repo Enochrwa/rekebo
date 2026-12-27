@@ -462,7 +462,8 @@
     "notices": "[rw-todo] Alerts",
     "repairs": "[rw-todo] My repairs",
     "messages": "[rw-todo] Messages",
-    "devices": "[rw-todo] My devices"
+    "devices": "[rw-todo] My devices",
+    "market": "[rw-todo] Used"
   },
   "wizard": {
     "title": "[rw-todo] Open your shop on Rekebo",
@@ -759,7 +760,8 @@
       "supplier": "Gucuruza ibyuma",
       "partOrders": "[rw-todo] Part requests",
       "partAsks": "[rw-todo] Requests to you",
-      "payouts": "[rw-todo] Payouts"
+      "payouts": "[rw-todo] Payouts",
+      "sell": "[rw-todo] Sell devices"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -894,7 +896,8 @@
       "models": "[rw-todo] Device models",
       "billing": "[rw-todo] Billing",
       "suppliers": "Abacuruzi",
-      "commission": "[rw-todo] Commission"
+      "commission": "[rw-todo] Commission",
+      "listings": "[rw-todo] Listings"
     },
     "stats": {
       "shops": "[rw-todo] Shops",
@@ -1519,6 +1522,24 @@
       "nothing_owed": "[rw-todo] Nothing is left to send back.",
       "reference_used": "[rw-todo] That reference is already recorded.",
       "review_not_found": "[rw-todo] This challenge was not found."
+    },
+    "listing": {
+      "not_found": "[rw-todo] This listing is no longer available.",
+      "grade_too_high": "[rw-todo] Your answers do not support that grade.",
+      "defects_required": "[rw-todo] Say what is wrong with a grade D device.",
+      "photos_required": "[rw-todo] Add at least 2 photos.",
+      "too_many_photos": "[rw-todo] You can add up to 8 photos.",
+      "category_invalid": "[rw-todo] Choose a kind of device.",
+      "device_already_listed": "[rw-todo] This device is already listed.",
+      "device_moved": "[rw-todo] This device now belongs to someone else.",
+      "transfer_pending": "[rw-todo] A transfer of this device is waiting. Cancel it first.",
+      "seller_must_hold": "[rw-todo] Only the person holding the Passport can do this.",
+      "wrong_state": "[rw-todo] That is not possible for this listing now.",
+      "limit_reached": "[rw-todo] Your shop has reached its listing limit.",
+      "verification_required": "[rw-todo] Only verified shops can record an inspection.",
+      "already_reported": "[rw-todo] You already reported this listing.",
+      "own": "[rw-todo] You cannot report your own shop’s listing.",
+      "sale_already_verified": "[rw-todo] The buyer has already confirmed this sale."
     }
   },
   "requests": {
@@ -1705,7 +1726,9 @@
       "hold_shop_refunded": "[rw-todo] A deposit was returned to the customer",
       "hold_shop_problem": "[rw-todo] A deposit payout is delayed",
       "commission_upheld": "[rw-todo] Your commission challenge was agreed",
-      "commission_rejected": "[rw-todo] Your commission challenge was not agreed"
+      "commission_rejected": "[rw-todo] Your commission challenge was not agreed",
+      "listing_hidden": "[rw-todo] A listing was hidden for checking",
+      "listing_confirm_due": "[rw-todo] {count} listing(s) need confirming"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -3624,5 +3647,117 @@
       },
       "value": "[rw-todo] Now: {value} · sample: {sample}"
     }
+  },
+  "market": {
+    "title": "[rw-todo] Used devices",
+    "intro": "[rw-todo] Each grade shows what the seller says, and what an inspection found when there was one.",
+    "browse": "[rw-todo] Browse used devices",
+    "search": "[rw-todo] Search",
+    "anyCategory": "[rw-todo] All devices",
+    "anyGrade": "[rw-todo] Any grade",
+    "maxPrice": "[rw-todo] Highest price (RWF)",
+    "inspectedOnly": "[rw-todo] Inspected only",
+    "empty": "[rw-todo] Nothing matches yet. Try fewer filters.",
+    "more": "[rw-todo] Show more",
+    "sellerSays": "[rw-todo] Seller says",
+    "inspection": "[rw-todo] Inspection",
+    "notInspected": "[rw-todo] Not inspected",
+    "gradeN": "[rw-todo] Grade {grade}",
+    "grade": {
+      "a": "[rw-todo] Like new",
+      "b": "[rw-todo] Light marks",
+      "c": "[rw-todo] Worn or with minor faults",
+      "d": "[rw-todo] Damaged or faulty"
+    },
+    "warranty": "[rw-todo] {days}-day shop warranty",
+    "noWarranty": "[rw-todo] No warranty",
+    "defects": "[rw-todo] Known problems",
+    "partsReplaced": "[rw-todo] Parts replaced",
+    "about": "[rw-todo] Description",
+    "passport": "[rw-todo] See the repair history",
+    "call": "[rw-todo] Call the shop",
+    "whatsapp": "[rw-todo] WhatsApp",
+    "safety": "[rw-todo] See the device working before you pay. If it has a Passport, ask for the hand-over code.",
+    "report": "[rw-todo] Report this listing",
+    "reported": "[rw-todo] Thank you. We will look at it.",
+    "signInToReport": "[rw-todo] Sign in to report a listing.",
+    "reason": {
+      "not_as_described": "[rw-todo] Not as described",
+      "suspected_stolen": "[rw-todo] May be stolen",
+      "scam": "[rw-todo] Looks like a scam",
+      "already_sold": "[rw-todo] Already sold",
+      "other": "[rw-todo] Something else"
+    },
+    "checks": {
+      "powers_on": "[rw-todo] Switches on",
+      "screen": "[rw-todo] Screen",
+      "body": "[rw-todo] Body",
+      "battery": "[rw-todo] Battery",
+      "functions": "[rw-todo] Buttons, cameras, sound, network"
+    },
+    "value": {
+      "yes": "[rw-todo] Yes",
+      "no": "[rw-todo] No",
+      "flawless": "[rw-todo] No marks",
+      "light_marks": "[rw-todo] Light marks",
+      "scratched": "[rw-todo] Scratched",
+      "cracked": "[rw-todo] Cracked",
+      "none": "[rw-todo] Has none",
+      "worn": "[rw-todo] Worn",
+      "damaged": "[rw-todo] Dented or broken",
+      "good": "[rw-todo] Good",
+      "fair": "[rw-todo] Fair",
+      "weak": "[rw-todo] Weak",
+      "unknown": "[rw-todo] Not tested",
+      "all_work": "[rw-todo] All work",
+      "minor_fault": "[rw-todo] Minor fault",
+      "major_fault": "[rw-todo] Major fault"
+    },
+    "sellTitle": "[rw-todo] Devices for sale",
+    "add": "[rw-todo] Add a device",
+    "edit": "[rw-todo] Edit",
+    "cancel": "[rw-todo] Cancel",
+    "save": "[rw-todo] Save draft",
+    "saveChanges": "[rw-todo] Save changes",
+    "noListings": "[rw-todo] No devices listed yet.",
+    "passportDevice": "[rw-todo] Passport (from your own devices)",
+    "noPassport": "[rw-todo] No Passport",
+    "passportHint": "[rw-todo] With a Passport, the sale can be confirmed by the buyer.",
+    "category": "[rw-todo] Kind of device",
+    "name": "[rw-todo] Title",
+    "price": "[rw-todo] Price (RWF)",
+    "warrantyDays": "[rw-todo] Warranty in days",
+    "yourGrade": "[rw-todo] Your grade",
+    "supports": "[rw-todo] Your answers support grade {grade} or lower.",
+    "photos": "[rw-todo] Photos (at least 2)",
+    "photoHint": "[rw-todo] Show the screen and the back. Hide personal information.",
+    "status": {
+      "draft": "[rw-todo] Draft",
+      "published": "[rw-todo] For sale",
+      "sold": "[rw-todo] Sold",
+      "withdrawn": "[rw-todo] Withdrawn"
+    },
+    "publish": "[rw-todo] Publish",
+    "stillThere": "[rw-todo] Still for sale",
+    "withdraw": "[rw-todo] Withdraw",
+    "sold": "[rw-todo] Mark as sold",
+    "expired": "[rw-todo] Buyers no longer see it. Confirm it is still for sale.",
+    "hidden": "[rw-todo] Hidden while Rekebo checks reports.",
+    "inspect": "[rw-todo] Record an inspection",
+    "saveInspection": "[rw-todo] Save inspection",
+    "handover": "[rw-todo] Hand-over code: {code}",
+    "handoverHint": "[rw-todo] The buyer enters it in My devices to take over the Passport.",
+    "newCode": "[rw-todo] New hand-over code",
+    "verifiedSale": "[rw-todo] Sale confirmed by the buyer",
+    "awaitingBuyer": "[rw-todo] Waiting for the buyer to confirm",
+    "adminTitle": "[rw-todo] Reported listings",
+    "tab": {
+      "reported": "[rw-todo] Reported",
+      "hidden": "[rw-todo] Hidden"
+    },
+    "hide": "[rw-todo] Hide",
+    "restore": "[rw-todo] Restore",
+    "queueEmpty": "[rw-todo] Nothing to review.",
+    "numbers": "[rw-todo] Verified sales: {verified} of {target}. For sale: {published}. Marked sold: {sold}."
   }
 }

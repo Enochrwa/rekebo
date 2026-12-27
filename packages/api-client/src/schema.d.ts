@@ -726,6 +726,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Moderation Queue */
+        get: operations["moderation_queue_v1_admin_listings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/listings/numbers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sales Numbers */
+        get: operations["sales_numbers_v1_admin_listings_numbers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/listings/{listing_id}/{decision}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Moderate Listing */
+        post: operations["moderate_listing_v1_admin_listings__listing_id___decision__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/message-reports": {
         parameters: {
             query?: never;
@@ -2238,6 +2289,144 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Listings */
+        get: operations["shop_listings_v1_businesses__business_id__listings_get"];
+        put?: never;
+        /** Create Listing */
+        post: operations["create_listing_v1_businesses__business_id__listings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/listings/{listing_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Listing */
+        get: operations["shop_listing_v1_businesses__business_id__listings__listing_id__get"];
+        /** Update Listing */
+        put: operations["update_listing_v1_businesses__business_id__listings__listing_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/listings/{listing_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Listing */
+        post: operations["confirm_listing_v1_businesses__business_id__listings__listing_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/listings/{listing_id}/handover-code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** New Handover Code */
+        post: operations["new_handover_code_v1_businesses__business_id__listings__listing_id__handover_code_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/listings/{listing_id}/inspection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Inspect Listing */
+        post: operations["inspect_listing_v1_businesses__business_id__listings__listing_id__inspection_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/listings/{listing_id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publish Listing */
+        post: operations["publish_listing_v1_businesses__business_id__listings__listing_id__publish_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/listings/{listing_id}/sold": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sell Listing */
+        post: operations["sell_listing_v1_businesses__business_id__listings__listing_id__sold_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/listings/{listing_id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Withdraw Listing */
+        post: operations["withdraw_listing_v1_businesses__business_id__listings__listing_id__withdraw_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/members": {
         parameters: {
             query?: never;
@@ -3699,6 +3888,23 @@ export interface paths {
         put?: never;
         /** Decline an invitation */
         post: operations["decline_invitation_v1_invitations__invitation_id__decline_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/listings/{listing_id}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Report Listing */
+        post: operations["report_listing_v1_listings__listing_id__reports_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5184,6 +5390,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Browse used devices */
+        get: operations["browse_v1_public_listings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/listings/{listing_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Listing */
+        get: operations["public_listing_v1_public_listings__listing_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/notifications/stop": {
         parameters: {
             query?: never;
@@ -6425,6 +6665,31 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** ChecksIn */
+        ChecksIn: {
+            /**
+             * Battery
+             * @enum {string}
+             */
+            battery: "good" | "fair" | "weak" | "unknown" | "none";
+            /**
+             * Body
+             * @enum {string}
+             */
+            body: "flawless" | "light_marks" | "worn" | "damaged";
+            /**
+             * Functions
+             * @enum {string}
+             */
+            functions: "all_work" | "minor_fault" | "major_fault";
+            /** Powers On */
+            powers_on: boolean;
+            /**
+             * Screen
+             * @enum {string}
+             */
+            screen: "flawless" | "light_marks" | "scratched" | "cracked" | "none";
+        };
         /** ClaimOut */
         ClaimOut: {
             /**
@@ -6728,7 +6993,7 @@ export interface components {
              * Purpose
              * @enum {string}
              */
-            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence";
+            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence" | "listing_photo";
             /**
              * Size Bytes
              * @description Exact size of the file
@@ -6961,6 +7226,20 @@ export interface components {
             premises_checked: boolean;
             /** Reason */
             reason?: ("id_unreadable" | "id_mismatch" | "premises_not_shown" | "duplicate" | "incomplete" | "other") | null;
+        };
+        /** DeclaredOut */
+        DeclaredOut: {
+            checks: components["schemas"]["ChecksIn"];
+            /**
+             * Grade
+             * @enum {string}
+             */
+            grade: "a" | "b" | "c" | "d";
+            /**
+             * Truth Label
+             * @enum {string}
+             */
+            truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
         };
         /** DeclineIn */
         DeclineIn: {
@@ -7712,6 +7991,11 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** HandoverOut */
+        HandoverOut: {
+            /** Handover Code */
+            handover_code: string;
+        };
         /** Health */
         Health: {
             /** Status */
@@ -7909,6 +8193,25 @@ export interface components {
             reviews: number;
             /** Top Categories */
             top_categories: components["schemas"]["app__modules__tickets__schemas__CategoryCount"][];
+        };
+        /** InspectedOut */
+        InspectedOut: {
+            checks: components["schemas"]["ChecksIn"];
+            /**
+             * Grade
+             * @enum {string}
+             */
+            grade: "a" | "b" | "c" | "d";
+            /**
+             * Inspected At
+             * Format: date-time
+             */
+            inspected_at: string;
+            /**
+             * Truth Label
+             * @enum {string}
+             */
+            truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
         };
         /** IntegrityOut */
         IntegrityOut: {
@@ -8308,6 +8611,148 @@ export interface components {
             /** Recorded */
             recorded: boolean;
         };
+        /** ListingIn */
+        ListingIn: {
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            checks: components["schemas"]["ChecksIn"];
+            /**
+             * Declared Grade
+             * @enum {string}
+             */
+            declared_grade: "a" | "b" | "c" | "d";
+            /**
+             * Defects
+             * @default
+             */
+            defects: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Device Id */
+            device_id?: string | null;
+            /** Device Model Id */
+            device_model_id?: string | null;
+            /**
+             * Parts Replaced
+             * @default
+             */
+            parts_replaced: string;
+            /** Photo Ids */
+            photo_ids?: string[];
+            /** Price */
+            price: number;
+            /** Title */
+            title: string;
+            /**
+             * Warranty Days
+             * @default 0
+             */
+            warranty_days: number;
+        };
+        /** ListingOut */
+        ListingOut: {
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Category Name */
+            category_name: string;
+            /** Confirmed At */
+            confirmed_at: string | null;
+            /** Currency */
+            currency: string;
+            declared: components["schemas"]["DeclaredOut"];
+            /** Defects */
+            defects: string;
+            /** Description */
+            description: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            inspected: components["schemas"]["InspectedOut"] | null;
+            /** Model Name */
+            model_name: string | null;
+            /** Parts Replaced */
+            parts_replaced: string;
+            /** Passport Code */
+            passport_code?: string | null;
+            /** Photos */
+            photos: components["schemas"]["ListingPhotoOut"][];
+            /** Price */
+            price: number;
+            /** Published At */
+            published_at: string | null;
+            shop: components["schemas"]["ListingShopOut"] | null;
+            /** Title */
+            title: string;
+            /** Warranty Days */
+            warranty_days: number;
+        };
+        /** ListingPage */
+        ListingPage: {
+            /** Items */
+            items: components["schemas"]["ListingOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** ListingPhotoOut */
+        ListingPhotoOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Variants */
+            variants: {
+                [key: string]: components["schemas"]["ListingVariantOut"];
+            };
+        };
+        /** ListingReportIn */
+        ListingReportIn: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "not_as_described" | "suspected_stolen" | "scam" | "already_sold" | "other";
+        };
+        /** ListingShopOut */
+        ListingShopOut: {
+            /** Area Name */
+            area_name: string | null;
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /** Contact Phone */
+            contact_phone: string | null;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Verification Tier */
+            verification_tier: string;
+            /** Whatsapp Phone */
+            whatsapp_phone: string | null;
+        };
+        /** ListingVariantOut */
+        ListingVariantOut: {
+            /** Height */
+            height: number;
+            /** Url */
+            url: string;
+            /** Width */
+            width: number;
+        };
         /** LocationIn */
         LocationIn: {
             /** Lat */
@@ -8387,7 +8832,7 @@ export interface components {
              * Purpose
              * @enum {string}
              */
-            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence";
+            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence" | "listing_photo";
             /** Reject Reason */
             reject_reason?: string | null;
             /**
@@ -8970,6 +9415,17 @@ export interface components {
             next_cursor?: string | null;
             /** Unread */
             unread: number;
+        };
+        /** NumbersOut */
+        NumbersOut: {
+            /** Published */
+            published: number;
+            /** Sold */
+            sold: number;
+            /** Target */
+            target: number;
+            /** Verified Sales */
+            verified_sales: number;
         };
         /** OfferIn */
         OfferIn: {
@@ -11287,6 +11743,76 @@ export interface components {
              */
             type: "inspected" | "part_replaced" | "upgraded";
         };
+        /** ShopListingOut */
+        ShopListingOut: {
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Category Name */
+            category_name: string;
+            /** Confirmed At */
+            confirmed_at: string | null;
+            /** Currency */
+            currency: string;
+            declared: components["schemas"]["DeclaredOut"];
+            /** Defects */
+            defects: string;
+            /** Description */
+            description: string;
+            /** Device Id */
+            device_id: string | null;
+            /** Device Model Id */
+            device_model_id: string | null;
+            /** Expired */
+            expired: boolean;
+            /** Expires At */
+            expires_at: string | null;
+            /** Held By Me */
+            held_by_me: boolean;
+            /** Hidden */
+            hidden: boolean;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            inspected: components["schemas"]["InspectedOut"] | null;
+            /** Model Name */
+            model_name: string | null;
+            /** Parts Replaced */
+            parts_replaced: string;
+            /** Passport Code */
+            passport_code?: string | null;
+            /** Photos */
+            photos: components["schemas"]["ListingPhotoOut"][];
+            /** Price */
+            price: number;
+            /** Published At */
+            published_at: string | null;
+            /** Reports */
+            reports: ("not_as_described" | "suspected_stolen" | "scam" | "already_sold" | "other")[];
+            /** Sale Verified */
+            sale_verified: boolean;
+            shop: components["schemas"]["ListingShopOut"] | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "published" | "sold" | "withdrawn";
+            /** Title */
+            title: string;
+            /** Warranty Days */
+            warranty_days: number;
+        };
+        /** ShopListingPage */
+        ShopListingPage: {
+            /** Items */
+            items: components["schemas"]["ShopListingOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** ShopMention */
         ShopMention: {
             /** Name */
@@ -11538,6 +12064,12 @@ export interface components {
             approved_at: string;
             /** Sha256 */
             sha256: string;
+        };
+        /** SoldOut */
+        SoldOut: {
+            /** Handover Code */
+            handover_code: string | null;
+            listing: components["schemas"]["ShopListingOut"];
         };
         /** SpecRow */
         SpecRow: {
@@ -13840,6 +14372,90 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["SettlementOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    moderation_queue_v1_admin_listings_get: {
+        parameters: {
+            query?: {
+                state?: "reported" | "hidden";
+                before?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopListingPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sales_numbers_v1_admin_listings_numbers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NumbersOut"];
+                };
+            };
+        };
+    };
+    moderate_listing_v1_admin_listings__listing_id___decision__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                listing_id: string;
+                decision: "hide" | "restore";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -17125,6 +17741,359 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_listings_v1_businesses__business_id__listings_get: {
+        parameters: {
+            query?: {
+                status?: ("draft" | "published" | "sold" | "withdrawn") | null;
+                before?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopListingPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_listing_v1_businesses__business_id__listings_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ListingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopListingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_listing_v1_businesses__business_id__listings__listing_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopListingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_listing_v1_businesses__business_id__listings__listing_id__put: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ListingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopListingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_listing_v1_businesses__business_id__listings__listing_id__confirm_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopListingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    new_handover_code_v1_businesses__business_id__listings__listing_id__handover_code_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HandoverOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    inspect_listing_v1_businesses__business_id__listings__listing_id__inspection_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChecksIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopListingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publish_listing_v1_businesses__business_id__listings__listing_id__publish_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopListingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sell_listing_v1_businesses__business_id__listings__listing_id__sold_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SoldOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    withdraw_listing_v1_businesses__business_id__listings__listing_id__withdraw_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopListingOut"];
                 };
             };
             /** @description Validation Error */
@@ -20425,6 +21394,39 @@ export interface operations {
             };
         };
     };
+    report_listing_v1_listings__listing_id__reports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ListingReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_me_v1_me_get: {
         parameters: {
             query?: never;
@@ -23384,6 +24386,78 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublicItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    browse_v1_public_listings_get: {
+        parameters: {
+            query?: {
+                category_id?: string | null;
+                district_id?: string | null;
+                grade?: ("a" | "b" | "c" | "d")[] | null;
+                max_price?: number | null;
+                q?: string | null;
+                inspected_only?: boolean;
+                before?: string | null;
+                limit?: number;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListingPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    public_listing_v1_public_listings__listing_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListingOut"];
                 };
             };
             /** @description Validation Error */

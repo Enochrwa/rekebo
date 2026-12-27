@@ -1,3 +1,4 @@
+import { canModerateListings } from '@/features/market/AdminListings';
 import { canManageSuppliers } from '@/features/parts/AdminSuppliers';
 import { canManageBilling } from '@/features/billing/AdminPayments';
 import { useRouter } from 'expo-router';
@@ -35,12 +36,14 @@ export default function Account() {
       <SessionsSection />
       {box.items.length > 0 ? <Button variant="secondary" title={t('outbox.link', { n: box.waiting })} onPress={() => push(router, '/outbox')} testID="account-open-outbox" /> : null}
       <Button variant="secondary" title={t('passport.title')} onPress={() => push(router, '/devices')} testID="account-open-devices" />
+      <Button variant="secondary" title={t('market.browse')} onPress={() => push(router, '/market')} testID="account-open-market" />
       <Button variant="secondary" title={t('technician.link')} onPress={() => push(router, '/technician')} testID="open-technician" />
       <Button variant="secondary" title={t('privacy.link')} onPress={() => push(router, '/privacy')} testID="open-privacy" />
       {canCurate(user?.roles) ? <Button variant="secondary" title={t('care.admin.title')} onPress={() => push(router, '/admin/models')} testID="open-curation" /> : null}
       {canManageBilling(user?.roles) ? <Button variant="secondary" title={t('billing.admin.queue')} onPress={() => push(router, '/admin/billing')} testID="open-payments" /> : null}
       {canManageBilling(user?.roles) ? <Button variant="secondary" title={t('commission.admin.title')} onPress={() => push(router, '/admin/commission')} testID="open-commission" /> : null}
       {canManageSuppliers(user?.roles) ? <Button variant="secondary" title={t('admin.nav.suppliers')} onPress={() => push(router, '/admin/suppliers')} testID="open-suppliers" /> : null}
+      {canModerateListings(user?.roles) ? <Button variant="secondary" title={t('admin.nav.listings')} onPress={() => push(router, '/admin/listings')} testID="open-listings" /> : null}
       {(['privacy', 'terms'] as const).map((doc) => (
         <Button key={doc} variant="ghost" title={t(`legal.${doc}.title`)} onPress={() => void Linking.openURL(`${WEB}/legal/${doc}`)} testID={`legal-${doc}`} />
       ))}

@@ -16,6 +16,7 @@ import app.modules.geo.models
 import app.modules.identity.models
 import app.modules.intelligence.models
 import app.modules.ledger.models
+import app.modules.marketplace.models
 import app.modules.media.models
 import app.modules.notifications.models
 import app.modules.parts.models

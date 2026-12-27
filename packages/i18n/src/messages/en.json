@@ -462,7 +462,8 @@
     "notices": "Alerts",
     "repairs": "My repairs",
     "messages": "Messages",
-    "devices": "My devices"
+    "devices": "My devices",
+    "market": "Used"
   },
   "wizard": {
     "title": "Open your shop on Rekebo",
@@ -759,7 +760,8 @@
       "supplier": "Supply parts",
       "partOrders": "Part requests",
       "partAsks": "Requests to you",
-      "payouts": "Payouts"
+      "payouts": "Payouts",
+      "sell": "Sell devices"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -894,7 +896,8 @@
       "models": "Device models",
       "billing": "Billing",
       "suppliers": "Suppliers",
-      "commission": "Commission"
+      "commission": "Commission",
+      "listings": "Listings"
     },
     "stats": {
       "shops": "Shops",
@@ -1519,6 +1522,24 @@
       "nothing_owed": "Nothing is left to send back.",
       "reference_used": "That reference is already recorded.",
       "review_not_found": "This challenge was not found."
+    },
+    "listing": {
+      "not_found": "This listing is no longer available.",
+      "grade_too_high": "Your answers do not support that grade.",
+      "defects_required": "Say what is wrong with a grade D device.",
+      "photos_required": "Add at least 2 photos.",
+      "too_many_photos": "You can add up to 8 photos.",
+      "category_invalid": "Choose a kind of device.",
+      "device_already_listed": "This device is already listed.",
+      "device_moved": "This device now belongs to someone else.",
+      "transfer_pending": "A transfer of this device is waiting. Cancel it first.",
+      "seller_must_hold": "Only the person holding the Passport can do this.",
+      "wrong_state": "That is not possible for this listing now.",
+      "limit_reached": "Your shop has reached its listing limit.",
+      "verification_required": "Only verified shops can record an inspection.",
+      "already_reported": "You already reported this listing.",
+      "own": "You cannot report your own shop’s listing.",
+      "sale_already_verified": "The buyer has already confirmed this sale."
     }
   },
   "requests": {
@@ -1705,7 +1726,9 @@
       "hold_shop_refunded": "A deposit was returned to the customer",
       "hold_shop_problem": "A deposit payout is delayed",
       "commission_upheld": "Your commission challenge was agreed",
-      "commission_rejected": "Your commission challenge was not agreed"
+      "commission_rejected": "Your commission challenge was not agreed",
+      "listing_hidden": "A listing was hidden for checking",
+      "listing_confirm_due": "{count} listing(s) need confirming"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -3624,5 +3647,117 @@
       },
       "value": "Now: {value} · sample: {sample}"
     }
+  },
+  "market": {
+    "title": "Used devices",
+    "intro": "Each grade shows what the seller says, and what an inspection found when there was one.",
+    "browse": "Browse used devices",
+    "search": "Search",
+    "anyCategory": "All devices",
+    "anyGrade": "Any grade",
+    "maxPrice": "Highest price (RWF)",
+    "inspectedOnly": "Inspected only",
+    "empty": "Nothing matches yet. Try fewer filters.",
+    "more": "Show more",
+    "sellerSays": "Seller says",
+    "inspection": "Inspection",
+    "notInspected": "Not inspected",
+    "gradeN": "Grade {grade}",
+    "grade": {
+      "a": "Like new",
+      "b": "Light marks",
+      "c": "Worn or with minor faults",
+      "d": "Damaged or faulty"
+    },
+    "warranty": "{days}-day shop warranty",
+    "noWarranty": "No warranty",
+    "defects": "Known problems",
+    "partsReplaced": "Parts replaced",
+    "about": "Description",
+    "passport": "See the repair history",
+    "call": "Call the shop",
+    "whatsapp": "WhatsApp",
+    "safety": "See the device working before you pay. If it has a Passport, ask for the hand-over code.",
+    "report": "Report this listing",
+    "reported": "Thank you. We will look at it.",
+    "signInToReport": "Sign in to report a listing.",
+    "reason": {
+      "not_as_described": "Not as described",
+      "suspected_stolen": "May be stolen",
+      "scam": "Looks like a scam",
+      "already_sold": "Already sold",
+      "other": "Something else"
+    },
+    "checks": {
+      "powers_on": "Switches on",
+      "screen": "Screen",
+      "body": "Body",
+      "battery": "Battery",
+      "functions": "Buttons, cameras, sound, network"
+    },
+    "value": {
+      "yes": "Yes",
+      "no": "No",
+      "flawless": "No marks",
+      "light_marks": "Light marks",
+      "scratched": "Scratched",
+      "cracked": "Cracked",
+      "none": "Has none",
+      "worn": "Worn",
+      "damaged": "Dented or broken",
+      "good": "Good",
+      "fair": "Fair",
+      "weak": "Weak",
+      "unknown": "Not tested",
+      "all_work": "All work",
+      "minor_fault": "Minor fault",
+      "major_fault": "Major fault"
+    },
+    "sellTitle": "Devices for sale",
+    "add": "Add a device",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "save": "Save draft",
+    "saveChanges": "Save changes",
+    "noListings": "No devices listed yet.",
+    "passportDevice": "Passport (from your own devices)",
+    "noPassport": "No Passport",
+    "passportHint": "With a Passport, the sale can be confirmed by the buyer.",
+    "category": "Kind of device",
+    "name": "Title",
+    "price": "Price (RWF)",
+    "warrantyDays": "Warranty in days",
+    "yourGrade": "Your grade",
+    "supports": "Your answers support grade {grade} or lower.",
+    "photos": "Photos (at least 2)",
+    "photoHint": "Show the screen and the back. Hide personal information.",
+    "status": {
+      "draft": "Draft",
+      "published": "For sale",
+      "sold": "Sold",
+      "withdrawn": "Withdrawn"
+    },
+    "publish": "Publish",
+    "stillThere": "Still for sale",
+    "withdraw": "Withdraw",
+    "sold": "Mark as sold",
+    "expired": "Buyers no longer see it. Confirm it is still for sale.",
+    "hidden": "Hidden while Rekebo checks reports.",
+    "inspect": "Record an inspection",
+    "saveInspection": "Save inspection",
+    "handover": "Hand-over code: {code}",
+    "handoverHint": "The buyer enters it in My devices to take over the Passport.",
+    "newCode": "New hand-over code",
+    "verifiedSale": "Sale confirmed by the buyer",
+    "awaitingBuyer": "Waiting for the buyer to confirm",
+    "adminTitle": "Reported listings",
+    "tab": {
+      "reported": "Reported",
+      "hidden": "Hidden"
+    },
+    "hide": "Hide",
+    "restore": "Restore",
+    "queueEmpty": "Nothing to review.",
+    "numbers": "Verified sales: {verified} of {target}. For sale: {published}. Marked sold: {sold}."
   }
 }

@@ -15,6 +15,7 @@ from app.api.v1 import (
     discovery,
     disputes,
     intelligence,
+    marketplace,
     meta,
     notifications,
     part_orders,
@@ -177,6 +178,7 @@ def create_app(
     v1.include_router(parts.router)
     v1.include_router(part_orders.router)
     v1.include_router(recommendations.router)
+    v1.include_router(marketplace.router)
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))
     app.include_router(v1)
