@@ -14,12 +14,20 @@
 Backend tests (443), static gates and the mobile tests passed on `main`. Every Sprint 18 endpoint
 had a web screen; the staff commission export is web only. M7 is still not met (sandbox provider only).
 
-## Verification
+## Verification (27 Dec 2026, local container)
 
-See the pull request for the final counts. Not done: a run on a real phone or in a real browser,
-load testing, and an Android export of the new screens unless noted there.
+| Check | Result |
+|---|---|
+| Backend tests (PostgreSQL 16 + PostGIS, Redis, run in batches) | 475 passed |
+| Ruff, format, mypy, import-linter | pass |
+| Migration 0021 upgrade, downgrade, upgrade | pass |
+| Web tests / mobile tests | 199 / 179 passed |
+| Package tests, typecheck, lint, API client check, i18n parity | pass |
+| Web production build and size budgets; Android export | pass |
+
+Not done: CI on GitHub, a run on a real phone or in a real browser, load testing.
 
 ## Known limits
 
-See ADR-0038. Also: no price sorting, no saved listings, staff moderation shows the oldest work last.
+See ADR-0038. Also: no price sorting, no saved listings, the moderation queue shows the newest listings first.
 `alembic check` reports older differences for billing and payment tables that this sprint did not change.
