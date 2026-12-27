@@ -115,6 +115,11 @@ async def test_offer_accept_revise_and_hand_over(make_env, admin_engine) -> None
     assert [o["status"] for o in taken.json()["offers"]] == ["accepted", "declined"]
     late = await _offer(env, rival, rival_shop, trade["id"], 90_000)
     assert late.status_code == 409
+    # The shop that lost hears about it; the winner is not told it ended.
+    lost = (await env.client.get("/v1/me/notifications", headers=auth(rival))).json()
+    assert "tradein.shop_closed" in [n["kind"] for n in lost["items"]], lost
+    won = (await env.client.get("/v1/me/notifications", headers=auth(seller))).json()
+    assert "tradein.shop_closed" not in [n["kind"] for n in won["items"]], won
 
     shop_url = f"/businesses/{shop['id']}/trade-ins/{trade['id']}"
     other_url = f"/businesses/{rival_shop['id']}/trade-ins/{trade['id']}"
