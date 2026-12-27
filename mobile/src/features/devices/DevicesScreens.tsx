@@ -5,6 +5,7 @@ import { ScrollView, Share, Text, View } from 'react-native';
 import { useAuthManager } from '@/auth/auth-provider';
 import { QrCode } from '@/features/quotes/QrCode';
 import { PhotoStrip, type Photo } from '@/features/shop/PhotoStrip';
+import { ValueTracker } from '@/features/tradein/Value';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { push, replace } from '@/lib/nav';
@@ -180,6 +181,9 @@ export function DeviceScreen({ id }: { id: string }) {
       <Muted>{`${t(`passport.status.${d.status}`)}${d.provisional ? ` · ${t('passport.provisional')}` : ''}`}</Muted>
       <ChainBadge chain={d.chain} />
       {d.status === 'active' ? <Button title={t('advisor.open')} variant="secondary" onPress={() => push(router, `/advisor?device=${id}`)} testID="open-advisor" /> : null}
+      {d.status === 'active' ? <Button title={tt('tradeIn.start')} variant="secondary" onPress={() => push(router, `/trade-ins/new?device=${id}`)} testID="start-trade-in" /> : null}
+      <Button title={tt('tradeIn.title')} variant="ghost" onPress={() => push(router, '/trade-ins')} testID="open-trade-ins" />
+      {d.status === 'active' ? <>{sub(tt('value.title'))}<ValueTracker deviceId={d.id} /></> : null}
       {sub(t('passport.detail.history'))}
       <Timeline events={d.events} />
       {sub(t('passport.detail.public'))}

@@ -16,7 +16,7 @@ import { ChecksFields, GradePair, type ShopListing } from './common';
 type Body = components['schemas']['ListingIn'];
 const digits = (v: string) => v.replace(/\D/g, '');
 
-export function SellScreen({ businessId }: { businessId: string }) {
+export function SellScreen({ businessId, device }: { businessId: string; device?: string }) {
   const { t, locale } = useI18n();
   const tt = t as unknown as T;
   const th = useTheme();
@@ -27,7 +27,7 @@ export function SellScreen({ businessId }: { businessId: string }) {
   const role = shop.data?.my_role;
   const manage = role === 'owner' || role === 'manager';
   const inspector = (manage || role === 'technician') && (shop.data?.verification_tier === 'verified' || shop.data?.verification_tier === 'trusted');
-  const [editing, setEditing] = useState<ShopListing | 'new' | null>(null);
+  const [editing, setEditing] = useState<ShopListing | 'new' | null>(device ? 'new' : null);
   const key = ['biz', businessId, 'listings'];
   const list = useInfiniteQuery({
     queryKey: [...key, locale],
@@ -41,7 +41,7 @@ export function SellScreen({ businessId }: { businessId: string }) {
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
       <Heading>{tt('market.sellTitle')}</Heading>
       {editing ? (
-        <ListingForm key={editing === 'new' ? 'new' : editing.id} businessId={businessId} listing={editing === 'new' ? null : editing} onDone={done} onCancel={() => setEditing(null)} />
+        <ListingForm key={editing === 'new' ? 'new' : editing.id} businessId={businessId} listing={editing === 'new' ? null : editing} initialDevice={editing === 'new' ? (device ?? '') : ''} onDone={done} onCancel={() => setEditing(null)} />
       ) : manage ? <Button title={tt('market.add')} testID="add-listing" onPress={() => setEditing('new')} /> : null}
       {list.isPending ? <Loading /> : null}
       {list.isError ? <RetryBlock error={list.error} hasCache={!!list.data} onRetry={() => void list.refetch()} /> : null}
@@ -108,7 +108,7 @@ function Row({ businessId, listing: l, manage, inspector, onEdit, onChanged }: {
   );
 }
 
-function ListingForm({ businessId, listing, onDone, onCancel }: { businessId: string; listing: ShopListing | null; onDone: () => void; onCancel: () => void }) {
+function ListingForm({ businessId, listing, initialDevice, onDone, onCancel }: { businessId: string; listing: ShopListing | null; initialDevice: string; onDone: () => void; onCancel: () => void }) {
   const { t, locale } = useI18n();
   const tt = t as unknown as T;
   const auth = useAuthManager();
@@ -117,7 +117,7 @@ function ListingForm({ businessId, listing, onDone, onCancel }: { businessId: st
   const flat = (nodes: Node[]): Node[] => nodes.flatMap((n) => [n, ...flat(n.children ?? [])]);
   const kinds = flat(categories.data ?? []).filter((c) => c.kind === 'device' && !c.children?.length);
   const mine = useQuery({ queryKey: ['my-devices-pick'], queryFn: () => call(auth.client.GET('/v1/me/devices', { params: { query: {} } })) });
-  const [device, setDevice] = useState(listing?.device_id ?? '');
+  const [device, setDevice] = useState(listing?.device_id ?? initialDevice);
   const [category, setCategory] = useState(listing?.category_id ?? '');
   const [title, setTitle] = useState(listing?.title ?? '');
   const [price, setPrice] = useState(listing ? String(listing.price) : '');

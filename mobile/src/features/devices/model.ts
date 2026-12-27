@@ -10,7 +10,7 @@ export type Health = components['schemas']['HealthIn'];
 export type Acquired = NonNullable<components['schemas']['RegisterDeviceIn']['acquired_from']>;
 export type T = (key: string, values?: Record<string, string | number>) => string;
 
-export const SCOPES: readonly Scope[] = ['identity', 'health', 'history'];
+export const SCOPES: readonly Scope[] = ['identity', 'health', 'history', 'value'];
 export const ACQUIRED: readonly Acquired[] = ['shop_new', 'shop_used', 'private', 'gift', 'other'];
 export const SCREEN_STATES = ['intact', 'scratched', 'cracked'] as const;
 export const BATTERY_STATES = ['good', 'drains_fast', 'swollen', 'replaced', 'unknown'] as const;
