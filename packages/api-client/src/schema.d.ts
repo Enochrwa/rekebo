@@ -12955,6 +12955,8 @@ export interface components {
             /** Category Name */
             category_name: string;
             checks: components["schemas"]["TradeInChecks"];
+            /** Device Model Id */
+            device_model_id: string | null;
             /**
              * Grade
              * @enum {string}

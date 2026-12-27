@@ -19,7 +19,7 @@ import { ChecksFields, field, fieldLabel, GradePair, type ShopListing, type T } 
 type Body = components['schemas']['ListingIn'];
 const digits = (v: string) => v.replace(/\D/g, '');
 
-export function SellDesk({ businessId }: { businessId: string }) {
+export function SellDesk({ businessId, device }: { businessId: string; device?: string }) {
   const t = useTranslations() as unknown as T;
   const lang = useLocale() as 'en';
   const auth = useAuthManager();
@@ -27,7 +27,7 @@ export function SellDesk({ businessId }: { businessId: string }) {
   const shop = useShop(businessId).data;
   const manage = shop?.my_role === 'owner' || shop?.my_role === 'manager';
   const inspector = (manage || shop?.my_role === 'technician') && (shop?.verification_tier === 'verified' || shop?.verification_tier === 'trusted');
-  const [editing, setEditing] = useState<ShopListing | 'new' | null>(null);
+  const [editing, setEditing] = useState<ShopListing | 'new' | null>(device ? 'new' : null);
   const key = ['biz', businessId, 'listings'];
   const list = useInfiniteQuery({
     queryKey: [...key, lang],
@@ -42,7 +42,7 @@ export function SellDesk({ businessId }: { businessId: string }) {
     <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
       <h1 className="text-2xl font-bold">{t('market.sellTitle')}</h1>
       {editing ? (
-        <ListingForm key={editing === 'new' ? 'new' : editing.id} businessId={businessId} listing={editing === 'new' ? null : editing} onDone={done} onCancel={() => setEditing(null)} />
+        <ListingForm key={editing === 'new' ? 'new' : editing.id} businessId={businessId} listing={editing === 'new' ? null : editing} initialDevice={editing === 'new' ? (device ?? '') : ''} onDone={done} onCancel={() => setEditing(null)} />
       ) : manage ? <Button onClick={() => setEditing('new')}>{t('market.add')}</Button> : null}
       <Problem error={list.error} />
       {list.isSuccess && items.length === 0 ? <p className="text-sm text-gray-600">{t('market.noListings')}</p> : null}
@@ -110,11 +110,11 @@ function Row({ businessId, listing: l, manage, inspector, onEdit, onChanged }: {
   );
 }
 
-function ListingForm({ businessId, listing, onDone, onCancel }: { businessId: string; listing: ShopListing | null; onDone: () => void; onCancel: () => void }) {
+function ListingForm({ businessId, listing, initialDevice, onDone, onCancel }: { businessId: string; listing: ShopListing | null; initialDevice: string; onDone: () => void; onCancel: () => void }) {
   const t = useTranslations() as unknown as T;
   const auth = useAuthManager();
   const categories = useDeviceCategories();
-  const [device, setDevice] = useState(listing?.device_id ?? '');
+  const [device, setDevice] = useState(listing?.device_id ?? initialDevice);
   const [category, setCategory] = useState(listing?.category_id ?? '');
   const [title, setTitle] = useState(listing?.title ?? '');
   const [price, setPrice] = useState(listing ? String(listing.price) : '');

@@ -19246,6 +19246,18 @@
           "checks": {
             "$ref": "#/components/schemas/TradeInChecks"
           },
+          "device_model_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Model Id"
+          },
           "grade": {
             "enum": [
               "a",
@@ -19282,6 +19294,7 @@
         "required": [
           "category_name",
           "model_name",
+          "device_model_id",
           "grade",
           "truth_label",
           "checks"

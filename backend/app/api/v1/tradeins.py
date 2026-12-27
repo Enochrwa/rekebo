@@ -108,6 +108,7 @@ class TradeInOfferOut(BaseModel):
 class TradeInDeviceOut(BaseModel):
     category_name: str
     model_name: str | None
+    device_model_id: UUID | None
     grade: Grade
     truth_label: TruthLabel
     checks: TradeInChecks
@@ -242,6 +243,7 @@ def _device_out(row: Any, cats: dict[UUID, str], models: dict[UUID, str]) -> Tra
     return TradeInDeviceOut(
         category_name=cats.get(row.category_id, ""),
         model_name=models.get(row.device_model_id) if row.device_model_id else None,
+        device_model_id=row.device_model_id,
         grade=row.grade,
         truth_label="reported",
         checks=TradeInChecks(**row.checks),

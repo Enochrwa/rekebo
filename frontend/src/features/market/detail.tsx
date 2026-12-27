@@ -48,6 +48,7 @@ export function ListingDetail({ id }: { id: string }) {
             <p className="text-2xl font-bold">{money(l.price, l.currency)}</p>
             <p className="text-sm">{l.warranty_days ? t('market.warranty', { days: l.warranty_days }) : t('market.noWarranty')}</p>
           </div>
+          <Link href={`/me/trade-ins/new?listing=${l.id}`} className="flex min-h-12 items-center justify-center rounded-lg border border-gray-300 font-semibold">{t('tradeIn.upgrade')}</Link>
           <GradePair listing={l} />
           <ChecksTable listing={l} />
           {l.defects ? <section><h2 className="font-semibold">{t('market.defects')}</h2><p className="text-sm">{l.defects}</p></section> : null}

@@ -10,6 +10,7 @@ import { useEffect, useId, useState } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
+import { ValueTracker } from '@/features/tradein/value';
 import { useAuthManager } from '@/features/auth/auth-provider';
 import { useCategories } from '@/features/common/categories';
 import { problemRef } from '@/lib/api-errors';
@@ -403,7 +404,10 @@ export function DevicePage({ id }: { id: string }) {
         <p className="text-xs text-gray-600">{t(`passport.status.${d.status}`)}{d.provisional ? ` · ${t('passport.provisional')}` : ''}</p>
       </header>
       {active ? <Link href={`/me/advisor?device=${d.id}`} className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-gray-300 px-4 font-semibold">{t('advisor.open')}</Link> : null}
+      {active ? <Link href={`/me/trade-ins/new?device=${d.id}`} className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-gray-300 px-4 font-semibold">{t('tradeIn.start')}</Link> : null}
+      <Link href="/me/trade-ins" className="block text-sm text-teal-800 underline">{t('tradeIn.title')}</Link>
       <ChainBadge chain={d.chain} t={t} />
+      {active ? <Section title={t('value.title')}><ValueTracker deviceId={d.id} /></Section> : null}
       <Section title={t('passport.detail.history')}><Timeline events={d.events} t={t} /></Section>
       <Section title={t('passport.detail.public')}>
         <p className="text-sm text-gray-600">{t('passport.detail.publicHelp')}</p>
