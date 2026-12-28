@@ -87,7 +87,7 @@ export function ShopRequestBody({ businessId, request: r, manage }: { businessId
         <Card key={l.id}>
           <Text style={{ color: th.text, fontWeight: '700' }}>{deviceName(l)}</Text>
           <Text style={{ color: th.text }}>{l.problem}</Text>
-          {r.status === 'open' ? null : <Muted>{t(`fleet.requests.lineStatus.${l.status}`)}</Muted>}
+          {mine?.status !== 'accepted' ? null : <Muted>{t(`fleet.requests.lineStatus.${l.status}`)}</Muted>}
           {quoting ? <TextField label={t('fleet.shop.amount')} value={amounts[l.id] ?? ''} onChangeText={(v) => setAmounts((now) => ({ ...now, [l.id]: digits(v) }))} keyboardType="number-pad" maxLength={9} testID={`amount-${l.id}`} /> : null}
           {won && l.status === 'pending' ? (
             <>

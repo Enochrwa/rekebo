@@ -56,7 +56,7 @@ export function FleetHome() {
   });
   const create = useMutation({
     mutationFn: async (body: OrgBody) => unwrap(await auth.client.POST('/v1/organizations', { params: { header: { 'Idempotency-Key': keyFor(body) }, query: { lang } }, body })),
-    onSuccess: refresh,
+    onSuccess: () => { keyFor.done(); refresh(); },
   });
   return (
     <main className={page}>

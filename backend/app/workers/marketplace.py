@@ -25,7 +25,7 @@ async def notify(
                 user_id=user_id,
                 kind=kind,
                 params={"business_id": str(business_id), **params},
-                dedupe_key=f"{kind}:{dedupe}",
+                dedupe_key=f"{kind}:{dedupe}:{user_id}",
             )
 
 

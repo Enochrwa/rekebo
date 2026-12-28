@@ -21,7 +21,7 @@ from app.api.deps import (
     require_permission,
 )
 from app.core.clock import utcnow
-from app.core.errors import AppError, Forbidden
+from app.core.errors import AppError, Forbidden, NotFound
 from app.core.idempotency import begin_idempotent
 from app.db.rls import system_context
 from app.db.session import DbSession
@@ -574,7 +574,9 @@ async def _request_out(
     return out
 
 
-async def _shop_outs(session: AsyncSession, views: list[Any], lang: str) -> list[ShopFleetRequestOut]:
+async def _shop_outs(
+    session: AsyncSession, views: list[Any], lang: str
+) -> list[ShopFleetRequestOut]:
     names = await _category_names(
         session, [line.row.category_id for v in views for line in v.lines], lang
     )
@@ -583,6 +585,11 @@ async def _shop_outs(session: AsyncSession, views: list[Any], lang: str) -> list
     for view in views:
         mine = next((q for q in view.quotes if q.row.status != "withdrawn"), None)
         won = mine is not None and mine.row.status == "accepted"
+        lines = _line_outs(view, names, ids=False)
+        # Once it is decided, how the work goes is between the organisation and its shop.
+        if view.row.status != "open" and not won:
+            hidden = {"status": "pending", "shop_note": "", "done_at": None, "confirmed_at": None}
+            lines = [line.model_copy(update=hidden) for line in lines]
         out.append(
             ShopFleetRequestOut(
                 id=view.row.id,
@@ -593,7 +600,7 @@ async def _shop_outs(session: AsyncSession, views: list[Any], lang: str) -> list
                 district_name=districts.get(view.row.district_id),
                 created_at=view.row.created_at,
                 expires_at=view.row.expires_at,
-                lines=_line_outs(view, names, ids=False),
+                lines=lines,
                 my_quote=_quote_out(mine, None) if mine else None,
                 organisation_name=view.organisation.name if won else None,
                 organisation_phone=view.organisation.contact_phone if won else None,
@@ -607,6 +614,11 @@ async def _shop_out(
 ) -> ShopFleetRequestOut:
     shop = await flows.shop_of(session, business_id)
     view = await fleet.shop_view(session, shop, request_id, now=utcnow())
+    # A shop that may not quote sees only work it has already won.
+    if not any(q.row.status == "accepted" for q in view.quotes):
+        found = await businesses.get_business(session, business_id)
+        if found.status != "active" or found.verification_tier not in flows.QUOTING_TIERS:
+            raise NotFound("fleet.request_not_found")
     (out,) = await _shop_outs(session, [view], lang)
     return out
 
@@ -738,7 +750,9 @@ async def remove_member(
     )
 
 
-@router.get("/organizations/{organization_id}/invitations", response_model=list[OrganisationInvitationOut])
+@router.get(
+    "/organizations/{organization_id}/invitations", response_model=list[OrganisationInvitationOut]
+)
 async def invitations(
     organization_id: UUID, principal: CurrentPrincipal, session: DbSession
 ) -> object:
@@ -1208,6 +1222,12 @@ async def award_group_quote(
     ctx: BusinessCtx,
     lang: LangQ = "rw",
 ) -> GroupRequestOut:
+    view = await fleet.request_view(
+        session, organisation_id=organization_id, user_id=principal.user_id, request_id=request_id
+    )
+    offered = next((q for q in view.quotes if q.row.id == quote_id), None)
+    if offered is not None:
+        await flows.check_award(session, offered.row.business_id, organization_id)
     chosen, lost = await fleet.award(
         session,
         organisation_id=organization_id,
@@ -1295,7 +1315,9 @@ async def shop_requests(
     )
 
 
-@router.get("/businesses/{business_id}/fleet-requests/{request_id}", response_model=ShopFleetRequestOut)
+@router.get(
+    "/businesses/{business_id}/fleet-requests/{request_id}", response_model=ShopFleetRequestOut
+)
 async def shop_request(
     business_id: UUID,
     request_id: UUID,
@@ -1307,7 +1329,8 @@ async def shop_request(
 
 
 @router.put(
-    "/businesses/{business_id}/fleet-requests/{request_id}/quote", response_model=ShopFleetRequestOut
+    "/businesses/{business_id}/fleet-requests/{request_id}/quote",
+    response_model=ShopFleetRequestOut,
 )
 async def quote_group_request(
     business_id: UUID,
@@ -1363,6 +1386,8 @@ async def report_group_line(
     session: DbSession,
     lang: LangQ = "rw",
 ) -> ShopFleetRequestOut:
+    if (await businesses.get_business(session, business_id)).status != "active":
+        raise AppError("business.not_active", status=409, title="This shop is not active")
     row, _ = await fleet.mark_line(
         session,
         business_id=business_id,

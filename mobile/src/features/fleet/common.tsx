@@ -29,11 +29,13 @@ export function useFleet() {
 /** One key per distinct thing sent, so a retry on a bad connection is not a second one. */
 export function useIntentKey() {
   const intent = useRef({ for: '', key: '' });
-  return (what: unknown) => {
+  const keyFor = (what: unknown) => {
     const text = JSON.stringify(what);
     if (intent.current.for !== text) intent.current = { for: text, key: newKey() };
     return intent.current.key;
   };
+  keyFor.done = () => { intent.current = { for: '', key: '' }; };
+  return keyFor;
 }
 
 export function Screen({ children }: { children: ReactNode }) {

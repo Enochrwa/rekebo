@@ -38,7 +38,7 @@ export function FleetHomeScreen() {
   const answer = useMutation({ mutationFn: (run: () => Promise<unknown>) => run(), onSuccess: refresh });
   const create = useMutation({
     mutationFn: (body: OrgBody) => call(auth.client.POST('/v1/organizations', { params: { header: { 'Idempotency-Key': keyFor(body) }, query: { lang } }, body })),
-    onSuccess: (made) => { refresh(); setCreating(false); push(router, `/fleet/${made.id}`); },
+    onSuccess: (made) => { keyFor.done(); refresh(); setCreating(false); push(router, `/fleet/${made.id}`); },
   });
   return (
     <Screen>

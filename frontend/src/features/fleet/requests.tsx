@@ -55,10 +55,12 @@ function NewRequest({ org }: { org: Organisation }) {
   const [title, setTitle] = useState('');
   const [note, setNote] = useState('');
   const [picked, setPicked] = useState<Record<string, string>>({});
+  const [names, setNames] = useState<Record<string, string>>({});
+  const [search, setSearch] = useState('');
   const devices = useQuery({
-    queryKey: ['fleet', org.id, 'devices', 'choose', lang],
+    queryKey: ['fleet', org.id, 'devices', 'choose', search, lang],
     enabled: open,
-    queryFn: async () => unwrap(await auth.client.GET('/v1/organizations/{organization_id}/devices', { params: { path: { organization_id: org.id }, query: { lang, status: 'active', limit: 100 } } })),
+    queryFn: async () => unwrap(await auth.client.GET('/v1/organizations/{organization_id}/devices', { params: { path: { organization_id: org.id }, query: { lang, status: 'active', limit: 100, ...(search.trim() ? { q: search.trim() } : {}) } } })),
   });
   const lines = Object.entries(picked).map(([device_id, problem]) => ({ device_id, problem }));
   const ready = title.trim().length >= 3 && lines.length > 0 && lines.every((l) => l.problem.trim().length >= 3);
@@ -67,9 +69,11 @@ function NewRequest({ org }: { org: Organisation }) {
       const body = { title, note, lines };
       return unwrap(await auth.client.POST('/v1/organizations/{organization_id}/requests', { params: { path: { organization_id: org.id }, header: { 'Idempotency-Key': keyFor(body) }, query: { lang } }, body }));
     },
-    onSuccess: () => { setPicked({}); setTitle(''); setNote(''); void qc.invalidateQueries({ queryKey: ['fleet', org.id] }); },
+    onSuccess: () => { keyFor.done(); setPicked({}); setNames({}); setTitle(''); setNote(''); void qc.invalidateQueries({ queryKey: ['fleet', org.id] }); },
   });
   const full = lines.length >= org.max_devices_per_request;
+  const found = (devices.data?.items ?? []).filter((d) => !d.in_request).map((d) => ({ id: d.id, name: `${d.asset_tag ? `${d.asset_tag} · ` : ''}${deviceName(d)}` }));
+  const choices = [...Object.keys(picked).filter((id) => !found.some((d) => d.id === id)).map((id) => ({ id, name: names[id] ?? '' })), ...found];
   return (
     <details onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary className="min-h-12 py-3 font-semibold text-teal-700">{t('fleet.requests.new')}</summary>
@@ -81,18 +85,19 @@ function NewRequest({ org }: { org: Organisation }) {
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium">{t('fleet.requests.pick')}</legend>
           <Problem error={devices.error} />
-          {devices.data?.items.filter((d) => !d.in_request).map((d) => (
+          <label className={fieldLabel}>{t('fleet.requests.search')}<input className={field} type="search" maxLength={60} value={search} onChange={(e) => setSearch(e.target.value)} /></label>
+          {choices.map((d) => (
             <div key={d.id} className={card}>
               <Checkbox
-                label={`${d.asset_tag ? `${d.asset_tag} · ` : ''}${deviceName(d)}`}
+                label={d.name}
                 checked={d.id in picked}
                 disabled={full && !(d.id in picked)}
-                onChange={(e) => setPicked((now) => {
+                onChange={(e) => { setNames((n) => ({ ...n, [d.id]: d.name })); setPicked((now) => {
                   const next = { ...now };
                   if (e.target.checked) next[d.id] = '';
                   else delete next[d.id];
                   return next;
-                })}
+                }); }}
               />
               {d.id in picked ? <label className={fieldLabel}>{t('fleet.requests.problem')}<input className={field} required minLength={3} maxLength={300} value={picked[d.id]} onChange={(e) => setPicked({ ...picked, [d.id]: e.target.value })} /></label> : null}
             </div>
@@ -134,7 +139,8 @@ export function RequestDetail({ org, requestId }: { org: Organisation; requestId
 export function RequestBody({ request: r, write, pending, onAward, onConfirm, onCancel }: { request: GroupRequest; write: boolean; pending: boolean; onAward: (quoteId: string) => void; onConfirm: (lineId: string, agree: boolean) => void; onCancel: () => void }) {
   const t = useTranslations() as unknown as T;
   const chosen = r.quotes.find((x) => x.id === r.accepted_quote_id);
-  const started = r.lines.some((l) => l.status === 'done' || l.status === 'confirmed');
+  const started = r.lines.some((l) => l.done_at);
+  const stoppable = r.status === 'open' || (r.status === 'awarded' && r.lines.some((l) => l.status === 'pending'));
   return (
     <>
       <h2 className="text-xl font-bold">{r.title}</h2>
@@ -179,11 +185,11 @@ export function RequestBody({ request: r, write, pending, onAward, onConfirm, on
                 })}
               </ul>
             </details>
-            {write && r.status === 'open' && quote.status === 'offered' ? <Button loading={pending} onClick={() => onAward(quote.id)}>{t('fleet.requests.choose')}</Button> : null}
+            {write && r.status === 'open' && quote.status === 'offered' && quote.shop ? <Button loading={pending} onClick={() => onAward(quote.id)}>{t('fleet.requests.choose')}</Button> : null}
           </li>
         ))}
       </ul>
-      {write && (r.status === 'open' || r.status === 'awarded') && !started ? <Button variant="danger" onClick={onCancel}>{t('fleet.requests.cancel')}</Button> : null}
+      {write && stoppable ? <Button variant="danger" onClick={onCancel}>{t(started ? 'fleet.requests.stop' : 'fleet.requests.cancel')}</Button> : null}
     </>
   );
 }

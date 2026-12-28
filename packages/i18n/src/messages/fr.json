@@ -1586,7 +1586,7 @@
       "device_leaving": "Un appareil est en cours de cession. Annulez-la d’abord.",
       "device_in_request": "Cet appareil est dans une demande groupée.",
       "wrong_state": "Ce n’est plus possible.",
-      "work_started": "Le travail a commencé, la demande ne peut plus être annulée.",
+      "work_started": "Le travail a été signalé et il ne reste rien à arrêter.",
       "request_not_found": "Demande introuvable.",
       "quote_not_found": "Devis introuvable.",
       "own_request": "Vous faites partie de cette organisation, votre boutique ne peut pas la chiffrer.",
@@ -1596,7 +1596,9 @@
       "line_not_found": "Cet appareil ne figure pas dans la demande.",
       "district_invalid": "Choisissez un district.",
       "verification_required": "Seules les boutiques vérifiées peuvent chiffrer.",
-      "period_invalid": "Vérifiez les dates : trois ans au plus."
+      "period_invalid": "Vérifiez les dates : trois ans au plus.",
+      "devices_held": "Cédez ou retirez tous les appareils avant de fermer.",
+      "shop_unavailable": "Cette boutique ne peut pas prendre de travail pour le moment."
     }
   },
   "requests": {
@@ -4065,7 +4067,9 @@
         "unrepairable": "Irréparable",
         "confirmed": "Fait",
         "cancelled": "Écarté"
-      }
+      },
+      "stop": "Arrêter le travail restant",
+      "search": "Trouver un appareil par étiquette, modèle ou détenteur"
     },
     "shop": {
       "title": "Devis groupés",

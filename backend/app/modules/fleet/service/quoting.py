@@ -206,18 +206,25 @@ async def cancel_request(
     request_id: UUID,
     now: datetime,
 ) -> list[UUID]:
-    """Returns the shops to tell. Once any work is reported done it can no longer be called off."""
+    """Returns the shops to tell. Before any work is reported the request is called off. After
+    that only the devices still waiting can be stopped: what was reported stays on the record,
+    so a shop that goes quiet cannot hold the organisation's devices for ever."""
     await require(session, organisation_id, user_id, *pure.WRITERS)
     async with system_context(session):
         row = await _request(session, organisation_id, request_id, lock=True)
         if row.status not in repo.LIVE_REQUEST:
             raise Conflict("fleet.wrong_state")
         lines = await repo.lines_of(session, [row.id])
-        if any(line.status in ("done", "confirmed") for line in lines):
+        reported = any(line.done_at is not None for line in lines)
+        if reported and not any(line.status == "pending" for line in lines):
             raise Conflict("fleet.work_started")
         for line in lines:
             if line.status == "pending":
                 line.status = "cancelled"
+        if reported:
+            shop = (await _accepted(session, row)).business_id
+            _finish_if_done(row, lines, now)
+            return [shop]
         told = []
         for quote in await repo.quotes_of(session, [row.id]):
             if quote.status in ("offered", "accepted"):
@@ -322,7 +329,11 @@ async def shop_view(
         if row is None:
             raise NotFound("fleet.request_not_found")
         view = (await _views(session, [row]))[0]
-    mine = [q for q in view.quotes if q.row.business_id == shop.business_id]
+    mine = [
+        q
+        for q in view.quotes
+        if q.row.business_id == shop.business_id and q.row.status != "withdrawn"
+    ]
     open_to_me = (
         row.status == "open"
         and row.expires_at > now
@@ -491,7 +502,8 @@ async def confirm_lines(
             if agree:
                 work.append(_confirm(line, quote, by_org=True, now=now))
             else:
-                line.status, line.done_at = "pending", None
+                # `done_at` stays: it records that the shop did report this one.
+                line.status = "pending"
         completed = _finish_if_done(row, lines, now)
     return work, quote.business_id, completed
 

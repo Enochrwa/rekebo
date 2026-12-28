@@ -107,7 +107,7 @@ export function ShopRequestBody({ businessId, request: r, manage }: { businessId
             <li key={l.id} className={card}>
               <p className="font-medium">{deviceName(l)}</p>
               <p className="text-sm">{l.problem}</p>
-              {r.status === 'open' ? null : <p className="text-sm text-gray-600">{t(`fleet.requests.lineStatus.${l.status}`)}</p>}
+              {mine?.status !== 'accepted' ? null : <p className="text-sm text-gray-600">{t(`fleet.requests.lineStatus.${l.status}`)}</p>}
               {quoting ? <label className={fieldLabel}>{t('fleet.shop.amount')}<input className={field} inputMode="numeric" maxLength={9} value={amounts[l.id] ?? ''} onChange={(e) => setAmounts({ ...amounts, [l.id]: digits(e.target.value) })} /></label> : null}
               {won && l.status === 'pending' ? (
                 <>

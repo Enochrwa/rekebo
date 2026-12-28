@@ -45,9 +45,11 @@ export function NewRequest({ org }: { org: Organisation }) {
   const [title, setTitle] = useState('');
   const [note, setNote] = useState('');
   const [picked, setPicked] = useState<Record<string, string>>({});
+  const [names, setNames] = useState<Record<string, string>>({});
+  const [search, setSearch] = useState('');
   const devices = useQuery({
-    queryKey: ['fleet', org.id, 'devices', 'choose', lang],
-    queryFn: () => call(auth.client.GET('/v1/organizations/{organization_id}/devices', { params: { path: { organization_id: org.id }, query: { lang, status: 'active', limit: 100 } } })),
+    queryKey: ['fleet', org.id, 'devices', 'choose', search, lang],
+    queryFn: () => call(auth.client.GET('/v1/organizations/{organization_id}/devices', { params: { path: { organization_id: org.id }, query: { lang, status: 'active', limit: 100, ...(search.trim() ? { q: search.trim() } : {}) } } })),
   });
   const lines = Object.entries(picked).map(([device_id, problem]) => ({ device_id, problem }));
   const ready = title.trim().length >= 3 && lines.length > 0 && lines.every((l) => l.problem.trim().length >= 3);
@@ -57,12 +59,14 @@ export function NewRequest({ org }: { org: Organisation }) {
       return call(auth.client.POST('/v1/organizations/{organization_id}/requests', { params: { path: { organization_id: org.id }, header: { 'Idempotency-Key': keyFor(body) }, query: { lang } }, body }));
     },
     onSuccess: (made) => {
-      setPicked({}); setTitle(''); setNote('');
+      keyFor.done(); setPicked({}); setNames({}); setTitle(''); setNote('');
       void qc.invalidateQueries({ queryKey: ['fleet', org.id] });
       push(router, `/fleet/${org.id}/requests/${made.id}`);
     },
   });
   const full = lines.length >= org.max_devices_per_request;
+  const found = (devices.data?.items ?? []).filter((d) => !d.in_request).map((d) => ({ id: d.id, name: `${d.asset_tag ? `${d.asset_tag} · ` : ''}${deviceName(d)}` }));
+  const choices = [...Object.keys(picked).filter((id) => !found.some((d) => d.id === id)).map((id) => ({ id, name: names[id] ?? '' })), ...found];
   const toggle = (id: string, on: boolean) => setPicked((now) => {
     const next = { ...now };
     if (on) next[id] = '';
@@ -77,9 +81,10 @@ export function NewRequest({ org }: { org: Organisation }) {
       <TextField label={t('fleet.requests.note')} value={note} onChangeText={setNote} multiline maxLength={500} />
       <Muted>{t('fleet.requests.pick')}</Muted>
       {devices.error ? <ErrorBanner error={devices.error} /> : null}
-      {devices.data?.items.filter((d) => !d.in_request).map((d) => (
+      <TextField label={t('fleet.requests.search')} value={search} onChangeText={setSearch} maxLength={60} />
+      {choices.map((d) => (
         <Card key={d.id}>
-          <SwitchRow label={`${d.asset_tag ? `${d.asset_tag} · ` : ''}${deviceName(d)}`} value={d.id in picked} disabled={full && !(d.id in picked)} onValueChange={(on) => toggle(d.id, on)} />
+          <SwitchRow label={d.name} value={d.id in picked} disabled={full && !(d.id in picked)} onValueChange={(on) => { setNames((n) => ({ ...n, [d.id]: d.name })); toggle(d.id, on); }} />
           {d.id in picked ? <TextField label={t('fleet.requests.problem')} value={picked[d.id]} onChangeText={(v) => setPicked((now) => ({ ...now, [d.id]: v }))} maxLength={300} testID={`problem-${d.id}`} /> : null}
         </Card>
       ))}
@@ -118,7 +123,8 @@ export function RequestScreen({ organisationId, requestId }: { organisationId: s
 export function RequestBody({ request: r, write, pending, onAward, onConfirm, onCancel }: { request: GroupRequest; write: boolean; pending: boolean; onAward: (quoteId: string) => void; onConfirm: (lineId: string, agree: boolean) => void; onCancel: () => void }) {
   const { t, th } = useFleet();
   const chosen = r.quotes.find((x) => x.id === r.accepted_quote_id);
-  const started = r.lines.some((l) => l.status === 'done' || l.status === 'confirmed');
+  const started = r.lines.some((l) => l.done_at);
+  const stoppable = r.status === 'open' || (r.status === 'awarded' && r.lines.some((l) => l.status === 'pending'));
   return (
     <>
       <Heading>{r.title}</Heading>
@@ -155,10 +161,10 @@ export function RequestBody({ request: r, write, pending, onAward, onConfirm, on
             const amount = quote.lines.find((x) => x.line_id === l.id)?.amount;
             return <Muted key={l.id}>{`${deviceName(l)}: ${amount ? money(amount, quote.currency) : t('fleet.requests.notPriced')}`}</Muted>;
           })}
-          {write && r.status === 'open' && quote.status === 'offered' ? <Button title={t('fleet.requests.choose')} testID={`award-${quote.id}`} loading={pending} onPress={() => onAward(quote.id)} /> : null}
+          {write && r.status === 'open' && quote.status === 'offered' && quote.shop ? <Button title={t('fleet.requests.choose')} testID={`award-${quote.id}`} loading={pending} onPress={() => onAward(quote.id)} /> : null}
         </Card>
       ))}
-      {write && (r.status === 'open' || r.status === 'awarded') && !started ? <Button title={t('fleet.requests.cancel')} variant="danger" onPress={onCancel} /> : null}
+      {write && stoppable ? <Button title={t(started ? 'fleet.requests.stop' : 'fleet.requests.cancel')} variant="danger" onPress={onCancel} /> : null}
     </>
   );
 }

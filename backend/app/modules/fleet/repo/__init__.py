@@ -45,6 +45,15 @@ async def memberships_of(session: AsyncSession, user_id: UUID) -> list[tuple[Org
     return [(o, r) for o, r in rows.all()]
 
 
+async def created_count(session: AsyncSession, user_id: UUID) -> int:
+    stmt = (
+        select(func.count())
+        .select_from(Organization)
+        .where(Organization.created_by_user_id == user_id, Organization.status == "active")
+    )
+    return int((await session.execute(stmt)).scalar_one())
+
+
 async def member(
     session: AsyncSession, organisation_id: UUID, user_id: UUID
 ) -> OrganizationMember | None:

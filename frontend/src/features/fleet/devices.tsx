@@ -123,7 +123,7 @@ function AddDevice({ org, departments, onChanged }: { org: Organisation; departm
       const body = { ...Object.fromEntries(Object.entries(rest).filter(([, x]) => x !== '')), category_id: v.category_id, ...(price ? { price_amount: Number(price) } : {}) };
       return unwrap(await auth.client.POST('/v1/organizations/{organization_id}/devices', { params: { path: { organization_id: org.id }, header: { 'Idempotency-Key': keyFor(body) } }, body }));
     },
-    onSuccess: () => { setV(empty); onChanged(); },
+    onSuccess: () => { keyFor.done(); setV(empty); onChanged(); },
   });
   const text = (name: keyof typeof empty, label: string, extra: Record<string, unknown> = {}) => (
     <label className={fieldLabel}>{t(label)}<input className={field} value={v[name]} onChange={(e) => setV({ ...v, [name]: e.target.value })} {...extra} /></label>

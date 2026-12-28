@@ -1586,7 +1586,7 @@
       "device_leaving": "[rw-todo] A device is being handed over. Cancel that first.",
       "device_in_request": "[rw-todo] That device is in a group request.",
       "wrong_state": "[rw-todo] That is no longer possible.",
-      "work_started": "[rw-todo] Work has started, so the request can no longer be called off.",
+      "work_started": "[rw-todo] Work has been reported and nothing is left to stop.",
       "request_not_found": "[rw-todo] That request was not found.",
       "quote_not_found": "[rw-todo] That quote was not found.",
       "own_request": "[rw-todo] You belong to this organisation, so your shop cannot quote it.",
@@ -1596,7 +1596,9 @@
       "line_not_found": "[rw-todo] That device is not on this request.",
       "district_invalid": "[rw-todo] Choose a district.",
       "verification_required": "[rw-todo] Only verified shops can quote.",
-      "period_invalid": "[rw-todo] Check the dates: at most three years."
+      "period_invalid": "[rw-todo] Check the dates: at most three years.",
+      "devices_held": "[rw-todo] Hand over or remove every device before closing.",
+      "shop_unavailable": "[rw-todo] That shop cannot take work at the moment."
     }
   },
   "requests": {
@@ -4065,7 +4067,9 @@
         "unrepairable": "[rw-todo] Cannot be repaired",
         "confirmed": "[rw-todo] Done",
         "cancelled": "[rw-todo] Left out"
-      }
+      },
+      "stop": "[rw-todo] Stop the remaining work",
+      "search": "[rw-todo] Find a device by tag, model or keeper"
     },
     "shop": {
       "title": "[rw-todo] Group quotes",

@@ -7,6 +7,7 @@ from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.errors import Conflict
 from app.db.rls import set_rls_context, system_context
 from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
@@ -24,6 +25,21 @@ NOTIFY_SHOPS = 15
 async def shop_of(session: AsyncSession, business_id: UUID) -> fleet.Shop:
     found = await tradein.shop_of(session, business_id)
     return fleet.Shop(business_id, found.district_id, found.category_ids)
+
+
+async def check_award(session: AsyncSession, business_id: UUID, organisation_id: UUID) -> None:
+    """The shop must still be fit to take work, and be somebody else's."""
+    async with system_context(session):
+        await set_rls_context(session, business_id=business_id)
+        shop = await businesses.get_business(session, business_id)
+        if shop.status != "active" or shop.verification_tier not in QUOTING_TIERS:
+            raise Conflict("fleet.shop_unavailable")
+        theirs = await businesses.member_ids(
+            session, business_id, roles=("owner", "manager", "technician", "cashier")
+        )
+        for user_id in theirs:
+            if await fleet.is_member(session, organisation_id, user_id):
+                raise Conflict("fleet.own_request")
 
 
 async def tell_organisation(

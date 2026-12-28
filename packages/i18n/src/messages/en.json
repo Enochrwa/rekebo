@@ -1586,7 +1586,7 @@
       "device_leaving": "A device is being handed over. Cancel that first.",
       "device_in_request": "That device is in a group request.",
       "wrong_state": "That is no longer possible.",
-      "work_started": "Work has started, so the request can no longer be called off.",
+      "work_started": "Work has been reported and nothing is left to stop.",
       "request_not_found": "That request was not found.",
       "quote_not_found": "That quote was not found.",
       "own_request": "You belong to this organisation, so your shop cannot quote it.",
@@ -1596,7 +1596,9 @@
       "line_not_found": "That device is not on this request.",
       "district_invalid": "Choose a district.",
       "verification_required": "Only verified shops can quote.",
-      "period_invalid": "Check the dates: at most three years."
+      "period_invalid": "Check the dates: at most three years.",
+      "devices_held": "Hand over or remove every device before closing.",
+      "shop_unavailable": "That shop cannot take work at the moment."
     }
   },
   "requests": {
@@ -4065,7 +4067,9 @@
         "unrepairable": "Cannot be repaired",
         "confirmed": "Done",
         "cancelled": "Left out"
-      }
+      },
+      "stop": "Stop the remaining work",
+      "search": "Find a device by tag, model or keeper"
     },
     "shop": {
       "title": "Group quotes",

@@ -126,9 +126,14 @@ async def _create(
     category_id: UUID,
     data: dict[str, Any],
     now: datetime,
+    tags: set[str] | None = None,
 ) -> Any:
+    """`tags` are those in use: a caller adding many reads the register once."""
     tag = (data.get("asset_tag") or "").strip() or None
-    await _tag_free(session, org, tag)
+    if tags is None:
+        await _tag_free(session, org, tag)
+    elif tag and tag.lower() in tags:
+        raise Conflict("fleet.asset_tag_used")
     department_id = await _department_of(session, org, data.get("department_id"))
     device = await devices.register(
         session,
@@ -207,11 +212,19 @@ async def import_devices(
     async with system_context(session):
         categories = await _category_index(session)
         departments = {_norm(d.name): d.id for d in await repo.departments(session, org.id)}
+        held = await _held(session, org)
         serials = {
-            (d.category_id, d.serial_blind_idx)
-            for d, _ in (await _held(session, org)).values()
-            if d.serial_blind_idx
+            (d.category_id, d.serial_blind_idx) for d, _ in held.values() if d.serial_blind_idx
         }
+        tags: set[str] = set()
+        for device_id, meta in (await repo.fleet_devices(session, org.id)).items():
+            if not meta.asset_tag:
+                continue
+            if device_id in held:
+                tags.add(meta.asset_tag.lower())
+            else:  # left behind by a device that has gone
+                await session.delete(meta)
+        await session.flush()
         whole = await session.begin_nested()
         for number, row in enumerate(rows, start=1):
             long = [f for f, n in _LIMITS.items() if len(getattr(row, f).strip()) > n]
@@ -266,6 +279,7 @@ async def import_devices(
                         "price_amount": price,
                     },
                     now=now,
+                    tags=tags,
                 )
                 await one.commit()
             except AppError as error:
@@ -281,6 +295,8 @@ async def import_devices(
                 result.errors.append(RowError(number, column, error.code))
                 continue
             result.created += 1
+            if row.asset_tag.strip():
+                tags.add(row.asset_tag.strip().lower())
             if added is not None:
                 departments[_norm(added.name)] = added.id
                 result.departments_added.append(added.name)

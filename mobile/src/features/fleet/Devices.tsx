@@ -112,7 +112,7 @@ function AddDevice({ org, departments, onChanged }: { org: Organisation; departm
       };
       return call(auth.client.POST('/v1/organizations/{organization_id}/devices', { params: { path: { organization_id: org.id }, header: { 'Idempotency-Key': keyFor(body) } }, body }));
     },
-    onSuccess: () => { setV(empty); onChanged(); },
+    onSuccess: () => { keyFor.done(); setV(empty); onChanged(); },
   });
   return (
     <View style={{ gap: 12 }}>

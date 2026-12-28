@@ -11,6 +11,7 @@ from app.core.errors import AppError, Conflict, Forbidden, NotFound
 from app.core.phone import mask_phone, normalise_phone
 from app.db.rls import system_context
 from app.modules.audit import service as audit
+from app.modules.devices import service as devices
 from app.modules.fleet import repo
 from app.modules.fleet.models import (
     Department,
@@ -70,8 +71,9 @@ async def create(
 ) -> Organization:
     phone = _phone(contact_phone, default_country, "contact_phone")
     async with system_context(session):
-        held = [o for o, _ in await repo.memberships_of(session, user_id) if o.status == "active"]
-        if len(held) >= pure.ORGANISATIONS_PER_PERSON:
+        # One at a time per person, so two quick taps cannot both slip under the limit.
+        await session.execute(select(func.pg_advisory_xact_lock(func.hashtext(f"org:{user_id}"))))
+        if await repo.created_count(session, user_id) >= pure.ORGANISATIONS_PER_PERSON:
             raise AppError("fleet.too_many", status=422, title="Too many organisations")
         org = Organization(
             name=name,
@@ -114,11 +116,14 @@ async def update(
             changes["contact_phone"] = _phone(
                 changes["contact_phone"], default_country, "contact_phone"
             )
+        # Shops see the kind, so it is as much a claim as the name.
+        renamed = renamed or ("kind" in changes and changes["kind"] != org.kind)
         for field, value in changes.items():
             setattr(org, field, value)
         # A new name is a new claim: staff look at it again.
         if renamed:
             org.verified_at, org.verified_by_user_id = None, None
+            org.device_limit = min(org.device_limit, pure.DEVICE_LIMIT_UNVERIFIED)
         await session.flush()
     return org
 
@@ -129,6 +134,10 @@ async def close(session: AsyncSession, *, organisation_id: UUID, user_id: UUID) 
     async with system_context(session):
         if await repo.live_request_count(session, org.id):
             raise Conflict("fleet.requests_open")
+        # A closed organisation can no longer release or dispose, so it may not close while it
+        # holds devices: their serials and IMEIs would be locked for good.
+        if any(d.status == "active" for d, _ in await devices.register_of(session, f"o:{org.id}")):
+            raise Conflict("fleet.devices_held")
         org.status = "closed"
         for invite_row in await repo.pending_invitations(
             session, now=datetime.min.replace(tzinfo=org.created_at.tzinfo), organisation_id=org.id
@@ -378,6 +387,12 @@ async def decline_invitation(
     async with system_context(session):
         row = await _mine_to_answer(session, user_id, invitation_id, now)
         row.status, row.resolved_at = "declined", now
+
+
+async def is_member(session: AsyncSession, organisation_id: UUID, user_id: UUID) -> bool:
+    """Server use only."""
+    async with system_context(session):
+        return await repo.member(session, organisation_id, user_id) is not None
 
 
 async def writers_of(session: AsyncSession, organisation_id: UUID) -> list[UUID]:

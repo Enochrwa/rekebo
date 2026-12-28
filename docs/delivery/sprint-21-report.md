@@ -5,6 +5,8 @@ Branch `feat/S21-fleet`. Design: [ADR-0040](../adr/0040-fleet-organisations.md).
 ## Sprint 20 check
 Screens, routes and notices were in place. Gap fixed: when an owner accepted a trade-in offer, the shops whose offers lost were not told.
 
+Also fixed, found in review: a shop's in-app notice reached only the first owner or manager of the shop (affects S19 and S20 notices too).
+
 ## Delivered (backend, web, mobile)
 - Organisations with roles, phone invitations and departments; staff verification, device limits and Stage 7 numbers.
 - Device register: add, edit, search, dispose, hand over and receive by Passport code.

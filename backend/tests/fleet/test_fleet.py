@@ -306,6 +306,9 @@ async def test_group_quote_from_request_to_passport_and_report(make_env, admin_e
     assert stuck.json()["code"] == "fleet.work_started"
     assert "fleet.line_done" in await _kinds(env, head)
 
+    # The shop that lost does not follow the work.
+    after_loss = (await _call(env, rival, "GET", f"{board}/{request['id']}")).json()
+    assert {x["status"] for x in after_loss["lines"]} == {"pending"}
     confirm = f"{base}/requests/{request['id']}/confirm?lang=en"
     back = await _call(env, head, "POST", confirm, json={"line_ids": [lines[1]], "agree": False})
     assert back.json()["lines"][1]["status"] == "pending"
@@ -411,3 +414,42 @@ async def test_requests_expire_and_devices_move_in_and_out(make_env, admin_engin
     assert numbers["organisations"] >= 1 and numbers["devices"] >= 1
     plain = await _call(env, person, "GET", "/admin/organizations")
     assert plain.status_code == 403
+
+
+async def test_a_quiet_shop_cannot_hold_devices_and_closing_keeps_none(  # type: ignore[no-untyped-def]
+    make_env, admin_engine
+) -> None:
+    env = await make_env(otp_ip_limit=200)
+    head = await sign_in(env)
+    district = await _quiet_district(env)
+    org = await _org(env, head, district_id=await _district(env, district))
+    base = f"/organizations/{org['id']}"
+    await _import(
+        env, head, org, [_row(f"Q-{n}", f"SN-QT-{n}") for n in range(1, 3)], dry_run=False
+    )
+    held = (await _devices(env, head, org))["items"]
+    seller, shop = await _shop_in(env, district)
+    await _verify_shop(admin_engine, shop)
+    body = {
+        "title": "Two phones",
+        "lines": [{"device_id": d["id"], "problem": "Cracked screen"} for d in held],
+    }
+    request = (await _call(env, head, "POST", f"{base}/requests", json=body, headers=key())).json()
+    lines = [line["id"] for line in request["lines"]]
+    shop_base = f"/businesses/{shop['id']}/fleet-requests/{request['id']}"
+    quote = {"lines": [{"line_id": i, "amount": 10_000} for i in lines], "days": 3}
+    await _call(env, seller, "PUT", f"{shop_base}/quote", json=quote)
+    one = f"{base}/requests/{request['id']}"
+    offered = (await _call(env, head, "GET", one)).json()["quotes"][0]
+    awarded = await _call(env, head, "POST", f"{one}/quotes/{offered['id']}/award")
+    assert awarded.status_code == 200, awarded.text
+
+    await _call(env, seller, "POST", f"{shop_base}/lines/{lines[0]}", json={"outcome": "done"})
+    await _call(env, head, "POST", f"{one}/confirm", json={"line_ids": [lines[0]], "agree": True})
+    stopped = await _call(env, head, "POST", f"{one}/cancel")
+    assert stopped.status_code == 200, stopped.text
+    assert [x["status"] for x in stopped.json()["lines"]] == ["confirmed", "cancelled"]
+    assert stopped.json()["status"] == "completed"
+
+    early = await _call(env, head, "POST", f"{base}/close")
+    assert early.json()["code"] == "fleet.devices_held"

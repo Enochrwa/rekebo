@@ -28,11 +28,13 @@ export const deviceName = (d: { brand: string | null; model_name: string | null;
 /** One key per distinct thing sent, so a retry after a dropped connection is not a second one. */
 export function useIntentKey() {
   const intent = useRef({ for: '', key: '' });
-  return (what: unknown) => {
+  const keyFor = (what: unknown) => {
     const text = JSON.stringify(what);
     if (intent.current.for !== text) intent.current = { for: text, key: crypto.randomUUID() };
     return intent.current.key;
   };
+  keyFor.done = () => { intent.current = { for: '', key: '' }; };
+  return keyFor;
 }
 
 export function useOrganisation(id: string) {

@@ -31,6 +31,7 @@ export function ImportSheet({ org }: { org: Organisation }) {
       return unwrap(await auth.client.POST('/v1/organizations/{organization_id}/imports', { params: { path: { organization_id: org.id }, header: { 'Idempotency-Key': key } }, body }));
     },
     onSuccess: (found) => {
+      if (!found.dry_run) keyFor.done();
       setResult(found);
       if (!found.dry_run && found.created) void qc.invalidateQueries({ queryKey: ['fleet', org.id] });
     },
