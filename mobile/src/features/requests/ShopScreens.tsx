@@ -82,6 +82,7 @@ export function ShopInboxScreen({ businessId }: { businessId: string }) {
           <Button title={t('partOrders.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/part-orders`)} testID="open-part-orders" />
           <Button title={t('market.sellTitle')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/sell`)} testID="open-sell" />
           <Button title={t('tradeIn.shop.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/trade-ins`)} testID="open-shop-trade-ins" />
+          <Button title={t('fleet.shop.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/fleet`)} testID="open-shop-fleet" />
         </>
       ) : null}
       {role === 'owner' || role === 'manager' ? (
