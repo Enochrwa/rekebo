@@ -2816,6 +2816,20 @@
         "title": "ComponentStat",
         "type": "object"
       },
+      "ConfirmIn": {
+        "properties": {
+          "amount_received": {
+            "minimum": 1.0,
+            "title": "Amount Received",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "amount_received"
+        ],
+        "title": "ConfirmIn",
+        "type": "object"
+      },
       "ConfirmedAllOut": {
         "properties": {
           "confirmed": {
@@ -3506,7 +3520,7 @@
           },
           "lines": {
             "items": {
-              "$ref": "#/components/schemas/app__modules__quotes__schemas__LineOut"
+              "$ref": "#/components/schemas/LineOut"
             },
             "title": "Lines",
             "type": "array"
@@ -5857,6 +5871,30 @@
         "title": "FindingOut",
         "type": "object"
       },
+      "FleetConfirmIn": {
+        "properties": {
+          "agree": {
+            "title": "Agree",
+            "type": "boolean"
+          },
+          "line_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Line Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "line_ids",
+          "agree"
+        ],
+        "title": "FleetConfirmIn",
+        "type": "object"
+      },
       "FleetDeviceIn": {
         "properties": {
           "acquired_on": {
@@ -6211,6 +6249,131 @@
         "title": "FleetDevicePatch",
         "type": "object"
       },
+      "FleetLineIn": {
+        "properties": {
+          "device_id": {
+            "format": "uuid",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "problem": {
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Problem",
+            "type": "string"
+          }
+        },
+        "required": [
+          "device_id",
+          "problem"
+        ],
+        "title": "FleetLineIn",
+        "type": "object"
+      },
+      "FleetLineOut": {
+        "properties": {
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "confirmed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmed At"
+          },
+          "device_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Id"
+          },
+          "done_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Done At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "model_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Name"
+          },
+          "problem": {
+            "title": "Problem",
+            "type": "string"
+          },
+          "shop_note": {
+            "title": "Shop Note",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "done",
+              "unrepairable",
+              "confirmed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "device_id",
+          "category_name",
+          "brand",
+          "model_name",
+          "problem",
+          "status",
+          "shop_note",
+          "done_at",
+          "confirmed_at"
+        ],
+        "title": "FleetLineOut",
+        "type": "object"
+      },
       "FleetNumbersOut": {
         "properties": {
           "devices": {
@@ -6242,6 +6405,59 @@
           "with_completed_work"
         ],
         "title": "FleetNumbersOut",
+        "type": "object"
+      },
+      "FleetReportOut": {
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/GroupOut"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "currency": {
+            "default": "RWF",
+            "title": "Currency",
+            "type": "string"
+          },
+          "departments": {
+            "items": {
+              "$ref": "#/components/schemas/GroupOut"
+            },
+            "title": "Departments",
+            "type": "array"
+          },
+          "since": {
+            "format": "date",
+            "title": "Since",
+            "type": "string"
+          },
+          "total": {
+            "$ref": "#/components/schemas/GroupOut"
+          },
+          "until": {
+            "format": "date",
+            "title": "Until",
+            "type": "string"
+          },
+          "watch": {
+            "items": {
+              "$ref": "#/components/schemas/FleetDeviceOut"
+            },
+            "title": "Watch",
+            "type": "array"
+          }
+        },
+        "required": [
+          "since",
+          "until",
+          "total",
+          "departments",
+          "categories",
+          "watch"
+        ],
+        "title": "FleetReportOut",
         "type": "object"
       },
       "FoundPartOut": {
@@ -6743,7 +6959,7 @@
           },
           "lines": {
             "items": {
-              "$ref": "#/components/schemas/app__api__v1__fleet__LineIn"
+              "$ref": "#/components/schemas/FleetLineIn"
             },
             "maxItems": 100,
             "minItems": 1,
@@ -6817,7 +7033,7 @@
           },
           "lines": {
             "items": {
-              "$ref": "#/components/schemas/app__api__v1__fleet__LineOut"
+              "$ref": "#/components/schemas/FleetLineOut"
             },
             "title": "Lines",
             "type": "array"
@@ -7824,6 +8040,75 @@
         "title": "InvitationCreateIn",
         "type": "object"
       },
+      "InvitationOut": {
+        "properties": {
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "business_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Name"
+          },
+          "business_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Slug"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "phone_masked": {
+            "title": "Phone Masked",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "manager",
+              "technician",
+              "cashier"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "business_id",
+          "phone_masked",
+          "role",
+          "expires_at",
+          "created_at"
+        ],
+        "title": "InvitationOut",
+        "type": "object"
+      },
       "InviteIn": {
         "properties": {
           "phone": {
@@ -8734,6 +9019,160 @@
         "title": "LineDoneIn",
         "type": "object"
       },
+      "LineIn": {
+        "properties": {
+          "catalog_item_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Catalog Item Id"
+          },
+          "description": {
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Description",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "labour",
+              "part",
+              "other"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "part_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "genuine",
+                  "oem",
+                  "aftermarket_a",
+                  "aftermarket_b",
+                  "refurbished",
+                  "used"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Required for a part, forbidden otherwise",
+            "title": "Part Grade"
+          },
+          "quantity": {
+            "default": 1,
+            "maximum": 99.0,
+            "minimum": 1.0,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "unit_amount": {
+            "description": "Whole RWF, no decimals",
+            "maximum": 50000000.0,
+            "minimum": 0.0,
+            "title": "Unit Amount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "description",
+          "unit_amount"
+        ],
+        "title": "LineIn",
+        "type": "object"
+      },
+      "LineOut": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "catalog_item_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Catalog Item Id"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "labour",
+              "part",
+              "other"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "part_grade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "genuine",
+                  "oem",
+                  "aftermarket_a",
+                  "aftermarket_b",
+                  "refurbished",
+                  "used"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Part Grade"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "unit_amount": {
+            "title": "Unit Amount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "position",
+          "kind",
+          "description",
+          "part_grade",
+          "quantity",
+          "unit_amount",
+          "amount",
+          "catalog_item_id"
+        ],
+        "title": "LineOut",
+        "type": "object"
+      },
       "LinkRepairIn": {
         "properties": {
           "device_id": {
@@ -9486,6 +9925,66 @@
           "variants"
         ],
         "title": "MediaRefOut",
+        "type": "object"
+      },
+      "MemberOut": {
+        "properties": {
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "is_me": {
+            "title": "Is Me",
+            "type": "boolean"
+          },
+          "phone_masked": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone Masked"
+          },
+          "role": {
+            "enum": [
+              "owner",
+              "manager",
+              "technician",
+              "cashier"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "since": {
+            "format": "date-time",
+            "title": "Since",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "role",
+          "display_name",
+          "phone_masked",
+          "is_me",
+          "since"
+        ],
+        "title": "MemberOut",
         "type": "object"
       },
       "MessageIn": {
@@ -11258,6 +11757,94 @@
           "contact_phone"
         ],
         "title": "OrganisationIn",
+        "type": "object"
+      },
+      "OrganisationInvitationOut": {
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "phone_masked": {
+            "title": "Phone Masked",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "admin",
+              "manager",
+              "viewer"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "phone_masked",
+          "role",
+          "expires_at"
+        ],
+        "title": "OrganisationInvitationOut",
+        "type": "object"
+      },
+      "OrganisationMemberOut": {
+        "properties": {
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "is_me": {
+            "title": "Is Me",
+            "type": "boolean"
+          },
+          "phone_masked": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone Masked"
+          },
+          "role": {
+            "enum": [
+              "admin",
+              "manager",
+              "viewer"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "role",
+          "display_name",
+          "phone_masked",
+          "is_me"
+        ],
+        "title": "OrganisationMemberOut",
         "type": "object"
       },
       "OrganisationOut": {
@@ -14304,7 +14891,7 @@
         "properties": {
           "lines": {
             "items": {
-              "$ref": "#/components/schemas/app__modules__quotes__schemas__LineIn"
+              "$ref": "#/components/schemas/LineIn"
             },
             "maxItems": 12,
             "minItems": 1,
@@ -14363,7 +14950,7 @@
         "properties": {
           "lines": {
             "items": {
-              "$ref": "#/components/schemas/app__modules__quotes__schemas__LineIn"
+              "$ref": "#/components/schemas/LineIn"
             },
             "maxItems": 12,
             "minItems": 1,
@@ -15691,11 +16278,113 @@
         "title": "ReportIn",
         "type": "object"
       },
+      "ReportOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "handled_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Handled At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "reason": {
+            "enum": [
+              "abuse",
+              "false_information",
+              "not_a_customer",
+              "personal_data",
+              "spam",
+              "scam",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "actioned",
+              "dismissed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "subject_business_id": {
+            "format": "uuid",
+            "title": "Subject Business Id",
+            "type": "string"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "subject_type": {
+            "enum": [
+              "review",
+              "business"
+            ],
+            "title": "Subject Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "subject_type",
+          "subject_id",
+          "subject_business_id",
+          "reason",
+          "note",
+          "status",
+          "outcome",
+          "created_at",
+          "handled_at"
+        ],
+        "title": "ReportOut",
+        "type": "object"
+      },
       "ReportPage": {
         "properties": {
           "items": {
             "items": {
-              "$ref": "#/components/schemas/app__modules__reviews__schemas__ReportOut"
+              "$ref": "#/components/schemas/ReportOut"
             },
             "title": "Items",
             "type": "array"
@@ -17747,6 +18436,152 @@
         "title": "ShopEventIn",
         "type": "object"
       },
+      "ShopFleetRequestOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "district_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Name"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/FleetLineOut"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "my_quote": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GroupQuoteOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "organisation_kind": {
+            "enum": [
+              "school",
+              "clinic",
+              "ngo",
+              "office"
+            ],
+            "title": "Organisation Kind",
+            "type": "string"
+          },
+          "organisation_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organisation Name"
+          },
+          "organisation_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organisation Phone"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "awarded",
+              "completed",
+              "cancelled",
+              "expired"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "title",
+          "note",
+          "organisation_kind",
+          "district_name",
+          "created_at",
+          "expires_at",
+          "lines",
+          "my_quote",
+          "organisation_name",
+          "organisation_phone"
+        ],
+        "title": "ShopFleetRequestOut",
+        "type": "object"
+      },
+      "ShopFleetRequestPage": {
+        "properties": {
+          "can_quote": {
+            "title": "Can Quote",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ShopFleetRequestOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items",
+          "can_quote"
+        ],
+        "title": "ShopFleetRequestPage",
+        "type": "object"
+      },
       "ShopListingOut": {
         "properties": {
           "category_id": {
@@ -18206,7 +19041,7 @@
           },
           "lines": {
             "items": {
-              "$ref": "#/components/schemas/app__modules__quotes__schemas__LineOut"
+              "$ref": "#/components/schemas/LineOut"
             },
             "title": "Lines",
             "type": "array"
@@ -18381,6 +19216,154 @@
           "slug"
         ],
         "title": "ShopRef",
+        "type": "object"
+      },
+      "ShopRequestOut": {
+        "properties": {
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "customer_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Phone"
+          },
+          "decline_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decline Reason"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "district_name": {
+            "title": "District Name",
+            "type": "string"
+          },
+          "fault_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fault Code"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "my_status": {
+            "title": "My Status",
+            "type": "string"
+          },
+          "photo_count": {
+            "title": "Photo Count",
+            "type": "integer"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/PhotoOut"
+            },
+            "title": "Photos",
+            "type": "array"
+          },
+          "request_status": {
+            "title": "Request Status",
+            "type": "string"
+          },
+          "share_phone": {
+            "title": "Share Phone",
+            "type": "boolean"
+          },
+          "urgency": {
+            "title": "Urgency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "request_status",
+          "my_status",
+          "category_name",
+          "fault_code",
+          "district_name",
+          "urgency",
+          "description",
+          "photo_count",
+          "distance_m",
+          "created_at",
+          "photos",
+          "share_phone",
+          "customer_phone",
+          "decline_reason"
+        ],
+        "title": "ShopRequestOut",
+        "type": "object"
+      },
+      "ShopRequestPage": {
+        "properties": {
+          "accepting": {
+            "title": "Accepting",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ShopRequestSummaryOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items",
+          "accepting"
+        ],
+        "title": "ShopRequestPage",
         "type": "object"
       },
       "ShopRequestSummaryOut": {
@@ -21325,7 +22308,7 @@
           },
           "lines": {
             "items": {
-              "$ref": "#/components/schemas/app__modules__quotes__schemas__LineIn"
+              "$ref": "#/components/schemas/LineIn"
             },
             "maxItems": 12,
             "minItems": 1,
@@ -21558,20 +22541,6 @@
         "title": "WindowOut",
         "type": "object"
       },
-      "app__api__v1__billing__ConfirmIn": {
-        "properties": {
-          "amount_received": {
-            "minimum": 1.0,
-            "title": "Amount Received",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "amount_received"
-        ],
-        "title": "ConfirmIn",
-        "type": "object"
-      },
       "app__api__v1__billing__OfferIn": {
         "properties": {
           "is_active": {
@@ -21590,442 +22559,6 @@
           "is_active"
         ],
         "title": "OfferIn",
-        "type": "object"
-      },
-      "app__api__v1__fleet__ConfirmIn": {
-        "properties": {
-          "agree": {
-            "title": "Agree",
-            "type": "boolean"
-          },
-          "line_ids": {
-            "items": {
-              "format": "uuid",
-              "type": "string"
-            },
-            "maxItems": 100,
-            "minItems": 1,
-            "title": "Line Ids",
-            "type": "array"
-          }
-        },
-        "required": [
-          "line_ids",
-          "agree"
-        ],
-        "title": "ConfirmIn",
-        "type": "object"
-      },
-      "app__api__v1__fleet__InvitationOut": {
-        "properties": {
-          "expires_at": {
-            "format": "date-time",
-            "title": "Expires At",
-            "type": "string"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "phone_masked": {
-            "title": "Phone Masked",
-            "type": "string"
-          },
-          "role": {
-            "enum": [
-              "admin",
-              "manager",
-              "viewer"
-            ],
-            "title": "Role",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "phone_masked",
-          "role",
-          "expires_at"
-        ],
-        "title": "InvitationOut",
-        "type": "object"
-      },
-      "app__api__v1__fleet__LineIn": {
-        "properties": {
-          "device_id": {
-            "format": "uuid",
-            "title": "Device Id",
-            "type": "string"
-          },
-          "problem": {
-            "maxLength": 300,
-            "minLength": 3,
-            "title": "Problem",
-            "type": "string"
-          }
-        },
-        "required": [
-          "device_id",
-          "problem"
-        ],
-        "title": "LineIn",
-        "type": "object"
-      },
-      "app__api__v1__fleet__LineOut": {
-        "properties": {
-          "brand": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Brand"
-          },
-          "category_name": {
-            "title": "Category Name",
-            "type": "string"
-          },
-          "confirmed_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Confirmed At"
-          },
-          "device_id": {
-            "anyOf": [
-              {
-                "format": "uuid",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Device Id"
-          },
-          "done_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Done At"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "model_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Model Name"
-          },
-          "problem": {
-            "title": "Problem",
-            "type": "string"
-          },
-          "shop_note": {
-            "title": "Shop Note",
-            "type": "string"
-          },
-          "status": {
-            "enum": [
-              "pending",
-              "done",
-              "unrepairable",
-              "confirmed",
-              "cancelled"
-            ],
-            "title": "Status",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "device_id",
-          "category_name",
-          "brand",
-          "model_name",
-          "problem",
-          "status",
-          "shop_note",
-          "done_at",
-          "confirmed_at"
-        ],
-        "title": "LineOut",
-        "type": "object"
-      },
-      "app__api__v1__fleet__MemberOut": {
-        "properties": {
-          "display_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Display Name"
-          },
-          "is_me": {
-            "title": "Is Me",
-            "type": "boolean"
-          },
-          "phone_masked": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Phone Masked"
-          },
-          "role": {
-            "enum": [
-              "admin",
-              "manager",
-              "viewer"
-            ],
-            "title": "Role",
-            "type": "string"
-          },
-          "user_id": {
-            "format": "uuid",
-            "title": "User Id",
-            "type": "string"
-          }
-        },
-        "required": [
-          "user_id",
-          "role",
-          "display_name",
-          "phone_masked",
-          "is_me"
-        ],
-        "title": "MemberOut",
-        "type": "object"
-      },
-      "app__api__v1__fleet__ReportOut": {
-        "properties": {
-          "categories": {
-            "items": {
-              "$ref": "#/components/schemas/GroupOut"
-            },
-            "title": "Categories",
-            "type": "array"
-          },
-          "currency": {
-            "default": "RWF",
-            "title": "Currency",
-            "type": "string"
-          },
-          "departments": {
-            "items": {
-              "$ref": "#/components/schemas/GroupOut"
-            },
-            "title": "Departments",
-            "type": "array"
-          },
-          "since": {
-            "format": "date",
-            "title": "Since",
-            "type": "string"
-          },
-          "total": {
-            "$ref": "#/components/schemas/GroupOut"
-          },
-          "until": {
-            "format": "date",
-            "title": "Until",
-            "type": "string"
-          },
-          "watch": {
-            "items": {
-              "$ref": "#/components/schemas/FleetDeviceOut"
-            },
-            "title": "Watch",
-            "type": "array"
-          }
-        },
-        "required": [
-          "since",
-          "until",
-          "total",
-          "departments",
-          "categories",
-          "watch"
-        ],
-        "title": "ReportOut",
-        "type": "object"
-      },
-      "app__api__v1__fleet__ShopRequestOut": {
-        "properties": {
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "district_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "District Name"
-          },
-          "expires_at": {
-            "format": "date-time",
-            "title": "Expires At",
-            "type": "string"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "lines": {
-            "items": {
-              "$ref": "#/components/schemas/app__api__v1__fleet__LineOut"
-            },
-            "title": "Lines",
-            "type": "array"
-          },
-          "my_quote": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/GroupQuoteOut"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "note": {
-            "title": "Note",
-            "type": "string"
-          },
-          "organisation_kind": {
-            "enum": [
-              "school",
-              "clinic",
-              "ngo",
-              "office"
-            ],
-            "title": "Organisation Kind",
-            "type": "string"
-          },
-          "organisation_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Organisation Name"
-          },
-          "organisation_phone": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Organisation Phone"
-          },
-          "status": {
-            "enum": [
-              "open",
-              "awarded",
-              "completed",
-              "cancelled",
-              "expired"
-            ],
-            "title": "Status",
-            "type": "string"
-          },
-          "title": {
-            "title": "Title",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "status",
-          "title",
-          "note",
-          "organisation_kind",
-          "district_name",
-          "created_at",
-          "expires_at",
-          "lines",
-          "my_quote",
-          "organisation_name",
-          "organisation_phone"
-        ],
-        "title": "ShopRequestOut",
-        "type": "object"
-      },
-      "app__api__v1__fleet__ShopRequestPage": {
-        "properties": {
-          "can_quote": {
-            "title": "Can Quote",
-            "type": "boolean"
-          },
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/app__api__v1__fleet__ShopRequestOut"
-            },
-            "title": "Items",
-            "type": "array"
-          },
-          "next_cursor": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Next Cursor"
-          }
-        },
-        "required": [
-          "items",
-          "can_quote"
-        ],
-        "title": "ShopRequestPage",
         "type": "object"
       },
       "app__api__v1__payments__ResolveIn": {
@@ -22077,135 +22610,6 @@
           "amount"
         ],
         "title": "OfferIn",
-        "type": "object"
-      },
-      "app__modules__businesses__schemas__InvitationOut": {
-        "properties": {
-          "business_id": {
-            "format": "uuid",
-            "title": "Business Id",
-            "type": "string"
-          },
-          "business_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Business Name"
-          },
-          "business_slug": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Business Slug"
-          },
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "expires_at": {
-            "format": "date-time",
-            "title": "Expires At",
-            "type": "string"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "phone_masked": {
-            "title": "Phone Masked",
-            "type": "string"
-          },
-          "role": {
-            "enum": [
-              "manager",
-              "technician",
-              "cashier"
-            ],
-            "title": "Role",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "business_id",
-          "phone_masked",
-          "role",
-          "expires_at",
-          "created_at"
-        ],
-        "title": "InvitationOut",
-        "type": "object"
-      },
-      "app__modules__businesses__schemas__MemberOut": {
-        "properties": {
-          "display_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Display Name"
-          },
-          "is_me": {
-            "title": "Is Me",
-            "type": "boolean"
-          },
-          "phone_masked": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Phone Masked"
-          },
-          "role": {
-            "enum": [
-              "owner",
-              "manager",
-              "technician",
-              "cashier"
-            ],
-            "title": "Role",
-            "type": "string"
-          },
-          "since": {
-            "format": "date-time",
-            "title": "Since",
-            "type": "string"
-          },
-          "user_id": {
-            "format": "uuid",
-            "title": "User Id",
-            "type": "string"
-          }
-        },
-        "required": [
-          "user_id",
-          "role",
-          "display_name",
-          "phone_masked",
-          "is_me",
-          "since"
-        ],
-        "title": "MemberOut",
         "type": "object"
       },
       "app__modules__businesses__schemas__verification__EvidenceIn": {
@@ -22366,410 +22770,6 @@
           "created_at"
         ],
         "title": "EventOut",
-        "type": "object"
-      },
-      "app__modules__quotes__schemas__LineIn": {
-        "properties": {
-          "catalog_item_id": {
-            "anyOf": [
-              {
-                "format": "uuid",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Catalog Item Id"
-          },
-          "description": {
-            "maxLength": 120,
-            "minLength": 3,
-            "title": "Description",
-            "type": "string"
-          },
-          "kind": {
-            "enum": [
-              "labour",
-              "part",
-              "other"
-            ],
-            "title": "Kind",
-            "type": "string"
-          },
-          "part_grade": {
-            "anyOf": [
-              {
-                "enum": [
-                  "genuine",
-                  "oem",
-                  "aftermarket_a",
-                  "aftermarket_b",
-                  "refurbished",
-                  "used"
-                ],
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Required for a part, forbidden otherwise",
-            "title": "Part Grade"
-          },
-          "quantity": {
-            "default": 1,
-            "maximum": 99.0,
-            "minimum": 1.0,
-            "title": "Quantity",
-            "type": "integer"
-          },
-          "unit_amount": {
-            "description": "Whole RWF, no decimals",
-            "maximum": 50000000.0,
-            "minimum": 0.0,
-            "title": "Unit Amount",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "kind",
-          "description",
-          "unit_amount"
-        ],
-        "title": "LineIn",
-        "type": "object"
-      },
-      "app__modules__quotes__schemas__LineOut": {
-        "properties": {
-          "amount": {
-            "title": "Amount",
-            "type": "integer"
-          },
-          "catalog_item_id": {
-            "anyOf": [
-              {
-                "format": "uuid",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Catalog Item Id"
-          },
-          "description": {
-            "title": "Description",
-            "type": "string"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "kind": {
-            "enum": [
-              "labour",
-              "part",
-              "other"
-            ],
-            "title": "Kind",
-            "type": "string"
-          },
-          "part_grade": {
-            "anyOf": [
-              {
-                "enum": [
-                  "genuine",
-                  "oem",
-                  "aftermarket_a",
-                  "aftermarket_b",
-                  "refurbished",
-                  "used"
-                ],
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Part Grade"
-          },
-          "position": {
-            "title": "Position",
-            "type": "integer"
-          },
-          "quantity": {
-            "title": "Quantity",
-            "type": "integer"
-          },
-          "unit_amount": {
-            "title": "Unit Amount",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "id",
-          "position",
-          "kind",
-          "description",
-          "part_grade",
-          "quantity",
-          "unit_amount",
-          "amount",
-          "catalog_item_id"
-        ],
-        "title": "LineOut",
-        "type": "object"
-      },
-      "app__modules__requests__schemas__ShopRequestOut": {
-        "properties": {
-          "category_name": {
-            "title": "Category Name",
-            "type": "string"
-          },
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "customer_phone": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Customer Phone"
-          },
-          "decline_reason": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Decline Reason"
-          },
-          "description": {
-            "title": "Description",
-            "type": "string"
-          },
-          "distance_m": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Distance M"
-          },
-          "district_name": {
-            "title": "District Name",
-            "type": "string"
-          },
-          "fault_code": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Fault Code"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "my_status": {
-            "title": "My Status",
-            "type": "string"
-          },
-          "photo_count": {
-            "title": "Photo Count",
-            "type": "integer"
-          },
-          "photos": {
-            "items": {
-              "$ref": "#/components/schemas/PhotoOut"
-            },
-            "title": "Photos",
-            "type": "array"
-          },
-          "request_status": {
-            "title": "Request Status",
-            "type": "string"
-          },
-          "share_phone": {
-            "title": "Share Phone",
-            "type": "boolean"
-          },
-          "urgency": {
-            "title": "Urgency",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "request_status",
-          "my_status",
-          "category_name",
-          "fault_code",
-          "district_name",
-          "urgency",
-          "description",
-          "photo_count",
-          "distance_m",
-          "created_at",
-          "photos",
-          "share_phone",
-          "customer_phone",
-          "decline_reason"
-        ],
-        "title": "ShopRequestOut",
-        "type": "object"
-      },
-      "app__modules__requests__schemas__ShopRequestPage": {
-        "properties": {
-          "accepting": {
-            "title": "Accepting",
-            "type": "boolean"
-          },
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/ShopRequestSummaryOut"
-            },
-            "title": "Items",
-            "type": "array"
-          },
-          "next_cursor": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Next Cursor"
-          }
-        },
-        "required": [
-          "items",
-          "accepting"
-        ],
-        "title": "ShopRequestPage",
-        "type": "object"
-      },
-      "app__modules__reviews__schemas__ReportOut": {
-        "properties": {
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "handled_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Handled At"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "note": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Note"
-          },
-          "outcome": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Outcome"
-          },
-          "reason": {
-            "enum": [
-              "abuse",
-              "false_information",
-              "not_a_customer",
-              "personal_data",
-              "spam",
-              "scam",
-              "other"
-            ],
-            "title": "Reason",
-            "type": "string"
-          },
-          "status": {
-            "enum": [
-              "open",
-              "actioned",
-              "dismissed"
-            ],
-            "title": "Status",
-            "type": "string"
-          },
-          "subject_business_id": {
-            "format": "uuid",
-            "title": "Subject Business Id",
-            "type": "string"
-          },
-          "subject_id": {
-            "format": "uuid",
-            "title": "Subject Id",
-            "type": "string"
-          },
-          "subject_type": {
-            "enum": [
-              "review",
-              "business"
-            ],
-            "title": "Subject Type",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "subject_type",
-          "subject_id",
-          "subject_business_id",
-          "reason",
-          "note",
-          "status",
-          "outcome",
-          "created_at",
-          "handled_at"
-        ],
-        "title": "ReportOut",
         "type": "object"
       },
       "app__modules__reviews__schemas__ResolveIn": {
@@ -23596,7 +23596,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/app__api__v1__billing__ConfirmIn"
+                "$ref": "#/components/schemas/ConfirmIn"
               }
             }
           },
@@ -26124,7 +26124,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__reviews__schemas__ReportOut"
+                  "$ref": "#/components/schemas/ReportOut"
                 }
               }
             },
@@ -29889,7 +29889,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__api__v1__fleet__ShopRequestPage"
+                  "$ref": "#/components/schemas/ShopFleetRequestPage"
                 }
               }
             },
@@ -29953,7 +29953,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__api__v1__fleet__ShopRequestOut"
+                  "$ref": "#/components/schemas/ShopFleetRequestOut"
                 }
               }
             },
@@ -30037,7 +30037,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__api__v1__fleet__ShopRequestOut"
+                  "$ref": "#/components/schemas/ShopFleetRequestOut"
                 }
               }
             },
@@ -30155,7 +30155,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__api__v1__fleet__ShopRequestOut"
+                  "$ref": "#/components/schemas/ShopFleetRequestOut"
                 }
               }
             },
@@ -30354,7 +30354,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/app__modules__businesses__schemas__InvitationOut"
+                    "$ref": "#/components/schemas/InvitationOut"
                   },
                   "title": "Response Get Invitations V1 Businesses  Business Id  Invitations Get",
                   "type": "array"
@@ -30408,7 +30408,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__businesses__schemas__InvitationOut"
+                  "$ref": "#/components/schemas/InvitationOut"
                 }
               }
             },
@@ -32170,7 +32170,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/app__modules__businesses__schemas__MemberOut"
+                    "$ref": "#/components/schemas/MemberOut"
                   },
                   "title": "Response Get Members V1 Businesses  Business Id  Members Get",
                   "type": "array"
@@ -34713,7 +34713,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__requests__schemas__ShopRequestPage"
+                  "$ref": "#/components/schemas/ShopRequestPage"
                 }
               }
             },
@@ -34777,7 +34777,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__requests__schemas__ShopRequestOut"
+                  "$ref": "#/components/schemas/ShopRequestOut"
                 }
               }
             },
@@ -34908,7 +34908,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__requests__schemas__ShopRequestOut"
+                  "$ref": "#/components/schemas/ShopRequestOut"
                 }
               }
             },
@@ -41072,7 +41072,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/app__modules__businesses__schemas__InvitationOut"
+                    "$ref": "#/components/schemas/InvitationOut"
                   },
                   "title": "Response My Invitations V1 Me Invitations Get",
                   "type": "array"
@@ -44901,7 +44901,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/app__api__v1__fleet__InvitationOut"
+                    "$ref": "#/components/schemas/OrganisationInvitationOut"
                   },
                   "title": "Response Invitations V1 Organizations  Organization Id  Invitations Get",
                   "type": "array"
@@ -45038,7 +45038,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/app__api__v1__fleet__MemberOut"
+                    "$ref": "#/components/schemas/OrganisationMemberOut"
                   },
                   "title": "Response Members V1 Organizations  Organization Id  Members Get",
                   "type": "array"
@@ -45229,7 +45229,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__api__v1__fleet__ReportOut"
+                  "$ref": "#/components/schemas/FleetReportOut"
                 }
               }
             },
@@ -45574,7 +45574,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/app__api__v1__fleet__ConfirmIn"
+                "$ref": "#/components/schemas/FleetConfirmIn"
               }
             }
           },
@@ -47402,7 +47402,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__reviews__schemas__ReportOut"
+                  "$ref": "#/components/schemas/ReportOut"
                 }
               }
             },

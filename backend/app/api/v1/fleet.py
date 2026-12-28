@@ -105,7 +105,7 @@ class OrganisationOut(BaseModel):
     max_devices_per_request: int
 
 
-class MemberOut(BaseModel):
+class OrganisationMemberOut(BaseModel):
     user_id: UUID
     role: Role
     display_name: str | None
@@ -122,7 +122,7 @@ class InviteIn(BaseModel):
     role: Role
 
 
-class InvitationOut(BaseModel):
+class OrganisationInvitationOut(BaseModel):
     id: UUID
     phone_masked: str
     role: Role
@@ -240,7 +240,7 @@ class ImportOut(BaseModel):
     errors: list[ImportErrorOut]
 
 
-class LineIn(BaseModel):
+class FleetLineIn(BaseModel):
     device_id: UUID
     problem: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=300)]
 
@@ -249,10 +249,10 @@ class GroupRequestIn(BaseModel):
     title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=80)]
     note: Note = ""
     district_id: UUID | None = None
-    lines: list[LineIn] = Field(min_length=1, max_length=100)
+    lines: list[FleetLineIn] = Field(min_length=1, max_length=100)
 
 
-class LineOut(BaseModel):
+class FleetLineOut(BaseModel):
     id: UUID
     device_id: UUID | None
     category_name: str
@@ -303,7 +303,7 @@ class GroupRequestOut(BaseModel):
     status: RequestStatus
     created_at: datetime
     expires_at: datetime
-    lines: list[LineOut]
+    lines: list[FleetLineOut]
     quotes: list[GroupQuoteOut]
     accepted_quote_id: UUID | None
 
@@ -313,12 +313,12 @@ class GroupRequestPage(BaseModel):
     next_cursor: str | None = None
 
 
-class ConfirmIn(BaseModel):
+class FleetConfirmIn(BaseModel):
     line_ids: list[UUID] = Field(min_length=1, max_length=100)
     agree: bool
 
 
-class ShopRequestOut(BaseModel):
+class ShopFleetRequestOut(BaseModel):
     id: UUID
     status: RequestStatus
     title: str
@@ -327,15 +327,15 @@ class ShopRequestOut(BaseModel):
     district_name: str | None
     created_at: datetime
     expires_at: datetime
-    lines: list[LineOut]
+    lines: list[FleetLineOut]
     my_quote: GroupQuoteOut | None
     # Only once this shop has been chosen.
     organisation_name: str | None
     organisation_phone: str | None
 
 
-class ShopRequestPage(BaseModel):
-    items: list[ShopRequestOut]
+class ShopFleetRequestPage(BaseModel):
+    items: list[ShopFleetRequestOut]
     next_cursor: str | None = None
     can_quote: bool
 
@@ -362,7 +362,7 @@ class GroupOut(BaseModel):
     spend: int
 
 
-class ReportOut(BaseModel):
+class FleetReportOut(BaseModel):
     since: date
     until: date
     currency: str = "RWF"
@@ -482,9 +482,9 @@ async def _device_outs(session: AsyncSession, rows: list[Any], lang: str) -> lis
     ]
 
 
-def _line_outs(view: Any, names: dict[UUID, str], *, ids: bool) -> list[LineOut]:
+def _line_outs(view: Any, names: dict[UUID, str], *, ids: bool) -> list[FleetLineOut]:
     return [
-        LineOut(
+        FleetLineOut(
             id=line.row.id,
             device_id=line.row.device_id if ids else None,
             category_name=names.get(line.row.category_id, ""),
@@ -574,7 +574,7 @@ async def _request_out(
     return out
 
 
-async def _shop_outs(session: AsyncSession, views: list[Any], lang: str) -> list[ShopRequestOut]:
+async def _shop_outs(session: AsyncSession, views: list[Any], lang: str) -> list[ShopFleetRequestOut]:
     names = await _category_names(
         session, [line.row.category_id for v in views for line in v.lines], lang
     )
@@ -584,7 +584,7 @@ async def _shop_outs(session: AsyncSession, views: list[Any], lang: str) -> list
         mine = next((q for q in view.quotes if q.row.status != "withdrawn"), None)
         won = mine is not None and mine.row.status == "accepted"
         out.append(
-            ShopRequestOut(
+            ShopFleetRequestOut(
                 id=view.row.id,
                 status=view.row.status,
                 title=view.row.title,
@@ -604,7 +604,7 @@ async def _shop_outs(session: AsyncSession, views: list[Any], lang: str) -> list
 
 async def _shop_out(
     session: AsyncSession, business_id: UUID, request_id: UUID, lang: str
-) -> ShopRequestOut:
+) -> ShopFleetRequestOut:
     shop = await flows.shop_of(session, business_id)
     view = await fleet.shop_view(session, shop, request_id, now=utcnow())
     (out,) = await _shop_outs(session, [view], lang)
@@ -705,7 +705,7 @@ async def close_organisation(
     await fleet.close(session, organisation_id=organization_id, user_id=principal.user_id)
 
 
-@router.get("/organizations/{organization_id}/members", response_model=list[MemberOut])
+@router.get("/organizations/{organization_id}/members", response_model=list[OrganisationMemberOut])
 async def members(organization_id: UUID, principal: CurrentPrincipal, session: DbSession) -> object:
     return await fleet.list_members(
         session, organisation_id=organization_id, user_id=principal.user_id
@@ -738,7 +738,7 @@ async def remove_member(
     )
 
 
-@router.get("/organizations/{organization_id}/invitations", response_model=list[InvitationOut])
+@router.get("/organizations/{organization_id}/invitations", response_model=list[OrganisationInvitationOut])
 async def invitations(
     organization_id: UUID, principal: CurrentPrincipal, session: DbSession
 ) -> object:
@@ -1235,7 +1235,7 @@ async def award_group_quote(
 async def confirm_group_work(
     organization_id: UUID,
     request_id: UUID,
-    body: ConfirmIn,
+    body: FleetConfirmIn,
     principal: CurrentPrincipal,
     session: DbSession,
     ctx: BusinessCtx,
@@ -1266,7 +1266,7 @@ async def confirm_group_work(
 # --- group quotes: the shop -----------------------------------------------------------------
 
 
-@router.get("/businesses/{business_id}/fleet-requests", response_model=ShopRequestPage)
+@router.get("/businesses/{business_id}/fleet-requests", response_model=ShopFleetRequestPage)
 async def shop_requests(
     business_id: UUID,
     principal: Sellers,
@@ -1275,11 +1275,11 @@ async def shop_requests(
     before: UUID | None = None,
     limit: Annotated[int, Query(ge=1, le=30)] = 20,
     lang: LangQ = "rw",
-) -> ShopRequestPage:
+) -> ShopFleetRequestPage:
     shop = await businesses.get_business(session, business_id)
     can_quote = shop.status == "active" and shop.verification_tier in flows.QUOTING_TIERS
     if not can_quote and view == "open":
-        return ShopRequestPage(items=[], can_quote=False)
+        return ShopFleetRequestPage(items=[], can_quote=False)
     found = await fleet.board(
         session,
         await flows.shop_of(session, business_id),
@@ -1288,26 +1288,26 @@ async def shop_requests(
         limit=limit,
         now=utcnow(),
     )
-    return ShopRequestPage(
+    return ShopFleetRequestPage(
         items=await _shop_outs(session, found.items, lang),
         next_cursor=found.next_cursor,
         can_quote=can_quote,
     )
 
 
-@router.get("/businesses/{business_id}/fleet-requests/{request_id}", response_model=ShopRequestOut)
+@router.get("/businesses/{business_id}/fleet-requests/{request_id}", response_model=ShopFleetRequestOut)
 async def shop_request(
     business_id: UUID,
     request_id: UUID,
     principal: Sellers,
     session: DbSession,
     lang: LangQ = "rw",
-) -> ShopRequestOut:
+) -> ShopFleetRequestOut:
     return await _shop_out(session, business_id, request_id, lang)
 
 
 @router.put(
-    "/businesses/{business_id}/fleet-requests/{request_id}/quote", response_model=ShopRequestOut
+    "/businesses/{business_id}/fleet-requests/{request_id}/quote", response_model=ShopFleetRequestOut
 )
 async def quote_group_request(
     business_id: UUID,
@@ -1316,7 +1316,7 @@ async def quote_group_request(
     principal: Managers,
     session: DbSession,
     lang: LangQ = "rw",
-) -> ShopRequestOut:
+) -> ShopFleetRequestOut:
     shop = await _quoting_shop(session, business_id)
     amounts = {x.line_id: x.amount for x in body.lines}
     if len(amounts) != len(body.lines):
@@ -1352,7 +1352,7 @@ async def withdraw_group_quote(
 
 @router.post(
     "/businesses/{business_id}/fleet-requests/{request_id}/lines/{line_id}",
-    response_model=ShopRequestOut,
+    response_model=ShopFleetRequestOut,
 )
 async def report_group_line(
     business_id: UUID,
@@ -1362,7 +1362,7 @@ async def report_group_line(
     principal: Sellers,
     session: DbSession,
     lang: LangQ = "rw",
-) -> ShopRequestOut:
+) -> ShopFleetRequestOut:
     row, _ = await fleet.mark_line(
         session,
         business_id=business_id,
@@ -1395,7 +1395,7 @@ def _range(since: date | None, until: date | None) -> tuple[date, date]:
     return start, end
 
 
-@router.get("/organizations/{organization_id}/report", response_model=ReportOut)
+@router.get("/organizations/{organization_id}/report", response_model=FleetReportOut)
 async def department_report(
     organization_id: UUID,
     principal: CurrentPrincipal,
@@ -1403,7 +1403,7 @@ async def department_report(
     since: date | None = None,
     until: date | None = None,
     lang: LangQ = "rw",
-) -> ReportOut:
+) -> FleetReportOut:
     start, end = _range(since, until)
     data = await fleet.report(
         session,
@@ -1431,7 +1431,7 @@ async def department_report(
             spend=g.spend,
         )
 
-    return ReportOut(
+    return FleetReportOut(
         since=start,
         until=end,
         total=group(data.total, {}),

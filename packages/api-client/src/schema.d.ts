@@ -7687,6 +7687,11 @@ export interface components {
              */
             truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
         };
+        /** ConfirmIn */
+        ConfirmIn: {
+            /** Amount Received */
+            amount_received: number;
+        };
         /** ConfirmedAllOut */
         ConfirmedAllOut: {
             /** Confirmed */
@@ -7952,7 +7957,7 @@ export interface components {
              */
             id: string;
             /** Lines */
-            lines: components["schemas"]["app__modules__quotes__schemas__LineOut"][];
+            lines: components["schemas"]["LineOut"][];
             /** Note */
             note: string | null;
             /** @description null when the quote has no parts */
@@ -8732,6 +8737,13 @@ export interface components {
              */
             severity: "watch" | "act";
         };
+        /** FleetConfirmIn */
+        FleetConfirmIn: {
+            /** Agree */
+            agree: boolean;
+            /** Line Ids */
+            line_ids: string[];
+        };
         /** FleetDeviceIn */
         FleetDeviceIn: {
             /** Acquired On */
@@ -8820,6 +8832,45 @@ export interface components {
             /** Department Id */
             department_id?: string | null;
         };
+        /** FleetLineIn */
+        FleetLineIn: {
+            /**
+             * Device Id
+             * Format: uuid
+             */
+            device_id: string;
+            /** Problem */
+            problem: string;
+        };
+        /** FleetLineOut */
+        FleetLineOut: {
+            /** Brand */
+            brand: string | null;
+            /** Category Name */
+            category_name: string;
+            /** Confirmed At */
+            confirmed_at: string | null;
+            /** Device Id */
+            device_id: string | null;
+            /** Done At */
+            done_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Model Name */
+            model_name: string | null;
+            /** Problem */
+            problem: string;
+            /** Shop Note */
+            shop_note: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "done" | "unrepairable" | "confirmed" | "cancelled";
+        };
         /** FleetNumbersOut */
         FleetNumbersOut: {
             /** Devices */
@@ -8832,6 +8883,31 @@ export interface components {
             with_completed_work: number;
             /** With Devices */
             with_devices: number;
+        };
+        /** FleetReportOut */
+        FleetReportOut: {
+            /** Categories */
+            categories: components["schemas"]["GroupOut"][];
+            /**
+             * Currency
+             * @default RWF
+             */
+            currency: string;
+            /** Departments */
+            departments: components["schemas"]["GroupOut"][];
+            /**
+             * Since
+             * Format: date
+             */
+            since: string;
+            total: components["schemas"]["GroupOut"];
+            /**
+             * Until
+             * Format: date
+             */
+            until: string;
+            /** Watch */
+            watch: components["schemas"]["FleetDeviceOut"][];
         };
         /** FoundPartOut */
         FoundPartOut: {
@@ -9001,7 +9077,7 @@ export interface components {
             /** District Id */
             district_id?: string | null;
             /** Lines */
-            lines: components["schemas"]["app__api__v1__fleet__LineIn"][];
+            lines: components["schemas"]["FleetLineIn"][];
             /**
              * Note
              * @default
@@ -9037,7 +9113,7 @@ export interface components {
              */
             id: string;
             /** Lines */
-            lines: components["schemas"]["app__api__v1__fleet__LineOut"][];
+            lines: components["schemas"]["FleetLineOut"][];
             /** Note */
             note: string;
             /**
@@ -9441,6 +9517,40 @@ export interface components {
              */
             role: "manager" | "technician" | "cashier";
         };
+        /** InvitationOut */
+        InvitationOut: {
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /** Business Name */
+            business_name?: string | null;
+            /** Business Slug */
+            business_slug?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Phone Masked */
+            phone_masked: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "manager" | "technician" | "cashier";
+        };
         /** InviteIn */
         InviteIn: {
             /** Phone */
@@ -9729,6 +9839,60 @@ export interface components {
              */
             outcome: "done" | "unrepairable";
         };
+        /** LineIn */
+        LineIn: {
+            /** Catalog Item Id */
+            catalog_item_id?: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "labour" | "part" | "other";
+            /**
+             * Part Grade
+             * @description Required for a part, forbidden otherwise
+             */
+            part_grade?: ("genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used") | null;
+            /**
+             * Quantity
+             * @default 1
+             */
+            quantity: number;
+            /**
+             * Unit Amount
+             * @description Whole RWF, no decimals
+             */
+            unit_amount: number;
+        };
+        /** LineOut */
+        LineOut: {
+            /** Amount */
+            amount: number;
+            /** Catalog Item Id */
+            catalog_item_id: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "labour" | "part" | "other";
+            /** Part Grade */
+            part_grade: ("genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used") | null;
+            /** Position */
+            position: number;
+            /** Quantity */
+            quantity: number;
+            /** Unit Amount */
+            unit_amount: number;
+        };
         /** LinkRepairIn */
         LinkRepairIn: {
             /**
@@ -10006,6 +10170,30 @@ export interface components {
                     [key: string]: unknown;
                 };
             };
+        };
+        /** MemberOut */
+        MemberOut: {
+            /** Display Name */
+            display_name: string | null;
+            /** Is Me */
+            is_me: boolean;
+            /** Phone Masked */
+            phone_masked: string | null;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "owner" | "manager" | "technician" | "cashier";
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
         };
         /** MessageIn */
         MessageIn: {
@@ -10657,6 +10845,45 @@ export interface components {
             kind: "school" | "clinic" | "ngo" | "office";
             /** Name */
             name: string;
+        };
+        /** OrganisationInvitationOut */
+        OrganisationInvitationOut: {
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Phone Masked */
+            phone_masked: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "admin" | "manager" | "viewer";
+        };
+        /** OrganisationMemberOut */
+        OrganisationMemberOut: {
+            /** Display Name */
+            display_name: string | null;
+            /** Is Me */
+            is_me: boolean;
+            /** Phone Masked */
+            phone_masked: string | null;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "admin" | "manager" | "viewer";
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
         };
         /** OrganisationOut */
         OrganisationOut: {
@@ -11755,7 +11982,7 @@ export interface components {
         /** QuoteCreateIn */
         QuoteCreateIn: {
             /** Lines */
-            lines: components["schemas"]["app__modules__quotes__schemas__LineIn"][];
+            lines: components["schemas"]["LineIn"][];
             /** Note */
             note?: string | null;
             /**
@@ -11782,7 +12009,7 @@ export interface components {
         /** QuoteDraftIn */
         QuoteDraftIn: {
             /** Lines */
-            lines: components["schemas"]["app__modules__quotes__schemas__LineIn"][];
+            lines: components["schemas"]["LineIn"][];
             /** Note */
             note?: string | null;
             /**
@@ -12287,10 +12514,54 @@ export interface components {
              */
             subject_type: "review" | "business";
         };
+        /** ReportOut */
+        ReportOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Handled At */
+            handled_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Note */
+            note: string | null;
+            /** Outcome */
+            outcome: string | null;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "abuse" | "false_information" | "not_a_customer" | "personal_data" | "spam" | "scam" | "other";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "actioned" | "dismissed";
+            /**
+             * Subject Business Id
+             * Format: uuid
+             */
+            subject_business_id: string;
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /**
+             * Subject Type
+             * @enum {string}
+             */
+            subject_type: "review" | "business";
+        };
         /** ReportPage */
         ReportPage: {
             /** Items */
-            items: components["schemas"]["app__modules__reviews__schemas__ReportOut"][];
+            items: components["schemas"]["ReportOut"][];
             /** Next Cursor */
             next_cursor: string | null;
             /** Open Count */
@@ -13018,6 +13289,56 @@ export interface components {
              */
             type: "inspected" | "part_replaced" | "upgraded";
         };
+        /** ShopFleetRequestOut */
+        ShopFleetRequestOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** District Name */
+            district_name: string | null;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lines */
+            lines: components["schemas"]["FleetLineOut"][];
+            my_quote: components["schemas"]["GroupQuoteOut"] | null;
+            /** Note */
+            note: string;
+            /**
+             * Organisation Kind
+             * @enum {string}
+             */
+            organisation_kind: "school" | "clinic" | "ngo" | "office";
+            /** Organisation Name */
+            organisation_name: string | null;
+            /** Organisation Phone */
+            organisation_phone: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "awarded" | "completed" | "cancelled" | "expired";
+            /** Title */
+            title: string;
+        };
+        /** ShopFleetRequestPage */
+        ShopFleetRequestPage: {
+            /** Can Quote */
+            can_quote: boolean;
+            /** Items */
+            items: components["schemas"]["ShopFleetRequestOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** ShopListingOut */
         ShopListingOut: {
             /**
@@ -13181,7 +13502,7 @@ export interface components {
              */
             item: string;
             /** Lines */
-            lines: components["schemas"]["app__modules__quotes__schemas__LineOut"][];
+            lines: components["schemas"]["LineOut"][];
             /** Note */
             note: string | null;
             /** Public Code */
@@ -13233,6 +13554,54 @@ export interface components {
             name: string;
             /** Slug */
             slug: string;
+        };
+        /** ShopRequestOut */
+        ShopRequestOut: {
+            /** Category Name */
+            category_name: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Customer Phone */
+            customer_phone: string | null;
+            /** Decline Reason */
+            decline_reason: string | null;
+            /** Description */
+            description: string;
+            /** Distance M */
+            distance_m: number | null;
+            /** District Name */
+            district_name: string;
+            /** Fault Code */
+            fault_code: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** My Status */
+            my_status: string;
+            /** Photo Count */
+            photo_count: number;
+            /** Photos */
+            photos: components["schemas"]["PhotoOut"][];
+            /** Request Status */
+            request_status: string;
+            /** Share Phone */
+            share_phone: boolean;
+            /** Urgency */
+            urgency: string;
+        };
+        /** ShopRequestPage */
+        ShopRequestPage: {
+            /** Accepting */
+            accepting: boolean;
+            /** Items */
+            items: components["schemas"]["ShopRequestSummaryOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
         };
         /** ShopRequestSummaryOut */
         ShopRequestSummaryOut: {
@@ -14291,7 +14660,7 @@ export interface components {
             /** Fault Code */
             fault_code?: string | null;
             /** Lines */
-            lines: components["schemas"]["app__modules__quotes__schemas__LineIn"][];
+            lines: components["schemas"]["LineIn"][];
             /** Note */
             note?: string | null;
             /**
@@ -14386,177 +14755,12 @@ export interface components {
             /** Target */
             target: number;
         };
-        /** ConfirmIn */
-        app__api__v1__billing__ConfirmIn: {
-            /** Amount Received */
-            amount_received: number;
-        };
         /** OfferIn */
         app__api__v1__billing__OfferIn: {
             /** Is Active */
             is_active: boolean;
             /** Price */
             price: number;
-        };
-        /** ConfirmIn */
-        app__api__v1__fleet__ConfirmIn: {
-            /** Agree */
-            agree: boolean;
-            /** Line Ids */
-            line_ids: string[];
-        };
-        /** InvitationOut */
-        app__api__v1__fleet__InvitationOut: {
-            /**
-             * Expires At
-             * Format: date-time
-             */
-            expires_at: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Phone Masked */
-            phone_masked: string;
-            /**
-             * Role
-             * @enum {string}
-             */
-            role: "admin" | "manager" | "viewer";
-        };
-        /** LineIn */
-        app__api__v1__fleet__LineIn: {
-            /**
-             * Device Id
-             * Format: uuid
-             */
-            device_id: string;
-            /** Problem */
-            problem: string;
-        };
-        /** LineOut */
-        app__api__v1__fleet__LineOut: {
-            /** Brand */
-            brand: string | null;
-            /** Category Name */
-            category_name: string;
-            /** Confirmed At */
-            confirmed_at: string | null;
-            /** Device Id */
-            device_id: string | null;
-            /** Done At */
-            done_at: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Model Name */
-            model_name: string | null;
-            /** Problem */
-            problem: string;
-            /** Shop Note */
-            shop_note: string;
-            /**
-             * Status
-             * @enum {string}
-             */
-            status: "pending" | "done" | "unrepairable" | "confirmed" | "cancelled";
-        };
-        /** MemberOut */
-        app__api__v1__fleet__MemberOut: {
-            /** Display Name */
-            display_name: string | null;
-            /** Is Me */
-            is_me: boolean;
-            /** Phone Masked */
-            phone_masked: string | null;
-            /**
-             * Role
-             * @enum {string}
-             */
-            role: "admin" | "manager" | "viewer";
-            /**
-             * User Id
-             * Format: uuid
-             */
-            user_id: string;
-        };
-        /** ReportOut */
-        app__api__v1__fleet__ReportOut: {
-            /** Categories */
-            categories: components["schemas"]["GroupOut"][];
-            /**
-             * Currency
-             * @default RWF
-             */
-            currency: string;
-            /** Departments */
-            departments: components["schemas"]["GroupOut"][];
-            /**
-             * Since
-             * Format: date
-             */
-            since: string;
-            total: components["schemas"]["GroupOut"];
-            /**
-             * Until
-             * Format: date
-             */
-            until: string;
-            /** Watch */
-            watch: components["schemas"]["FleetDeviceOut"][];
-        };
-        /** ShopRequestOut */
-        app__api__v1__fleet__ShopRequestOut: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** District Name */
-            district_name: string | null;
-            /**
-             * Expires At
-             * Format: date-time
-             */
-            expires_at: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Lines */
-            lines: components["schemas"]["app__api__v1__fleet__LineOut"][];
-            my_quote: components["schemas"]["GroupQuoteOut"] | null;
-            /** Note */
-            note: string;
-            /**
-             * Organisation Kind
-             * @enum {string}
-             */
-            organisation_kind: "school" | "clinic" | "ngo" | "office";
-            /** Organisation Name */
-            organisation_name: string | null;
-            /** Organisation Phone */
-            organisation_phone: string | null;
-            /**
-             * Status
-             * @enum {string}
-             */
-            status: "open" | "awarded" | "completed" | "cancelled" | "expired";
-            /** Title */
-            title: string;
-        };
-        /** ShopRequestPage */
-        app__api__v1__fleet__ShopRequestPage: {
-            /** Can Quote */
-            can_quote: boolean;
-            /** Items */
-            items: components["schemas"]["app__api__v1__fleet__ShopRequestOut"][];
-            /** Next Cursor */
-            next_cursor?: string | null;
         };
         /** ResolveIn */
         app__api__v1__payments__ResolveIn: {
@@ -14577,64 +14781,6 @@ export interface components {
              * @default
              */
             note: string;
-        };
-        /** InvitationOut */
-        app__modules__businesses__schemas__InvitationOut: {
-            /**
-             * Business Id
-             * Format: uuid
-             */
-            business_id: string;
-            /** Business Name */
-            business_name?: string | null;
-            /** Business Slug */
-            business_slug?: string | null;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
-             * Expires At
-             * Format: date-time
-             */
-            expires_at: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Phone Masked */
-            phone_masked: string;
-            /**
-             * Role
-             * @enum {string}
-             */
-            role: "manager" | "technician" | "cashier";
-        };
-        /** MemberOut */
-        app__modules__businesses__schemas__MemberOut: {
-            /** Display Name */
-            display_name: string | null;
-            /** Is Me */
-            is_me: boolean;
-            /** Phone Masked */
-            phone_masked: string | null;
-            /**
-             * Role
-             * @enum {string}
-             */
-            role: "owner" | "manager" | "technician" | "cashier";
-            /**
-             * Since
-             * Format: date-time
-             */
-            since: string;
-            /**
-             * User Id
-             * Format: uuid
-             */
-            user_id: string;
         };
         /** EvidenceIn */
         app__modules__businesses__schemas__verification__EvidenceIn: {
@@ -14707,152 +14853,6 @@ export interface components {
              * @enum {string}
              */
             visibility: "parties" | "staff";
-        };
-        /** LineIn */
-        app__modules__quotes__schemas__LineIn: {
-            /** Catalog Item Id */
-            catalog_item_id?: string | null;
-            /** Description */
-            description: string;
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "labour" | "part" | "other";
-            /**
-             * Part Grade
-             * @description Required for a part, forbidden otherwise
-             */
-            part_grade?: ("genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used") | null;
-            /**
-             * Quantity
-             * @default 1
-             */
-            quantity: number;
-            /**
-             * Unit Amount
-             * @description Whole RWF, no decimals
-             */
-            unit_amount: number;
-        };
-        /** LineOut */
-        app__modules__quotes__schemas__LineOut: {
-            /** Amount */
-            amount: number;
-            /** Catalog Item Id */
-            catalog_item_id: string | null;
-            /** Description */
-            description: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "labour" | "part" | "other";
-            /** Part Grade */
-            part_grade: ("genuine" | "oem" | "aftermarket_a" | "aftermarket_b" | "refurbished" | "used") | null;
-            /** Position */
-            position: number;
-            /** Quantity */
-            quantity: number;
-            /** Unit Amount */
-            unit_amount: number;
-        };
-        /** ShopRequestOut */
-        app__modules__requests__schemas__ShopRequestOut: {
-            /** Category Name */
-            category_name: string;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Customer Phone */
-            customer_phone: string | null;
-            /** Decline Reason */
-            decline_reason: string | null;
-            /** Description */
-            description: string;
-            /** Distance M */
-            distance_m: number | null;
-            /** District Name */
-            district_name: string;
-            /** Fault Code */
-            fault_code: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** My Status */
-            my_status: string;
-            /** Photo Count */
-            photo_count: number;
-            /** Photos */
-            photos: components["schemas"]["PhotoOut"][];
-            /** Request Status */
-            request_status: string;
-            /** Share Phone */
-            share_phone: boolean;
-            /** Urgency */
-            urgency: string;
-        };
-        /** ShopRequestPage */
-        app__modules__requests__schemas__ShopRequestPage: {
-            /** Accepting */
-            accepting: boolean;
-            /** Items */
-            items: components["schemas"]["ShopRequestSummaryOut"][];
-            /** Next Cursor */
-            next_cursor?: string | null;
-        };
-        /** ReportOut */
-        app__modules__reviews__schemas__ReportOut: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Handled At */
-            handled_at: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Note */
-            note: string | null;
-            /** Outcome */
-            outcome: string | null;
-            /**
-             * Reason
-             * @enum {string}
-             */
-            reason: "abuse" | "false_information" | "not_a_customer" | "personal_data" | "spam" | "scam" | "other";
-            /**
-             * Status
-             * @enum {string}
-             */
-            status: "open" | "actioned" | "dismissed";
-            /**
-             * Subject Business Id
-             * Format: uuid
-             */
-            subject_business_id: string;
-            /**
-             * Subject Id
-             * Format: uuid
-             */
-            subject_id: string;
-            /**
-             * Subject Type
-             * @enum {string}
-             */
-            subject_type: "review" | "business";
         };
         /** ResolveIn */
         app__modules__reviews__schemas__ResolveIn: {
@@ -15273,7 +15273,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["app__api__v1__billing__ConfirmIn"];
+                "application/json": components["schemas"]["ConfirmIn"];
             };
         };
         responses: {
@@ -16948,7 +16948,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__reviews__schemas__ReportOut"];
+                    "application/json": components["schemas"]["ReportOut"];
                 };
             };
             /** @description Validation Error */
@@ -19123,7 +19123,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__api__v1__fleet__ShopRequestPage"];
+                    "application/json": components["schemas"]["ShopFleetRequestPage"];
                 };
             };
             /** @description Validation Error */
@@ -19157,7 +19157,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__api__v1__fleet__ShopRequestOut"];
+                    "application/json": components["schemas"]["ShopFleetRequestOut"];
                 };
             };
             /** @description Validation Error */
@@ -19196,7 +19196,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__api__v1__fleet__ShopRequestOut"];
+                    "application/json": components["schemas"]["ShopFleetRequestOut"];
                 };
             };
             /** @description Validation Error */
@@ -19234,7 +19234,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__api__v1__fleet__ShopRequestOut"];
+                    "application/json": components["schemas"]["ShopFleetRequestOut"];
                 };
             };
             /** @description Validation Error */
@@ -19393,7 +19393,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__businesses__schemas__InvitationOut"][];
+                    "application/json": components["schemas"]["InvitationOut"][];
                 };
             };
             /** @description Validation Error */
@@ -19428,7 +19428,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__businesses__schemas__InvitationOut"];
+                    "application/json": components["schemas"]["InvitationOut"];
                 };
             };
             /** @description Validation Error */
@@ -20345,7 +20345,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__businesses__schemas__MemberOut"][];
+                    "application/json": components["schemas"]["MemberOut"][];
                 };
             };
             /** @description Validation Error */
@@ -21579,7 +21579,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__requests__schemas__ShopRequestPage"];
+                    "application/json": components["schemas"]["ShopRequestPage"];
                 };
             };
             /** @description Validation Error */
@@ -21613,7 +21613,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__requests__schemas__ShopRequestOut"];
+                    "application/json": components["schemas"]["ShopRequestOut"];
                 };
             };
             /** @description Validation Error */
@@ -21683,7 +21683,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__requests__schemas__ShopRequestOut"];
+                    "application/json": components["schemas"]["ShopRequestOut"];
                 };
             };
             /** @description Validation Error */
@@ -25257,7 +25257,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__businesses__schemas__InvitationOut"][];
+                    "application/json": components["schemas"]["InvitationOut"][];
                 };
             };
         };
@@ -27662,7 +27662,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__api__v1__fleet__InvitationOut"][];
+                    "application/json": components["schemas"]["OrganisationInvitationOut"][];
                 };
             };
             /** @description Validation Error */
@@ -27756,7 +27756,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__api__v1__fleet__MemberOut"][];
+                    "application/json": components["schemas"]["OrganisationMemberOut"][];
                 };
             };
             /** @description Validation Error */
@@ -27855,7 +27855,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__api__v1__fleet__ReportOut"];
+                    "application/json": components["schemas"]["FleetReportOut"];
                 };
             };
             /** @description Validation Error */
@@ -28025,7 +28025,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["app__api__v1__fleet__ConfirmIn"];
+                "application/json": components["schemas"]["FleetConfirmIn"];
             };
         };
         responses: {
@@ -28922,7 +28922,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__reviews__schemas__ReportOut"];
+                    "application/json": components["schemas"]["ReportOut"];
                 };
             };
             /** @description Validation Error */
