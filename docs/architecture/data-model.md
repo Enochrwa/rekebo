@@ -139,3 +139,11 @@ Tables added by migration `20261217_0010`: `device_models`, `devices`, `device_o
 | `trade_in_offers` | A shop's offer and any revised amount | Shop reads its own; only server code writes |
 
 `share_grants.scope` also stores `value`; the API reports it as `value_included`. See [ADR-0039](../adr/0039-trade-in-and-device-value.md).
+
+## Sprint 21 (migration 0023): Fleet
+| Table | Holds | Access |
+|---|---|---|
+| `organizations`, `organization_members`, `organization_invitations`, `organization_departments` | The institution, its people and departments | Server code only |
+| `fleet_devices` | The organisation's notes on a Passport it owns: tag, custodian, department, price, date | Server code only |
+| `fleet_requests`, `fleet_request_lines` | A group repair request and one line per device | Server code only |
+| `fleet_quotes`, `fleet_quote_lines` | A shop's price per line | Shop reads its own quotes; only server code writes |

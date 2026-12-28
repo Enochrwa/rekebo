@@ -132,3 +132,12 @@ Shop (`/v1/businesses/{id}`): `POST /invoices/{iid}/payments` (owner, `Idempoten
 | Anyone with a link | `GET /v1/public/shared/{token}/value` |
 | Owner | `GET /v1/me/devices/{id}/value`; `GET, POST /v1/me/trade-ins`; `GET /v1/me/trade-ins/{id}`; `POST .../offers/{offerId}/accept`, `revision`, `handover`, `cancel` |
 | Shop | `GET /v1/businesses/{id}/trade-ins`, `GET .../{tradeInId}`; `PUT, DELETE .../offer`; `POST .../revise`, `complete`; `GET /v1/businesses/{id}/price-guide` |
+
+## Sprint 21 endpoints (Fleet)
+| Who | Endpoints |
+|---|---|
+| Members | `POST /v1/organizations`; `GET /v1/me/organizations`, `organization-invitations` (accept, decline); `GET, PATCH /v1/organizations/{id}`, `close`; `members`, `invitations`, `departments`; `devices` (with `dispose`, `transfer`, `receive`); `imports`; `requests` (with `cancel`, `quotes/{quoteId}/award`, `confirm`); `report`, `export` |
+| Shop | `GET /v1/businesses/{id}/fleet-requests[/{requestId}]`; `PUT, DELETE .../quote`; `POST .../lines/{lineId}` |
+| Staff | `GET /v1/admin/organizations`; `POST .../{id}/verification`; `PUT .../{id}/device-limit`; `GET /v1/admin/fleet/numbers` |
+
+Creating an organisation, device, request or import takes an `Idempotency-Key`. Existing schemas and paths are unchanged.
