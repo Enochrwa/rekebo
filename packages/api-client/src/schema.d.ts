@@ -534,6 +534,176 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/cheki/audits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Audit Queue */
+        get: operations["audit_queue_v1_admin_cheki_audits_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/cheki/checklists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Checklists */
+        get: operations["checklists_v1_admin_cheki_checklists_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/cheki/checklists/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Publish Checklist */
+        put: operations["publish_checklist_v1_admin_cheki_checklists__kind__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/cheki/complaints": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Staff Complaints */
+        get: operations["staff_complaints_v1_admin_cheki_complaints_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/cheki/complaints/{complaint_id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Complaint */
+        post: operations["decide_complaint_v1_admin_cheki_complaints__complaint_id__decide_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/cheki/inspections/{inspection_id}/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Audit Inspection */
+        post: operations["audit_inspection_v1_admin_cheki_inspections__inspection_id__audit_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/cheki/inspectors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Staff Inspectors */
+        get: operations["staff_inspectors_v1_admin_cheki_inspectors_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/cheki/inspectors/{inspector_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Inspector */
+        post: operations["decide_inspector_v1_admin_cheki_inspectors__inspector_id__decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/cheki/inspectors/{inspector_id}/remittances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record Remittance */
+        post: operations["record_remittance_v1_admin_cheki_inspectors__inspector_id__remittances_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/cheki/numbers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cheki Numbers */
+        get: operations["cheki_numbers_v1_admin_cheki_numbers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/dead-letters": {
         parameters: {
             query?: never;
@@ -3768,6 +3938,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/cheki/inspections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Book Inspection */
+        post: operations["book_inspection_v1_cheki_inspections_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/cheki/inspections/{inspection_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inspection */
+        get: operations["inspection_v1_cheki_inspections__inspection_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/cheki/inspections/{inspection_id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept Job */
+        post: operations["accept_job_v1_cheki_inspections__inspection_id__accept_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/cheki/inspections/{inspection_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Inspection */
+        post: operations["cancel_inspection_v1_cheki_inspections__inspection_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/cheki/inspections/{inspection_id}/complaint": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Complain */
+        post: operations["complain_v1_cheki_inspections__inspection_id__complaint_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/cheki/inspections/{inspection_id}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Release Job */
+        post: operations["release_job_v1_cheki_inspections__inspection_id__release_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/cheki/inspections/{inspection_id}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit Report */
+        post: operations["submit_report_v1_cheki_inspections__inspection_id__report_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/conversations": {
         parameters: {
             query?: never;
@@ -4181,6 +4470,58 @@ export interface paths {
         };
         /** Shops I belong to */
         get: operations["my_businesses_v1_me_businesses_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/cheki/inspections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Inspections */
+        get: operations["my_inspections_v1_me_cheki_inspections_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/cheki/inspector": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Inspector Profile */
+        get: operations["my_inspector_profile_v1_me_cheki_inspector_get"];
+        /** Save Inspector Profile */
+        put: operations["save_inspector_profile_v1_me_cheki_inspector_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/cheki/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Jobs */
+        get: operations["my_jobs_v1_me_cheki_jobs_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6185,6 +6526,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/cheki/info": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cheki Info */
+        get: operations["cheki_info_v1_public_cheki_info_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/cheki/inspectors/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Inspector */
+        get: operations["public_inspector_v1_public_cheki_inspectors__code__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/cheki/reports/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Report */
+        get: operations["public_report_v1_public_cheki_reports__code__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/items/{item_id}": {
         parameters: {
             query?: never;
@@ -6228,6 +6620,23 @@ export interface paths {
         };
         /** Public Listing */
         get: operations["public_listing_v1_public_listings__listing_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/listings/{listing_id}/cheki": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listing Cheki */
+        get: operations["listing_cheki_v1_public_listings__listing_id__cheki_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -7146,6 +7555,20 @@ export interface components {
              */
             severity: "fault" | "check";
         };
+        /** AuditItemOut */
+        AuditItemOut: {
+            /** Completed At */
+            completed_at: string | null;
+            /**
+             * Inspection Id
+             * Format: uuid
+             */
+            inspection_id: string;
+            inspector: components["schemas"]["InspectorRefOut"] | null;
+            report: components["schemas"]["InspectionReportOut"];
+            /** Title */
+            title: string;
+        };
         /** AuditPage */
         AuditPage: {
             /** Items */
@@ -7225,6 +7648,27 @@ export interface components {
             expected: number;
             /** Ok */
             ok: boolean;
+        };
+        /** BookingIn */
+        BookingIn: {
+            /** Contact Phone */
+            contact_phone: string;
+            /** Device Id */
+            device_id?: string | null;
+            /**
+             * District Id
+             * Format: uuid
+             */
+            district_id: string;
+            /** Listing Id */
+            listing_id?: string | null;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Share Contact */
+            share_contact: boolean;
         };
         /** BundleOut */
         BundleOut: {
@@ -7497,6 +7941,51 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** ChecklistIn */
+        ChecklistIn: {
+            /** Items */
+            items: components["schemas"]["ChecklistItemIn"][];
+        };
+        /** ChecklistItemIn */
+        ChecklistItemIn: {
+            /** Critical */
+            critical: boolean;
+            /** Key */
+            key: string;
+            labels: components["schemas"]["ChecklistLabels"];
+        };
+        /** ChecklistItemOut */
+        ChecklistItemOut: {
+            /** Answer */
+            answer?: ("pass" | "fail" | "na") | null;
+            /** Critical */
+            critical: boolean;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
+        /** ChecklistLabels */
+        ChecklistLabels: {
+            /** En */
+            en: string;
+            /** Fr */
+            fr: string;
+            /** Rw */
+            rw: string;
+        };
+        /** ChecklistOut */
+        ChecklistOut: {
+            /** Items */
+            items: components["schemas"]["ChecklistItemIn"][];
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "phone" | "computer" | "tv" | "generic";
+            /** Version */
+            version: number;
+        };
         /** ChecksIn */
         ChecksIn: {
             /**
@@ -7521,6 +8010,81 @@ export interface components {
              * @enum {string}
              */
             screen: "flawless" | "light_marks" | "scratched" | "cracked" | "none";
+        };
+        /** ChekiComplaintDecisionIn */
+        ChekiComplaintDecisionIn: {
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Upheld */
+            upheld: boolean;
+        };
+        /** ChekiComplaintIn */
+        ChekiComplaintIn: {
+            /**
+             * Detail
+             * @default
+             */
+            detail: string;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "wrong_result" | "no_show" | "conduct" | "payment";
+        };
+        /** ChekiComplaintOut */
+        ChekiComplaintOut: {
+            /** Decision Note */
+            decision_note: string;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "wrong_result" | "no_show" | "conduct" | "payment";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "upheld" | "rejected";
+        };
+        /** ChekiInfoOut */
+        ChekiInfoOut: {
+            /** Conduct Version */
+            conduct_version: number;
+            /** Currency */
+            currency: string;
+            /** Enabled */
+            enabled: boolean;
+            /** Fee */
+            fee: number;
+            /** Report Valid Days */
+            report_valid_days: number;
+        };
+        /** ChekiJobsOut */
+        ChekiJobsOut: {
+            /** Mine */
+            mine: components["schemas"]["InspectionOut"][];
+            /** Open */
+            open: components["schemas"]["InspectionOut"][];
+        };
+        /** ChekiNumbersOut */
+        ChekiNumbersOut: {
+            /** Audits Failed */
+            audits_failed: number;
+            /** Audits Passed */
+            audits_passed: number;
+            /** Certified Inspectors */
+            certified_inspectors: number;
+            /** Open Complaints */
+            open_complaints: number;
+            /** Open Jobs */
+            open_jobs: number;
+            /** Reports */
+            reports: number;
+            /** Waiting Applications */
+            waiting_applications: number;
         };
         /** ClaimOut */
         ClaimOut: {
@@ -7744,6 +8308,13 @@ export interface components {
         ConsentsUpdateIn: {
             /** Items */
             items: components["schemas"]["ConsentGrantIn"][];
+        };
+        /** ContactOut */
+        ContactOut: {
+            /** Name */
+            name: string | null;
+            /** Phone */
+            phone: string | null;
         };
         /** ConversationOut */
         ConversationOut: {
@@ -9327,6 +9898,13 @@ export interface components {
             /** Verified */
             verified: boolean;
         };
+        /** IdentifiersOut */
+        IdentifiersOut: {
+            /** Imei Last4 */
+            imei_last4: string | null;
+            /** Serial Last4 */
+            serial_last4: string | null;
+        };
         /**
          * ImpactOut
          * @description An estimate, never a measurement. `devices`/`grams` are null below the privacy floor.
@@ -9485,6 +10063,286 @@ export interface components {
              * @enum {string}
              */
             truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
+        };
+        /** InspectionAuditIn */
+        InspectionAuditIn: {
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Verdict
+             * @enum {string}
+             */
+            verdict: "passed" | "failed";
+        };
+        /** InspectionOut */
+        InspectionOut: {
+            /** Accepted At */
+            accepted_at: string | null;
+            /**
+             * Can Complain
+             * @default false
+             */
+            can_complain: boolean;
+            /** Category Name */
+            category_name: string;
+            /**
+             * Checklist
+             * @default []
+             */
+            checklist: components["schemas"]["ChecklistItemOut"][];
+            complaint?: components["schemas"]["ChekiComplaintOut"] | null;
+            /** Completed At */
+            completed_at: string | null;
+            contact?: components["schemas"]["ContactOut"] | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency: string;
+            /** Device Id */
+            device_id: string | null;
+            /** District Name */
+            district_name: string | null;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Fee */
+            fee: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            identifiers?: components["schemas"]["IdentifiersOut"] | null;
+            inspector?: components["schemas"]["InspectorRefOut"] | null;
+            /** Listing Id */
+            listing_id: string | null;
+            /** Note */
+            note: string;
+            /** Platform Fee */
+            platform_fee: number | null;
+            report?: components["schemas"]["InspectionReportOut"] | null;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "requester" | "inspector" | "open";
+            shop?: components["schemas"]["InspectionShopOut"] | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "requested" | "accepted" | "completed" | "cancelled" | "expired";
+            /**
+             * Subject
+             * @enum {string}
+             */
+            subject: "listing" | "device";
+            /** Title */
+            title: string;
+        };
+        /** InspectionReportIn */
+        InspectionReportIn: {
+            /** Answers */
+            answers: {
+                [key: string]: "pass" | "fail" | "na";
+            };
+            /** Identity Match */
+            identity_match: boolean;
+            /**
+             * Payment Method
+             * @enum {string}
+             */
+            payment_method: "momo" | "cash";
+            /**
+             * Payment Ref
+             * @default
+             */
+            payment_ref: string;
+            /**
+             * Summary
+             * @default
+             */
+            summary: string;
+        };
+        /** InspectionReportOut */
+        InspectionReportOut: {
+            /** Code */
+            code: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Current */
+            current: boolean;
+            /**
+             * Grade
+             * @enum {string}
+             */
+            grade: "a" | "b" | "c" | "d";
+            /** Identity Match */
+            identity_match: boolean;
+            inspector: components["schemas"]["InspectorPublicOut"];
+            /** Items */
+            items: components["schemas"]["ChecklistItemOut"][];
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "pass" | "attention" | "fail";
+            /** Sha256 */
+            sha256: string;
+            /** Summary */
+            summary: string;
+            /** Title */
+            title: string;
+            /**
+             * Truth Label
+             * @enum {string}
+             */
+            truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
+            /**
+             * Valid Until
+             * Format: date-time
+             */
+            valid_until: string;
+            /** Voided */
+            voided: boolean;
+        };
+        /** InspectionShopOut */
+        InspectionShopOut: {
+            /** Name */
+            name: string;
+            /** Phone */
+            phone: string | null;
+            /** Slug */
+            slug: string;
+        };
+        /** InspectorDecisionIn */
+        InspectorDecisionIn: {
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "approve" | "reject" | "suspend";
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
+        /** InspectorIn */
+        InspectorIn: {
+            /**
+             * Accepting
+             * @default true
+             */
+            accepting: boolean;
+            /**
+             * Bio
+             * @default
+             */
+            bio: string;
+            /** Category Ids */
+            category_ids: string[];
+            /** Conduct Version */
+            conduct_version: number;
+            /** Contact Phone */
+            contact_phone: string;
+            /** Display Name */
+            display_name: string;
+            /**
+             * District Id
+             * Format: uuid
+             */
+            district_id: string;
+            /** Experience Years */
+            experience_years: number;
+        };
+        /** InspectorOut */
+        InspectorOut: {
+            /** Accepting */
+            accepting: boolean;
+            /** Bio */
+            bio: string;
+            /** Category Ids */
+            category_ids: string[];
+            /** Certified */
+            certified: boolean;
+            /** Certified Until */
+            certified_until: string | null;
+            /** Code */
+            code: string;
+            /** Contact Phone */
+            contact_phone: string | null;
+            /** Currency */
+            currency: string;
+            /** Display Name */
+            display_name: string;
+            /**
+             * District Id
+             * Format: uuid
+             */
+            district_id: string;
+            /** District Name */
+            district_name: string | null;
+            /** Experience Years */
+            experience_years: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Owed */
+            owed: number;
+            record: components["schemas"]["InspectorRecordOut"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "applied" | "approved" | "suspended" | "rejected";
+            /** Status Note */
+            status_note: string;
+        };
+        /** InspectorPublicOut */
+        InspectorPublicOut: {
+            /** Bio */
+            bio: string;
+            /** Certified */
+            certified: boolean;
+            /** Code */
+            code: string;
+            /** Display Name */
+            display_name: string;
+            /** District Name */
+            district_name: string | null;
+            /** Experience Years */
+            experience_years: number;
+            record: components["schemas"]["InspectorRecordOut"];
+        };
+        /** InspectorRecordOut */
+        InspectorRecordOut: {
+            /** Audits Failed */
+            audits_failed: number;
+            /** Audits Passed */
+            audits_passed: number;
+            /** Reports */
+            reports: number;
+        };
+        /** InspectorRefOut */
+        InspectorRefOut: {
+            /** Code */
+            code: string;
+            /** Display Name */
+            display_name: string;
         };
         /** IntegrityOut */
         IntegrityOut: {
@@ -12476,6 +13334,13 @@ export interface components {
             /** Warranty Lead Days */
             warranty_lead_days: number;
         };
+        /** RemittanceIn */
+        RemittanceIn: {
+            /** Amount */
+            amount: number;
+            /** Reference */
+            reference: string;
+        };
         /** RepairStatsOut */
         RepairStatsOut: {
             /** Components */
@@ -13716,6 +14581,31 @@ export interface components {
             label: string;
             /** Value */
             value: string;
+        };
+        /** StaffComplaintOut */
+        StaffComplaintOut: {
+            /** Detail */
+            detail: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Inspection Id
+             * Format: uuid
+             */
+            inspection_id: string;
+            inspector: components["schemas"]["InspectorRefOut"] | null;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "wrong_result" | "no_show" | "conduct" | "payment";
+            /** Report Code */
+            report_code: string | null;
+            /** Title */
+            title: string;
         };
         /** StaffDisputeOut */
         StaffDisputeOut: {
@@ -15890,6 +16780,296 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    audit_queue_v1_admin_cheki_audits_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    checklists_v1_admin_cheki_checklists_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChecklistOut"][];
+                };
+            };
+        };
+    };
+    publish_checklist_v1_admin_cheki_checklists__kind__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: "phone" | "computer" | "tv" | "generic";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChecklistIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChecklistOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    staff_complaints_v1_admin_cheki_complaints_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffComplaintOut"][];
+                };
+            };
+        };
+    };
+    decide_complaint_v1_admin_cheki_complaints__complaint_id__decide_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                complaint_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChekiComplaintDecisionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    audit_inspection_v1_admin_cheki_inspections__inspection_id__audit_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inspection_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InspectionAuditIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    staff_inspectors_v1_admin_cheki_inspectors_get: {
+        parameters: {
+            query?: {
+                status?: ("applied" | "approved" | "suspended" | "rejected") | null;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectorOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_inspector_v1_admin_cheki_inspectors__inspector_id__decision_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inspector_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InspectorDecisionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_remittance_v1_admin_cheki_inspectors__inspector_id__remittances_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inspector_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemittanceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cheki_numbers_v1_admin_cheki_numbers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChekiNumbersOut"];
                 };
             };
         };
@@ -23077,6 +24257,235 @@ export interface operations {
             };
         };
     };
+    book_inspection_v1_cheki_inspections_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    inspection_v1_cheki_inspections__inspection_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                inspection_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_job_v1_cheki_inspections__inspection_id__accept_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inspection_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_inspection_v1_cheki_inspections__inspection_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inspection_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    complain_v1_cheki_inspections__inspection_id__complaint_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inspection_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChekiComplaintIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    release_job_v1_cheki_inspections__inspection_id__release_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                inspection_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_report_v1_cheki_inspections__inspection_id__report_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                inspection_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InspectionReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     my_threads_v1_conversations_get: {
         parameters: {
             query?: {
@@ -23965,6 +25374,134 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MyBusinessOut"][];
+                };
+            };
+        };
+    };
+    my_inspections_v1_me_cheki_inspections_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_inspector_profile_v1_me_cheki_inspector_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectorOut"] | null;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_inspector_profile_v1_me_cheki_inspector_put: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InspectorIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectorOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_jobs_v1_me_cheki_jobs_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChekiJobsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -28209,6 +29746,92 @@ export interface operations {
             };
         };
     };
+    cheki_info_v1_public_cheki_info_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChekiInfoOut"];
+                };
+            };
+        };
+    };
+    public_inspector_v1_public_cheki_inspectors__code__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectorPublicOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    public_report_v1_public_cheki_reports__code__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectionReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     public_item_v1_public_items__item_id__get: {
         parameters: {
             query?: {
@@ -28301,6 +29924,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ListingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listing_cheki_v1_public_listings__listing_id__cheki_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectionReportOut"] | null;
                 };
             };
             /** @description Validation Error */

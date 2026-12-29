@@ -39,6 +39,7 @@ export default function Account() {
       <Button variant="secondary" title={t('market.browse')} onPress={() => push(router, '/market')} testID="account-open-market" />
       <Button variant="secondary" title={t('tradeIn.title')} onPress={() => push(router, '/trade-ins')} testID="account-open-trade-ins" />
       <Button variant="secondary" title={t('fleet.title')} onPress={() => push(router, '/fleet')} testID="account-open-fleet" />
+      <Button variant="secondary" title={t('cheki.title')} onPress={() => push(router, '/cheki')} testID="account-open-cheki" />
       <Button variant="secondary" title={t('technician.link')} onPress={() => push(router, '/technician')} testID="open-technician" />
       <Button variant="secondary" title={t('privacy.link')} onPress={() => push(router, '/privacy')} testID="open-privacy" />
       {canCurate(user?.roles) ? <Button variant="secondary" title={t('care.admin.title')} onPress={() => push(router, '/admin/models')} testID="open-curation" /> : null}
@@ -47,6 +48,7 @@ export default function Account() {
       {canManageSuppliers(user?.roles) ? <Button variant="secondary" title={t('admin.nav.suppliers')} onPress={() => push(router, '/admin/suppliers')} testID="open-suppliers" /> : null}
       {canModerateListings(user?.roles) ? <Button variant="secondary" title={t('admin.nav.listings')} onPress={() => push(router, '/admin/listings')} testID="open-listings" /> : null}
       {canModerateListings(user?.roles) ? <Button variant="secondary" title={t('admin.nav.fleet')} onPress={() => push(router, '/admin/fleet')} testID="open-admin-fleet" /> : null}
+      {canModerateListings(user?.roles) ? <Button variant="secondary" title={t('admin.nav.cheki')} onPress={() => push(router, '/admin/cheki')} testID="open-admin-cheki" /> : null}
       {(['privacy', 'terms'] as const).map((doc) => (
         <Button key={doc} variant="ghost" title={t(`legal.${doc}.title`)} onPress={() => void Linking.openURL(`${WEB}/legal/${doc}`)} testID={`legal-${doc}`} />
       ))}

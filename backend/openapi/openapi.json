@@ -1174,6 +1174,53 @@
         "title": "AuditFindingOut",
         "type": "object"
       },
+      "AuditItemOut": {
+        "properties": {
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "inspection_id": {
+            "format": "uuid",
+            "title": "Inspection Id",
+            "type": "string"
+          },
+          "inspector": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InspectorRefOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "report": {
+            "$ref": "#/components/schemas/InspectionReportOut"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "inspection_id",
+          "title",
+          "completed_at",
+          "inspector",
+          "report"
+        ],
+        "title": "AuditItemOut",
+        "type": "object"
+      },
       "AuditPage": {
         "properties": {
           "items": {
@@ -1398,6 +1445,62 @@
           "ok"
         ],
         "title": "BookCheckOut",
+        "type": "object"
+      },
+      "BookingIn": {
+        "properties": {
+          "contact_phone": {
+            "maxLength": 20,
+            "minLength": 6,
+            "title": "Contact Phone",
+            "type": "string"
+          },
+          "device_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Id"
+          },
+          "district_id": {
+            "format": "uuid",
+            "title": "District Id",
+            "type": "string"
+          },
+          "listing_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Listing Id"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Note",
+            "type": "string"
+          },
+          "share_contact": {
+            "title": "Share Contact",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "district_id",
+          "contact_phone",
+          "share_contact"
+        ],
+        "title": "BookingIn",
         "type": "object"
       },
       "BundleOut": {
@@ -2356,6 +2459,147 @@
         "title": "ChatPhotoUploadOut",
         "type": "object"
       },
+      "ChecklistIn": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ChecklistItemIn"
+            },
+            "maxItems": 40,
+            "minItems": 3,
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ChecklistIn",
+        "type": "object"
+      },
+      "ChecklistItemIn": {
+        "properties": {
+          "critical": {
+            "title": "Critical",
+            "type": "boolean"
+          },
+          "key": {
+            "pattern": "^[a-z0-9_]{1,40}$",
+            "title": "Key",
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/components/schemas/ChecklistLabels"
+          }
+        },
+        "required": [
+          "key",
+          "critical",
+          "labels"
+        ],
+        "title": "ChecklistItemIn",
+        "type": "object"
+      },
+      "ChecklistItemOut": {
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "na"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "critical": {
+            "title": "Critical",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "critical"
+        ],
+        "title": "ChecklistItemOut",
+        "type": "object"
+      },
+      "ChecklistLabels": {
+        "properties": {
+          "en": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "En",
+            "type": "string"
+          },
+          "fr": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Fr",
+            "type": "string"
+          },
+          "rw": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Rw",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rw",
+          "en",
+          "fr"
+        ],
+        "title": "ChecklistLabels",
+        "type": "object"
+      },
+      "ChecklistOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ChecklistItemIn"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "phone",
+              "computer",
+              "tv",
+              "generic"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "version",
+          "items"
+        ],
+        "title": "ChecklistOut",
+        "type": "object"
+      },
       "ChecksIn": {
         "properties": {
           "battery": {
@@ -2412,6 +2656,184 @@
           "functions"
         ],
         "title": "ChecksIn",
+        "type": "object"
+      },
+      "ChekiComplaintDecisionIn": {
+        "properties": {
+          "note": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Note",
+            "type": "string"
+          },
+          "upheld": {
+            "title": "Upheld",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "upheld"
+        ],
+        "title": "ChekiComplaintDecisionIn",
+        "type": "object"
+      },
+      "ChekiComplaintIn": {
+        "properties": {
+          "detail": {
+            "default": "",
+            "maxLength": 600,
+            "title": "Detail",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "wrong_result",
+              "no_show",
+              "conduct",
+              "payment"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "ChekiComplaintIn",
+        "type": "object"
+      },
+      "ChekiComplaintOut": {
+        "properties": {
+          "decision_note": {
+            "title": "Decision Note",
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "wrong_result",
+              "no_show",
+              "conduct",
+              "payment"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "upheld",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "status",
+          "decision_note"
+        ],
+        "title": "ChekiComplaintOut",
+        "type": "object"
+      },
+      "ChekiInfoOut": {
+        "properties": {
+          "conduct_version": {
+            "title": "Conduct Version",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "fee": {
+            "title": "Fee",
+            "type": "integer"
+          },
+          "report_valid_days": {
+            "title": "Report Valid Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "enabled",
+          "fee",
+          "currency",
+          "conduct_version",
+          "report_valid_days"
+        ],
+        "title": "ChekiInfoOut",
+        "type": "object"
+      },
+      "ChekiJobsOut": {
+        "properties": {
+          "mine": {
+            "items": {
+              "$ref": "#/components/schemas/InspectionOut"
+            },
+            "title": "Mine",
+            "type": "array"
+          },
+          "open": {
+            "items": {
+              "$ref": "#/components/schemas/InspectionOut"
+            },
+            "title": "Open",
+            "type": "array"
+          }
+        },
+        "required": [
+          "open",
+          "mine"
+        ],
+        "title": "ChekiJobsOut",
+        "type": "object"
+      },
+      "ChekiNumbersOut": {
+        "properties": {
+          "audits_failed": {
+            "title": "Audits Failed",
+            "type": "integer"
+          },
+          "audits_passed": {
+            "title": "Audits Passed",
+            "type": "integer"
+          },
+          "certified_inspectors": {
+            "title": "Certified Inspectors",
+            "type": "integer"
+          },
+          "open_complaints": {
+            "title": "Open Complaints",
+            "type": "integer"
+          },
+          "open_jobs": {
+            "title": "Open Jobs",
+            "type": "integer"
+          },
+          "reports": {
+            "title": "Reports",
+            "type": "integer"
+          },
+          "waiting_applications": {
+            "title": "Waiting Applications",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "certified_inspectors",
+          "waiting_applications",
+          "reports",
+          "audits_passed",
+          "audits_failed",
+          "open_complaints",
+          "open_jobs"
+        ],
+        "title": "ChekiNumbersOut",
         "type": "object"
       },
       "ClaimOut": {
@@ -2972,6 +3394,38 @@
           "items"
         ],
         "title": "ConsentsUpdateIn",
+        "type": "object"
+      },
+      "ContactOut": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          }
+        },
+        "required": [
+          "name",
+          "phone"
+        ],
+        "title": "ContactOut",
         "type": "object"
       },
       "ConversationOut": {
@@ -7601,6 +8055,38 @@
         "title": "IdentifierOut",
         "type": "object"
       },
+      "IdentifiersOut": {
+        "properties": {
+          "imei_last4": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Imei Last4"
+          },
+          "serial_last4": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serial Last4"
+          }
+        },
+        "required": [
+          "imei_last4",
+          "serial_last4"
+        ],
+        "title": "IdentifiersOut",
+        "type": "object"
+      },
       "ImpactOut": {
         "description": "An estimate, never a measurement. `devices`/`grams` are null below the privacy floor.",
         "properties": {
@@ -7951,6 +8437,741 @@
           "inspected_at"
         ],
         "title": "InspectedOut",
+        "type": "object"
+      },
+      "InspectionAuditIn": {
+        "properties": {
+          "note": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Note",
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "passed",
+              "failed"
+            ],
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "verdict"
+        ],
+        "title": "InspectionAuditIn",
+        "type": "object"
+      },
+      "InspectionOut": {
+        "properties": {
+          "accepted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepted At"
+          },
+          "can_complain": {
+            "default": false,
+            "title": "Can Complain",
+            "type": "boolean"
+          },
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "checklist": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ChecklistItemOut"
+            },
+            "title": "Checklist",
+            "type": "array"
+          },
+          "complaint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChekiComplaintOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "contact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContactOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "device_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Id"
+          },
+          "district_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Name"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "fee": {
+            "title": "Fee",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "identifiers": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IdentifiersOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "inspector": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InspectorRefOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "listing_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Listing Id"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "platform_fee": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform Fee"
+          },
+          "report": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InspectionReportOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "role": {
+            "enum": [
+              "requester",
+              "inspector",
+              "open"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "shop": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InspectionShopOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "requested",
+              "accepted",
+              "completed",
+              "cancelled",
+              "expired"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "subject": {
+            "enum": [
+              "listing",
+              "device"
+            ],
+            "title": "Subject",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "role",
+          "subject",
+          "listing_id",
+          "device_id",
+          "title",
+          "category_name",
+          "district_name",
+          "note",
+          "fee",
+          "platform_fee",
+          "currency",
+          "created_at",
+          "expires_at",
+          "accepted_at",
+          "completed_at"
+        ],
+        "title": "InspectionOut",
+        "type": "object"
+      },
+      "InspectionReportIn": {
+        "properties": {
+          "answers": {
+            "additionalProperties": {
+              "enum": [
+                "pass",
+                "fail",
+                "na"
+              ],
+              "type": "string"
+            },
+            "maxProperties": 40,
+            "minProperties": 1,
+            "title": "Answers",
+            "type": "object"
+          },
+          "identity_match": {
+            "title": "Identity Match",
+            "type": "boolean"
+          },
+          "payment_method": {
+            "enum": [
+              "momo",
+              "cash"
+            ],
+            "title": "Payment Method",
+            "type": "string"
+          },
+          "payment_ref": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Payment Ref",
+            "type": "string"
+          },
+          "summary": {
+            "default": "",
+            "maxLength": 600,
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "answers",
+          "identity_match",
+          "payment_method"
+        ],
+        "title": "InspectionReportIn",
+        "type": "object"
+      },
+      "InspectionReportOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "current": {
+            "title": "Current",
+            "type": "boolean"
+          },
+          "grade": {
+            "enum": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "title": "Grade",
+            "type": "string"
+          },
+          "identity_match": {
+            "title": "Identity Match",
+            "type": "boolean"
+          },
+          "inspector": {
+            "$ref": "#/components/schemas/InspectorPublicOut"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ChecklistItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "attention",
+              "fail"
+            ],
+            "title": "Result",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "truth_label": {
+            "enum": [
+              "measured",
+              "inspected",
+              "reported",
+              "manufacturer",
+              "estimated"
+            ],
+            "title": "Truth Label",
+            "type": "string"
+          },
+          "valid_until": {
+            "format": "date-time",
+            "title": "Valid Until",
+            "type": "string"
+          },
+          "voided": {
+            "title": "Voided",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "grade",
+          "result",
+          "truth_label",
+          "identity_match",
+          "summary",
+          "created_at",
+          "valid_until",
+          "current",
+          "voided",
+          "sha256",
+          "items",
+          "inspector"
+        ],
+        "title": "InspectionReportOut",
+        "type": "object"
+      },
+      "InspectionShopOut": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "slug",
+          "phone"
+        ],
+        "title": "InspectionShopOut",
+        "type": "object"
+      },
+      "InspectorDecisionIn": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "approve",
+              "reject",
+              "suspend"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision"
+        ],
+        "title": "InspectorDecisionIn",
+        "type": "object"
+      },
+      "InspectorIn": {
+        "properties": {
+          "accepting": {
+            "default": true,
+            "title": "Accepting",
+            "type": "boolean"
+          },
+          "bio": {
+            "default": "",
+            "maxLength": 600,
+            "title": "Bio",
+            "type": "string"
+          },
+          "category_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Category Ids",
+            "type": "array"
+          },
+          "conduct_version": {
+            "title": "Conduct Version",
+            "type": "integer"
+          },
+          "contact_phone": {
+            "maxLength": 20,
+            "minLength": 6,
+            "title": "Contact Phone",
+            "type": "string"
+          },
+          "display_name": {
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Display Name",
+            "type": "string"
+          },
+          "district_id": {
+            "format": "uuid",
+            "title": "District Id",
+            "type": "string"
+          },
+          "experience_years": {
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Experience Years",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "display_name",
+          "contact_phone",
+          "experience_years",
+          "district_id",
+          "category_ids",
+          "conduct_version"
+        ],
+        "title": "InspectorIn",
+        "type": "object"
+      },
+      "InspectorOut": {
+        "properties": {
+          "accepting": {
+            "title": "Accepting",
+            "type": "boolean"
+          },
+          "bio": {
+            "title": "Bio",
+            "type": "string"
+          },
+          "category_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Category Ids",
+            "type": "array"
+          },
+          "certified": {
+            "title": "Certified",
+            "type": "boolean"
+          },
+          "certified_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Certified Until"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "contact_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Phone"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "district_id": {
+            "format": "uuid",
+            "title": "District Id",
+            "type": "string"
+          },
+          "district_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Name"
+          },
+          "experience_years": {
+            "title": "Experience Years",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "owed": {
+            "title": "Owed",
+            "type": "integer"
+          },
+          "record": {
+            "$ref": "#/components/schemas/InspectorRecordOut"
+          },
+          "status": {
+            "enum": [
+              "applied",
+              "approved",
+              "suspended",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "status_note": {
+            "title": "Status Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "display_name",
+          "contact_phone",
+          "bio",
+          "experience_years",
+          "district_id",
+          "district_name",
+          "category_ids",
+          "accepting",
+          "status",
+          "status_note",
+          "certified",
+          "certified_until",
+          "owed",
+          "currency",
+          "record"
+        ],
+        "title": "InspectorOut",
+        "type": "object"
+      },
+      "InspectorPublicOut": {
+        "properties": {
+          "bio": {
+            "title": "Bio",
+            "type": "string"
+          },
+          "certified": {
+            "title": "Certified",
+            "type": "boolean"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "district_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Name"
+          },
+          "experience_years": {
+            "title": "Experience Years",
+            "type": "integer"
+          },
+          "record": {
+            "$ref": "#/components/schemas/InspectorRecordOut"
+          }
+        },
+        "required": [
+          "code",
+          "display_name",
+          "bio",
+          "experience_years",
+          "district_name",
+          "certified",
+          "record"
+        ],
+        "title": "InspectorPublicOut",
+        "type": "object"
+      },
+      "InspectorRecordOut": {
+        "properties": {
+          "audits_failed": {
+            "title": "Audits Failed",
+            "type": "integer"
+          },
+          "audits_passed": {
+            "title": "Audits Passed",
+            "type": "integer"
+          },
+          "reports": {
+            "title": "Reports",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "reports",
+          "audits_passed",
+          "audits_failed"
+        ],
+        "title": "InspectorRecordOut",
+        "type": "object"
+      },
+      "InspectorRefOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "display_name"
+        ],
+        "title": "InspectorRefOut",
         "type": "object"
       },
       "IntegrityOut": {
@@ -16181,6 +17402,28 @@
         "title": "ReminderPrefsOut",
         "type": "object"
       },
+      "RemittanceIn": {
+        "properties": {
+          "amount": {
+            "maximum": 100000000.0,
+            "minimum": 1.0,
+            "title": "Amount",
+            "type": "integer"
+          },
+          "reference": {
+            "maxLength": 40,
+            "minLength": 4,
+            "title": "Reference",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "reference"
+        ],
+        "title": "RemittanceIn",
+        "type": "object"
+      },
       "RepairStatsOut": {
         "properties": {
           "components": {
@@ -19685,6 +20928,70 @@
           "value"
         ],
         "title": "SpecRow",
+        "type": "object"
+      },
+      "StaffComplaintOut": {
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "inspection_id": {
+            "format": "uuid",
+            "title": "Inspection Id",
+            "type": "string"
+          },
+          "inspector": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InspectorRefOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "enum": [
+              "wrong_result",
+              "no_show",
+              "conduct",
+              "payment"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "report_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Code"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "reason",
+          "detail",
+          "inspection_id",
+          "title",
+          "inspector",
+          "report_code"
+        ],
+        "title": "StaffComplaintOut",
         "type": "object"
       },
       "StaffDisputeOut": {
@@ -24463,6 +25770,437 @@
         "summary": "Grant Verified directly after your own identity + premises checks",
         "tags": [
           "admin"
+        ]
+      }
+    },
+    "/v1/admin/cheki/audits": {
+      "get": {
+        "operationId": "audit_queue_v1_admin_cheki_audits_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "en",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AuditItemOut"
+                  },
+                  "title": "Response Audit Queue V1 Admin Cheki Audits Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Audit Queue",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/admin/cheki/checklists": {
+      "get": {
+        "operationId": "checklists_v1_admin_cheki_checklists_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ChecklistOut"
+                  },
+                  "title": "Response Checklists V1 Admin Cheki Checklists Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Checklists",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/admin/cheki/checklists/{kind}": {
+      "put": {
+        "operationId": "publish_checklist_v1_admin_cheki_checklists__kind__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "phone",
+                "computer",
+                "tv",
+                "generic"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChecklistIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChecklistOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Publish Checklist",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/admin/cheki/complaints": {
+      "get": {
+        "operationId": "staff_complaints_v1_admin_cheki_complaints_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/StaffComplaintOut"
+                  },
+                  "title": "Response Staff Complaints V1 Admin Cheki Complaints Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Staff Complaints",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/admin/cheki/complaints/{complaint_id}/decide": {
+      "post": {
+        "operationId": "decide_complaint_v1_admin_cheki_complaints__complaint_id__decide_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "complaint_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Complaint Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChekiComplaintDecisionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Decide Complaint",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/admin/cheki/inspections/{inspection_id}/audit": {
+      "post": {
+        "operationId": "audit_inspection_v1_admin_cheki_inspections__inspection_id__audit_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inspection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Inspection Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InspectionAuditIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Audit Inspection",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/admin/cheki/inspectors": {
+      "get": {
+        "operationId": "staff_inspectors_v1_admin_cheki_inspectors_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "applied",
+                    "approved",
+                    "suspended",
+                    "rejected"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "en",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InspectorOut"
+                  },
+                  "title": "Response Staff Inspectors V1 Admin Cheki Inspectors Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Staff Inspectors",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/admin/cheki/inspectors/{inspector_id}/decision": {
+      "post": {
+        "operationId": "decide_inspector_v1_admin_cheki_inspectors__inspector_id__decision_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inspector_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Inspector Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InspectorDecisionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Decide Inspector",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/admin/cheki/inspectors/{inspector_id}/remittances": {
+      "post": {
+        "operationId": "record_remittance_v1_admin_cheki_inspectors__inspector_id__remittances_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inspector_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Inspector Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemittanceIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Remittance",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/admin/cheki/numbers": {
+      "get": {
+        "operationId": "cheki_numbers_v1_admin_cheki_numbers_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChekiNumbersOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Cheki Numbers",
+        "tags": [
+          "cheki"
         ]
       }
     },
@@ -37444,6 +39182,350 @@
         ]
       }
     },
+    "/v1/cheki/inspections": {
+      "post": {
+        "operationId": "book_inspection_v1_cheki_inspections_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Book Inspection",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/cheki/inspections/{inspection_id}": {
+      "get": {
+        "operationId": "inspection_v1_cheki_inspections__inspection_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inspection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Inspection Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Inspection",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/cheki/inspections/{inspection_id}/accept": {
+      "post": {
+        "operationId": "accept_job_v1_cheki_inspections__inspection_id__accept_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inspection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Inspection Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Accept Job",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/cheki/inspections/{inspection_id}/cancel": {
+      "post": {
+        "operationId": "cancel_inspection_v1_cheki_inspections__inspection_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inspection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Inspection Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Inspection",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/cheki/inspections/{inspection_id}/complaint": {
+      "post": {
+        "operationId": "complain_v1_cheki_inspections__inspection_id__complaint_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inspection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Inspection Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChekiComplaintIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Complain",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/cheki/inspections/{inspection_id}/release": {
+      "post": {
+        "operationId": "release_job_v1_cheki_inspections__inspection_id__release_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inspection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Inspection Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Release Job",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/cheki/inspections/{inspection_id}/report": {
+      "post": {
+        "operationId": "submit_report_v1_cheki_inspections__inspection_id__report_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inspection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Inspection Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InspectionReportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Submit Report",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
     "/v1/conversations": {
       "get": {
         "operationId": "my_threads_v1_conversations_get",
@@ -39017,6 +41099,202 @@
         "summary": "Shops I belong to",
         "tags": [
           "me"
+        ]
+      }
+    },
+    "/v1/me/cheki/inspections": {
+      "get": {
+        "operationId": "my_inspections_v1_me_cheki_inspections_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InspectionOut"
+                  },
+                  "title": "Response My Inspections V1 Me Cheki Inspections Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Inspections",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/me/cheki/inspector": {
+      "get": {
+        "operationId": "my_inspector_profile_v1_me_cheki_inspector_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/InspectorOut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response My Inspector Profile V1 Me Cheki Inspector Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Inspector Profile",
+        "tags": [
+          "cheki"
+        ]
+      },
+      "put": {
+        "operationId": "save_inspector_profile_v1_me_cheki_inspector_put",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InspectorIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectorOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Inspector Profile",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/me/cheki/jobs": {
+      "get": {
+        "operationId": "my_jobs_v1_me_cheki_jobs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChekiJobsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Jobs",
+        "tags": [
+          "cheki"
         ]
       }
     },
@@ -45949,6 +48227,133 @@
         ]
       }
     },
+    "/v1/public/cheki/info": {
+      "get": {
+        "operationId": "cheki_info_v1_public_cheki_info_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChekiInfoOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Cheki Info",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/public/cheki/inspectors/{code}": {
+      "get": {
+        "operationId": "public_inspector_v1_public_cheki_inspectors__code__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectorPublicOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Public Inspector",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/public/cheki/reports/{code}": {
+      "get": {
+        "operationId": "public_report_v1_public_cheki_reports__code__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionReportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Public Report",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
     "/v1/public/items/{item_id}": {
       "get": {
         "operationId": "public_item_v1_public_items__item_id__get",
@@ -46230,6 +48635,68 @@
         "summary": "Public Listing",
         "tags": [
           "marketplace"
+        ]
+      }
+    },
+    "/v1/public/listings/{listing_id}/cheki": {
+      "get": {
+        "operationId": "listing_cheki_v1_public_listings__listing_id__cheki_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "listing_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Listing Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/InspectionReportOut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Listing Cheki V1 Public Listings  Listing Id  Cheki Get"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Listing Cheki",
+        "tags": [
+          "cheki"
         ]
       }
     },

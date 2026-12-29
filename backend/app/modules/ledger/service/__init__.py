@@ -25,6 +25,12 @@ KINDS = {
     "hold_obligation": "liability",
     # S18: Rekebo's share of released deposits; the provider owes it to us until settlement.
     "commission_revenue": "revenue",
+    # S22 (Cheki): the customer pays the inspector directly. Rekebo's share is owed to it by the
+    # inspector; the second pair is a memorandum of what the inspector kept.
+    "inspector_receivable": "asset",
+    "inspection_revenue": "revenue",
+    "cheki_paid_direct": "clearing",
+    "cheki_inspector_share": "clearing",
 }
 
 
@@ -32,16 +38,18 @@ KINDS = {
 class Line:
     code: str
     direction: str  # 'debit' | 'credit'
-    business_id: UUID | None = None  # None: a platform account
+    business_id: UUID | None = None  # None and no inspector: a platform account
+    inspector_id: UUID | None = None
 
 
 async def _account(session: AsyncSession, line: Line, currency: str) -> UUID:
-    owner_type = "business" if line.business_id else "platform"
+    owner_id = line.business_id or line.inspector_id
+    owner_type = "business" if line.business_id else "inspector" if owner_id else "platform"
     found = (
         await session.execute(
             select(LedgerAccount.id).where(
                 LedgerAccount.owner_type == owner_type,
-                LedgerAccount.owner_id == line.business_id,
+                LedgerAccount.owner_id == owner_id,
                 LedgerAccount.code == line.code,
                 LedgerAccount.currency == currency,
             )
@@ -51,7 +59,7 @@ async def _account(session: AsyncSession, line: Line, currency: str) -> UUID:
         return found
     account = LedgerAccount(
         owner_type=owner_type,
-        owner_id=line.business_id,
+        owner_id=owner_id,
         code=line.code,
         kind=KINDS[line.code],
         currency=currency,
@@ -100,3 +108,21 @@ async def trial_balance(session: AsyncSession) -> list[tuple[str, str, int]]:
         .order_by(LedgerAccount.code)
     )
     return [(code, currency, int(total)) for code, currency, total in rows.all()]
+
+
+async def inspector_balances(session: AsyncSession, ids: list[UUID]) -> dict[UUID, int]:
+    """What each inspector owes Rekebo (negative: Rekebo owes them), from the books."""
+    if not ids:
+        return {}
+    signed = case((LedgerEntry.direction == "debit", LedgerEntry.amount), else_=-LedgerEntry.amount)
+    rows = await session.execute(
+        select(LedgerAccount.owner_id, func.sum(signed))
+        .join(LedgerEntry, LedgerEntry.account_id == LedgerAccount.id)
+        .where(
+            LedgerAccount.owner_type == "inspector",
+            LedgerAccount.code == "inspector_receivable",
+            LedgerAccount.owner_id.in_(ids),
+        )
+        .group_by(LedgerAccount.owner_id)
+    )
+    return {owner: int(total) for owner, total in rows.all()}

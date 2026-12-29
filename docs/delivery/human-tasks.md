@@ -105,3 +105,9 @@ Passkeys (second factor on the device itself) were left out of Sprint 11 on purp
 | H-84 | Decide who verifies organisations and what proof is needed | Founder | Fleet trust | Written rule used by staff | open |
 | H-85 | Translate the Sprint 21 strings into Kinyarwanda and check the French | Founder + copywriter | rw organisations and shops | No `[rw-todo]` under `fleet`, its notices and push copy | open |
 | H-86 | Walk an import, a group quote and a report with one institution on real devices | Founder | Release confidence | Steps pass on web and Android | open |
+| H-87 | Revoke the GitHub token pasted in chat for Sprint 22 | Founder | Repository safety | Token deleted in GitHub settings | open |
+| H-88 | Review ADR-0041; set `CHEKI_FEE_RWF`, `CHEKI_PLATFORM_BPS`, `CHEKI_MAX_OWED_RWF` (current values are placeholders) and decide `CHEKI_ENABLED` | Founder | Cheki launch (it is on by default) | Values set in production | open |
+| H-89 | Counsel: liability for a wrong report, terms for inspectors, and collecting the share | Founder + counsel | Cheki launch | Advice recorded | open |
+| H-90 | Decide what proof an inspector must show, and who approves and audits | Founder | Trust in reports | Written rule used by staff | open |
+| H-91 | Translate the Sprint 22 strings and the seeded checklists into Kinyarwanda; check the French | Founder + copywriter | rw buyers and inspectors | No `[rw-todo]` under `cheki` or in checklist labels | open |
+| H-92 | Walk a booking, inspection, report and payment with one inspector on a real phone | Founder | Release confidence | Steps pass on web and Android | open |

@@ -1,0 +1,253 @@
+{
+ "phone": [
+  {
+   "key": "powers_on",
+   "critical": true,
+   "labels": {
+    "en": "Turns on and stays on",
+    "fr": "S'allume et reste allumé",
+    "rw": "[rw-todo] Kiraka kandi kigumaho"
+   }
+  },
+  {
+   "key": "account_lock",
+   "critical": true,
+   "labels": {
+    "en": "No account or activation lock",
+    "fr": "Aucun verrouillage de compte",
+    "rw": "[rw-todo] Nta konti igifunze"
+   }
+  },
+  {
+   "key": "screen",
+   "critical": false,
+   "labels": {
+    "en": "Screen and touch work everywhere",
+    "fr": "Écran et tactile fonctionnent partout",
+    "rw": "[rw-todo] Ekara ikora hose"
+   }
+  },
+  {
+   "key": "battery",
+   "critical": false,
+   "labels": {
+    "en": "Battery holds charge",
+    "fr": "La batterie tient la charge",
+    "rw": "[rw-todo] Batiri ibika umuriro"
+   }
+  },
+  {
+   "key": "charging",
+   "critical": false,
+   "labels": {
+    "en": "Charging port works",
+    "fr": "Le port de charge fonctionne",
+    "rw": "[rw-todo] Aho bacomeka harakora"
+   }
+  },
+  {
+   "key": "cameras",
+   "critical": false,
+   "labels": {
+    "en": "Cameras work",
+    "fr": "Les caméras fonctionnent",
+    "rw": "[rw-todo] Kamera zirakora"
+   }
+  },
+  {
+   "key": "audio",
+   "critical": false,
+   "labels": {
+    "en": "Speaker and microphone work",
+    "fr": "Haut-parleur et micro fonctionnent",
+    "rw": "[rw-todo] Indangururamajwi na mikoro birakora"
+   }
+  },
+  {
+   "key": "network",
+   "critical": false,
+   "labels": {
+    "en": "Network, Wi-Fi and Bluetooth connect",
+    "fr": "Réseau, Wi-Fi et Bluetooth se connectent",
+    "rw": "[rw-todo] Ihuzanzira rirakora"
+   }
+  },
+  {
+   "key": "body",
+   "critical": false,
+   "labels": {
+    "en": "No cracks, bends or water damage",
+    "fr": "Ni fissure, ni torsion, ni dégât d'eau",
+    "rw": "[rw-todo] Nta mvune cyangwa amazi"
+   }
+  }
+ ],
+ "computer": [
+  {
+   "key": "powers_on",
+   "critical": true,
+   "labels": {
+    "en": "Turns on and stays on",
+    "fr": "S'allume et reste allumé",
+    "rw": "[rw-todo] Kiraka kandi kigumaho"
+   }
+  },
+  {
+   "key": "account_lock",
+   "critical": true,
+   "labels": {
+    "en": "No firmware or account lock",
+    "fr": "Aucun verrouillage firmware ou compte",
+    "rw": "[rw-todo] Nta gufunga"
+   }
+  },
+  {
+   "key": "screen",
+   "critical": false,
+   "labels": {
+    "en": "Screen is free of faults",
+    "fr": "Écran sans défaut",
+    "rw": "[rw-todo] Ekara ni nzima"
+   }
+  },
+  {
+   "key": "keyboard",
+   "critical": false,
+   "labels": {
+    "en": "Keyboard and trackpad work",
+    "fr": "Clavier et pavé tactile fonctionnent",
+    "rw": "[rw-todo] Clavier irakora"
+   }
+  },
+  {
+   "key": "battery",
+   "critical": false,
+   "labels": {
+    "en": "Battery holds charge",
+    "fr": "La batterie tient la charge",
+    "rw": "[rw-todo] Batiri ibika umuriro"
+   }
+  },
+  {
+   "key": "storage",
+   "critical": true,
+   "labels": {
+    "en": "Storage passes a health check",
+    "fr": "Le stockage passe le contrôle",
+    "rw": "[rw-todo] Ububiko ni buzima"
+   }
+  },
+  {
+   "key": "ports",
+   "critical": false,
+   "labels": {
+    "en": "Ports and Wi-Fi work",
+    "fr": "Ports et Wi-Fi fonctionnent",
+    "rw": "[rw-todo] Imyanya icomekwaho irakora"
+   }
+  },
+  {
+   "key": "thermals",
+   "critical": false,
+   "labels": {
+    "en": "Does not overheat or shut down",
+    "fr": "Ne surchauffe pas",
+    "rw": "[rw-todo] Ntishyuha cyane"
+   }
+  }
+ ],
+ "tv": [
+  {
+   "key": "powers_on",
+   "critical": true,
+   "labels": {
+    "en": "Turns on and stays on",
+    "fr": "S'allume et reste allumé",
+    "rw": "[rw-todo] Kiraka kandi kigumaho"
+   }
+  },
+  {
+   "key": "panel",
+   "critical": true,
+   "labels": {
+    "en": "Panel has no lines, spots or cracks",
+    "fr": "Dalle sans lignes ni fissures",
+    "rw": "[rw-todo] Ekara nta mirongo"
+   }
+  },
+  {
+   "key": "sound",
+   "critical": false,
+   "labels": {
+    "en": "Sound works",
+    "fr": "Le son fonctionne",
+    "rw": "[rw-todo] Ijwi rirumvikana"
+   }
+  },
+  {
+   "key": "inputs",
+   "critical": false,
+   "labels": {
+    "en": "Inputs work",
+    "fr": "Les entrées fonctionnent",
+    "rw": "[rw-todo] Imyanya icomekwaho irakora"
+   }
+  },
+  {
+   "key": "remote",
+   "critical": false,
+   "labels": {
+    "en": "Remote works",
+    "fr": "La télécommande fonctionne",
+    "rw": "[rw-todo] Telekomande irakora"
+   }
+  }
+ ],
+ "generic": [
+  {
+   "key": "powers_on",
+   "critical": true,
+   "labels": {
+    "en": "Turns on and stays on",
+    "fr": "S'allume et reste allumé",
+    "rw": "[rw-todo] Kiraka kandi kigumaho"
+   }
+  },
+  {
+   "key": "safe",
+   "critical": true,
+   "labels": {
+    "en": "No exposed wires or burning smell",
+    "fr": "Aucun fil exposé ni odeur de brûlé",
+    "rw": "[rw-todo] Nta nsinga zigaragara"
+   }
+  },
+  {
+   "key": "main_function",
+   "critical": true,
+   "labels": {
+    "en": "Does its main job",
+    "fr": "Remplit sa fonction principale",
+    "rw": "[rw-todo] Gikora umurimo wacyo"
+   }
+  },
+  {
+   "key": "controls",
+   "critical": false,
+   "labels": {
+    "en": "Buttons and controls work",
+    "fr": "Les commandes fonctionnent",
+    "rw": "[rw-todo] Utubuto turakora"
+   }
+  },
+  {
+   "key": "body",
+   "critical": false,
+   "labels": {
+    "en": "Body is sound",
+    "fr": "Le boîtier est en bon état",
+    "rw": "[rw-todo] Inyuma ni hazima"
+   }
+  }
+ ]
+}

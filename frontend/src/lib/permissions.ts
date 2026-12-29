@@ -4,13 +4,13 @@
  */
 export type Permission =
   | 'verification.review' | 'verification.grant' | 'verification.revoke' | 'verification.trusted'
-  | 'business.moderate' | 'audit.read' | 'roles.manage' | 'qr_kits.manage' | 'stats.read' | 'agent.onboard' | 'models.curate' | 'billing.manage' | 'suppliers.manage';
+  | 'business.moderate' | 'audit.read' | 'roles.manage' | 'qr_kits.manage' | 'stats.read' | 'agent.onboard' | 'models.curate' | 'billing.manage' | 'suppliers.manage' | 'inspectors.manage' | 'inspectors.payments';
 
 const ADMIN: Permission[] = [
   'verification.review', 'verification.grant', 'verification.revoke', 'verification.trusted',
-  'business.moderate', 'audit.read', 'roles.manage', 'qr_kits.manage', 'stats.read', 'models.curate', 'billing.manage', 'suppliers.manage',
+  'business.moderate', 'audit.read', 'roles.manage', 'qr_kits.manage', 'stats.read', 'models.curate', 'billing.manage', 'suppliers.manage', 'inspectors.manage', 'inspectors.payments',
 ];
-const MODERATOR: Permission[] = ['verification.review', 'verification.grant', 'verification.revoke', 'business.moderate', 'stats.read', 'models.curate', 'suppliers.manage'];
+const MODERATOR: Permission[] = ['verification.review', 'verification.grant', 'verification.revoke', 'business.moderate', 'stats.read', 'models.curate', 'suppliers.manage', 'inspectors.manage'];
 
 export const PERMISSIONS: Record<string, readonly Permission[]> = { admin: ADMIN, moderator: MODERATOR, agent: ['agent.onboard'] };
 

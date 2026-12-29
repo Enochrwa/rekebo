@@ -124,6 +124,11 @@ class Settings(BaseSettings):
     # already held can always be released or returned, even when this is off.
     psp_holds_enabled: bool = False
     # S18: off until the Stage 6 decision (ADR-0037). Applies only to deposits asked for later.
+    # S22 (Cheki). The fee is paid to the inspector directly; Rekebo books its share as owed.
+    cheki_enabled: bool = True
+    cheki_fee_rwf: int = Field(default=5000, ge=100, le=1_000_000)
+    cheki_platform_bps: int = Field(default=2000, ge=0, le=5000)
+    cheki_max_owed_rwf: int = Field(default=20_000, ge=0)
     commission_enabled: bool = False
     commission_bps: int = Field(default=200, ge=1, le=1000)
     hold_parts_max_percent: int = Field(default=70, ge=1, le=100)

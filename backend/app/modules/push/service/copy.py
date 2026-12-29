@@ -94,6 +94,16 @@ _BY_PREFIX: Mapping[str, Words] = {
         "en": ("Your organisation", "There is news on a group request."),
         "fr": ("Votre organisation", "Il y a du nouveau sur une demande groupée."),
     },
+    "cheki.inspector_": {
+        "rw": ("Cheki", "[rw-todo] Hari ibishya ku murimo wawe w'ubugenzuzi."),
+        "en": ("Cheki inspector", "There is news on your inspector work."),
+        "fr": ("Inspecteur Cheki", "Du nouveau dans votre activité d'inspection."),
+    },
+    "cheki.": {
+        "rw": ("Cheki", "[rw-todo] Hari ibishya ku igenzura wasabye."),
+        "en": ("Your inspection", "There is news on your inspection."),
+        "fr": ("Votre inspection", "Il y a du nouveau sur votre inspection."),
+    },
     "listing.": {
         "rw": ("Ibikoresho bigurishwa", "[rw-todo] Reba ibikoresho washyize ku isoko."),
         "en": ("Your listings", "A device you listed needs a look."),
@@ -133,6 +143,7 @@ _TOPIC: tuple[tuple[str, str | None], ...] = (
     ("listing.", None),
     ("tradein.", None),
     ("fleet.", None),
+    ("cheki.", None),
     ("partorder.", None),
 )
 

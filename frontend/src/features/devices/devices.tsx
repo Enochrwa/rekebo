@@ -426,6 +426,7 @@ export function DevicePage({ id }: { id: string }) {
           <HealthSection id={d.id} />
           <KnowMyDevice deviceId={d.id} />
           <ShareSection d={d} />
+          <Link href={`/cheki/new?device=${d.id}`} className="flex min-h-12 items-center justify-center rounded-lg border border-gray-300 font-semibold">{t('cheki.book')}</Link>
           <TransferSection d={d} />
           <NotesSection d={d} />
           <DisposeSection d={d} />

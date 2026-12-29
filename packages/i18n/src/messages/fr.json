@@ -464,7 +464,8 @@
     "messages": "Messages",
     "devices": "Mes appareils",
     "market": "Occasion",
-    "fleet": "Organisations"
+    "fleet": "Organisations",
+    "cheki": "Cheki"
   },
   "wizard": {
     "title": "Ouvrez votre boutique sur Rekebo",
@@ -901,7 +902,8 @@
       "suppliers": "Fournisseurs",
       "commission": "Commission",
       "listings": "Annonces",
-      "fleet": "Organisations"
+      "fleet": "Organisations",
+      "cheki": "Inspecteurs"
     },
     "stats": {
       "shops": "Boutiques",
@@ -1599,6 +1601,34 @@
       "period_invalid": "Vérifiez les dates : trois ans au plus.",
       "devices_held": "Cédez ou retirez tous les appareils avant de fermer.",
       "shop_unavailable": "Cette boutique ne peut pas prendre de travail pour le moment."
+    },
+    "cheki": {
+      "disabled": "Les inspections ne sont pas ouvertes.",
+      "consent_needed": "Acceptez de partager votre numéro.",
+      "one_subject": "Choisissez un appareil.",
+      "district_invalid": "Choisissez un district.",
+      "category_invalid": "Choisissez un type d’appareil.",
+      "already_booked": "Une inspection est déjà ouverte pour cet appareil.",
+      "too_many_open": "Trop de demandes ouvertes.",
+      "not_found": "Introuvable.",
+      "not_inspector": "Vous n’êtes pas inscrit comme inspecteur.",
+      "conduct_outdated": "Acceptez à nouveau les règles.",
+      "own_application": "Une autre personne doit décider.",
+      "wrong_state": "Cette action n’est plus possible.",
+      "not_certified": "Votre certification n’est pas active.",
+      "fees_owed": "Versez la part de Rekebo avant de continuer.",
+      "too_many_jobs": "Terminez d’abord vos missions.",
+      "taken": "Cette mission a déjà été prise.",
+      "conflict_of_interest": "Conflit d’intérêts.",
+      "payment_ref_required": "Saisissez la référence.",
+      "incomplete": "Répondez à chaque point.",
+      "subject_gone": "L’appareil n’est plus proposé ou a changé de main.",
+      "reference_used": "Référence déjà enregistrée.",
+      "more_than_owed": "Ce montant dépasse la somme due.",
+      "complaint_late": "Le délai est dépassé.",
+      "already_complained": "Un problème a déjà été signalé.",
+      "already_audited": "Rapport déjà audité.",
+      "checklist_invalid": "Liste de contrôle invalide."
     }
   },
   "requests": {
@@ -1803,7 +1833,17 @@
       "fleet_shop_awarded": "Votre boutique a été choisie pour une demande groupée",
       "fleet_shop_closed": "Une demande groupée que vous avez chiffrée est close",
       "fleet_shop_confirmed": "L’organisation a confirmé votre travail",
-      "fleet_shop_rejected": "L’organisation dit qu’un appareil n’est pas terminé"
+      "fleet_shop_rejected": "L’organisation dit qu’un appareil n’est pas terminé",
+      "cheki_inspector_job": "Une nouvelle mission vous attend.",
+      "cheki_accepted": "Un inspecteur a pris votre demande.",
+      "cheki_released": "Votre inspection attend un autre inspecteur.",
+      "cheki_report_ready": "Votre rapport est prêt.",
+      "cheki_expired": "Aucun inspecteur n’a pris votre demande.",
+      "cheki_complaint_decided": "Votre plainte a été traitée.",
+      "cheki_inspector_cancelled": "Un client a annulé une mission.",
+      "cheki_inspector_lapsed": "Une mission non réalisée a été remise en liste.",
+      "cheki_inspector_decided": "Décision sur votre profil d’inspecteur.",
+      "cheki_inspector_expiring": "Votre certification expire bientôt."
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -2749,7 +2789,9 @@
         "assigned_repair": "Une réparation vous est attribuée.",
         "open_dispute": "Vous avez un dossier ouvert.",
         "sole_shop_owner": "Vous êtes le seul propriétaire d'une boutique. Ajoutez un autre propriétaire ou fermez la boutique.",
-        "sole_organisation_admin": "Vous êtes le seul administrateur d’une organisation. Ajoutez-en un autre ou fermez-la."
+        "sole_organisation_admin": "Vous êtes le seul administrateur d’une organisation. Ajoutez-en un autre ou fermez-la.",
+        "open_inspections": "Terminez ou rendez vos missions d’inspection.",
+        "inspection_fees_owed": "Versez d’abord la part due à Rekebo."
       }
     }
   },
@@ -4139,6 +4181,123 @@
       "withDevices": "Avec des appareils",
       "devices": "Appareils",
       "withWork": "Avec un travail terminé (10 requis)"
+    }
+  },
+  "cheki": {
+    "title": "Inspections Cheki",
+    "intro": "Un inspecteur indépendant contrôle un appareil et note ce qu’il trouve. Vous payez l’inspecteur directement.",
+    "mine": "Mes inspections",
+    "none": "Vous n’avez pas encore demandé d’inspection.",
+    "fromHint": "Pour en demander une, ouvrez un appareil d’occasion en vente ou l’un des vôtres.",
+    "becomeInspector": "Devenir inspecteur",
+    "book": "Demander une inspection indépendante",
+    "fee": "Tarif : {amount}, payé à l’inspecteur",
+    "district": "District",
+    "phone": "Numéro de téléphone",
+    "note": "Note pour l’inspecteur (facultatif)",
+    "consent": "Partager mon numéro avec l’inspecteur qui accepte",
+    "send": "Envoyer la demande",
+    "disabled": "Les inspections ne sont pas encore ouvertes.",
+    "status": {
+      "requested": "En attente d’un inspecteur",
+      "accepted": "Un inspecteur l’a prise",
+      "completed": "Terminée",
+      "cancelled": "Annulée",
+      "expired": "Aucun inspecteur ne l’a prise"
+    },
+    "cancel": "Annuler la demande",
+    "call": "Appeler le {phone}",
+    "inspector": "Inspecteur : {name}",
+    "last4": "Vérifiez la fin du numéro : IMEI {imei}, série {serial}",
+    "result": {
+      "pass": "Réussie",
+      "attention": "À surveiller",
+      "fail": "Échec"
+    },
+    "answer": {
+      "pass": "OK",
+      "fail": "Défaut",
+      "na": "Non contrôlé"
+    },
+    "grade": "Note {grade}",
+    "matches": "L’appareil correspond à l’annonce",
+    "mismatch": "Ce n’est peut-être pas l’appareil annoncé",
+    "critical": "Essentiel",
+    "validUntil": "Valable jusqu’au {date}",
+    "outdated": "Ce rapport ne décrit plus l’appareil tel qu’il est.",
+    "voided": "Ce rapport a été retiré après une plainte.",
+    "verify": "Rapport {code}",
+    "openReport": "Ouvrir le rapport public",
+    "record": "{reports} rapports, {passed} audits réussis, {failed} échoués",
+    "complain": "Signaler un problème",
+    "reason": {
+      "wrong_result": "Le résultat est faux",
+      "no_show": "L’inspecteur n’est pas venu",
+      "conduct": "Mauvaise conduite",
+      "payment": "Problème de paiement"
+    },
+    "detail": "Ce qui s’est passé (facultatif)",
+    "complaint": {
+      "open": "Votre signalement est à l’étude.",
+      "upheld": "La plainte a été retenue.",
+      "rejected": "La plainte n’a pas été retenue."
+    },
+    "apply": {
+      "title": "Profil d’inspecteur",
+      "name": "Votre nom visible des acheteurs",
+      "bio": "Votre expérience (publique)",
+      "years": "Années d’expérience",
+      "kinds": "Appareils que vous contrôlez",
+      "accepting": "J’accepte des missions",
+      "conduct": "Je ne rapporte que ce que j’ai vérifié, je refuse les missions où j’ai un intérêt et je protège les données des personnes.",
+      "send": "Enregistrer mon profil",
+      "recheck": "Changer de nom ou ajouter un type d’appareil demande une nouvelle validation."
+    },
+    "standing": {
+      "applied": "En attente de validation",
+      "approved": "Approuvé",
+      "suspended": "Suspendu",
+      "rejected": "Refusé"
+    },
+    "certifiedUntil": "Certifié jusqu’au {date}",
+    "owed": "Part de Rekebo à verser : {amount}",
+    "open": "Missions disponibles",
+    "jobs": "Mes missions",
+    "noOpen": "Aucune mission dans votre district.",
+    "accept": "Prendre cette mission",
+    "release": "Rendre la mission",
+    "yourShare": "Vous encaissez {fee} ; la part de Rekebo est {share}",
+    "report": "Rédiger le rapport",
+    "identity": "J’ai vérifié que c’est bien l’appareil annoncé",
+    "summary": "Résumé (public : sans noms ni numéros)",
+    "paidBy": "Mode de paiement reçu",
+    "momo": "Mobile money",
+    "cash": "Espèces",
+    "ref": "Référence de transaction",
+    "submit": "Signer et envoyer le rapport",
+    "final": "Un rapport ne peut plus être modifié.",
+    "admin": {
+      "applications": "Inspecteurs",
+      "approve": "Approuver ou renouveler",
+      "reject": "Refuser",
+      "suspend": "Suspendre",
+      "note": "Note",
+      "complaints": "Plaintes",
+      "uphold": "Retenir",
+      "dismiss": "Rejeter",
+      "audits": "Rapports à auditer",
+      "passed": "Audit réussi",
+      "failed": "Audit échoué",
+      "payment": "Enregistrer un paiement",
+      "amount": "Montant (RWF)",
+      "record": "Enregistrer",
+      "certified": "Certifiés",
+      "waiting": "En attente",
+      "reports": "Rapports",
+      "auditsPassed": "Audits réussis",
+      "auditsFailed": "Audits échoués",
+      "openComplaints": "Plaintes ouvertes",
+      "openJobs": "Missions ouvertes"
     }
   }
 }

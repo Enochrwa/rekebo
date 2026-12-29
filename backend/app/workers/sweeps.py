@@ -25,6 +25,7 @@ from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
 from app.workers import (
     billing,
+    cheki,
     commission,
     data_rights,
     fleet,
@@ -122,6 +123,9 @@ async def sweep(
     async with sessions() as session, session.begin(), system_context(session):
         closed_fleet = await fleet.sweep(session, devices_ctx, now=now)
     log.info("fleet_sweep", closed=closed_fleet)
+    async with sessions() as session, session.begin(), system_context(session):
+        closed_cheki = await cheki.sweep(session, now=now)
+    log.info("cheki_sweep", closed=closed_cheki)
     log.info("marketplace_sweep", shops_reminded=quiet)
     log.info(
         "sweep_done",
