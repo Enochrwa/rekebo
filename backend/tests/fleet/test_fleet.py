@@ -18,6 +18,13 @@ from tests.s3 import category_id, lookups, shop_at, staff_sign_in
 pytestmark = pytest.mark.db
 
 
+# Shops made here are verified, so they would outrank other tests' shops. Requests reach shops
+# by distance and then across the province, so these stay in the South, away from Kigali and
+# from any district where another test expects to find nobody.
+QUIET_DISTRICTS = ("HUYE", "NYAMAGABE", "NYARUGURU", "GISAGARA", "NYANZA")
+QUIET_POINT = {"lat": -2.6, "lng": 29.74}
+
+
 async def _verify_shop(admin_engine, shop):  # type: ignore[no-untyped-def]
     async with admin_engine.begin() as conn:
         await conn.execute(
@@ -32,18 +39,14 @@ async def _district(env, name: str = "GASABO"):  # type: ignore[no-untyped-def]
 
 
 async def _quiet_district(env):  # type: ignore[no-untyped-def]
-    """A district the other tests leave alone, so the shops told are the ones made here."""
-    areas = (await lookups(env))["areas"]
-    others = [a["code"] for a in areas if not a["code"].endswith(("GASABO", "KICUKIRO"))]
-    return random.choice(others).rsplit("-", 1)[-1]
+    """A district no other test uses: verified shops left here must not answer their requests."""
+    return random.choice(QUIET_DISTRICTS)
 
 
 async def _shop_in(env, district: str):  # type: ignore[no-untyped-def]
     tokens = await sign_in(env)
     phones = await category_id(env, "smartphones")
-    shop = await shop_at(
-        env, tokens, lat=-1.944, lng=30.062, district=district, category_ids=[phones]
-    )
+    shop = await shop_at(env, tokens, **QUIET_POINT, district=district, category_ids=[phones])
     return tokens, shop
 
 
