@@ -25,7 +25,7 @@ export interface PriceList {
 }
 
 /** Splits one line, honouring double quotes so `"Screen, black",18000,2` stays three columns. */
-function cells(line: string, separator: string): string[] {
+export function cells(line: string, separator: string): string[] {
   const out: string[] = [];
   let cell = '';
   let quoted = false;

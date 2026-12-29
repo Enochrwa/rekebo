@@ -526,10 +526,18 @@ async def accept_offer(
     lang: LangQ = "rw",
 ) -> TradeInOut:
     me = requests.user_ref(principal.user_id)
-    _, offer = await tradein.accept(session, me, trade_in_id, offer_id, now=utcnow())
+    _, offer, lost = await tradein.accept(session, me, trade_in_id, offer_id, now=utcnow())
     await flows.tell_shop(
         session, offer.business_id, "tradein.shop_accepted", trade_in_id, dedupe=str(offer.id)
     )
+    for business_id in lost:
+        await flows.tell_shop(
+            session,
+            business_id,
+            "tradein.shop_closed",
+            trade_in_id,
+            dedupe=f"{trade_in_id}:{business_id}",
+        )
     return await _owner_out(session, ctx, me, trade_in_id, lang)
 
 

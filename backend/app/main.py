@@ -14,6 +14,7 @@ from app.api.v1 import (
     devices,
     discovery,
     disputes,
+    fleet,
     intelligence,
     marketplace,
     meta,
@@ -181,6 +182,7 @@ def create_app(
     v1.include_router(recommendations.router)
     v1.include_router(marketplace.router)
     v1.include_router(tradeins.router)
+    v1.include_router(fleet.router)
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))
     app.include_router(v1)

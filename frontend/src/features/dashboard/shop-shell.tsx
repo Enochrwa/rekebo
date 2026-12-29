@@ -58,6 +58,7 @@ function ShopFrame({ id, children }: { id: string; children: ReactNode }) {
     { key: 'supplier', href: `/shop/${id}/supplier`, show: manage },
     { key: 'sell', href: `/shop/${id}/sell`, show: !!b.my_role && b.my_role !== 'cashier' },
     { key: 'tradeIns', href: `/shop/${id}/trade-ins`, show: !!b.my_role && b.my_role !== 'cashier' },
+    { key: 'fleet', href: `/shop/${id}/fleet`, show: !!b.my_role && b.my_role !== 'cashier' },
     { key: 'catalogue', href: `/shop/${id}/catalogue`, show: manage },
     { key: 'verification', href: `/shop/${id}/verification`, show: manage },
     { key: 'payouts', href: `/shop/${id}/payouts`, show: manage },

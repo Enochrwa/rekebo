@@ -273,6 +273,15 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 "LIMIT 1), '{}'::jsonb, 'a', now())",
                 "INSERT INTO trade_in_offers (id, business_id, trade_in_id, amount) VALUES "
                 "(gen_random_uuid(), :b, :b, 100)",
+                # Sprint 21: a quote on an organisation's group request
+                "INSERT INTO organizations (id, name, kind, district_id, contact_phone, "
+                "device_limit) VALUES (:b, :code, 'school', (SELECT id FROM admin_areas WHERE "
+                "level = 'district' LIMIT 1), '+250788000000', 10)",
+                "INSERT INTO fleet_requests (id, organization_id, district_id, title, expires_at) "
+                "VALUES (:b, :b, (SELECT id FROM admin_areas WHERE level = 'district' LIMIT 1), "
+                "'Lab', now())",
+                "INSERT INTO fleet_quotes (id, business_id, request_id, total, days) VALUES "
+                "(gen_random_uuid(), :b, :b, 100, 3)",
             ):
                 await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:

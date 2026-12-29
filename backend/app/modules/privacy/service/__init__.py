@@ -84,6 +84,12 @@ EXPORT_SPEC: tuple[tuple[str, str], ...] = (
         "trade_in_offers",
         "trade_in_offers t JOIN trade_ins i ON i.id = t.trade_in_id WHERE i.owner_ref = :r",
     ),
+    ("organisation_memberships", "organization_members t WHERE t.user_id = :u"),
+    (
+        "organisation_invitations",
+        "organization_invitations t WHERE t.phone_e164 IN (SELECT value_normalised "
+        "FROM user_identifiers WHERE user_id = :u AND kind = 'phone')",
+    ),
     ("uploaded_files", "media_assets t WHERE t.owner_user_id = :u"),
 )
 
@@ -217,6 +223,15 @@ async def blockers(session: AsyncSession, user_id: UUID) -> list[str]:
             "AND NOT EXISTS (SELECT 1 FROM memberships o WHERE o.business_id = m.business_id "
             "AND o.role = 'owner' AND o.user_id <> :u)",
         ),
+        (
+            "sole_organisation_admin",
+            "SELECT 1 FROM organization_members m JOIN organizations g "
+            "ON g.id = m.organization_id "
+            "WHERE m.user_id = :u AND m.role = 'admin' AND g.status <> 'closed' "
+            "AND NOT EXISTS (SELECT 1 FROM organization_members o "
+            "WHERE o.organization_id = m.organization_id "
+            "AND o.role = 'admin' AND o.user_id <> :u)",
+        ),
     )
     async with system_context(session):
         for code, sql in checks:
@@ -317,6 +332,11 @@ async def erase_rows(
         for table in ("whatsapp_windows", "inbound_messages"):
             await run(table, f"DELETE FROM {table} WHERE phone_hash = :h", h=digest)  # noqa: S608
         await run("message_log", "DELETE FROM notification_log WHERE phone_hash = :h", h=digest)
+        await run(
+            "organisation_invitations",
+            "DELETE FROM organization_invitations WHERE phone_e164 = :phone",
+            phone=phone,
+        )
     await run("notification_log", "DELETE FROM notification_log WHERE user_id = :u")
     await run("push_tokens", "DELETE FROM push_tokens WHERE user_id = :u")
     await run("notifications", "DELETE FROM notifications WHERE user_id = :u")
@@ -326,6 +346,18 @@ async def erase_rows(
     await run("sessions", "DELETE FROM sessions WHERE user_id = :u")
     await run("identifiers", "DELETE FROM user_identifiers WHERE user_id = :u")
     await run("memberships", "DELETE FROM memberships WHERE user_id = :u")
+    await run("organisation_memberships", "DELETE FROM organization_members WHERE user_id = :u")
+    # What the organisation and the shops did stays theirs; it no longer names the person.
+    for table, column in (
+        ("organizations", "created_by_user_id"),
+        ("organization_invitations", "invited_by_user_id"),
+        ("fleet_requests", "created_by_user_id"),
+        ("fleet_quotes", "created_by_user_id"),
+    ):
+        await run(
+            f"{table}_author",
+            f"UPDATE {table} SET {column} = NULL WHERE {column} = :u",  # noqa: S608
+        )
     await run("technician_profiles", "DELETE FROM technician_profiles WHERE user_id = :u")
     await run("data_exports", "DELETE FROM data_exports WHERE user_id = :u")
     await run(

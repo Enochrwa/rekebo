@@ -301,7 +301,8 @@ async def complete(
 
 async def accept(
     session: AsyncSession, owner_ref: str, trade_in_id: UUID, offer_id: UUID, *, now: datetime
-) -> tuple[TradeIn, TradeInOffer]:
+) -> tuple[TradeIn, TradeInOffer, list[UUID]]:
+    """Also returns the shops whose offers lost, so they can be told."""
     async with system_context(session):
         row = await _owned(session, owner_ref, trade_in_id)
         if row.status != "open" or row.expires_at <= now:
@@ -310,12 +311,15 @@ async def accept(
         chosen = next((o for o in found if o.id == offer_id and o.status == "offered"), None)
         if chosen is None:
             raise NotFound("tradein.offer_not_found")
+        lost = []
         for offer in found:
             if offer.status == "offered":
                 offer.status = "accepted" if offer.id == offer_id else "declined"
+                if offer.id != offer_id:
+                    lost.append(offer.business_id)
         row.status, row.accepted_offer_id = "accepted", chosen.id
         row.expires_at = now + HANDOVER_WITHIN
-    return row, chosen
+    return row, chosen, lost
 
 
 async def _close(session: AsyncSession, row: TradeIn, status: str, *, now: datetime) -> list[UUID]:

@@ -47,6 +47,12 @@ export default function AppLayout() {
       <Stack.Screen name="trade-ins/new" options={{ title: t('tradeIn.title') }} />
       <Stack.Screen name="trade-ins/[id]" options={{ title: t('tradeIn.title') }} />
       <Stack.Screen name="biz/[id]/trade-ins" options={{ title: t('tradeIn.shop.title') }} />
+      <Stack.Screen name="fleet/index" options={{ title: t('fleet.title') }} />
+      <Stack.Screen name="fleet/[id]/index" options={{ title: t('fleet.title') }} />
+      <Stack.Screen name="fleet/[id]/requests/[rid]" options={{ title: t('fleet.title') }} />
+      <Stack.Screen name="biz/[id]/fleet/index" options={{ title: t('fleet.shop.title') }} />
+      <Stack.Screen name="biz/[id]/fleet/[rid]" options={{ title: t('fleet.shop.title') }} />
+      <Stack.Screen name="admin/fleet" options={{ title: t('admin.nav.fleet') }} />
       <Stack.Screen name="admin/listings" options={{ title: t('market.adminTitle') }} />
       <Stack.Screen name="advisor" options={{ title: t('advisor.title') }} />
       <Stack.Screen name="biz/[id]/supplier" options={{ title: t('parts.supplierTitle') }} />

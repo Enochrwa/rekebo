@@ -61,7 +61,15 @@ const sprint8Path = (kind: string, p: Record<string, unknown>): string | null =>
   return null;
 };
 
+const fleetPath = (kind: string, p: Record<string, unknown>): string | null => {
+  if (!kind.startsWith('fleet.')) return null;
+  if (kind === 'fleet.invited') return '/fleet';
+  if (kind.startsWith('fleet.shop_')) return `/biz/${String(p['business_id'])}/fleet/${String(p['request_id'])}`;
+  return `/fleet/${String(p['organization_id'])}/requests/${String(p['request_id'])}`;
+};
+
 export const noticePath = (kind: string, params: Record<string, unknown>): string =>
+  fleetPath(kind, params) ??
   (kind.startsWith('tradein.shop_') ? `/biz/${String(params['business_id'])}/trade-ins` : null) ??
   (kind.startsWith('tradein.') ? `/trade-ins/${String(params['trade_in_id'])}` : null) ??
   (kind.startsWith('listing.') ? `/biz/${String(params['business_id'])}/sell` : null) ??

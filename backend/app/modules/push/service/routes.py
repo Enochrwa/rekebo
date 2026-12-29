@@ -34,6 +34,15 @@ def path_for(kind: str, ids: Mapping[str, object]) -> str:
         if kind.startswith("tradein.shop_"):
             return f"/biz/{business}/trade-ins" if business else NOTICES
         return f"/trade-ins/{trade_in}" if trade_in else "/trade-ins"
+    if kind.startswith("fleet."):
+        organisation = _id(ids, "organization_id")
+        if kind.startswith("fleet.shop_"):
+            if business and request:
+                return f"/biz/{business}/fleet/{request}"
+            return NOTICES
+        if kind == "fleet.invited":
+            return "/fleet"
+        return f"/fleet/{organisation}/requests/{request}" if organisation and request else "/fleet"
     if kind.startswith("listing."):
         return f"/biz/{business}/sell" if business else NOTICES
     if kind == "privacy.export_ready":

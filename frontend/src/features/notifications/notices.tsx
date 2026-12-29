@@ -40,8 +40,17 @@ const sprint8Href = (kind: string, p: Notice['params']): string | null => {
   return null;
 };
 
+/** Fleet notices go to the shop's copy of a request, or the organisation's. */
+const fleetHref = (kind: string, params: Notice['params']): string | null => {
+  if (!kind.startsWith('fleet.')) return null;
+  if (kind === 'fleet.invited') return '/fleet';
+  if (kind.startsWith('fleet.shop_')) return `/shop/${String(params['business_id'])}/fleet/${String(params['request_id'])}`;
+  return `/fleet/${String(params['organization_id'])}/requests/${String(params['request_id'])}`;
+};
+
 export const noticeHref = (n: Pick<Notice, 'kind' | 'params'>): string =>
   sprint8Href(n.kind, n.params) ??
+  fleetHref(n.kind, n.params) ??
   messageHref(n.kind, n.params) ??
   quoteNoticeHref(n.kind, n.params) ??
   (n.kind === 'review.created'

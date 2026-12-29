@@ -100,3 +100,8 @@ Passkeys (second factor on the device itself) were left out of Sprint 11 on purp
 | H-79 | Review ADR-0039, above all verified-shops-only offers and the value thresholds | Founder | Trade-in and value rules | ADR marked accepted or changed | open |
 | H-80 | Translate the Sprint 20 strings into Kinyarwanda and check the French | Founder + copywriter | rw owners and shops | No `[rw-todo]` under `tradeIn`, `value`, trade-in notices and push copy | open |
 | H-81 | Walk a trade-in from request to hand-over on a real phone with a test shop | Founder | Release confidence | Steps pass on Android | open |
+| H-82 | Revoke the GitHub token pasted in chat for Sprint 21 | Founder | Repository safety | Token deleted in GitHub settings | open |
+| H-83 | Review ADR-0040, above all the limits, automatic confirmation and what shops see | Founder | Fleet rules | ADR marked accepted or changed | open |
+| H-84 | Decide who verifies organisations and what proof is needed | Founder | Fleet trust | Written rule used by staff | open |
+| H-85 | Translate the Sprint 21 strings into Kinyarwanda and check the French | Founder + copywriter | rw organisations and shops | No `[rw-todo]` under `fleet`, its notices and push copy | open |
+| H-86 | Walk an import, a group quote and a report with one institution on real devices | Founder | Release confidence | Steps pass on web and Android | open |
