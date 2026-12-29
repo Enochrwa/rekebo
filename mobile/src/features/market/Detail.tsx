@@ -9,6 +9,7 @@ import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { push } from '@/lib/nav';
 import { Banner, Button, Chip, ErrorBanner, Heading, Loading, Muted, RetryBlock, useTheme } from '@/ui';
+import { ListingCheki } from '@/features/cheki/Customer';
 import { ChecksList, GradePair } from './common';
 
 const REASONS = ['not_as_described', 'suspected_stolen', 'scam', 'already_sold', 'other'] as const;
@@ -47,6 +48,7 @@ export function ListingScreen({ id }: { id: string }) {
           <Muted>{l.warranty_days ? tt('market.warranty', { days: l.warranty_days }) : tt('market.noWarranty')}</Muted>
           <Button title={tt('tradeIn.upgrade')} variant="secondary" testID="upgrade" onPress={() => push(router, `/trade-ins/new?listing=${l.id}`)} />
           <GradePair listing={l} />
+          <ListingCheki listingId={l.id} />
           <ChecksList listing={l} />
           {l.defects ? <View><Heading>{tt('market.defects')}</Heading><Text style={text}>{l.defects}</Text></View> : null}
           {l.parts_replaced ? <View><Heading>{tt('market.partsReplaced')}</Heading><Text style={text}>{l.parts_replaced}</Text></View> : null}

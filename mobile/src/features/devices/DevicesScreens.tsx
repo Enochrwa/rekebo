@@ -183,6 +183,7 @@ export function DeviceScreen({ id }: { id: string }) {
       <ChainBadge chain={d.chain} />
       {d.status === 'active' ? <Button title={t('advisor.open')} variant="secondary" onPress={() => push(router, `/advisor?device=${id}`)} testID="open-advisor" /> : null}
       {d.status === 'active' ? <Button title={tt('tradeIn.start')} variant="secondary" onPress={() => push(router, `/trade-ins/new?device=${id}`)} testID="start-trade-in" /> : null}
+      {d.status === 'active' ? <Button title={tt('cheki.book')} variant="secondary" onPress={() => push(router, `/cheki/new?device=${id}`)} testID="book-cheki" /> : null}
       <Button title={tt('tradeIn.title')} variant="ghost" onPress={() => push(router, '/trade-ins')} testID="open-trade-ins" />
       {d.status === 'active' ? <>{sub(tt('value.title'))}<ValueTracker deviceId={d.id} /></> : null}
       {sub(t('passport.detail.history'))}

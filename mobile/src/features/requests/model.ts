@@ -68,8 +68,14 @@ const fleetPath = (kind: string, p: Record<string, unknown>): string | null => {
   return `/fleet/${String(p['organization_id'])}/requests/${String(p['request_id'])}`;
 };
 
+const chekiPath = (kind: string, p: Record<string, unknown>): string | null => {
+  if (!kind.startsWith('cheki.')) return null;
+  return kind.startsWith('cheki.inspector_') ? '/cheki/inspector' : `/cheki/${String(p['inspection_id'])}`;
+};
+
 export const noticePath = (kind: string, params: Record<string, unknown>): string =>
   fleetPath(kind, params) ??
+  chekiPath(kind, params) ??
   (kind.startsWith('tradein.shop_') ? `/biz/${String(params['business_id'])}/trade-ins` : null) ??
   (kind.startsWith('tradein.') ? `/trade-ins/${String(params['trade_in_id'])}` : null) ??
   (kind.startsWith('listing.') ? `/biz/${String(params['business_id'])}/sell` : null) ??
