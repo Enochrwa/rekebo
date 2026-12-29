@@ -12,6 +12,13 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 pytestmark = pytest.mark.db
 
 TENANCY_EXEMPT: dict[str, str] = {
+    "cheki_remittances": "Cheki, owned by people not shops: FORCED RLS, server code only (tests/cheki)",
+    "inspection_checklists": "Cheki, owned by people not shops: FORCED RLS, server code only (tests/cheki)",
+    "inspection_complaints": "Cheki, owned by people not shops: FORCED RLS, server code only (tests/cheki)",
+    "inspection_reports": "Cheki, owned by people not shops: FORCED RLS, server code only (tests/cheki)",
+    "inspections": "Cheki, owned by people not shops: FORCED RLS, server code only (tests/cheki)",
+    "inspector_audits": "Cheki, owned by people not shops: FORCED RLS, server code only (tests/cheki)",
+    "inspectors": "Cheki, owned by people not shops: FORCED RLS, server code only (tests/cheki)",
     "organizations": "organisation-owned: FORCED RLS, server code only (tests/fleet)",
     "organization_members": "organisation-owned: FORCED RLS, server code only (tests/fleet)",
     "organization_invitations": "organisation-owned: FORCED RLS, server code only (tests/fleet)",

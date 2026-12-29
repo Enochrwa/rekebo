@@ -90,6 +90,21 @@ EXPORT_SPEC: tuple[tuple[str, str], ...] = (
         "organization_invitations t WHERE t.phone_e164 IN (SELECT value_normalised "
         "FROM user_identifiers WHERE user_id = :u AND kind = 'phone')",
     ),
+    ("inspections_asked", "inspections t WHERE t.requester_user_id = :u"),
+    ("inspector_profile", "inspectors t WHERE t.user_id = :u"),
+    (
+        "inspector_reports",
+        "inspection_reports t JOIN inspectors i ON i.id = t.inspector_id WHERE i.user_id = :u",
+    ),
+    (
+        "inspector_payments",
+        "cheki_remittances t JOIN inspectors i ON i.id = t.inspector_id WHERE i.user_id = :u",
+    ),
+    (
+        "inspection_complaints",
+        "inspection_complaints t JOIN inspections i ON i.id = t.inspection_id "
+        "WHERE i.requester_user_id = :u",
+    ),
     ("uploaded_files", "media_assets t WHERE t.owner_user_id = :u"),
 )
 
@@ -232,6 +247,18 @@ async def blockers(session: AsyncSession, user_id: UUID) -> list[str]:
             "WHERE o.organization_id = m.organization_id "
             "AND o.role = 'admin' AND o.user_id <> :u)",
         ),
+        (
+            "open_inspections",
+            "SELECT 1 FROM inspections j JOIN inspectors i ON i.id = j.inspector_id "
+            "WHERE i.user_id = :u AND j.status = 'accepted'",
+        ),
+        (
+            "inspection_fees_owed",
+            "SELECT 1 FROM inspectors i JOIN ledger_accounts a ON a.owner_id = i.id "
+            "JOIN ledger_entries e ON e.account_id = a.id "
+            "WHERE i.user_id = :u AND a.code = 'inspector_receivable' "
+            "HAVING sum(CASE e.direction WHEN 'debit' THEN e.amount ELSE -e.amount END) > 0",
+        ),
     )
     async with system_context(session):
         for code, sql in checks:
@@ -358,6 +385,27 @@ async def erase_rows(
             f"{table}_author",
             f"UPDATE {table} SET {column} = NULL WHERE {column} = :u",  # noqa: S608
         )
+    # Running requests stop; finished reports stay, cut loose from the people.
+    await run(
+        "inspections_cancelled",
+        "UPDATE inspections SET status = 'cancelled' "
+        "WHERE requester_user_id = :u AND status IN ('requested','accepted')",
+    )
+    await run(
+        "inspections_asked",
+        "UPDATE inspections SET requester_user_id = NULL, contact_phone = NULL, note = '' "
+        "WHERE requester_user_id = :u",
+    )
+    await run(
+        "inspection_complaints",
+        "UPDATE inspection_complaints c SET detail = '' FROM inspections i "
+        "WHERE i.id = c.inspection_id AND i.requester_user_id IS NULL",
+    )
+    await run(
+        "inspector_profile",
+        "UPDATE inspectors SET user_id = NULL, contact_phone = NULL, bio = '', "
+        "display_name = '—', status = 'suspended', certified_until = NULL WHERE user_id = :u",
+    )
     await run("technician_profiles", "DELETE FROM technician_profiles WHERE user_id = :u")
     await run("data_exports", "DELETE FROM data_exports WHERE user_id = :u")
     await run(

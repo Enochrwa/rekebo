@@ -91,6 +91,7 @@ containers = [
   "app.modules.conversations", "app.modules.technicians", "app.modules.disputes",
   "app.modules.summaries", "app.modules.privacy", "app.modules.intelligence",
   "app.modules.impact", "app.modules.parts", "app.modules.marketplace", "app.modules.fleet",
+  "app.modules.inspections",
 ]
 
 [[tool.importlinter.contracts]]
@@ -424,5 +425,16 @@ forbidden_modules = [
   "app.modules.devices.repo", "app.modules.devices.models", "app.modules.identity.repo",
   "app.modules.identity.models", "app.modules.catalog.repo", "app.modules.audit.repo",
   "app.modules.audit.models", "app.modules.businesses", "app.modules.marketplace",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Inspections uses only the ledger facade: other facts are passed in by the composition layer"
+type = "forbidden"
+source_modules = ["app.modules.inspections"]
+forbidden_modules = [
+  "app.modules.devices", "app.modules.marketplace", "app.modules.businesses",
+  "app.modules.identity", "app.modules.catalog", "app.modules.notifications",
+  "app.modules.ledger.models",
 ]
 allow_indirect_imports = true

@@ -746,6 +746,44 @@ async def record_group_repair(
     return True
 
 
+async def record_inspection(
+    session: AsyncSession,
+    ctx: DevicesContext,
+    *,
+    device_id: UUID,
+    inspector_user_id: UUID,
+    inspector_code: str,
+    report_code: str,
+    grade: str,
+    result: str,
+    now: datetime,
+) -> bool:
+    """An independent Cheki inspection (S22) the holder asked for. No personal data travels."""
+    async with system_context(session):
+        device = await repo.device(session, device_id, lock=True)
+        if device is None or device.status == "retired":
+            return False
+        await _write(
+            session,
+            ctx,
+            device,
+            type="inspected",
+            payload={
+                "independent": True,
+                "inspector_code": inspector_code,
+                "report_code": report_code,
+                "grade": grade,
+                "result": result,
+            },
+            truth_label="inspected",
+            by_type="user",
+            by_id=inspector_user_id,
+            occurred_at=now,
+            now=now,
+        )
+    return True
+
+
 async def register_of(
     session: AsyncSession, owner_ref: str
 ) -> list[tuple[Device, DeviceOwnership]]:

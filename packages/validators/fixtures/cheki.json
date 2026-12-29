@@ -1,0 +1,17 @@
+{
+  "items": [
+    { "key": "a", "critical": true },
+    { "key": "b", "critical": false },
+    { "key": "c", "critical": false },
+    { "key": "d", "critical": false }
+  ],
+  "cases": [
+    { "answers": { "a": "pass", "b": "pass", "c": "pass", "d": "pass" }, "identity_match": true, "grade": "a", "result": "pass" },
+    { "answers": { "a": "pass", "b": "fail", "c": "pass", "d": "pass" }, "identity_match": true, "grade": "b", "result": "attention" },
+    { "answers": { "a": "pass", "b": "fail", "c": "fail", "d": "pass" }, "identity_match": true, "grade": "c", "result": "attention" },
+    { "answers": { "a": "pass", "b": "fail", "c": "fail", "d": "fail" }, "identity_match": true, "grade": "d", "result": "fail" },
+    { "answers": { "a": "fail", "b": "pass", "c": "pass", "d": "pass" }, "identity_match": true, "grade": "d", "result": "fail" },
+    { "answers": { "a": "pass", "b": "na", "c": "na", "d": "na" }, "identity_match": true, "grade": "b", "result": "attention" },
+    { "answers": { "a": "pass", "b": "pass", "c": "pass", "d": "pass" }, "identity_match": false, "grade": "a", "result": "fail" }
+  ]
+}
