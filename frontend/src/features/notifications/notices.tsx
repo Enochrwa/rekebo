@@ -48,9 +48,16 @@ const fleetHref = (kind: string, params: Notice['params']): string | null => {
   return `/fleet/${String(params['organization_id'])}/requests/${String(params['request_id'])}`;
 };
 
+const chekiHref = (kind: string, params: Notice['params']): string | null => {
+  if (!kind.startsWith('cheki.')) return null;
+  if (kind.startsWith('cheki.inspector_')) return '/cheki/inspector';
+  return `/cheki/${String(params['inspection_id'])}`;
+};
+
 export const noticeHref = (n: Pick<Notice, 'kind' | 'params'>): string =>
   sprint8Href(n.kind, n.params) ??
   fleetHref(n.kind, n.params) ??
+  chekiHref(n.kind, n.params) ??
   messageHref(n.kind, n.params) ??
   quoteNoticeHref(n.kind, n.params) ??
   (n.kind === 'review.created'

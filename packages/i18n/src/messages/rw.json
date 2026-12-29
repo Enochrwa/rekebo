@@ -464,7 +464,8 @@
     "messages": "[rw-todo] Messages",
     "devices": "[rw-todo] My devices",
     "market": "[rw-todo] Used",
-    "fleet": "[rw-todo] Organisations"
+    "fleet": "[rw-todo] Organisations",
+    "cheki": "Cheki"
   },
   "wizard": {
     "title": "[rw-todo] Open your shop on Rekebo",
@@ -901,7 +902,8 @@
       "suppliers": "Abacuruzi",
       "commission": "[rw-todo] Commission",
       "listings": "[rw-todo] Listings",
-      "fleet": "[rw-todo] Organisations"
+      "fleet": "[rw-todo] Organisations",
+      "cheki": "[rw-todo] Abagenzuzi"
     },
     "stats": {
       "shops": "[rw-todo] Shops",
@@ -1599,6 +1601,34 @@
       "period_invalid": "[rw-todo] Check the dates: at most three years.",
       "devices_held": "[rw-todo] Hand over or remove every device before closing.",
       "shop_unavailable": "[rw-todo] That shop cannot take work at the moment."
+    },
+    "cheki": {
+      "disabled": "[rw-todo] Igenzura ntiriratangira.",
+      "consent_needed": "[rw-todo] Emera gusangiza numero.",
+      "one_subject": "[rw-todo] Hitamo igikoresho kimwe.",
+      "district_invalid": "[rw-todo] Hitamo akarere.",
+      "category_invalid": "[rw-todo] Hitamo ubwoko bw’igikoresho.",
+      "already_booked": "[rw-todo] Hari irindi genzura ritararangira.",
+      "too_many_open": "[rw-todo] Ufite ubusabe bwinshi cyane.",
+      "not_found": "[rw-todo] Nticyabonetse.",
+      "not_inspector": "[rw-todo] Ntiwanditse nk’umugenzuzi.",
+      "conduct_outdated": "[rw-todo] Ongera wemere amategeko.",
+      "own_application": "[rw-todo] Undi muntu agomba kubyemeza.",
+      "wrong_state": "[rw-todo] Ibyo ntibigishoboka.",
+      "not_certified": "[rw-todo] Icyemezo cyawe ntigikora.",
+      "fees_owed": "[rw-todo] Banza wishyure umugabane wa Rekebo.",
+      "too_many_jobs": "[rw-todo] Banza urangize akazi ufite.",
+      "taken": "[rw-todo] Akazi kafashwe n’undi.",
+      "conflict_of_interest": "[rw-todo] Ntushobora gusuzuma icyo ufitemo inyungu.",
+      "payment_ref_required": "[rw-todo] Andika numero y’igikorwa.",
+      "incomplete": "[rw-todo] Subiza ibibazo byose.",
+      "subject_gone": "[rw-todo] Igikoresho ntikigitangwa cyangwa cyahinduye nyiracyo.",
+      "reference_used": "[rw-todo] Iyo numero yamaze kwandikwa.",
+      "more_than_owed": "[rw-todo] Ayo arenze umwenda.",
+      "complaint_late": "[rw-todo] Igihe cyo gutanga ikirego cyarangiye.",
+      "already_complained": "[rw-todo] Ikirego cyaratanzwe.",
+      "already_audited": "[rw-todo] Iyi raporo yaragenzuwe.",
+      "checklist_invalid": "[rw-todo] Urutonde si rwo."
     }
   },
   "requests": {
@@ -1803,7 +1833,17 @@
       "fleet_shop_awarded": "[rw-todo] Your shop was chosen for a group request",
       "fleet_shop_closed": "[rw-todo] A group request you quoted has ended",
       "fleet_shop_confirmed": "[rw-todo] The organisation confirmed your work",
-      "fleet_shop_rejected": "[rw-todo] The organisation says a device is not done"
+      "fleet_shop_rejected": "[rw-todo] The organisation says a device is not done",
+      "cheki_inspector_job": "[rw-todo] Hari akazi gashya mu karere kawe.",
+      "cheki_accepted": "[rw-todo] Umugenzuzi yemeye ubusabe bwawe.",
+      "cheki_released": "[rw-todo] Igenzura ryawe ritegereje undi mugenzuzi.",
+      "cheki_report_ready": "[rw-todo] Raporo yawe irateguye.",
+      "cheki_expired": "[rw-todo] Nta mugenzuzi wemeye ubusabe bwawe.",
+      "cheki_complaint_decided": "[rw-todo] Ikirego cyawe cyafashweho umwanzuro.",
+      "cheki_inspector_cancelled": "[rw-todo] Umukiriya yahagaritse akazi.",
+      "cheki_inspector_lapsed": "[rw-todo] Akazi karasubijwe kuko katakozwe ku gihe.",
+      "cheki_inspector_decided": "[rw-todo] Hari umwanzuro ku mwirondoro wawe.",
+      "cheki_inspector_expiring": "[rw-todo] Icyemezo cyawe kigiye kurangira."
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -2749,7 +2789,9 @@
         "assigned_repair": "[rw-todo] A repair is assigned to you.",
         "open_dispute": "[rw-todo] You have an open case.",
         "sole_shop_owner": "[rw-todo] You are the only owner of a shop. Add another owner or close the shop.",
-        "sole_organisation_admin": "[rw-todo] You are the only admin of an organisation. Add another admin or close it."
+        "sole_organisation_admin": "[rw-todo] You are the only admin of an organisation. Add another admin or close it.",
+        "open_inspections": "[rw-todo] Banza urangize akazi k’igenzura.",
+        "inspection_fees_owed": "[rw-todo] Banza wishyure umwenda wa Rekebo."
       }
     }
   },
@@ -4139,6 +4181,123 @@
       "withDevices": "[rw-todo] With devices",
       "devices": "[rw-todo] Devices",
       "withWork": "[rw-todo] With completed work (10 needed)"
+    }
+  },
+  "cheki": {
+    "title": "[rw-todo] Igenzura Cheki",
+    "intro": "[rw-todo] Umugenzuzi wigenga asuzuma igikoresho akandika ibyo yabonye. Wishyura umugenzuzi ubwawe.",
+    "mine": "[rw-todo] Igenzura ryanjye",
+    "none": "[rw-todo] Nta genzura urasaba.",
+    "fromHint": "[rw-todo] Kurisaba, fungura igikoresho kigurishwa cyangwa icyawe.",
+    "becomeInspector": "[rw-todo] Kora nk’umugenzuzi",
+    "book": "[rw-todo] Saba igenzura ryigenga",
+    "fee": "[rw-todo] Igiciro: {amount}, cyishyurwa umugenzuzi",
+    "district": "[rw-todo] Akarere",
+    "phone": "[rw-todo] Numero ya telefone",
+    "note": "[rw-todo] Ubutumwa ku mugenzuzi (si ngombwa)",
+    "consent": "[rw-todo] Sangiza numero yanjye umugenzuzi ubyemeye",
+    "send": "[rw-todo] Ohereza ubusabe",
+    "disabled": "[rw-todo] Igenzura ntiriratangira.",
+    "status": {
+      "requested": "[rw-todo] Harategerejwe umugenzuzi",
+      "accepted": "[rw-todo] Umugenzuzi yarabyemeye",
+      "completed": "[rw-todo] Byarangiye",
+      "cancelled": "[rw-todo] Byahagaritswe",
+      "expired": "[rw-todo] Nta mugenzuzi wabyemeye"
+    },
+    "cancel": "[rw-todo] Hagarika ubusabe",
+    "call": "[rw-todo] Hamagara {phone}",
+    "inspector": "[rw-todo] Umugenzuzi: {name}",
+    "last4": "[rw-todo] Reba ko numero irangirira kuri: IMEI {imei}, serial {serial}",
+    "result": {
+      "pass": "[rw-todo] Byatsinze",
+      "attention": "[rw-todo] Bikeneye kwitonderwa",
+      "fail": "[rw-todo] Byatsinzwe"
+    },
+    "answer": {
+      "pass": "[rw-todo] Ni byiza",
+      "fail": "[rw-todo] Ikibazo",
+      "na": "[rw-todo] Ntibyasuzumwe"
+    },
+    "grade": "[rw-todo] Urwego {grade}",
+    "matches": "[rw-todo] Igikoresho gihura n’icyatanzwe",
+    "mismatch": "[rw-todo] Gishobora kuba atari icyatanzwe",
+    "critical": "[rw-todo] Ngombwa",
+    "validUntil": "[rw-todo] Bifite agaciro kugeza {date}",
+    "outdated": "[rw-todo] Iyi raporo ntikigaragaza uko igikoresho kimeze.",
+    "voided": "[rw-todo] Iyi raporo yakuweho nyuma y’ikirego.",
+    "verify": "[rw-todo] Raporo {code}",
+    "openReport": "[rw-todo] Fungura raporo rusange",
+    "record": "[rw-todo] Raporo {reports}, igenzura ryatsinzwe neza {passed}, ryananiranye {failed}",
+    "complain": "[rw-todo] Tanga ikirego",
+    "reason": {
+      "wrong_result": "[rw-todo] Ibisubizo si byo",
+      "no_show": "[rw-todo] Umugenzuzi ntiyaje",
+      "conduct": "[rw-todo] Imyitwarire mibi",
+      "payment": "[rw-todo] Ikibazo cy’ubwishyu"
+    },
+    "detail": "[rw-todo] Uko byagenze (si ngombwa)",
+    "complaint": {
+      "open": "[rw-todo] Ikirego cyawe kirasuzumwa.",
+      "upheld": "[rw-todo] Ikirego cyemewe.",
+      "rejected": "[rw-todo] Ikirego nticyemewe."
+    },
+    "apply": {
+      "title": "[rw-todo] Umwirondoro w’umugenzuzi",
+      "name": "[rw-todo] Izina abaguzi bazabona",
+      "bio": "[rw-todo] Ubunararibonye bwawe (burabonwa)",
+      "years": "[rw-todo] Imyaka y’uburambe",
+      "kinds": "[rw-todo] Ibikoresho ushobora gusuzuma",
+      "accepting": "[rw-todo] Ndakira akazi",
+      "conduct": "[rw-todo] Nzavuga gusa ibyo nasuzumye, nange akazi mfitemo inyungu, kandi ndinde amakuru y’abantu.",
+      "send": "[rw-todo] Bika umwirondoro",
+      "recheck": "[rw-todo] Guhindura izina cyangwa kongera ubwoko bw’igikoresho bisaba kwemezwa bundi bushya."
+    },
+    "standing": {
+      "applied": "[rw-todo] Harategerejwe kwemezwa",
+      "approved": "[rw-todo] Wemejwe",
+      "suspended": "[rw-todo] Wahagaritswe",
+      "rejected": "[rw-todo] Ntiwemejwe"
+    },
+    "certifiedUntil": "[rw-todo] Wemewe kugeza {date}",
+    "owed": "[rw-todo] Umugabane wa Rekebo ugomba kwishyura: {amount}",
+    "open": "[rw-todo] Akazi ushobora gufata",
+    "jobs": "[rw-todo] Akazi kanjye",
+    "noOpen": "[rw-todo] Nta kazi gahari mu karere kawe.",
+    "accept": "[rw-todo] Fata aka kazi",
+    "release": "[rw-todo] Subiza akazi",
+    "yourShare": "[rw-todo] Wakira {fee}; umugabane wa Rekebo ni {share}",
+    "report": "[rw-todo] Andika raporo",
+    "identity": "[rw-todo] Nasuzumye ko ari igikoresho cyatanzwe",
+    "summary": "[rw-todo] Incamake (igaragara: nta mazina cyangwa numero)",
+    "paidBy": "[rw-todo] Uko wishyuwe",
+    "momo": "[rw-todo] Mobile money",
+    "cash": "[rw-todo] Amafaranga mu ntoki",
+    "ref": "[rw-todo] Numero y’igikorwa",
+    "submit": "[rw-todo] Emeza wohereze raporo",
+    "final": "[rw-todo] Raporo ntishobora guhindurwa imaze koherezwa.",
+    "admin": {
+      "applications": "[rw-todo] Abagenzuzi",
+      "approve": "[rw-todo] Emeza cyangwa uvugurure",
+      "reject": "[rw-todo] Anga",
+      "suspend": "[rw-todo] Hagarika",
+      "note": "[rw-todo] Icyitonderwa",
+      "complaints": "[rw-todo] Ibirego",
+      "uphold": "[rw-todo] Emera ikirego",
+      "dismiss": "[rw-todo] Anga ikirego",
+      "audits": "[rw-todo] Raporo zo kugenzura",
+      "passed": "[rw-todo] Byatsinze",
+      "failed": "[rw-todo] Byatsinzwe",
+      "payment": "[rw-todo] Andika ubwishyu bw’umugenzuzi",
+      "amount": "[rw-todo] Amafaranga (RWF)",
+      "record": "[rw-todo] Andika",
+      "certified": "[rw-todo] Bemewe",
+      "waiting": "[rw-todo] Bategereje",
+      "reports": "[rw-todo] Raporo",
+      "auditsPassed": "[rw-todo] Byatsinze",
+      "auditsFailed": "[rw-todo] Byatsinzwe",
+      "openComplaints": "[rw-todo] Ibirego bitarakemuka",
+      "openJobs": "[rw-todo] Akazi gategereje"
     }
   }
 }

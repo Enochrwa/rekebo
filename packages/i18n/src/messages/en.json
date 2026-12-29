@@ -464,7 +464,8 @@
     "messages": "Messages",
     "devices": "My devices",
     "market": "Used",
-    "fleet": "Organisations"
+    "fleet": "Organisations",
+    "cheki": "Cheki"
   },
   "wizard": {
     "title": "Open your shop on Rekebo",
@@ -901,7 +902,8 @@
       "suppliers": "Suppliers",
       "commission": "Commission",
       "listings": "Listings",
-      "fleet": "Organisations"
+      "fleet": "Organisations",
+      "cheki": "Inspectors"
     },
     "stats": {
       "shops": "Shops",
@@ -1599,6 +1601,34 @@
       "period_invalid": "Check the dates: at most three years.",
       "devices_held": "Hand over or remove every device before closing.",
       "shop_unavailable": "That shop cannot take work at the moment."
+    },
+    "cheki": {
+      "disabled": "Inspections are not open yet.",
+      "consent_needed": "Agree to share your number.",
+      "one_subject": "Choose one device.",
+      "district_invalid": "Choose a district.",
+      "category_invalid": "Choose a kind of device.",
+      "already_booked": "An inspection is already open for this device.",
+      "too_many_open": "You have too many open requests.",
+      "not_found": "Not found.",
+      "not_inspector": "You are not registered as an inspector.",
+      "conduct_outdated": "Read the current rules and accept them again.",
+      "own_application": "Someone else must decide this.",
+      "wrong_state": "That can no longer be done.",
+      "not_certified": "Your certification is not active.",
+      "fees_owed": "Pay Rekebo’s share before taking more jobs.",
+      "too_many_jobs": "Finish your current jobs first.",
+      "taken": "Somebody else took this job.",
+      "conflict_of_interest": "You cannot inspect something you have an interest in.",
+      "payment_ref_required": "Enter the transaction reference.",
+      "incomplete": "Answer every item.",
+      "subject_gone": "The device is no longer offered or has changed hands.",
+      "reference_used": "That reference is already recorded.",
+      "more_than_owed": "That is more than the inspector owes.",
+      "complaint_late": "The time to report a problem has passed.",
+      "already_complained": "A problem was already reported.",
+      "already_audited": "This report was already audited.",
+      "checklist_invalid": "The checklist is not valid."
     }
   },
   "requests": {
@@ -1803,7 +1833,17 @@
       "fleet_shop_awarded": "Your shop was chosen for a group request",
       "fleet_shop_closed": "A group request you quoted has ended",
       "fleet_shop_confirmed": "The organisation confirmed your work",
-      "fleet_shop_rejected": "The organisation says a device is not done"
+      "fleet_shop_rejected": "The organisation says a device is not done",
+      "cheki_inspector_job": "A new inspection job is waiting in your district.",
+      "cheki_accepted": "An inspector has taken your request.",
+      "cheki_released": "Your inspection is waiting for another inspector.",
+      "cheki_report_ready": "Your inspection report is ready.",
+      "cheki_expired": "No inspector took your request.",
+      "cheki_complaint_decided": "Your complaint has been decided.",
+      "cheki_inspector_cancelled": "A customer cancelled a job.",
+      "cheki_inspector_lapsed": "A job went back to the list because it was not done in time.",
+      "cheki_inspector_decided": "Your inspector profile has a decision.",
+      "cheki_inspector_expiring": "Your inspector certification ends soon."
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -2749,7 +2789,9 @@
         "assigned_repair": "A repair is assigned to you.",
         "open_dispute": "You have an open case.",
         "sole_shop_owner": "You are the only owner of a shop. Add another owner or close the shop.",
-        "sole_organisation_admin": "You are the only admin of an organisation. Add another admin or close it."
+        "sole_organisation_admin": "You are the only admin of an organisation. Add another admin or close it.",
+        "open_inspections": "Finish or give back your inspection jobs first.",
+        "inspection_fees_owed": "Pay the inspection share you owe Rekebo first."
       }
     }
   },
@@ -4139,6 +4181,123 @@
       "withDevices": "With devices",
       "devices": "Devices",
       "withWork": "With completed work (10 needed)"
+    }
+  },
+  "cheki": {
+    "title": "Cheki inspections",
+    "intro": "An independent inspector checks a device and writes what they found. You pay the inspector directly.",
+    "mine": "My inspections",
+    "none": "You have not asked for an inspection yet.",
+    "fromHint": "To ask for one, open a used device for sale or one of your own devices.",
+    "becomeInspector": "Work as an inspector",
+    "book": "Ask for an independent inspection",
+    "fee": "Fee: {amount}, paid to the inspector",
+    "district": "District",
+    "phone": "Phone number",
+    "note": "Note for the inspector (optional)",
+    "consent": "Share my number with the inspector who takes the job",
+    "send": "Send the request",
+    "disabled": "Inspections are not open yet.",
+    "status": {
+      "requested": "Waiting for an inspector",
+      "accepted": "An inspector has taken it",
+      "completed": "Done",
+      "cancelled": "Cancelled",
+      "expired": "No inspector took it"
+    },
+    "cancel": "Cancel the request",
+    "call": "Call {phone}",
+    "inspector": "Inspector: {name}",
+    "last4": "Check the number ends in: IMEI {imei}, serial {serial}",
+    "result": {
+      "pass": "Passed",
+      "attention": "Needs attention",
+      "fail": "Failed"
+    },
+    "answer": {
+      "pass": "OK",
+      "fail": "Fault",
+      "na": "Not checked"
+    },
+    "grade": "Grade {grade}",
+    "matches": "The device matches what was offered",
+    "mismatch": "The device may not be the one offered",
+    "critical": "Essential",
+    "validUntil": "Valid until {date}",
+    "outdated": "This report no longer describes the device as it is now.",
+    "voided": "This report was withdrawn after a complaint.",
+    "verify": "Report {code}",
+    "openReport": "Open the public report",
+    "record": "{reports} reports, {passed} audits passed, {failed} failed",
+    "complain": "Report a problem",
+    "reason": {
+      "wrong_result": "The result is wrong",
+      "no_show": "The inspector did not come",
+      "conduct": "The inspector behaved badly",
+      "payment": "A payment problem"
+    },
+    "detail": "What happened (optional)",
+    "complaint": {
+      "open": "Your report of a problem is being looked at.",
+      "upheld": "The complaint was upheld.",
+      "rejected": "The complaint was not upheld."
+    },
+    "apply": {
+      "title": "Inspector profile",
+      "name": "Your name as buyers will see it",
+      "bio": "Your experience (public)",
+      "years": "Years of experience",
+      "kinds": "Devices you can inspect",
+      "accepting": "I am taking jobs",
+      "conduct": "I will only report what I checked myself, refuse jobs where I have an interest, and keep people’s details private.",
+      "send": "Save my profile",
+      "recheck": "Changing your name or adding a kind of device needs a new approval."
+    },
+    "standing": {
+      "applied": "Waiting for approval",
+      "approved": "Approved",
+      "suspended": "Suspended",
+      "rejected": "Not approved"
+    },
+    "certifiedUntil": "Certified until {date}",
+    "owed": "Rekebo’s share you owe: {amount}",
+    "open": "Jobs you can take",
+    "jobs": "My jobs",
+    "noOpen": "No open jobs in your district now.",
+    "accept": "Take this job",
+    "release": "Give it back",
+    "yourShare": "You collect {fee}; Rekebo’s share is {share}",
+    "report": "Write the report",
+    "identity": "I checked this is the device that was offered",
+    "summary": "Summary (public: no names or numbers)",
+    "paidBy": "How you were paid",
+    "momo": "Mobile money",
+    "cash": "Cash",
+    "ref": "Transaction reference",
+    "submit": "Sign and send the report",
+    "final": "A report cannot be changed after you send it.",
+    "admin": {
+      "applications": "Inspectors",
+      "approve": "Approve or renew",
+      "reject": "Reject",
+      "suspend": "Suspend",
+      "note": "Note",
+      "complaints": "Complaints",
+      "uphold": "Uphold",
+      "dismiss": "Dismiss",
+      "audits": "Reports to audit",
+      "passed": "Audit passed",
+      "failed": "Audit failed",
+      "payment": "Record a payment from this inspector",
+      "amount": "Amount (RWF)",
+      "record": "Record",
+      "certified": "Certified",
+      "waiting": "Waiting",
+      "reports": "Reports",
+      "auditsPassed": "Audits passed",
+      "auditsFailed": "Audits failed",
+      "openComplaints": "Open complaints",
+      "openJobs": "Open jobs"
     }
   }
 }

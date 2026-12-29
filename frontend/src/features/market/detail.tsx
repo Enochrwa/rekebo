@@ -1,5 +1,6 @@
 'use client';
 
+import { ListingCheki } from '@/features/cheki/customer';
 import { unwrap } from '@rekebo/api-client';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
@@ -50,6 +51,7 @@ export function ListingDetail({ id }: { id: string }) {
           </div>
           <Link href={`/me/trade-ins/new?listing=${l.id}`} className="flex min-h-12 items-center justify-center rounded-lg border border-gray-300 font-semibold">{t('tradeIn.upgrade')}</Link>
           <GradePair listing={l} />
+          <ListingCheki listingId={l.id} />
           <ChecksTable listing={l} />
           {l.defects ? <section><h2 className="font-semibold">{t('market.defects')}</h2><p className="text-sm">{l.defects}</p></section> : null}
           {l.parts_replaced ? <section><h2 className="font-semibold">{t('market.partsReplaced')}</h2><p className="text-sm">{l.parts_replaced}</p></section> : null}
