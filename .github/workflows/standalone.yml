@@ -2,6 +2,7 @@
 name: standalone
 on:
   pull_request: {}
+  push: { branches: ['chore/S26-**'] }
   workflow_dispatch:
 permissions: { contents: read }
 jobs:

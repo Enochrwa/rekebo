@@ -2,6 +2,7 @@
 name: docker
 on:
   pull_request: { paths: ['backend/**', 'frontend/**', 'mobile/**', 'packages/**', 'compose.yaml', 'pnpm-lock.yaml', '.dockerignore', '.github/workflows/docker.yml'] }
+  push: { branches: ['chore/S26-**'] }
   workflow_dispatch:
 permissions: { contents: read }
 jobs:

@@ -3,10 +3,10 @@
 FROM node:22-bookworm-slim AS base
 ARG APP_DIR=.
 ARG PNPM_FILTER=""
-ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1 COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 COREPACK_HOME=/opt/corepack
 RUN corepack enable && corepack prepare pnpm@10.34.9 --activate
 WORKDIR /repo
-RUN chown node:node /repo
+RUN mkdir -p /pnpm && chown -R node:node /repo /pnpm /opt/corepack
 USER node
 
 FROM base AS deps
