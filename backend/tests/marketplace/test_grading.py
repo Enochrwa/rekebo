@@ -1,6 +1,5 @@
 """The same cases drive the web and mobile preview (packages/validators/fixtures/grading.json)."""
 
-from tests.layout import FIXTURES
 import json
 
 import pytest
@@ -8,9 +7,9 @@ from app.modules.marketplace.service.grading import Checks, overstates, supporte
 from app.modules.push.service.copy import topic_of, words
 from app.modules.push.service.routes import path_for
 
-CASES = json.loads(
-    (FIXTURES / "grading.json").read_text()
-)
+from tests.layout import FIXTURES
+
+CASES = json.loads((FIXTURES / "grading.json").read_text())
 
 
 @pytest.mark.parametrize("case", CASES)

@@ -1,6 +1,5 @@
 """Sprint 22: inspector onboarding, checklists, the fee split in the ledger, audits, complaints."""
 
-from tests.layout import FIXTURES
 import json
 from datetime import timedelta
 from uuid import UUID
@@ -16,6 +15,7 @@ from app.workers import cheki as flows
 from sqlalchemy import text
 
 from tests.conftest import auth, sign_in
+from tests.layout import FIXTURES
 from tests.marketplace.test_listings import _published, _shop, key
 from tests.s3 import category_id, lookups, staff_sign_in
 
