@@ -105,6 +105,9 @@ EXPORT_SPEC: tuple[tuple[str, str], ...] = (
         "inspection_complaints t JOIN inspections i ON i.id = t.inspection_id "
         "WHERE i.requester_user_id = :u",
     ),
+    ("agent_earnings", "agent_earnings t WHERE t.agent_user_id = :u"),
+    ("agent_payouts", "agent_payouts t WHERE t.agent_user_id = :u"),
+    ("voice_attempts", "voice_attempts t WHERE t.user_id = :u"),
     ("uploaded_files", "media_assets t WHERE t.owner_user_id = :u"),
 )
 
@@ -259,6 +262,11 @@ async def blockers(session: AsyncSession, user_id: UUID) -> list[str]:
             "WHERE i.user_id = :u AND a.code = 'inspector_receivable' "
             "HAVING sum(CASE e.direction WHEN 'debit' THEN e.amount ELSE -e.amount END) > 0",
         ),
+        (
+            "agent_money_owed",
+            "SELECT 1 FROM agent_payouts WHERE agent_user_id = :u "
+            "AND status IN ('pending','approved')",
+        ),
     )
     async with system_context(session):
         for code, sql in checks:
@@ -365,6 +373,7 @@ async def erase_rows(
             phone=phone,
         )
     await run("notification_log", "DELETE FROM notification_log WHERE user_id = :u")
+    await run("voice_attempts", "DELETE FROM voice_attempts WHERE user_id = :u")
     await run("push_tokens", "DELETE FROM push_tokens WHERE user_id = :u")
     await run("notifications", "DELETE FROM notifications WHERE user_id = :u")
     await run("notification_prefs", "DELETE FROM notification_prefs WHERE user_id = :u")

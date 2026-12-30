@@ -60,6 +60,8 @@ export default function AppLayout() {
       <Stack.Screen name="admin/cities" options={{ title: t('admin.nav.cities') }} />
       <Stack.Screen name="admin/payouts" options={{ title: t('admin.nav.payouts') }} />
       <Stack.Screen name="agent/earnings" options={{ title: t('payouts.mine') }} />
+      <Stack.Screen name="admin/sauti" options={{ title: t('admin.nav.sauti') }} />
+      <Stack.Screen name="this-phone" options={{ title: t('companion.title') }} />
       <Stack.Screen name="admin/cheki" options={{ title: t('admin.nav.cheki') }} />
       <Stack.Screen name="admin/fleet" options={{ title: t('admin.nav.fleet') }} />
       <Stack.Screen name="admin/listings" options={{ title: t('market.adminTitle') }} />

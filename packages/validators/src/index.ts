@@ -78,3 +78,4 @@ export * from './grading.ts';
 export * from './tradein.ts';
 export * from './fleet.ts';
 export * from './cheki.ts';
+export * from './voice.ts';

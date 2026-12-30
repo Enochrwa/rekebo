@@ -1,3 +1,4 @@
+import { useFlags } from '@/lib/client-config';
 import { canModerateListings } from '@/features/market/AdminListings';
 import { canManageSuppliers } from '@/features/parts/AdminSuppliers';
 import { canManageBilling } from '@/features/billing/AdminPayments';
@@ -26,6 +27,7 @@ export default function Account() {
   const router = useRouter();
   const box = useOutbox();
   const { user } = useAuthState();
+  const { companionProbe } = useFlags();
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 24, gap: 28, paddingBottom: 64 }} keyboardShouldPersistTaps="handled">
       <ClaimsCard />
@@ -42,6 +44,8 @@ export default function Account() {
       <Button variant="secondary" title={t('cheki.title')} onPress={() => push(router, '/cheki')} testID="account-open-cheki" />
       <Button variant="secondary" title={t('technician.link')} onPress={() => push(router, '/technician')} testID="open-technician" />
       <Button variant="secondary" title={t('privacy.link')} onPress={() => push(router, '/privacy')} testID="open-privacy" />
+      {companionProbe ? <Button variant="secondary" title={t('companion.title')} onPress={() => push(router, '/this-phone')} testID="open-this-phone" /> : null}
+      {canModerateListings(user?.roles) ? <Button variant="secondary" title={t('admin.nav.sauti')} onPress={() => push(router, '/admin/sauti')} testID="open-sauti" /> : null}
       {canCurate(user?.roles) ? <Button variant="secondary" title={t('care.admin.title')} onPress={() => push(router, '/admin/models')} testID="open-curation" /> : null}
       {canManageBilling(user?.roles) ? <Button variant="secondary" title={t('billing.admin.queue')} onPress={() => push(router, '/admin/billing')} testID="open-payments" /> : null}
       {canManageBilling(user?.roles) ? <Button variant="secondary" title={t('commission.admin.title')} onPress={() => push(router, '/admin/commission')} testID="open-commission" /> : null}

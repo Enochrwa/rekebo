@@ -396,6 +396,10 @@
       "analytics": {
         "title": "Help us improve",
         "description": "Anonymous usage statistics."
+      },
+      "voice_processing": {
+        "title": "Turn my voice into text",
+        "description": "For spoken requests only. The recording is sent to a speech service and not kept by Rekebo."
       }
     },
     "required": "Required",
@@ -905,7 +909,8 @@
       "fleet": "Organisations",
       "cheki": "Inspectors",
       "cities": "Cities",
-      "payouts": "Agent payouts"
+      "payouts": "Agent payouts",
+      "sauti": "Voice and readiness"
     },
     "stats": {
       "shops": "Shops",
@@ -1640,6 +1645,15 @@
     },
     "cityops": {
       "not_found": "That district does not exist."
+    },
+    "voice": {
+      "disabled": "Voice is not available. Please type.",
+      "consent_needed": "Allow voice processing first.",
+      "daily_limit": "You have used today’s recordings. Please type.",
+      "busy": "Voice is busy today. Please type.",
+      "too_large": "That recording is too long. Try a shorter one.",
+      "empty": "The recording is empty. Try again.",
+      "unsupported_type": "This phone or browser records in a format we cannot read. Please type."
     }
   },
   "requests": {
@@ -2803,7 +2817,8 @@
         "sole_shop_owner": "You are the only owner of a shop. Add another owner or close the shop.",
         "sole_organisation_admin": "You are the only admin of an organisation. Add another admin or close it.",
         "open_inspections": "Finish or give back your inspection jobs first.",
-        "inspection_fees_owed": "Pay the inspection share you owe Rekebo first."
+        "inspection_fees_owed": "Pay the inspection share you owe Rekebo first.",
+        "agent_money_owed": "Rekebo still owes you an agent payout. Wait until it is paid."
       }
     }
   },
@@ -4388,5 +4403,54 @@
     "missing_inactive": "The shop is not active",
     "missing_verification": "It is not verified yet",
     "missing_activity": "No quote or repair in the last 30 days"
+  },
+  "voice": {
+    "title": "Say your problem",
+    "hint": "Say the device, what is wrong and your district. Then check the form before you send it.",
+    "consent": "My recording is turned into text to fill in this form. Rekebo does not keep the recording or the words.",
+    "allow": "Allow and continue",
+    "record": "Start recording",
+    "stop": "Stop and fill the form",
+    "working": "Listening to your recording…",
+    "heard": "We heard: “{text}”",
+    "check": "Check every field before you send. Nothing has been sent yet.",
+    "noSpeech": "We did not hear any words. Try again, or type below.",
+    "failed": "Voice is not working right now. Please type below.",
+    "micDenied": "Allow the microphone to record, or type below.",
+    "left": "Recordings left today: {count}"
+  },
+  "sauti": {
+    "off": "Voice is switched off. Numbers below are from earlier use.",
+    "verdict_collecting": "Still collecting samples",
+    "verdict_passing": "Passing the pilot bar",
+    "verdict_failing": "Below the pilot bar",
+    "attempts": "Recordings (last {days} days)",
+    "understood": "Device understood",
+    "sent": "Requests sent",
+    "clean": "Sent without corrections",
+    "latency": "Slowest 5% (ms)",
+    "corrections": "Fields customers changed",
+    "field_category": "Device",
+    "field_fault": "Fault",
+    "field_district": "District",
+    "field_urgency": "Urgency",
+    "languages": "By language",
+    "readiness": "Stage 8 data gates",
+    "gate_devices": "Devices registered",
+    "gate_verified_repairs": "Verified repairs",
+    "gate_publishable_models": "Models with enough data (at least {count} devices)",
+    "met": "Met",
+    "notMet": "Not yet"
+  },
+  "companion": {
+    "title": "What this phone says",
+    "intro": "A test of what Rekebo could read from a phone. It stays on this screen: nothing is saved or sent.",
+    "brand": "Brand",
+    "model": "Model",
+    "os": "System",
+    "memory": "Memory",
+    "year": "Performance class (year)",
+    "unknown": "Not available",
+    "limits": "Battery health, IMEI and serial number cannot be read this way."
   }
 }

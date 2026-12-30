@@ -21,6 +21,8 @@ export interface Flags {
   shopMode: boolean;
   billingPay: boolean;
   resumableUploads: boolean;
+  voice: boolean;
+  companionProbe: boolean;
 }
 
 const CACHE_KEY = 'rekebo.client_config';
@@ -30,7 +32,7 @@ export const EMPTY_CONFIG: ClientConfig = { min_supported_version: {}, flags: {}
 /** A flag is on unless the server says `false`: a missing key must never switch a feature off. */
 export function flagsOf(config: ClientConfig | null): Flags {
   const f = config?.flags ?? {};
-  return { push: f['push'] !== false, outbox: f['outbox'] !== false, shopMode: f['shop_mode'] !== false, resumableUploads: f['resumable_uploads'] !== false, billingPay: f['billing_pay'] === true };
+  return { push: f['push'] !== false, outbox: f['outbox'] !== false, shopMode: f['shop_mode'] !== false, resumableUploads: f['resumable_uploads'] !== false, billingPay: f['billing_pay'] === true, voice: f['voice'] === true, companionProbe: f['companion_probe'] === true };
 }
 
 /** A newer build exists on the store but this one still works: a gentle, dismissible nudge. */

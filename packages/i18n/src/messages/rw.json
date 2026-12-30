@@ -396,6 +396,10 @@
       "analytics": {
         "title": "[rw-todo] Help us improve",
         "description": "[rw-todo] Anonymous usage statistics."
+      },
+      "voice_processing": {
+        "title": "[rw-todo] Turn my voice into text",
+        "description": "[rw-todo] For spoken requests only. The recording is sent to a speech service and not kept by Rekebo."
       }
     },
     "required": "[rw-todo] Required",
@@ -905,7 +909,8 @@
       "fleet": "[rw-todo] Organisations",
       "cheki": "[rw-todo] Abagenzuzi",
       "cities": "[rw-todo] Cities",
-      "payouts": "[rw-todo] Agent payouts"
+      "payouts": "[rw-todo] Agent payouts",
+      "sauti": "[rw-todo] Voice and readiness"
     },
     "stats": {
       "shops": "[rw-todo] Shops",
@@ -1640,6 +1645,15 @@
     },
     "cityops": {
       "not_found": "[rw-todo] That district does not exist."
+    },
+    "voice": {
+      "disabled": "[rw-todo] Voice is not available. Please type.",
+      "consent_needed": "[rw-todo] Allow voice processing first.",
+      "daily_limit": "[rw-todo] You have used today’s recordings. Please type.",
+      "busy": "[rw-todo] Voice is busy today. Please type.",
+      "too_large": "[rw-todo] That recording is too long. Try a shorter one.",
+      "empty": "[rw-todo] The recording is empty. Try again.",
+      "unsupported_type": "[rw-todo] This phone or browser records in a format we cannot read. Please type."
     }
   },
   "requests": {
@@ -2803,7 +2817,8 @@
         "sole_shop_owner": "[rw-todo] You are the only owner of a shop. Add another owner or close the shop.",
         "sole_organisation_admin": "[rw-todo] You are the only admin of an organisation. Add another admin or close it.",
         "open_inspections": "[rw-todo] Banza urangize akazi k’igenzura.",
-        "inspection_fees_owed": "[rw-todo] Banza wishyure umwenda wa Rekebo."
+        "inspection_fees_owed": "[rw-todo] Banza wishyure umwenda wa Rekebo.",
+        "agent_money_owed": "[rw-todo] Rekebo still owes you an agent payout. Wait until it is paid."
       }
     }
   },
@@ -4388,5 +4403,54 @@
     "missing_inactive": "[rw-todo] The shop is not active",
     "missing_verification": "[rw-todo] It is not verified yet",
     "missing_activity": "[rw-todo] No quote or repair in the last 30 days"
+  },
+  "voice": {
+    "title": "[rw-todo] Say your problem",
+    "hint": "[rw-todo] Say the device, what is wrong and your district. Then check the form before you send it.",
+    "consent": "[rw-todo] My recording is turned into text to fill in this form. Rekebo does not keep the recording or the words.",
+    "allow": "[rw-todo] Allow and continue",
+    "record": "[rw-todo] Start recording",
+    "stop": "[rw-todo] Stop and fill the form",
+    "working": "[rw-todo] Listening to your recording…",
+    "heard": "[rw-todo] We heard: “{text}”",
+    "check": "[rw-todo] Check every field before you send. Nothing has been sent yet.",
+    "noSpeech": "[rw-todo] We did not hear any words. Try again, or type below.",
+    "failed": "[rw-todo] Voice is not working right now. Please type below.",
+    "micDenied": "[rw-todo] Allow the microphone to record, or type below.",
+    "left": "[rw-todo] Recordings left today: {count}"
+  },
+  "sauti": {
+    "off": "[rw-todo] Voice is switched off. Numbers below are from earlier use.",
+    "verdict_collecting": "[rw-todo] Still collecting samples",
+    "verdict_passing": "[rw-todo] Passing the pilot bar",
+    "verdict_failing": "[rw-todo] Below the pilot bar",
+    "attempts": "[rw-todo] Recordings (last {days} days)",
+    "understood": "[rw-todo] Device understood",
+    "sent": "[rw-todo] Requests sent",
+    "clean": "[rw-todo] Sent without corrections",
+    "latency": "[rw-todo] Slowest 5% (ms)",
+    "corrections": "[rw-todo] Fields customers changed",
+    "field_category": "[rw-todo] Device",
+    "field_fault": "[rw-todo] Fault",
+    "field_district": "[rw-todo] District",
+    "field_urgency": "[rw-todo] Urgency",
+    "languages": "[rw-todo] By language",
+    "readiness": "[rw-todo] Stage 8 data gates",
+    "gate_devices": "[rw-todo] Devices registered",
+    "gate_verified_repairs": "[rw-todo] Verified repairs",
+    "gate_publishable_models": "[rw-todo] Models with enough data (at least {count} devices)",
+    "met": "[rw-todo] Met",
+    "notMet": "[rw-todo] Not yet"
+  },
+  "companion": {
+    "title": "[rw-todo] What this phone says",
+    "intro": "[rw-todo] A test of what Rekebo could read from a phone. It stays on this screen: nothing is saved or sent.",
+    "brand": "[rw-todo] Brand",
+    "model": "[rw-todo] Model",
+    "os": "[rw-todo] System",
+    "memory": "[rw-todo] Memory",
+    "year": "[rw-todo] Performance class (year)",
+    "unknown": "[rw-todo] Not available",
+    "limits": "[rw-todo] Battery health, IMEI and serial number cannot be read this way."
   }
 }

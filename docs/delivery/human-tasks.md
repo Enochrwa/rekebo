@@ -115,3 +115,9 @@ Passkeys (second factor on the device itself) were left out of Sprint 11 on purp
 | H-94 | Provision the standby database and set `DATABASE_READ_URL` in staging, then production | Founder | Replica in use | Dashboard reads served by the standby | open |
 | H-95 | Translate Sprint 23 strings to Kinyarwanda; commission Kiswahili using `pnpm --filter @rekebo/i18n sw` | Founder + copywriter | rw users, Kiswahili launch | No new `[rw-todo]`; `sw` reviewed | open |
 | H-96 | Revoke the GitHub token pasted in chat for Sprint 23 | Founder | Repository safety | Token deleted in GitHub settings | open |
+| H-97 | Revoke the GitHub token pasted in chat for Sprint 24 | Founder | Repository safety | Token deleted in GitHub settings | open |
+| H-98 | Review the Kinyarwanda words in `voice/service/parser.py`; translate the Sprint 24 strings | Founder + copywriter | Voice pilot in rw | Words confirmed; no `[rw-todo]` under `voice` or `companion` | open |
+| H-99 | Review ADR-0044 and ADR-0045, and confirm or change the voice pilot bar | Founder | Pilot verdict | ADRs marked accepted or changed | open |
+| H-100 | Choose a speech provider (contract, data location, price), then record consented noisy clips and run `scripts/evaluate_asr.py` | Founder + counsel | Turning on `SAUTI_ENABLED` | Scores recorded; privacy notice updated | open |
+| H-101 | Test recording on a low-end Android phone; add the microphone to the Play data-safety form | Founder | Release with voice | Steps pass; form saved | open |
+| H-102 | Recheck Pillow, `node-forge` and `parse5` advisories and take fixes once two weeks old | Founder | Clean audit | `pip-audit` passes; no high `pnpm audit` findings | open |

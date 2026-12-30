@@ -133,6 +133,20 @@ class Settings(BaseSettings):
     # S18: off until the Stage 6 decision (ADR-0037). Applies only to deposits asked for later.
     # S22 (Cheki). The fee is paid to the inspector directly; Rekebo books its share as owed.
     cheki_enabled: bool = True
+
+    # --- Sauti voice pilot (S24, ADR-0044). Off until a provider is contracted and reviewed.
+    sauti_enabled: bool = False
+    asr_provider: Literal["none", "sandbox", "http"] = "none"
+    asr_api_url: str | None = None
+    asr_api_key: str | None = None
+    asr_model: str = "whisper-1"
+    asr_timeout_seconds: float = 15.0
+    sauti_max_seconds: int = 30
+    sauti_max_bytes: int = 700_000  # under the 1 MiB request limit
+    sauti_daily_limit: int = 10  # per person
+    sauti_global_daily_limit: int = 500  # caps the provider bill
+    # Shows the "what this phone says about itself" spike screen (ADR-0045).
+    companion_probe_enabled: bool = False
     cheki_fee_rwf: int = Field(default=5000, ge=100, le=1_000_000)
     cheki_platform_bps: int = Field(default=2000, ge=0, le=5000)
     cheki_max_owed_rwf: int = Field(default=20_000, ge=0)
@@ -215,6 +229,15 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _guard_dev_only_features(self) -> "Settings":
+        if self.sauti_enabled and self.asr_provider == "none":
+            raise ValueError("SAUTI_ENABLED needs an ASR_PROVIDER")
+        if self.asr_provider == "http" and not self.asr_api_url:
+            raise ValueError("ASR_PROVIDER=http needs ASR_API_URL")
+        if not self.is_dev:
+            if self.asr_provider == "sandbox":
+                raise ValueError("ASR_PROVIDER=sandbox hears nothing; only for local/test")
+            if self.asr_api_url and not self.asr_api_url.startswith("https://"):
+                raise ValueError("ASR_API_URL must use https: it carries people's voices")
         if not self.is_dev:
             if self.otp_dev_fixed_code:
                 raise ValueError("OTP_DEV_FIXED_CODE is only allowed in local/test")

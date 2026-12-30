@@ -35,7 +35,8 @@ import app.modules.reviews.models
 import app.modules.search.models
 import app.modules.summaries.models
 import app.modules.technicians.models
-import app.modules.tickets.models  # noqa: F401
+import app.modules.tickets.models
+import app.modules.voice.models  # noqa: F401
 from alembic import context
 from app.core.config import get_settings
 from app.db.base import Base

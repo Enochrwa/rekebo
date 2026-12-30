@@ -1,7 +1,7 @@
 'use client';
 
 import { ApiError, unwrap, type ApiClient } from '@rekebo/api-client';
-import { normaliseOtpCode, normalisePhone } from '@rekebo/validators';
+import { applyVoice, normaliseOtpCode, normalisePhone, voiceCorrections } from '@rekebo/validators';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
@@ -14,6 +14,7 @@ import { useAuthManager, useAuthState } from '@/features/auth/auth-provider';
 import { problemRef } from '@/lib/api-errors';
 import { getPosition } from '@/lib/geo';
 import { apiLang, publicClient } from '@/lib/public-client';
+import { VoicePanel, type Heard } from './voice-panel';
 import { emptyDraft, isComplete, toBody, uploadRequestPhoto, type RequestDraft } from './submit';
 
 const selectClass = 'min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3 text-base';
@@ -37,6 +38,7 @@ export function RequestForm({ client = publicClient() }: { client?: ApiClient })
   const guestToken = useRef<string | null>(null);
   const uploaded = useRef(new Map<File, string>());
   const attempt = useRef<{ body: string; key: string } | null>(null);
+  const heard = useRef<Heard | null>(null);
   const set = (patch: Partial<RequestDraft>) => setDraft((d) => ({ ...d, ...patch }));
 
   const options = useQuery({
@@ -85,6 +87,15 @@ export function RequestForm({ client = publicClient() }: { client?: ApiClient })
     const created = unwrap(
       await (signedIn ? auth.client : client).POST('/v1/requests', { params: { header, query: { lang: apiLang() } }, body }),
     );
+    if (signedIn && heard.current) {
+      // Pilot measurement: which heard fields were changed. Never holds up the customer.
+      void auth.client
+        .POST('/v1/voice/attempts/{attempt_id}/outcome', {
+          params: { path: { attempt_id: heard.current.attemptId } },
+          body: { corrected: voiceCorrections(draft, heard.current.draft) },
+        })
+        .catch(() => undefined);
+    }
     router.push(signedIn ? `/me/requests/${created.id}` : `/track/${created.track_token}`);
   }
 
@@ -125,6 +136,15 @@ export function RequestForm({ client = publicClient() }: { client?: ApiClient })
         <h1 className="text-2xl font-bold">{t('requests.title')}</h1>
         <p className="text-gray-600">{t('requests.intro')}</p>
       </header>
+
+      {signedIn ? (
+        <VoicePanel
+          onHeard={(h) => {
+            heard.current = h;
+            setDraft((d) => applyVoice(d, h.draft, h.transcript));
+          }}
+        />
+      ) : null}
 
       <label className="block space-y-1 text-sm font-medium">
         {t('requests.device')}

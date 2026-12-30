@@ -34,6 +34,7 @@ from app.api.v1 import (
     technicians,
     tickets,
     tradeins,
+    voice,
 )
 from app.core.channels import ChannelRegistry
 from app.core.config import Settings, get_settings
@@ -49,6 +50,7 @@ from app.core.scanner import MalwareScanner
 from app.core.security import Hasher, build_keyring
 from app.core.storage import ObjectStorage
 from app.db.session import dispose_engine, get_sessionmaker
+from app.integrations.asr import build_asr_provider
 from app.integrations.payments import build_payment_provider
 from app.integrations.registry import build_channel_registry
 from app.integrations.scanner import NoopScanner
@@ -117,6 +119,7 @@ def create_app(
         cipher=FieldCipher.from_settings(settings),
     )
     app.state.payments = payment_provider or build_payment_provider(settings)
+    app.state.asr = build_asr_provider(settings)
     storage = storage or build_storage(settings, hasher)
     media_ctx = MediaContext(settings=settings, storage=storage, scanner=scanner or NoopScanner())
     app.state.media = media_ctx
@@ -187,6 +190,7 @@ def create_app(
     v1.include_router(fleet.router)
     v1.include_router(cheki.router)
     v1.include_router(cityops.router)
+    v1.include_router(voice.router)
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))
     app.include_router(v1)
