@@ -5,7 +5,9 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Text } from 'react-native';
 import { Choice, day, digits, Screen, useDeviceKinds, useDistricts, useFleet, useIntentKey } from '@/features/fleet/common';
+import { PhotoStrip, type Photo } from '@/features/shop/PhotoStrip';
 import { call } from '@/lib/call';
+import { uploadInspectionPhoto } from '@/lib/media';
 import { push } from '@/lib/nav';
 import { Banner, Button, Card, ErrorBanner, Loading, Muted, RetryBlock, SwitchRow, TextField } from '@/ui';
 import { ReportCard, rwf, type Inspection } from './common';
@@ -99,11 +101,12 @@ export function InspectorView({ job }: { job: Inspection }) {
   const [summary, setSummary] = useState('');
   const [method, setMethod] = useState<'momo' | 'cash'>('momo');
   const [ref, setRef] = useState('');
+  const [photos, setPhotos] = useState<Photo[]>([]);
   const refresh = () => void qc.invalidateQueries({ queryKey: ['cheki'] });
   const release = useMutation({ mutationFn: () => call(auth.client.POST('/v1/cheki/inspections/{inspection_id}/release', { params: { path } })), onSuccess: refresh });
   const submit = useMutation({
     mutationFn: () => {
-      const body = { answers, identity_match: match, summary, payment_method: method, payment_ref: method === 'momo' ? ref : '' };
+      const body = { answers, identity_match: match, summary, payment_method: method, payment_ref: method === 'momo' ? ref : '', photo_media_ids: photos.map((p) => p.id) };
       return call(auth.client.POST('/v1/cheki/inspections/{inspection_id}/report', { params: { path, header: { 'Idempotency-Key': keyFor(body) }, query: { lang } }, body }));
     },
     onSuccess: () => { keyFor.done(); refresh(); },
@@ -125,6 +128,8 @@ export function InspectorView({ job }: { job: Inspection }) {
             <Choice key={i.key} testID={i.key} label={i.critical ? `${i.label} (${t('cheki.critical')})` : i.label} value={answers[i.key] ?? ''} onChange={(v) => setAnswers((a) => ({ ...a, [i.key]: v }))} options={ANSWERS.map((v) => ({ value: v, label: t(`cheki.answer.${v}`) }))} />
           ))}
           <SwitchRow label={t('cheki.identity')} value={match} onValueChange={setMatch} />
+          <PhotoStrip photos={photos} onChange={setPhotos} purpose="evidence" upload={(uri, mime) => uploadInspectionPhoto(auth, uri, mime)} max={6} cameraOnly label={t('cheki.photos')} />
+          <Muted>{t('cheki.photosHint')}</Muted>
           <TextField label={t('cheki.summary')} value={summary} onChangeText={setSummary} multiline />
           <Choice label={t('cheki.paidBy')} testID="paid" value={method} onChange={setMethod} options={(['momo', 'cash'] as const).map((v) => ({ value: v, label: t(`cheki.${v}`) }))} />
           {method === 'momo' ? <TextField label={t('cheki.ref')} value={ref} onChangeText={setRef} testID="cheki-ref" /> : null}

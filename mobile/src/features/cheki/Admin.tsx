@@ -1,12 +1,35 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Screen, useFleet } from '@/features/fleet/common';
+import { useState } from 'react';
+import { useAuthState } from '@/auth/auth-provider';
+import { digits, Screen, useFleet } from '@/features/fleet/common';
 import { call } from '@/lib/call';
-import { Button, Card, ErrorBanner, Muted } from '@/ui';
+import { Button, Card, ErrorBanner, Muted, TextField } from '@/ui';
 import { ReportCard, rwf } from './common';
 
-/** Moderation on the phone: applications, complaints and audits. Payments are recorded on the web. */
+/** Records a fee share the inspector has sent; the API refuses more than is owed. */
+function Payment({ inspectorId }: { inspectorId: string }) {
+  const { t, auth } = useFleet();
+  const qc = useQueryClient();
+  const [amount, setAmount] = useState('');
+  const [reference, setReference] = useState('');
+  const save = useMutation({
+    mutationFn: () => call(auth.client.POST('/v1/admin/cheki/inspectors/{inspector_id}/remittances', { params: { path: { inspector_id: inspectorId } }, body: { amount: Number(amount), reference } })),
+    onSuccess: () => { setAmount(''); setReference(''); void qc.invalidateQueries({ queryKey: ['admin', 'cheki'] }); },
+  });
+  return (
+    <>
+      <TextField label={t('cheki.admin.amount')} value={amount} onChangeText={(v) => setAmount(digits(v))} keyboardType="number-pad" testID={`pay-amount-${inspectorId}`} />
+      <TextField label={t('cheki.ref')} value={reference} onChangeText={setReference} testID={`pay-ref-${inspectorId}`} />
+      {save.error ? <ErrorBanner error={save.error} /> : null}
+      <Button title={t('cheki.admin.record')} testID={`pay-${inspectorId}`} disabled={!Number(amount) || reference.trim().length < 4 || save.isPending} onPress={() => save.mutate()} />
+    </>
+  );
+}
+
+/** Moderation on the phone: applications, complaints, audits and the inspectors' fee payments. */
 export function AdminChekiScreen() {
   const { t, lang, auth } = useFleet();
+  const { user } = useAuthState();
   const qc = useQueryClient();
   const act = useMutation({ mutationFn: (run: () => Promise<unknown>) => run(), onSuccess: () => void qc.invalidateQueries({ queryKey: ['admin', 'cheki'] }) });
   const numbers = useQuery({ queryKey: ['admin', 'cheki', 'numbers'], retry: false, queryFn: () => call(auth.client.GET('/v1/admin/cheki/numbers')) });
@@ -32,6 +55,7 @@ export function AdminChekiScreen() {
             <Muted>{`${r.display_name} · ${t(`cheki.standing.${r.status}`)} · ${r.district_name ?? ''} · ${r.contact_phone ?? ''}`}</Muted>
             {r.bio ? <Muted>{r.bio}</Muted> : null}
             {r.owed > 0 ? <Muted>{t('cheki.owed', { amount: rwf(r.owed) })}</Muted> : null}
+            {r.owed > 0 && user?.roles?.includes('admin') ? <Payment inspectorId={r.id} /> : null}
             <Button title={t('cheki.admin.approve')} testID={`approve-${r.id}`} onPress={() => decide('approve')} />
             {r.status === 'applied' ? <Button variant="ghost" title={t('cheki.admin.reject')} onPress={() => decide('reject')} /> : null}
             {r.status === 'approved' ? <Button variant="ghost" title={t('cheki.admin.suspend')} onPress={() => decide('suspend')} /> : null}

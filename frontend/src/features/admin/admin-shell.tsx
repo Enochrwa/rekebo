@@ -25,6 +25,8 @@ const SECTIONS: { key: string; href: string; perm: Permission }[] = [
   { key: 'commission', href: '/admin/commission', perm: 'billing.manage' },
   { key: 'suppliers', href: '/admin/suppliers', perm: 'suppliers.manage' },
   { key: 'fleet', href: '/admin/fleet', perm: 'business.moderate' },
+  { key: 'cities', href: '/admin/cities', perm: 'stats.read' },
+  { key: 'payouts', href: '/admin/payouts', perm: 'agent_payouts.manage' },
   { key: 'cheki', href: '/admin/cheki', perm: 'inspectors.manage' },
   { key: 'listings', href: '/admin/listings', perm: 'business.moderate' },
   { key: 'passport', href: '/admin/passport', perm: 'stats.read' },

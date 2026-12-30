@@ -17,7 +17,7 @@ exit after the mobile tests finish (cause not investigated).
 
 ## Not done or not verified
 - Nothing run in a real browser or on a device; Playwright, Maestro and oasdiff were not run.
-- No inspection photos. Checklists are published through the API only (no editor screen).
-- Inspector payments to Rekebo are recorded on the web only.
+- No inspection photos. Checklists are published through the API only (no editor screen). (Closed in Sprint 23.)
+- Inspector payments to Rekebo are recorded on the web only. (Closed in Sprint 23.)
 - The Android bundle is 4,790 KB of a 4,800 KB budget: the next mobile feature needs size work first.
 - Kinyarwanda, including the seeded checklist labels, is marked `[rw-todo]`.

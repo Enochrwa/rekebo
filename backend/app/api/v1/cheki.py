@@ -1,7 +1,7 @@
 """Cheki (S22, ADR-0041): independent inspections. A composition router."""
 
 from datetime import datetime
-from typing import Annotated, Literal
+from typing import Annotated, Literal, cast
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, Query, Request, Response
@@ -14,6 +14,7 @@ from app.core.errors import AppError, Conflict, NotFound
 from app.core.idempotency import begin_idempotent
 from app.core.phone import normalise_phone
 from app.core.truth import TruthLabel
+from app.db.rls import system_context
 from app.db.session import DbSession
 from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
@@ -22,6 +23,7 @@ from app.modules.geo import service as geo
 from app.modules.inspections import service as cheki
 from app.modules.inspections.service import pure
 from app.modules.marketplace import service as marketplace
+from app.modules.media import service as media
 from app.workers import cheki as flows
 
 router = APIRouter(tags=["cheki"])
@@ -169,6 +171,30 @@ class InspectorRefOut(BaseModel):
     display_name: str
 
 
+class InspectionPhotoOut(BaseModel):
+    id: UUID
+    url: str
+
+
+class InspectionPhotoIn(BaseModel):
+    content_type: Literal["image/jpeg", "image/png", "image/webp"]
+    size_bytes: Annotated[int, Field(gt=0)]
+
+
+class InspectionPhotoUploadOut(BaseModel):
+    id: UUID
+    method: Literal["PUT"]
+    url: str
+    headers: dict[str, str]
+    expires_in: int
+    max_bytes: int
+
+
+class InspectionPhotoReadyOut(BaseModel):
+    id: UUID
+    variants: dict[str, str]
+
+
 class InspectionReportOut(BaseModel):
     code: str
     title: str
@@ -184,6 +210,8 @@ class InspectionReportOut(BaseModel):
     sha256: str
     items: list[ChecklistItemOut]
     inspector: InspectorPublicOut
+    photo_count: int = 0
+    photos: list[InspectionPhotoOut] = []  # only for the two people in the job, and staff
 
 
 class ChekiComplaintOut(BaseModel):
@@ -231,6 +259,7 @@ class InspectionReportIn(BaseModel):
     summary: Long = ""
     payment_method: Literal["momo", "cash"]
     payment_ref: Annotated[str, StringConstraints(strip_whitespace=True, max_length=40)] = ""
+    photo_media_ids: Annotated[list[UUID], Field(max_length=cheki.MAX_PHOTOS)] = []
 
 
 class ChekiComplaintIn(BaseModel):
@@ -389,8 +418,33 @@ async def _report_out(
         voided=voided,
         sha256=report.sha256.hex(),  # type: ignore[attr-defined]
         items=_items(checklist, lang, report.answers),  # type: ignore[attr-defined]
+        photo_count=len(report.photo_media_ids),  # type: ignore[attr-defined]
         inspector=await _public_inspector(session, inspector, lang, now),
     )
+
+
+def _media_ctx(request: Request) -> media.MediaContext:
+    ctx: media.MediaContext = request.app.state.media
+    return ctx
+
+
+MediaCtx = Annotated[media.MediaContext, Depends(_media_ctx)]
+
+
+async def _with_photos(
+    session: AsyncSession, store: media.MediaContext, out: InspectionReportOut, ids: list[UUID]
+) -> InspectionReportOut:
+    """Short-lived links. Callers have already checked who is asking."""
+    if not ids:
+        return out
+    async with system_context(session):
+        found = await media.private_assets(session, store, ids, expires_in=600)
+    for asset in found:
+        variants = cast("dict[str, dict[str, object]]", asset["variants"])
+        best = variants.get("md") or next(iter(variants.values()), None)
+        if best:
+            out.photos.append(InspectionPhotoOut(id=cast(UUID, asset["id"]), url=str(best["url"])))
+    return out
 
 
 async def _out(
@@ -403,6 +457,7 @@ async def _out(
     lang: str,
     now: datetime,
     detail: bool = True,
+    store: media.MediaContext | None = None,
 ) -> InspectionOut:
     found = await catalog.get_categories(session, [job.category_id])  # type: ignore[attr-defined]
     complaint = (await cheki.complaints_of(session, [job.id])).get(job.id)  # type: ignore[attr-defined]
@@ -474,6 +529,8 @@ async def _out(
     report = (await cheki.reports_of(session, [job.id])).get(job.id)  # type: ignore[attr-defined]
     if report:
         out.report = await _report_out(session, report, job, lang, now)
+        if store:
+            await _with_photos(session, store, out.report, report.photo_media_ids)
     done = job.completed_at  # type: ignore[attr-defined]
     out.can_complain = (
         role == "requester"
@@ -605,10 +662,20 @@ async def inspection(
     principal: CurrentPrincipal,
     session: DbSession,
     ctx: DevicesCtx,
+    store: MediaCtx,
     lang: LangQ = "rw",
 ) -> object:
     job, role = await cheki.view(session, inspection_id, principal.user_id)
-    return await _out(session, ctx, job, role, user_id=principal.user_id, lang=lang, now=utcnow())
+    return await _out(
+        session,
+        ctx,
+        job,
+        role,
+        user_id=principal.user_id,
+        lang=lang,
+        now=utcnow(),
+        store=store,
+    )
 
 
 @router.post("/cheki/inspections/{inspection_id}/cancel", status_code=204)
@@ -754,6 +821,7 @@ async def submit_report(
     principal: CurrentPrincipal,
     session: DbSession,
     ctx: DevicesCtx,
+    store: MediaCtx,
     key: IdemKey,
     lang: LangQ = "rw",
 ) -> object:
@@ -768,6 +836,11 @@ async def submit_report(
     me = await cheki.require_inspector(session, principal.user_id)
     job, _ = await cheki.view(session, inspection_id, principal.user_id)
     now = utcnow()
+    photo_ids = list(dict.fromkeys(body.photo_media_ids))
+    if photo_ids:  # must be this inspector's own finished uploads, made for a report
+        await media.ready_owned_assets(
+            session, ids=photo_ids, user_id=principal.user_id, purposes={"inspection_photo"}
+        )
     job, report = await cheki.submit(
         session,
         me,
@@ -779,6 +852,7 @@ async def submit_report(
         payment_ref=body.payment_ref,
         current_fingerprint=await flows.fingerprint_now(session, job, now=now),
         now=now,
+        photo_ids=photo_ids,
     )
     # The holder asked about their own device, so the finding joins its history.
     if job.subject == "device" and job.device_id:
@@ -796,7 +870,16 @@ async def submit_report(
     await flows.tell(
         session, job.requester_user_id, "cheki.report_ready", job.id, dedupe=str(job.id)
     )
-    out = await _out(session, ctx, job, "inspector", user_id=principal.user_id, lang=lang, now=now)
+    out = await _out(
+        session,
+        ctx,
+        job,
+        "inspector",
+        user_id=principal.user_id,
+        lang=lang,
+        now=now,
+        store=store,
+    )
     await handle.complete(200, out.model_dump(mode="json"))
     return out
 
@@ -886,13 +969,16 @@ async def decide_complaint(
 
 
 @router.get("/admin/cheki/audits", response_model=list[AuditItemOut])
-async def audit_queue(staff: Moderators, session: DbSession, lang: LangQ = "en") -> object:
+async def audit_queue(
+    staff: Moderators, session: DbSession, store: MediaCtx, lang: LangQ = "en"
+) -> object:
     now = utcnow()
     jobs = await cheki.audit_queue(session, limit=10)
     reports = await cheki.reports_of(session, [j.id for j in jobs])
     out = []
     for job in jobs:
         report = await _report_out(session, reports[job.id], job, lang, now)
+        await _with_photos(session, store, report, reports[job.id].photo_media_ids)
         out.append(
             AuditItemOut(
                 inspection_id=job.id,
@@ -958,3 +1044,53 @@ async def publish_checklist(
         raise AppError("cheki.checklist_invalid", status=422, title="Invalid checklist") from exc
     row = await cheki.publish_checklist(session, kind, items)
     return ChecklistOut(kind=row.kind, version=row.version, items=row.items)
+
+
+# --- report photos: their own endpoints, so the general upload API never describes them ---------
+
+
+@router.post(
+    "/cheki/photos",
+    status_code=201,
+    response_model=InspectionPhotoUploadOut,
+    summary="Start an inspection photo upload",
+    description="PUT the bytes to `url` with `headers`, then call the `complete` endpoint.",
+)
+async def start_inspection_photo(
+    body: InspectionPhotoIn, principal: CurrentPrincipal, session: DbSession, store: MediaCtx
+) -> InspectionPhotoUploadOut:
+    created = await media.create_upload(
+        session,
+        store,
+        user_id=principal.user_id,
+        purpose="inspection_photo",
+        content_type=body.content_type,
+        size_bytes=body.size_bytes,
+        now=utcnow(),
+    )
+    return InspectionPhotoUploadOut(
+        id=created.asset.id,
+        method="PUT",
+        url=created.upload.url,
+        headers=created.upload.headers,
+        expires_in=created.expires_in,
+        max_bytes=created.max_bytes,
+    )
+
+
+@router.post("/cheki/photos/{media_id}/complete", response_model=InspectionPhotoReadyOut)
+async def complete_inspection_photo(
+    media_id: UUID, principal: CurrentPrincipal, session: DbSession, store: MediaCtx
+) -> InspectionPhotoReadyOut:
+    asset = await media.complete_upload(
+        session,
+        store,
+        asset_id=media_id,
+        user_id=principal.user_id,
+        now=utcnow(),
+        inspection=True,
+    )
+    variants = await media.signed_variants(store, asset)
+    return InspectionPhotoReadyOut(
+        id=asset.id, variants={k: str(v["url"]) for k, v in variants.items()}
+    )

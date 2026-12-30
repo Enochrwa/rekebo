@@ -9,11 +9,13 @@ from contextlib import suppress
 from uuid import UUID
 
 import structlog
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.config import Settings, get_settings
 from app.core.logging import configure_logging
 from app.core.payments import PaymentProvider
+from app.db.replica import BEAT
 from app.db.session import get_sessionmaker
 from app.integrations.payments import build_payment_provider
 from app.workers import dispatcher
@@ -23,6 +25,7 @@ from app.workers.sweeps import sweep
 
 log = structlog.get_logger()
 SWEEP_EVERY_SECONDS = 3600.0
+HEARTBEAT_SECONDS = 5.0
 PAYMENT_POLL_SECONDS = 10.0  # open payments are checked far more often than the hourly sweep
 
 Publish = Callable[[UUID], Awaitable[None]]
@@ -39,10 +42,14 @@ async def run(
 ) -> None:
     stop = stop or asyncio.Event()
     loop = asyncio.get_running_loop()
-    next_sweep = next_payment_poll = loop.time()
+    next_sweep = next_payment_poll = next_beat = loop.time()
     while not stop.is_set():
         worked = 0
         try:
+            if loop.time() >= next_beat:
+                next_beat = loop.time() + HEARTBEAT_SECONDS
+                async with sessions() as session, session.begin():
+                    await session.execute(text(BEAT))
             if loop.time() >= next_sweep:
                 next_sweep = loop.time() + SWEEP_EVERY_SECONDS
                 await sweep(sessions, settings)

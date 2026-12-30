@@ -16,6 +16,7 @@ export function AgentHome() {
   return (
     <div className="space-y-4">
       <Link href="/agent/onboard" className="flex min-h-14 items-center justify-center rounded-lg bg-teal-600 text-lg font-semibold text-white">{t('agent.onboard.cta')}</Link>
+      <Link href="/agent/earnings" className="flex min-h-12 items-center justify-center rounded-lg border border-gray-300 font-semibold">{t('payouts.mine')}</Link>
       {shops.isError ? <Alert kind="error">{t('errors.generic')}</Alert> : null}
       {shops.isSuccess && shops.data.length === 0 ? <p className="text-gray-700">{t('agent.empty')}</p> : null}
       <ul className="space-y-2">

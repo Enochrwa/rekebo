@@ -48,6 +48,8 @@ export default function Account() {
       {canManageSuppliers(user?.roles) ? <Button variant="secondary" title={t('admin.nav.suppliers')} onPress={() => push(router, '/admin/suppliers')} testID="open-suppliers" /> : null}
       {canModerateListings(user?.roles) ? <Button variant="secondary" title={t('admin.nav.listings')} onPress={() => push(router, '/admin/listings')} testID="open-listings" /> : null}
       {canModerateListings(user?.roles) ? <Button variant="secondary" title={t('admin.nav.fleet')} onPress={() => push(router, '/admin/fleet')} testID="open-admin-fleet" /> : null}
+      {canModerateListings(user?.roles) ? <Button variant="secondary" title={t('admin.nav.cities')} onPress={() => push(router, '/admin/cities')} testID="open-cities" /> : null}
+      {canManageBilling(user?.roles) ? <Button variant="secondary" title={t('admin.nav.payouts')} onPress={() => push(router, '/admin/payouts')} testID="open-agent-payouts" /> : null}
       {canModerateListings(user?.roles) ? <Button variant="secondary" title={t('admin.nav.cheki')} onPress={() => push(router, '/admin/cheki')} testID="open-admin-cheki" /> : null}
       {(['privacy', 'terms'] as const).map((doc) => (
         <Button key={doc} variant="ghost" title={t(`legal.${doc}.title`)} onPress={() => void Linking.openURL(`${WEB}/legal/${doc}`)} testID={`legal-${doc}`} />

@@ -111,3 +111,7 @@ Passkeys (second factor on the device itself) were left out of Sprint 11 on purp
 | H-90 | Decide what proof an inspector must show, and who approves and audits | Founder | Trust in reports | Written rule used by staff | open |
 | H-91 | Translate the Sprint 22 strings and the seeded checklists into Kinyarwanda; check the French | Founder + copywriter | rw buyers and inspectors | No `[rw-todo]` under `cheki` or in checklist labels | open |
 | H-92 | Walk a booking, inspection, report and payment with one inspector on a real phone | Founder | Release confidence | Steps pass on web and Android | open |
+| H-93 | Set the agent payout amount and minimum, confirm tax treatment with an accountant, then set `AGENT_PAYOUTS_ENABLED` | Founder + accountant | Paying agents | Values set in production | open |
+| H-94 | Provision the standby database and set `DATABASE_READ_URL` in staging, then production | Founder | Replica in use | Dashboard reads served by the standby | open |
+| H-95 | Translate Sprint 23 strings to Kinyarwanda; commission Kiswahili using `pnpm --filter @rekebo/i18n sw` | Founder + copywriter | rw users, Kiswahili launch | No new `[rw-todo]`; `sw` reviewed | open |
+| H-96 | Revoke the GitHub token pasted in chat for Sprint 23 | Founder | Repository safety | Token deleted in GitHub settings | open |

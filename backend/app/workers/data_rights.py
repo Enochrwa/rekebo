@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.security import Hasher
 from app.db.rls import system_context
 from app.modules.devices import service as devices
+from app.modules.inspections import service as inspections
 from app.modules.media import service as media
 from app.modules.privacy import service as privacy
 
@@ -52,7 +53,11 @@ async def erase_user(
                 now=now,
             )
         counts["devices_closed"] = len(device_ids)
+        # Read before erasure detaches the jobs from the person.
+        async with system_context(session):
+            report_photos = await inspections.photo_ids_of_requester(session, user_id)
         changed, files = await privacy.erase_rows(session, hasher, user_id, now=now)
+        files = [*files, *report_photos]
         counts.update(changed)
         removed = 0
         for file_id in files:

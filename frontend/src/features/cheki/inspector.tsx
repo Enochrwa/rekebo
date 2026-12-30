@@ -10,6 +10,8 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useAuthManager } from '@/features/auth/auth-provider';
+import { MultiPhoto, type Photo } from '@/features/common/multi-photo';
+import { uploadInspectionPhoto } from './photos';
 import { card, day, page, useDeviceKinds, useDistricts, useIntentKey } from '@/features/fleet/common';
 import { field, fieldLabel, type T } from '@/features/market/common';
 import { Problem } from '@/features/parts/common';
@@ -134,11 +136,12 @@ export function InspectorView({ job }: { job: Inspection }) {
   const [summary, setSummary] = useState('');
   const [method, setMethod] = useState<'momo' | 'cash'>('momo');
   const [ref, setRef] = useState('');
+  const [photos, setPhotos] = useState<Photo[]>([]);
   const refresh = () => void qc.invalidateQueries({ queryKey: ['cheki'] });
   const release = useMutation({ mutationFn: async () => unwrap(await auth.client.POST('/v1/cheki/inspections/{inspection_id}/release', { params: { path } })), onSuccess: refresh });
   const submit = useMutation({
     mutationFn: async () => {
-      const body = { answers, identity_match: match, summary, payment_method: method, payment_ref: method === 'momo' ? ref : '' };
+      const body = { answers, identity_match: match, summary, payment_method: method, payment_ref: method === 'momo' ? ref : '', photo_media_ids: photos.map((p) => p.id) };
       return unwrap(await auth.client.POST('/v1/cheki/inspections/{inspection_id}/report', { params: { path, header: { 'Idempotency-Key': keyFor(body) }, query: { lang } }, body }));
     },
     onSuccess: () => { keyFor.done(); refresh(); },
@@ -166,6 +169,7 @@ export function InspectorView({ job }: { job: Inspection }) {
             </label>
           ))}
           <Checkbox label={t('cheki.identity')} checked={match} onChange={(e) => setMatch(e.target.checked)} />
+          <MultiPhoto auth={auth} purpose="evidence" upload={(file) => uploadInspectionPhoto(auth, file)} value={photos} onChange={setPhotos} max={6} capture label={t('cheki.photos')} hint={t('cheki.photosHint')} />
           <label className={fieldLabel}>{t('cheki.summary')}<textarea className={field} maxLength={600} value={summary} onChange={(e) => setSummary(e.target.value)} /></label>
           <label className={fieldLabel}>{t('cheki.paidBy')}
             <select className={field} value={method} onChange={(e) => setMethod(e.target.value as typeof method)}>

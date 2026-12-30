@@ -20,6 +20,13 @@ class Settings(BaseSettings):
     migrator_database_url: str = (
         "postgresql+asyncpg://rekebo_migrator:rekebo_dev_only@localhost:5432/rekebo"
     )
+    # A streaming replica for reports that tolerate being a little old (ADR-0043). Unset: primary.
+    database_read_url: str | None = None
+    read_replica_max_lag_seconds: int = Field(default=30, ge=1, le=3600)
+    # Field-agent payouts (ADR-0042). Off until the founder sets the amount.
+    agent_payouts_enabled: bool = False
+    agent_payout_rwf: int = Field(default=3000, ge=100, le=1_000_000)
+    agent_payout_min_rwf: int = Field(default=0, ge=0)
     redis_url: str = "redis://localhost:6379/0"
 
     # Client compatibility (ADR-0015): clients below these versions must update.

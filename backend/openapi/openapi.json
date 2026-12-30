@@ -94,7 +94,7 @@
             "type": "array"
           },
           "totals": {
-            "$ref": "#/components/schemas/PayoutTotalsOut"
+            "$ref": "#/components/schemas/app__api__v1__commission__PayoutTotalsOut"
           }
         },
         "required": [
@@ -744,6 +744,110 @@
         "title": "AgentBusinessOut",
         "type": "object"
       },
+      "AgentEarningOut": {
+        "properties": {
+          "accrued_at": {
+            "format": "date-time",
+            "title": "Accrued At",
+            "type": "string"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "shop": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shop"
+          },
+          "status": {
+            "enum": [
+              "accrued",
+              "batched",
+              "paid",
+              "void"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "shop",
+          "amount",
+          "currency",
+          "status",
+          "accrued_at"
+        ],
+        "title": "AgentEarningOut",
+        "type": "object"
+      },
+      "AgentEarningsOut": {
+        "properties": {
+          "amount_per_shop": {
+            "title": "Amount Per Shop",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "earnings": {
+            "items": {
+              "$ref": "#/components/schemas/AgentEarningOut"
+            },
+            "title": "Earnings",
+            "type": "array"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "payouts": {
+            "items": {
+              "$ref": "#/components/schemas/AgentPayoutOut"
+            },
+            "title": "Payouts",
+            "type": "array"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/app__api__v1__cityops__PayoutTotalsOut"
+          },
+          "waiting": {
+            "items": {
+              "$ref": "#/components/schemas/AgentWaitingShopOut"
+            },
+            "title": "Waiting",
+            "type": "array"
+          }
+        },
+        "required": [
+          "enabled",
+          "amount_per_shop",
+          "currency",
+          "totals",
+          "earnings",
+          "waiting",
+          "payouts"
+        ],
+        "title": "AgentEarningsOut",
+        "type": "object"
+      },
       "AgentOnboardIn": {
         "properties": {
           "business": {
@@ -761,6 +865,209 @@
           "owner_phone"
         ],
         "title": "AgentOnboardIn",
+        "type": "object"
+      },
+      "AgentPayIn": {
+        "properties": {
+          "reference": {
+            "maxLength": 40,
+            "minLength": 4,
+            "title": "Reference",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference"
+        ],
+        "title": "AgentPayIn",
+        "type": "object"
+      },
+      "AgentPayoutOut": {
+        "properties": {
+          "agent_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Name"
+          },
+          "agent_phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Phone"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          },
+          "approved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "paid_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid At"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "shops": {
+            "title": "Shops",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "approved",
+              "paid",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "amount",
+          "currency",
+          "shops",
+          "created_at",
+          "approved_at",
+          "paid_at",
+          "reference"
+        ],
+        "title": "AgentPayoutOut",
+        "type": "object"
+      },
+      "AgentPayoutsStaffOut": {
+        "properties": {
+          "amount_per_shop": {
+            "title": "Amount Per Shop",
+            "type": "integer"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "payouts": {
+            "items": {
+              "$ref": "#/components/schemas/AgentPayoutOut"
+            },
+            "title": "Payouts",
+            "type": "array"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/app__api__v1__cityops__PayoutTotalsOut"
+          }
+        },
+        "required": [
+          "enabled",
+          "amount_per_shop",
+          "currency",
+          "totals",
+          "payouts"
+        ],
+        "title": "AgentPayoutsStaffOut",
+        "type": "object"
+      },
+      "AgentRunOut": {
+        "properties": {
+          "accrued": {
+            "title": "Accrued",
+            "type": "integer"
+          },
+          "payouts": {
+            "title": "Payouts",
+            "type": "integer"
+          },
+          "voided": {
+            "title": "Voided",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "voided",
+          "accrued",
+          "payouts"
+        ],
+        "title": "AgentRunOut",
+        "type": "object"
+      },
+      "AgentWaitingShopOut": {
+        "properties": {
+          "missing": {
+            "enum": [
+              "claim",
+              "inactive",
+              "verification",
+              "activity"
+            ],
+            "title": "Missing",
+            "type": "string"
+          },
+          "shop": {
+            "title": "Shop",
+            "type": "string"
+          }
+        },
+        "required": [
+          "shop",
+          "missing"
+        ],
+        "title": "AgentWaitingShopOut",
         "type": "object"
       },
       "AnswerIn": {
@@ -2834,6 +3141,172 @@
           "open_jobs"
         ],
         "title": "ChekiNumbersOut",
+        "type": "object"
+      },
+      "CityOut": {
+        "properties": {
+          "active": {
+            "title": "Active",
+            "type": "integer"
+          },
+          "completed": {
+            "title": "Completed",
+            "type": "integer"
+          },
+          "disputes": {
+            "title": "Disputes",
+            "type": "integer"
+          },
+          "district_id": {
+            "format": "uuid",
+            "title": "District Id",
+            "type": "string"
+          },
+          "flags": {
+            "items": {
+              "enum": [
+                "below_target",
+                "demand_without_shops",
+                "unanswered_requests",
+                "slow_quotes"
+              ],
+              "type": "string"
+            },
+            "title": "Flags",
+            "type": "array"
+          },
+          "inspectors": {
+            "title": "Inspectors",
+            "type": "integer"
+          },
+          "median_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Minutes"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "quoted": {
+            "title": "Quoted",
+            "type": "integer"
+          },
+          "requests": {
+            "title": "Requests",
+            "type": "integer"
+          },
+          "shop_target": {
+            "title": "Shop Target",
+            "type": "integer"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "enum": [
+                  "planned",
+                  "pilot",
+                  "live"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "integer"
+          },
+          "working": {
+            "title": "Working",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "district_id",
+          "name",
+          "stage",
+          "shop_target",
+          "active",
+          "verified",
+          "working",
+          "requests",
+          "quoted",
+          "median_minutes",
+          "completed",
+          "disputes",
+          "inspectors",
+          "flags"
+        ],
+        "title": "CityOut",
+        "type": "object"
+      },
+      "CityPlanIn": {
+        "properties": {
+          "shop_target": {
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Shop Target",
+            "type": "integer"
+          },
+          "stage": {
+            "enum": [
+              "planned",
+              "pilot",
+              "live"
+            ],
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "shop_target"
+        ],
+        "title": "CityPlanIn",
+        "type": "object"
+      },
+      "CityWeekOut": {
+        "properties": {
+          "completed": {
+            "title": "Completed",
+            "type": "integer"
+          },
+          "new_shops": {
+            "title": "New Shops",
+            "type": "integer"
+          },
+          "quoted": {
+            "title": "Quoted",
+            "type": "integer"
+          },
+          "requests": {
+            "title": "Requests",
+            "type": "integer"
+          },
+          "start": {
+            "format": "date-time",
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "requests",
+          "quoted",
+          "completed",
+          "new_shops"
+        ],
+        "title": "CityWeekOut",
         "type": "object"
       },
       "ClaimOut": {
@@ -8693,6 +9166,114 @@
         "title": "InspectionOut",
         "type": "object"
       },
+      "InspectionPhotoIn": {
+        "properties": {
+          "content_type": {
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ],
+            "title": "Content Type",
+            "type": "string"
+          },
+          "size_bytes": {
+            "exclusiveMinimum": 0.0,
+            "title": "Size Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "content_type",
+          "size_bytes"
+        ],
+        "title": "InspectionPhotoIn",
+        "type": "object"
+      },
+      "InspectionPhotoOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "url"
+        ],
+        "title": "InspectionPhotoOut",
+        "type": "object"
+      },
+      "InspectionPhotoReadyOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "variants": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Variants",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "variants"
+        ],
+        "title": "InspectionPhotoReadyOut",
+        "type": "object"
+      },
+      "InspectionPhotoUploadOut": {
+        "properties": {
+          "expires_in": {
+            "title": "Expires In",
+            "type": "integer"
+          },
+          "headers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Headers",
+            "type": "object"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "max_bytes": {
+            "title": "Max Bytes",
+            "type": "integer"
+          },
+          "method": {
+            "const": "PUT",
+            "title": "Method",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "method",
+          "url",
+          "headers",
+          "expires_in",
+          "max_bytes"
+        ],
+        "title": "InspectionPhotoUploadOut",
+        "type": "object"
+      },
       "InspectionReportIn": {
         "properties": {
           "answers": {
@@ -8726,6 +9307,16 @@
             "maxLength": 40,
             "title": "Payment Ref",
             "type": "string"
+          },
+          "photo_media_ids": {
+            "default": [],
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 6,
+            "title": "Photo Media Ids",
+            "type": "array"
           },
           "summary": {
             "default": "",
@@ -8779,6 +9370,19 @@
               "$ref": "#/components/schemas/ChecklistItemOut"
             },
             "title": "Items",
+            "type": "array"
+          },
+          "photo_count": {
+            "default": 0,
+            "title": "Photo Count",
+            "type": "integer"
+          },
+          "photos": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/InspectionPhotoOut"
+            },
+            "title": "Photos",
             "type": "array"
           },
           "result": {
@@ -14565,7 +15169,7 @@
             "type": "string"
           },
           "totals": {
-            "$ref": "#/components/schemas/PayoutTotalsOut"
+            "$ref": "#/components/schemas/app__api__v1__commission__PayoutTotalsOut"
           }
         },
         "required": [
@@ -14575,39 +15179,6 @@
           "lines"
         ],
         "title": "PayoutReportOut",
-        "type": "object"
-      },
-      "PayoutTotalsOut": {
-        "properties": {
-          "commission": {
-            "title": "Commission",
-            "type": "integer"
-          },
-          "gross": {
-            "title": "Gross",
-            "type": "integer"
-          },
-          "net": {
-            "title": "Net",
-            "type": "integer"
-          },
-          "rebated": {
-            "title": "Rebated",
-            "type": "integer"
-          },
-          "refunded": {
-            "title": "Refunded",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "gross",
-          "commission",
-          "rebated",
-          "refunded",
-          "net"
-        ],
-        "title": "PayoutTotalsOut",
         "type": "object"
       },
       "PendingConsentOut": {
@@ -23868,6 +24439,62 @@
         "title": "OfferIn",
         "type": "object"
       },
+      "app__api__v1__cityops__PayoutTotalsOut": {
+        "properties": {
+          "accrued": {
+            "title": "Accrued",
+            "type": "integer"
+          },
+          "batched": {
+            "title": "Batched",
+            "type": "integer"
+          },
+          "paid": {
+            "title": "Paid",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "accrued",
+          "batched",
+          "paid"
+        ],
+        "title": "PayoutTotalsOut",
+        "type": "object"
+      },
+      "app__api__v1__commission__PayoutTotalsOut": {
+        "properties": {
+          "commission": {
+            "title": "Commission",
+            "type": "integer"
+          },
+          "gross": {
+            "title": "Gross",
+            "type": "integer"
+          },
+          "net": {
+            "title": "Net",
+            "type": "integer"
+          },
+          "rebated": {
+            "title": "Rebated",
+            "type": "integer"
+          },
+          "refunded": {
+            "title": "Refunded",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "gross",
+          "commission",
+          "rebated",
+          "refunded",
+          "net"
+        ],
+        "title": "PayoutTotalsOut",
+        "type": "object"
+      },
       "app__api__v1__payments__ResolveIn": {
         "properties": {
           "action": {
@@ -24407,6 +25034,237 @@
         "summary": "Administrative areas (public)",
         "tags": [
           "geo"
+        ]
+      }
+    },
+    "/v1/admin/agent-payouts": {
+      "get": {
+        "operationId": "staff_payouts_v1_admin_agent_payouts_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pending",
+                    "approved",
+                    "paid",
+                    "cancelled"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentPayoutsStaffOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Staff Payouts",
+        "tags": [
+          "city-ops"
+        ]
+      }
+    },
+    "/v1/admin/agent-payouts/export": {
+      "get": {
+        "description": "The approved run, for a bulk mobile-money upload. Holds phone numbers, so it is audited.",
+        "operationId": "export_payouts_v1_admin_agent_payouts_export_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Export Payouts",
+        "tags": [
+          "city-ops"
+        ]
+      }
+    },
+    "/v1/admin/agent-payouts/run": {
+      "post": {
+        "description": "Accrue now and batch everything waiting, without waiting for the month to turn.",
+        "operationId": "run_payouts_v1_admin_agent_payouts_run_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentRunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Run Payouts",
+        "tags": [
+          "city-ops"
+        ]
+      }
+    },
+    "/v1/admin/agent-payouts/{payout_id}/approve": {
+      "post": {
+        "operationId": "approve_payout_v1_admin_agent_payouts__payout_id__approve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "payout_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Payout Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentPayoutOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Approve Payout",
+        "tags": [
+          "city-ops"
+        ]
+      }
+    },
+    "/v1/admin/agent-payouts/{payout_id}/cancel": {
+      "post": {
+        "operationId": "cancel_payout_v1_admin_agent_payouts__payout_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "payout_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Payout Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentPayoutOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Payout",
+        "tags": [
+          "city-ops"
+        ]
+      }
+    },
+    "/v1/admin/agent-payouts/{payout_id}/paid": {
+      "post": {
+        "operationId": "pay_payout_v1_admin_agent_payouts__payout_id__paid_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "payout_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Payout Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentPayIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentPayoutOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Pay Payout",
+        "tags": [
+          "city-ops"
         ]
       }
     },
@@ -26201,6 +27059,220 @@
         "summary": "Cheki Numbers",
         "tags": [
           "cheki"
+        ]
+      }
+    },
+    "/v1/admin/city-ops": {
+      "get": {
+        "operationId": "city_overview_v1_admin_city_ops_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 180,
+              "minimum": 7,
+              "title": "Days",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "en",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CityOut"
+                  },
+                  "title": "Response City Overview V1 Admin City Ops Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "City Overview",
+        "tags": [
+          "city-ops"
+        ]
+      }
+    },
+    "/v1/admin/city-ops/export": {
+      "get": {
+        "operationId": "city_export_v1_admin_city_ops_export_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 180,
+              "minimum": 7,
+              "title": "Days",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "en",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "City Export",
+        "tags": [
+          "city-ops"
+        ]
+      }
+    },
+    "/v1/admin/city-ops/{district_id}/plan": {
+      "put": {
+        "operationId": "set_city_plan_v1_admin_city_ops__district_id__plan_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "district_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "District Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CityPlanIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set City Plan",
+        "tags": [
+          "city-ops"
+        ]
+      }
+    },
+    "/v1/admin/city-ops/{district_id}/trend": {
+      "get": {
+        "operationId": "city_trend_v1_admin_city_ops__district_id__trend_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "district_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "District Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "weeks",
+            "required": false,
+            "schema": {
+              "default": 8,
+              "maximum": 26,
+              "minimum": 2,
+              "title": "Weeks",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CityWeekOut"
+                  },
+                  "title": "Response City Trend V1 Admin City Ops  District Id  Trend Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "City Trend",
+        "tags": [
+          "city-ops"
         ]
       }
     },
@@ -29037,6 +30109,27 @@
         "summary": "Record the on-site check; a passing check verifies the shop",
         "tags": [
           "agent"
+        ]
+      }
+    },
+    "/v1/agent/earnings": {
+      "get": {
+        "operationId": "my_earnings_v1_agent_earnings_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentEarningsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "My Earnings",
+        "tags": [
+          "city-ops"
         ]
       }
     },
@@ -39521,6 +40614,91 @@
           }
         },
         "summary": "Submit Report",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/cheki/photos": {
+      "post": {
+        "description": "PUT the bytes to `url` with `headers`, then call the `complete` endpoint.",
+        "operationId": "start_inspection_photo_v1_cheki_photos_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InspectionPhotoIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionPhotoUploadOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start an inspection photo upload",
+        "tags": [
+          "cheki"
+        ]
+      }
+    },
+    "/v1/cheki/photos/{media_id}/complete": {
+      "post": {
+        "operationId": "complete_inspection_photo_v1_cheki_photos__media_id__complete_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "media_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Media Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionPhotoReadyOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Complete Inspection Photo",
         "tags": [
           "cheki"
         ]

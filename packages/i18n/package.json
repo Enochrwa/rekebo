@@ -7,7 +7,9 @@
   "types": "./src/index.ts",
   "exports": { ".": "./src/index.ts", "./messages/*": "./src/messages/*" },
   "scripts": {
-    "test": "node --experimental-strip-types --test scripts/parity.test.ts scripts/runtime.test.ts",
+    "test": "node --experimental-strip-types --test scripts/parity.test.ts scripts/runtime.test.ts scripts/slim.test.ts scripts/sw.test.ts",
+    "slim": "node --experimental-strip-types scripts/slim-rw.ts",
+    "sw": "node --experimental-strip-types scripts/sw-prep.ts",
     "check": "node --experimental-strip-types scripts/check-parity.ts",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint ."

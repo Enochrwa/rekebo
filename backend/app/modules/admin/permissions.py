@@ -21,6 +21,7 @@ PERMISSIONS: dict[str, frozenset[str]] = {
             "models.curate",
             "billing.manage",
             "inspectors.payments",
+            "agent_payouts.manage",
             "suppliers.manage",
             "inspectors.manage",
         }
