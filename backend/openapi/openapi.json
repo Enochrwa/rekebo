@@ -4619,6 +4619,39 @@
         "title": "DashboardOut",
         "type": "object"
       },
+      "DataGateOut": {
+        "properties": {
+          "code": {
+            "enum": [
+              "devices",
+              "verified_repairs",
+              "publishable_models"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "met": {
+            "title": "Met",
+            "type": "boolean"
+          },
+          "target": {
+            "title": "Target",
+            "type": "integer"
+          },
+          "value": {
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "value",
+          "target",
+          "met"
+        ],
+        "title": "DataGateOut",
+        "type": "object"
+      },
       "DeadLetterOut": {
         "properties": {
           "attempts": {
@@ -17247,6 +17280,27 @@
         "title": "ReadIn",
         "type": "object"
       },
+      "ReadinessOut": {
+        "properties": {
+          "gates": {
+            "items": {
+              "$ref": "#/components/schemas/DataGateOut"
+            },
+            "title": "Gates",
+            "type": "array"
+          },
+          "model_min_devices": {
+            "title": "Model Min Devices",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "model_min_devices",
+          "gates"
+        ],
+        "title": "ReadinessOut",
+        "type": "object"
+      },
       "ReceiptOut": {
         "properties": {
           "url": {
@@ -24137,6 +24191,264 @@
         "title": "VerifyOrganisationIn",
         "type": "object"
       },
+      "VoiceDraftOut": {
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "category_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Name"
+          },
+          "district_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Id"
+          },
+          "district_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Name"
+          },
+          "fault_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fault Code"
+          },
+          "urgency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Urgency"
+          }
+        },
+        "title": "VoiceDraftOut",
+        "type": "object"
+      },
+      "VoiceOutcomeIn": {
+        "properties": {
+          "corrected": {
+            "items": {
+              "enum": [
+                "category",
+                "fault",
+                "district",
+                "urgency"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "title": "Corrected",
+            "type": "array"
+          }
+        },
+        "required": [
+          "corrected"
+        ],
+        "title": "VoiceOutcomeIn",
+        "type": "object"
+      },
+      "VoicePilotOut": {
+        "properties": {
+          "attempts": {
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "by_language": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "By Language",
+            "type": "object"
+          },
+          "clean_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clean Pct"
+          },
+          "corrections": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Corrections",
+            "type": "object"
+          },
+          "days": {
+            "title": "Days",
+            "type": "integer"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "p95_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95 Ms"
+          },
+          "submitted": {
+            "title": "Submitted",
+            "type": "integer"
+          },
+          "understood_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Understood Pct"
+          },
+          "verdict": {
+            "enum": [
+              "collecting",
+              "passing",
+              "failing"
+            ],
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "enabled",
+          "days",
+          "attempts",
+          "understood_pct",
+          "submitted",
+          "clean_pct",
+          "p95_ms",
+          "corrections",
+          "by_language",
+          "verdict"
+        ],
+        "title": "VoicePilotOut",
+        "type": "object"
+      },
+      "VoiceResultOut": {
+        "properties": {
+          "attempt_id": {
+            "format": "uuid",
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "draft": {
+            "$ref": "#/components/schemas/VoiceDraftOut"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "no_speech",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "transcript": {
+            "title": "Transcript",
+            "type": "string"
+          }
+        },
+        "required": [
+          "attempt_id",
+          "status",
+          "transcript",
+          "draft"
+        ],
+        "title": "VoiceResultOut",
+        "type": "object"
+      },
+      "VoiceStatusOut": {
+        "properties": {
+          "consent_granted": {
+            "title": "Consent Granted",
+            "type": "boolean"
+          },
+          "consent_version": {
+            "title": "Consent Version",
+            "type": "integer"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "max_bytes": {
+            "title": "Max Bytes",
+            "type": "integer"
+          },
+          "max_seconds": {
+            "title": "Max Seconds",
+            "type": "integer"
+          },
+          "remaining_today": {
+            "title": "Remaining Today",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "enabled",
+          "consent_granted",
+          "consent_version",
+          "remaining_today",
+          "max_seconds",
+          "max_bytes"
+        ],
+        "title": "VoiceStatusOut",
+        "type": "object"
+      },
       "WalkInIn": {
         "properties": {
           "category_id": {
@@ -28825,6 +29137,27 @@
         ]
       }
     },
+    "/v1/admin/readiness": {
+      "get": {
+        "operationId": "readiness_v1_admin_readiness_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Stage 8 data gates",
+        "tags": [
+          "voice"
+        ]
+      }
+    },
     "/v1/admin/reports": {
       "get": {
         "operationId": "report_queue_v1_admin_reports_get",
@@ -29737,6 +30070,51 @@
         "summary": "Spot-check a verification an agent granted on site",
         "tags": [
           "admin"
+        ]
+      }
+    },
+    "/v1/admin/voice/pilot": {
+      "get": {
+        "operationId": "pilot_v1_admin_voice_pilot_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 180,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoicePilotOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sauti pilot numbers",
+        "tags": [
+          "voice"
         ]
       }
     },
@@ -51205,6 +51583,140 @@
         "summary": "Create Review",
         "tags": [
           "tickets"
+        ]
+      }
+    },
+    "/v1/voice/attempts/{attempt_id}/outcome": {
+      "post": {
+        "operationId": "outcome_v1_voice_attempts__attempt_id__outcome_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "attempt_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Attempt Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VoiceOutcomeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Outcome",
+        "tags": [
+          "voice"
+        ]
+      }
+    },
+    "/v1/voice/requests/draft": {
+      "post": {
+        "description": "The recording is the raw request body. It is transcribed and dropped: nothing here\nstores the sound or the words, and nothing is sent to any shop.",
+        "operationId": "draft_v1_voice_requests_draft_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "language",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Language",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "en",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "audio/*": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoiceResultOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Speak a problem, get a form to check",
+        "tags": [
+          "voice"
+        ]
+      }
+    },
+    "/v1/voice/status": {
+      "get": {
+        "operationId": "status_v1_voice_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoiceStatusOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Can I speak a request?",
+        "tags": [
+          "voice"
         ]
       }
     },

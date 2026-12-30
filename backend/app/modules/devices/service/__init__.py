@@ -11,6 +11,7 @@ from datetime import datetime, timedelta
 from typing import Any
 from uuid import UUID
 
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings
@@ -1384,3 +1385,34 @@ async def held_devices(session: AsyncSession, owner_ref: str) -> dict[UUID, Devi
     async with system_context(session):
         rows = await repo.owned(session, owner_ref, before=None, limit=1000)
     return {d.id: d for d, _ in rows if d.status == "active"}
+
+
+# --- Stage 8 readiness (S24) ----------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class ModelStatistics:
+    devices: int
+    verified_repairs: int
+    publishable_models: int
+
+
+async def model_statistics(session: AsyncSession, *, min_devices: int) -> ModelStatistics:
+    """Counts only. A model is publishable when enough different devices of it have a repair
+    recorded by a shop, so no figure can point back at one owner."""
+    row = (
+        await session.execute(
+            text(
+                "WITH repaired AS (SELECT DISTINCT d.id, d.model_id FROM devices d "
+                "JOIN device_repairs r ON r.device_id = d.id "
+                "WHERE r.recorded_ticket_id IS NOT NULL) "
+                "SELECT (SELECT count(*) FROM devices) AS devices, "
+                "(SELECT count(*) FROM device_repairs WHERE recorded_ticket_id IS NOT NULL) "
+                "AS repairs, "
+                "(SELECT count(*) FROM (SELECT model_id FROM repaired WHERE model_id IS NOT NULL "
+                "GROUP BY model_id HAVING count(*) >= :k) m) AS models"
+            ),
+            {"k": min_devices},
+        )
+    ).one()
+    return ModelStatistics(row.devices, row.repairs, row.models)

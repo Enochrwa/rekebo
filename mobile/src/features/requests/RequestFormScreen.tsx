@@ -1,3 +1,4 @@
+import { applyVoice, voiceCorrections } from '@rekebo/validators';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
@@ -13,6 +14,7 @@ import { PushPromptCard } from '@/lib/push/PushPrompt';
 import { isNetworkError } from '@/lib/call';
 import { push } from '@/lib/nav';
 import { Banner, Button, Chip, ErrorBanner, Heading, Muted, SwitchRow, TextField, useTheme } from '@/ui';
+import { VoicePanel, type Heard } from './VoicePanel';
 import { emptyDraft, isComplete, toBody, URGENCIES, type Draft } from './model';
 
 const MAX_PHOTOS = 3;
@@ -36,6 +38,7 @@ export function RequestFormScreen() {
   // A retry after a dropped connection must not upload twice or create two requests.
   const uploaded = useRef(new Map<string, string>());
   const attempt = useRef<{ body: string; key: string } | null>(null);
+  const heard = useRef<Heard | null>(null);
   const set = (patch: Partial<Draft>) => setDraft((d) => ({ ...d, ...patch }));
 
   const options = useQuery({
@@ -84,6 +87,14 @@ export function RequestFormScreen() {
       const created = await call(
         auth.client.POST('/v1/requests', { params: { header: { 'Idempotency-Key': key }, query: { lang } }, body }),
       );
+      const said = heard.current;
+      if (said) {
+        // Pilot measurement: which heard fields were changed. Never holds up the customer.
+        heard.current = null;
+        void auth.client
+          .POST('/v1/voice/attempts/{attempt_id}/outcome', { params: { path: { attempt_id: said.attemptId } }, body: { corrected: voiceCorrections(draft, said.draft) } })
+          .catch(() => undefined);
+      }
       setDraft(emptyDraft);
       setPhotos([]);
       attempt.current = null;
@@ -100,6 +111,7 @@ export function RequestFormScreen() {
         setDraft(emptyDraft);
         setPhotos([]);
         attempt.current = null;
+        heard.current = null;
         uploaded.current.clear();
         setSaved(true);
       } else {
@@ -118,6 +130,12 @@ export function RequestFormScreen() {
       {saved ? <PushPromptCard /> : null}
       {box.waiting > 0 ? <Button title={t('outbox.link', { n: box.waiting })} variant="secondary" onPress={() => push(router, '/outbox')} testID="open-outbox" /> : null}
       <Button title={t('requests.mine')} variant="ghost" onPress={() => push(router, '/requests')} testID="my-requests" />
+      <VoicePanel
+        onHeard={(h) => {
+          heard.current = h;
+          setDraft((d) => applyVoice(d, h.draft, h.transcript));
+        }}
+      />
       <Heading>{t('requests.device')}</Heading>
       {options.isError ? <ErrorBanner error={options.error} /> : null}
       <View style={rowStyle}>

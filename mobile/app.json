@@ -108,6 +108,13 @@
       ],
       "expo-sqlite",
       [
+        "expo-audio",
+        {
+          "microphonePermission": "Rekebo uses the microphone only while you record a spoken request.",
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
         "expo-build-properties",
         {
           "android": {

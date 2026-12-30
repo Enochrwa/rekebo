@@ -396,6 +396,10 @@
       "analytics": {
         "title": "Aidez-nous à nous améliorer",
         "description": "Statistiques d'usage anonymes."
+      },
+      "voice_processing": {
+        "title": "Transcrire ma voix",
+        "description": "Uniquement pour les demandes vocales. L’enregistrement est envoyé à un service de transcription et Rekebo ne le conserve pas."
       }
     },
     "required": "Obligatoire",
@@ -905,7 +909,8 @@
       "fleet": "Organisations",
       "cheki": "Inspecteurs",
       "cities": "Villes",
-      "payouts": "Paiements agents"
+      "payouts": "Paiements agents",
+      "sauti": "Voix et préparation"
     },
     "stats": {
       "shops": "Boutiques",
@@ -1640,6 +1645,15 @@
     },
     "cityops": {
       "not_found": "Ce district n’existe pas."
+    },
+    "voice": {
+      "disabled": "La voix n’est pas disponible. Écrivez, s’il vous plaît.",
+      "consent_needed": "Autorisez d’abord le traitement de la voix.",
+      "daily_limit": "Vous avez utilisé les enregistrements du jour. Écrivez, s’il vous plaît.",
+      "busy": "La voix est très sollicitée aujourd’hui. Écrivez, s’il vous plaît.",
+      "too_large": "Cet enregistrement est trop long. Faites-en un plus court.",
+      "empty": "L’enregistrement est vide. Réessayez.",
+      "unsupported_type": "Ce téléphone ou navigateur enregistre dans un format illisible. Écrivez, s’il vous plaît."
     }
   },
   "requests": {
@@ -2803,7 +2817,8 @@
         "sole_shop_owner": "Vous êtes le seul propriétaire d'une boutique. Ajoutez un autre propriétaire ou fermez la boutique.",
         "sole_organisation_admin": "Vous êtes le seul administrateur d’une organisation. Ajoutez-en un autre ou fermez-la.",
         "open_inspections": "Terminez ou rendez vos missions d’inspection.",
-        "inspection_fees_owed": "Versez d’abord la part due à Rekebo."
+        "inspection_fees_owed": "Versez d’abord la part due à Rekebo.",
+        "agent_money_owed": "Rekebo vous doit encore un paiement d’agent. Attendez qu’il soit versé."
       }
     }
   },
@@ -4388,5 +4403,54 @@
     "missing_inactive": "La boutique n’est pas active",
     "missing_verification": "Pas encore vérifiée",
     "missing_activity": "Aucun devis ni réparation depuis 30 jours"
+  },
+  "voice": {
+    "title": "Décrivez votre problème à voix haute",
+    "hint": "Dites l’appareil, la panne et votre district. Vérifiez ensuite le formulaire avant de l’envoyer.",
+    "consent": "Mon enregistrement est transcrit pour remplir ce formulaire. Rekebo ne conserve ni l’enregistrement ni les mots.",
+    "allow": "Autoriser et continuer",
+    "record": "Commencer l’enregistrement",
+    "stop": "Arrêter et remplir le formulaire",
+    "working": "Analyse de votre enregistrement…",
+    "heard": "Nous avons entendu : « {text} »",
+    "check": "Vérifiez chaque champ avant d’envoyer. Rien n’a encore été envoyé.",
+    "noSpeech": "Nous n’avons entendu aucun mot. Réessayez ou écrivez ci-dessous.",
+    "failed": "La voix ne fonctionne pas pour le moment. Écrivez ci-dessous.",
+    "micDenied": "Autorisez le micro pour enregistrer, ou écrivez ci-dessous.",
+    "left": "Enregistrements restants aujourd’hui : {count}"
+  },
+  "sauti": {
+    "off": "La voix est désactivée. Les chiffres datent d’une utilisation antérieure.",
+    "verdict_collecting": "Collecte en cours",
+    "verdict_passing": "Seuil du pilote atteint",
+    "verdict_failing": "Sous le seuil du pilote",
+    "attempts": "Enregistrements ({days} derniers jours)",
+    "understood": "Appareil compris",
+    "sent": "Demandes envoyées",
+    "clean": "Envoyées sans correction",
+    "latency": "5 % les plus lents (ms)",
+    "corrections": "Champs modifiés par les clients",
+    "field_category": "Appareil",
+    "field_fault": "Panne",
+    "field_district": "District",
+    "field_urgency": "Urgence",
+    "languages": "Par langue",
+    "readiness": "Seuils de données de l’étape 8",
+    "gate_devices": "Appareils enregistrés",
+    "gate_verified_repairs": "Réparations vérifiées",
+    "gate_publishable_models": "Modèles avec assez de données (au moins {count} appareils)",
+    "met": "Atteint",
+    "notMet": "Pas encore"
+  },
+  "companion": {
+    "title": "Ce que dit ce téléphone",
+    "intro": "Un essai de ce que Rekebo pourrait lire sur un téléphone. Tout reste sur cet écran : rien n’est enregistré ni envoyé.",
+    "brand": "Marque",
+    "model": "Modèle",
+    "os": "Système",
+    "memory": "Mémoire",
+    "year": "Classe de performance (année)",
+    "unknown": "Non disponible",
+    "limits": "L’état de la batterie, l’IMEI et le numéro de série ne sont pas lisibles ainsi."
   }
 }

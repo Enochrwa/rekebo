@@ -1,7 +1,7 @@
 # Releasing the Android app to Google Play (internal track)
 
 One-time setup (an owner does this):
-1. Create the app in Play Console with package `com.rekebo.app`; fill the data-safety and content forms.
+1. Create the app in Play Console with package `com.rekebo.app`; fill the data-safety and content forms (declare the microphone: audio is processed for spoken requests and not stored by Rekebo).
 2. Create a service account with release permission in Play Console, download its JSON key and upload it to EAS (`eas credentials`, Android, Google Service Account Key). Never commit the key.
 3. Add the repository secret `EXPO_TOKEN`.
 4. Take the SHA-256 fingerprint of the Play app-signing key and set `ANDROID_APP_SHA256_CERT_FINGERPRINTS` on the web host so `/.well-known/assetlinks.json` verifies the links.

@@ -1383,6 +1383,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/readiness": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stage 8 data gates */
+        get: operations["readiness_v1_admin_readiness_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/reports": {
         parameters: {
             query?: never;
@@ -1637,6 +1654,23 @@ export interface paths {
         put?: never;
         /** Spot-check a verification an agent granted on site */
         post: operations["qa_review_v1_admin_verification_requests__request_id__qa_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/voice/pilot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sauti pilot numbers */
+        get: operations["pilot_v1_admin_voice_pilot_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -7247,6 +7281,61 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/voice/attempts/{attempt_id}/outcome": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Outcome */
+        post: operations["outcome_v1_voice_attempts__attempt_id__outcome_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/voice/requests/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Speak a problem, get a form to check
+         * @description The recording is the raw request body. It is transcribed and dropped: nothing here
+         *     stores the sound or the words, and nothing is sent to any shop.
+         */
+        post: operations["draft_v1_voice_requests_draft_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/voice/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Can I speak a request? */
+        get: operations["status_v1_voice_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/webhooks/psp/{provider_name}": {
         parameters: {
             query?: never;
@@ -8981,6 +9070,20 @@ export interface components {
              * @default 0
              */
             unread_messages: number;
+        };
+        /** DataGateOut */
+        DataGateOut: {
+            /**
+             * Code
+             * @enum {string}
+             */
+            code: "devices" | "verified_repairs" | "publishable_models";
+            /** Met */
+            met: boolean;
+            /** Target */
+            target: number;
+            /** Value */
+            value: number;
         };
         /** DeadLetterOut */
         DeadLetterOut: {
@@ -13513,6 +13616,13 @@ export interface components {
             /** Seq */
             seq: number;
         };
+        /** ReadinessOut */
+        ReadinessOut: {
+            /** Gates */
+            gates: components["schemas"]["DataGateOut"][];
+            /** Model Min Devices */
+            model_min_devices: number;
+        };
         /** ReceiptOut */
         ReceiptOut: {
             /** Url */
@@ -15984,6 +16094,87 @@ export interface components {
         VerifyOrganisationIn: {
             /** Verified */
             verified: boolean;
+        };
+        /** VoiceDraftOut */
+        VoiceDraftOut: {
+            /** Category Id */
+            category_id?: string | null;
+            /** Category Name */
+            category_name?: string | null;
+            /** District Id */
+            district_id?: string | null;
+            /** District Name */
+            district_name?: string | null;
+            /** Fault Code */
+            fault_code?: string | null;
+            /** Urgency */
+            urgency?: string | null;
+        };
+        /** VoiceOutcomeIn */
+        VoiceOutcomeIn: {
+            /** Corrected */
+            corrected: ("category" | "fault" | "district" | "urgency")[];
+        };
+        /** VoicePilotOut */
+        VoicePilotOut: {
+            /** Attempts */
+            attempts: number;
+            /** By Language */
+            by_language: {
+                [key: string]: number;
+            };
+            /** Clean Pct */
+            clean_pct: number | null;
+            /** Corrections */
+            corrections: {
+                [key: string]: number;
+            };
+            /** Days */
+            days: number;
+            /** Enabled */
+            enabled: boolean;
+            /** P95 Ms */
+            p95_ms: number | null;
+            /** Submitted */
+            submitted: number;
+            /** Understood Pct */
+            understood_pct: number | null;
+            /**
+             * Verdict
+             * @enum {string}
+             */
+            verdict: "collecting" | "passing" | "failing";
+        };
+        /** VoiceResultOut */
+        VoiceResultOut: {
+            /**
+             * Attempt Id
+             * Format: uuid
+             */
+            attempt_id: string;
+            draft: components["schemas"]["VoiceDraftOut"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "no_speech" | "failed";
+            /** Transcript */
+            transcript: string;
+        };
+        /** VoiceStatusOut */
+        VoiceStatusOut: {
+            /** Consent Granted */
+            consent_granted: boolean;
+            /** Consent Version */
+            consent_version: number;
+            /** Enabled */
+            enabled: boolean;
+            /** Max Bytes */
+            max_bytes: number;
+            /** Max Seconds */
+            max_seconds: number;
+            /** Remaining Today */
+            remaining_today: number;
         };
         /** WalkInIn */
         WalkInIn: {
@@ -18847,6 +19038,26 @@ export interface operations {
             };
         };
     };
+    readiness_v1_admin_readiness_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadinessOut"];
+                };
+            };
+        };
+    };
     report_queue_v1_admin_reports_get: {
         parameters: {
             query?: {
@@ -19387,6 +19598,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VerificationRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pilot_v1_admin_voice_pilot_get: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoicePilotOut"];
                 };
             };
             /** @description Validation Error */
@@ -31518,6 +31760,95 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    outcome_v1_voice_attempts__attempt_id__outcome_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoiceOutcomeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    draft_v1_voice_requests_draft_post: {
+        parameters: {
+            query?: {
+                language?: string;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "audio/*": string;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    status_v1_voice_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceStatusOut"];
                 };
             };
         };

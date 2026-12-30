@@ -23,6 +23,7 @@ from app.modules.quotes import service as quotes
 from app.modules.requests import service as requests
 from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
+from app.modules.voice import service as voice
 from app.workers import (
     billing,
     cheki,
@@ -130,6 +131,9 @@ async def sweep(
     async with sessions() as session, session.begin():
         paid_run = await payouts.sweep(session, settings, now=now)
     log.info("agent_payouts_sweep", **paid_run)
+    async with sessions() as session, session.begin(), system_context(session):
+        forgotten = await voice.sweep(session, now=now)
+    log.info("voice_sweep", deleted=forgotten)
     log.info("marketplace_sweep", shops_reminded=quiet)
     log.info(
         "sweep_done",

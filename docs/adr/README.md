@@ -43,3 +43,5 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0038](0038-second-life-listings.md) | Second-Life I: graded used-device listings, declared vs inspected, verified sales |
 | [0039](0039-trade-in-and-device-value.md) | Second-Life II: trade-in offers, device value ranges, resale share view |
 | [0040](0040-fleet-organisations.md) | Fleet: organisations, bulk import, group quotes, department reports |
+| [0044](0044-sauti-voice-pilot.md) | Sauti voice requests pilot |
+| [0045](0045-android-companion-feasibility.md) | Android companion agent feasibility |

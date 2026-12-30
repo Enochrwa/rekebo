@@ -250,6 +250,8 @@ Built — see [sprint-12-report.md](sprint-12-report.md) and the [S0–S12 retro
 | S23 | Oct 25–Nov 5 | Secondary cities and scale | Agent payout automation, city ops dashboards, read replica, Kiswahili locale prep |
 | S24 | Nov 8–19 | Voice and companion spike | Sauti pilot, Android companion-agent feasibility, upgrade slot, Stage 8 plan, regional pilot readiness review |
 
+> **S24 status 2026-12-30:** built, see [`sprint-24-report.md`](sprint-24-report.md). Voice stays off until H-100.
+>
 > **S13 status 2026-12-23:** built, see [`sprint-13-report.md`](sprint-13-report.md). Charging is not live until H-50 to H-55 are done.
 >
 > **S14 status 2026-12-23:** built, see [`sprint-14-report.md`](sprint-14-report.md). Recruiting suppliers is H-58.
