@@ -1,0 +1,21 @@
+# Standalone repository only (after export). Start the backend repository's compose first.
+# docker compose up --build --watch
+name: rekebo-web
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+      args: { APP_DIR: ".", PNPM_FILTER: "" }
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:${WEB_PORT:-3000}:3000"]
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://host.docker.internal:8000}
+    develop:
+      watch:
+        - { action: sync, path: ./src, target: /repo/src }
+        - { action: sync, path: ./packages, target: /repo/packages, ignore: ["**/node_modules/"] }
+        - { action: rebuild, path: ./pnpm-lock.yaml }

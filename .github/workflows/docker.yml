@@ -1,0 +1,22 @@
+# Images build from the monorepo exactly as `docker compose` builds them.
+name: docker
+on:
+  pull_request: { paths: ['backend/**', 'frontend/**', 'mobile/**', 'packages/**', 'compose.yaml', 'pnpm-lock.yaml', '.dockerignore', '.github/workflows/docker.yml'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose --profile mobile config --quiet
+      - run: docker build --target prod backend
+      - run: docker build -f frontend/Dockerfile --target prod --build-arg APP_DIR=frontend --build-arg PNPM_FILTER=frontend... .
+      - run: docker build -f mobile/Dockerfile --target check --build-arg APP_DIR=mobile --build-arg PNPM_FILTER=mobile... .
+      - name: The stack starts and answers
+        run: |
+          docker compose up -d --build --wait api
+          curl -fsS http://localhost:8000/v1/meta/ready
+          docker compose up -d --build web
+          curl -fsS --retry 30 --retry-delay 5 --retry-all-errors http://localhost:3000/ > /dev/null
+          docker compose logs --tail 50 worker

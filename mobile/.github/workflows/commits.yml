@@ -1,0 +1,16 @@
+name: commits
+on: { pull_request: {} }
+permissions: { contents: read }
+jobs:
+  conventional:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test tools/check-commit-msg.test.mjs
+      - env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node tools/check-commit-msg.mjs --subjects "$(git log --no-merges --format=%s "$BASE..$HEAD")"

@@ -21,7 +21,7 @@ export default defineConfig({
   webServer: [
     {
       command: `uv run alembic upgrade head && uv run uvicorn app.main:app --port ${API_PORT}`,
-      cwd: '../backend',
+      cwd: process.env['E2E_BACKEND_DIR'] ?? '../backend',
       url: `${API}/v1/meta/health`,
       reuseExistingServer: false,
       timeout: 120_000,

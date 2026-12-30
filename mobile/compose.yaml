@@ -1,0 +1,22 @@
+# Standalone repository only (after export). Metro dev server; APKs are built with EAS.
+# LAN_IP=192.168.x.x docker compose up --build --watch
+name: rekebo-mobile
+services:
+  mobile:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+      args: { APP_DIR: ".", PNPM_FILTER: "" }
+    ports: ["8081:8081"]
+    environment:
+      # A phone must reach this machine by its LAN address, not localhost.
+      REACT_NATIVE_PACKAGER_HOSTNAME: ${LAN_IP:-localhost}
+      EXPO_PUBLIC_API_URL: http://${LAN_IP:-10.0.2.2}:${API_PORT:-8000}
+      EXPO_PUBLIC_WEB_URL: http://${LAN_IP:-10.0.2.2}:${WEB_PORT:-3000}
+    develop:
+      watch:
+        - { action: sync, path: ./app, target: /repo/app }
+        - { action: sync, path: ./src, target: /repo/src }
+        - { action: sync, path: ./packages, target: /repo/packages, ignore: ["**/node_modules/"] }
+        - { action: rebuild, path: ./pnpm-lock.yaml }

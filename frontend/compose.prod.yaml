@@ -1,0 +1,13 @@
+# RELEASE_TAG=v1.0.0 docker compose -f compose.prod.yaml --env-file .env.production up -d
+name: rekebo-web
+services:
+  web:
+    image: ghcr.io/enochrwa/rekebo-web:${RELEASE_TAG:?set RELEASE_TAG}
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp, "/app/.next/cache:uid=1000,gid=1000"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    environment:
+      API_INTERNAL_URL: ${API_INTERNAL_URL:?set API_INTERNAL_URL}
+    ports: ["127.0.0.1:3000:3000"]

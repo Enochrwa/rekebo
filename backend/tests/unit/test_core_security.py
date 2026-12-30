@@ -1,7 +1,7 @@
+from tests.layout import FIXTURES
 import json
 import uuid
 from datetime import UTC, datetime, timedelta
-from pathlib import Path
 
 import jwt
 import pytest
@@ -129,7 +129,7 @@ def test_token_helpers() -> None:
     assert all(len(c) == 6 and c.isdigit() for c in codes) and len(codes) > 150
 
 
-FIXTURE = Path(__file__).resolve().parents[3] / "packages/validators/fixtures/phone-cases.json"
+FIXTURE = FIXTURES / "phone-cases.json"
 
 
 @pytest.mark.skipif(not FIXTURE.exists(), reason="shared fixture added with the validators package")

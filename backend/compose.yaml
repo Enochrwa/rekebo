@@ -1,0 +1,93 @@
+# Local development: docker compose up --build --watch
+# API http://localhost:8000/docs  ·  Mail http://localhost:8025  ·  sign-in code 123456
+# Tests: docker compose exec api pytest -q
+name: rekebo-backend
+
+x-backend: &backend
+  build: { context: ., target: dev }
+  image: rekebo-backend:dev
+  env_file:
+    - { path: ./.env, required: false }
+  environment:
+    APP_ENV: local
+    DATABASE_URL: postgresql+asyncpg://rekebo_app:rekebo_dev_only@postgres:5432/rekebo
+    MIGRATOR_DATABASE_URL: postgresql+asyncpg://rekebo_migrator:rekebo_dev_only@postgres:5432/rekebo
+    TEST_DATABASE_URL: postgresql+asyncpg://rekebo_app:rekebo_dev_only@postgres:5432/rekebo_test
+    TEST_MIGRATOR_DATABASE_URL: postgresql+asyncpg://rekebo_migrator:rekebo_dev_only@postgres:5432/rekebo_test
+    REDIS_URL: redis://redis:6379/0
+    OTP_CHANNEL: console
+    OTP_DEV_FIXED_CODE: "123456"
+    JOBS_BACKEND: inline
+    JOBS_INLINE_IN_API: "false"
+    CORS_ALLOW_ORIGINS: '["http://localhost:3000"]'
+    WEB_PUBLIC_URL: http://localhost:3000
+    API_PUBLIC_URL: ${API_PUBLIC_URL:-http://localhost:8000}
+    STORAGE_BACKEND: local
+    STORAGE_LOCAL_DIR: /srv/.data/storage
+    # JWT_PRIVATE_KEY_PATH from a host .env would not exist here: a dev key is generated.
+    JWT_PRIVATE_KEY_PATH: ""
+
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    environment: { POSTGRES_USER: rekebo, POSTGRES_PASSWORD: rekebo_dev_only, POSTGRES_DB: rekebo }
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5432}:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # -h 127.0.0.1: not healthy while the init scripts still run on the socket-only server.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U rekebo -d rekebo"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:${REDIS_PORT:-6379}:6379"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 3s, timeout: 3s, retries: 20 }
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
+
+  migrate:
+    <<: *backend
+    command: ["alembic", "upgrade", "head"]
+    depends_on: { postgres: { condition: service_healthy } }
+
+  api:
+    <<: *backend
+    ports: ["${API_BIND:-127.0.0.1}:${API_PORT:-8000}:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/v1/meta/ready', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+    volumes:
+      - apidata:/srv/.data
+    develop:
+      watch:
+        - { action: sync, path: ./app, target: /srv/app }
+        - { action: sync, path: ./tests, target: /srv/tests }
+        - { action: sync, path: ./migrations, target: /srv/migrations }
+        - { action: rebuild, path: ./uv.lock }
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "app.workers.runner"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    volumes:
+      - apidata:/srv/.data
+    develop:
+      watch:
+        - { action: sync+restart, path: ./app, target: /srv/app }
+
+volumes:
+  pgdata:
+  apidata:

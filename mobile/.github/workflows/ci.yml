@@ -1,0 +1,24 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request: {}
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: API client matches the contract
+        run: pnpm --filter @rekebo/api-client check
+      - run: pnpm --filter @rekebo/i18n check
+      - run: pnpm lint
+      - run: pnpm -r --include-workspace-root typecheck
+      - run: pnpm -r --include-workspace-root test
+      - run: pnpm export:check
+        env: { CI: '1', EXPO_NO_TELEMETRY: '1', EXPO_OFFLINE: '1' }
+      - run: pnpm bundle:budget
+        env: { CI: '1', EXPO_NO_TELEMETRY: '1', EXPO_OFFLINE: '1' }
