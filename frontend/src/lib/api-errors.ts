@@ -2,6 +2,7 @@ import { ApiError, messageFor, type MessageRef } from '@rekebo/api-client';
 
 /** Problem codes that have friendly copy under `problems.<code>` (dots are nesting). */
 export const KNOWN_PROBLEMS: ReadonlySet<string> = new Set([
+  'payout.not_found', 'payout.own', 'payout.wrong_state', 'payout.reference_used', 'cityops.not_found',
   'cheki.disabled', 'cheki.consent_needed', 'cheki.one_subject', 'cheki.district_invalid', 'cheki.category_invalid', 'cheki.already_booked', 'cheki.too_many_open', 'cheki.not_found', 'cheki.not_inspector', 'cheki.conduct_outdated', 'cheki.own_application', 'cheki.wrong_state', 'cheki.not_certified', 'cheki.fees_owed', 'cheki.too_many_jobs', 'cheki.taken', 'cheki.conflict_of_interest', 'cheki.payment_ref_required', 'cheki.incomplete', 'cheki.subject_gone', 'cheki.reference_used', 'cheki.more_than_owed', 'cheki.complaint_late', 'cheki.already_complained', 'cheki.already_audited', 'cheki.checklist_invalid',
   'auth.role_required', 'business.role_required', 'business.not_found',
   'item.not_found', 'item.attributes_invalid', 'item.grade_not_for_service', 'item.stock_not_for_service',

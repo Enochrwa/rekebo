@@ -37,9 +37,10 @@ PURPOSE_POLICY: dict[str, tuple[str, str]] = {
     "evidence": ("C2", PRIVATE),
     "message_photo": ("C2", PRIVATE),
     "receipt": ("C2", PRIVATE),
+    "inspection_photo": ("C2", PRIVATE),  # what an inspector saw; may show identifiers
 }
 # Purposes with their own upload endpoints: the general upload API never describes them.
-OWN_ENDPOINTS = ("message_photo", "receipt")
+OWN_ENDPOINTS = ("message_photo", "receipt", "inspection_photo")
 IMMUTABLE = "public, max-age=31536000, immutable"
 _gate: asyncio.Semaphore | None = None
 
@@ -177,6 +178,7 @@ async def complete_upload(
     guest_ref: str | None = None,
     chat: bool = False,
     receipt: bool = False,
+    inspection: bool = False,
 ) -> MediaAsset:
     """Chat photos have their own endpoints (`chat=True`), so the upload API never has to describe
     a purpose its older clients were not told about."""
@@ -186,6 +188,7 @@ async def complete_upload(
         or not _owned(asset, user_id, guest_ref)
         or (asset.purpose == "message_photo") != chat
         or (asset.purpose == "receipt") != receipt
+        or (asset.purpose == "inspection_photo") != inspection
     ):
         raise NotFound("media.not_found")
     if asset.status == "ready":

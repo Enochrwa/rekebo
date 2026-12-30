@@ -40,6 +40,7 @@ STRIKE_WINDOW = timedelta(days=90)
 STRIKES = 2  # failed audits, or upheld complaints, that suspend an inspector
 MAX_OPEN_PER_PERSON = 5
 MAX_ACTIVE_PER_INSPECTOR = 5
+MAX_PHOTOS = 6
 CODE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 
 
@@ -467,6 +468,7 @@ async def submit(
     payment_ref: str,
     current_fingerprint: str | None,
     now: datetime,
+    photo_ids: Sequence[UUID] = (),
 ) -> tuple[Inspection, Report]:
     """Writes the immutable report and books the fee split in the same transaction.
     `current_fingerprint` is what the subject looks like now; None means it is gone."""
@@ -502,6 +504,8 @@ async def submit(
             "subject": current_fingerprint,
             "at": now.isoformat(),
         }
+        if photo_ids:  # absent when there are none, so earlier hashes still recompute
+            body["photos"] = [str(i) for i in photo_ids]
         report = Report(
             inspection_id=job.id,
             inspector_id=inspector.id,
@@ -512,6 +516,7 @@ async def submit(
             result=result,
             summary=summary,
             sha256=bytes.fromhex(fingerprint(body)),
+            photo_media_ids=list(photo_ids),
             created_at=now,
         )
         session.add(report)
@@ -641,6 +646,16 @@ async def listing_report(
     async with system_context(session):
         row = (await session.execute(query)).first()
     return (row[0], row[1]) if row else None
+
+
+async def photo_ids_of_requester(session: AsyncSession, user_id: UUID) -> list[UUID]:
+    """Report photos of this person's devices, for erasure. Requires the system context."""
+    rows = await session.execute(
+        select(Report.photo_media_ids)
+        .join(Inspection, Inspection.id == Report.inspection_id)
+        .where(Inspection.requester_user_id == user_id)
+    )
+    return [i for (ids,) in rows.all() for i in ids]
 
 
 # --- complaints and audits ----------------------------------------------------------------------

@@ -31,6 +31,9 @@ KINDS = {
     "inspection_revenue": "revenue",
     "cheki_paid_direct": "clearing",
     "cheki_inspector_share": "clearing",
+    # S23: what Rekebo owes field agents for verified, working shops.
+    "agent_commission_expense": "expense",
+    "agent_payable": "liability",
 }
 
 
@@ -40,11 +43,20 @@ class Line:
     direction: str  # 'debit' | 'credit'
     business_id: UUID | None = None  # None and no inspector: a platform account
     inspector_id: UUID | None = None
+    agent_id: UUID | None = None
 
 
 async def _account(session: AsyncSession, line: Line, currency: str) -> UUID:
-    owner_id = line.business_id or line.inspector_id
-    owner_type = "business" if line.business_id else "inspector" if owner_id else "platform"
+    owner_id = line.business_id or line.inspector_id or line.agent_id
+    owner_type = (
+        "business"
+        if line.business_id
+        else "inspector"
+        if line.inspector_id
+        else "agent"
+        if line.agent_id
+        else "platform"
+    )
     found = (
         await session.execute(
             select(LedgerAccount.id).where(

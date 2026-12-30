@@ -10,6 +10,7 @@ import { card } from '@/features/fleet/common';
 import { field, fieldLabel, type T } from '@/features/market/common';
 import { Problem } from '@/features/parts/common';
 import { can } from '@/lib/permissions';
+import { ChecklistEditor } from './checklists';
 import { ReportCard, rwf, type Inspector } from './common';
 
 function useAct() {
@@ -85,6 +86,7 @@ export function AdminCheki() {
       </ul>
       <h2 className="font-semibold">{t('cheki.admin.applications')}</h2>
       <ul className="space-y-2">{people.data?.map((r) => <InspectorRow key={r.id} row={r} />)}</ul>
+      <ChecklistEditor />
       <h2 className="font-semibold">{t('cheki.admin.audits')}</h2>
       <ul className="space-y-2">
         {audits.data?.map((a) => (

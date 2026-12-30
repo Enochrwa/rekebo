@@ -90,6 +90,7 @@ class Report(IdMixin, Base):
     result: Mapped[str] = mapped_column(String(10))
     summary: Mapped[str] = mapped_column(String(600), server_default="")
     sha256: Mapped[bytes] = mapped_column(LargeBinary)
+    photo_media_ids: Mapped[list[UUID]] = mapped_column(ARRAY(UUIDType), server_default="{}")
     created_at: Mapped[datetime] = mapped_column(TZ)
 
 

@@ -903,7 +903,9 @@
       "commission": "Commission",
       "listings": "Annonces",
       "fleet": "Organisations",
-      "cheki": "Inspecteurs"
+      "cheki": "Inspecteurs",
+      "cities": "Villes",
+      "payouts": "Paiements agents"
     },
     "stats": {
       "shops": "Boutiques",
@@ -1629,6 +1631,15 @@
       "already_complained": "Un problème a déjà été signalé.",
       "already_audited": "Rapport déjà audité.",
       "checklist_invalid": "Liste de contrôle invalide."
+    },
+    "payout": {
+      "not_found": "Ce paiement n’existe pas.",
+      "own": "Vous ne pouvez pas traiter votre propre paiement.",
+      "wrong_state": "Ce paiement a déjà changé d’état. Rechargez la page.",
+      "reference_used": "Cette référence est déjà enregistrée."
+    },
+    "cityops": {
+      "not_found": "Ce district n’existe pas."
     }
   },
   "requests": {
@@ -1843,7 +1854,8 @@
       "cheki_inspector_cancelled": "Un client a annulé une mission.",
       "cheki_inspector_lapsed": "Une mission non réalisée a été remise en liste.",
       "cheki_inspector_decided": "Décision sur votre profil d’inspecteur.",
-      "cheki_inspector_expiring": "Votre certification expire bientôt."
+      "cheki_inspector_expiring": "Votre certification expire bientôt.",
+      "agent_payout_paid": "Un paiement pour vos boutiques a été envoyé."
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -4298,6 +4310,83 @@
       "auditsFailed": "Audits échoués",
       "openComplaints": "Plaintes ouvertes",
       "openJobs": "Missions ouvertes"
+    },
+    "photo": "Photo d’inspection {n}",
+    "photoCount": "Photos au dossier : {count}",
+    "photos": "Photos de ce que vous avez vérifié",
+    "photosHint": "Seuls vous deux et Rekebo les voyez. Évitez visages et documents.",
+    "editor": {
+      "title": "Listes de contrôle",
+      "label_rw": "Kinyarwanda",
+      "label_en": "Anglais",
+      "label_fr": "Français",
+      "up": "Monter",
+      "down": "Descendre",
+      "remove": "Retirer",
+      "add": "Ajouter un point",
+      "publish": "Publier une nouvelle version",
+      "published": "Version {version} publiée.",
+      "problem_count": "Une liste compte de 3 à 40 points.",
+      "problem_labels": "Chaque point doit être dans les trois langues.",
+      "problem_critical": "Marquez au moins un point comme critique.",
+      "kind_phone": "Téléphones",
+      "kind_computer": "Ordinateurs",
+      "kind_tv": "Téléviseurs",
+      "kind_generic": "Autres appareils"
     }
+  },
+  "cities": {
+    "window": "Période",
+    "days": "Les {days} derniers jours",
+    "export": "Télécharger le CSV",
+    "working": "Boutiques actives",
+    "active": "Boutiques inscrites",
+    "verified": "Vérifiées",
+    "requests": "Demandes",
+    "quoted": "Avec devis",
+    "completed": "Travaux finis",
+    "disputes": "Litiges ouverts",
+    "inspectors": "Inspecteurs",
+    "median": "Minutes avant le premier devis",
+    "details": "Détail par semaine",
+    "hide": "Masquer",
+    "week": "Semaine du",
+    "newShops": "Nouvelles boutiques",
+    "stage": "Phase de lancement",
+    "stage_planned": "Prévue",
+    "stage_pilot": "Pilote",
+    "stage_live": "En service",
+    "target": "Objectif de boutiques",
+    "save": "Enregistrer",
+    "flag_below_target": "Sous l’objectif",
+    "flag_demand_without_shops": "Demande sans boutiques",
+    "flag_unanswered_requests": "Demandes sans réponse",
+    "flag_slow_quotes": "Devis lents"
+  },
+  "payouts": {
+    "mine": "Mes gains",
+    "off": "Les paiements aux agents ne sont pas encore activés.",
+    "summary": "{per} par boutique · en attente {waiting} · en paiement {batched} · payé {paid}",
+    "run": "Préparer les paiements",
+    "export": "Télécharger les paiements approuvés",
+    "none": "Rien pour l’instant.",
+    "shops": "Boutiques : {count}",
+    "approve": "Approuver",
+    "reference": "Référence mobile money",
+    "markPaid": "Marquer payé",
+    "cancel": "Annuler",
+    "status_pending": "En attente d’approbation",
+    "status_approved": "Approuvé",
+    "status_paid": "Payé",
+    "status_cancelled": "Annulé",
+    "earning_accrued": "En attente du prochain paiement",
+    "earning_batched": "Dans un paiement",
+    "earning_paid": "Payé",
+    "earning_void": "Retiré : boutique non vérifiée",
+    "notYet": "Boutiques sans gain pour l’instant",
+    "missing_claim": "Le propriétaire ne l’a pas revendiquée",
+    "missing_inactive": "La boutique n’est pas active",
+    "missing_verification": "Pas encore vérifiée",
+    "missing_activity": "Aucun devis ni réparation depuis 30 jours"
   }
 }

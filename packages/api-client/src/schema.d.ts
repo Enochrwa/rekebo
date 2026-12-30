@@ -21,6 +21,114 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/agent-payouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Staff Payouts */
+        get: operations["staff_payouts_v1_admin_agent_payouts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/agent-payouts/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export Payouts
+         * @description The approved run, for a bulk mobile-money upload. Holds phone numbers, so it is audited.
+         */
+        get: operations["export_payouts_v1_admin_agent_payouts_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/agent-payouts/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run Payouts
+         * @description Accrue now and batch everything waiting, without waiting for the month to turn.
+         */
+        post: operations["run_payouts_v1_admin_agent_payouts_run_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/agent-payouts/{payout_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve Payout */
+        post: operations["approve_payout_v1_admin_agent_payouts__payout_id__approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/agent-payouts/{payout_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Payout */
+        post: operations["cancel_payout_v1_admin_agent_payouts__payout_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/agent-payouts/{payout_id}/paid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pay Payout */
+        post: operations["pay_payout_v1_admin_agent_payouts__payout_id__paid_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/audit": {
         parameters: {
             query?: never;
@@ -696,6 +804,74 @@ export interface paths {
         };
         /** Cheki Numbers */
         get: operations["cheki_numbers_v1_admin_cheki_numbers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/city-ops": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** City Overview */
+        get: operations["city_overview_v1_admin_city_ops_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/city-ops/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** City Export */
+        get: operations["city_export_v1_admin_city_ops_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/city-ops/{district_id}/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set City Plan */
+        put: operations["set_city_plan_v1_admin_city_ops__district_id__plan_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/city-ops/{district_id}/trend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** City Trend */
+        get: operations["city_trend_v1_admin_city_ops__district_id__trend_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1567,6 +1743,23 @@ export interface paths {
          * @description Pass needs: every checklist item true, owner consent, >=3 `evidence` photos, and the visit GPS within the configured distance of the shop pin. A failing or follow-up visit is recorded without changing the tier. Grants are spot-checked by an admin afterwards.
          */
         post: operations["verify_premises_v1_agent_businesses__business_id__verify_premises_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/agent/earnings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Earnings */
+        get: operations["my_earnings_v1_agent_earnings_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4051,6 +4244,43 @@ export interface paths {
         put?: never;
         /** Submit Report */
         post: operations["submit_report_v1_cheki_inspections__inspection_id__report_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/cheki/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start an inspection photo upload
+         * @description PUT the bytes to `url` with `headers`, then call the `complete` endpoint.
+         */
+        post: operations["start_inspection_photo_v1_cheki_photos_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/cheki/photos/{media_id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Complete Inspection Photo */
+        post: operations["complete_inspection_photo_v1_cheki_photos__media_id__complete_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7132,7 +7362,7 @@ export interface components {
             rate_bps: number;
             /** Shops */
             shops: components["schemas"]["ShopCommissionRowOut"][];
-            totals: components["schemas"]["PayoutTotalsOut"];
+            totals: components["schemas"]["app__api__v1__commission__PayoutTotalsOut"];
         };
         /** AdminInvoiceOut */
         AdminInvoiceOut: {
@@ -7388,11 +7618,121 @@ export interface components {
             /** Tier */
             tier: string;
         };
+        /** AgentEarningOut */
+        AgentEarningOut: {
+            /**
+             * Accrued At
+             * Format: date-time
+             */
+            accrued_at: string;
+            /** Amount */
+            amount: number;
+            /** Currency */
+            currency: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Shop */
+            shop: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "accrued" | "batched" | "paid" | "void";
+        };
+        /** AgentEarningsOut */
+        AgentEarningsOut: {
+            /** Amount Per Shop */
+            amount_per_shop: number;
+            /** Currency */
+            currency: string;
+            /** Earnings */
+            earnings: components["schemas"]["AgentEarningOut"][];
+            /** Enabled */
+            enabled: boolean;
+            /** Payouts */
+            payouts: components["schemas"]["AgentPayoutOut"][];
+            totals: components["schemas"]["app__api__v1__cityops__PayoutTotalsOut"];
+            /** Waiting */
+            waiting: components["schemas"]["AgentWaitingShopOut"][];
+        };
         /** AgentOnboardIn */
         AgentOnboardIn: {
             business: components["schemas"]["BusinessCreateIn"];
             /** Owner Phone */
             owner_phone: string;
+        };
+        /** AgentPayIn */
+        AgentPayIn: {
+            /** Reference */
+            reference: string;
+        };
+        /** AgentPayoutOut */
+        AgentPayoutOut: {
+            /** Agent Name */
+            agent_name?: string | null;
+            /** Agent Phone */
+            agent_phone?: string | null;
+            /** Amount */
+            amount: number;
+            /** Approved At */
+            approved_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Paid At */
+            paid_at: string | null;
+            /** Reference */
+            reference: string | null;
+            /** Shops */
+            shops: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "approved" | "paid" | "cancelled";
+        };
+        /** AgentPayoutsStaffOut */
+        AgentPayoutsStaffOut: {
+            /** Amount Per Shop */
+            amount_per_shop: number;
+            /** Currency */
+            currency: string;
+            /** Enabled */
+            enabled: boolean;
+            /** Payouts */
+            payouts: components["schemas"]["AgentPayoutOut"][];
+            totals: components["schemas"]["app__api__v1__cityops__PayoutTotalsOut"];
+        };
+        /** AgentRunOut */
+        AgentRunOut: {
+            /** Accrued */
+            accrued: number;
+            /** Payouts */
+            payouts: number;
+            /** Voided */
+            voided: number;
+        };
+        /** AgentWaitingShopOut */
+        AgentWaitingShopOut: {
+            /**
+             * Missing
+             * @enum {string}
+             */
+            missing: "claim" | "inactive" | "verification" | "activity";
+            /** Shop */
+            shop: string;
         };
         /** AnswerIn */
         AnswerIn: {
@@ -8085,6 +8425,66 @@ export interface components {
             reports: number;
             /** Waiting Applications */
             waiting_applications: number;
+        };
+        /** CityOut */
+        CityOut: {
+            /** Active */
+            active: number;
+            /** Completed */
+            completed: number;
+            /** Disputes */
+            disputes: number;
+            /**
+             * District Id
+             * Format: uuid
+             */
+            district_id: string;
+            /** Flags */
+            flags: ("below_target" | "demand_without_shops" | "unanswered_requests" | "slow_quotes")[];
+            /** Inspectors */
+            inspectors: number;
+            /** Median Minutes */
+            median_minutes: number | null;
+            /** Name */
+            name: string;
+            /** Quoted */
+            quoted: number;
+            /** Requests */
+            requests: number;
+            /** Shop Target */
+            shop_target: number;
+            /** Stage */
+            stage: ("planned" | "pilot" | "live") | null;
+            /** Verified */
+            verified: number;
+            /** Working */
+            working: number;
+        };
+        /** CityPlanIn */
+        CityPlanIn: {
+            /** Shop Target */
+            shop_target: number;
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "planned" | "pilot" | "live";
+        };
+        /** CityWeekOut */
+        CityWeekOut: {
+            /** Completed */
+            completed: number;
+            /** New Shops */
+            new_shops: number;
+            /** Quoted */
+            quoted: number;
+            /** Requests */
+            requests: number;
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
         };
         /** ClaimOut */
         ClaimOut: {
@@ -10148,6 +10548,61 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** InspectionPhotoIn */
+        InspectionPhotoIn: {
+            /**
+             * Content Type
+             * @enum {string}
+             */
+            content_type: "image/jpeg" | "image/png" | "image/webp";
+            /** Size Bytes */
+            size_bytes: number;
+        };
+        /** InspectionPhotoOut */
+        InspectionPhotoOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Url */
+            url: string;
+        };
+        /** InspectionPhotoReadyOut */
+        InspectionPhotoReadyOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Variants */
+            variants: {
+                [key: string]: string;
+            };
+        };
+        /** InspectionPhotoUploadOut */
+        InspectionPhotoUploadOut: {
+            /** Expires In */
+            expires_in: number;
+            /** Headers */
+            headers: {
+                [key: string]: string;
+            };
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Max Bytes */
+            max_bytes: number;
+            /**
+             * Method
+             * @constant
+             */
+            method: "PUT";
+            /** Url */
+            url: string;
+        };
         /** InspectionReportIn */
         InspectionReportIn: {
             /** Answers */
@@ -10166,6 +10621,11 @@ export interface components {
              * @default
              */
             payment_ref: string;
+            /**
+             * Photo Media Ids
+             * @default []
+             */
+            photo_media_ids: string[];
             /**
              * Summary
              * @default
@@ -10193,6 +10653,16 @@ export interface components {
             inspector: components["schemas"]["InspectorPublicOut"];
             /** Items */
             items: components["schemas"]["ChecklistItemOut"][];
+            /**
+             * Photo Count
+             * @default 0
+             */
+            photo_count: number;
+            /**
+             * Photos
+             * @default []
+             */
+            photos: components["schemas"]["InspectionPhotoOut"][];
             /**
              * Result
              * @enum {string}
@@ -12316,20 +12786,7 @@ export interface components {
             lines: components["schemas"]["PayoutLineOut"][];
             /** Month */
             month: string;
-            totals: components["schemas"]["PayoutTotalsOut"];
-        };
-        /** PayoutTotalsOut */
-        PayoutTotalsOut: {
-            /** Commission */
-            commission: number;
-            /** Gross */
-            gross: number;
-            /** Net */
-            net: number;
-            /** Rebated */
-            rebated: number;
-            /** Refunded */
-            refunded: number;
+            totals: components["schemas"]["app__api__v1__commission__PayoutTotalsOut"];
         };
         /** PendingConsentOut */
         PendingConsentOut: {
@@ -15652,6 +16109,28 @@ export interface components {
             /** Price */
             price: number;
         };
+        /** PayoutTotalsOut */
+        app__api__v1__cityops__PayoutTotalsOut: {
+            /** Accrued */
+            accrued: number;
+            /** Batched */
+            batched: number;
+            /** Paid */
+            paid: number;
+        };
+        /** PayoutTotalsOut */
+        app__api__v1__commission__PayoutTotalsOut: {
+            /** Commission */
+            commission: number;
+            /** Gross */
+            gross: number;
+            /** Net */
+            net: number;
+            /** Rebated */
+            rebated: number;
+            /** Refunded */
+            refunded: number;
+        };
         /** ResolveIn */
         app__api__v1__payments__ResolveIn: {
             /**
@@ -15859,6 +16338,172 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminAreaOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    staff_payouts_v1_admin_agent_payouts_get: {
+        parameters: {
+            query?: {
+                status?: ("pending" | "approved" | "paid" | "cancelled") | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentPayoutsStaffOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_payouts_v1_admin_agent_payouts_export_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    run_payouts_v1_admin_agent_payouts_run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentRunOut"];
+                };
+            };
+        };
+    };
+    approve_payout_v1_admin_agent_payouts__payout_id__approve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                payout_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentPayoutOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_payout_v1_admin_agent_payouts__payout_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                payout_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentPayoutOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pay_payout_v1_admin_agent_payouts__payout_id__paid_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                payout_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentPayIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentPayoutOut"];
                 };
             };
             /** @description Validation Error */
@@ -17070,6 +17715,134 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ChekiNumbersOut"];
+                };
+            };
+        };
+    };
+    city_overview_v1_admin_city_ops_get: {
+        parameters: {
+            query?: {
+                days?: number;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CityOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    city_export_v1_admin_city_ops_export_get: {
+        parameters: {
+            query?: {
+                days?: number;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_city_plan_v1_admin_city_ops__district_id__plan_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                district_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CityPlanIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    city_trend_v1_admin_city_ops__district_id__trend_get: {
+        parameters: {
+            query?: {
+                weeks?: number;
+            };
+            header?: never;
+            path: {
+                district_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CityWeekOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -18866,6 +19639,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_earnings_v1_agent_earnings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentEarningsOut"];
                 };
             };
         };
@@ -24473,6 +25266,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InspectionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_inspection_photo_v1_cheki_photos_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InspectionPhotoIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectionPhotoUploadOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    complete_inspection_photo_v1_cheki_photos__media_id__complete_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                media_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectionPhotoReadyOut"];
                 };
             };
             /** @description Validation Error */

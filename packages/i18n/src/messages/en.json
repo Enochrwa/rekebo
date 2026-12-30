@@ -903,7 +903,9 @@
       "commission": "Commission",
       "listings": "Listings",
       "fleet": "Organisations",
-      "cheki": "Inspectors"
+      "cheki": "Inspectors",
+      "cities": "Cities",
+      "payouts": "Agent payouts"
     },
     "stats": {
       "shops": "Shops",
@@ -1629,6 +1631,15 @@
       "already_complained": "A problem was already reported.",
       "already_audited": "This report was already audited.",
       "checklist_invalid": "The checklist is not valid."
+    },
+    "payout": {
+      "not_found": "That payout does not exist.",
+      "own": "You cannot act on your own payout.",
+      "wrong_state": "This payout has already moved on. Reload the page.",
+      "reference_used": "That reference is already recorded."
+    },
+    "cityops": {
+      "not_found": "That district does not exist."
     }
   },
   "requests": {
@@ -1843,7 +1854,8 @@
       "cheki_inspector_cancelled": "A customer cancelled a job.",
       "cheki_inspector_lapsed": "A job went back to the list because it was not done in time.",
       "cheki_inspector_decided": "Your inspector profile has a decision.",
-      "cheki_inspector_expiring": "Your inspector certification ends soon."
+      "cheki_inspector_expiring": "Your inspector certification ends soon.",
+      "agent_payout_paid": "A payout for your shops has been sent."
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -4298,6 +4310,83 @@
       "auditsFailed": "Audits failed",
       "openComplaints": "Open complaints",
       "openJobs": "Open jobs"
+    },
+    "photo": "Inspection photo {n}",
+    "photoCount": "Photos on file: {count}",
+    "photos": "Photos of what you checked",
+    "photosHint": "Only the two of you and Rekebo can see them. Avoid faces and documents.",
+    "editor": {
+      "title": "Checklists",
+      "label_rw": "Kinyarwanda",
+      "label_en": "English",
+      "label_fr": "French",
+      "up": "Move up",
+      "down": "Move down",
+      "remove": "Remove",
+      "add": "Add a check",
+      "publish": "Publish new version",
+      "published": "Version {version} published.",
+      "problem_count": "A checklist needs 3 to 40 checks.",
+      "problem_labels": "Every check needs all three languages.",
+      "problem_critical": "Mark at least one check as critical.",
+      "kind_phone": "Phones",
+      "kind_computer": "Computers",
+      "kind_tv": "TVs",
+      "kind_generic": "Other devices"
     }
+  },
+  "cities": {
+    "window": "Period",
+    "days": "Last {days} days",
+    "export": "Download CSV",
+    "working": "Working shops",
+    "active": "Listed shops",
+    "verified": "Verified",
+    "requests": "Requests",
+    "quoted": "Got a quote",
+    "completed": "Jobs done",
+    "disputes": "Open disputes",
+    "inspectors": "Inspectors",
+    "median": "Minutes to first quote",
+    "details": "Weekly detail",
+    "hide": "Hide detail",
+    "week": "Week from",
+    "newShops": "New shops",
+    "stage": "Launch stage",
+    "stage_planned": "Planned",
+    "stage_pilot": "Pilot",
+    "stage_live": "Live",
+    "target": "Shop target",
+    "save": "Save plan",
+    "flag_below_target": "Below shop target",
+    "flag_demand_without_shops": "Demand, no shops",
+    "flag_unanswered_requests": "Requests unanswered",
+    "flag_slow_quotes": "Slow quotes"
+  },
+  "payouts": {
+    "mine": "My earnings",
+    "off": "Agent payouts are not switched on yet.",
+    "summary": "{per} per shop · waiting {waiting} · in a payout {batched} · paid {paid}",
+    "run": "Prepare payouts now",
+    "export": "Download approved run",
+    "none": "Nothing here yet.",
+    "shops": "Shops: {count}",
+    "approve": "Approve",
+    "reference": "Mobile money reference",
+    "markPaid": "Mark as paid",
+    "cancel": "Cancel payout",
+    "status_pending": "Waiting for approval",
+    "status_approved": "Approved",
+    "status_paid": "Paid",
+    "status_cancelled": "Cancelled",
+    "earning_accrued": "Waiting for the next payout",
+    "earning_batched": "In a payout",
+    "earning_paid": "Paid",
+    "earning_void": "Withdrawn: shop no longer verified",
+    "notYet": "Shops that have not earned yet",
+    "missing_claim": "The owner has not claimed it",
+    "missing_inactive": "The shop is not active",
+    "missing_verification": "It is not verified yet",
+    "missing_activity": "No quote or repair in the last 30 days"
   }
 }

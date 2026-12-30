@@ -2,12 +2,23 @@ import en from './messages/en.json' with { type: 'json' };
 import fr from './messages/fr.json' with { type: 'json' };
 import rw from './messages/rw.json' with { type: 'json' };
 
+/** `over` on top of `base`, key by key, so a partial catalogue never shows a raw key. */
+export function withFallback<T extends object>(base: T, over: object): T {
+  const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const [k, v] of Object.entries(over)) {
+    const under = out[k];
+    out[k] = typeof v === 'object' && v && typeof under === 'object' && under ? withFallback(under, v) : v;
+  }
+  return out as T;
+}
+
 export const locales = ['rw', 'en', 'fr'] as const; // 'sw' reserved (ADR-0012)
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'rw';
 
 export type Messages = typeof en;
-export const messages: Record<Locale, Messages> = { rw, en, fr };
+// The app bundle swaps rw.json for rw.slim.json (no untranslated entries), so fill the gaps from English.
+export const messages: Record<Locale, Messages> = { rw: withFallback<Messages>(en, rw), en, fr };
 
 export function isLocale(value: string | null | undefined): value is Locale {
   return !!value && (locales as readonly string[]).includes(value);

@@ -108,3 +108,16 @@ export async function uploadChatPhoto(auth: AuthManager, uri: string, mime?: str
   const done = await call(auth.client.POST('/v1/conversations/photos/{media_id}/complete', { params: { path: { media_id: created.id } } }));
   return { id: done.id };
 }
+
+/** Report photos have their own endpoints too (S23). */
+export async function uploadInspectionPhoto(auth: AuthManager, uri: string, mime?: string | null): Promise<Uploaded> {
+  const small = await compressForUpload(uri, mime);
+  const blob = await (await fetch(small.uri)).blob();
+  const created = await call(
+    auth.client.POST('/v1/cheki/photos', { body: { content_type: imageType(blob.type || small.mime), size_bytes: blob.size } }),
+  );
+  const put = await fetch(created.url, { method: created.method, headers: created.headers, body: blob });
+  if (!put.ok) throw new Error(`upload failed: ${put.status}`);
+  const done = await call(auth.client.POST('/v1/cheki/photos/{media_id}/complete', { params: { path: { media_id: created.id } } }));
+  return { id: done.id };
+}

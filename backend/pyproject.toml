@@ -52,6 +52,8 @@ ignore = ["S101"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S105", "S106", "S311", "S608", "E402", "E501", "PLC0415"]
 "migrations/**" = ["E501", "S608"]
+"app/modules/cityops/service/__init__.py" = ["S608"]
+"app/modules/payouts/service/__init__.py" = ["S608"]
 "scripts/**" = ["E501", "ASYNC230"]
 "app/modules/geo/service/importer.py" = ["E501"]
 
@@ -87,7 +89,7 @@ containers = [
   "app.modules.identity", "app.modules.businesses", "app.modules.catalog",
   "app.modules.requests", "app.modules.quotes", "app.modules.tickets", "app.modules.reviews",
   "app.modules.devices", "app.modules.passport", "app.modules.notifications",
-  "app.modules.media", "app.modules.audit", "app.modules.search", "app.modules.admin",
+  "app.modules.media", "app.modules.audit", "app.modules.payouts", "app.modules.cityops", "app.modules.search", "app.modules.admin",
   "app.modules.conversations", "app.modules.technicians", "app.modules.disputes",
   "app.modules.summaries", "app.modules.privacy", "app.modules.intelligence",
   "app.modules.impact", "app.modules.parts", "app.modules.marketplace", "app.modules.fleet",

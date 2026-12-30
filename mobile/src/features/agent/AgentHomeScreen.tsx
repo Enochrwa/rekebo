@@ -31,6 +31,7 @@ export function AgentHomeScreen() {
       refreshControl={<RefreshControl refreshing={list.isRefetching} onRefresh={() => void list.refetch()} />}
     >
       <Button title={t('mobile.agent.onboard')} onPress={() => push(router, '/agent/onboard')} testID="agent-onboard" />
+      <Button variant="secondary" title={t('payouts.mine')} onPress={() => push(router, '/agent/earnings')} testID="agent-earnings" />
       {list.data.length === 0 ? <Banner>{t('mobile.agent.empty')}</Banner> : null}
       {list.data.map((b) => (
         <Card key={b.business_id} onPress={() => push(router, `/agent/${b.business_id}`)} label={b.name} testID={`agent-shop-${b.business_id}`}>

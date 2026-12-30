@@ -29,6 +29,11 @@ _GAUGES = {
         "SELECT count(*) FROM notification_log WHERE status IN ('sent','delivered','read') "
         "AND created_at > now() - interval '1 hour'"
     ),
+    # Age of the worker's stamp on the primary: a large value means the replica routing is
+    # judging lag against a stale stamp (the worker stopped).
+    "rekebo_heartbeat_age_seconds": (
+        "SELECT extract(epoch FROM now() - at) FROM replica_heartbeat WHERE id = 1"
+    ),
     "rekebo_otp_challenges_1h": (
         "SELECT count(*) FROM otp_challenges WHERE created_at > now() - interval '1 hour'"
     ),

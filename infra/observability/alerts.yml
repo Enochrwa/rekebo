@@ -25,6 +25,13 @@ groups:
           runbook: docs/runbooks/rollback.md
   - name: rekebo-queues
     rules:
+      - alert: WorkerHeartbeatStale
+        expr: rekebo_heartbeat_age_seconds > 120
+        for: 5m
+        labels: {severity: ticket}
+        annotations:
+          summary: "The worker has not stamped the database for 2 minutes"
+          runbook: docs/runbooks/read-replica.md
       - alert: OutboxLagging
         expr: rekebo_outbox_oldest_pending_seconds > 300
         for: 5m

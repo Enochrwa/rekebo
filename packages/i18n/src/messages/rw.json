@@ -903,7 +903,9 @@
       "commission": "[rw-todo] Commission",
       "listings": "[rw-todo] Listings",
       "fleet": "[rw-todo] Organisations",
-      "cheki": "[rw-todo] Abagenzuzi"
+      "cheki": "[rw-todo] Abagenzuzi",
+      "cities": "[rw-todo] Cities",
+      "payouts": "[rw-todo] Agent payouts"
     },
     "stats": {
       "shops": "[rw-todo] Shops",
@@ -1629,6 +1631,15 @@
       "already_complained": "[rw-todo] Ikirego cyaratanzwe.",
       "already_audited": "[rw-todo] Iyi raporo yaragenzuwe.",
       "checklist_invalid": "[rw-todo] Urutonde si rwo."
+    },
+    "payout": {
+      "not_found": "[rw-todo] That payout does not exist.",
+      "own": "[rw-todo] You cannot act on your own payout.",
+      "wrong_state": "[rw-todo] This payout has already moved on. Reload the page.",
+      "reference_used": "[rw-todo] That reference is already recorded."
+    },
+    "cityops": {
+      "not_found": "[rw-todo] That district does not exist."
     }
   },
   "requests": {
@@ -1843,7 +1854,8 @@
       "cheki_inspector_cancelled": "[rw-todo] Umukiriya yahagaritse akazi.",
       "cheki_inspector_lapsed": "[rw-todo] Akazi karasubijwe kuko katakozwe ku gihe.",
       "cheki_inspector_decided": "[rw-todo] Hari umwanzuro ku mwirondoro wawe.",
-      "cheki_inspector_expiring": "[rw-todo] Icyemezo cyawe kigiye kurangira."
+      "cheki_inspector_expiring": "[rw-todo] Icyemezo cyawe kigiye kurangira.",
+      "agent_payout_paid": "[rw-todo] A payout for your shops has been sent."
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -4298,6 +4310,83 @@
       "auditsFailed": "[rw-todo] Byatsinzwe",
       "openComplaints": "[rw-todo] Ibirego bitarakemuka",
       "openJobs": "[rw-todo] Akazi gategereje"
+    },
+    "photo": "[rw-todo] Inspection photo {n}",
+    "photoCount": "[rw-todo] Photos on file: {count}",
+    "photos": "[rw-todo] Photos of what you checked",
+    "photosHint": "[rw-todo] Only the two of you and Rekebo can see them. Avoid faces and documents.",
+    "editor": {
+      "title": "[rw-todo] Checklists",
+      "label_rw": "[rw-todo] Kinyarwanda",
+      "label_en": "[rw-todo] English",
+      "label_fr": "[rw-todo] French",
+      "up": "[rw-todo] Move up",
+      "down": "[rw-todo] Move down",
+      "remove": "[rw-todo] Remove",
+      "add": "[rw-todo] Add a check",
+      "publish": "[rw-todo] Publish new version",
+      "published": "[rw-todo] Version {version} published.",
+      "problem_count": "[rw-todo] A checklist needs 3 to 40 checks.",
+      "problem_labels": "[rw-todo] Every check needs all three languages.",
+      "problem_critical": "[rw-todo] Mark at least one check as critical.",
+      "kind_phone": "[rw-todo] Phones",
+      "kind_computer": "[rw-todo] Computers",
+      "kind_tv": "[rw-todo] TVs",
+      "kind_generic": "[rw-todo] Other devices"
     }
+  },
+  "cities": {
+    "window": "[rw-todo] Period",
+    "days": "[rw-todo] Last {days} days",
+    "export": "[rw-todo] Download CSV",
+    "working": "[rw-todo] Working shops",
+    "active": "[rw-todo] Listed shops",
+    "verified": "[rw-todo] Verified",
+    "requests": "[rw-todo] Requests",
+    "quoted": "[rw-todo] Got a quote",
+    "completed": "[rw-todo] Jobs done",
+    "disputes": "[rw-todo] Open disputes",
+    "inspectors": "[rw-todo] Inspectors",
+    "median": "[rw-todo] Minutes to first quote",
+    "details": "[rw-todo] Weekly detail",
+    "hide": "[rw-todo] Hide detail",
+    "week": "[rw-todo] Week from",
+    "newShops": "[rw-todo] New shops",
+    "stage": "[rw-todo] Launch stage",
+    "stage_planned": "[rw-todo] Planned",
+    "stage_pilot": "[rw-todo] Pilot",
+    "stage_live": "[rw-todo] Live",
+    "target": "[rw-todo] Shop target",
+    "save": "[rw-todo] Save plan",
+    "flag_below_target": "[rw-todo] Below shop target",
+    "flag_demand_without_shops": "[rw-todo] Demand, no shops",
+    "flag_unanswered_requests": "[rw-todo] Requests unanswered",
+    "flag_slow_quotes": "[rw-todo] Slow quotes"
+  },
+  "payouts": {
+    "mine": "[rw-todo] My earnings",
+    "off": "[rw-todo] Agent payouts are not switched on yet.",
+    "summary": "[rw-todo] {per} per shop · waiting {waiting} · in a payout {batched} · paid {paid}",
+    "run": "[rw-todo] Prepare payouts now",
+    "export": "[rw-todo] Download approved run",
+    "none": "[rw-todo] Nothing here yet.",
+    "shops": "[rw-todo] Shops: {count}",
+    "approve": "[rw-todo] Approve",
+    "reference": "[rw-todo] Mobile money reference",
+    "markPaid": "[rw-todo] Mark as paid",
+    "cancel": "[rw-todo] Cancel payout",
+    "status_pending": "[rw-todo] Waiting for approval",
+    "status_approved": "[rw-todo] Approved",
+    "status_paid": "[rw-todo] Paid",
+    "status_cancelled": "[rw-todo] Cancelled",
+    "earning_accrued": "[rw-todo] Waiting for the next payout",
+    "earning_batched": "[rw-todo] In a payout",
+    "earning_paid": "[rw-todo] Paid",
+    "earning_void": "[rw-todo] Withdrawn: shop no longer verified",
+    "notYet": "[rw-todo] Shops that have not earned yet",
+    "missing_claim": "[rw-todo] The owner has not claimed it",
+    "missing_inactive": "[rw-todo] The shop is not active",
+    "missing_verification": "[rw-todo] It is not verified yet",
+    "missing_activity": "[rw-todo] No quote or repair in the last 30 days"
   }
 }

@@ -9,6 +9,7 @@ from app.api.metrics import router as metrics_router
 from app.api.v1 import (
     billing,
     cheki,
+    cityops,
     commission,
     conversations,
     deposits,
@@ -185,6 +186,7 @@ def create_app(
     v1.include_router(tradeins.router)
     v1.include_router(fleet.router)
     v1.include_router(cheki.router)
+    v1.include_router(cityops.router)
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))
     app.include_router(v1)

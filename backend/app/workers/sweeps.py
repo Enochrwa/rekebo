@@ -33,6 +33,7 @@ from app.workers import (
     part_orders,
     parts,
     passport_bridge,
+    payouts,
     reconciliation,
     reminders,
     tradein,
@@ -126,6 +127,9 @@ async def sweep(
     async with sessions() as session, session.begin(), system_context(session):
         closed_cheki = await cheki.sweep(session, now=now)
     log.info("cheki_sweep", closed=closed_cheki)
+    async with sessions() as session, session.begin():
+        paid_run = await payouts.sweep(session, settings, now=now)
+    log.info("agent_payouts_sweep", **paid_run)
     log.info("marketplace_sweep", shops_reminded=quiet)
     log.info(
         "sweep_done",

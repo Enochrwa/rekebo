@@ -19,6 +19,10 @@ export async function call<T>(request: Promise<{ data?: T; error?: unknown; resp
 const CODE_KEYS: Record<string, string> = {
   'entitlement.limit_reached': 'mobile.errors.planLimit',
   'business.not_active': 'problems.business.not_active',
+  'payout.not_found': 'problems.payout.not_found',
+  'payout.own': 'problems.payout.own',
+  'payout.wrong_state': 'problems.payout.wrong_state',
+  'payout.reference_used': 'problems.payout.reference_used',
   'cheki.disabled': 'problems.cheki.disabled',
   'cheki.consent_needed': 'problems.cheki.consent_needed',
   'cheki.one_subject': 'problems.cheki.one_subject',

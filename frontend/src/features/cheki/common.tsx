@@ -31,6 +31,17 @@ export function ReportCard({ report: r }: { report: Report }) {
           </li>
         ))}
       </ul>
+      {r.photos?.length ? (
+        <ul className="flex flex-wrap gap-2">
+          {r.photos.map((p, i) => (
+            <li key={p.id}>
+              <a href={p.url} target="_blank" rel="noreferrer">
+                <img src={p.url} alt={t('cheki.photo', { n: i + 1 })} className="size-24 rounded-lg border border-gray-200 object-cover" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : r.photo_count ? <p className="text-xs text-gray-600">{t('cheki.photoCount', { count: r.photo_count })}</p> : null}
       {r.summary ? <p className="whitespace-pre-line text-sm">{r.summary}</p> : null}
       <p className="text-sm font-semibold">{t('cheki.inspector', { name: r.inspector.display_name })}</p>
       <p className="text-xs text-gray-600">{t('cheki.record', { reports: r.inspector.record.reports, passed: r.inspector.record.audits_passed, failed: r.inspector.record.audits_failed })}</p>
