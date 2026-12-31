@@ -1,6 +1,6 @@
 # Metro development server and a clean-room `check` target. Android binaries are built by EAS.
 # Builds from the monorepo root (APP_DIR=mobile) or from the exported repository (APP_DIR=.).
-FROM node:22-bookworm-slim AS base
+FROM node:26-bookworm-slim AS base
 ARG APP_DIR=.
 ARG PNPM_FILTER=""
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH EXPO_NO_TELEMETRY=1 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 COREPACK_HOME=/opt/corepack
