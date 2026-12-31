@@ -20,7 +20,7 @@ rekebo/
 │  └─ tests/                     cross-module/integration, isolation tests, contract tests, fixtures
 │
 ├─ frontend/                     Next.js (App Router) — website, PWA, shop dashboard, admin
-│  ├─ src/app/                   Route groups (public)(auth)(app)(dash)(admin)
+│  ├─ src/app/                   app/(app) interactive routes; pages/ light public pages
 │  ├─ src/features/<feature>/    Feature code: components, hooks, queries (mirrors mobile features)
 │  ├─ src/components/ui/         Design-system components (tokens only)
 │  ├─ src/lib/                   api client wiring, auth, tenant resolution, analytics
@@ -42,7 +42,7 @@ rekebo/
 │  ├─ api-client/                GENERATED from backend/openapi/openapi.json
 │  ├─ design-tokens/             Colours, spacing, type, motion → Tailwind theme + RN theme
 │  ├─ i18n/                      rw/ en/ fr/ JSON catalogs + key linter
-│  ├─ validators/                Zod schemas mirroring server rules
+│  ├─ validators/                Rules mirroring the server (Zod schemas under /schemas)
 │  └─ config/                    tsconfig / eslint / prettier presets
 │
 ├─ infra/
@@ -50,7 +50,7 @@ rekebo/
 │  ├─ caddy/                     Caddyfile (tenant host handling, headers, rate limits)
 │  ├─ observability/             Prometheus, Grafana dashboards, Loki, alert rules
 │  ├─ terraform/                 OpenTofu: DNS, buckets, GitHub settings
-│  ├─ ansible/                   Server baseline, deploy, backup roles
+│  ├─ alert-relay/               Alertmanager webhook → WhatsApp to the on-call phone
 │  └─ scripts/                   backup/restore, key rotation, smoke tests
 │
 ├─ docs/                         This documentation set

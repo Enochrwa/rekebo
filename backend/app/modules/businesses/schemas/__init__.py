@@ -139,7 +139,18 @@ class BusinessOut(BaseModel):
     )
 
 
+class SitemapShopOut(BaseModel):
+    slug: str
+    updated_at: datetime
+
+
+class SitemapPageOut(BaseModel):
+    items: list[SitemapShopOut]
+    next_after: str | None = None
+
+
 class PublicBusinessOut(BaseModel):
+    indexable: bool = False
     slug: str
     public_code: str
     name: str

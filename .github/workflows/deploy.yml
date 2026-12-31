@@ -1,0 +1,42 @@
+# Releases an already published tag (S27-04, H-26): staging first, then production after approval
+# (add required reviewers to the `production` environment). The host runs infra/scripts/deploy.sh,
+# which starts the previous release again if the new one is not healthy.
+# Per environment: secrets DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS; variables DEPLOY_HOST (user@host),
+# DEPLOY_PATH (checkout on the host), SMOKE_URL.
+name: deploy
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: 'Release tag, for example v1.2.0', required: true }
+      target: { description: 'How far to go', type: choice, options: [staging, production], default: staging }
+  workflow_run: { workflows: [release], types: [completed] }
+permissions: { contents: read }
+concurrency: { group: deploy, cancel-in-progress: false }
+jobs:
+  staging:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps: &steps
+      - name: Release over SSH
+        env:
+          TAG: ${{ inputs.tag || github.event.workflow_run.head_branch }}
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ vars.DEPLOY_HOST }}
+          DIR: ${{ vars.DEPLOY_PATH }}
+          SMOKE: ${{ vars.SMOKE_URL }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$ ]] || { echo "::error::not a release tag"; exit 1; }
+          if [ -z "$HOST" ]; then echo "::notice::DEPLOY_HOST is not set: nothing to deploy to"; exit 0; fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/key && chmod 600 ~/.ssh/key
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/key -o StrictHostKeyChecking=yes "$HOST" \
+            "cd $(printf %q "$DIR") && git fetch --tags --quiet && git checkout --quiet $(printf %q "$TAG") && SMOKE_URL=$(printf %q "$SMOKE") infra/scripts/deploy.sh $(printf %q "$TAG")"
+  production:
+    needs: staging
+    if: inputs.target == 'production'
+    runs-on: ubuntu-latest
+    environment: production
+    steps: *steps

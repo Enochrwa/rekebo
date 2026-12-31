@@ -84,9 +84,15 @@ async def test_terms_commission_split_and_payout_report(make_env, admin_engine) 
     assert (mine["gross"], mine["commission"]) == (4000, 79)
     await r.books_are_right()
 
+    # Every test shop has the same name, and the RLS tests leave made-up snapshots behind.
+    unique = f"Audit shop {r.shop['id']}"
+    async with admin_engine.begin() as conn:
+        await conn.execute(
+            text("UPDATE businesses SET name = :n WHERE id = :b"), {"n": unique, "b": r.shop["id"]}
+        )
     audit = await r.call("GET", "/v1/admin/billing/commission/audit", r.admin)
     assert audit["checked"] >= 1
-    assert not [f for f in audit["problems"] if f["business_name"] == r.shop["name"]]
+    assert not [f for f in audit["problems"] if f["business_name"] == unique]
 
 
 async def test_switched_off_charges_nothing_and_terms_are_frozen(make_env, admin_engine) -> None:  # type: ignore[no-untyped-def]

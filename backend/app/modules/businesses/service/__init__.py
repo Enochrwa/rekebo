@@ -1,6 +1,7 @@
 """Businesses public facade."""
 
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any
 from uuid import UUID
 
@@ -106,6 +107,14 @@ async def member_view(
     return await build_view(
         session, ctx, await get_business(session, business_id), lang=lang, my_role=role
     )
+
+
+async def sitemap_page(
+    session: AsyncSession, *, after: str | None, limit: int
+) -> tuple[list[tuple[str, datetime]], str | None]:
+    rows = await repo.indexable_shops(session, after=after, limit=limit + 1)
+    page = rows[:limit]
+    return page, page[-1][0] if len(rows) > limit else None
 
 
 async def public_view(

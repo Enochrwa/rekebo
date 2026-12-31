@@ -40,8 +40,12 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0034](0034-reservations-and-recommendations.md) | Requests and reservations, six-factor recommendation, repair-or-replace advice |
 | [0035](0035-online-payment-collection.md) | Online payment collection: provider port, sandbox, signed callbacks, ledger postings |
 | [0036](0036-deposits-reconciliation.md) | Deposits held by the provider, dispute settlement, reconciliation |
+| [0037](0037-commission-payouts-stage-gate.md) | Commission on released deposits, payout reports and the Stage 6 gate |
 | [0038](0038-second-life-listings.md) | Second-Life I: graded used-device listings, declared vs inspected, verified sales |
 | [0039](0039-trade-in-and-device-value.md) | Second-Life II: trade-in offers, device value ranges, resale share view |
 | [0040](0040-fleet-organisations.md) | Fleet: organisations, bulk import, group quotes, department reports |
+| [0041](0041-cheki-independent-inspections.md) | Cheki independent inspections (proposed) |
+| [0042](0042-field-agent-payouts.md) | Field-agent payouts |
+| [0043](0043-read-replica-and-city-operations.md) | Read replica and city operations |
 | [0044](0044-sauti-voice-pilot.md) | Sauti voice requests pilot |
 | [0045](0045-android-companion-feasibility.md) | Android companion agent feasibility |

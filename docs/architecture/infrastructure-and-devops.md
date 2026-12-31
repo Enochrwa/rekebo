@@ -36,8 +36,7 @@ Scaling path: vertical → add API replicas → read replica for search/analytic
 | `mobile-ci` | PR touching `mobile/**`, `packages/**` | typecheck, eslint, jest, `expo-doctor`, EAS/local dev-build on tags |
 | `codeql` | weekly + PR | JS/TS, Python |
 | `images` | merge to main | build, Trivy scan, push to GHCR with SBOM |
-| `deploy-staging` | merge to main | pull images over SSH, `docker compose up -d`, run migrations (expand-only), smoke tests |
-| `deploy-prod` | tag + approval | same, plus DB backup checkpoint before migration, canary check, auto-rollback on failed health check |
+| `deploy` | after `release`, or by hand | staging over SSH with `infra/scripts/deploy.sh`; production after environment approval |
 | `release` | tags | release-please changelog; mobile OTA publish for JS-only changes |
 
 Rules: required status checks on `main`; squash merge; migrations must be backwards compatible with the previous app version (expand → migrate → contract).

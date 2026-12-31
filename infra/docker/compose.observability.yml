@@ -13,6 +13,19 @@ services:
     image: prom/alertmanager:v0.27.0
     volumes: ["../observability/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
     restart: unless-stopped
+  alert-relay:
+    image: python:3.13-alpine
+    command: ["python", "/app/relay.py"]
+    env_file: /etc/rekebo/alert-relay.env
+    volumes: ["../alert-relay/relay.py:/app/relay.py:ro"]
+    user: "10001"
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8080/health', timeout=3)"]
+      interval: 30s
+    restart: unless-stopped
   grafana:
     image: grafana/grafana:11.3.0
     environment:

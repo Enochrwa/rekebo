@@ -13,7 +13,7 @@ Versions are "current stable at Sprint 0, then pinned by lockfile". Check each i
 | Database | **PostgreSQL 17 + PostGIS** (18 acceptable if extension/backup tooling supports it — decide S0) | Relational integrity, RLS, geospatial, FTS, JSONB; one engine for most needs | MongoDB (the doc's MERN suggestion — poor fit for ledger, RLS and geo joins) |
 | Extensions | `postgis`, `pg_trgm`, `unaccent`, `btree_gist`, `pgcrypto` (UUID/crypto helpers) | Kinyarwanda has no stemmer → trigram + synonym table first | Meilisearch/Typesense deferred to Stage 5 behind `SearchBackend` |
 | IDs | **UUIDv7** (time-ordered) + separate unguessable `public_code` (12-char Crockford base32) for QR/URLs | Index-friendly, non-enumerable public ids | Auto-increment ints; UUIDv4 |
-| Cache / rate limit | **Redis 7** (or Valkey) | Rate limits, OTP throttles, short caches | Memcached |
+| Cache / rate limit | **Redis 7** (or Valkey) | Rate limits and the job queue (OTP throttles live in Postgres, ADR-0017) | Memcached |
 | Background jobs | **Dramatiq + Redis** behind `core/jobs.py` + **transactional outbox in Postgres** | Simple, reliable, sync/async friendly; outbox makes broker choice swappable | Celery (heavier), ARQ (maintenance mode), Kafka (overkill) |
 | Web framework | **Next.js (App Router) + React 19 + TypeScript (strict)** | SSR/ISR gives indexable, light Duka pages; one app for public pages, customer app, shop dashboard, admin | Vite SPA (poor SEO for `rekebo.com/{slug}`); Remix |
 | Web UI | **Tailwind CSS v4 + shadcn/ui (Radix)**, `next-intl`, TanStack Query, React Hook Form + Zod, **Serwist** (PWA/service worker) | Accessible primitives, tiny runtime | Material UI (heavy) |
@@ -28,8 +28,8 @@ Versions are "current stable at Sprint 0, then pinned by lockfile". Check each i
 | Ledger | **Double-entry ledger in Postgres from day one** (even before payments) | Impossible to retrofit cleanly | Single "payments" table |
 | ASR (Sauti) | Evaluate Kinyarwanda ASR (Common Voice / Digital Umuganda models, hosted providers) in a spike; behind `AsrProvider` | Quality must be tested on noisy audio | Committing early |
 | Reverse proxy / TLS | **Caddy** (automatic TLS; wildcard via DNS-challenge plugin) | Simplest wildcard TLS for `*.rekebo.com` | Nginx + certbot, Traefik |
-| Containers / deploy | **Docker + Compose** on Rwanda VPS; GHCR registry; deploy via GitHub Actions + SSH/Ansible | Right-sized | Kubernetes (deferred), serverless (data residency, cold starts) |
-| IaC | **OpenTofu** (DNS, buckets, GitHub) + **Ansible** (servers) | Open-source, reproducible | Click-ops |
+| Containers / deploy | **Docker + Compose** on Rwanda VPS; GHCR registry; deploy via GitHub Actions + SSH | Right-sized | Kubernetes (deferred), serverless (data residency, cold starts) |
+| IaC | **OpenTofu** (DNS, buckets, GitHub); servers set up by the runbooks | Open-source, reproducible | Click-ops |
 | CI/CD | **GitHub Actions** | Free for your usage; secret scanning alongside | — |
 | Observability | **OpenTelemetry** → self-hosted **Grafana + Prometheus + Loki** (+ Tempo later); **GlitchTip** (Sentry-compatible) self-hosted for errors | Telemetry stays in Rwanda | Sentry SaaS/Datadog (data abroad) |
 | Feature flags | DB-backed flags + `GET /v1/meta/client-config` | No vendor; supports forced upgrade | LaunchDarkly |

@@ -1,5 +1,6 @@
 """Sprint 5 test helpers: a request fanned out to N shops, and quote bodies."""
 
+import random
 import uuid
 
 from tests.conftest import Env, auth
@@ -36,12 +37,16 @@ def idem() -> dict[str, str]:
 async def matched_request(env: Env, shops: int = 3):  # type: ignore[no-untyped-def]
     """A guest request that reached `shops` opted-in shops. Returns the pieces tests need."""
     at_daytime()
+    # The database is shared and never emptied: a spot of its own keeps shops left by earlier
+    # tests from being nearer than the ones made here and taking their places in the fan-out.
+    lat = -1.70 + random.uniform(-0.04, 0.04)
+    lng = 29.26 + random.uniform(-0.04, 0.04)
     owners = [
-        await opted_in_shop(env, district="RUBAVU", lat=-1.70 - i / 1000, lng=29.26)
+        await opted_in_shop(env, district="RUBAVU", lat=lat - i / 100_000, lng=lng)
         for i in range(shops)
     ]
     token, phone = await guest(env)
-    body = await request_body(env, district="RUBAVU", lat=-1.70, lng=29.26, share_phone=True)
+    body = await request_body(env, district="RUBAVU", lat=lat, lng=lng, share_phone=True)
     r = await env.client.post(
         "/v1/requests", json=body, headers=headers(**{"X-Guest-Token": token})
     )

@@ -15976,6 +15976,11 @@
             "title": "Hours",
             "type": "array"
           },
+          "indexable": {
+            "default": false,
+            "title": "Indexable",
+            "type": "boolean"
+          },
           "lang": {
             "enum": [
               "rw",
@@ -21442,6 +21447,52 @@
           "can_offer"
         ],
         "title": "ShopTradeInPage",
+        "type": "object"
+      },
+      "SitemapPageOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SitemapShopOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "SitemapPageOut",
+        "type": "object"
+      },
+      "SitemapShopOut": {
+        "properties": {
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "updated_at"
+        ],
+        "title": "SitemapShopOut",
         "type": "object"
       },
       "SlugChangeIn": {
@@ -51106,6 +51157,68 @@
         "summary": "Shared Value",
         "tags": [
           "trade-in"
+        ]
+      }
+    },
+    "/v1/public/sitemap/shops": {
+      "get": {
+        "operationId": "sitemap_shops_v1_public_sitemap_shops_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 1000,
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SitemapPageOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop addresses that search engines may index",
+        "tags": [
+          "public"
         ]
       }
     },

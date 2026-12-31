@@ -19,3 +19,9 @@ test('resolveLocale: cookie beats Accept-Language beats default', () => {
   assert.equal(resolveLocale('', 'de'), 'rw'); // unsupported → default
   assert.equal(resolveLocale('xNEXT_LOCALE=fr', null), 'rw'); // not a cookie boundary
 });
+
+test('rw fallback keeps lists as lists and never shows the translator marker', () => {
+  assert.ok(Array.isArray(messages.rw.legal.terms.sections));
+  assert.ok(Array.isArray(messages.rw.legal.privacy.sections));
+  assert.ok(!JSON.stringify(messages.rw).includes('[rw-todo]'));
+});

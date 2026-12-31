@@ -27,6 +27,8 @@ from app.modules.businesses.schemas import (
     MyBusinessOut,
     PublicBusinessOut,
     RoleChangeIn,
+    SitemapPageOut,
+    SitemapShopOut,
     SlugChangeIn,
     SlugCheckOut,
 )
@@ -262,6 +264,25 @@ async def delete_invitation(
         ip_hash=ip_hash,
     )
     return Response(status_code=204)
+
+
+@public_router.get(
+    "/sitemap/shops",
+    response_model=SitemapPageOut,
+    summary="Shop addresses that search engines may index",
+)
+async def sitemap_shops(
+    session: DbSession,
+    response: Response,
+    after: Annotated[str | None, Query(max_length=32)] = None,
+    limit: Annotated[int, Query(ge=1, le=1000)] = 1000,
+) -> SitemapPageOut:
+    rows, next_after = await service.sitemap_page(session, after=after, limit=limit)
+    response.headers["Cache-Control"] = "public, max-age=3600"
+    return SitemapPageOut(
+        items=[SitemapShopOut(slug=slug, updated_at=at) for slug, at in rows],
+        next_after=next_after,
+    )
 
 
 @public_router.get(

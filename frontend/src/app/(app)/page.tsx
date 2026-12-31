@@ -2,6 +2,9 @@ import { locales, messages } from '@rekebo/i18n';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { HomeCta } from '@/features/auth/home-cta';
+import { localisedMetadata } from '@/lib/page-metadata';
+
+export const generateMetadata = () => localisedMetadata('/');
 
 export default async function Home() {
   const t = await getTranslations();
@@ -17,7 +20,9 @@ export default async function Home() {
         <ul className="space-y-1">
           {locales.map((l) => (
             <li key={l}>
-              <span className="font-mono text-sm text-gray-500">{l}</span> {messages[l].common.hello}
+              <a href={`/${l}`} hrefLang={l} lang={l} className="inline-flex min-h-11 items-center gap-2">
+                <span className="font-mono text-sm text-gray-500">{l}</span> {messages[l].common.hello}
+              </a>
             </li>
           ))}
         </ul>
