@@ -18,7 +18,7 @@ jobs:
           set -o pipefail
           docker build --progress=plain -f mobile/Dockerfile --target check --build-arg APP_DIR=mobile --build-arg PNPM_FILTER=mobile... . 2>&1 | tee build.log || {
             # Surface the cause on the run summary, not only deep in the log.
-            tail="$(grep -E '● [^C]|Tests:|Test Suites:|error|Error:|ERR|Exceeded' build.log | grep -v console.error | head -40)"
+            tail="$(grep -m1 -A25 '● Test suite failed to run' build.log; grep -E 'Tests:|Test Suites:|ERR' build.log | head -10)"
             echo "::error::${tail//$'\n'/%0A}"
             exit 1
           }
