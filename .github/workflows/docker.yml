@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s infra/alert-relay
       - run: docker compose --profile mobile config --quiet
       - run: docker build --target prod -t rekebo-backend:check backend
       - run: docker build -t rekebo-web:check -f frontend/Dockerfile --target prod --build-arg APP_DIR=frontend --build-arg PNPM_FILTER=frontend... .

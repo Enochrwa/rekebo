@@ -3,7 +3,7 @@
 Rules: migrations are **expand-only** and compatible with the previous app version (expand → migrate → contract). A migration that drops or renames something ships in two releases.
 
 ## Staging
-CI builds and tests on every merge to `main`. **Deployment itself is manual for now** (there is no deploy workflow yet: see H-26 in [human-tasks.md](../delivery/human-tasks.md)): build and push the images to GHCR, then run the commands in step 4 on the staging app host.
+The `deploy` workflow runs after `release` publishes a tag, or by hand (Actions → deploy). It connects to the host, checks out the tag and runs `infra/scripts/deploy.sh`. Production is the same job behind the `production` environment's approval. Until H-26 is done it reports that there is nothing to deploy to.
 
 ## First time on an app host
 1. Env files, mode 600, from `infra/docker/env/`: `prod.env`, `web.env`, `edge.env` in `/etc/rekebo/`. `INTERNAL_API_TOKEN` is the same in `prod.env` and `web.env`.

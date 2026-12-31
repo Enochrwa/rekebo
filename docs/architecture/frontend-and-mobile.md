@@ -10,22 +10,15 @@
 
 ## 2. Web (`frontend/`, Next.js App Router)
 
-### Route groups
+### Routes
 
 ```
-src/app/
-  (public)/                 SSR/ISR, indexable, minimal JS
-    [slug]/                 Duka page  → rekebo.com/akim   (see reserved slugs)
-    p/[code]/               Redacted public Passport (QR landing)
-    find/                   Search + results (list default)
-  (auth)/login, verify
-  (app)/                    Customer web app (client-heavy, authenticated)
-    devices/, requests/, quotes/, tickets/, settings/
-  (dash)/dashboard/[business]/   Shop dashboard (Duka dashboard)
-    requests, quotes, tickets, catalog, customers, insights, team, settings
-  (admin)/admin/            Verification queue, moderation, audit (platform roles + MFA)
-  api/                      Only BFF helpers (cookie refresh, health); business logic stays in backend
-src/middleware.ts           host → tenant rewrite, locale negotiation, security headers/nonce
+src/pages/[slug].tsx      Duka page: server-rendered, ships no JavaScript
+src/pages/{p,q,s,t,w,devices}/   Other light public pages reached by link or QR code
+src/app/(app)/            Everything interactive: home, find, pricing, legal, account, me/, shop/, admin/, agent/, fleet/
+src/app/{robots,sitemap,manifest}.ts
+src/proxy.ts              CSP nonce and language addresses
+public/{sw.js,offline.html}
 ```
 
 ### Tenant URLs and reserved slugs (ADR-0009)
@@ -33,7 +26,8 @@ src/middleware.ts           host → tenant rewrite, locale negotiation, securit
 - Default: `rekebo.com/{slug}`. Premium: `{slug}.rekebo.com` (middleware rewrites host to the same route; canonical URL is the path form unless the business owns the subdomain as primary). Custom domains later via `business_domains`.
 - **Slug rules:** 3–32 chars, `[a-z0-9-]`, no leading/trailing hyphen, no double hyphen, unique, case-insensitive, **immutable except via admin rename with permanent 301 from the old slug**.
 - **Reserved list (never assignable; enforced in DB CHECK + app):** every top-level route name (`api, app, dashboard, admin, login, verify, find, p, s, help, about, terms, privacy, pricing, blog, press, careers, contact, status, static, assets, _next, well-known, robots, sitemap, favicon, manifest, sw`), locale codes (`rw, en, fr, sw`), country codes, `rekebo, www, mail, cdn, img, tiles, support, security`, and the 5,000 most-reported brand/offensive terms (list in `backend/app/modules/businesses/reserved_slugs.txt`). New top-level routes must be added to the list **before** merge.
-- Locale is **not** in shop URLs: language from cookie → `Accept-Language` → business default; `?hl=` override; `hreflang` alternates emitted. Platform pages (`/find`, `/help`) may use locale prefixes `/rw/…`.
+- Locale is **not** in shop URLs: language from cookie → `Accept-Language` → default. `/`, `/find`, `/pricing` and the legal pages also have `/rw`, `/en`, `/fr` addresses with `hreflang` alternates (`src/lib/locale-routes.ts`).
+- **Indexing policy:** a shop page is indexable when the shop is active, has a tier above `none`, a location, opening hours and at least one photo. Others send `noindex` and are left out of `sitemap.xml`. Token links and signed-in areas are disallowed in `robots.txt`.
 
 ### Data fetching
 
@@ -41,15 +35,7 @@ Server Components fetch public data (cached, tag-revalidated by `revalidateTag` 
 
 ### PWA
 
-Serwist service worker: precache shell, runtime cache for recent pages/API GETs (stale-while-revalidate), background-sync queue for mutations, offline fallback page ("No connection — your actions are saved"). Web manifest with icons, `display: standalone`. Install prompt only after first successful action.
-
-### Performance budgets (CI-enforced)
-
-Public page: ≤150 KB total transfer where possible, ≤100 KB gzipped JS, LCP ≤2.5 s on throttled 4G / Moto-G-class CPU, CLS <0.1. Images: AVIF/WebP, `srcset`, lazy; fonts: system stack first, one variable web font max with `font-display: swap`.
-
-### Accessibility and i18n QA
-
-axe in Playwright, keyboard paths, RTL-safe CSS logic (future-proof), pseudo-localisation build to catch hard-coded strings and overflow (Kinyarwanda strings run long).
+A small hand-written service worker (`public/sw.js`) keeps the offline notice and Next's hashed build files. It never stores pages or API answers, which can hold personal data. There is no background sync on the web, and the manifest has no icons yet, so browsers will not offer to install it.
 
 ## 3. Mobile (`mobile/`, Expo + React Native)
 
