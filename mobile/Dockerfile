@@ -1,4 +1,6 @@
 # Metro development server and a clean-room `check` target. Android binaries are built by EAS.
+# Installs the whole workspace: with a filtered install, shared packages cannot resolve
+# @babel/runtime under Jest.
 # Builds from the monorepo root (APP_DIR=mobile) or from the exported repository (APP_DIR=.).
 FROM node:22-bookworm-slim AS base
 ARG APP_DIR=.

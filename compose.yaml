@@ -115,7 +115,7 @@ services:
       context: .
       dockerfile: mobile/Dockerfile
       target: dev
-      args: { APP_DIR: "mobile", PNPM_FILTER: "mobile..." }
+      args: { APP_DIR: "mobile", PNPM_FILTER: "" }
     ports: ["8081:8081"]
     environment:
       # A phone must reach this machine by its LAN address, not localhost.
