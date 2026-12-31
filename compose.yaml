@@ -83,6 +83,12 @@ services:
   worker:
     <<: *backend
     command: ["python", "-m", "app.workers.runner"]
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.workers.health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
     depends_on:
       migrate: { condition: service_completed_successfully }
       redis: { condition: service_healthy }

@@ -18,7 +18,7 @@ from app.core.payments import PaymentProvider
 from app.db.replica import BEAT
 from app.db.session import get_sessionmaker
 from app.integrations.payments import build_payment_provider
-from app.workers import dispatcher
+from app.workers import dispatcher, health
 from app.workers import payments as collection
 from app.workers.handlers import build_deps, build_registry
 from app.workers.sweeps import sweep
@@ -50,6 +50,7 @@ async def run(
                 next_beat = loop.time() + HEARTBEAT_SECONDS
                 async with sessions() as session, session.begin():
                     await session.execute(text(BEAT))
+                health.beat()  # only after the database answered
             if loop.time() >= next_sweep:
                 next_sweep = loop.time() + SWEEP_EVERY_SECONDS
                 await sweep(sessions, settings)
