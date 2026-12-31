@@ -6,6 +6,7 @@ import { dayLabel, identifierLines } from '@/features/devices/lib';
 import { ChainBadge, Timeline } from '@/features/devices/timeline';
 import { apiBaseUrl } from '@/lib/env';
 import { ValueSummary } from '@/features/tradein/value';
+import { serverFetch } from '@/lib/server-fetch';
 
 /** A private share link: what the owner chose to show, until it expires or is revoked. */
 export const config = { maxDuration: 10, unstable_runtimeJS: false };
@@ -16,7 +17,7 @@ interface Props { locale: string; data: Shared | null; resale: Resale | null }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params, req, res }) => {
   const locale = resolveLocale(req.headers.cookie, req.headers['accept-language']);
-  const client = createApiClient({ baseUrl: apiBaseUrl(), clientId: 'web-ssr/0.1.0', fetch: ((r: Request) => fetch(r, { signal: AbortSignal.timeout(5000) })) as typeof fetch });
+  const client = createApiClient({ baseUrl: apiBaseUrl(), clientId: 'web-ssr/0.1.0', fetch: serverFetch });
   const r = await client.GET('/v1/public/shared/{token}', { params: { path: { token: String(params?.token ?? '') }, query: { lang: locale as 'rw' } } });
   res.setHeader('Vary', 'Cookie, Accept-Language');
   res.setHeader('Cache-Control', 'private, no-store');
