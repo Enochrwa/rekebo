@@ -12,7 +12,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 _TRACEPARENT = re.compile(r"^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$")
 log = structlog.get_logger()
 # Path segments that act as bearer capabilities must never reach the logs.
-_CAPABILITY_PATH = re.compile(r"(/public/requests/track/)[^/]+")
+_CAPABILITY_PATH = re.compile(r"(/public/(?:requests/track|shared)/)[^/]+")
 
 
 def loggable_path(path: str) -> str:

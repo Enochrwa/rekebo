@@ -151,6 +151,22 @@ async def stop(body: StopIn, session: DbSession, ctx: Ctx) -> Response:
 # --- provider webhooks ---------------------------------------------------------------------------
 
 
+def _secret_matches(supplied: str | None, *accepted: str | None) -> bool:
+    """Compare against the current secret and the one being retired (rotation without a gap)."""
+    matches = [
+        hmac.compare_digest((supplied or "").encode(), value.encode())
+        for value in accepted
+        if value
+    ]
+    return any(matches)
+
+
+# SMS providers can only call a URL, so the secret may arrive in the query string (the edge
+# redacts it from logs, see infra/caddy/Caddyfile). Anything that can set a header should.
+QuerySecret = Annotated[str | None, Query(max_length=200)]
+HeaderSecret = Annotated[str | None, Header(alias="X-Webhook-Secret", max_length=200)]
+
+
 @router.get("/webhooks/whatsapp", response_class=PlainTextResponse, tags=["webhooks"])
 async def whatsapp_subscribe(
     ctx: Ctx,
@@ -247,12 +263,14 @@ async def sms_inbound(
     session: DbSession,
     ctx: Ctx,
     background: BackgroundTasks,
-    secret: Annotated[str, Query(max_length=200)],
+    secret: QuerySecret = None,
+    header_secret: HeaderSecret = None,
 ) -> Response:
     expected = ctx.settings.sms_inbound_secret
     if not expected:
         raise NotFound("webhook.disabled")
-    if not hmac.compare_digest(secret.encode(), expected.encode()):
+    previous = ctx.settings.sms_inbound_secret_previous
+    if not _secret_matches(header_secret or secret, expected, previous):
         raise Forbidden("webhook.bad_signature")
     form = parse_qs((await request.body()).decode(errors="replace"))
     sender = form.get("from", [""])[0]
@@ -274,10 +292,12 @@ async def sms_delivery_report(
     request: Request,
     session: DbSession,
     ctx: Ctx,
-    secret: Annotated[str, Query(max_length=200)],
+    secret: QuerySecret = None,
+    header_secret: HeaderSecret = None,
 ) -> Response:
     expected = ctx.settings.sms_dlr_secret
-    if not expected or not hmac.compare_digest(secret.encode(), expected.encode()):
+    previous = ctx.settings.sms_dlr_secret_previous
+    if not expected or not _secret_matches(header_secret or secret, expected, previous):
         raise Forbidden("webhook.bad_signature")
     form = parse_qs((await request.body()).decode(errors="replace"))
     ref = form.get("id", [""])[0]
