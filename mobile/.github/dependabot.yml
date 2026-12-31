@@ -3,8 +3,8 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
-        groups:
-          expo: { patterns: ['expo*', 'react-native*', '@expo/*'] }
+    groups:
+      expo: { patterns: ['expo*', 'react-native*', '@expo/*'] }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
