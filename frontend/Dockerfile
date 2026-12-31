@@ -1,6 +1,6 @@
 # Builds from the monorepo root (APP_DIR=frontend) or from the exported repository (APP_DIR=.).
 # NEXT_PUBLIC_* values are compiled into the bundle: pass them as build args.
-FROM node:22-bookworm-slim AS base
+FROM node:26-bookworm-slim AS base
 ARG APP_DIR=.
 ARG PNPM_FILTER=""
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 COREPACK_HOME=/opt/corepack
@@ -31,7 +31,7 @@ ARG REKEBO_ROOT_DOMAIN=""
 RUN for v in $(env | grep -E '^(NEXT_PUBLIC_|REKEBO_)[A-Z_]+=$' | cut -d= -f1); do unset "$v"; done; \
     cd "$APP_DIR" && pnpm build && mkdir -p public
 
-FROM node:22-bookworm-slim AS prod
+FROM node:26-bookworm-slim AS prod
 ARG APP_DIR=.
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
 WORKDIR /app
