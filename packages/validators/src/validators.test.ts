@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isValidImei, moneySchema, normalisePhone, publicCodeSchema, slugSchema } from './index.ts';
+import { isValidImei, normalisePhone } from './index.ts';
+import { moneySchema, publicCodeSchema, slugSchema } from './schemas.ts';
 
 test('phone normalisation', () => {
   assert.equal(normalisePhone('0788 123 456'), '+250788123456');

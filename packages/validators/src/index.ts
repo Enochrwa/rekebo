@@ -1,4 +1,5 @@
-import { z } from 'zod';
+// No zod here: apps import this entry, and the library costs cheap phones about 500 KB of source.
+// The schemas live in `@rekebo/validators/schemas`.
 import reservedSlugs from './reserved-slugs.json' with { type: 'json' };
 
 /** Normalise Rwandan and international phone input to E.164; returns null if not plausible. */
@@ -13,37 +14,7 @@ export function normalisePhone(input: string, defaultCountryCode = '250'): strin
   return /^\+[1-9]\d{7,14}$/.test(e164) ? e164 : null;
 }
 
-export const phoneSchema = z
-  .string()
-  .transform((v, ctx) => {
-    const n = normalisePhone(v);
-    if (!n) ctx.addIssue({ code: 'custom', message: 'phone.invalid' });
-    return n ?? z.NEVER;
-  });
-
 export const RESERVED_SLUGS: ReadonlySet<string> = new Set(reservedSlugs);
-
-/** 3–32 chars, [a-z0-9-], no leading/trailing/double hyphen, not reserved (ADR-0009). */
-export const slugSchema = z
-  .string()
-  .transform((s) => s.trim().toLowerCase())
-  .pipe(
-    z
-      .string()
-      .min(3, 'slug.too_short')
-      .max(32, 'slug.too_long')
-      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug.invalid')
-      .refine((s) => !RESERVED_SLUGS.has(s), 'slug.reserved'),
-  );
-
-/** Money: whole currency units + ISO 4217 code (ADR-0010). No floats. */
-export const moneySchema = z.object({
-  amount: z.number().int().nonnegative(),
-  currency: z.string().length(3).regex(/^[A-Z]{3}$/),
-});
-export type Money = z.infer<typeof moneySchema>;
-
-export const publicCodeSchema = z.string().regex(/^[0-9A-HJKMNP-TV-Z]{12}$/, 'public_code.invalid');
 
 /** Luhn check for 15-digit IMEIs. */
 export function isValidImei(imei: string): boolean {
@@ -66,11 +37,6 @@ export function normaliseOtpCode(input: string): string | null {
   return /^\d{6}$/.test(digits) ? digits : null;
 }
 
-export const otpCodeSchema = z.string().transform((v, ctx) => {
-  const n = normaliseOtpCode(v);
-  if (!n) ctx.addIssue({ code: 'custom', message: 'otp.format' });
-  return n ?? z.NEVER;
-});
 export * from './model-profile.ts';
 
 export * from './price-list.ts';
