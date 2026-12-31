@@ -276,3 +276,105 @@ Never cut: tenant isolation tests, consent ledger, backups, idempotency, Truth L
 ## 6. Stage gates → what we measure
 
 Baseline analytics events are added in S6 so every gate in `01-product-requirements.md` §4 is measurable by SQL: weekly active shops, quotes per request, time to first quote, acceptance rate, devices registered, verified service events, 90-day owner retention, dispute rate.
+
+## 7. Sprints 25 onwards (added 2026-12-30 after a codebase review)
+
+Order matters more than dates. S25 comes before launch. Social work (S29 to S33) goes beyond the Stage 1 to 8 map and adds to risk R12, so start it only when pilot shops are active. Same capacity and Definition of Done as above.
+
+| Sprint | Nominal dates | Theme |
+|---|---|---|
+| S25 | Nov 22 – Dec 3, 2027 | Correctness and security fixes |
+| S26 | Dec 6 – Dec 17 | Standalone repositories and Docker |
+| S27 | Dec 20 – Dec 31 | Delivery and operations |
+| S28 | Jan 3 – Jan 14, 2028 | Discoverability, size budget, documentation |
+| S29 | Jan 17 – Jan 28 | Follow, consent and feed |
+| S30 | Jan 31 – Feb 11 | New arrivals |
+| S31 | Feb 14 – Feb 25 | Community |
+| S32 | Feb 28 – Mar 10 | Sponsored promotion |
+| S33 | Mar 13 – Mar 24 | Deals, events and more categories |
+
+### Sprint 25 — Correctness and security fixes ~21 pts
+- S25-01 — Web voice recording is blocked by `Permissions-Policy: microphone=()` in `next.config.ts`; allow `self` and test in a browser (1)
+- S25-02 — `alembic check` fails: `migrations/env.py` does not import the commission model, so autogenerate proposes dropping `commission_reviews`; fix it and the remaining drift, then run the check in CI (3)
+- S25-03 — Webhook secrets travel in the query string (`sms-inbound`, `sms-dlr`) and Caddy logs request URIs; redact in the log format and rotate the secrets (2)
+- S25-04 — Web Content-Security-Policy (planned for S11, still missing) (3)
+- S25-05 — Edge or application rate limits for public endpoints; the Caddyfile has none (3)
+- S25-06 — Metrics are per process while gunicorn runs several workers; aggregate them (3)
+- S25-07 — Clear the Pillow advisory (CVE-2026-137940) and `pnpm audit` highs; make `pip-audit` blocking (3)
+- S25-08 — Find the handle that keeps Jest open and remove `forceExit` (1)
+- S25-09 — Speed up database tests (152 took about 290 s locally): template database or parallel run (2)
+
+Exit: `alembic check` and audits pass in CI; voice records in a real browser.
+
+### Sprint 26 — Standalone repositories and Docker ~20 pts
+> Built 2026-12-30 on `chore/S26-standalone-docker`. Images are verified only by the `docker` workflow; check its run before closing.
+
+- S26-01 — Per-app workflows, hooks, ignore files and settings (5)
+- S26-02 — `tools/export-repo.mjs`, drift check and `standalone` workflow (5)
+- S26-03 — Backend and web production images; mobile Metro and check image; `.dockerignore` (5)
+- S26-04 — Root and per-app Compose with health checks, migrations, worker and file watch (5)
+
+Exit: `docker` and `standalone` workflows green; `docker compose up --build --watch` works on a developer machine.
+
+### Sprint 27 — Delivery and operations ~21 pts
+- S27-01 — Create the three repositories from the export; branch protection, secrets, variables (3)
+- S27-02 — Contract sync: backend publishes `openapi.json` and reserved slugs; web and mobile open an update PR (4)
+- S27-03 — One source for shared packages after the split (publish to GitHub Packages), so i18n and validators cannot drift (5)
+- S27-04 — Deploy workflows for staging and production with rollback (H-26) (5)
+- S27-05 — Secret files for JWT and Passport keys in production Compose; worker health check from the heartbeat (2)
+- S27-06 — Alert relay to the on-call phone (H-25) (2)
+
+Exit: a tagged release reaches staging from each repository.
+
+### Sprint 28 — Discoverability, size budget, documentation ~22 pts
+- S28-01 — `robots.txt`, `sitemap.xml`, indexing policy (shop-features-backlog §3) (3)
+- S28-02 — Locale-prefixed platform pages with `hreflang` (3)
+- S28-03 — Service worker and offline page; documented in A7 but not built (5)
+- S28-04 — Make room in the Android bundle (about 4,640 of 4,800 KB) before social screens (5)
+- S28-05 — Documentation matches the code: README status, ADR index (0037, 0041–0043 missing), Ansible and workflows that do not exist, Redis rate limiting, route groups (3)
+- S28-06 — Kinyarwanda for launch-critical screens (3,587 of 3,606 keys awaiting) (3)
+
+### Sprint 29 — Follow, consent and feed ~21 pts
+- S29-01 — ADR-0046: social objects, ranking, moderation, retention (2)
+- S29-02 — Follow shops, device models and categories (4)
+- S29-03 — Separate, revocable marketing consent per channel, with proof and source (4)
+- S29-04 — Marketing send rules: none 19:00–07:00 without explicit agreement; free stop/unsubscribe words and links in at least two languages; stop within 24 h and confirm; sender and data source shown (RURA 001/R/STD-CMR/RURA/018, articles 7 and 9–15) (5)
+- S29-05 — In-app feed, newest first, from followed items (web and mobile) (6)
+
+Exit: a follower sees a shop's post; nobody gets a promotion without opting in.
+
+### Sprint 30 — New arrivals ~22 pts
+- S30-01 — Arrival posts by verified shops: phone, laptop, shoes, clothes; photos, price, stock, condition (5)
+- S30-02 — Categories for footwear and clothing, as data (2)
+- S30-03 — Upcoming drops with "Notify me" and a countdown (5)
+- S30-04 — Notify matching followers (push and in-app first; frequency cap) (4)
+- S30-05 — Restock and price-drop alerts on saved items (4)
+- S30-06 — "You own an older model" suggestion from My Devices, opt-in only, linked to trade-in (2)
+
+### Sprint 31 — Community ~22 pts
+- S31-01 — Before-and-after repair stories, published only with the customer's consent, metadata stripped (6)
+- S31-02 — Public questions and answers on posts, with report, block and a moderation queue; 24 h complaint acknowledgement (7)
+- S31-03 — Saves, helpful marks and share cards for WhatsApp status (5)
+- S31-04 — Shop page tab for posts with a small post view counter, keeping the no-JavaScript public page (4)
+
+### Sprint 32 — Sponsored promotion ~21 pts
+- S32-01 — Campaigns with budget, district and category targeting; no targeting from private device or repair data (7)
+- S32-02 — Always labelled "Sponsored"; verified shops only; never outranks quality thresholds or hides reviews (business rule 5) (3)
+- S32-03 — Staff approval and prohibited-content rules (4)
+- S32-04 — Manual mobile-money billing and honest reports (views, taps, enquiries) (7)
+
+### Sprint 33 — Deals, events and more categories ~22 pts
+- S33-01 — Group deals: a price unlocks when enough buyers commit; no money held by Rekebo (7)
+- S33-02 — Repair days and e-waste drop-off events with sign-up (5)
+- S33-03 — Repairability notes per model from verified repairs, above the Stage 8 data bar (5)
+- S33-04 — Cobbler and tailor repair requests through the existing quote flow (5)
+
+Later, only with evidence of demand: short video, live selling, creator referrals.
+
+### New human tasks
+| Id | Task | Blocks |
+|---|---|---|
+| H-103 | Revoke the GitHub token pasted in chat for this review, and every earlier one still open | Repository safety |
+| H-104 | Counsel: how the RURA unsolicited-communications rules (article 6 is broadly worded) and Law 058/2021 apply to opted-in promotions and in-app posts | S29 sends |
+| H-105 | Counsel: whether shops need an e-waste licence under RURA regulation 002 of 2018, or its successor | Refurbishing and drop-off events |
+| H-106 | Approve WhatsApp marketing templates and check current Meta pricing and limits | WhatsApp promotions |

@@ -1,0 +1,42 @@
+# Needs repository variable BACKEND_REPOSITORY (owner/name) and, if it is private, the secret
+# BACKEND_REPO_TOKEN (fine-grained, read-only contents). Skipped until the variable is set.
+name: e2e
+on:
+  push: { branches: [main] }
+  pull_request: {}
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  e2e:
+    if: vars.BACKEND_REPOSITORY != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      E2E_BACKEND_DIR: ${{ github.workspace }}/.backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.BACKEND_REPOSITORY }}
+          token: ${{ secrets.BACKEND_REPO_TOKEN || github.token }}
+          path: .backend
+      - uses: astral-sh/setup-uv@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: uv sync --frozen
+        working-directory: .backend
+      - run: .backend/scripts/db-setup-test.sh
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e

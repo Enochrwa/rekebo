@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules/
+.pnpm-store/
+coverage/
+*.tsbuildinfo
+.expo/
+ios/
+android/
+dist/
+*.apk
+*.aab
+*.ipa
+google-services.json

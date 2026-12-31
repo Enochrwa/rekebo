@@ -2,7 +2,6 @@
 
 import json
 from datetime import timedelta
-from pathlib import Path
 from uuid import UUID
 
 import pytest
@@ -16,12 +15,13 @@ from app.workers import cheki as flows
 from sqlalchemy import text
 
 from tests.conftest import auth, sign_in
+from tests.layout import FIXTURES
 from tests.marketplace.test_listings import _published, _shop, key
 from tests.s3 import category_id, lookups, staff_sign_in
 
 pytestmark = pytest.mark.db
 
-FIXTURE = Path(__file__).parents[3] / "packages/validators/fixtures/cheki.json"
+FIXTURE = FIXTURES / "cheki.json"
 
 
 def test_outcome_rules_match_the_shared_fixture() -> None:

@@ -1,16 +1,15 @@
 """The same cases drive the web and mobile preview (packages/validators/fixtures/grading.json)."""
 
 import json
-from pathlib import Path
 
 import pytest
 from app.modules.marketplace.service.grading import Checks, overstates, supported_grade
 from app.modules.push.service.copy import topic_of, words
 from app.modules.push.service.routes import path_for
 
-CASES = json.loads(
-    (Path(__file__).parents[3] / "packages/validators/fixtures/grading.json").read_text()
-)
+from tests.layout import FIXTURES
+
+CASES = json.loads((FIXTURES / "grading.json").read_text())
 
 
 @pytest.mark.parametrize("case", CASES)

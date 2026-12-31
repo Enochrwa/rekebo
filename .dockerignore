@@ -1,0 +1,18 @@
+# Used when an image is built from the monorepo root (frontend and mobile).
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+**/secrets
+**/node_modules
+**/.venv
+**/__pycache__
+**/.next
+**/.expo
+**/.turbo
+**/*.tsbuildinfo
+**/playwright-report
+**/test-results
+**/.data
+.git

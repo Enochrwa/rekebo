@@ -22,6 +22,8 @@ from app.core.security import (
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from starlette.requests import Request
 
+from tests.layout import FIXTURES
+
 
 def _keyring(kid: str = "k1", key: Ed25519PrivateKey | None = None, **kw) -> JwtKeyring:  # type: ignore[no-untyped-def]
     return JwtKeyring(
@@ -129,7 +131,7 @@ def test_token_helpers() -> None:
     assert all(len(c) == 6 and c.isdigit() for c in codes) and len(codes) > 150
 
 
-FIXTURE = Path(__file__).resolve().parents[3] / "packages/validators/fixtures/phone-cases.json"
+FIXTURE = FIXTURES / "phone-cases.json"
 
 
 @pytest.mark.skipif(not FIXTURE.exists(), reason="shared fixture added with the validators package")

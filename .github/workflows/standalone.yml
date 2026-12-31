@@ -1,0 +1,35 @@
+# Each app must still work once exported to its own repository.
+name: standalone
+on:
+  pull_request: {}
+  push: { branches: ['chore/S26-**'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { app: [frontend, mobile] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/check-standalone.mjs
+      - run: node tools/export-repo.mjs ${{ matrix.app }} "$RUNNER_TEMP/out"
+      - working-directory: ${{ runner.temp }}/out
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm lint
+          pnpm -r --include-workspace-root typecheck
+          pnpm -r --include-workspace-root test
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: node tools/export-repo.mjs backend "$RUNNER_TEMP/out"
+      - working-directory: ${{ runner.temp }}/out
+        run: |
+          uv sync --frozen
+          uv run ruff check . && uv run mypy && uv run lint-imports
+          uv run pytest -q tests/unit

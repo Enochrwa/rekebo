@@ -33,6 +33,26 @@ Rekebo gives every repair shop, technician, parts seller and second-hand dealer 
 4. **Rwanda data residency** by default (Law No. 058/2021).
 5. **One workflow, many categories** — Discover → Request → Quote → Agree → Deliver → Verify → Review → Pay is category-neutral; categories are data, not code.
 
+## Docker
+
+```bash
+docker compose up --build --watch        # web :3000, API :8000/docs, mail :8025, sign-in code 123456
+docker compose exec api pytest -q        # backend tests inside the stack
+LAN_IP=192.168.x.x API_BIND=0.0.0.0 docker compose --profile mobile up --build --watch   # adds Metro :8081
+```
+
+The API port is bound to this machine only unless `API_BIND` says otherwise: the development stack uses a fixed sign-in code.
+
+## Separate repositories
+
+```bash
+node tools/export-repo.mjs backend  ../rekebo-backend
+node tools/export-repo.mjs frontend ../rekebo-web
+node tools/export-repo.mjs mobile   ../rekebo-mobile
+```
+
+Run `git init` in each. Each gets its own workflows, Docker files and settings (web and mobile also get the shared `packages/`). After the split, shared code and `contract/openapi.json` no longer sync by themselves (S27).
+
 ## Quick start
 
 ```bash

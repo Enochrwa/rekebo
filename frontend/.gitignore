@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules/
+.pnpm-store/
+coverage/
+*.tsbuildinfo
+.next/
+out/
+playwright-report/
+test-results/
+lhci/

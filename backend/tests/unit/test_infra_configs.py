@@ -2,11 +2,11 @@
 
 import json
 import re
-from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[3]
+from tests.layout import BACKEND, ROOT
+
 INFRA = ROOT / "infra"
 
 
@@ -15,8 +15,8 @@ def _metric_names(text: str) -> set[str]:
 
 
 def _emitted() -> set[str]:
-    src = (ROOT / "backend/app/api/metrics.py").read_text() + (
-        ROOT / "backend/app/core/metrics.py"
+    src = (BACKEND / "app/api/metrics.py").read_text() + (
+        BACKEND / "app/core/metrics.py"
     ).read_text()
     src += (INFRA / "backup/backup.sh").read_text()
     names = _metric_names(src)
@@ -73,8 +73,8 @@ def test_edge_never_publishes_operational_endpoints() -> None:
 
 
 def test_container_image_can_actually_start() -> None:
-    dockerfile = (ROOT / "backend/Dockerfile").read_text()
-    pyproject = (ROOT / "backend/pyproject.toml").read_text()
+    dockerfile = (BACKEND / "Dockerfile").read_text()
+    pyproject = (BACKEND / "pyproject.toml").read_text()
     if "gunicorn" in dockerfile:
         assert "gunicorn" in pyproject, "the image starts gunicorn but it is not a dependency"
     assert ":latest" not in dockerfile
