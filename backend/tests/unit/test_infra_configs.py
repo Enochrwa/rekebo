@@ -18,6 +18,7 @@ def _emitted() -> set[str]:
     src = (BACKEND / "app/api/metrics.py").read_text() + (
         BACKEND / "app/core/metrics.py"
     ).read_text()
+    src += (BACKEND / "app/core/rate_limit.py").read_text()
     src += (INFRA / "backup/backup.sh").read_text()
     names = _metric_names(src)
     # histogram series are emitted with suffixes

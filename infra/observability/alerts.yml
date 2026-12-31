@@ -56,6 +56,13 @@ groups:
         annotations:
           summary: "More than 400 sign-in codes requested in an hour (abuse or provider loop)"
           runbook: docs/runbooks/otp-provider-outage.md
+      - alert: ManyRequestsRateLimited
+        expr: sum by (bucket) (rate(rekebo_rate_limited_total[5m])) > 1
+        for: 10m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Rate limits refusing {{ $labels.bucket }} requests: a flood, or a limit set too low"
+          runbook: docs/runbooks/incident-triage.md
   - name: rekebo-hosts
     rules:
       - alert: DiskAlmostFull
