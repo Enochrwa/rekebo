@@ -39,8 +39,11 @@ COPY --from=build --chown=node:node /repo/${APP_DIR}/.next/standalone ./
 COPY --from=build --chown=node:node /repo/${APP_DIR}/.next/static ./${APP_DIR}/.next/static
 COPY --from=build --chown=node:node /repo/${APP_DIR}/public ./${APP_DIR}/public
 WORKDIR /app/${APP_DIR}
+# The root filesystem is read-only in production and the app's path differs between the monorepo
+# and the exported repository, so the cache is a link into /tmp that works for both.
+RUN rm -rf .next/cache && ln -s /tmp/next-cache .next/cache
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=15s --timeout=4s --retries=5 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:3000/manifest.webmanifest').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-CMD ["node", "server.js"]
+CMD ["sh", "-c", "mkdir -p /tmp/next-cache && exec node server.js"]
