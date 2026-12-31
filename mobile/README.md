@@ -36,7 +36,8 @@ An Android intent filter can match a path *prefix*, not "any first segment excep
 | `EXPO_TOKEN` (GitHub secret) | An Expo access token for the project. |
 | `EAS_PROJECT_ID` (EAS variable) | The Expo project id; read by `app.config.js` for push tokens. |
 | `GOOGLE_SERVICES_JSON` (EAS **file** secret) | Firebase `google-services.json`, needed by Android push (FCM). |
-| `EXPO_PUBLIC_API_URL` (EAS variable) | The API base URL for that profile. |
+| `EXPO_PUBLIC_API_URL` (EAS variable) | The API base URL for that profile. A `production` build fails without an `https` one. |
+| `EXPO_PUBLIC_WEB_URL` (EAS variable) | The website, for shared links. Defaults to `https://rekebo.com`. |
 
 Optionally set `EXPO_ACCESS_TOKEN` on the API so the Expo push service is called with an authenticated token.
 

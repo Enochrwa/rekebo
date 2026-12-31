@@ -11,9 +11,10 @@ import { push } from '@/lib/nav';
 import { Banner, Button, Chip, ErrorBanner, Heading, Loading, Muted, RetryBlock, useTheme } from '@/ui';
 import { ListingCheki } from '@/features/cheki/Customer';
 import { ChecksList, GradePair } from './common';
+import { webBaseUrl } from '@/lib/api';
 
 const REASONS = ['not_as_described', 'suspected_stolen', 'scam', 'already_sold', 'other'] as const;
-const WEB = (process.env.EXPO_PUBLIC_WEB_URL ?? 'https://rekebo.com').replace(/\/$/, '');
+const WEB = webBaseUrl();
 
 export function ListingScreen({ id }: { id: string }) {
   const { t, locale } = useI18n();
