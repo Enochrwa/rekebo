@@ -20,6 +20,15 @@ jobs:
           tags: |
             type=ref,event=tag
             type=sha
+      # An image built without these would send every visitor to localhost.
+      - name: The public addresses are set
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          API: ${{ vars.NEXT_PUBLIC_API_URL }}
+          SITE: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+        run: |
+          case "$API" in https://*) ;; *) echo "::error::Set the NEXT_PUBLIC_API_URL repository variable (https)"; exit 1;; esac
+          case "$SITE" in https://*) ;; *) echo "::error::Set the NEXT_PUBLIC_SITE_URL repository variable (https)"; exit 1;; esac
       - uses: docker/build-push-action@v6
         with:
           context: .
@@ -31,3 +40,9 @@ jobs:
           build-args: |
             NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }}
             NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}
+            NEXT_PUBLIC_PLAY_STORE_URL=${{ vars.NEXT_PUBLIC_PLAY_STORE_URL }}
+            NEXT_PUBLIC_MAP_STYLE_URL=${{ vars.NEXT_PUBLIC_MAP_STYLE_URL }}
+            NEXT_PUBLIC_LEGAL_REVIEWED=${{ vars.NEXT_PUBLIC_LEGAL_REVIEWED }}
+            NEXT_PUBLIC_LEGAL_UPDATED=${{ vars.NEXT_PUBLIC_LEGAL_UPDATED }}
+            NEXT_PUBLIC_PRIVACY_EMAIL=${{ vars.NEXT_PUBLIC_PRIVACY_EMAIL }}
+            REKEBO_ROOT_DOMAIN=${{ vars.REKEBO_ROOT_DOMAIN }}
