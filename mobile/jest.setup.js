@@ -15,6 +15,19 @@ jest.mock('@tanstack/react-query', () => {
   return { ...actual, QueryClient: TrackedQueryClient };
 });
 
+// Freshness and cleanup timers must never be what keeps the process alive.
+const { timeoutManager } = jest.requireActual('@tanstack/react-query');
+const unreffed = (timer) => {
+  timer?.unref?.();
+  return timer;
+};
+timeoutManager.setTimeoutProvider({
+  setTimeout: (fn, ms) => unreffed(setTimeout(fn, ms)),
+  clearTimeout: (id) => clearTimeout(id),
+  setInterval: (fn, ms) => unreffed(setInterval(fn, ms)),
+  clearInterval: (id) => clearInterval(id),
+});
+
 afterAll(() => {
   for (const client of mockClients) client.clear();
   mockClients.clear();
