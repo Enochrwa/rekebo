@@ -13,7 +13,15 @@ jobs:
       - run: docker compose --profile mobile config --quiet
       - run: docker build --target prod backend
       - run: docker build -f frontend/Dockerfile --target prod --build-arg APP_DIR=frontend --build-arg PNPM_FILTER=frontend... .
-      - run: docker build -f mobile/Dockerfile --target check --build-arg APP_DIR=mobile --build-arg PNPM_FILTER=mobile... .
+      - name: Lint, typecheck and test the mobile app in its image
+        run: |
+          set -o pipefail
+          docker build --progress=plain -f mobile/Dockerfile --target check --build-arg APP_DIR=mobile --build-arg PNPM_FILTER=mobile... . 2>&1 | tee build.log || {
+            # Surface the cause on the run summary, not only deep in the log.
+            tail="$(grep -E '● [^C]|Tests:|Test Suites:|error|Error:|ERR|Exceeded' build.log | grep -v console.error | head -40)"
+            echo "::error::${tail//$'\n'/%0A}"
+            exit 1
+          }
       - name: The stack starts and answers
         run: |
           docker compose up -d --build --wait api
