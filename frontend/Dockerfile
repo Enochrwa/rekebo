@@ -10,10 +10,9 @@ RUN mkdir -p /pnpm && chown -R node:node /repo /pnpm /opt/corepack
 USER node
 
 FROM base AS deps
-COPY --chown=node:node pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN pnpm fetch
+# A plain install on purpose: `pnpm fetch` + `--offline` left shared packages unable to resolve.
 COPY --chown=node:node . .
-RUN pnpm install --frozen-lockfile --offline ${PNPM_FILTER:+--filter "$PNPM_FILTER"}
+RUN pnpm install --frozen-lockfile ${PNPM_FILTER:+--filter "$PNPM_FILTER"}
 
 FROM deps AS dev
 ENV APP_DIR=${APP_DIR}
