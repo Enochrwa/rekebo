@@ -3,7 +3,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import DateTime, ForeignKey, Integer, SmallInteger, String
+from sqlalchemy import DateTime, ForeignKey, Integer, SmallInteger, String, UniqueConstraint
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -14,6 +14,7 @@ UUIDType = PG_UUID(as_uuid=True)
 
 class CityPlan(IdMixin, TimestampMixin, Base):
     __tablename__ = "city_plans"
+    __table_args__ = (UniqueConstraint("district_id", name="city_plans_district_id_key"),)
 
     district_id: Mapped[UUID] = mapped_column(
         UUIDType, ForeignKey("admin_areas.id", ondelete="CASCADE")

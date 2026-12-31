@@ -4,7 +4,16 @@
 from datetime import date, datetime
 from uuid import UUID
 
-from sqlalchemy import BigInteger, Date, DateTime, Integer, String
+from sqlalchemy import (
+    BigInteger,
+    Date,
+    DateTime,
+    ForeignKeyConstraint,
+    Index,
+    Integer,
+    String,
+    text,
+)
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -26,6 +35,22 @@ class Deposit(IdMixin, TimestampMixin, Base):
     """What a shop asked a customer to put on hold for one milestone of one repair."""
 
     __tablename__ = "deposits"
+    __table_args__ = (
+        ForeignKeyConstraint(["business_id"], ["businesses.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["ticket_id"], ["tickets.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["requested_by"], ["users.id"], ondelete="SET NULL"),
+        ForeignKeyConstraint(["payee_user_id"], ["users.id"], ondelete="SET NULL"),
+        ForeignKeyConstraint(["settled_dispute_id"], ["disputes.id"], ondelete="RESTRICT"),
+        Index("ix_deposits_business", "business_id", "created_at"),
+        Index("ix_deposits_ticket", "ticket_id", "created_at"),
+        Index(
+            "uq_deposits_live_milestone",
+            "ticket_id",
+            "milestone",
+            unique=True,
+            postgresql_where=text("status IN ('requested','held')"),
+        ),
+    )
 
     business_id: Mapped[UUID] = _uuid()
     ticket_id: Mapped[UUID] = _uuid()
@@ -56,6 +81,31 @@ class MoneyTransfer(IdMixin, TimestampMixin, Base):
     A refund of an unapplied invoice payment (S16) has `intent_id` instead of `deposit_id`."""
 
     __tablename__ = "money_transfers"
+    __table_args__ = (
+        ForeignKeyConstraint(["business_id"], ["businesses.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["deposit_id"], ["deposits.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["intent_id"], ["payment_intents.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["initiated_by"], ["users.id"], ondelete="SET NULL"),
+        Index("ix_money_transfers_business", "business_id"),
+        Index("ix_money_transfers_deposit", "deposit_id", "created_at"),
+        Index(
+            "ix_money_transfers_due",
+            "next_check_at",
+            postgresql_where=text("status IN ('created','pending')"),
+        ),
+        Index(
+            "uq_money_transfers_open_collect",
+            "deposit_id",
+            unique=True,
+            postgresql_where=text("kind = 'collect' AND status IN ('created','pending')"),
+        ),
+        Index(
+            "uq_money_transfers_open_invoice_refund",
+            "intent_id",
+            unique=True,
+            postgresql_where=text("status IN ('created','pending')"),
+        ),
+    )
 
     business_id: Mapped[UUID] = _uuid()
     deposit_id: Mapped[UUID | None] = _uuid(nullable=True)
@@ -83,6 +133,7 @@ class MoneyTransfer(IdMixin, TimestampMixin, Base):
 
 class ReconciliationRun(IdMixin, Base):
     __tablename__ = "reconciliation_runs"
+    __table_args__ = (ForeignKeyConstraint(["created_by"], ["users.id"], ondelete="SET NULL"),)
 
     provider: Mapped[str] = mapped_column(String(20), nullable=False)
     period_from: Mapped[date] = mapped_column(Date, nullable=False)
@@ -96,6 +147,11 @@ class ReconciliationRun(IdMixin, Base):
 
 class ReconciliationItem(IdMixin, Base):
     __tablename__ = "reconciliation_items"
+    __table_args__ = (
+        ForeignKeyConstraint(["run_id"], ["reconciliation_runs.id"], ondelete="CASCADE"),
+        ForeignKeyConstraint(["resolved_by"], ["users.id"], ondelete="SET NULL"),
+        Index("ix_reconciliation_items_run", "run_id"),
+    )
 
     run_id: Mapped[UUID] = _uuid()
     reference: Mapped[str] = mapped_column(String(40), nullable=False)

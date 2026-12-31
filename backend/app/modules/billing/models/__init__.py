@@ -7,9 +7,12 @@ from sqlalchemy import (
     CheckConstraint,
     DateTime,
     ForeignKey,
+    ForeignKeyConstraint,
     Index,
     Integer,
     String,
+    UniqueConstraint,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
@@ -63,16 +66,25 @@ class BillingSettings(IdMixin, TimestampMixin, Base):
 
 class BillingAccount(IdMixin, TimestampMixin, Base):
     __tablename__ = "billing_accounts"
+    __table_args__ = (
+        ForeignKeyConstraint(["business_id"], ["businesses.id"], ondelete="RESTRICT"),
+        UniqueConstraint("business_id", name="uq_billing_accounts_business"),
+    )
 
-    business_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False, unique=True)
+    business_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
     proof_unlocked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     pilot_ends_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Subscription(IdMixin, TimestampMixin, Base):
     __tablename__ = "subscriptions"
+    __table_args__ = (
+        ForeignKeyConstraint(["business_id"], ["businesses.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["plan_id"], ["plans.id"], ondelete="RESTRICT"),
+        UniqueConstraint("business_id", name="uq_subscriptions_business"),
+    )
 
-    business_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False, unique=True)
+    business_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
     plan_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
     status: Mapped[str] = mapped_column(String(10), nullable=False)
     period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
@@ -84,6 +96,24 @@ class Subscription(IdMixin, TimestampMixin, Base):
 
 class Invoice(IdMixin, TimestampMixin, Base):
     __tablename__ = "invoices"
+    __table_args__ = (
+        ForeignKeyConstraint(["business_id"], ["businesses.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["plan_id"], ["plans.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["decided_by"], ["users.id"], ondelete="SET NULL"),
+        Index("ix_invoices_business", "business_id", "created_at"),
+        Index(
+            "uq_invoices_momo_txn",
+            "momo_txn_id",
+            unique=True,
+            postgresql_where=text("status IN ('submitted','paid')"),
+        ),
+        Index(
+            "uq_invoices_one_unpaid",
+            "business_id",
+            unique=True,
+            postgresql_where=text("status IN ('open','submitted')"),
+        ),
+    )
 
     business_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
     plan_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
@@ -104,6 +134,12 @@ class ProofWindow(IdMixin, TimestampMixin, Base):
     """One paid month of the Rekebo Proof guarantee."""
 
     __tablename__ = "proof_windows"
+    __table_args__ = (
+        ForeignKeyConstraint(["business_id"], ["businesses.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["invoice_id"], ["invoices.id"], ondelete="RESTRICT"),
+        Index("ix_proof_windows_due", "status", "ends_at"),
+        UniqueConstraint("invoice_id", "starts_at", name="uq_proof_windows_invoice"),
+    )
 
     business_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
     invoice_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)

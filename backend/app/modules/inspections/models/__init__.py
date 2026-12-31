@@ -5,7 +5,19 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import BigInteger, Boolean, DateTime, ForeignKey, Integer, LargeBinary, String, func
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    LargeBinary,
+    String,
+    UniqueConstraint,
+    func,
+    text,
+)
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
@@ -22,6 +34,15 @@ def _fk(target: str, ondelete: str = "CASCADE") -> ForeignKey:
 
 class Inspector(IdMixin, TimestampMixin, Base):
     __tablename__ = "inspectors"
+    __table_args__ = (
+        UniqueConstraint("public_code", name="inspectors_public_code_key"),
+        Index(
+            "uq_inspectors_user",
+            "user_id",
+            unique=True,
+            postgresql_where=text("user_id IS NOT NULL"),
+        ),
+    )
 
     user_id: Mapped[UUID | None] = mapped_column(UUIDType, _fk("users", "SET NULL"))
     public_code: Mapped[str] = mapped_column(String(12))
@@ -43,6 +64,9 @@ class Inspector(IdMixin, TimestampMixin, Base):
 
 class Checklist(IdMixin, Base):
     __tablename__ = "inspection_checklists"
+    __table_args__ = (
+        UniqueConstraint("kind", "version", name="inspection_checklists_kind_version_key"),
+    )
 
     kind: Mapped[str] = mapped_column(String(10))
     version: Mapped[int] = mapped_column(Integer)
@@ -52,6 +76,12 @@ class Checklist(IdMixin, Base):
 
 class Inspection(IdMixin, TimestampMixin, Base):
     __tablename__ = "inspections"
+    __table_args__ = (
+        Index("ix_inspections_requester", "requester_user_id", "id"),
+        Index("ix_inspections_inspector", "inspector_id", "status"),
+        Index("ix_inspections_open", "status", "district_id"),
+        Index("ix_inspections_listing", "listing_id"),
+    )
 
     requester_user_id: Mapped[UUID | None] = mapped_column(UUIDType, _fk("users", "SET NULL"))
     subject: Mapped[str] = mapped_column(String(8))
@@ -80,6 +110,10 @@ class Report(IdMixin, Base):
     """Insert-only (database trigger)."""
 
     __tablename__ = "inspection_reports"
+    __table_args__ = (
+        UniqueConstraint("inspection_id", name="inspection_reports_inspection_id_key"),
+        UniqueConstraint("public_code", name="inspection_reports_public_code_key"),
+    )
 
     inspection_id: Mapped[UUID] = mapped_column(UUIDType, _fk("inspections"))
     inspector_id: Mapped[UUID] = mapped_column(UUIDType, _fk("inspectors", "RESTRICT"))
@@ -96,6 +130,9 @@ class Report(IdMixin, Base):
 
 class Complaint(IdMixin, TimestampMixin, Base):
     __tablename__ = "inspection_complaints"
+    __table_args__ = (
+        UniqueConstraint("inspection_id", name="inspection_complaints_inspection_id_key"),
+    )
 
     inspection_id: Mapped[UUID] = mapped_column(UUIDType, _fk("inspections"))
     reason: Mapped[str] = mapped_column(String(12))
@@ -108,6 +145,7 @@ class Complaint(IdMixin, TimestampMixin, Base):
 
 class Audit(IdMixin, Base):
     __tablename__ = "inspector_audits"
+    __table_args__ = (UniqueConstraint("inspection_id", name="inspector_audits_inspection_id_key"),)
 
     inspector_id: Mapped[UUID] = mapped_column(UUIDType, _fk("inspectors"))
     inspection_id: Mapped[UUID] = mapped_column(UUIDType, _fk("inspections"))
@@ -119,6 +157,7 @@ class Audit(IdMixin, Base):
 
 class Remittance(IdMixin, Base):
     __tablename__ = "cheki_remittances"
+    __table_args__ = (UniqueConstraint("reference", name="cheki_remittances_reference_key"),)
 
     inspector_id: Mapped[UUID] = mapped_column(UUIDType, _fk("inspectors", "RESTRICT"))
     amount: Mapped[int] = mapped_column(BigInteger)
