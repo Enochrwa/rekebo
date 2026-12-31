@@ -43,11 +43,12 @@ from app.core.errors_report import init_error_reporting
 from app.core.field_crypto import FieldCipher
 from app.core.headers import BodyLimitMiddleware, SecurityHeadersMiddleware
 from app.core.logging import configure_logging
-from app.core.metrics import MetricsMiddleware
+from app.core.metrics import MetricsMiddleware, registry
 from app.core.middleware import RequestContextMiddleware
 from app.core.payments import PaymentProvider
+from app.core.rate_limit import Limits, MemoryCounter, RateLimitMiddleware, RedisCounter
 from app.core.scanner import MalwareScanner
-from app.core.security import Hasher, build_keyring
+from app.core.security import Hasher, JwtKeyring, TokenError, build_keyring
 from app.core.storage import ObjectStorage
 from app.db.session import dispose_engine, get_sessionmaker
 from app.integrations.asr import build_asr_provider
@@ -91,6 +92,31 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     await dispose_engine()
 
 
+def _add_rate_limits(app: FastAPI, settings: Settings, keyring: JwtKeyring) -> None:
+    def verified_user(token: str) -> str | None:
+        try:
+            return str(keyring.verify_access_token(token).user_id)
+        except TokenError:
+            return None
+
+    app.add_middleware(
+        RateLimitMiddleware,
+        limits=Limits(
+            read=settings.rate_limit_read,
+            write=settings.rate_limit_write,
+            auth=settings.rate_limit_auth,
+            webhook=settings.rate_limit_webhook,
+            user=settings.rate_limit_user,
+        ),
+        counter=RedisCounter(settings.redis_url)
+        if settings.shared_rate_limits
+        else MemoryCounter(),
+        trusted_proxy_count=settings.trusted_proxy_count,
+        verify_user=verified_user,
+        internal_token=settings.internal_api_token,
+    )
+
+
 def create_app(
     settings: Settings | None = None,
     *,
@@ -129,6 +155,10 @@ def create_app(
     app.state.tickets = TicketsContext(settings, media_ctx)
     app.state.devices = build_devices_context(settings, media_ctx)
     app.state.notifications = NotificationContext(settings, hasher, app.state.identity.channels)
+    if settings.rate_limit_enabled:  # added first, so it sits inside CORS, logging and metrics
+        _add_rate_limits(app, settings, app.state.identity.keyring)
+    if settings.metrics_dir:
+        registry.share(settings.metrics_dir)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_allow_origins,

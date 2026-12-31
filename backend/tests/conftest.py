@@ -1,5 +1,6 @@
 import os
 import random
+import subprocess
 from collections.abc import AsyncIterator, Awaitable, Callable
 from dataclasses import dataclass
 
@@ -69,17 +70,18 @@ async def admin_engine(migrated: AsyncEngine) -> AsyncIterator[AsyncEngine]:
     await engine.dispose()
 
 
-@pytest.fixture
-async def migrated(migrator_engine: AsyncEngine) -> AsyncEngine:
-    """Run alembic upgrade head against the test database (idempotent)."""
-    import asyncio
-
+@pytest.fixture(scope="session")
+def _schema_at_head() -> None:
+    """Run `alembic upgrade head` once per test process. Starting it for every test cost about a
+    second each, which was most of the database test run."""
     env = {**os.environ, "ALEMBIC_DATABASE_URL": TEST_MIGRATOR_URL or ""}
-    proc = await asyncio.create_subprocess_exec(
-        "alembic", "upgrade", "head", env=env, stderr=asyncio.subprocess.PIPE
-    )
-    _, err = await proc.communicate()
-    assert proc.returncode == 0, err.decode()
+    proc = subprocess.run(["alembic", "upgrade", "head"], env=env, capture_output=True, check=False)  # noqa: S607
+    assert proc.returncode == 0, proc.stderr.decode()
+
+
+@pytest.fixture
+async def migrated(_schema_at_head: None, migrator_engine: AsyncEngine) -> AsyncEngine:
+    """The test database at the newest revision."""
     async with migrator_engine.connect() as conn:
         await conn.execute(text("SELECT 1"))
     return migrator_engine
@@ -114,6 +116,8 @@ async def make_env(
 
     async def factory(**overrides: object) -> Env:
         overrides.setdefault("storage_local_dir", str(tmp_path_factory.mktemp("storage")))
+        # One test client makes far more calls a minute than a person; tests/security covers limits.
+        overrides.setdefault("rate_limit_enabled", False)
         settings = Settings(app_env="test", **overrides)  # type: ignore[arg-type]
         channel = MemoryChannel()
         registry = ChannelRegistry()
