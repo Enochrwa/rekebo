@@ -1,17 +1,33 @@
+import asyncio
 import os
 import random
 import subprocess
 from collections.abc import AsyncIterator, Awaitable, Callable
 from dataclasses import dataclass
+from typing import Any
 
 import httpx
 import pytest
-from sqlalchemy import text
+from sqlalchemy import make_url, text
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 os.environ.setdefault("APP_ENV", "test")
 TEST_MIGRATOR_URL = os.environ.get("TEST_MIGRATOR_DATABASE_URL")
 TEST_APP_URL = os.environ.get("TEST_DATABASE_URL")
+
+
+def _database_for(url: str, worker: str) -> str:
+    """The same server and role, but this pytest-xdist worker's own database (S25-09)."""
+    parsed = make_url(url)
+    return parsed.set(database=f"{parsed.database}_{worker}").render_as_string(hide_password=False)
+
+
+_WORKER = os.environ.get("PYTEST_XDIST_WORKER")
+if _WORKER and TEST_APP_URL and TEST_MIGRATOR_URL:
+    TEST_APP_URL = _database_for(TEST_APP_URL, _WORKER)
+    TEST_MIGRATOR_URL = _database_for(TEST_MIGRATOR_URL, _WORKER)
+    os.environ["TEST_DATABASE_URL"] = TEST_APP_URL
+    os.environ["TEST_MIGRATOR_DATABASE_URL"] = TEST_MIGRATOR_URL
 if TEST_APP_URL:
     os.environ["DATABASE_URL"] = TEST_APP_URL  # the app under test uses the isolated test DB
 
@@ -22,6 +38,38 @@ from app.integrations.console import MemoryChannel
 from app.integrations.scanner import FlaggingScanner
 from app.integrations.storage.local import LocalStorage
 from app.main import create_app
+
+
+def _upgrade_to_head(url: str) -> None:
+    env = {**os.environ, "ALEMBIC_DATABASE_URL": url}
+    proc = subprocess.run(["alembic", "upgrade", "head"], env=env, capture_output=True, check=False)  # noqa: S607
+    assert proc.returncode == 0, proc.stderr.decode()
+
+
+async def _copy_database(url: str, worker: str) -> None:
+    """A fresh copy of the migrated test database: much quicker than migrating each one."""
+    parsed = make_url(url)
+    server = create_async_engine(parsed.set(database="postgres"), isolation_level="AUTOCOMMIT")
+    name = f"{parsed.database}_{worker}"
+    async with server.connect() as conn:
+        await conn.execute(text(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)'))
+        await conn.execute(text(f'CREATE DATABASE "{name}" TEMPLATE "{parsed.database}"'))
+    await server.dispose()
+
+
+_template_ready = False
+
+
+@pytest.hookimpl(optionalhook=True)
+def pytest_configure_node(node: Any) -> None:
+    """Runs in the pytest-xdist controller before each worker starts."""
+    global _template_ready
+    if not (TEST_MIGRATOR_URL and TEST_APP_URL):
+        return
+    if not _template_ready:
+        _upgrade_to_head(TEST_MIGRATOR_URL)
+        _template_ready = True
+    asyncio.run(_copy_database(TEST_MIGRATOR_URL, node.gateway.id))
 
 
 @pytest.fixture
@@ -74,9 +122,7 @@ async def admin_engine(migrated: AsyncEngine) -> AsyncIterator[AsyncEngine]:
 def _schema_at_head() -> None:
     """Run `alembic upgrade head` once per test process. Starting it for every test cost about a
     second each, which was most of the database test run."""
-    env = {**os.environ, "ALEMBIC_DATABASE_URL": TEST_MIGRATOR_URL or ""}
-    proc = subprocess.run(["alembic", "upgrade", "head"], env=env, capture_output=True, check=False)  # noqa: S607
-    assert proc.returncode == 0, proc.stderr.decode()
+    _upgrade_to_head(TEST_MIGRATOR_URL or "")
 
 
 @pytest.fixture
