@@ -111,6 +111,9 @@ importers:
 
   mobile:
     dependencies:
+      '@babel/runtime':
+        specifier: ^7.29.16
+        version: 7.29.16
       '@rekebo/api-client':
         specifier: workspace:*
         version: link:../packages/api-client
