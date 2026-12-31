@@ -11,6 +11,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
+      - name: No high-severity advisories in the dependency tree (S25-07)
+        run: pnpm audit --audit-level=high
       - name: API client matches the OpenAPI contract
         run: pnpm --filter @rekebo/api-client check
       - name: Design tokens CSS is generated

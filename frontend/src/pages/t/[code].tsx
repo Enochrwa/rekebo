@@ -4,6 +4,7 @@ import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import { PassportCard } from '@/features/technician/passport-card';
 import { apiBaseUrl } from '@/lib/env';
+import { serverFetch } from '@/lib/server-fetch';
 
 /** A technician's page: what their QR or link opens. No JavaScript, no customer data, no amounts. */
 export const config = { maxDuration: 10, unstable_runtimeJS: false };
@@ -12,7 +13,7 @@ interface Props { locale: string; data: components['schemas']['PublicTechnicianO
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params, req, res }) => {
   const locale = resolveLocale(req.headers.cookie, req.headers['accept-language']);
-  const client = createApiClient({ baseUrl: apiBaseUrl(), clientId: 'web-ssr/0.1.0', fetch: ((r: Request) => fetch(r, { signal: AbortSignal.timeout(5000) })) as typeof fetch });
+  const client = createApiClient({ baseUrl: apiBaseUrl(), clientId: 'web-ssr/0.1.0', fetch: serverFetch });
   const r = await client.GET('/v1/public/t/{code}', { params: { path: { code: String(params?.['code'] ?? '') }, query: { lang: locale as 'rw' } } });
   res.setHeader('Vary', 'Cookie, Accept-Language');
   res.setHeader('Cache-Control', 'private, no-store');

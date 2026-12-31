@@ -3,6 +3,7 @@ import { messages, resolveLocale, translate } from '@rekebo/i18n';
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import { apiBaseUrl } from '@/lib/env';
+import { serverFetch } from '@/lib/server-fetch';
 
 /** What a warranty card's QR code opens. No JavaScript, no personal data: shop, item and dates only. */
 export const config = { maxDuration: 10, unstable_runtimeJS: false };
@@ -12,7 +13,7 @@ interface Props { locale: string; data: Warranty | null }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params, req, res }) => {
   const locale = resolveLocale(req.headers.cookie, req.headers['accept-language']);
-  const client = createApiClient({ baseUrl: apiBaseUrl(), clientId: 'web-ssr/0.1.0', fetch: ((r: Request) => fetch(r, { signal: AbortSignal.timeout(5000) })) as typeof fetch });
+  const client = createApiClient({ baseUrl: apiBaseUrl(), clientId: 'web-ssr/0.1.0', fetch: serverFetch });
   const r = await client.GET('/v1/public/warranty/{code}', { params: { path: { code: String(params?.code ?? '') }, query: { lang: locale as 'rw' } } });
   res.setHeader('Vary', 'Cookie, Accept-Language');
   res.setHeader('Cache-Control', 'private, no-store');

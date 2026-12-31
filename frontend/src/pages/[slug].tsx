@@ -8,6 +8,7 @@ import type { PublicReviews } from '@/features/reviews/public-reviews';
 import { DukaView } from '@/features/duka/duka-view';
 import { buildJsonLd, buildMetadata, headTags, jsonLdString, type PublicBusiness } from '@/features/duka/meta';
 import { apiBaseUrl, siteUrl } from '@/lib/env';
+import { serverFetch } from '@/lib/server-fetch';
 
 /**
  * The public shop page ("Duka"). It is the only Pages Router route and ships NO JavaScript at all
@@ -35,7 +36,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
   const client = createApiClient({
     baseUrl: apiBaseUrl(),
     clientId: 'web-ssr/0.1.0',
-    fetch: ((r: Request) => fetch(r, { signal: AbortSignal.timeout(5000) })) as typeof fetch,
+    fetch: serverFetch,
   });
   const cursor = typeof query['cursor'] === 'string' ? query['cursor'] : undefined;
   const [result, itemsResult, reviewsResult] = await Promise.all([

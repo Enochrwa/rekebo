@@ -11,6 +11,8 @@ DO $$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='rekebo_admin') THEN
     CREATE ROLE rekebo_admin LOGIN PASSWORD 'rekebo_dev_only' BYPASSRLS; END IF;
 END $$;
+-- Parallel test runs (pytest -n) copy rekebo_test once per worker.
+ALTER ROLE rekebo_migrator CREATEDB;
 SELECT 'CREATE DATABASE rekebo_test OWNER rekebo_migrator'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname='rekebo_test')\gexec
 SQL

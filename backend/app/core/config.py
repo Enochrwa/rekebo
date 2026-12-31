@@ -165,6 +165,8 @@ class Settings(BaseSettings):
     sms_api_key: str | None = None
     sms_sender_id: str | None = None
     sms_api_base: str = "https://api.sandbox.africastalking.com"
+    sms_dlr_secret_previous: str | None = None  # accepted while the provider URL is updated
+    sms_inbound_secret_previous: str | None = None
     sms_dlr_secret: str | None = None  # Africa's Talking does not sign delivery reports
     sms_inbound_secret: str | None = None  # guards the two-way SMS webhook (unsigned too)
     # Conversations (Sprint 6B, ADR-0024)
@@ -207,6 +209,20 @@ class Settings(BaseSettings):
     # X-Forwarded-For entirely.
     trusted_proxy_count: int = 0
 
+    # --- Rate limits, requests per minute (S25-05). Generous: one address can be a whole carrier.
+    rate_limit_enabled: bool = True
+    rate_limit_store: Literal["auto", "memory", "redis"] = "auto"  # auto: redis outside local/test
+    rate_limit_read: int = 600
+    rate_limit_write: int = 120
+    rate_limit_auth: int = 60
+    rate_limit_webhook: int = 1200
+    rate_limit_user: int = 900
+    # Shared with the web server so that its page rendering is not counted as one visitor.
+    internal_api_token: str | None = None
+
+    # Where processes leave metric snapshots so that /metrics can add them up (S25-06).
+    metrics_dir: str | None = None
+
     @property
     def psp_signing_secret(self) -> str:
         return self.psp_webhook_secret or "local-sandbox-only"  # required outside local/test
@@ -226,6 +242,12 @@ class Settings(BaseSettings):
     @property
     def cookie_secure(self) -> bool:
         return not self.is_dev
+
+    @property
+    def shared_rate_limits(self) -> bool:
+        if self.rate_limit_store == "auto":
+            return not self.is_dev
+        return self.rate_limit_store == "redis"
 
     @model_validator(mode="after")
     def _guard_dev_only_features(self) -> "Settings":
@@ -282,6 +304,15 @@ class Settings(BaseSettings):
                     "S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY and STORAGE_PUBLIC_BASE_URL "
                     "are required"
                 )
+        return self
+
+    @model_validator(mode="after")
+    def _guard_rate_limits(self) -> "Settings":
+        if self.internal_api_token and len(self.internal_api_token) < 32:
+            raise ValueError("INTERNAL_API_TOKEN must be at least 32 characters")
+        if self.is_production and self.rate_limit_enabled and self.trusted_proxy_count < 1:
+            # Behind the proxy every visitor would look like the proxy and share one budget.
+            raise ValueError("TRUSTED_PROXY_COUNT must be at least 1 when rate limits are on")
         return self
 
 

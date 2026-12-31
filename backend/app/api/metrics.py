@@ -53,4 +53,6 @@ async def metrics(request: Request, session: DbSession) -> PlainTextResponse:
     gauges: dict[str, float] = {}
     for name, sql in _GAUGES.items():
         gauges[name] = float((await session.execute(text(sql))).scalar_one() or 0)
-    return PlainTextResponse(registry.render(gauges), media_type="text/plain; version=0.0.4")
+    return PlainTextResponse(
+        registry.aggregated().render(gauges), media_type="text/plain; version=0.0.4"
+    )

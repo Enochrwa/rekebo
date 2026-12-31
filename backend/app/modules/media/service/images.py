@@ -88,13 +88,13 @@ def process_image(data: bytes, purpose: str, *, max_pixels: int) -> Processed:
     if recipe is None:
         raise ImageRejected("media.invalid_purpose")
     try:
-        with Image.open(io.BytesIO(data)) as probe:
+        with Image.open(io.BytesIO(data), formats=list(ACCEPTED)) as probe:
             fmt, (w, h) = probe.format, probe.size
         if fmt not in ACCEPTED:
             raise ImageRejected("media.invalid_image")
         if w * h > max_pixels:
             raise ImageRejected("media.too_many_pixels")
-        with Image.open(io.BytesIO(data)) as raw:
+        with Image.open(io.BytesIO(data), formats=list(ACCEPTED)) as raw:
             raw.seek(0)  # animated PNG/WebP: first frame only
             raw.load()
             img = ImageOps.exif_transpose(raw) or raw.copy()

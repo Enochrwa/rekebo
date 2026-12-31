@@ -187,8 +187,27 @@ async def test_webhooks_require_signature_and_stop_on_reply(make_env) -> None:  
     ).status_code == 200
 
 
+async def test_sms_webhook_secrets_rotate_without_a_gap(make_env) -> None:  # type: ignore[no-untyped-def]
+    env = await make_env(sms_dlr_secret="new-secret", sms_dlr_secret_previous="old-secret")
+
+    async def report(query: str = "", **headers: str) -> int:
+        r = await env.client.post(
+            f"/v1/webhooks/sms-dlr{query}", content=b"id=1&status=Success", headers=headers
+        )
+        return r.status_code
+
+    assert await report("?secret=new-secret") == 200
+    assert await report("?secret=old-secret") == 200
+    assert await report(**{"X-Webhook-Secret": "new-secret"}) == 200
+    assert await report("?secret=guess") == 403
+    assert await report() == 403
+
+
 def test_tracking_tokens_are_redacted_from_request_logs() -> None:
     assert loggable_path("/v1/public/requests/track/ABC-123/cancel") == (
         "/v1/public/requests/track/[redacted]/cancel"
+    )
+    assert loggable_path("/v1/public/shared/SHARE-tok/value") == (
+        "/v1/public/shared/[redacted]/value"
     )
     assert loggable_path("/v1/me/requests") == "/v1/me/requests"

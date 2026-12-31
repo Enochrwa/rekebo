@@ -5,6 +5,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { ProfileView, type Profile } from '@/features/care/profile-view';
 import { apiBaseUrl } from '@/lib/env';
+import { serverFetch } from '@/lib/server-fetch';
 
 /** One published model page: facts with their labels, plus what shops actually repair. */
 export const config = { maxDuration: 10, unstable_runtimeJS: false };
@@ -13,7 +14,7 @@ interface Props { locale: string; data: Profile | null }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params, req, res }) => {
   const locale = resolveLocale(req.headers.cookie, req.headers['accept-language']);
-  const client = createApiClient({ baseUrl: apiBaseUrl(), clientId: 'web-ssr/0.1.0', fetch: ((r: Request) => fetch(r, { signal: AbortSignal.timeout(5000) })) as typeof fetch });
+  const client = createApiClient({ baseUrl: apiBaseUrl(), clientId: 'web-ssr/0.1.0', fetch: serverFetch });
   const r = await client.GET('/v1/device-catalogue/{slug}', { params: { path: { slug: String(params?.['slug'] ?? '') }, query: { lang: locale as 'rw' } } });
   res.setHeader('Vary', 'Cookie, Accept-Language');
   res.setHeader('Cache-Control', 'private, max-age=300');

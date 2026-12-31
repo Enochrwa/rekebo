@@ -23,3 +23,16 @@ Refresh tokens die at once; access tokens within 15 minutes. People sign in agai
 
 ## Messaging and PSP credentials
 Rotate at the provider, update `/etc/rekebo/prod.env`, `up -d api worker`, send a test code. Revoke the old credential only after the test passes.
+
+## SMS webhook secrets (no gap in delivery)
+These travelled in URLs that the edge logged before S25, so rotate them once even without an incident.
+1. New value: `openssl rand -hex 32`.
+2. Set `SMS_INBOUND_SECRET=<new>` and `SMS_INBOUND_SECRET_PREVIOUS=<old>` (same for `SMS_DLR_SECRET`), then `up -d api`.
+3. Change the callback URL in the SMS provider's dashboard to `?secret=<new>`.
+4. Send a test reply, then remove the `_PREVIOUS` values and `up -d api` again.
+5. Remove old secrets from existing logs: `rm /var/log/caddy/api*.log*` on the app host, after keeping any lines an investigation needs.
+
+A provider or relay that can set headers should send `X-Webhook-Secret` and use a URL without a query.
+
+## Internal API token
+`INTERNAL_API_TOKEN` in `prod.env` and `web.env` must match; it only exempts the web server from rate limits. Change both and `up -d api web`.

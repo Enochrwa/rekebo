@@ -31886,10 +31886,12 @@ export interface operations {
     };
     sms_delivery_report_v1_webhooks_sms_dlr_post: {
         parameters: {
-            query: {
-                secret: string;
+            query?: {
+                secret?: string | null;
             };
-            header?: never;
+            header?: {
+                "X-Webhook-Secret"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -31917,10 +31919,12 @@ export interface operations {
     };
     sms_inbound_v1_webhooks_sms_inbound_post: {
         parameters: {
-            query: {
-                secret: string;
+            query?: {
+                secret?: string | null;
             };
-            header?: never;
+            header?: {
+                "X-Webhook-Secret"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };

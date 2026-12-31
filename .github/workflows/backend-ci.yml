@@ -28,7 +28,7 @@ jobs:
       - run: uv run ruff check . && uv run ruff format --check .
       - run: uv run mypy
       - run: uv run lint-imports
-      - run: PATH="$PWD/.venv/bin:$PATH" uv run pytest -q
+      - run: PATH="$PWD/.venv/bin:$PATH" uv run pytest -q -n auto --dist loadfile
       - name: OpenAPI contract is committed and up to date
         run: |
           uv run python scripts/export_openapi.py
@@ -38,5 +38,10 @@ jobs:
         run: |
           git show origin/${{ github.base_ref }}:backend/openapi/openapi.json > /tmp/base.json 2>/dev/null || { echo "no base spec yet"; exit 0; }
           docker run --rm -v /tmp:/tmp -v "$PWD/openapi:/spec" tufin/oasdiff breaking /tmp/base.json /spec/openapi.json --fail-on ERR
-      - run: uv run pip-audit
-        continue-on-error: true   # advisory until S11; becomes blocking at the launch gate
+      - name: Models and migrations describe the same schema
+        env: { ALEMBIC_DATABASE_URL: "postgresql+asyncpg://rekebo_migrator:rekebo_dev_only@localhost:5432/rekebo_test" }
+        run: uv run alembic check
+      # Blocking (S25-07). CVE-2026-137940 is in Pillow's ImageMath, which this code never imports
+      # (tests/unit/test_dependency_exceptions.py), and no fixed release exists yet. Remove the
+      # exception when one does.
+      - run: uv run pip-audit --ignore-vuln CVE-2026-137940

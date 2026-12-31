@@ -4,6 +4,7 @@ import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
 import { apiBaseUrl } from '@/lib/env';
+import { serverFetch } from '@/lib/server-fetch';
 
 /** QR sticker target: resolve the kit code to its shop and redirect. Zero client JS. */
 export const config = { maxDuration: 10, unstable_runtimeJS: false };
@@ -15,7 +16,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, re
   const code = String(params?.['code'] ?? '').toUpperCase();
   const client = createApiClient({
     baseUrl: apiBaseUrl(), clientId: 'web-ssr/0.1.0',
-    fetch: ((r: Request) => fetch(r, { signal: AbortSignal.timeout(5000) })) as typeof fetch,
+    fetch: serverFetch,
   });
   const result = /^[0-9A-Z]{8}$/.test(code) ? await client.GET('/v1/public/qr/{code}', { params: { path: { code } } }) : null;
   res.setHeader('Cache-Control', 'no-store');

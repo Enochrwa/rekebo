@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { TruthLabel, type TruthKind } from '@/components/ui/truth-label';
 import { ImpactFigure, type Impact } from '@/features/care/profile-view';
 import { apiBaseUrl } from '@/lib/env';
+import { serverFetch } from '@/lib/server-fetch';
 
 /** Know Your Device, the public index (S12-01). Server rendered, no client JavaScript: the
  *  search box is a plain GET form. */
@@ -18,7 +19,7 @@ const LABELS: TruthKind[] = ['measured', 'inspected', 'reported', 'manufacturer'
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ query, req, res }) => {
   const locale = resolveLocale(req.headers.cookie, req.headers['accept-language']);
-  const client = createApiClient({ baseUrl: apiBaseUrl(), clientId: 'web-ssr/0.1.0', fetch: ((r: Request) => fetch(r, { signal: AbortSignal.timeout(5000) })) as typeof fetch });
+  const client = createApiClient({ baseUrl: apiBaseUrl(), clientId: 'web-ssr/0.1.0', fetch: serverFetch });
   const q = String(query['q'] ?? '').slice(0, 40);
   const [list, impact] = await Promise.all([
     client.GET('/v1/device-catalogue', { params: { query: { lang: locale as 'rw', ...(q ? { q } : {}) } } }),

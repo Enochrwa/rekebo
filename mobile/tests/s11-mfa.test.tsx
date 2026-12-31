@@ -25,11 +25,8 @@ function makeAuth(roles: string[], handlers: { GET?: H; POST?: H; DELETE?: H }) 
   const state = { status: 'authenticated', user: { id: 'u', roles }, offline: false };
   return { getState: () => state, subscribe: () => () => undefined, restore: jest.fn(), client } as unknown as AuthManager & { client: typeof client };
 }
-const clients: QueryClient[] = [];
-afterEach(() => clients.splice(0).forEach((c) => c.clear()));
 function renderWith(auth: AuthManager, ui: ReactElement) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  clients.push(qc);
   return render(<I18nProvider initial="en"><QueryClientProvider client={qc}><AuthProvider manager={auth}>{ui}</AuthProvider></QueryClientProvider></I18nProvider>);
 }
 

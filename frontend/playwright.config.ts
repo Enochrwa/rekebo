@@ -32,6 +32,10 @@ export default defineConfig({
         OTP_CHANNEL: 'console',
         OTP_DEV_FIXED_CODE: '123456',
         OTP_IP_LIMIT: '1000',
+        // A browser suite calls far faster than a person.
+        RATE_LIMIT_ENABLED: 'false',
+        SAUTI_ENABLED: 'true',
+        ASR_PROVIDER: 'sandbox',
         // Every run adds shops: notify all of them so this run's three are always included.
         REQUEST_FANOUT_SIZE: '500',
         JOBS_BACKEND: 'inline',

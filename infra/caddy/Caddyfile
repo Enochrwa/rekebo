@@ -20,6 +20,24 @@
 	}
 }
 
+# Access logs must never hold credentials (S25-03): webhook secrets in the query string (SMS
+# providers can only call a URL), capability tokens in paths, and token headers.
+(redacted_log) {
+	output file {args[0]}
+	format filter {
+		wrap json
+		fields {
+			request>uri regexp "((?:[?&])(?:secret|token|hub\.verify_token|code|sig|signature|X-Amz-Signature|X-Amz-Credential)=)[^&]*|(/public/(?:requests/track|shared)/)[^/?]+" "${1}${2}REDACTED"
+			request>headers>Authorization delete
+			request>headers>Cookie delete
+			request>headers>X-Guest-Token delete
+			request>headers>X-Webhook-Secret delete
+			request>headers>X-Internal-Token delete
+			request>headers>X-Hub-Signature-256 delete
+		}
+	}
+}
+
 api.{$ROOT_DOMAIN} {
 	import hardening
 	reverse_proxy api:8000 {
@@ -29,8 +47,7 @@ api.{$ROOT_DOMAIN} {
 		header_up X-Forwarded-For {remote_host}
 	}
 	log {
-		output file /var/log/caddy/api.log
-		format json
+		import redacted_log /var/log/caddy/api.log
 	}
 }
 

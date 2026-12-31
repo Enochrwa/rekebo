@@ -22,6 +22,8 @@ CMD ["uvicorn", "app.main:app", "--reload", "--host", "0.0.0.0", "--port", "8000
 
 FROM base AS prod
 COPY --from=builder /opt/venv /opt/venv
+# gunicorn runs several workers: they add their metrics up through this directory (S25-06).
+ENV METRICS_DIR=/tmp/rekebo-metrics
 COPY --chown=rekebo . .
 USER rekebo
 EXPOSE 8000

@@ -3,7 +3,15 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import BigInteger, DateTime, Integer, String
+from sqlalchemy import (
+    BigInteger,
+    DateTime,
+    ForeignKeyConstraint,
+    Index,
+    Integer,
+    String,
+    UniqueConstraint,
+)
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -20,6 +28,12 @@ def _when(*, nullable: bool = False) -> Mapped[datetime]:
 
 class CommissionTerms(IdMixin, Base):
     __tablename__ = "commission_terms"
+    __table_args__ = (
+        ForeignKeyConstraint(["business_id"], ["businesses.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["accepted_by"], ["users.id"], ondelete="SET NULL"),
+        Index("ix_commission_terms_business", "business_id"),
+        UniqueConstraint("business_id", "version", "rate_bps", name="uq_commission_terms"),
+    )
 
     business_id: Mapped[UUID] = _uuid()
     version: Mapped[str] = mapped_column(String(10), nullable=False)
@@ -32,6 +46,14 @@ class CommissionReview(IdMixin, Base):
     """A shop saying "this was my own customer". One per repair."""
 
     __tablename__ = "commission_reviews"
+    __table_args__ = (
+        ForeignKeyConstraint(["business_id"], ["businesses.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["ticket_id"], ["tickets.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["opened_by"], ["users.id"], ondelete="SET NULL"),
+        ForeignKeyConstraint(["decided_by"], ["users.id"], ondelete="SET NULL"),
+        Index("ix_commission_reviews_business", "business_id"),
+        UniqueConstraint("ticket_id", name="uq_commission_reviews_ticket"),
+    )
 
     business_id: Mapped[UUID] = _uuid()
     ticket_id: Mapped[UUID] = _uuid()
@@ -49,6 +71,13 @@ class CommissionRebate(IdMixin, Base):
     """Commission sent back to a shop by hand in the provider's dashboard, then recorded."""
 
     __tablename__ = "commission_rebates"
+    __table_args__ = (
+        ForeignKeyConstraint(["business_id"], ["businesses.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["review_id"], ["commission_reviews.id"], ondelete="RESTRICT"),
+        ForeignKeyConstraint(["recorded_by"], ["users.id"], ondelete="SET NULL"),
+        Index("ix_commission_rebates_business", "business_id"),
+        UniqueConstraint("provider_ref", name="uq_commission_rebates_ref"),
+    )
 
     business_id: Mapped[UUID] = _uuid()
     review_id: Mapped[UUID] = _uuid()

@@ -3,7 +3,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import DateTime, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
@@ -13,6 +13,10 @@ from app.db.base import Base, IdMixin, TimestampMixin
 
 class VoiceAttempt(IdMixin, TimestampMixin, Base):
     __tablename__ = "voice_attempts"
+    __table_args__ = (
+        Index("ix_voice_attempts_user", "user_id", "created_at"),
+        Index("ix_voice_attempts_created", "created_at"),
+    )
 
     user_id: Mapped[UUID] = mapped_column(
         PG_UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE")

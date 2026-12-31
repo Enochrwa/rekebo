@@ -3,7 +3,16 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import BigInteger, DateTime, ForeignKey, Integer, String
+from sqlalchemy import (
+    BigInteger,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    UniqueConstraint,
+    text,
+)
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -19,6 +28,11 @@ def _fk(target: str, ondelete: str = "SET NULL") -> ForeignKey:
 
 class AgentPayout(IdMixin, TimestampMixin, Base):
     __tablename__ = "agent_payouts"
+    __table_args__ = (
+        UniqueConstraint("reference", name="agent_payouts_reference_key"),
+        Index("ix_agent_payouts_agent", "agent_user_id", "id"),
+        Index("ix_agent_payouts_status", "status", "id"),
+    )
 
     agent_user_id: Mapped[UUID | None] = mapped_column(UUIDType, _fk("users"))
     amount: Mapped[int] = mapped_column(BigInteger)
@@ -34,6 +48,15 @@ class AgentPayout(IdMixin, TimestampMixin, Base):
 
 class AgentEarning(IdMixin, TimestampMixin, Base):
     __tablename__ = "agent_earnings"
+    __table_args__ = (
+        Index("ix_agent_earnings_agent", "agent_user_id", "id"),
+        Index(
+            "uq_agent_earnings_shop",
+            "shop_id",
+            unique=True,
+            postgresql_where=text("status <> 'void'"),
+        ),
+    )
 
     agent_user_id: Mapped[UUID | None] = mapped_column(UUIDType, _fk("users"))
     shop_id: Mapped[UUID] = mapped_column(UUIDType, _fk("businesses", "RESTRICT"))
