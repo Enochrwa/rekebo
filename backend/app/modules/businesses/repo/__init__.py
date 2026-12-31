@@ -264,3 +264,28 @@ async def request_candidates(
         .limit(limit)
     )
     return [(row[0], None if row[1] is None else round(row[1])) for row in rows.all()]
+
+
+async def indexable_shops(
+    session: AsyncSession, *, after: str | None, limit: int
+) -> list[tuple[str, datetime]]:
+    """(slug, updated_at) of shops that pass the indexing policy, in slug order."""
+    stmt = (
+        select(Business.slug, Business.updated_at)
+        .where(
+            Business.status == "active",
+            Business.verification_tier != "none",
+            Business.lat.is_not(None),
+            Business.lng.is_not(None),
+            exists().where(BusinessHour.business_id == Business.id),
+            or_(
+                Business.cover_media_id.is_not(None),
+                exists().where(BusinessPhoto.business_id == Business.id),
+            ),
+        )
+        .order_by(Business.slug)
+        .limit(limit)
+    )
+    if after:
+        stmt = stmt.where(Business.slug > after)
+    return [(row.slug, row.updated_at) for row in await session.execute(stmt)]

@@ -7156,6 +7156,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/sitemap/shops": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop addresses that search engines may index */
+        get: operations["sitemap_shops_v1_public_sitemap_shops_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/t/{code}": {
         parameters: {
             query?: never;
@@ -13155,6 +13172,11 @@ export interface components {
             /** Hours */
             hours: components["schemas"]["HourOut"][];
             /**
+             * Indexable
+             * @default false
+             */
+            indexable: boolean;
+            /**
              * Lang
              * @enum {string}
              */
@@ -15108,6 +15130,23 @@ export interface components {
             items: components["schemas"]["ShopTradeInOut"][];
             /** Next Cursor */
             next_cursor?: string | null;
+        };
+        /** SitemapPageOut */
+        SitemapPageOut: {
+            /** Items */
+            items: components["schemas"]["SitemapShopOut"][];
+            /** Next After */
+            next_after?: string | null;
+        };
+        /** SitemapShopOut */
+        SitemapShopOut: {
+            /** Slug */
+            slug: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
         };
         /** SlugChangeIn */
         SlugChangeIn: {
@@ -31505,6 +31544,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ResaleViewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sitemap_shops_v1_public_sitemap_shops_get: {
+        parameters: {
+            query?: {
+                after?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SitemapPageOut"];
                 };
             };
             /** @description Validation Error */

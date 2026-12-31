@@ -97,10 +97,12 @@ export default function DukaPage({ locale, siteUrl: origin, nowIso, biz, items, 
   }
 
   const meta = buildMetadata(biz, origin);
+  const thin = !biz.indexable;
   return (
     <>
       <Head>
         <title>{meta.title}</title>
+        {thin ? <meta name="robots" content="noindex, follow" /> : null}
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#0F5C63" />
         {headTags(meta).map(({ tag, attrs }) => {

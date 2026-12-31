@@ -43,7 +43,15 @@ async def build_view(
     area = await geo.get_area(session, biz.admin_area_id)
     parent = await geo.get_area(session, area.parent_id) if area and area.parent_id else None
     assert area is not None
+    hours = await repo.hours_of(session, biz.id)
     return {
+        # Indexing policy (S28-01): thin pages ask search engines to stay away.
+        "indexable": biz.status == "active"
+        and biz.verification_tier != "none"
+        and biz.lat is not None
+        and biz.lng is not None
+        and bool(hours)
+        and bool(photos or biz.cover_media_id),
         "id": biz.id,
         "slug": biz.slug,
         "public_code": biz.public_code,
@@ -78,7 +86,7 @@ async def build_view(
                 "opens": h.opens.strftime("%H:%M"),
                 "closes": h.closes.strftime("%H:%M"),
             }
-            for h in await repo.hours_of(session, biz.id)
+            for h in hours
         ],
         "logo": _media_ref(assets, ctx, biz.logo_media_id),
         "cover": _media_ref(assets, ctx, biz.cover_media_id),

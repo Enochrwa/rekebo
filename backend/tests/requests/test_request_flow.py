@@ -1,5 +1,6 @@
 """Sprint 4 exit: a guest describes a cracked screen and three shops are notified."""
 
+import random
 from datetime import timedelta
 
 import pytest
@@ -14,12 +15,14 @@ pytestmark = pytest.mark.db
 async def test_guest_request_reaches_three_shops_within_a_minute(make_env) -> None:  # type: ignore[no-untyped-def]
     at_daytime()
     env = await make_env(request_fanout_size=3, otp_ip_limit=100)
+    # A spot of its own: the database is shared, and nearer leftover shops would take these places.
+    lat, lng = -1.95 + random.uniform(-0.02, 0.02), 30.058 + random.uniform(-0.02, 0.02)
     shops = [
-        await opted_in_shop(env, district="NYARUGENGE", lat=-1.95 - i / 1000, lng=30.058)
+        await opted_in_shop(env, district="NYARUGENGE", lat=lat - i / 100_000, lng=lng)
         for i in range(3)
     ]
     token, phone = await guest(env)
-    body = await request_body(env, district="NYARUGENGE", lat=-1.95, lng=30.058, share_phone=True)
+    body = await request_body(env, district="NYARUGENGE", lat=lat, lng=lng, share_phone=True)
     start = clock.utcnow()
 
     r = await env.client.post(

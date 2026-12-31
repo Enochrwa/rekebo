@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 import { buildCsp } from '@/lib/csp';
 import { publicApiUrl, siteUrl } from '@/lib/env';
+import { LOCALE_HEADER, parseLocalised } from '@/lib/locale-routes';
 
 /** Gives each page request a fresh nonce; Next puts it on the scripts it renders. */
 export function proxy(request: NextRequest): NextResponse {
@@ -21,7 +22,18 @@ export function proxy(request: NextRequest): NextResponse {
   const headers = new Headers(request.headers);
   headers.set('x-nonce', nonce);
   headers.set(header, policy);
-  const response = NextResponse.next({ request: { headers } });
+  // Only this function may set the language header; a visitor's own is dropped.
+  headers.delete(LOCALE_HEADER);
+  const localised = parseLocalised(request.nextUrl.pathname);
+  let response: NextResponse;
+  if (localised) {
+    headers.set(LOCALE_HEADER, localised.locale);
+    const url = request.nextUrl.clone();
+    url.pathname = localised.path;
+    response = NextResponse.rewrite(url, { request: { headers } });
+  } else {
+    response = NextResponse.next({ request: { headers } });
+  }
   response.headers.set(header, policy);
   return response;
 }
