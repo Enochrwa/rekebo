@@ -1,7 +1,7 @@
 # Images build from the monorepo exactly as `docker compose` builds them.
 name: docker
 on:
-  pull_request: { paths: ['backend/**', 'frontend/**', 'mobile/**', 'packages/**', 'compose.yaml', 'pnpm-lock.yaml', '.dockerignore', '.github/workflows/docker.yml'] }
+  pull_request: { paths: ['backend/**', 'frontend/**', 'mobile/**', 'packages/**', 'infra/**', 'compose.yaml', 'pnpm-lock.yaml', '.dockerignore', '.github/workflows/docker.yml'] }
   push: { branches: ['chore/S26-**'] }
   workflow_dispatch:
 permissions: { contents: read }
@@ -11,8 +11,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose --profile mobile config --quiet
-      - run: docker build --target prod backend
-      - run: docker build -f frontend/Dockerfile --target prod --build-arg APP_DIR=frontend --build-arg PNPM_FILTER=frontend... .
+      - run: docker build --target prod -t rekebo-backend:check backend
+      - run: docker build -t rekebo-web:check -f frontend/Dockerfile --target prod --build-arg APP_DIR=frontend --build-arg PNPM_FILTER=frontend... .
+      - name: The production web image runs read-only, as compose.prod.yml starts it
+        run: |
+          docker run -d --name web-check --read-only --tmpfs /tmp --cap-drop ALL -p 3100:3000 rekebo-web:check
+          curl -fsS --retry 20 --retry-delay 2 --retry-all-errors http://localhost:3100/manifest.webmanifest > /dev/null
+          docker exec web-check sh -c 'touch .next/cache/probe'
+          docker rm -f web-check
+      - name: The production compose file is valid
+        run: |
+          mkdir -p /tmp/rk && touch /tmp/rk/prod.env /tmp/rk/web.env /tmp/rk/edge.env
+          sed 's#/etc/rekebo/#/tmp/rk/#' infra/docker/compose.prod.yml > infra/docker/compose.check.yml
+          RELEASE_TAG=check docker compose -f infra/docker/compose.check.yml --profile release config --quiet
+          rm infra/docker/compose.check.yml
       - name: Lint, typecheck and test the mobile app in its image
         run: |
           set -o pipefail
@@ -28,4 +40,5 @@ jobs:
           curl -fsS http://localhost:8000/v1/meta/ready
           docker compose up -d --build web
           curl -fsS --retry 30 --retry-delay 5 --retry-all-errors http://localhost:3000/ > /dev/null
+          docker compose up -d --wait --wait-timeout 90 worker
           docker compose logs --tail 50 worker

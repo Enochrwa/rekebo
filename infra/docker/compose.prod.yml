@@ -10,6 +10,19 @@ x-app: &app
   tmpfs: [/tmp]
   security_opt: ["no-new-privileges:true"]
   cap_drop: [ALL]
+  # Signing keys are files, not environment text. The images run as uid 10001, so on the host:
+  #   chown 10001 /etc/rekebo/secrets/*.pem && chmod 400 /etc/rekebo/secrets/*.pem
+  environment:
+    JWT_PRIVATE_KEY_PATH: /run/secrets/jwt_key
+    PASSPORT_SIGNING_KEY_PATH: /run/secrets/passport_key
+  secrets: [jwt_key, passport_key]
+# Both workers answer through a heartbeat file: the image's HTTP check would always fail for them.
+x-worker-health: &worker-health
+  test: ["CMD", "python", "-m", "app.workers.health"]
+  interval: 30s
+  timeout: 5s
+  retries: 3
+  start_period: 60s
 services:
   api:
     <<: *app
@@ -23,21 +36,33 @@ services:
   worker:
     <<: *app
     command: ["python", "-m", "app.workers.runner"]
+    healthcheck: *worker-health
   actors:
     <<: *app
     command: ["dramatiq", "app.workers.broker", "--processes", "1", "--threads", "4"]
+    healthcheck: *worker-health
+  # Would the settings and keys start the API? docker compose ... --profile release run --rm preflight
+  preflight:
+    <<: *app
+    profiles: ["release"]
+    command: ["python", "-m", "app.preflight"]
+    restart: "no"
+    healthcheck: { disable: true }
   migrate:
     <<: *app
-    profiles: ["migrate"]
+    profiles: ["migrate", "release"]
     command: ["alembic", "upgrade", "head"]
     read_only: false
+    restart: "no"
+    healthcheck: { disable: true }
   web:
     image: ghcr.io/enochrwa/rekebo-web:${RELEASE_TAG}
     env_file: /etc/rekebo/web.env
     restart: unless-stopped
     read_only: true
-    tmpfs: [/tmp, "/app/.next/cache:uid=1000,gid=1000"]
+    tmpfs: [/tmp]  # the Next.js cache lives here too (see frontend/Dockerfile)
     security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
     expose: ["3000"]
   redis:
     image: redis:7-alpine
@@ -54,6 +79,11 @@ services:
       - caddy_logs:/var/log/caddy
     restart: unless-stopped
     depends_on: [api, web]
+secrets:
+  jwt_key:
+    file: ${JWT_KEY_FILE:-/etc/rekebo/secrets/jwt_ed25519.pem}
+  passport_key:
+    file: ${PASSPORT_KEY_FILE:-/etc/rekebo/secrets/passport_ed25519.pem}
 volumes:
   redis:
   caddy_data:

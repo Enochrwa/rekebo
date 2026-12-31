@@ -5,9 +5,11 @@ services:
     image: ghcr.io/enochrwa/rekebo-web:${RELEASE_TAG:?set RELEASE_TAG}
     restart: unless-stopped
     read_only: true
-    tmpfs: [/tmp, "/app/.next/cache:uid=1000,gid=1000"]
+    tmpfs: [/tmp]  # the Next.js cache lives here too (see Dockerfile)
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
     environment:
       API_INTERNAL_URL: ${API_INTERNAL_URL:?set API_INTERNAL_URL}
+      # Same value as the API's, or every visitor shares one rate limit.
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?set INTERNAL_API_TOKEN}
     ports: ["127.0.0.1:3000:3000"]

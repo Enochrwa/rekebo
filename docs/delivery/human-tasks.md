@@ -120,4 +120,8 @@ Passkeys (second factor on the device itself) were left out of Sprint 11 on purp
 | H-99 | Review ADR-0044 and ADR-0045, and confirm or change the voice pilot bar | Founder | Pilot verdict | ADRs marked accepted or changed | open |
 | H-100 | Choose a speech provider (contract, data location, price), then record consented noisy clips and run `scripts/evaluate_asr.py` | Founder + counsel | Turning on `SAUTI_ENABLED` | Scores recorded; privacy notice updated | open |
 | H-101 | Test recording on a low-end Android phone; add the microphone to the Play data-safety form | Founder | Release with voice | Steps pass; form saved | open |
+| H-107 | Revoke the GitHub token pasted in chat for the Sprint 26 follow-up (and every earlier one still open, see H-103) | Founder | Repository safety | Token deleted in GitHub settings | open |
+| H-108 | Set the repository variables `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_SITE_URL`; create the host secrets and env files (runbooks/deploy.md) | Founder + engineer | First tagged release | `deploy.sh` releases a tag | open |
+| H-109 | After the repository split, add the `CONTRACT_SYNC_TOKEN` secret to the web and mobile repositories | Founder | Automatic contract updates | `contract-sync` opens or skips cleanly | open |
+| H-110 | Put `EXPO_PUBLIC_API_URL` in the EAS `production` environment | Founder | Store builds | A production build succeeds | open |
 | H-102 | Recheck Pillow, `node-forge` and `parse5` advisories and take fixes once two weeks old | Founder | Clean audit | `pip-audit` passes; no high `pnpm audit` findings | open |

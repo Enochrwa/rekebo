@@ -1,5 +1,5 @@
 import { Linking } from 'react-native';
-import { apiBaseUrl } from '@/lib/api';
+import { webBaseUrl } from '@/lib/api';
 
 /** Statuses in the order a repair normally moves through them. */
 export const FLOW = ['quote_approved', 'received', 'diagnosed', 'repaired', 'tested', 'ready', 'collected'] as const;
@@ -25,8 +25,7 @@ export const canCancel = (next: readonly string[]): boolean => next.includes('ca
 
 /** The warranty page the QR opens: a public, server-rendered page. */
 export function warrantyUrl(code: string): string {
-  const base = (process.env.EXPO_PUBLIC_WEB_URL ?? apiBaseUrl()).replace(/\/$/, '');
-  return `${base}/w/${encodeURIComponent(code)}`;
+  return `${webBaseUrl()}/w/${encodeURIComponent(code)}`;
 }
 export const openWarranty = (code: string): Promise<void> => Linking.openURL(warrantyUrl(code));
 

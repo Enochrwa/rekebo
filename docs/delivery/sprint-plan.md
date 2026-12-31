@@ -316,6 +316,8 @@ Exit: `alembic check` and audits pass in CI; voice records in a real browser.
 
 Exit: `docker` and `standalone` workflows green; `docker compose up --build --watch` works on a developer machine.
 
+> **S26 follow-up 2026-12-31:** production wiring fixed and parts of S27-02, S27-04 and S27-05 pulled forward, see [`sprint-26-report.md`](sprint-26-report.md).
+
 ### Sprint 27 — Delivery and operations ~21 pts
 - S27-01 — Create the three repositories from the export; branch protection, secrets, variables (3)
 - S27-02 — Contract sync: backend publishes `openapi.json` and reserved slugs; web and mobile open an update PR (4)

@@ -19,6 +19,11 @@ export function apiBaseUrl(): string {
   return (fromEnv ?? Platform.select({ android: 'http://10.0.2.2:8000', default: 'http://localhost:8000' })).replace(/\/$/, '');
 }
 
+/** The public website, for links the app opens or shares. Never the API's address. */
+export function webBaseUrl(): string {
+  return (process.env.EXPO_PUBLIC_WEB_URL || 'https://rekebo.com').replace(/\/$/, '');
+}
+
 export const appVersion = (): string => Constants.expoConfig?.version ?? '0.1.0';
 export const deviceLabel = (): string => Constants.deviceName ?? `${Platform.OS} device`;
 

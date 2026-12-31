@@ -17,8 +17,9 @@ import { PushSection } from '@/lib/push/PushPrompt';
 import { unregisterPush } from '@/lib/push/registration';
 import { push } from '@/lib/nav';
 import { Button, useTheme } from '@/ui';
+import { webBaseUrl } from '@/lib/api';
 
-const WEB = (process.env.EXPO_PUBLIC_WEB_URL ?? 'https://rekebo.com').replace(/\/$/, '');
+const WEB = webBaseUrl();
 
 export default function Account() {
   const { t } = useI18n();

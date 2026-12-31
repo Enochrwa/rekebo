@@ -1,0 +1,54 @@
+# Daily: if the API contract changed in the backend repository, open (or refresh) one PR.
+# Needs the CONTRACT_SYNC_TOKEN secret: fine-grained, read the backend's contents, and write
+# contents and pull requests here (a PR opened with GITHUB_TOKEN would not start CI).
+name: contract-sync
+on:
+  schedule: [{ cron: '17 5 * * *' }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: contract-sync, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.CONTRACT_SYNC_TOKEN }}
+    steps:
+      - name: The token is configured
+        id: token
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::notice::CONTRACT_SYNC_TOKEN is not set: nothing to do"; else echo "ok=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.token.outputs.ok
+        uses: actions/checkout@v4
+        with: { token: "${{ secrets.CONTRACT_SYNC_TOKEN }}" }
+      - if: steps.token.outputs.ok
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.BACKEND_REPOSITORY || 'Enochrwa/rekebo-backend' }}
+          token: ${{ secrets.CONTRACT_SYNC_TOKEN }}
+          path: .backend
+      - if: steps.token.outputs.ok
+        uses: pnpm/action-setup@v4
+      - if: steps.token.outputs.ok
+        uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - name: Update the contract and what is generated from it
+        if: steps.token.outputs.ok
+        run: |
+          node tools/sync-contract.mjs .backend
+          rm -rf .backend
+          pnpm install --frozen-lockfile
+          pnpm --filter @rekebo/api-client generate
+          pnpm --filter @rekebo/validators sync:reserved
+      - name: Open or refresh the pull request
+        if: steps.token.outputs.ok
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "contract unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B chore/contract-sync
+          git add -A
+          git commit -m "chore(api): update the contract from the backend"
+          git push --force origin chore/contract-sync
+          gh pr view chore/contract-sync --json state --jq .state 2>/dev/null | grep -q OPEN ||
+            gh pr create --head chore/contract-sync --title "chore(api): update the contract from the backend" \
+              --body "The backend's API contract changed. CI shows whether this app still fits it."
