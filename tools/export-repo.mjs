@@ -51,6 +51,8 @@ if (app === 'backend') {
   pkg.name = app === 'frontend' ? 'rekebo-web' : 'rekebo-mobile';
   pkg.packageManager = rootPkg.packageManager;
   pkg.engines = rootPkg.engines;
+  // Security overrides apply to the standalone repository too (S25-07).
+  if (rootPkg.pnpm?.overrides) pkg.pnpm = { ...pkg.pnpm, overrides: rootPkg.pnpm.overrides };
   pkg.devDependencies.prettier = rootPkg.devDependencies.prettier;
   writeFileSync(join(out, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
 
