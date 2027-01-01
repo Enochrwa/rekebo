@@ -5,6 +5,8 @@ import { useAuthManager } from '@/auth/auth-provider';
 import { call } from '@/lib/call';
 import { callShop, whatsappShop } from '@/lib/contact';
 import { useI18n } from '@/lib/i18n';
+import { useFlags } from '@/lib/client-config';
+import { FollowShopButton } from '@/features/social/FollowingScreen';
 import { formatPrice, freshnessInfo, type Freshness } from '@/lib/search';
 import { Button, Card, Chip, EmptyState, Heading, Loading, Muted, RetryBlock, TierBadge, FreshnessChip, useTheme } from '@/ui';
 
@@ -15,6 +17,7 @@ export function ShopDetailScreen({ slug }: { slug: string }) {
   const { t, locale } = useI18n();
   const th = useTheme();
   const auth = useAuthManager();
+  const { feed } = useFlags();
   const lang = locale as Lang;
   const [type, setType] = useState<(typeof TYPES)[number] | null>(null);
   const shop = useQuery({
@@ -53,6 +56,7 @@ export function ShopDetailScreen({ slug }: { slug: string }) {
         <View style={{ flex: 1 }}><Button title={t('mobile.contact.call')} disabled={!s.contact_phone} onPress={() => void callShop(s.contact_phone)} testID="detail-call" /></View>
         <View style={{ flex: 1 }}><Button title={t('mobile.contact.whatsapp')} variant="secondary" disabled={!wa} onPress={() => void whatsappShop(wa)} testID="detail-wa" /></View>
       </View>
+      {feed ? <FollowShopButton slug={slug} /> : null}
       <Heading>{t('mobile.detail.catalogue')}</Heading>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         <Chip label={t('mobile.find.any')} selected={!type} onPress={() => setType(null)} />

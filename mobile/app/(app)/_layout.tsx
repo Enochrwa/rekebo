@@ -70,6 +70,10 @@ export default function AppLayout() {
       <Stack.Screen name="p/[code]" options={{ title: t('link.passportTitle') }} />
       <Stack.Screen name="t/[code]" options={{ title: t('link.technicianTitle') }} />
       <Stack.Screen name="shared/[token]" options={{ title: t('link.sharedTitle') }} />
+      <Stack.Screen name="feed/index" options={{ title: t('social.feedTitle') }} />
+      <Stack.Screen name="feed/following" options={{ title: t('social.followingTitle') }} />
+      <Stack.Screen name="feed/offers" options={{ title: t('social.offersTitle') }} />
+      <Stack.Screen name="biz/[id]/posts" options={{ title: t('social.posts.title') }} />
       <Stack.Screen name="qr" options={{ title: t('mobile.qr.title') }} />
       <Stack.Screen name="biz/[id]/index" options={{ title: t('mobile.catalogue.title') }} />
       <Stack.Screen name="biz/[id]/item" options={{ title: t('mobile.item.screen') }} />
