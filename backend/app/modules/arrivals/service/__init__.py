@@ -158,7 +158,9 @@ async def update(
                     row.lowest_price = price
             row.price = price
         quantity = changes.get("quantity")
+        never_announced = False
         if live and quantity and row.quantity == 0:
+            never_announced = row.announced_at is None
             reasons.append("restock")
         for field, value in changes.items():
             setattr(row, field, value)
@@ -167,6 +169,8 @@ async def update(
         await session.refresh(row)
     if moved_to is not None:
         await enqueue(session, ANNOUNCE, {"arrival_id": str(row.id)}, available_at=moved_to)
+    if never_announced:
+        await enqueue(session, ANNOUNCE, {"arrival_id": str(row.id)})
     for reason in reasons:
         await enqueue(session, CHANGED, {"arrival_id": str(row.id), "reason": reason})
     return row
@@ -349,6 +353,9 @@ async def mark_announced(session: AsyncSession, arrival_id: UUID, now: datetime)
     async with system_context(session):
         row = await repo.arrival(session, arrival_id, lock=True)
         if row is None or row.status != "published" or row.released_at > now:
+            return False
+        # Nothing to announce until there is stock; the first restock announces it.
+        if row.quantity == 0:
             return False
         if row.announced_at is not None:
             return False

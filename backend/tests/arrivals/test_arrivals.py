@@ -294,6 +294,29 @@ async def _insert_model(admin: AsyncEngine, category: str, name: str, year: int)
     return str(model)
 
 
+async def test_a_drop_with_no_stock_is_announced_when_stock_arrives(
+    make_env, admin_engine: AsyncEngine
+) -> None:  # type: ignore[no-untyped-def]
+    at_daytime()
+    env = await make_env()
+    owner, shop = await _shop(env, admin_engine)
+    drops_at = clock.utcnow() + timedelta(hours=1)
+    item = await _arrive(env, owner, shop, drops_at=drops_at.isoformat(), quantity=0)
+    fan = await sign_in(env)
+    url = f"/v1/me/arrivals/{item['id']}/reminder"
+    assert (await env.client.put(url, headers=auth(fan))).status_code == 204
+    worker = Worker(env)
+    clock.advance(timedelta(hours=2))
+    await worker.drain()
+    fan = await sign_in(env, fan["phone"])
+    assert await _notices(env, fan) == []
+
+    owner = await sign_in(env, owner["phone"])
+    await _patch(env, owner, shop, item, quantity=2)
+    await worker.drain()
+    assert await _notices(env, fan) == ["arrival.drop"]
+
+
 async def test_staff_can_hide_and_restore_a_reported_arrival(
     make_env, admin_engine: AsyncEngine
 ) -> None:  # type: ignore[no-untyped-def]
