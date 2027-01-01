@@ -224,7 +224,11 @@ async def moderation_queue(
         for post_id, reason in await repo.open_reports(session, limit=limit):
             reasons.setdefault(post_id, []).append(reason)
         rows = {r.id: r for r in await repo.posts_by_ids(session, list(reasons))}
-    return [(rows[i], why) for i, why in reasons.items() if i in rows]
+        hidden = await repo.hidden_posts(session, limit=limit)
+    reported = [(rows[i], why) for i, why in reasons.items() if i in rows]
+    # Hiding closes the reports, so hidden posts are listed on their own or they could
+    # never be restored.
+    return reported + [(r, []) for r in hidden if r.id not in rows]
 
 
 async def moderate(

@@ -9,6 +9,7 @@ import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { Banner, Button, Card, Chip, ErrorBanner, Heading, Loading, Muted, RetryBlock, TextField, useTheme } from '@/ui';
 import { Photos, type Lang } from './FeedScreen';
+import { TagPicker, type Tags } from './TagPicker';
 
 type ShopPost = components['schemas']['ShopPostOut'];
 
@@ -18,15 +19,16 @@ function Composer({ businessId, onDone }: { businessId: string; onDone: () => vo
   const [kind, setKind] = useState<'update' | 'offer'>('update');
   const [body, setBody] = useState('');
   const [photos, setPhotos] = useState<Photo[]>([]);
+  const [tags, setTags] = useState<Tags>({ categoryId: null, model: null });
   // One key per draft: a retry on a bad connection cannot publish it twice.
   const [key, setKey] = useState(() => newKey());
   const publish = useMutation({
     mutationFn: () =>
       call(auth.client.POST('/v1/businesses/{business_id}/posts', {
         params: { path: { business_id: businessId }, header: { 'Idempotency-Key': key }, query: { lang: locale as Lang } },
-        body: { kind, body, lang: locale as Lang, photo_ids: photos.map((p) => p.id) },
+        body: { kind, body, lang: locale as Lang, category_id: tags.categoryId, device_model_id: tags.model?.id ?? null, photo_ids: photos.map((p) => p.id) },
       })),
-    onSuccess: () => { setBody(''); setPhotos([]); setKey(newKey()); onDone(); },
+    onSuccess: () => { setBody(''); setPhotos([]); setTags({ categoryId: null, model: null }); setKey(newKey()); onDone(); },
   });
   return (
     <View style={{ gap: 10 }}>
@@ -35,6 +37,7 @@ function Composer({ businessId, onDone }: { businessId: string; onDone: () => vo
         {(['update', 'offer'] as const).map((k) => <Chip key={k} label={t(`social.${k}`)} selected={kind === k} onPress={() => setKind(k)} />)}
       </View>
       <TextField label={t('social.posts.body')} hint={t('social.posts.bodyHint')} multiline maxLength={800} value={body} onChangeText={(v) => { publish.reset(); setBody(v); }} testID="post-body" />
+      <TagPicker value={tags} onChange={(v) => { publish.reset(); setTags(v); }} />
       <PhotoStrip photos={photos} onChange={setPhotos} purpose="post_photo" max={4} label={t('social.posts.photos')} />
       {publish.error ? <ErrorBanner error={publish.error} /> : null}
       {publish.isSuccess ? <Banner kind="success">{t('social.posts.published')}</Banner> : null}

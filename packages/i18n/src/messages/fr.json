@@ -4573,7 +4573,8 @@
       "empty": "Aucune publication signalée.",
       "reason": "Pourquoi la masquer ? L’atelier le lira.",
       "hide": "Masquer",
-      "dismiss": "Conserver"
+      "dismiss": "Conserver",
+      "restore": "Rétablir la publication"
     }
   }
 }

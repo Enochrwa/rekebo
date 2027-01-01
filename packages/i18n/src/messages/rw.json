@@ -4573,7 +4573,8 @@
       "empty": "[rw-todo] No reported posts.",
       "reason": "[rw-todo] Why hide it? The shop will read this.",
       "hide": "[rw-todo] Hide post",
-      "dismiss": "[rw-todo] Keep post"
+      "dismiss": "[rw-todo] Keep post",
+      "restore": "[rw-todo] Restore post"
     }
   }
 }

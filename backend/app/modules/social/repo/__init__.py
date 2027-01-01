@@ -157,6 +157,16 @@ async def open_reports(session: AsyncSession, *, limit: int) -> list[tuple[UUID,
     return [(r.post_id, r.reason) for r in rows]
 
 
+async def hidden_posts(session: AsyncSession, *, limit: int) -> list[ShopPost]:
+    rows = await session.execute(
+        select(ShopPost)
+        .where(ShopPost.status == "hidden")
+        .order_by(ShopPost.ended_at.desc(), ShopPost.id)
+        .limit(limit)
+    )
+    return list(rows.scalars())
+
+
 async def reports_of(session: AsyncSession, post_id: UUID) -> list[PostReport]:
     rows = await session.execute(
         select(PostReport).where(PostReport.post_id == post_id, PostReport.resolved_at.is_(None))

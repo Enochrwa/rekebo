@@ -4573,7 +4573,8 @@
       "empty": "No reported posts.",
       "reason": "Why hide it? The shop will read this.",
       "hide": "Hide post",
-      "dismiss": "Keep post"
+      "dismiss": "Keep post",
+      "restore": "Restore post"
     }
   }
 }
