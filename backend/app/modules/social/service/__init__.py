@@ -354,7 +354,10 @@ async def sweep(
         photos = [p for r in rows for p in r.photo_ids]
         for row in rows:
             await session.delete(row)
-    return len(rows), photos
+        await session.flush()
+        # A photo another post still shows must stay.
+        kept = await repo.photos_in_use(session, photos)
+    return len(rows), sorted(set(photos) - kept)
 
 
 __all__ = [

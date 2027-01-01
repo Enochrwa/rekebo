@@ -203,3 +203,12 @@ async def stale_posts(
         .limit(limit)
     )
     return list(rows.scalars())
+
+
+async def photos_in_use(session: AsyncSession, photo_ids: list[UUID]) -> set[UUID]:
+    if not photo_ids:
+        return set()
+    rows = await session.execute(
+        select(ShopPost.photo_ids).where(ShopPost.photo_ids.overlap(photo_ids))
+    )
+    return {p for ids in rows.scalars() for p in ids}

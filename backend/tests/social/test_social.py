@@ -501,3 +501,21 @@ async def test_old_posts_are_deleted(make_env, admin_engine: AsyncEngine) -> Non
             text("SELECT count(*) FROM shop_posts WHERE id = :i"), {"i": post["post"]["id"]}
         )
         assert left.scalar_one() == 0
+
+
+async def test_a_photo_another_post_still_shows_survives_the_sweep(
+    make_env, admin_engine: AsyncEngine
+) -> None:  # type: ignore[no-untyped-def]
+    at_daytime()
+    env = await make_env()
+    owner, shop = await _shop(env, admin_engine)
+    photo = await upload(env, owner, purpose="post_photo", data=make_image((500, 500)))
+    await _post(env, owner, shop, photo_ids=[photo["id"]])
+    clock.advance(timedelta(days=300))
+    owner = await sign_in(env, owner["phone"])
+    newer = await _post(env, owner, shop, photo_ids=[photo["id"]])
+    clock.advance(timedelta(days=100))
+    await sweep(get_sessionmaker(), env.settings)
+    public = await env.client.get(f"/v1/public/businesses/{shop['slug']}/posts")
+    assert [p["id"] for p in public.json()["items"]] == [newer["post"]["id"]]
+    assert public.json()["items"][0]["photos"]

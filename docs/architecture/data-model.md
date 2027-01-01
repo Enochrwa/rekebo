@@ -147,3 +147,11 @@ Tables added by migration `20261217_0010`: `device_models`, `devices`, `device_o
 | `fleet_devices` | The organisation's notes on a Passport it owns: tag, custodian, department, price, date | Server code only |
 | `fleet_requests`, `fleet_request_lines` | A group repair request and one line per device | Server code only |
 | `fleet_quotes`, `fleet_quote_lines` | A shop's price per line | Shop reads its own quotes; only server code writes |
+
+## Follow, feed and offers consent (Sprint 29, migration 0027)
+
+- `follows` (person-owned, forced RLS): `user_id`, `target_kind`, `target_id`, `promos_muted`.
+- `shop_posts` (tenant, forced RLS): text, optional category and device model, up to 4 photos,
+  `published | removed | hidden`.
+- `post_reports` (system role only), `post_promotions` (counts only; shops read, never write).
+- `marketing_consents`: one row per grant, revocable once by trigger, no delete.

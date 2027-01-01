@@ -64,3 +64,10 @@ Planning guide, **not legal advice**. Rwandan counsel must confirm every legal s
 ## 6. Incident response (outline)
 
 Detect → triage (severity matrix) → contain (revoke sessions/keys, disable features via flags) → assess data affected → notify NCSA within 48 h when personal data is breached → notify affected users → post-mortem within 5 working days with action items tracked in the backlog.
+
+## Offers and follows (Sprint 29, ADR-0046)
+
+Consent to offers is separate from repair-message opt-ins and is never inferred from following.
+Shops get counts only. A stop link for offers (`/stop/m-…`) ends offers; a stop link or `STOP`
+reply on any message also ends them. Data export and erasure cover follows, reports, consent and
+post authorship; consent rows are revoked and kept as evidence.
