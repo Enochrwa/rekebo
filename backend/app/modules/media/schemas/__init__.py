@@ -10,6 +10,7 @@ Purpose = Literal[
     "request_photo",
     "evidence",
     "listing_photo",
+    "post_photo",
 ]
 ContentType = Literal["image/jpeg", "image/png", "image/webp"]
 

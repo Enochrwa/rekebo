@@ -5,6 +5,7 @@ from datetime import datetime
 from uuid import UUID
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
@@ -70,6 +71,41 @@ class NotificationOptIn(IdMixin, TimestampMixin, Base):
     phone_hash: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     channel: Mapped[str] = mapped_column(String(10), nullable=False)
     source: Mapped[str] = mapped_column(String(20), nullable=False)
+    granted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    revoke_source: Mapped[str | None] = mapped_column(String(20))
+
+
+class MarketingConsent(IdMixin, TimestampMixin, Base):
+    """Permission to send promotions (S29-03). Separate from the transactional opt-ins above:
+    agreeing to repair updates is not agreeing to offers. Each row is the proof of one grant: who,
+    which channel, the exact wording shown, where it came from and when. A database trigger allows
+    only one change to it, being revoked."""
+
+    __tablename__ = "marketing_consents"
+    __table_args__ = (
+        CheckConstraint(_in("channel", CHANNELS), name="channel"),
+        Index(
+            "uq_marketing_consents_active",
+            "user_id",
+            "channel",
+            unique=True,
+            postgresql_where=text("revoked_at IS NULL"),
+        ),
+        Index("ix_marketing_consents_phone", "phone_hash"),
+    )
+
+    user_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    phone_hash: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    channel: Mapped[str] = mapped_column(String(10), nullable=False)
+    night_allowed: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
+    wording_version: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    wording_lang: Mapped[str] = mapped_column(String(2), nullable=False)
+    wording_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    source: Mapped[str] = mapped_column(String(20), nullable=False)
+    ip_hash: Mapped[str | None] = mapped_column(String(64))
     granted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     revoke_source: Mapped[str | None] = mapped_column(String(20))

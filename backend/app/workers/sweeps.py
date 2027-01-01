@@ -41,6 +41,7 @@ from app.workers import (
 )
 from app.workers import holds as deposits
 from app.workers import payments as collection
+from app.workers import social as feed
 
 log = structlog.get_logger()
 KEEP_PROCESSED = timedelta(days=7)
@@ -134,6 +135,9 @@ async def sweep(
     async with sessions() as session, session.begin(), system_context(session):
         forgotten = await voice.sweep(session, now=now)
     log.info("voice_sweep", deleted=forgotten)
+    async with sessions() as session, session.begin():
+        old_posts = await feed.sweep(session, media_ctx, settings, now=now)
+    log.info("posts_sweep", deleted=old_posts)
     log.info("marketplace_sweep", shops_reminded=quiet)
     log.info(
         "sweep_done",

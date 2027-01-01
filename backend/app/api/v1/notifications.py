@@ -37,6 +37,11 @@ from app.modules.notifications.schemas import (
 
 router = APIRouter()
 STOP_WORDS = frozenset({"stop", "hagarika", "arret", "arrêt"})
+# The other opt-out words the RURA rules name. They end offers only, and only for someone who
+# agreed to offers: "cancel" or "end" in a chat about a repair must still reach the shop.
+OFFER_STOP_WORDS = frozenset(
+    {"end", "cancel", "unsubscribe", "quit", "desabonner", "se desabonner", "se désabonner"}
+)
 Ops = Annotated[StaffPrincipal, Depends(require_permission("ops.manage"))]
 
 
@@ -234,7 +239,26 @@ async def _inbound(
     stop_source: str,
 ) -> None:
     """A stop word stops; anything else is offered to the chat bridge."""
-    if (inbound.text or "").strip().lower() in STOP_WORDS:
+    word = (inbound.text or "").strip().strip(".!").strip().lower()
+    if word in OFFER_STOP_WORDS and await service.has_offer_consent(
+        session, ctx, phone=inbound.phone
+    ):
+        await service.stop_offers(
+            session,
+            ctx,
+            phone_hash=service.phone_hash(ctx, inbound.phone),
+            source=stop_source,
+            now=utcnow(),
+        )
+        return
+    if word in STOP_WORDS:
+        await service.stop_offers(
+            session,
+            ctx,
+            phone_hash=service.phone_hash(ctx, inbound.phone),
+            source=stop_source,
+            now=utcnow(),
+        )
         await service.stop_phone(
             session,
             ctx,

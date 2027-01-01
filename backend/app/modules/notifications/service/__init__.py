@@ -4,6 +4,7 @@ Rules, in order, for every proactive message:
 1. a recorded opt-in for this phone and channel, else nothing is sent;
 2. the recipient has not switched the topic off;
 3. outside quiet hours, else the message is held until they end;
+   (offers have their own consent and legal hours: see `marketing.py`)
 4. channels are tried in the recipient's order; all failing means retry later.
 
 This module never stores a phone number or a message body."""
@@ -26,7 +27,14 @@ from app.core.message_templates import TEMPLATES, TOPICS
 from app.core.security import Hasher
 from app.db.outbox import enqueue
 from app.modules.notifications import repo
-from app.modules.notifications.models import CHANNELS, InAppNotification, NotificationPreference
+from app.modules.notifications.models import (
+    CHANNELS,
+    InAppNotification,
+    MarketingConsent,
+    NotificationPreference,
+)
+from app.modules.notifications.repo import marketing as mrepo
+from app.modules.notifications.service import marketing
 from app.modules.notifications.service.quiet import is_quiet, quiet_ends_at
 
 log = structlog.get_logger()
@@ -79,6 +87,25 @@ def stop_token(ctx: NotificationContext, hashed: bytes) -> str:
     return f"{hashed.hex()}-{ctx.hasher.digest('stop', hashed.hex()).hex()[:32]}"
 
 
+def marketing_stop_token(ctx: NotificationContext, hashed: bytes) -> str:
+    """Like `stop_token`, but it ends offers only and leaves repair messages alone."""
+    return f"m-{hashed.hex()}-{ctx.hasher.digest('stop-offers', hashed.hex()).hex()[:32]}"
+
+
+def _parse_marketing_token(ctx: NotificationContext, token: str) -> bytes | None:
+    if not token.startswith("m-"):
+        return None
+    body, _, signature = token[2:].partition("-")
+    expected = ctx.hasher.digest("stop-offers", body).hex()[:32]
+    try:
+        hashed = bytes.fromhex(body)
+    except ValueError:
+        hashed = b""
+    if not hashed or not hmac.compare_digest(signature.encode(), expected.encode()):
+        raise AppError("notifications.stop_invalid", status=404, title="Unknown stop link")
+    return hashed
+
+
 def _parse_stop_token(ctx: NotificationContext, token: str) -> bytes:
     body, _, signature = token.partition("-")
     try:
@@ -114,13 +141,184 @@ async def opt_in(
 async def stop_by_token(
     session: AsyncSession, ctx: NotificationContext, *, token: str, now: datetime
 ) -> None:
-    await repo.revoke_opt_ins(
+    offers_only = _parse_marketing_token(ctx, token)
+    hashed = offers_only or _parse_stop_token(ctx, token)
+    if offers_only is None:
+        await repo.revoke_opt_ins(
+            session, phone_hash=hashed, channels=list(CHANNELS), source="stop_link", now=now
+        )
+    await stop_offers(session, ctx, phone_hash=hashed, source="stop_link", now=now)
+
+
+async def stop_offers(
+    session: AsyncSession,
+    ctx: NotificationContext,
+    *,
+    phone_hash: bytes,
+    source: str,
+    now: datetime,
+) -> bool:
+    """End offers to a number and confirm it once (article 12). False if none were agreed."""
+    stopped = await marketing.revoke_for_phone(
+        session, phone_hash=phone_hash, source=source, now=now
+    )
+    values = {"link": f"{ctx.settings.web_public_url.rstrip('/')}/me/offers"}
+    for user_id, consent_id in stopped:
+        log_id = await _add_log(
+            session,
+            user_id=user_id,
+            hashed=phone_hash,
+            template_key=marketing.STOPPED_TEMPLATE,
+            lang="en",
+            status="queued",
+            reason=None,
+            values=values,
+            dedupe_key=f"stopped:{consent_id}",
+            now=now,
+        )
+        if log_id is not None:
+            await _enqueue_send(session, log_id, values, user_id=user_id, available_at=None)
+    return bool(stopped)
+
+
+async def offer_consents(session: AsyncSession, *, user_id: UUID) -> list[MarketingConsent]:
+    """Every grant the person ever made, newest first: the proof they may ask to see."""
+    return await mrepo.history(session, user_id)
+
+
+async def consenting_followers(session: AsyncSession, user_ids: list[UUID]) -> set[UUID]:
+    return await mrepo.consenting_users(session, user_ids)
+
+
+async def has_offer_consent(session: AsyncSession, ctx: NotificationContext, *, phone: str) -> bool:
+    return bool(await mrepo.active_by_phone(session, phone_hash(ctx, phone)))
+
+
+async def _add_log(
+    session: AsyncSession,
+    *,
+    user_id: UUID | None,
+    hashed: bytes,
+    template_key: str,
+    lang: str,
+    status: str,
+    reason: str | None,
+    values: Mapping[str, str],
+    dedupe_key: str,
+    now: datetime,
+    subject: str | None = None,
+) -> UUID | None:
+    return await repo.add_log(
         session,
-        phone_hash=_parse_stop_token(ctx, token),
-        channels=list(CHANNELS),
-        source="stop_link",
+        {
+            "user_id": user_id,
+            "phone_hash": hashed,
+            "template_key": template_key,
+            "lang": lang,
+            "status": status,
+            "reason": reason,
+            "variables_hash": hashlib.sha256(
+                json.dumps(dict(values), sort_keys=True).encode()
+            ).hexdigest(),
+            "dedupe_key": dedupe_key,
+            "subject": subject,
+            "created_at": now,  # the injected clock, so stats windows are consistent
+            "updated_at": now,
+        },
+    )
+
+
+async def _enqueue_send(
+    session: AsyncSession,
+    log_id: UUID,
+    values: Mapping[str, str],
+    *,
+    user_id: UUID | None,
+    available_at: datetime | None,
+    request_id: UUID | None = None,
+    context: Mapping[str, str] | None = None,
+) -> None:
+    await enqueue(
+        session,
+        SEND_TOPIC,
+        {
+            "log_id": str(log_id),
+            "variables": dict(values),
+            "user_id": str(user_id) if user_id else None,
+            "request_id": str(request_id) if request_id else None,
+            **({"context": dict(context)} if context else {}),
+        },
+        available_at=available_at,
+    )
+
+
+async def queue_offer(
+    session: AsyncSession,
+    ctx: NotificationContext,
+    *,
+    recipient: Recipient,
+    variables: Mapping[str, str],
+    post_id: UUID,
+    now: datetime,
+) -> str:
+    """One promotion to one follower. Returns the resulting status."""
+    if recipient.user_id is None:
+        return "suppressed"
+    hashed = phone_hash(ctx, recipient.phone)
+    values = dict(variables)
+    base = ctx.settings.web_public_url.rstrip("/")
+    values["stop_link"] = f"{base}/stop/{marketing_stop_token(ctx, hashed)}"
+    agreed = await marketing.usable(session, user_id=recipient.user_id, phone_hash=hashed)
+    status, reason, available_at = "queued", None, None
+    if not ctx.settings.marketing_sends_enabled:
+        status, reason = "suppressed", "sends_disabled"
+    elif not agreed:
+        status, reason = "suppressed", "no_marketing_consent"
+    elif (
+        await mrepo.promotions_since(
+            session,
+            user_id=recipient.user_id,
+            template_key=marketing.OFFER_TEMPLATE,
+            since=now - timedelta(days=1),
+        )
+        >= ctx.settings.marketing_daily_cap
+    ):
+        status, reason = "suppressed", "frequency_cap"
+    else:
+        own = await marketing.own_quiet_hours(session, recipient.user_id)
+        allowed = marketing.next_allowed(now, night_allowed=any(agreed.values()), own=own)
+        if allowed > now:
+            status, available_at = "held", allowed
+    log_id = await _add_log(
+        session,
+        user_id=recipient.user_id,
+        hashed=hashed,
+        template_key=marketing.OFFER_TEMPLATE,
+        lang=recipient.lang,
+        status=status,
+        reason=reason,
+        values=values,
+        dedupe_key=f"offer:{post_id}:{recipient.user_id}",
         now=now,
     )
+    if log_id is None:
+        return "duplicate"
+    if status != "suppressed":
+        await _enqueue_send(
+            session,
+            log_id,
+            values,
+            user_id=recipient.user_id,
+            available_at=available_at,
+            context={"post_id": str(post_id)},
+        )
+    return status
+
+
+def _channel_order(row: NotificationPreference | None) -> list[str]:
+    if row is None:
+        return list(CHANNELS)
+    return list(row.channel_order) + [c for c in CHANNELS if c not in row.channel_order]
 
 
 async def stop_phone(
@@ -207,6 +405,8 @@ async def queue(
 ) -> str:
     """Decide what happens to one message and record it. Returns the resulting status."""
     template = TEMPLATES[template_key]
+    if template.category == "marketing":  # would skip marketing consent and the legal hours
+        raise ValueError("offers go through queue_offer")
     hashed = phone_hash(ctx, recipient.phone)
     values = dict(variables)
     if "stop_link" in template.params:
@@ -228,38 +428,30 @@ async def queue(
         if is_quiet(now, start, end):
             status, available_at = "held", quiet_ends_at(now, end)
 
-    log_id = await repo.add_log(
+    log_id = await _add_log(
         session,
-        {
-            "user_id": recipient.user_id,
-            "phone_hash": hashed,
-            "template_key": template_key,
-            "lang": recipient.lang,
-            "status": status,
-            "reason": reason,
-            "variables_hash": hashlib.sha256(
-                json.dumps(values, sort_keys=True).encode()
-            ).hexdigest(),
-            "dedupe_key": dedupe_key,
-            "subject": subject,
-            "created_at": now,  # the injected clock, so stats windows are consistent
-            "updated_at": now,
-        },
+        user_id=recipient.user_id,
+        hashed=hashed,
+        template_key=template_key,
+        lang=recipient.lang,
+        status=status,
+        reason=reason,
+        values=values,
+        dedupe_key=dedupe_key,
+        now=now,
+        subject=subject,
     )
     if log_id is None:
         return "duplicate"
     if status != "suppressed":
-        await enqueue(
+        await _enqueue_send(
             session,
-            SEND_TOPIC,
-            {
-                "log_id": str(log_id),
-                "variables": values,
-                "user_id": str(recipient.user_id) if recipient.user_id else None,
-                "request_id": str(request_id) if request_id else None,
-                **({"context": dict(context)} if context else {}),
-            },
+            log_id,
+            values,
+            user_id=recipient.user_id,
             available_at=available_at,
+            request_id=request_id,
+            context=context,
         )
     return status
 
@@ -273,23 +465,43 @@ async def deliver(
     variables: Mapping[str, str],
     now: datetime,
     text: str | None = None,
-) -> None:
+) -> datetime | None:
     """Send one queued message. Safe to call twice. `text` replaces the template on WhatsApp
-    when the recipient's 24-hour window is open."""
+    when the recipient's 24-hour window is open. Returns a later time when an offer may not
+    leave yet; the caller queues it again for then."""
     entry = await repo.log_for_update(session, log_id)
     if entry is None or entry.status not in ("queued", "held"):
-        return
-    if phone is None:
+        return None
+    if phone is None or not hmac.compare_digest(phone_hash(ctx, phone), entry.phone_hash):
+        # A changed number has not agreed to anything recorded for the old one.
         entry.status, entry.reason = "suppressed", "no_phone"
-        return
-    opted = await repo.active_channels(session, entry.phone_hash)
-    order = list(CHANNELS)
-    if entry.user_id and (row := await repo.preference(session, entry.user_id)):
-        order = list(row.channel_order) + [c for c in CHANNELS if c not in row.channel_order]
-    usable = [c for c in order if c in opted]
-    if not usable:  # stopped while the message was held
-        entry.status, entry.reason = "suppressed", "no_opt_in"
-        return
+        return None
+    row = await repo.preference(session, entry.user_id) if entry.user_id else None
+    order = _channel_order(row)
+    if entry.template_key == marketing.STOPPED_TEMPLATE:
+        usable = order
+    elif entry.template_key == marketing.OFFER_TEMPLATE:
+        if not ctx.settings.marketing_sends_enabled or entry.user_id is None:
+            entry.status, entry.reason = "suppressed", "sends_disabled"
+            return None
+        agreed = await marketing.usable(session, user_id=entry.user_id, phone_hash=entry.phone_hash)
+        if not agreed:  # stopped while the message was held
+            entry.status, entry.reason = "suppressed", "no_marketing_consent"
+            return None
+        when = {
+            channel: marketing.next_allowed(now, night_allowed=night, own=row)
+            for channel, night in agreed.items()
+        }
+        usable = [c for c in order if when.get(c) == now]
+        if not usable:
+            entry.status = "held"
+            return min(when.values())
+    else:
+        opted = await repo.active_channels(session, entry.phone_hash)
+        usable = [c for c in order if c in opted]
+        if not usable:  # stopped while the message was held
+            entry.status, entry.reason = "suppressed", "no_opt_in"
+            return None
     message = ChannelMessage(phone, entry.template_key, variables, entry.lang)
     error = "no_adapter"
     for channel in usable:
@@ -305,7 +517,7 @@ async def deliver(
         if result.accepted:
             entry.status, entry.channel = "sent", channel
             entry.provider_ref, entry.sent_at, entry.reason = result.provider_ref, now, None
-            return
+            return None
         error = result.error_code or "rejected"
         log.warning("notification_channel_failed", channel=channel, error_code=error)
     raise DeliveryFailed(error)
@@ -434,28 +646,36 @@ __all__ = [
     "PUSH_TOPIC",
     "SEND_TOPIC",
     "DeliveryFailed",
+    "MarketingConsent",
     "NotificationContext",
     "Preferences",
     "PushRules",
     "Recipient",
+    "consenting_followers",
     "deliver",
     "delivery_stats",
     "give_up",
+    "has_offer_consent",
     "inbox",
     "is_quiet_now",
     "mark_read",
+    "marketing",
+    "marketing_stop_token",
     "notify_in_app",
+    "offer_consents",
     "opt_in",
     "phone_hash",
     "preferences",
     "push_rules",
     "queue",
+    "queue_offer",
     "recent_subjects",
     "record_delivery_status",
     "record_inbound",
     "reply_subject",
     "requeue",
     "stop_by_token",
+    "stop_offers",
     "stop_phone",
     "stop_token",
     "suppress",

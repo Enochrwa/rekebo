@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import and_, func, or_, select, update
+from sqlalchemy import and_, func, or_, select, tuple_, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.marketplace.models import DeviceListing, ListingReport, TradeIn, TradeInOffer
@@ -39,6 +39,40 @@ async def open_count(session: AsyncSession, business_id: UUID) -> int:
         DeviceListing.status.in_(("draft", "published")),
     )
     return int((await session.execute(query)).scalar_one())
+
+
+async def followed(
+    session: AsyncSession,
+    *,
+    confirmed_after: datetime,
+    shop_ids: list[UUID],
+    category_ids: list[UUID],
+    model_ids: list[UUID],
+    before: tuple[datetime, UUID] | None,
+    limit: int,
+) -> list[DeviceListing]:
+    matches = []
+    if shop_ids:
+        matches.append(DeviceListing.business_id.in_(shop_ids))
+    if category_ids:
+        matches.append(DeviceListing.category_id.in_(category_ids))
+    if model_ids:
+        matches.append(DeviceListing.device_model_id.in_(model_ids))
+    if not matches:
+        return []
+    query = select(DeviceListing).where(
+        DeviceListing.status == "published",
+        DeviceListing.hidden_at.is_(None),
+        DeviceListing.confirmed_at > confirmed_after,
+        DeviceListing.published_at.is_not(None),
+        or_(*matches),
+    )
+    if before:
+        query = query.where(tuple_(DeviceListing.published_at, DeviceListing.id) < before)
+    rows = await session.execute(
+        query.order_by(DeviceListing.published_at.desc(), DeviceListing.id.desc()).limit(limit)
+    )
+    return list(rows.scalars())
 
 
 async def browse(

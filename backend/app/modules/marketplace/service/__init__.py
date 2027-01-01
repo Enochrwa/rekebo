@@ -398,6 +398,30 @@ async def one_of_shop(session: AsyncSession, business_id: UUID, listing_id: UUID
         return await _mine(session, business_id, listing_id, lock=False)
 
 
+async def followed(
+    session: AsyncSession,
+    *,
+    shop_ids: list[UUID],
+    category_ids: list[UUID],
+    model_ids: list[UUID],
+    before: tuple[datetime, UUID] | None,
+    limit: int,
+    now: datetime,
+) -> list[DeviceListing]:
+    """Current listings from followed shops, kinds and models, newest first (S29-05)."""
+    async with system_context(session):
+        rows = await repo.followed(
+            session,
+            confirmed_after=now - LIVE_FOR,
+            shop_ids=shop_ids,
+            category_ids=category_ids,
+            model_ids=model_ids,
+            before=before,
+            limit=limit * 2,  # some may be dropped below; keep the page full
+        )
+        return (await _still_held(session, rows, now))[:limit]
+
+
 async def browse(
     session: AsyncSession,
     *,
