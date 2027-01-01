@@ -11923,7 +11923,7 @@ export interface components {
              * Purpose
              * @enum {string}
              */
-            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence" | "listing_photo" | "post_photo";
+            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence" | "listing_photo";
             /** Reject Reason */
             reject_reason?: string | null;
             /**

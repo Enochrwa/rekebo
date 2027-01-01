@@ -35,8 +35,8 @@ Status: proposed (2027-01-01). Needs founder review, and counsel on the sending 
 
 ## Consequences
 
-- `post_photo` is a new value of the media purpose. Older clients never receive it, because they
-  never upload one.
+- `post_photo` is a new upload purpose (request side only). Media status responses report it as
+  `shop_photo`, so the `/v1` response values do not grow (ADR-0015).
 - A hidden post's photos stay reachable by their direct address until retention removes them.
 - A shop learns "fewer than 5" instead of an exact small audience, so a count cannot point at a
   person.

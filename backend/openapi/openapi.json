@@ -12074,8 +12074,7 @@
               "shop_photo",
               "request_photo",
               "evidence",
-              "listing_photo",
-              "post_photo"
+              "listing_photo"
             ],
             "title": "Purpose",
             "type": "string"
