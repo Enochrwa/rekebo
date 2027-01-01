@@ -58,7 +58,7 @@ export function ArrivalDetail({ id }: { id: string }) {
       <ul className="flex gap-2 overflow-x-auto">
         {a.photos.map((p) => (
           <li key={p.id} className="w-full shrink-0">
-            <img src={pickVariant(p.variants as never, ['w1600', 'w480'])?.url} alt="" className="max-h-96 w-full rounded-lg bg-gray-100 object-contain" />
+            <img src={pickVariant(p.variants, ['w1600', 'w480'])?.url} alt="" className="max-h-96 w-full rounded-lg bg-gray-100 object-contain" />
           </li>
         ))}
       </ul>

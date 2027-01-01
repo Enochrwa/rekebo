@@ -40,7 +40,7 @@ export function ArrivalCard({ item, children }: { item: Arrival; children?: Reac
   const cover = item.photos[0];
   return (
     <article className="space-y-2 rounded-lg border border-gray-200 p-3">
-      {cover ? <img src={pickVariant(cover.variants as never, ['w480'])?.url} alt="" loading="lazy" className="h-48 w-full rounded-lg bg-gray-100 object-cover" /> : null}
+      {cover ? <img src={pickVariant(cover.variants, ['w480'])?.url} alt="" loading="lazy" className="h-48 w-full rounded-lg bg-gray-100 object-cover" /> : null}
       <h3 className="font-semibold">
         <Link href={`/arrivals/${item.id}`} className="text-teal-700 underline">{item.title}</Link>
       </h3>

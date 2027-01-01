@@ -8472,7 +8472,9 @@ export interface components {
             id: string;
             /** Variants */
             variants: {
-                [key: string]: unknown;
+                [key: string]: {
+                    [key: string]: unknown;
+                };
             };
         };
         /** ArrivalReportIn */

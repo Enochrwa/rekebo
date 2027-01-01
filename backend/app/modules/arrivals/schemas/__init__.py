@@ -56,7 +56,7 @@ class ArrivalShopOut(BaseModel):
 
 class ArrivalPhotoOut(BaseModel):
     id: UUID
-    variants: dict[str, object]
+    variants: dict[str, dict[str, object]]
 
 
 class ArrivalOut(BaseModel):

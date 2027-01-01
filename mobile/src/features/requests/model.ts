@@ -79,6 +79,7 @@ export const noticePath = (kind: string, params: Record<string, unknown>): strin
   (kind.startsWith('tradein.shop_') ? `/biz/${String(params['business_id'])}/trade-ins` : null) ??
   (kind.startsWith('tradein.') ? `/trade-ins/${String(params['trade_in_id'])}` : null) ??
   (kind.startsWith('listing.') ? `/biz/${String(params['business_id'])}/sell` : null) ??
+  (kind.startsWith('arrival.') ? `/arrivals/${String(params['arrival_id'])}` : null) ??
   sprint8Path(kind, params) ??
   messagePath(kind, params) ??
   ticketNoticePath(kind, params) ??

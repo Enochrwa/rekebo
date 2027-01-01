@@ -16,6 +16,8 @@ const ALLOWED: readonly RegExp[] = [
   /^\/technician$/,
   /^\/privacy$/,
   /^\/market$/,
+  /^\/arrivals$/,
+  new RegExp(`^/arrivals/${ID}$`),
   /^\/agent\/earnings$/,
   /^\/cheki$/,
   /^\/cheki\/inspector$/,

@@ -1578,7 +1578,10 @@
             "type": "string"
           },
           "variants": {
-            "additionalProperties": true,
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
             "title": "Variants",
             "type": "object"
           }
