@@ -14,7 +14,7 @@ for (const [name, px] of Object.entries(radius)) lines.push(`  --radius-${name}:
 lines.push('}', '');
 lines.push(
   ':root { --surface: var(--color-gray-0); --surface-muted: var(--color-gray-50); --text: var(--color-gray-900); --text-muted: var(--color-gray-600); --primary: var(--color-teal-600); --border: var(--color-gray-200); color-scheme: light dark; }',
-  '@media (prefers-color-scheme: dark) { :root { --surface: var(--color-gray-900); --surface-muted: var(--color-gray-800); --text: var(--color-gray-50); --text-muted: var(--color-gray-300); --primary: var(--color-teal-300); --border: var(--color-gray-700); } }',
+  '@media (prefers-color-scheme: dark) { :root { --color-gray-0: #0E1630; --color-gray-50: #152042; --color-gray-100: #1A2547; --color-gray-200: #2A375F; --color-gray-300: #3D4B75; --color-gray-400: #8491B4; --color-gray-500: #9DA9C7; --color-gray-600: #B4BFDA; --color-gray-700: #CDD5EA; --color-gray-800: #E4E9F6; --color-gray-900: #F4F6FB; --color-teal-50: #1A2547; --color-teal-100: #24325C; --color-teal-600: #3A5BB0; --color-teal-700: #304C96; --color-leaf-50: #10301F; --color-gold-50: #33270A; --primary: #3A5BB0; --surface: #0E1630; --surface-muted: #1A2547; --text: #F4F6FB; --text-muted: #B4BFDA; --border: #2A375F; } }',
   '',
 );
 writeFileSync(new URL('../theme.css', import.meta.url), lines.join('\n'));

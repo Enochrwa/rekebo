@@ -12,6 +12,7 @@
 | A6 | [Infrastructure and DevOps](architecture/infrastructure-and-devops.md) | Environments, hosting, CI/CD, backups, observability |
 | A7 | [Frontend and mobile](architecture/frontend-and-mobile.md) | Web/mobile architecture, routing, design system, i18n, offline, budgets |
 | A8 | [Repository structure](architecture/repository-structure.md) | Folder-by-folder layout and the rules that keep it stable |
+| A9 | [Design system](architecture/design-system.md) | Ubudozi: tokens, line language, rules |
 | ADR | [Decision records](adr/README.md) | One file per hard-to-reverse decision |
 | D1 | [Sprint plan](delivery/sprint-plan.md) | Calendar, capacity, Sprint 0–12 in detail, Sprints 13–24 as epics |
 | D2 | [Working agreements](delivery/working-agreements.md) | Branching, review, Definition of Ready/Done, testing pyramid |

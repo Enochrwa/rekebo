@@ -10,18 +10,20 @@ export default async function Home() {
   const t = await getTranslations();
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-6">
-      <h1 className="text-3xl font-bold text-teal-600">{t('app.name')}</h1>
-      <p className="text-lg">{t('app.tagline')}</p>
+      <div aria-hidden="true" className="rk-mark" />
+      <p className="font-semibold text-gray-600">{t('app.name')}</p>
+      <h1 className="-mt-4 text-5xl font-bold leading-none">{t('app.tagline')}</h1>
+      <hr className="rk-seam -mx-6" />
       <Link href="/request" className="flex min-h-14 items-center justify-center rounded-lg bg-teal-600 font-semibold text-white">
         {t('requests.title')}
       </Link>
       <HomeCta />
-      <section aria-label="Languages" className="rounded-lg border border-gray-200 p-4">
-        <ul className="space-y-1">
+      <section aria-label="Languages" >
+        <ul className="flex justify-center gap-6">
           {locales.map((l) => (
             <li key={l}>
               <a href={`/${l}`} hrefLang={l} lang={l} className="inline-flex min-h-11 items-center gap-2">
-                <span className="font-mono text-sm text-gray-500">{l}</span> {messages[l].common.hello}
+                {messages[l].common.hello}
               </a>
             </li>
           ))}

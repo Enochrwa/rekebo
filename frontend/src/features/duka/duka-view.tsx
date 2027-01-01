@@ -135,7 +135,7 @@ export function DukaView({ biz, t, locale, now, items = [], nextCursor = null, r
       <p className="px-4 pt-10 text-center text-sm text-gray-500">{t('duka.poweredBy')}</p>
 
       {call || wa || biz.location ? (
-        <nav aria-label="Contact" className="fixed inset-x-0 bottom-0 border-t border-gray-200 bg-white/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
+        <nav aria-label="Contact" className="fixed inset-x-0 bottom-0 border-t border-gray-200 bg-white px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
           <ul className="mx-auto flex max-w-2xl gap-2">
             {call ? <li className="flex-1"><a href={telHref(call)} className="flex min-h-12 items-center justify-center rounded-lg bg-teal-600 font-semibold text-white">{t('duka.call')}</a></li> : null}
             {wa ? <li className="flex-1"><a href={whatsappChat(wa, t('duka.greeting', { name: biz.name }))} rel="noopener" className="flex min-h-12 items-center justify-center rounded-lg bg-leaf-700 font-semibold text-white">{t('duka.whatsapp')}</a></li> : null}

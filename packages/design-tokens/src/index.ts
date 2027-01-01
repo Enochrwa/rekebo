@@ -1,23 +1,25 @@
 /**
  * Rekebo design tokens — the single source of truth for web (Tailwind v4 theme) and mobile
- * (React Native theme). Palette values are PLACEHOLDERS until the designer delivers the brand
- * identity (S0 long-lead L-10); the STRUCTURE is frozen: renaming a token is a breaking change.
+ * (React Native theme). Palette values are the Ubudozi identity (docs/architecture/design-system.md); the STRUCTURE is frozen: renaming a token is a breaking change.
  */
 export const color = {
+  // "teal" is the brand scale. The name is kept because renaming a token is a breaking change.
   teal: {
-    50: '#E6F4F4', 100: '#C2E4E5', 200: '#8FCBCD', 300: '#5BB1B4', 400: '#2F979B',
-    500: '#167C82', 600: '#0F5C63', 700: '#0B484E', 800: '#083539', 900: '#052326',
+    50: '#EEF3FA', 100: '#DCE5F6', 200: '#B9C8EC', 300: '#9DB1EA', 400: '#6C85CC',
+    500: '#3A5BB0', 600: '#14213D', 700: '#0E1830', 800: '#0B1326', 900: '#080E1D',
   },
   leaf: {
-    50: '#EFF8EA', 100: '#D8EDCD', 300: '#9BD083', 500: '#5FA848', 600: '#3F8A2C',
-    700: '#2F6B21', 900: '#173612',
+    50: '#EAF7F0', 100: '#CFEBDC', 300: '#7FD0A6', 500: '#249C65', 600: '#17794C',
+    700: '#115C39', 900: '#08301E',
   },
   gold: {
-    50: '#FFF8E1', 100: '#FFEDB3', 300: '#FFD04D', 500: '#F2A900', 600: '#C98700', 700: '#9C6800',
+    50: '#FFF8E6', 100: '#FFEDB8', 300: '#FFD04D', 500: '#F2A900', 600: '#B87700', 700: '#8A5A00',
   },
+  /** The stitch. One path per screen, never a second button colour. */
+  thread: { 50: '#FFF0F3', 300: '#FF8FA8', 500: '#E8456B', 600: '#C52A51' },
   gray: {
-    0: '#FFFFFF', 50: '#F7F8F8', 100: '#EEF0F0', 200: '#DDE1E1', 300: '#C2C8C8',
-    400: '#98A0A0', 500: '#6F7878', 600: '#535B5B', 700: '#3C4343', 800: '#262B2B', 900: '#141717',
+    0: '#FFFFFF', 50: '#F7F9FC', 100: '#EEF1F7', 200: '#DCE2ED', 300: '#BFC7D8',
+    400: '#8E98AE', 500: '#68728A', 600: '#55617A', 700: '#3A4560', 800: '#222C47', 900: '#14213D',
   },
   success: '#2F8F46', warning: '#C98700', danger: '#C23B31', info: '#1F6FB2',
 } as const;
