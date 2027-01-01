@@ -183,7 +183,22 @@ def _category(slug: str, en: str, fr: str, rw: str, order: int, parent: str | No
     )
 
 
+def _slug_check(extra_excluded: frozenset[str] = frozenset()) -> None:
+    """`/arrivals` is now a web route, so no shop may take it as its address."""
+    from app.modules.businesses.reserved_slugs import HARD_RESERVED, RESERVED_PREFIXES
+
+    reserved = ", ".join(f"'{w}'" for w in sorted(HARD_RESERVED - extra_excluded))
+    prefixes = " AND ".join(f"slug NOT LIKE '{p}%'" for p in RESERVED_PREFIXES)
+    op.execute("ALTER TABLE businesses DROP CONSTRAINT ck_businesses_slug_reserved")
+    # NOT VALID: a shop that claimed the word earlier keeps its printed address.
+    op.execute(
+        "ALTER TABLE businesses ADD CONSTRAINT ck_businesses_slug_reserved "
+        f"CHECK (slug <> ALL (ARRAY[{reserved}]) AND {prefixes}) NOT VALID"
+    )
+
+
 def upgrade() -> None:
+    _slug_check()
     _purposes((*PURPOSES, "arrival_photo"))
     for statement in DDL.split(";"):
         op.execute(statement)
@@ -202,6 +217,7 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    _slug_check(frozenset({"arrivals"}))
     for table in reversed(TABLES):
         op.drop_table(table)
     for slug, *_, children in GROUPS:

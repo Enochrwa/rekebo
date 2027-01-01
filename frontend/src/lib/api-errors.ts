@@ -2,6 +2,7 @@ import { ApiError, messageFor, type MessageRef } from '@rekebo/api-client';
 
 /** Problem codes that have friendly copy under `problems.<code>` (dots are nesting). */
 export const KNOWN_PROBLEMS: ReadonlySet<string> = new Set([
+  'arrivals.disabled', 'arrivals.not_found', 'arrivals.time_needs_zone', 'arrivals.drop_too_far', 'arrivals.duplicate_photo', 'arrivals.daily_limit', 'arrivals.already_released', 'arrivals.watch_limit', 'arrivals.reason_required', 'arrivals.wrong_category', 'arrivals.sizes_not_used', 'arrivals.unknown_model', 'arrivals.verification_required',
   'voice.disabled', 'voice.consent_needed', 'voice.daily_limit', 'voice.busy', 'voice.too_large', 'voice.empty', 'voice.unsupported_type',
   'payout.not_found', 'payout.own', 'payout.wrong_state', 'payout.reference_used', 'cityops.not_found',
   'cheki.disabled', 'cheki.consent_needed', 'cheki.one_subject', 'cheki.district_invalid', 'cheki.category_invalid', 'cheki.already_booked', 'cheki.too_many_open', 'cheki.not_found', 'cheki.not_inspector', 'cheki.conduct_outdated', 'cheki.own_application', 'cheki.wrong_state', 'cheki.not_certified', 'cheki.fees_owed', 'cheki.too_many_jobs', 'cheki.taken', 'cheki.conflict_of_interest', 'cheki.payment_ref_required', 'cheki.incomplete', 'cheki.subject_gone', 'cheki.reference_used', 'cheki.more_than_owed', 'cheki.complaint_late', 'cheki.already_complained', 'cheki.already_audited', 'cheki.checklist_invalid',

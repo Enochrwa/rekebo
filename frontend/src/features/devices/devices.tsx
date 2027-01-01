@@ -158,7 +158,7 @@ export function RegisterDevice() {
         <label className="block space-y-1 text-sm font-medium text-gray-800">{t('passport.form.kind')}
           <select className={select} required value={f.category_id} onChange={(e) => set({ category_id: e.target.value })}>
             <option value="">{t('passport.form.pickKind')}</option>
-            {(cats.data ?? []).filter((c) => c.leaf).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            {(cats.data ?? []).filter((c) => c.leaf && c.kind === 'device').map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </label>
         <Field label={t('passport.form.brand')} value={f.brand} maxLength={40} onChange={(e) => set({ brand: e.target.value })} list="device-brands" />

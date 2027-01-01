@@ -470,7 +470,8 @@
     "market": "[rw-todo] Used",
     "fleet": "[rw-todo] Organisations",
     "cheki": "Cheki",
-    "feed": "[rw-todo] Following"
+    "feed": "[rw-todo] Following",
+    "arrivals": "Ibishya byageze"
   },
   "wizard": {
     "title": "[rw-todo] Open your shop on Rekebo",
@@ -771,7 +772,8 @@
       "sell": "[rw-todo] Sell devices",
       "tradeIns": "[rw-todo] Trade-ins",
       "fleet": "[rw-todo] Group quotes",
-      "posts": "[rw-todo] Posts"
+      "posts": "[rw-todo] Posts",
+      "arrivals": "Ibishya byageze"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -1681,6 +1683,21 @@
     },
     "notifications": {
       "no_phone": "[rw-todo] Add a verified phone number first."
+    },
+    "arrivals": {
+      "disabled": "[rw-todo] New arrivals are not switched on yet.",
+      "not_found": "[rw-todo] That item is no longer available.",
+      "time_needs_zone": "[rw-todo] Check the sale date and time.",
+      "drop_too_far": "[rw-todo] Choose a date within 60 days.",
+      "duplicate_photo": "[rw-todo] The same photo is there twice.",
+      "daily_limit": "[rw-todo] You have reached today's limit of arrivals.",
+      "already_released": "[rw-todo] It is already on sale.",
+      "watch_limit": "[rw-todo] Your list is full. Remove something first.",
+      "reason_required": "[rw-todo] Say why you are hiding it.",
+      "wrong_category": "[rw-todo] Choose a product category.",
+      "sizes_not_used": "[rw-todo] Sizes are only for shoes and clothes.",
+      "unknown_model": "[rw-todo] That model does not match the category.",
+      "verification_required": "[rw-todo] Only verified shops can post arrivals."
     }
   },
   "requests": {
@@ -1896,7 +1913,12 @@
       "cheki_inspector_lapsed": "[rw-todo] Akazi karasubijwe kuko katakozwe ku gihe.",
       "cheki_inspector_decided": "[rw-todo] Hari umwanzuro ku mwirondoro wawe.",
       "cheki_inspector_expiring": "[rw-todo] Icyemezo cyawe kigiye kurangira.",
-      "agent_payout_paid": "[rw-todo] A payout for your shops has been sent."
+      "agent_payout_paid": "[rw-todo] A payout for your shops has been sent.",
+      "arrival_new": "[rw-todo] New at {shop}: {title}",
+      "arrival_drop": "[rw-todo] Now on sale at {shop}: {title}",
+      "arrival_restock": "[rw-todo] Back in stock at {shop}: {title}",
+      "arrival_price_drop": "[rw-todo] Lower price at {shop}: {title}",
+      "arrival_upgrade": "[rw-todo] A newer model than yours at {shop}: {title}"
     },
     "prefsTitle": "[rw-todo] WhatsApp and SMS alerts",
     "prefsIntro": "[rw-todo] Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -4575,6 +4597,83 @@
       "hide": "[rw-todo] Hide post",
       "dismiss": "[rw-todo] Keep post",
       "restore": "[rw-todo] Restore post"
+    }
+  },
+  "arrivals": {
+    "title": "Ibishya byageze",
+    "nav": "Ibishya byageze",
+    "onSale": "[rw-todo] On sale",
+    "upcoming": "Ibiri hafi",
+    "search": "[rw-todo] Search by name",
+    "category": "[rw-todo] Category",
+    "allCategories": "[rw-todo] All categories",
+    "anyCondition": "[rw-todo] Any condition",
+    "condition": {
+      "new": "Gishya",
+      "refurbished": "[rw-todo] Refurbished",
+      "used": "Cyakoreshejwe"
+    },
+    "conditionLabel": "[rw-todo] Condition",
+    "empty": "[rw-todo] Nothing here yet.",
+    "followingEmpty": "[rw-todo] Nothing new from what you follow.",
+    "inStock": "[rw-todo] In stock: {count}",
+    "soldOut": "[rw-todo] Sold out",
+    "was": "[rw-todo] Was {price}",
+    "sizes": "[rw-todo] Sizes: {sizes}",
+    "dropsIn": "[rw-todo] On sale in {days} d {hours} h {minutes} min",
+    "dropsAt": "[rw-todo] On sale from {date}",
+    "notifyMe": "[rw-todo] Notify me",
+    "notifying": "[rw-todo] We will tell you. Tap to cancel.",
+    "save": "Bika",
+    "saved": "[rw-todo] Saved. Tap to remove.",
+    "saveHint": "[rw-todo] Saved items tell you when they are restocked or cost less.",
+    "visitShop": "[rw-todo] Visit the shop",
+    "signInToSave": "[rw-todo] Sign in to save this or to be notified.",
+    "report": "[rw-todo] Report this item",
+    "loadMore": "[rw-todo] Show more",
+    "mineTitle": "[rw-todo] My arrivals",
+    "savedTitle": "[rw-todo] Saved and waiting",
+    "savedEmpty": "[rw-todo] Save an item or tap Notify me and it shows here.",
+    "fromFollowed": "[rw-todo] From what you follow",
+    "browseAll": "[rw-todo] Browse all arrivals",
+    "settings": "[rw-todo] Alerts",
+    "followAlerts": "[rw-todo] Tell me in the app about arrivals from what I follow",
+    "pushNew": "[rw-todo] Also send them to my phone",
+    "upgradeSuggestions": "[rw-todo] Tell me when my device has a newer model",
+    "capsNote": "[rw-todo] At most 3 a day, one per shop, and never to your phone at night.",
+    "upgradeTitle": "[rw-todo] You own an older model",
+    "upgradeFor": "[rw-todo] Newer than your {device}",
+    "tradeIn": "[rw-todo] Trade in your {device}",
+    "shop": {
+      "title": "Ibishya byageze",
+      "new": "[rw-todo] Add an arrival",
+      "name": "[rw-todo] Name of the item",
+      "description": "[rw-todo] Description (optional)",
+      "price": "Igiciro (RWF)",
+      "quantity": "[rw-todo] How many in stock",
+      "sizes": "[rw-todo] Sizes, separated by commas",
+      "model": "[rw-todo] Device model (optional)",
+      "none": "[rw-todo] None",
+      "chooseCategory": "[rw-todo] Choose a category",
+      "photos": "[rw-todo] Photos (1 to 4)",
+      "drop": "[rw-todo] Goes on sale later",
+      "dropAt": "[rw-todo] Date and time on sale",
+      "dropInHours": "[rw-todo] On sale in how many hours?",
+      "publish": "Tangaza",
+      "published": "[rw-todo] Published.",
+      "needVerified": "[rw-todo] Only verified shops can post arrivals. Ask for verification first.",
+      "empty": "[rw-todo] No arrivals yet.",
+      "update": "[rw-todo] Update price and stock",
+      "updated": "[rw-todo] Updated.",
+      "interest": "[rw-todo] Saved: {saved}, waiting: {reminders}",
+      "interestNote": "[rw-todo] Small numbers are shown as 5.",
+      "hidden": "[rw-todo] Hidden by Rekebo staff: {reason}",
+      "remove": "Kuraho",
+      "removeConfirm": "[rw-todo] Tap again to remove"
+    },
+    "moderation": {
+      "title": "[rw-todo] Reported arrivals",
+      "empty": "[rw-todo] No reported arrivals."
     }
   }
 }

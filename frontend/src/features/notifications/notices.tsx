@@ -59,6 +59,7 @@ export const noticeHref = (n: Pick<Notice, 'kind' | 'params'>): string =>
   fleetHref(n.kind, n.params) ??
   chekiHref(n.kind, n.params) ??
   messageHref(n.kind, n.params) ??
+  (n.kind.startsWith('arrival.') ? `/arrivals/${String(n.params['arrival_id'])}` : null) ??
   quoteNoticeHref(n.kind, n.params) ??
   (n.kind === 'review.created'
     ? `/shop/${String(n.params['business_id'])}/reviews`
@@ -126,7 +127,7 @@ export function NoticeList() {
               {n.read ? null : <span className="sr-only">{t('notices.unread')}: </span>}
               {t(`notices.kinds.${n.kind.replace('.', '_')}${n.kind === 'message.new' ? (n.params['business_id'] ? '_shop' : '_customer') : ''}`, {
                 code: String(n.params['code'] ?? ''), customers: String(n.params['customers'] ?? ''), item: String(n.params['item'] ?? ''), district: String(n.params['district'] ?? ''),
-                count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''), amount: String(n.params['amount'] ?? ''),
+                count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''), title: String(n.params['title'] ?? ''), amount: String(n.params['amount'] ?? ''),
                 date: noticeDate(n.params['date']), target: Number(n.params['target'] ?? 0),
               })}
             </Link>
