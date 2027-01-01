@@ -141,3 +141,12 @@ Shop (`/v1/businesses/{id}`): `POST /invoices/{iid}/payments` (owner, `Idempoten
 | Staff | `GET /v1/admin/organizations`; `POST .../{id}/verification`; `PUT .../{id}/device-limit`; `GET /v1/admin/fleet/numbers` |
 
 Creating an organisation, device, request or import takes an `Idempotency-Key`. Existing schemas and paths are unchanged.
+
+## Follow, feed and offers (Sprint 29)
+
+- `/v1/me/follows` (GET), `/v1/me/follows/{kind}/{target_id}` (PUT, PATCH, DELETE), `/v1/me/feed`
+- `/v1/me/marketing-consent` (GET, PUT): the client shows the returned wording and sends its version
+- `/v1/businesses/{id}/posts` and `.../posts/{post_id}/promotion` (preview, then send; both writes
+  take `Idempotency-Key`)
+- `/v1/public/businesses/{slug}/posts`, `/v1/posts/{post_id}/reports`, `/v1/admin/posts`
+- The client-config flag `feed` tells web and mobile whether to show entry points.

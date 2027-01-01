@@ -36,12 +36,14 @@ from app.modules.quotes import service as quotes
 from app.modules.quotes.service.messages import amount_text
 from app.modules.requests import service as requests
 from app.modules.reviews import service as reviews
+from app.modules.social import service as social
 from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
 from app.modules.tickets.service import pure as ticket_rules
 from app.workers import chat_alerts, passport_bridge
 from app.workers import holds as deposits
 from app.workers import payments as collection
+from app.workers import social as offers
 from app.workers.dispatcher import Handler, HandlerRegistry, RetryLater
 
 REVIEW_INVITE = "ticket.review_invite"
@@ -462,7 +464,15 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
         log_id = UUID(str(payload["log_id"]))
         text: str | None = None
         context = payload.get("context")
-        if isinstance(context, dict):
+        if isinstance(context, dict) and "post_id" in context:
+            if not payload.get("user_id") or not await offers.still_worth_sending(
+                session,
+                post_id=UUID(str(context["post_id"])),
+                user_id=UUID(str(payload["user_id"])),
+            ):
+                await notifications.suppress(session, log_id=log_id, reason="offer_withdrawn")
+                return
+        elif isinstance(context, dict):
             caught_up, text = await chat_alerts.before_delivery(
                 session,
                 deps.requests.settings,
@@ -471,7 +481,7 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
             if caught_up:  # they read the thread while this message was held
                 await notifications.suppress(session, log_id=log_id, reason="already_read")
                 return
-        await notifications.deliver(
+        later = await notifications.deliver(
             session,
             deps.notifications,
             log_id=log_id,
@@ -479,6 +489,18 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
             variables={str(k): str(v) for k, v in variables.items()},
             now=utcnow(),
             text=text,
+        )
+        if later is not None:  # an offer that fell into a quiet time waits for the morning
+            await enqueue(session, notifications.SEND_TOPIC, payload, available_at=later)
+
+    async def promote(session: AsyncSession, payload: dict[str, object]) -> None:
+        after = payload.get("after")
+        await offers.fan_out(
+            session,
+            deps.notifications,
+            promotion_id=UUID(str(payload["promotion_id"])),
+            after=UUID(str(after)) if after else None,
+            now=utcnow(),
         )
 
     async def send_failed(session: AsyncSession, payload: dict[str, object]) -> None:
@@ -701,4 +723,5 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
     registry.register(summaries.READY, summary_ready)
     registry.register(privacy.EXPORT_REQUESTED, export_requested)
     registry.register(notifications.SEND_TOPIC, send_message, on_dead=send_failed)
+    registry.register(social.PROMOTE, promote)
     return registry

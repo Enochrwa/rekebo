@@ -5,6 +5,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import type { PublicItem } from '@/features/duka/catalogue';
 import type { PublicReviews } from '@/features/reviews/public-reviews';
+import type { PublicNews } from '@/features/social/public-news';
 import { DukaView } from '@/features/duka/duka-view';
 import { buildJsonLd, buildMetadata, headTags, jsonLdString, type PublicBusiness } from '@/features/duka/meta';
 import { apiBaseUrl, siteUrl } from '@/lib/env';
@@ -28,6 +29,7 @@ interface Props {
   items: PublicItem[];
   nextCursor: string | null;
   reviews: PublicReviews | null;
+  news: PublicNews | null;
 }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params, query, req, res }) => {
@@ -39,15 +41,18 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
     fetch: serverFetch,
   });
   const cursor = typeof query['cursor'] === 'string' ? query['cursor'] : undefined;
-  const [result, itemsResult, reviewsResult] = await Promise.all([
+  const [result, itemsResult, reviewsResult, newsResult] = await Promise.all([
     client.GET('/v1/public/businesses/{slug}', { params: { path: { slug }, query: { lang: locale as 'rw' } } }),
     // The catalogue is an extra: if it fails the shop page still renders without it.
     client.GET('/v1/public/businesses/{slug}/items', { params: { path: { slug }, query: { lang: locale as 'rw', limit: 12, ...(cursor ? { cursor } : {}) } } }).catch(() => null),
     client.GET('/v1/public/businesses/{slug}/reviews', { params: { path: { slug }, query: { limit: 5 } } }).catch(() => null),
+    // 404 while the feature is off: the page then has no news section and no follow link.
+    client.GET('/v1/public/businesses/{slug}/posts', { params: { path: { slug }, query: { lang: locale as 'rw', limit: 3 } } }).catch(() => null),
   ]);
   const items = itemsResult?.data?.items ?? [];
   const nextCursor = itemsResult?.data?.next_cursor ?? null;
   const reviews = reviewsResult?.data ?? null;
+  const news = newsResult?.data ?? null;
 
   // Language is chosen by cookie/Accept-Language, never by URL, so the cache must vary on both.
   res.setHeader('Vary', 'Cookie, Accept-Language');
@@ -55,7 +60,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
     res.statusCode = 404;
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30');
     res.setHeader('X-Robots-Tag', 'noindex');
-    return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: null, items: [], nextCursor: null, reviews: null } };
+    return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: null, items: [], nextCursor: null, reviews: null, news: null } };
   }
   if (!result.data) throw new Error(`public business fetch failed: ${result.response.status}`);
   // A retired address (the owner used their one free change): send visitors, QR scans and search
@@ -71,10 +76,10 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
   }
   res.setHeader('Vary', 'Host, Cookie, Accept-Language');
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
-  return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: result.data, items, nextCursor, reviews } };
+  return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: result.data, items, nextCursor, reviews, news } };
 };
 
-export default function DukaPage({ locale, siteUrl: origin, nowIso, biz, items, nextCursor, reviews }: Props) {
+export default function DukaPage({ locale, siteUrl: origin, nowIso, biz, items, nextCursor, reviews, news }: Props) {
   const m = messages[locale as keyof typeof messages] ?? messages.rw;
   const t = (key: string, values?: Record<string, string | number>) => translate(m, key, values);
 
@@ -111,7 +116,7 @@ export default function DukaPage({ locale, siteUrl: origin, nowIso, biz, items, 
         })}
       </Head>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(buildJsonLd(biz, origin)) }} />
-      <DukaView biz={biz} t={t} locale={locale} now={new Date(nowIso)} items={items} nextCursor={nextCursor} reviews={reviews} />
+      <DukaView biz={biz} t={t} locale={locale} now={new Date(nowIso)} items={items} nextCursor={nextCursor} reviews={reviews} news={news} />
     </>
   );
 }

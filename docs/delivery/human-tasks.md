@@ -125,3 +125,8 @@ Passkeys (second factor on the device itself) were left out of Sprint 11 on purp
 | H-109 | After the repository split, add the `CONTRACT_SYNC_TOKEN` secret to the web and mobile repositories | Founder | Automatic contract updates | `contract-sync` opens or skips cleanly | open |
 | H-110 | Put `EXPO_PUBLIC_API_URL` in the EAS `production` environment | Founder | Store builds | A production build succeeds | open |
 | H-102 | Recheck Pillow, `node-forge` and `parse5` advisories and take fixes once two weeks old | Founder | Clean audit | `pip-audit` passes; no high `pnpm audit` findings | open |
+| H-111 | Revoke the GitHub token pasted in chat for Sprint 29 (and every earlier one still open, see H-103) | Founder | Repository safety | Token deleted in GitHub settings | open |
+| H-112 | Counsel (with H-104): confirm the send window, stop words, confirmation, caps and consent wording of ADR-0046, then set `MARKETING_LEGAL_REFERENCE` | Founder + counsel | Setting `MARKETING_SENDS_ENABLED` | Written opinion on file | open |
+| H-113 | Approve the WhatsApp templates `rekebo_shop_offer` (marketing) and `rekebo_offers_stopped` (with H-106); confirm replies to the SMS sender reach `sms-inbound` free of charge | Founder | Offers by WhatsApp or SMS | Templates approved; a test STOP arrives | open |
+| H-114 | Translate the Sprint 29 strings, the consent wording and the two templates into Kinyarwanda; check the French | Founder + copywriter | rw users | No `[rw-todo]` under `social`; `rw` wording added | open |
+| H-115 | Walk follow, post, feed, consent and stop on a real Android phone, then decide when to set `SOCIAL_ENABLED` | Founder | Release confidence | Steps pass; flag decided | open |

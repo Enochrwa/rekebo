@@ -1348,6 +1348,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/posts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Moderation Queue */
+        get: operations["moderation_queue_v1_admin_posts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/posts/{post_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Moderate */
+        post: operations["moderate_v1_admin_posts__post_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/qr-kits": {
         parameters: {
             query?: never;
@@ -3336,6 +3370,59 @@ export interface paths {
         get: operations["export_payouts_v1_businesses__business_id__payouts_export_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/posts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Posts */
+        get: operations["shop_posts_v1_businesses__business_id__posts_get"];
+        put?: never;
+        /** Publish a post (verified shops) */
+        post: operations["create_post_v1_businesses__business_id__posts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/posts/{post_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Post */
+        delete: operations["remove_post_v1_businesses__business_id__posts__post_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/posts/{post_id}/promotion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who an offer would reach, and whether it can be sent */
+        get: operations["promotion_preview_v1_businesses__business_id__posts__post_id__promotion_get"];
+        put?: never;
+        /** Send an offer to followers who agreed to offers */
+        post: operations["promote_v1_businesses__business_id__posts__post_id__promotion_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5357,6 +5444,65 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/feed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Feed
+         * @description Newest first, from followed things only. Following a group follows what is inside it.
+         */
+        get: operations["feed_v1_me_feed_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/follows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Follows */
+        get: operations["my_follows_v1_me_follows_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/follows/{kind}/{target_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Follow a shop, a device model or a category (safe to repeat) */
+        put: operations["follow_v1_me_follows__kind___target_id__put"];
+        post?: never;
+        /**
+         * Unfollow
+         * @description Works even when the feature is off: leaving is always possible.
+         */
+        delete: operations["unfollow_v1_me_follows__kind___target_id__delete"];
+        options?: never;
+        head?: never;
+        /** Stop or allow offers from one followed shop */
+        patch: operations["mute_v1_me_follows__kind___target_id__patch"];
+        trace?: never;
+    };
     "/v1/me/impact": {
         parameters: {
             query?: never;
@@ -5384,6 +5530,27 @@ export interface paths {
         /** Invitations to my verified number */
         get: operations["my_invitations_v1_me_invitations_get"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/marketing-consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Marketing Consent */
+        get: operations["get_marketing_consent_v1_me_marketing_consent_get"];
+        /**
+         * Put Marketing Consent
+         * @description Turning offers off always works, whatever the flags say.
+         */
+        put: operations["put_marketing_consent_v1_me_marketing_consent_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -6736,6 +6903,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/posts/{post_id}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Report Post */
+        post: operations["report_post_v1_posts__post_id__reports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/businesses/{slug}": {
         parameters: {
             query?: never;
@@ -6765,6 +6949,23 @@ export interface paths {
         };
         /** A shop's live catalogue (public) */
         get: operations["public_items_v1_public_businesses__slug__items_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/businesses/{slug}/posts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Posts */
+        get: operations["public_posts_v1_public_businesses__slug__posts_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -8767,6 +8968,20 @@ export interface components {
             /** Confirmed */
             confirmed: number;
         };
+        /** ConsentChannelOut */
+        ConsentChannelOut: {
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "whatsapp" | "sms";
+            /** Granted */
+            granted: boolean;
+            /** Granted At */
+            granted_at?: string | null;
+            /** Night Allowed */
+            night_allowed: boolean;
+        };
         /** ConsentGrantIn */
         ConsentGrantIn: {
             /**
@@ -8792,6 +9007,31 @@ export interface components {
             required: boolean;
             /** Version */
             version: number;
+        };
+        /** ConsentRecordOut */
+        ConsentRecordOut: {
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "whatsapp" | "sms";
+            /**
+             * Granted At
+             * Format: date-time
+             */
+            granted_at: string;
+            /** Night Allowed */
+            night_allowed: boolean;
+            /** Revoke Source */
+            revoke_source?: string | null;
+            /** Revoked At */
+            revoked_at?: string | null;
+            /** Source */
+            source: string;
+            /** Wording Lang */
+            wording_lang: string;
+            /** Wording Version */
+            wording_version: number;
         };
         /** ConsentStatusOut */
         ConsentStatusOut: {
@@ -8907,7 +9147,7 @@ export interface components {
              * Purpose
              * @enum {string}
              */
-            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence" | "listing_photo";
+            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence" | "listing_photo" | "post_photo";
             /**
              * Size Bytes
              * @description Exact size of the file
@@ -9818,6 +10058,46 @@ export interface components {
             /** Slug */
             slug: string;
         };
+        /**
+         * FeedItemOut
+         * @description One thing from something you follow. `type` says which of the two fields is set.
+         */
+        FeedItemOut: {
+            /** Currency */
+            currency?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Photos */
+            photos: components["schemas"]["PostPhotoOut"][];
+            post?: components["schemas"]["PostOut"] | null;
+            /** Price */
+            price?: number | null;
+            /**
+             * Published At
+             * Format: date-time
+             */
+            published_at: string;
+            shop: components["schemas"]["PostShopOut"];
+            /** Title */
+            title?: string | null;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "post" | "listing";
+        };
+        /** FeedPage */
+        FeedPage: {
+            /** Following */
+            following: number;
+            /** Items */
+            items: components["schemas"]["FeedItemOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** FindingOut */
         FindingOut: {
             /** Code */
@@ -9999,6 +10279,37 @@ export interface components {
             until: string;
             /** Watch */
             watch: components["schemas"]["FleetDeviceOut"][];
+        };
+        /** FollowList */
+        FollowList: {
+            /** Items */
+            items: components["schemas"]["FollowOut"][];
+            /** Limit */
+            limit: number;
+        };
+        /** FollowOut */
+        FollowOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "shop" | "device_model" | "category";
+            /** Name */
+            name: string;
+            /** Promos Muted */
+            promos_muted: boolean;
+            /** Slug */
+            slug?: string | null;
+            /**
+             * Target Id
+             * Format: uuid
+             */
+            target_id: string;
         };
         /** FoundPartOut */
         FoundPartOut: {
@@ -11504,6 +11815,42 @@ export interface components {
             /** Lng */
             lng: number;
         };
+        /** MarketingConsentIn */
+        MarketingConsentIn: {
+            /** Channels */
+            channels: ("whatsapp" | "sms")[];
+            /**
+             * Lang
+             * @enum {string}
+             */
+            lang: "rw" | "en" | "fr";
+            /**
+             * Night Allowed
+             * @default false
+             */
+            night_allowed: boolean;
+            /** Version */
+            version: number;
+        };
+        /** MarketingConsentOut */
+        MarketingConsentOut: {
+            /** Channels */
+            channels: components["schemas"]["ConsentChannelOut"][];
+            /** History */
+            history: components["schemas"]["ConsentRecordOut"][];
+            /** Lang */
+            lang: string;
+            /** Night Text */
+            night_text: string;
+            /** Offers Enabled */
+            offers_enabled: boolean;
+            /** Phone Available */
+            phone_available: boolean;
+            /** Text */
+            text: string;
+            /** Version */
+            version: number;
+        };
         /** MatchedItemOut */
         MatchedItemOut: {
             /**
@@ -12030,6 +12377,16 @@ export interface components {
             /** Seq */
             seq: number;
         };
+        /** ModerationPostOut */
+        ModerationPostOut: {
+            /** Hidden Reason */
+            hidden_reason?: string | null;
+            post: components["schemas"]["PostOut"];
+            /** Reasons */
+            reasons: string[];
+            /** Status */
+            status: string;
+        };
         /** ModerationThreadOut */
         ModerationThreadOut: {
             /**
@@ -12070,6 +12427,11 @@ export interface components {
             transfer_id?: string | null;
             /** Transfer Kind */
             transfer_kind?: string | null;
+        };
+        /** MuteIn */
+        MuteIn: {
+            /** Promos Muted */
+            promos_muted: boolean;
         };
         /** MyBusinessOut */
         MyBusinessOut: {
@@ -12968,6 +13330,107 @@ export interface components {
             /** Lng */
             lng: number;
         };
+        /** PostIn */
+        PostIn: {
+            /** Body */
+            body: string;
+            /** Category Id */
+            category_id?: string | null;
+            /** Device Model Id */
+            device_model_id?: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "update" | "offer";
+            /**
+             * Lang
+             * @default rw
+             * @enum {string}
+             */
+            lang: "rw" | "en" | "fr";
+            /** Photo Ids */
+            photo_ids?: string[];
+        };
+        /** PostModerationIn */
+        PostModerationIn: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "hide" | "restore" | "dismiss";
+            /** Reason */
+            reason?: string | null;
+        };
+        /** PostOut */
+        PostOut: {
+            /** Body */
+            body: string;
+            /** Category Id */
+            category_id?: string | null;
+            /** Category Name */
+            category_name?: string | null;
+            /** Device Model Id */
+            device_model_id?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "update" | "offer";
+            /** Lang */
+            lang: string;
+            /** Model Name */
+            model_name?: string | null;
+            /** Photos */
+            photos: components["schemas"]["PostPhotoOut"][];
+            /**
+             * Published At
+             * Format: date-time
+             */
+            published_at: string;
+            shop: components["schemas"]["PostShopOut"];
+        };
+        /** PostPhotoOut */
+        PostPhotoOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Variants */
+            variants: {
+                [key: string]: {
+                    [key: string]: unknown;
+                };
+            };
+        };
+        /** PostReportIn */
+        PostReportIn: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "spam" | "scam" | "offensive" | "not_true" | "other";
+        };
+        /** PostShopOut */
+        PostShopOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Verification Tier */
+            verification_tier: string;
+        };
         /** PreferencesIn */
         PreferencesIn: {
             /** Channel Order */
@@ -13136,6 +13599,35 @@ export interface components {
              */
             visibility: "hidden" | "public";
         };
+        /** PromotionOut */
+        PromotionOut: {
+            /** Audience */
+            audience: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Finished */
+            finished: boolean;
+            /** Queued */
+            queued: number;
+            /** Skipped */
+            skipped: number;
+        };
+        /** PromotionPreview */
+        PromotionPreview: {
+            /** Audience */
+            audience: number;
+            /** Blocker */
+            blocker?: ("sends_disabled" | "not_an_offer" | "already_promoted" | "too_soon" | "no_audience") | null;
+            /** Can Send */
+            can_send: boolean;
+            /** Followers */
+            followers: number;
+            /** Next Allowed At */
+            next_allowed_at?: string | null;
+        };
         /** ProofOut */
         ProofOut: {
             /** Enquiries */
@@ -13277,6 +13769,18 @@ export interface components {
              * @enum {string}
              */
             status: "active" | "disposed";
+        };
+        /** PublicPosts */
+        PublicPosts: {
+            /** Followers */
+            followers: number;
+            /** Items */
+            items: components["schemas"]["PostOut"][];
+            /**
+             * Shop Id
+             * Format: uuid
+             */
+            shop_id: string;
         };
         /** PublicTechnicianOut */
         PublicTechnicianOut: {
@@ -14929,6 +15433,29 @@ export interface components {
             shops: number;
             /** Unread Messages */
             unread_messages: number;
+        };
+        /** ShopPostList */
+        ShopPostList: {
+            /** Can Post */
+            can_post: boolean;
+            /** Followers */
+            followers: number;
+            /** Items */
+            items: components["schemas"]["ShopPostOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** ShopPostOut */
+        ShopPostOut: {
+            /** Hidden Reason */
+            hidden_reason?: string | null;
+            post: components["schemas"]["PostOut"];
+            promotion?: components["schemas"]["PromotionOut"] | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "published" | "hidden";
         };
         /** ShopQuoteOut */
         ShopQuoteOut: {
@@ -18976,6 +19503,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["IntegrityOut"];
+                };
+            };
+        };
+    };
+    moderation_queue_v1_admin_posts_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModerationPostOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    moderate_v1_admin_posts__post_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                post_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostModerationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -23482,6 +24073,176 @@ export interface operations {
             };
         };
     };
+    shop_posts_v1_businesses__business_id__posts_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopPostList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_post_v1_businesses__business_id__posts_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopPostOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_post_v1_businesses__business_id__posts__post_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                post_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    promotion_preview_v1_businesses__business_id__posts__post_id__promotion_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                post_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromotionPreview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    promote_v1_businesses__business_id__posts__post_id__promotion_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+                post_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromotionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     price_guide_v1_businesses__business_id__price_guide_get: {
         parameters: {
             query: {
@@ -27897,6 +28658,172 @@ export interface operations {
             };
         };
     };
+    feed_v1_me_feed_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_follows_v1_me_follows_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FollowList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    follow_v1_me_follows__kind___target_id__put: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                kind: "shop" | "device_model" | "category";
+                target_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FollowOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unfollow_v1_me_follows__kind___target_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: "shop" | "device_model" | "category";
+                target_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mute_v1_me_follows__kind___target_id__patch: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                kind: "shop" | "device_model" | "category";
+                target_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MuteIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FollowOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     my_impact_v1_me_impact_get: {
         parameters: {
             query?: never;
@@ -27933,6 +28860,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InvitationOut"][];
+                };
+            };
+        };
+    };
+    get_marketing_consent_v1_me_marketing_consent_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingConsentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_marketing_consent_v1_me_marketing_consent_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Client"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarketingConsentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingConsentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -30779,6 +31772,39 @@ export interface operations {
             };
         };
     };
+    report_post_v1_posts__post_id__reports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                post_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PostReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     public_business_v1_public_businesses__slug__get: {
         parameters: {
             query?: {
@@ -30837,6 +31863,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublicItemPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    public_posts_v1_public_businesses__slug__posts_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicPosts"];
                 };
             };
             /** @description Validation Error */

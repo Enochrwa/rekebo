@@ -28,7 +28,7 @@ export default function Account() {
   const router = useRouter();
   const box = useOutbox();
   const { user } = useAuthState();
-  const { companionProbe } = useFlags();
+  const { companionProbe, feed } = useFlags();
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 24, gap: 28, paddingBottom: 64 }} keyboardShouldPersistTaps="handled">
       <ClaimsCard />
@@ -38,6 +38,7 @@ export default function Account() {
       <SecuritySection />
       <SessionsSection />
       {box.items.length > 0 ? <Button variant="secondary" title={t('outbox.link', { n: box.waiting })} onPress={() => push(router, '/outbox')} testID="account-open-outbox" /> : null}
+      {feed ? <Button variant="secondary" title={t('social.feedTitle')} onPress={() => push(router, '/feed')} testID="account-open-feed" /> : null}
       <Button variant="secondary" title={t('passport.title')} onPress={() => push(router, '/devices')} testID="account-open-devices" />
       <Button variant="secondary" title={t('market.browse')} onPress={() => push(router, '/market')} testID="account-open-market" />
       <Button variant="secondary" title={t('tradeIn.title')} onPress={() => push(router, '/trade-ins')} testID="account-open-trade-ins" />

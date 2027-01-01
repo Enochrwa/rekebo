@@ -469,7 +469,8 @@
     "devices": "Mes appareils",
     "market": "Occasion",
     "fleet": "Organisations",
-    "cheki": "Cheki"
+    "cheki": "Cheki",
+    "feed": "Abonnements"
   },
   "wizard": {
     "title": "Ouvrez votre boutique sur Rekebo",
@@ -769,7 +770,8 @@
       "payouts": "Versements",
       "sell": "Vendre des appareils",
       "tradeIns": "Reprises",
-      "fleet": "Devis groupés"
+      "fleet": "Devis groupés",
+      "posts": "Publications"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -910,7 +912,8 @@
       "cheki": "Inspecteurs",
       "cities": "Villes",
       "payouts": "Paiements agents",
-      "sauti": "Voix et préparation"
+      "sauti": "Voix et préparation",
+      "posts": "Publications"
     },
     "stats": {
       "shops": "Boutiques",
@@ -1654,6 +1657,30 @@
       "too_large": "Cet enregistrement est trop long. Faites-en un plus court.",
       "empty": "L’enregistrement est vide. Réessayez.",
       "unsupported_type": "Ce téléphone ou navigateur enregistre dans un format illisible. Écrivez, s’il vous plaît."
+    },
+    "social": {
+      "disabled": "Le suivi n’est pas encore disponible.",
+      "follow_limit": "Vous avez atteint la limite. Retirez d’abord un abonnement.",
+      "follow_not_found": "Vous ne suivez pas cet élément.",
+      "target_not_found": "Cet élément n’est plus disponible.",
+      "post_not_found": "Cette publication n’existe plus.",
+      "post_limit": "Assez de publications pour aujourd’hui. Réessayez demain.",
+      "too_many_photos": "Quatre photos au maximum.",
+      "verification_required": "Seuls les ateliers vérifiés peuvent publier.",
+      "unknown_model": "Choisissez un modèle dans la liste.",
+      "reason_required": "Indiquez pourquoi vous la masquez.",
+      "not_an_offer": "Seule une offre peut être envoyée.",
+      "already_promoted": "Cette publication a déjà été envoyée.",
+      "promotion_too_soon": "Vous avez envoyé une offre récemment. Réessayez plus tard.",
+      "too_soon": "Vous avez envoyé une offre récemment. Réessayez plus tard.",
+      "no_audience": "Personne n’a encore accepté les offres.",
+      "sends_disabled": "L’envoi d’offres n’est pas encore activé."
+    },
+    "marketing": {
+      "wording_outdated": "Le texte a changé. Relisez-le puis enregistrez."
+    },
+    "notifications": {
+      "no_phone": "Ajoutez d’abord un numéro vérifié."
     }
   },
   "requests": {
@@ -4452,5 +4479,101 @@
     "year": "Classe de performance (année)",
     "unknown": "Non disponible",
     "limits": "L’état de la batterie, l’IMEI et le numéro de série ne sont pas lisibles ainsi."
+  },
+  "social": {
+    "feedTitle": "Abonnements",
+    "feedEmptyNone": "Vous ne suivez encore rien. Suivez un atelier pour voir ses nouvelles ici.",
+    "feedEmptyQuiet": "Rien de nouveau dans vos abonnements.",
+    "find": "Trouver un atelier",
+    "manage": "Gérer vos abonnements",
+    "loadMore": "Voir les plus anciens",
+    "listingLabel": "Appareil d’occasion à vendre",
+    "offer": "Offre",
+    "update": "Actualité",
+    "report": "Signaler la publication",
+    "reportSend": "Envoyer le signalement",
+    "reportSent": "Merci. L’équipe Rekebo va l’examiner.",
+    "reason": {
+      "spam": "Indésirable",
+      "scam": "Une arnaque",
+      "offensive": "Choquant",
+      "not_true": "Faux",
+      "other": "Autre chose"
+    },
+    "followingTitle": "Ce que vous suivez",
+    "followingEmpty": "Rien pour l’instant. Suivez un atelier depuis sa page, ou ajoutez un type d’appareil ci-dessous.",
+    "kind": {
+      "shop": "Atelier",
+      "device_model": "Modèle d’appareil",
+      "category": "Catégorie"
+    },
+    "follow": "Suivre",
+    "following": "Suivi",
+    "unfollow": "Ne plus suivre",
+    "followShop": "Suivre cet atelier",
+    "allowOffers": "Autoriser les offres de cet atelier",
+    "addCategory": "Suivre une catégorie",
+    "addModel": "Suivre un modèle d’appareil",
+    "choose": "Choisissez",
+    "offersLink": "Offres par message",
+    "offersTitle": "Offres par message",
+    "offersIntro": "Suivre affiche des nouveautés dans votre fil. Cela n’autorise jamais l’envoi d’offres par message. C’est un choix à part, à faire ici.",
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "sms": "SMS"
+    },
+    "save": "Enregistrer mon choix",
+    "saved": "Votre choix est enregistré.",
+    "stopAll": "Arrêter toutes les offres",
+    "stopped": "Les offres sont arrêtées. Les messages sur vos réparations ne changent pas.",
+    "noPhone": "Ajoutez un numéro vérifié avant de choisir les offres.",
+    "notYet": "Rekebo n’envoie pas encore d’offres. Votre choix est conservé pour plus tard.",
+    "record": "Historique de votre accord",
+    "agreed": "{channel} : accepté le {date}",
+    "revoked": "{channel} : accepté le {date}, arrêté le {end}",
+    "news": "Nouvelles de cet atelier",
+    "followers": "Abonnés : {count}",
+    "stopTitle": "Arrêter les offres",
+    "stopBody": "Arrêtez les offres des ateliers vers ce numéro. Les messages sur vos réparations ne changent pas.",
+    "posts": {
+      "title": "Publications",
+      "new": "Nouvelle publication",
+      "type": "Type de publication",
+      "body": "Quoi de neuf ?",
+      "bodyHint": "De 10 à 800 caractères. N’indiquez les données personnelles de personne.",
+      "category": "À propos de ce type d’appareil (facultatif)",
+      "model": "À propos de ce modèle (facultatif)",
+      "none": "Aucun",
+      "photos": "Photos",
+      "publish": "Publier",
+      "published": "Publié. Vos abonnés peuvent le voir.",
+      "needVerified": "Seuls les ateliers vérifiés peuvent publier. Demandez d’abord la vérification.",
+      "empty": "Aucune publication.",
+      "remove": "Retirer la publication",
+      "removeConfirm": "Retirer définitivement",
+      "cancel": "Annuler",
+      "hidden": "Masqué par Rekebo : {reason}",
+      "send": "Envoyer comme offre",
+      "reach": "Abonnés ayant accepté les offres : {audience}. Tous les abonnés : {followers}.",
+      "reachFew": "Moins de 5 abonnés ont accepté les offres. Tous les abonnés : {followers}.",
+      "hours": "Les offres arrivent entre 7 h et 19 h, sauf accord contraire de la personne.",
+      "confirmSend": "Envoyer maintenant",
+      "sentCounts": "Offre en route vers {queued}. Non envoyée à {skipped}.",
+      "sentFew": "Offre envoyée à vos abonnés qui l’ont acceptée.",
+      "blocker": {
+        "sends_disabled": "L’envoi d’offres n’est pas encore activé.",
+        "not_an_offer": "Seule une offre peut être envoyée.",
+        "already_promoted": "Cette publication a déjà été envoyée.",
+        "too_soon": "Vous pourrez envoyer une autre offre le {date}.",
+        "no_audience": "Personne n’a encore accepté les offres."
+      }
+    },
+    "moderation": {
+      "title": "Publications signalées",
+      "empty": "Aucune publication signalée.",
+      "reason": "Pourquoi la masquer ? L’atelier le lira.",
+      "hide": "Masquer",
+      "dismiss": "Conserver"
+    }
   }
 }

@@ -1,7 +1,7 @@
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 Purpose = Literal[
     "shop_logo",
@@ -10,7 +10,19 @@ Purpose = Literal[
     "request_photo",
     "evidence",
     "listing_photo",
+    "post_photo",
 ]
+# Responses keep the values /v1 already promised (ADR-0015). A newer upload purpose is
+# reported as the closest of them; the stored value does not change.
+ReportedPurpose = Literal[
+    "shop_logo",
+    "shop_cover",
+    "shop_photo",
+    "request_photo",
+    "evidence",
+    "listing_photo",
+]
+_REPORTED_AS = {"post_photo": "shop_photo"}
 ContentType = Literal["image/jpeg", "image/png", "image/webp"]
 
 
@@ -41,9 +53,14 @@ class VariantOut(BaseModel):
 
 class MediaOut(BaseModel):
     id: UUID
-    purpose: Purpose
+    purpose: ReportedPurpose
     status: Literal["pending", "ready", "rejected"]
     width: int | None
     height: int | None
     variants: dict[str, VariantOut]
     reject_reason: str | None = None
+
+    @field_validator("purpose", mode="before")
+    @classmethod
+    def _keep_v1_values(cls, value: str) -> str:
+        return _REPORTED_AS.get(value, value)

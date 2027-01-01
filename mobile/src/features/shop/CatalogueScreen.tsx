@@ -6,6 +6,7 @@ import type { components } from '@rekebo/api-client';
 import { useAuthManager } from '@/auth/auth-provider';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
+import { useFlags } from '@/lib/client-config';
 import { push } from '@/lib/nav';
 import { formatPrice, freshnessInfo, type Freshness } from '@/lib/search';
 import { parseStock } from '@/lib/templates';
@@ -17,6 +18,7 @@ const STATUSES = ['active', 'draft', 'hidden'] as const;
 const TYPES = ['service', 'product', 'part', 'device'] as const;
 
 export function CatalogueScreen({ businessId }: { businessId: string }) {
+  const { feed } = useFlags();
   const { t, locale } = useI18n();
   const th = useTheme();
   const auth = useAuthManager();
@@ -60,6 +62,7 @@ export function CatalogueScreen({ businessId }: { businessId: string }) {
         <View style={{ flex: 1 }}><Button title={t('mobile.catalogue.addItem')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/item`)} testID="add-item" /></View>
       </View>
       <Button title={t('mobile.catalogue.confirmAll')} variant="secondary" loading={confirmAll.isPending} onPress={() => confirmAll.mutate()} testID="confirm-all" />
+      {feed ? <Button title={t('social.posts.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/posts`)} testID="open-posts" /> : null}
       <Button title={t('mobile.verification.open')} variant="ghost" onPress={() => push(router, `/biz/${businessId}/verification`)} testID="open-verification" />
       {notice ? <Muted>{notice}</Muted> : null}
       {confirmAll.isError ? <ErrorBanner error={confirmAll.error} /> : null}

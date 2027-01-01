@@ -3738,6 +3738,45 @@
         "title": "ConfirmedAllOut",
         "type": "object"
       },
+      "ConsentChannelOut": {
+        "properties": {
+          "channel": {
+            "enum": [
+              "whatsapp",
+              "sms"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "granted": {
+            "title": "Granted",
+            "type": "boolean"
+          },
+          "granted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Granted At"
+          },
+          "night_allowed": {
+            "title": "Night Allowed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "channel",
+          "granted",
+          "night_allowed"
+        ],
+        "title": "ConsentChannelOut",
+        "type": "object"
+      },
       "ConsentGrantIn": {
         "properties": {
           "granted": {
@@ -3791,6 +3830,72 @@
           "effective_from"
         ],
         "title": "ConsentPurposeOut",
+        "type": "object"
+      },
+      "ConsentRecordOut": {
+        "properties": {
+          "channel": {
+            "enum": [
+              "whatsapp",
+              "sms"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "granted_at": {
+            "format": "date-time",
+            "title": "Granted At",
+            "type": "string"
+          },
+          "night_allowed": {
+            "title": "Night Allowed",
+            "type": "boolean"
+          },
+          "revoke_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revoke Source"
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revoked At"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "wording_lang": {
+            "title": "Wording Lang",
+            "type": "string"
+          },
+          "wording_version": {
+            "title": "Wording Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "channel",
+          "night_allowed",
+          "wording_version",
+          "wording_lang",
+          "source",
+          "granted_at"
+        ],
+        "title": "ConsentRecordOut",
         "type": "object"
       },
       "ConsentStatusOut": {
@@ -4122,7 +4227,8 @@
               "shop_photo",
               "request_photo",
               "evidence",
-              "listing_photo"
+              "listing_photo",
+              "post_photo"
             ],
             "title": "Purpose",
             "type": "string"
@@ -6809,6 +6915,123 @@
         "title": "FaultDeviceOut",
         "type": "object"
       },
+      "FeedItemOut": {
+        "description": "One thing from something you follow. `type` says which of the two fields is set.",
+        "properties": {
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/PostPhotoOut"
+            },
+            "title": "Photos",
+            "type": "array"
+          },
+          "post": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PostOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "published_at": {
+            "format": "date-time",
+            "title": "Published At",
+            "type": "string"
+          },
+          "shop": {
+            "$ref": "#/components/schemas/PostShopOut"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "type": {
+            "enum": [
+              "post",
+              "listing"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "published_at",
+          "shop",
+          "photos"
+        ],
+        "title": "FeedItemOut",
+        "type": "object"
+      },
+      "FeedPage": {
+        "properties": {
+          "following": {
+            "title": "Following",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FeedItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items",
+          "following"
+        ],
+        "title": "FeedPage",
+        "type": "object"
+      },
       "FindingOut": {
         "properties": {
           "code": {
@@ -7418,6 +7641,78 @@
           "watch"
         ],
         "title": "FleetReportOut",
+        "type": "object"
+      },
+      "FollowList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FollowOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "limit"
+        ],
+        "title": "FollowList",
+        "type": "object"
+      },
+      "FollowOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "shop",
+              "device_model",
+              "category"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "promos_muted": {
+            "title": "Promos Muted",
+            "type": "boolean"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug"
+          },
+          "target_id": {
+            "format": "uuid",
+            "title": "Target Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "target_id",
+          "name",
+          "promos_muted",
+          "created_at"
+        ],
+        "title": "FollowOut",
         "type": "object"
       },
       "FoundPartOut": {
@@ -11492,6 +11787,101 @@
         "title": "LocationIn",
         "type": "object"
       },
+      "MarketingConsentIn": {
+        "properties": {
+          "channels": {
+            "items": {
+              "enum": [
+                "whatsapp",
+                "sms"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "title": "Channels",
+            "type": "array"
+          },
+          "lang": {
+            "enum": [
+              "rw",
+              "en",
+              "fr"
+            ],
+            "title": "Lang",
+            "type": "string"
+          },
+          "night_allowed": {
+            "default": false,
+            "title": "Night Allowed",
+            "type": "boolean"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "channels",
+          "version",
+          "lang"
+        ],
+        "title": "MarketingConsentIn",
+        "type": "object"
+      },
+      "MarketingConsentOut": {
+        "properties": {
+          "channels": {
+            "items": {
+              "$ref": "#/components/schemas/ConsentChannelOut"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/ConsentRecordOut"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "lang": {
+            "title": "Lang",
+            "type": "string"
+          },
+          "night_text": {
+            "title": "Night Text",
+            "type": "string"
+          },
+          "offers_enabled": {
+            "title": "Offers Enabled",
+            "type": "boolean"
+          },
+          "phone_available": {
+            "title": "Phone Available",
+            "type": "boolean"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "lang",
+          "text",
+          "night_text",
+          "channels",
+          "history",
+          "phone_available",
+          "offers_enabled"
+        ],
+        "title": "MarketingConsentOut",
+        "type": "object"
+      },
       "MatchedItemOut": {
         "properties": {
           "freshness": {
@@ -12896,6 +13286,42 @@
         "title": "ModerationMessageOut",
         "type": "object"
       },
+      "ModerationPostOut": {
+        "properties": {
+          "hidden_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hidden Reason"
+          },
+          "post": {
+            "$ref": "#/components/schemas/PostOut"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "post",
+          "status",
+          "reasons"
+        ],
+        "title": "ModerationPostOut",
+        "type": "object"
+      },
       "ModerationThreadOut": {
         "properties": {
           "business_id": {
@@ -13010,6 +13436,19 @@
           "deposit_reference"
         ],
         "title": "MoneyExceptionOut",
+        "type": "object"
+      },
+      "MuteIn": {
+        "properties": {
+          "promos_muted": {
+            "title": "Promos Muted",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "promos_muted"
+        ],
+        "title": "MuteIn",
         "type": "object"
       },
       "MyBusinessOut": {
@@ -15383,6 +15822,272 @@
         "title": "PointOut",
         "type": "object"
       },
+      "PostIn": {
+        "properties": {
+          "body": {
+            "maxLength": 800,
+            "minLength": 10,
+            "title": "Body",
+            "type": "string"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "device_model_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Model Id"
+          },
+          "kind": {
+            "enum": [
+              "update",
+              "offer"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "lang": {
+            "default": "rw",
+            "enum": [
+              "rw",
+              "en",
+              "fr"
+            ],
+            "title": "Lang",
+            "type": "string"
+          },
+          "photo_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 4,
+            "title": "Photo Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "body"
+        ],
+        "title": "PostIn",
+        "type": "object"
+      },
+      "PostModerationIn": {
+        "properties": {
+          "action": {
+            "enum": [
+              "hide",
+              "restore",
+              "dismiss"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "PostModerationIn",
+        "type": "object"
+      },
+      "PostOut": {
+        "properties": {
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "category_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Name"
+          },
+          "device_model_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Model Id"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "update",
+              "offer"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "lang": {
+            "title": "Lang",
+            "type": "string"
+          },
+          "model_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Name"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/PostPhotoOut"
+            },
+            "title": "Photos",
+            "type": "array"
+          },
+          "published_at": {
+            "format": "date-time",
+            "title": "Published At",
+            "type": "string"
+          },
+          "shop": {
+            "$ref": "#/components/schemas/PostShopOut"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "body",
+          "lang",
+          "photos",
+          "published_at",
+          "shop"
+        ],
+        "title": "PostOut",
+        "type": "object"
+      },
+      "PostPhotoOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "variants": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Variants",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "variants"
+        ],
+        "title": "PostPhotoOut",
+        "type": "object"
+      },
+      "PostReportIn": {
+        "properties": {
+          "reason": {
+            "enum": [
+              "spam",
+              "scam",
+              "offensive",
+              "not_true",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "PostReportIn",
+        "type": "object"
+      },
+      "PostShopOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "verification_tier": {
+            "title": "Verification Tier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "verification_tier"
+        ],
+        "title": "PostShopOut",
+        "type": "object"
+      },
       "PreferencesIn": {
         "properties": {
           "channel_order": {
@@ -15861,6 +16566,93 @@
         "title": "ProfileOut",
         "type": "object"
       },
+      "PromotionOut": {
+        "properties": {
+          "audience": {
+            "title": "Audience",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "finished": {
+            "title": "Finished",
+            "type": "boolean"
+          },
+          "queued": {
+            "title": "Queued",
+            "type": "integer"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "audience",
+          "queued",
+          "skipped",
+          "finished",
+          "created_at"
+        ],
+        "title": "PromotionOut",
+        "type": "object"
+      },
+      "PromotionPreview": {
+        "properties": {
+          "audience": {
+            "title": "Audience",
+            "type": "integer"
+          },
+          "blocker": {
+            "anyOf": [
+              {
+                "enum": [
+                  "sends_disabled",
+                  "not_an_offer",
+                  "already_promoted",
+                  "too_soon",
+                  "no_audience"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blocker"
+          },
+          "can_send": {
+            "title": "Can Send",
+            "type": "boolean"
+          },
+          "followers": {
+            "title": "Followers",
+            "type": "integer"
+          },
+          "next_allowed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Allowed At"
+          }
+        },
+        "required": [
+          "audience",
+          "followers",
+          "can_send"
+        ],
+        "title": "PromotionPreview",
+        "type": "object"
+      },
       "ProofOut": {
         "properties": {
           "enquiries": {
@@ -16304,6 +17096,33 @@
           "chain"
         ],
         "title": "PublicPassportOut",
+        "type": "object"
+      },
+      "PublicPosts": {
+        "properties": {
+          "followers": {
+            "title": "Followers",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PostOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "shop_id": {
+            "format": "uuid",
+            "title": "Shop Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "shop_id",
+          "followers",
+          "items"
+        ],
+        "title": "PublicPosts",
         "type": "object"
       },
       "PublicTechnicianOut": {
@@ -20869,6 +21688,85 @@
           "needs_attention"
         ],
         "title": "ShopModeTotals",
+        "type": "object"
+      },
+      "ShopPostList": {
+        "properties": {
+          "can_post": {
+            "title": "Can Post",
+            "type": "boolean"
+          },
+          "followers": {
+            "title": "Followers",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ShopPostOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items",
+          "followers",
+          "can_post"
+        ],
+        "title": "ShopPostList",
+        "type": "object"
+      },
+      "ShopPostOut": {
+        "properties": {
+          "hidden_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hidden Reason"
+          },
+          "post": {
+            "$ref": "#/components/schemas/PostOut"
+          },
+          "promotion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PromotionOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "published",
+              "hidden"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "post",
+          "status"
+        ],
+        "title": "ShopPostOut",
         "type": "object"
       },
       "ShopQuoteOut": {
@@ -29025,6 +29923,100 @@
         ]
       }
     },
+    "/v1/admin/posts": {
+      "get": {
+        "operationId": "moderation_queue_v1_admin_posts_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "en",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ModerationPostOut"
+                  },
+                  "title": "Response Moderation Queue V1 Admin Posts Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Moderation Queue",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/posts/{post_id}": {
+      "post": {
+        "operationId": "moderate_v1_admin_posts__post_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "post_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Post Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostModerationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Moderate",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/v1/admin/qr-kits": {
       "get": {
         "operationId": "list_kits_v1_admin_qr_kits_get",
@@ -37178,6 +38170,318 @@
         ]
       }
     },
+    "/v1/businesses/{business_id}/posts": {
+      "get": {
+        "operationId": "shop_posts_v1_businesses__business_id__posts_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopPostList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Posts",
+        "tags": [
+          "social"
+        ]
+      },
+      "post": {
+        "operationId": "create_post_v1_businesses__business_id__posts_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopPostOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Publish a post (verified shops)",
+        "tags": [
+          "social"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/posts/{post_id}": {
+      "delete": {
+        "operationId": "remove_post_v1_businesses__business_id__posts__post_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "post_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Post Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Remove Post",
+        "tags": [
+          "social"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/posts/{post_id}/promotion": {
+      "get": {
+        "operationId": "promotion_preview_v1_businesses__business_id__posts__post_id__promotion_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "post_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Post Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PromotionPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Who an offer would reach, and whether it can be sent",
+        "tags": [
+          "social"
+        ]
+      },
+      "post": {
+        "operationId": "promote_v1_businesses__business_id__posts__post_id__promotion_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "post_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Post Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PromotionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Send an offer to followers who agreed to offers",
+        "tags": [
+          "social"
+        ]
+      }
+    },
     "/v1/businesses/{business_id}/price-guide": {
       "get": {
         "description": "The same ranges an owner sees, for a shop pricing an offer or a listing.",
@@ -44927,6 +46231,316 @@
         ]
       }
     },
+    "/v1/me/feed": {
+      "get": {
+        "description": "Newest first, from followed things only. Following a group follows what is inside it.",
+        "operationId": "feed_v1_me_feed_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 15,
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Feed",
+        "tags": [
+          "social"
+        ]
+      }
+    },
+    "/v1/me/follows": {
+      "get": {
+        "operationId": "my_follows_v1_me_follows_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Follows",
+        "tags": [
+          "social"
+        ]
+      }
+    },
+    "/v1/me/follows/{kind}/{target_id}": {
+      "delete": {
+        "description": "Works even when the feature is off: leaving is always possible.",
+        "operationId": "unfollow_v1_me_follows__kind___target_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "shop",
+                "device_model",
+                "category"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "target_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Target Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Unfollow",
+        "tags": [
+          "social"
+        ]
+      },
+      "patch": {
+        "operationId": "mute_v1_me_follows__kind___target_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "shop",
+                "device_model",
+                "category"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "target_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Target Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MuteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Stop or allow offers from one followed shop",
+        "tags": [
+          "social"
+        ]
+      },
+      "put": {
+        "operationId": "follow_v1_me_follows__kind___target_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "shop",
+                "device_model",
+                "category"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "target_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Target Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Follow a shop, a device model or a category (safe to repeat)",
+        "tags": [
+          "social"
+        ]
+      }
+    },
     "/v1/me/impact": {
       "get": {
         "operationId": "my_impact_v1_me_impact_get",
@@ -44970,6 +46584,108 @@
         "summary": "Invitations to my verified number",
         "tags": [
           "me"
+        ]
+      }
+    },
+    "/v1/me/marketing-consent": {
+      "get": {
+        "operationId": "get_marketing_consent_v1_me_marketing_consent_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketingConsentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Marketing Consent",
+        "tags": [
+          "social"
+        ]
+      },
+      "put": {
+        "description": "Turning offers off always works, whatever the flags say.",
+        "operationId": "put_marketing_consent_v1_me_marketing_consent_put",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Client",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Client"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarketingConsentIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketingConsentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Marketing Consent",
+        "tags": [
+          "social"
         ]
       }
     },
@@ -49593,6 +51309,52 @@
         ]
       }
     },
+    "/v1/posts/{post_id}/reports": {
+      "post": {
+        "operationId": "report_post_v1_posts__post_id__reports_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "post_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Post Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostReportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Report Post",
+        "tags": [
+          "social"
+        ]
+      }
+    },
     "/v1/public/businesses/{slug}": {
       "get": {
         "description": "Anonymous. Only active shops; contact numbers are the owner's choice.",
@@ -49761,6 +51523,71 @@
         "summary": "A shop's live catalogue (public)",
         "tags": [
           "public"
+        ]
+      }
+    },
+    "/v1/public/businesses/{slug}/posts": {
+      "get": {
+        "operationId": "public_posts_v1_public_businesses__slug__posts_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 5,
+              "maximum": 20,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicPosts"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Public Posts",
+        "tags": [
+          "social"
         ]
       }
     },

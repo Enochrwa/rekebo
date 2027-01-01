@@ -61,6 +61,7 @@ async def client_config(settings: Settings = Depends(get_settings)) -> ClientCon
             "resumable_uploads": True,
             "billing_pay": settings.mobile_billing_payments_enabled,
             "voice": settings.sauti_enabled,
+            "feed": settings.social_on,
             "companion_probe": settings.companion_probe_enabled,
         },
         store_url=settings.mobile_store_url,

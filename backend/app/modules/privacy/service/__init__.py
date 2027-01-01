@@ -108,6 +108,10 @@ EXPORT_SPEC: tuple[tuple[str, str], ...] = (
     ("agent_earnings", "agent_earnings t WHERE t.agent_user_id = :u"),
     ("agent_payouts", "agent_payouts t WHERE t.agent_user_id = :u"),
     ("voice_attempts", "voice_attempts t WHERE t.user_id = :u"),
+    ("follows", "follows t WHERE t.user_id = :u"),
+    ("offer_consents", "marketing_consents t WHERE t.user_id = :u"),
+    ("post_reports", "post_reports t WHERE t.reporter_user_id = :u"),
+    ("shop_posts_written", "shop_posts t WHERE t.author_user_id = :u"),
     ("uploaded_files", "media_assets t WHERE t.owner_user_id = :u"),
 )
 
@@ -374,6 +378,21 @@ async def erase_rows(
         )
     await run("notification_log", "DELETE FROM notification_log WHERE user_id = :u")
     await run("voice_attempts", "DELETE FROM voice_attempts WHERE user_id = :u")
+    await run("follows", "DELETE FROM follows WHERE user_id = :u")
+    await run("post_reports", "DELETE FROM post_reports WHERE reporter_user_id = :u")
+    await run(
+        "offer_consents",
+        "UPDATE marketing_consents SET revoked_at = :n, revoke_source = 'erasure' "
+        "WHERE user_id = :u AND revoked_at IS NULL",
+    )
+    await run(
+        "shop_posts_author",
+        "UPDATE shop_posts SET author_user_id = NULL WHERE author_user_id = :u",
+    )
+    await run(
+        "promotions_author",
+        "UPDATE post_promotions SET requested_by_user_id = NULL WHERE requested_by_user_id = :u",
+    )
     await run("push_tokens", "DELETE FROM push_tokens WHERE user_id = :u")
     await run("notifications", "DELETE FROM notifications WHERE user_id = :u")
     await run("notification_prefs", "DELETE FROM notification_prefs WHERE user_id = :u")

@@ -14,6 +14,9 @@ pytestmark = pytest.mark.db
 TENANCY_EXEMPT: dict[str, str] = {
     "agent_earnings": "the field agent's money, not the shop's: FORCED RLS, system role only (tests/cheki)",
     "agent_payouts": "person-owned: FORCED RLS, system role only (tests/cheki)",
+    "follows": "person-owned: FORCED RLS on user_id (tests/social)",
+    "marketing_consents": "consent evidence owned by a person; revoke only, DELETE revoked",
+    "post_reports": "who reported a post is never the shop's: FORCED RLS, system role only",
     "voice_attempts": "person-owned: FORCED RLS, system role only (tests/voice)",
     "city_plans": "platform launch plan per district: FORCED RLS, system role only",
     "replica_heartbeat": "one platform timestamp for replica lag; no personal data",

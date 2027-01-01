@@ -190,6 +190,20 @@ class Settings(BaseSettings):
     quote_max_valid_days: int = 14
     guest_session_ttl_seconds: int = 60 * 60
 
+    # --- Follow, feed and promotions (S29, ADR-0046) -------------------------------------------
+    # None = on in local/test, off elsewhere: social work starts when pilot shops are active.
+    social_enabled: bool | None = None
+    # Promotions by WhatsApp/SMS. Stays off until counsel has confirmed how the RURA rules and
+    # Law 058/2021 apply (H-104) and Meta has approved the template (H-106).
+    marketing_sends_enabled: bool = False
+    marketing_legal_reference: str | None = None  # the written opinion, required outside local/test
+    marketing_daily_cap: int = 2  # promotions one person can receive in 24 hours, all shops
+    marketing_shop_interval_days: int = 7  # one promotion per shop in this window
+    posts_daily_limit: int = 5  # per shop
+    follow_limit: int = 200  # per person
+    post_retention_days: int = 365  # published posts
+    post_removed_retention_days: int = 90  # removed or hidden posts
+
     # --- Staff multi-factor sign-in (S11-02, ADR-0029) -----------------------------------------
     # None = on outside local/test, off inside them (existing role fixtures sign in with a phone
     # code only). Tests of MFA itself set it to True.
@@ -236,6 +250,10 @@ class Settings(BaseSettings):
         return self.app_env in DEV_ENVS
 
     @property
+    def social_on(self) -> bool:
+        return self.is_dev if self.social_enabled is None else self.social_enabled
+
+    @property
     def mfa_required_for_staff(self) -> bool:
         return (not self.is_dev) if self.mfa_enforce_staff is None else self.mfa_enforce_staff
 
@@ -261,6 +279,8 @@ class Settings(BaseSettings):
             if self.asr_api_url and not self.asr_api_url.startswith("https://"):
                 raise ValueError("ASR_API_URL must use https: it carries people's voices")
         if not self.is_dev:
+            if self.marketing_sends_enabled and not self.marketing_legal_reference:
+                raise ValueError("MARKETING_SENDS_ENABLED needs MARKETING_LEGAL_REFERENCE (H-104)")
             if self.otp_dev_fixed_code:
                 raise ValueError("OTP_DEV_FIXED_CODE is only allowed in local/test")
             if self.psp_provider != "none" and len(self.psp_webhook_secret or "") < 32:

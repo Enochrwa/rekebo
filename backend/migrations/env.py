@@ -34,6 +34,7 @@ import app.modules.quotes.models
 import app.modules.requests.models
 import app.modules.reviews.models
 import app.modules.search.models
+import app.modules.social.models
 import app.modules.summaries.models
 import app.modules.technicians.models
 import app.modules.tickets.models

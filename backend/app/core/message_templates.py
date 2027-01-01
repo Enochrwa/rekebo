@@ -19,13 +19,41 @@ class MessageTemplate:
     whatsapp_name: str
     params: tuple[str, ...]
     bodies: Mapping[str, str]
-    category: str = "utility"  # 'authentication' | 'utility'
+    category: str = "utility"  # 'authentication' | 'utility' | 'marketing'
     topic: str | None = None  # preference switch; None = cannot be switched off (auth)
 
 
 TEMPLATES: dict[str, MessageTemplate] = {
     t.key: t
     for t in (
+        # S29-04. A promotion names its sender, says why this number gets it, and offers a free
+        # stop in at least two languages (RURA 001/R/STD-CMR/RURA/018, articles 7, 9 and 10).
+        MessageTemplate(
+            "promo.offer",
+            "rekebo_shop_offer",
+            ("shop", "link", "stop_link"),
+            {
+                "en": "Offer from {shop} on Rekebo: {link} You get this because you follow this "
+                "shop and agreed to offers. Free stop: reply STOP (Kinyarwanda: HAGARIKA) or open "
+                "{stop_link}",
+                "fr": "Offre de {shop} sur Rekebo : {link} Vous la recevez car vous suivez cet "
+                "atelier et avez accepté les offres. Arrêt gratuit : répondez STOP (kinyarwanda : "
+                "HAGARIKA) ou ouvrez {stop_link}",
+            },
+            category="marketing",
+        ),
+        # Article 12: confirm that the stop was recorded.
+        MessageTemplate(
+            "promo.stopped",
+            "rekebo_offers_stopped",
+            ("link",),
+            {
+                "en": "Rekebo: you will get no more offers from shops. Repair updates are not "
+                "affected by this choice. Change your mind: {link}",
+                "fr": "Rekebo : vous ne recevrez plus d'offres des ateliers. Ce choix ne change "
+                "pas les nouvelles de vos réparations. Changer d'avis : {link}",
+            },
+        ),
         MessageTemplate(
             "auth.otp",
             "rekebo_otp",

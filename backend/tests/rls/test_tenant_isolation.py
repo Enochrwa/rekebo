@@ -282,6 +282,11 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 "'Lab', now())",
                 "INSERT INTO fleet_quotes (id, business_id, request_id, total, days) VALUES "
                 "(gen_random_uuid(), :b, :b, 100, 3)",
+                # Sprint 29: a shop's post and its promotion
+                "INSERT INTO shop_posts (id, business_id, kind, body, lang, published_at) VALUES "
+                "(:b, :b, 'offer', 'A fresh offer today', 'en', now())",
+                "INSERT INTO post_promotions (id, post_id, business_id, audience) VALUES "
+                "(gen_random_uuid(), :b, :b, 0)",
             ):
                 await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:

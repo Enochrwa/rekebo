@@ -345,6 +345,8 @@ Exit: a tagged release reaches staging from each repository.
 
 Exit: a follower sees a shop's post; nobody gets a promotion without opting in.
 
+Status: built on `feat/S29-follow-consent-feed` (see `sprint-29-report.md`). Sends stay off until H-104 and H-106.
+
 ### Sprint 30 — New arrivals ~22 pts
 - S30-01 — Arrival posts by verified shops: phone, laptop, shoes, clothes; photos, price, stock, condition (5)
 - S30-02 — Categories for footwear and clothing, as data (2)
