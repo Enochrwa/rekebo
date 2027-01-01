@@ -24,6 +24,7 @@ from app.modules.requests import service as requests
 from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
 from app.modules.voice import service as voice
+from app.workers import arrivals as arrival_sweeps
 from app.workers import (
     billing,
     cheki,
@@ -138,6 +139,9 @@ async def sweep(
     async with sessions() as session, session.begin():
         old_posts = await feed.sweep(session, media_ctx, settings, now=now)
     log.info("posts_sweep", deleted=old_posts)
+    async with sessions() as session, session.begin():
+        old_arrivals = await arrival_sweeps.sweep(session, media_ctx, settings, now=now)
+    log.info("arrivals_sweep", deleted=old_arrivals)
     log.info("marketplace_sweep", shops_reminded=quiet)
     log.info(
         "sweep_done",

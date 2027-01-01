@@ -11,6 +11,7 @@ Purpose = Literal[
     "evidence",
     "listing_photo",
     "post_photo",
+    "arrival_photo",
 ]
 # Responses keep the values /v1 already promised (ADR-0015). A newer upload purpose is
 # reported as the closest of them; the stored value does not change.
@@ -22,7 +23,7 @@ ReportedPurpose = Literal[
     "evidence",
     "listing_photo",
 ]
-_REPORTED_AS = {"post_photo": "shop_photo"}
+_REPORTED_AS = {"post_photo": "shop_photo", "arrival_photo": "shop_photo"}
 ContentType = Literal["image/jpeg", "image/png", "image/webp"]
 
 

@@ -27,6 +27,14 @@ OFFER_TEMPLATE = "promo.offer"
 STOPPED_TEMPLATE = "promo.stopped"
 LEGAL_NIGHT_START, LEGAL_NIGHT_END = 19 * 60, 7 * 60
 
+
+def night_ends_at(now: datetime) -> datetime | None:
+    """07:00 Kigali when `now` is in the night, for anything a person did not ask for."""
+    if is_quiet(now, LEGAL_NIGHT_START, LEGAL_NIGHT_END):
+        return quiet_ends_at(now, LEGAL_NIGHT_END)
+    return None
+
+
 # The exact words shown beside the checkboxes. Changing them needs a new version: each consent
 # row stores the version, language and hash of what the person actually saw.
 WORDING_VERSION = 1

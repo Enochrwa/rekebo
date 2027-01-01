@@ -80,6 +80,27 @@ async def follows_of(session: AsyncSession, user_id: UUID) -> list[Follow]:
         return await repo.follows(session, user_id)
 
 
+async def alert_audience(
+    session: AsyncSession,
+    *,
+    shop_id: UUID,
+    category_ids: list[UUID],
+    model_id: UUID | None,
+    after: UUID | None,
+    limit: int,
+) -> list[tuple[UUID, bool]]:
+    """People following this shop, category or model, and whether they muted the shop."""
+    async with system_context(session):
+        return await repo.alert_audience(
+            session,
+            shop_id=shop_id,
+            category_ids=category_ids,
+            model_id=model_id,
+            after=after,
+            limit=limit,
+        )
+
+
 async def follower_count(session: AsyncSession, shop_id: UUID) -> int:
     async with system_context(session):
         return await repo.followers_of(session, shop_id)
