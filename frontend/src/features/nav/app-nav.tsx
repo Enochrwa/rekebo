@@ -6,15 +6,17 @@ import { usePathname } from 'next/navigation';
 import { useClaims } from '@/features/claims/claims';
 import { useUnreadMessages } from '@/features/conversations/inbox';
 import { useUnreadCount } from '@/features/notifications/notices';
+import { useSocialEnabled } from '@/features/social/api';
 import { useAuthState } from '@/features/auth/auth-provider';
 import { can, isAgent } from '@/lib/permissions';
 
 export interface NavEntry { href: string; label: string; badge?: number }
 
 /** Role-aware entries (pure, so it can be tested): everyone gets Find; the rest follow the session. */
-export function navEntries(roles: readonly string[] | null, authed: boolean, claimCount: number, unread = 0, unreadMessages = 0): { key: string; href: string; badge?: number }[] {
+export function navEntries(roles: readonly string[] | null, authed: boolean, claimCount: number, unread = 0, unreadMessages = 0, social = false): { key: string; href: string; badge?: number }[] {
   const entries: { key: string; href: string; badge?: number }[] = [{ key: 'find', href: '/find' }, { key: 'market', href: '/marketplace' }, { key: 'request', href: '/request' }];
   if (!authed) return [...entries, { key: 'signIn', href: '/login' }];
+  if (social) entries.push({ key: 'feed', href: '/me/feed' });
   entries.push({ key: 'requests', href: '/me/requests' });
   entries.push({ key: 'repairs', href: '/me/repairs' });
   entries.push({ key: 'devices', href: '/me/devices' });
@@ -37,7 +39,8 @@ export function AppNav() {
   const claims = useClaims();
   const unread = useUnreadCount();
   const messages = useUnreadMessages({ kind: 'customer' });
-  const entries = navEntries(user?.roles ?? null, status === 'authenticated', claims.data?.length ?? 0, unread, messages);
+  const social = useSocialEnabled();
+  const entries = navEntries(user?.roles ?? null, status === 'authenticated', claims.data?.length ?? 0, unread, messages, social);
   return (
     <header className="border-b border-gray-200 bg-white">
       <nav aria-label={t('nav.main')} className="mx-auto flex max-w-4xl items-center gap-1 overflow-x-auto px-2">

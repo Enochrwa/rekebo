@@ -469,7 +469,8 @@
     "devices": "[rw-todo] My devices",
     "market": "[rw-todo] Used",
     "fleet": "[rw-todo] Organisations",
-    "cheki": "Cheki"
+    "cheki": "Cheki",
+    "feed": "[rw-todo] Following"
   },
   "wizard": {
     "title": "[rw-todo] Open your shop on Rekebo",
@@ -769,7 +770,8 @@
       "payouts": "[rw-todo] Payouts",
       "sell": "[rw-todo] Sell devices",
       "tradeIns": "[rw-todo] Trade-ins",
-      "fleet": "[rw-todo] Group quotes"
+      "fleet": "[rw-todo] Group quotes",
+      "posts": "[rw-todo] Posts"
     },
     "quick": "[rw-todo] Shortcuts",
     "ownersOnly": "[rw-todo] Only owners and managers can use this section."
@@ -910,7 +912,8 @@
       "cheki": "[rw-todo] Abagenzuzi",
       "cities": "[rw-todo] Cities",
       "payouts": "[rw-todo] Agent payouts",
-      "sauti": "[rw-todo] Voice and readiness"
+      "sauti": "[rw-todo] Voice and readiness",
+      "posts": "[rw-todo] Posts"
     },
     "stats": {
       "shops": "[rw-todo] Shops",
@@ -1654,6 +1657,30 @@
       "too_large": "[rw-todo] That recording is too long. Try a shorter one.",
       "empty": "[rw-todo] The recording is empty. Try again.",
       "unsupported_type": "[rw-todo] This phone or browser records in a format we cannot read. Please type."
+    },
+    "social": {
+      "disabled": "[rw-todo] Following is not available yet.",
+      "follow_limit": "[rw-todo] You follow the most allowed. Unfollow something first.",
+      "follow_not_found": "[rw-todo] You do not follow this.",
+      "target_not_found": "[rw-todo] That is no longer available.",
+      "post_not_found": "[rw-todo] This post is no longer there.",
+      "post_limit": "[rw-todo] That is enough posts for today. Try again tomorrow.",
+      "too_many_photos": "[rw-todo] Use at most four photos.",
+      "verification_required": "[rw-todo] Only verified shops can post.",
+      "unknown_model": "[rw-todo] Choose a device model from the list.",
+      "reason_required": "[rw-todo] Say why you are hiding it.",
+      "not_an_offer": "[rw-todo] Only an offer can be sent.",
+      "already_promoted": "[rw-todo] This post was already sent.",
+      "promotion_too_soon": "[rw-todo] You sent an offer recently. Try again later.",
+      "too_soon": "[rw-todo] You sent an offer recently. Try again later.",
+      "no_audience": "[rw-todo] Nobody has agreed to offers yet.",
+      "sends_disabled": "[rw-todo] Sending offers is not switched on yet."
+    },
+    "marketing": {
+      "wording_outdated": "[rw-todo] The wording changed. Read it again and save."
+    },
+    "notifications": {
+      "no_phone": "[rw-todo] Add a verified phone number first."
     }
   },
   "requests": {
@@ -4452,5 +4479,101 @@
     "year": "[rw-todo] Performance class (year)",
     "unknown": "[rw-todo] Not available",
     "limits": "[rw-todo] Battery health, IMEI and serial number cannot be read this way."
+  },
+  "social": {
+    "feedTitle": "[rw-todo] Following",
+    "feedEmptyNone": "[rw-todo] You are not following anything yet. Follow a shop to see its news here.",
+    "feedEmptyQuiet": "[rw-todo] Nothing new from what you follow.",
+    "find": "[rw-todo] Find a shop",
+    "manage": "[rw-todo] Manage what you follow",
+    "loadMore": "[rw-todo] Show older",
+    "listingLabel": "[rw-todo] Used device for sale",
+    "offer": "[rw-todo] Offer",
+    "update": "[rw-todo] Update",
+    "report": "[rw-todo] Report post",
+    "reportSend": "[rw-todo] Send report",
+    "reportSent": "[rw-todo] Thank you. Rekebo staff will look at it.",
+    "reason": {
+      "spam": "[rw-todo] Spam",
+      "scam": "[rw-todo] A scam",
+      "offensive": "[rw-todo] Offensive",
+      "not_true": "[rw-todo] Not true",
+      "other": "[rw-todo] Something else"
+    },
+    "followingTitle": "[rw-todo] What you follow",
+    "followingEmpty": "[rw-todo] Nothing yet. Follow a shop from its page, or add a kind of device below.",
+    "kind": {
+      "shop": "[rw-todo] Shop",
+      "device_model": "[rw-todo] Device model",
+      "category": "[rw-todo] Category"
+    },
+    "follow": "[rw-todo] Follow",
+    "following": "[rw-todo] Following",
+    "unfollow": "[rw-todo] Unfollow",
+    "followShop": "[rw-todo] Follow this shop",
+    "allowOffers": "[rw-todo] Allow offers from this shop",
+    "addCategory": "[rw-todo] Follow a category",
+    "addModel": "[rw-todo] Follow a device model",
+    "choose": "[rw-todo] Choose one",
+    "offersLink": "[rw-todo] Offers by message",
+    "offersTitle": "[rw-todo] Offers by message",
+    "offersIntro": "[rw-todo] Following shows things in your feed. It never lets anyone message you offers. That is a separate choice, made here.",
+    "channel": {
+      "whatsapp": "[rw-todo] WhatsApp",
+      "sms": "[rw-todo] SMS"
+    },
+    "save": "[rw-todo] Save choice",
+    "saved": "[rw-todo] Your choice is saved.",
+    "stopAll": "[rw-todo] Stop all offers",
+    "stopped": "[rw-todo] Offers are stopped. Repair messages are not affected.",
+    "noPhone": "[rw-todo] Add a verified phone number before choosing offers.",
+    "notYet": "[rw-todo] Rekebo is not sending offers yet. Your choice is kept for when it does.",
+    "record": "[rw-todo] Your consent record",
+    "agreed": "[rw-todo] {channel}: agreed on {date}",
+    "revoked": "[rw-todo] {channel}: agreed on {date}, stopped on {end}",
+    "news": "[rw-todo] News from this shop",
+    "followers": "[rw-todo] Followers: {count}",
+    "stopTitle": "[rw-todo] Stop offers",
+    "stopBody": "[rw-todo] Stop offers from shops to this number. Repair messages are not affected.",
+    "posts": {
+      "title": "[rw-todo] Posts",
+      "new": "[rw-todo] New post",
+      "type": "[rw-todo] Kind of post",
+      "body": "[rw-todo] What is new?",
+      "bodyHint": "[rw-todo] 10 to 800 characters. Leave out anyone’s personal details.",
+      "category": "[rw-todo] About this kind of device (optional)",
+      "model": "[rw-todo] About this model (optional)",
+      "none": "[rw-todo] None",
+      "photos": "[rw-todo] Photos",
+      "publish": "[rw-todo] Publish post",
+      "published": "[rw-todo] Published. Your followers can see it.",
+      "needVerified": "[rw-todo] Only verified shops can post. Ask for verification first.",
+      "empty": "[rw-todo] No posts yet.",
+      "remove": "[rw-todo] Remove post",
+      "removeConfirm": "[rw-todo] Remove for good",
+      "cancel": "[rw-todo] Cancel",
+      "hidden": "[rw-todo] Hidden by Rekebo: {reason}",
+      "send": "[rw-todo] Send as an offer",
+      "reach": "[rw-todo] Followers who agreed to offers: {audience}. All followers: {followers}.",
+      "reachFew": "[rw-todo] Fewer than 5 followers agreed to offers. All followers: {followers}.",
+      "hours": "[rw-todo] Offers arrive between 07:00 and 19:00 unless a person agreed to other times.",
+      "confirmSend": "[rw-todo] Send now",
+      "sentCounts": "[rw-todo] Offer on its way to {queued}. Not sent to {skipped}.",
+      "sentFew": "[rw-todo] Offer sent to your followers who agreed.",
+      "blocker": {
+        "sends_disabled": "[rw-todo] Sending offers is not switched on yet.",
+        "not_an_offer": "[rw-todo] Only an offer can be sent.",
+        "already_promoted": "[rw-todo] This post was already sent.",
+        "too_soon": "[rw-todo] You can send another offer on {date}.",
+        "no_audience": "[rw-todo] Nobody has agreed to offers yet."
+      }
+    },
+    "moderation": {
+      "title": "[rw-todo] Reported posts",
+      "empty": "[rw-todo] No reported posts.",
+      "reason": "[rw-todo] Why hide it? The shop will read this.",
+      "hide": "[rw-todo] Hide post",
+      "dismiss": "[rw-todo] Keep post"
+    }
   }
 }

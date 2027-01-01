@@ -10,6 +10,7 @@ import { Alert } from '@/components/ui/alert';
 import { RequireAuth } from '@/features/account/require-auth';
 import { useUnreadMessages } from '@/features/conversations/inbox';
 import { useAuthManager } from '@/features/auth/auth-provider';
+import { useSocialEnabled } from '@/features/social/api';
 
 export const canManageCatalogue = (role: string | null | undefined) => role === 'owner' || role === 'manager';
 
@@ -36,6 +37,7 @@ function ShopFrame({ id, children }: { id: string; children: ReactNode }) {
   const t = useTranslations();
   const path = usePathname() ?? '';
   const shop = useShop(id);
+  const social = useSocialEnabled();
   const unread = useUnreadMessages({ kind: 'shop', businessId: id });
   if (shop.isError) return <main className="mx-auto max-w-md space-y-4 p-6"><Alert kind="error">{t('duka.notFoundBody')}</Alert><Link href="/shop" className="underline">{t('shop.all')}</Link></main>;
   if (!shop.data) return <div role="status" aria-busy="true" className="p-6 text-gray-600">…</div>;
@@ -48,6 +50,7 @@ function ShopFrame({ id, children }: { id: string; children: ReactNode }) {
     { key: 'quotes', href: `/shop/${id}/quotes`, show: !!b.my_role },
     { key: 'repairs', href: `/shop/${id}/repairs`, show: !!b.my_role },
     { key: 'devices', href: `/shop/${id}/devices`, show: !!b.my_role },
+    { key: 'posts', href: `/shop/${id}/posts`, show: social && !!b.my_role },
     { key: 'reviews', href: `/shop/${id}/reviews`, show: !!b.my_role },
     { key: 'disputes', href: `/shop/${id}/disputes`, show: manage },
     { key: 'summary', href: `/shop/${id}/summary`, show: manage },

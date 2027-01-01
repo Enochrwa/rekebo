@@ -469,7 +469,8 @@
     "devices": "My devices",
     "market": "Used",
     "fleet": "Organisations",
-    "cheki": "Cheki"
+    "cheki": "Cheki",
+    "feed": "Following"
   },
   "wizard": {
     "title": "Open your shop on Rekebo",
@@ -769,7 +770,8 @@
       "payouts": "Payouts",
       "sell": "Sell devices",
       "tradeIns": "Trade-ins",
-      "fleet": "Group quotes"
+      "fleet": "Group quotes",
+      "posts": "Posts"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -910,7 +912,8 @@
       "cheki": "Inspectors",
       "cities": "Cities",
       "payouts": "Agent payouts",
-      "sauti": "Voice and readiness"
+      "sauti": "Voice and readiness",
+      "posts": "Posts"
     },
     "stats": {
       "shops": "Shops",
@@ -1654,6 +1657,30 @@
       "too_large": "That recording is too long. Try a shorter one.",
       "empty": "The recording is empty. Try again.",
       "unsupported_type": "This phone or browser records in a format we cannot read. Please type."
+    },
+    "social": {
+      "disabled": "Following is not available yet.",
+      "follow_limit": "You follow the most allowed. Unfollow something first.",
+      "follow_not_found": "You do not follow this.",
+      "target_not_found": "That is no longer available.",
+      "post_not_found": "This post is no longer there.",
+      "post_limit": "That is enough posts for today. Try again tomorrow.",
+      "too_many_photos": "Use at most four photos.",
+      "verification_required": "Only verified shops can post.",
+      "unknown_model": "Choose a device model from the list.",
+      "reason_required": "Say why you are hiding it.",
+      "not_an_offer": "Only an offer can be sent.",
+      "already_promoted": "This post was already sent.",
+      "promotion_too_soon": "You sent an offer recently. Try again later.",
+      "too_soon": "You sent an offer recently. Try again later.",
+      "no_audience": "Nobody has agreed to offers yet.",
+      "sends_disabled": "Sending offers is not switched on yet."
+    },
+    "marketing": {
+      "wording_outdated": "The wording changed. Read it again and save."
+    },
+    "notifications": {
+      "no_phone": "Add a verified phone number first."
     }
   },
   "requests": {
@@ -4452,5 +4479,101 @@
     "year": "Performance class (year)",
     "unknown": "Not available",
     "limits": "Battery health, IMEI and serial number cannot be read this way."
+  },
+  "social": {
+    "feedTitle": "Following",
+    "feedEmptyNone": "You are not following anything yet. Follow a shop to see its news here.",
+    "feedEmptyQuiet": "Nothing new from what you follow.",
+    "find": "Find a shop",
+    "manage": "Manage what you follow",
+    "loadMore": "Show older",
+    "listingLabel": "Used device for sale",
+    "offer": "Offer",
+    "update": "Update",
+    "report": "Report post",
+    "reportSend": "Send report",
+    "reportSent": "Thank you. Rekebo staff will look at it.",
+    "reason": {
+      "spam": "Spam",
+      "scam": "A scam",
+      "offensive": "Offensive",
+      "not_true": "Not true",
+      "other": "Something else"
+    },
+    "followingTitle": "What you follow",
+    "followingEmpty": "Nothing yet. Follow a shop from its page, or add a kind of device below.",
+    "kind": {
+      "shop": "Shop",
+      "device_model": "Device model",
+      "category": "Category"
+    },
+    "follow": "Follow",
+    "following": "Following",
+    "unfollow": "Unfollow",
+    "followShop": "Follow this shop",
+    "allowOffers": "Allow offers from this shop",
+    "addCategory": "Follow a category",
+    "addModel": "Follow a device model",
+    "choose": "Choose one",
+    "offersLink": "Offers by message",
+    "offersTitle": "Offers by message",
+    "offersIntro": "Following shows things in your feed. It never lets anyone message you offers. That is a separate choice, made here.",
+    "channel": {
+      "whatsapp": "WhatsApp",
+      "sms": "SMS"
+    },
+    "save": "Save choice",
+    "saved": "Your choice is saved.",
+    "stopAll": "Stop all offers",
+    "stopped": "Offers are stopped. Repair messages are not affected.",
+    "noPhone": "Add a verified phone number before choosing offers.",
+    "notYet": "Rekebo is not sending offers yet. Your choice is kept for when it does.",
+    "record": "Your consent record",
+    "agreed": "{channel}: agreed on {date}",
+    "revoked": "{channel}: agreed on {date}, stopped on {end}",
+    "news": "News from this shop",
+    "followers": "Followers: {count}",
+    "stopTitle": "Stop offers",
+    "stopBody": "Stop offers from shops to this number. Repair messages are not affected.",
+    "posts": {
+      "title": "Posts",
+      "new": "New post",
+      "type": "Kind of post",
+      "body": "What is new?",
+      "bodyHint": "10 to 800 characters. Leave out anyone’s personal details.",
+      "category": "About this kind of device (optional)",
+      "model": "About this model (optional)",
+      "none": "None",
+      "photos": "Photos",
+      "publish": "Publish post",
+      "published": "Published. Your followers can see it.",
+      "needVerified": "Only verified shops can post. Ask for verification first.",
+      "empty": "No posts yet.",
+      "remove": "Remove post",
+      "removeConfirm": "Remove for good",
+      "cancel": "Cancel",
+      "hidden": "Hidden by Rekebo: {reason}",
+      "send": "Send as an offer",
+      "reach": "Followers who agreed to offers: {audience}. All followers: {followers}.",
+      "reachFew": "Fewer than 5 followers agreed to offers. All followers: {followers}.",
+      "hours": "Offers arrive between 07:00 and 19:00 unless a person agreed to other times.",
+      "confirmSend": "Send now",
+      "sentCounts": "Offer on its way to {queued}. Not sent to {skipped}.",
+      "sentFew": "Offer sent to your followers who agreed.",
+      "blocker": {
+        "sends_disabled": "Sending offers is not switched on yet.",
+        "not_an_offer": "Only an offer can be sent.",
+        "already_promoted": "This post was already sent.",
+        "too_soon": "You can send another offer on {date}.",
+        "no_audience": "Nobody has agreed to offers yet."
+      }
+    },
+    "moderation": {
+      "title": "Reported posts",
+      "empty": "No reported posts.",
+      "reason": "Why hide it? The shop will read this.",
+      "hide": "Hide post",
+      "dismiss": "Keep post"
+    }
   }
 }
