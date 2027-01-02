@@ -5704,6 +5704,23 @@ export interface paths {
         patch: operations["mute_v1_me_follows__kind___target_id__patch"];
         trace?: never;
     };
+    "/v1/me/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What needs my attention */
+        get: operations["my_home_v1_me_home_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/impact": {
         parameters: {
             query?: never;
@@ -11114,6 +11131,73 @@ export interface components {
              * @default 0
              */
             warranty_days: number;
+        };
+        /**
+         * HomeOut
+         * @description What needs the signed-in customer's attention: one repair and one request, plus totals.
+         */
+        HomeOut: {
+            repair: components["schemas"]["HomeRepairOut"] | null;
+            /** Repairs Active */
+            repairs_active: number;
+            request: components["schemas"]["HomeRequestOut"] | null;
+            /** Requests Waiting */
+            requests_waiting: number;
+        };
+        /** HomeRepairOut */
+        HomeRepairOut: {
+            /** Item */
+            item: string;
+            /** Overdue */
+            overdue: boolean;
+            /**
+             * Promised Ready At
+             * Format: date-time
+             */
+            promised_ready_at: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            shop: components["schemas"]["ShopRef"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "quote_approved" | "received" | "diagnosed" | "parts_ordered" | "repaired" | "tested" | "ready" | "collected" | "cancelled";
+            /**
+             * Step
+             * @description 1-based position of `status` on the normal repair path
+             */
+            step: number;
+            /**
+             * Steps
+             * @description Number of steps on the path; the last one is ready to collect
+             */
+            steps: number;
+            /**
+             * Ticket Id
+             * Format: uuid
+             */
+            ticket_id: string;
+        };
+        /** HomeRequestOut */
+        HomeRequestOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Item */
+            item: string;
+            /** Quote Count */
+            quote_count: number;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
         };
         /** HourIn */
         HourIn: {
@@ -29876,6 +29960,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FollowOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_home_v1_me_home_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeOut"];
                 };
             };
             /** @description Validation Error */
