@@ -66,7 +66,7 @@ function Editor({ mine }: { mine: Mine }) {
   return (
     <main className="rk-page">
       <h1 className="rk-title">{tt('title')}</h1>
-      <p className="text-sm text-gray-600">{tt('intro')}</p>
+      <p className="text-sm text-[var(--text-muted)]">{tt('intro')}</p>
       <section className="space-y-3" aria-labelledby="prof-h">
         <h2 id="prof-h" className="rk-section-title">{tt('profile')}</h2>
         <Field label={tt('name')} value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
@@ -89,11 +89,11 @@ function Editor({ mine }: { mine: Mine }) {
         <>
           <section className="space-y-3" aria-labelledby="cred-h">
             <h2 id="cred-h" className="rk-section-title">{tt('credentials.title')}</h2>
-            <p className="text-sm text-gray-600">{tt('credentials.hint')}</p>
+            <p className="text-sm text-[var(--text-muted)]">{tt('credentials.hint')}</p>
             <ul className="space-y-2">
               {p.credentials.map((c) => (
                 <li key={c.id} className="rk-panel flex items-center justify-between gap-2 text-sm">
-                  <span><strong>{c.title}</strong>{c.issuer ? ` · ${c.issuer}` : ''}<br /><span className="text-xs text-gray-600">{tt(`credentials.status.${c.status}`)}</span></span>
+                  <span><strong>{c.title}</strong>{c.issuer ? ` · ${c.issuer}` : ''}<br /><span className="text-xs text-[var(--text-muted)]">{tt(`credentials.status.${c.status}`)}</span></span>
                   <Button variant="ghost" className="!w-auto" onClick={() => drop.mutate(c.id)}>{tt('credentials.remove')}</Button>
                 </li>
               ))}
@@ -110,7 +110,7 @@ function Editor({ mine }: { mine: Mine }) {
                 <p className="break-all text-sm">{p.public_url}</p>
                 <a className="rk-btn rk-btn-primary w-full" href={whatsappShare(tt('share.text', { url: p.public_url }))}>{tt('share.whatsapp')}</a>
               </>
-            ) : <p className="text-sm text-gray-600">{tt('share.hidden')}</p>}
+            ) : <p className="text-sm text-[var(--text-muted)]">{tt('share.hidden')}</p>}
             {mine.preview ? <PassportCard data={mine.preview} /> : null}
           </section>
         </>

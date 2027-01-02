@@ -117,7 +117,7 @@ export function ShopRequest({ businessId, requestId }: { businessId: string; req
         {r.fault_code ? ` · ${t(`requests.faults.${r.fault_code}`)}` : ''}
         {r.distance_m != null ? ` · ${t('requests.distance', { km: km(r.distance_m) })}` : ''}
       </p>
-      <p className="whitespace-pre-wrap">{r.description}</p>
+      <p className="rk-panel whitespace-pre-wrap text-lg">{r.description}</p>
       <Photos photos={r.photos} />
       {r.my_status === 'declined' ? null : <MessageCustomer businessId={businessId} requestId={requestId} />}
       {isClosed(r.request_status) ? <Alert>{t(`requests.status.${r.request_status}`)}</Alert> : (
@@ -127,7 +127,7 @@ export function ShopRequest({ businessId, requestId }: { businessId: string; req
           {r.customer_phone ? (
             <div className="rk-card rk-card-strong space-y-1">
               <p className="text-sm">{t('requests.customerPhone')}</p>
-              <p className="font-mono text-lg">{r.customer_phone}</p>
+              <p className="text-2xl font-bold tabular-nums">{r.customer_phone}</p>
               <div className="flex gap-4 font-semibold">
                 <a href={`tel:${r.customer_phone}`} className="min-h-12 content-center underline">{t('requests.call')}</a>
                 <a href={waLink(r.customer_phone)} rel="noopener" className="min-h-12 content-center underline">{t('requests.whatsapp')}</a>
