@@ -71,3 +71,9 @@ Consent to offers is separate from repair-message opt-ins and is never inferred 
 Shops get counts only. A stop link for offers (`/stop/m-…`) ends offers; a stop link or `STOP`
 reply on any message also ends them. Data export and erasure cover follows, reports, consent and
 post authorship; consent rows are revoked and kept as evidence.
+
+## New arrivals and alerts (Sprint 30, ADR-0047)
+
+Saved items, reminders, alert choices and alert history are private to the person. Shops see counts
+rounded up to 5. Device ownership is read only for people who switched suggestions on, and is never
+shown to a shop. Push about followed things is off until chosen. Export and erasure cover all of it.

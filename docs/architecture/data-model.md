@@ -155,3 +155,14 @@ Tables added by migration `20261217_0010`: `device_models`, `devices`, `device_o
   `published | removed | hidden`.
 - `post_reports` (system role only), `post_promotions` (counts only; shops read, never write).
 - `marketing_consents`: one row per grant, revocable once by trigger, no delete.
+
+## New arrivals (Sprint 30, migration 0028)
+
+All five tables force RLS.
+
+- `arrivals` (shop-owned): category, model, price, `lowest_price`, stock, sizes, photos, status,
+  `released_at`, `announced_at`.
+- `arrival_watches` (person-owned): a saved item or a drop reminder.
+- `arrival_preferences` (person-owned): follower alerts, push, upgrade suggestions.
+- `arrival_alerts` (person-owned): what was sent, for repeats and caps.
+- `arrival_reports`: one per person and arrival.

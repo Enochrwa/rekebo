@@ -50,3 +50,4 @@ Format: Context → Decision → Consequences. Never edit an accepted ADR's deci
 | [0044](0044-sauti-voice-pilot.md) | Sauti voice requests pilot |
 | [0045](0045-android-companion-feasibility.md) | Android companion agent feasibility |
 | [0046](0046-follow-feed-and-offers-consent.md) | Follow, feed, shop posts and consent to offers (proposed) |
+| [0047](0047-new-arrivals-and-alerts.md) | New arrivals, drops, saved items and alerts (proposed) |

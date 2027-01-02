@@ -150,3 +150,14 @@ Creating an organisation, device, request or import takes an `Idempotency-Key`. 
   take `Idempotency-Key`)
 - `/v1/public/businesses/{slug}/posts`, `/v1/posts/{post_id}/reports`, `/v1/admin/posts`
 - The client-config flag `feed` tells web and mobile whether to show entry points.
+
+## New arrivals (Sprint 30)
+
+- Public: `/v1/public/arrivals`, `/v1/public/arrivals/{id}`,
+  `/v1/public/businesses/{slug}/arrivals` (all GET; `upcoming=true` for drops).
+- Person: `/v1/me/arrivals`, `/v1/me/arrivals/watches`, `/v1/me/arrivals/upgrades` (GET),
+  `/v1/me/arrivals/{id}/saved` and `/reminder` (PUT, DELETE), `/v1/me/arrivals/preferences`
+  (GET, PUT), `POST /v1/arrivals/{id}/reports`.
+- Shop: `/v1/businesses/{id}/arrivals` (GET, POST), `/{arrivalId}` (PATCH, DELETE).
+- Staff: `GET /v1/admin/arrivals`, `POST /v1/admin/arrivals/{id}`.
+- Outbox topics `arrivals.announce` and `arrivals.changed`.

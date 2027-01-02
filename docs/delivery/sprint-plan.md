@@ -358,6 +358,8 @@ Status: built on `feat/S29-follow-consent-feed` (see `sprint-29-report.md`). Sen
 - S30-05 — Restock and price-drop alerts on saved items (4)
 - S30-06 — "You own an older model" suggestion from My Devices, opt-in only, linked to trade-in (2)
 
+Status: built on `feat/S30-new-arrivals` (see `sprint-30-report.md`). Behind `SOCIAL_ENABLED`.
+
 ### Sprint 31 — Community ~22 pts
 - S31-01 — Before-and-after repair stories, published only with the customer's consent, metadata stripped (6)
 - S31-02 — Public questions and answers on posts, with report, block and a moderation queue; 24 h complaint acknowledgement (7)
