@@ -182,7 +182,7 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
       {x.status === 'cancelled' && x.cancel_reason ? <p className="text-sm text-[var(--text-muted)]">{tt('cancelledBecause', { reason: tt(`cancelReasons.${x.cancel_reason}`) })}</p> : null}
 
       {!final ? (
-        <section className="space-y-2" aria-label={tt('next')}>
+        <section className="rk-group space-y-3" aria-label={tt('next')}>
           <label className="block text-sm font-medium" htmlFor="note">{tt('note')}</label>
           <input id="note" value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} className="rk-input" />
           {x.status === 'ready' ? (
@@ -201,7 +201,7 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
           ))}
           {steps.includes('cancelled') ? (
             cancelling ? (
-              <div className="space-y-2 rounded-2xl border border-[var(--border)] p-3">
+              <div className="rk-panel space-y-2">
                 <p className="font-medium">{tt('cancelReasonTitle')}</p>
                 <div role="radiogroup" className="space-y-1">
                   {CANCEL_REASONS.map((r) => (

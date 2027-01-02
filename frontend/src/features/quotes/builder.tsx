@@ -76,7 +76,7 @@ export function QuoteFields({ value, onChange, suggestions }: { value: QuoteDraf
         {tq('builder.note')}
         <textarea className="rk-input min-h-24" maxLength={400} value={value.note} onChange={(e) => onChange({ ...value, note: e.target.value })} />
       </label>
-      <p className="rk-section-title" aria-live="polite">{tq('total')}: {money(quoteTotal(value))}</p>
+      <p className="rk-total" aria-live="polite">{tq('total')}: <strong>{money(quoteTotal(value))}</strong></p>
     </div>
   );
 }
