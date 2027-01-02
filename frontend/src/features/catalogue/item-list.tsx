@@ -80,7 +80,7 @@ export function ItemList({ businessId, now = () => new Date() }: { businessId: s
       {items.isError ? <Alert kind="error">{t('errors.generic')}</Alert> : null}
       {items.isSuccess && list.length === 0 ? <p className="rounded-2xl border border-dashed border-gray-300 p-6 text-center text-gray-700">{t('catalogue.empty')}</p> : null}
 
-      <ul className="space-y-3">
+      <ul className="rk-tickets">
         {list.map((it) => <Row key={it.id} it={it} businessId={businessId} t={t} locale={locale} now={nowDate} onConfirm={() => confirm.mutate(it.id)} onArchive={() => { if (window.confirm(t('catalogue.archiveConfirm'))) archive.mutate(it.id); }} onStock={(s) => stock.mutate({ id: it.id, stock: s })} />)}
       </ul>
       {items.hasNextPage ? <Button variant="secondary" loading={items.isFetchingNextPage} onClick={() => void items.fetchNextPage()}>{t('find.loadMore')}</Button> : null}
@@ -97,17 +97,17 @@ function Row({ it, businessId, t, locale, now, onConfirm, onArchive, onStock }: 
   const [stock, setStock] = useState(it.stock == null ? '' : String(it.stock));
   const physical = it.type !== 'service';
   return (
-    <li className="rk-card space-y-2">
+    <li className="rk-card flex flex-col gap-3">
       <div className="flex gap-3">
-        {img ? <img src={img.url} alt="" width={72} height={54} loading="lazy" className="h-14 w-[72px] shrink-0 rounded-2xl object-cover" /> : <div aria-hidden className="h-14 w-[72px] shrink-0 rounded-2xl bg-gray-100" />}
+        {img ? <img src={img.url} alt="" width={72} height={54} loading="lazy" className="size-20 shrink-0 rounded-2xl object-cover" /> : <div aria-hidden className="size-20 shrink-0 rounded-2xl bg-gray-100" />}
         <div className="min-w-0 flex-1">
           <Link href={`/shop/${businessId}/catalogue/${it.id}`} className="font-semibold hover:underline">{it.title}</Link>
           <p className="text-sm text-gray-600">{t(`catalogue.types.${it.type}`)} · {it.category.name} · {t(`catalogue.status.${it.status}`)}</p>
-          <p className="text-sm font-medium">{priceRange(it.price_min, it.price_max, locale) ?? t('catalogue.noPrice')}</p>
+          <p className="text-xl font-bold">{priceRange(it.price_min, it.price_max, locale) ?? t('catalogue.noPrice')}</p>
         </div>
       </div>
       <p className="flex flex-wrap items-center gap-2 text-xs"><span className={`rounded-full px-2 py-0.5 ${freshnessClass[f.tone]}`}>{t(f.key, f.values)}</span></p>
-      <div className="flex flex-wrap items-end gap-2">
+      <div className="mt-auto flex flex-wrap items-end gap-2">
         <button type="button" onClick={onConfirm} className="min-h-12 rounded-2xl bg-leaf-700 px-3 text-sm font-semibold text-white">{t('catalogue.stillCorrect')}</button>
         {physical ? (
           <form className="flex items-end gap-1" onSubmit={(e) => { e.preventDefault(); onStock(stock.trim() === '' ? null : Number(stock)); }}>

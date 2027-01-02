@@ -8,6 +8,8 @@ Also done: requests list (web and mobile), sticky quote builder actions (web).
 
 Also done: team list and payout totals (web), catalogue price emphasis (mobile).
 
-Still to do: counter flow, mobile quote builder, mobile ticket detail and technician view, web catalogue, verification, billing, mobile team and payouts.
+Also done: web catalogue cards, named repair steps on the mobile ticket view.
+
+Still to do: counter flow, mobile quote builder, technician view, verification, billing, mobile team and payouts. Screen checks in light and dark at 360 px.
 
 Not checked: light/dark and 360 px viewing on a browser or device.

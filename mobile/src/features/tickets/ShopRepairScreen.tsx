@@ -11,7 +11,7 @@ import { Banner, Button, Card, Chip, ErrorBanner, Heading, Loading, Muted, Retry
 import { AssignTechnician } from '@/features/devices/AssignTechnician';
 import { ShopTicketDevice } from '@/features/devices/RepairDevice';
 import { ShopOpenDispute } from '@/features/disputes/DisputeScreens';
-import { CANCEL_REASONS, STAGES, canCancel, openWarranty, primaryStep } from './model';
+import { CANCEL_REASONS, STAGES, canCancel, FLOW, openWarranty, primaryStep } from './model';
 import { ProgressBar } from './ProgressBar';
 import { TicketCommission } from '@/features/commission/Shop';
 import { ShopTicketDeposits } from '@/features/deposits/Deposits';
@@ -70,6 +70,18 @@ export function ShopRepairScreen({ businessId, ticketId }: { businessId: string;
       <Muted>{`${t(`repairs.status.${x.status}`)} · ${money(x.total_amount, x.currency)} · ${t('repairs.code')} ${x.public_code}`}</Muted>
       {x.overdue ? <Banner kind="error">{t('repairs.overdue')}</Banner> : null}
       <ProgressBar status={x.status} />
+      {x.status === 'cancelled' ? null : (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+          {FLOW.map((s) => {
+            const now = s === (x.status === 'parts_ordered' ? 'diagnosed' : x.status);
+            return (
+              <View key={s} accessibilityState={{ selected: now }} style={{ paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, borderWidth: 1, borderColor: now ? th.fill : th.border, backgroundColor: now ? th.fill : 'transparent' }}>
+                <Text style={{ fontSize: 13, color: now ? th.onPrimary : th.textMuted }}>{t(`repairs.status.${s}`)}</Text>
+              </View>
+            );
+          })}
+        </View>
+      )}
       {x.cancel_reason ? <Muted>{t('repairs.cancelledBecause', { reason: t(`repairs.cancelReasons.${x.cancel_reason}`) })}</Muted> : null}
 
       {!final && next ? (
