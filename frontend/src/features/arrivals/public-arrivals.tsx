@@ -16,7 +16,7 @@ export function PublicArrivalsSection({ onSale, coming, t }: { onSale: PublicArr
           const photo = a.photos[0]?.variants as Record<string, { url: string; width: number; height: number }> | undefined;
           const main = photo?.['w480'];
           return (
-            <li key={a.id} className="space-y-1 rounded-lg border border-gray-200 p-3">
+            <li key={a.id} className="rk-card space-y-1">
               {main ? <img src={main.url} width={main.width} height={main.height} loading="lazy" alt="" className="h-auto w-full rounded-lg bg-gray-100" /> : null}
               <a href={`/arrivals/${a.id}`} className="font-semibold text-teal-700 underline">{a.title}</a>
               <p className="text-sm">

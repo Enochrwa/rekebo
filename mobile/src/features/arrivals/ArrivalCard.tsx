@@ -25,7 +25,7 @@ export function ArrivalCard({ item, open = true, children }: { item: Arrival; op
   const th = useTheme();
   const router = useRouter();
   return (
-    <Card testID={`arrival-${item.id}`}>
+    <Card testID={`arrival-${item.id}`} verified={item.shop.verification_tier === 'verified' || item.shop.verification_tier === 'trusted'}>
       <Photos photos={item.photos} />
       <Text style={{ color: th.text, fontWeight: '700', fontSize: 17 }}>{item.title}</Text>
       <Muted>{`${item.shop.name} · ${item.category_name} · ${t(`arrivals.condition.${item.condition}`)}`}</Muted>

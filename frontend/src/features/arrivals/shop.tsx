@@ -51,7 +51,7 @@ function Composer({ businessId, onDone }: { businessId: string; onDone: () => vo
   // The model list is only for this kind of device.
   const fitting = (models.data ?? []).filter((m) => m.category_id === f.category);
   return (
-    <form className="space-y-3 rounded-lg border border-gray-200 p-3" onSubmit={(e) => { e.preventDefault(); publish.mutate(); }}>
+    <form className="rk-card space-y-3" onSubmit={(e) => { e.preventDefault(); publish.mutate(); }}>
       <h2 className="text-lg font-semibold">{t('arrivals.shop.new')}</h2>
       <label className={label}>{t('arrivals.category')}
         <select className={input} required value={f.category} onChange={(e) => set({ category: e.target.value, model: '' })}>
