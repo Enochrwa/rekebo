@@ -3,7 +3,7 @@ import { CHECK_VALUES, type CheckName, type DeviceChecks } from '@rekebo/validat
 import { Text, View } from 'react-native';
 import { type T } from '@/features/devices/model';
 import { useI18n } from '@/lib/i18n';
-import { Chip, Muted, SwitchRow, TruthLabel, useTheme } from '@/ui';
+import { Chip, Muted, SwitchRow, TruthLabel, useTheme, mendedCard } from '@/ui';
 
 export type Listing = components['schemas']['ListingOut'];
 export type ShopListing = components['schemas']['ShopListingOut'];
@@ -16,7 +16,7 @@ export function GradePair({ listing }: { listing: Pick<Listing, 'declared' | 'in
   const tt = t as unknown as T;
   const th = useTheme();
   const cell = (heading: string, grade: string | null, kind: 'reported' | 'inspected') => (
-    <View style={{ flex: 1, gap: 4, padding: 12, borderWidth: 1, borderColor: th.border, borderRadius: 8 }}>
+    <View style={{ flex: 1, gap: 4, padding: 12, borderWidth: 1, borderColor: th.border, ...mendedCard }}>
       <Muted>{heading}</Muted>
       {grade ? (
         <>

@@ -6,7 +6,7 @@ import { useAuthManager } from '@/auth/auth-provider';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { push } from '@/lib/nav';
-import { Banner, Button, Chip, ErrorBanner, Heading, Loading, Muted, TextField, useTheme } from '@/ui';
+import { Banner, Button, Chip, ErrorBanner, Heading, Loading, Muted, TextField, useTheme, mendedCard } from '@/ui';
 import { callTagged, draftProblem, emptyQuote, fromShopQuote, GRADES, KINDS, lineTotal, MAX_LINES, money, newKey, newLine, quoteTotal, toBody, type LineDraft, type PartGrade, type QuoteDraft } from './model';
 
 const digits = (v: string) => v.replace(/\D/g, '');
@@ -29,7 +29,7 @@ export function QuoteFields({ value, onChange, suggestions }: { value: QuoteDraf
         </View>
       ) : null}
       {value.lines.map((l, i) => (
-        <View key={l.key} style={{ gap: 8, borderWidth: 1, borderColor: th.border, borderRadius: 12, padding: 12 }} testID={`line-${i}`}>
+        <View key={l.key} style={{ gap: 8, borderWidth: 1, borderColor: th.border, ...mendedCard, padding: 12 }} testID={`line-${i}`}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             {KINDS.map((k) => <Chip key={k} label={t(`quotes.kinds.${k}`)} selected={l.kind === k} onPress={() => setLine(l.key, { kind: k, grade: k === 'part' ? l.grade : '' })} />)}
           </View>
