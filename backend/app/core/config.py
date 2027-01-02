@@ -207,6 +207,9 @@ class Settings(BaseSettings):
     arrivals_daily_limit: int = 20  # per shop
     arrival_retention_days: int = 180  # since last change
     arrival_removed_retention_days: int = 90  # removed or hidden
+    # Repair stories and public questions (S31, ADR-0048); same switch.
+    story_retention_days: int = 730  # published stories
+    community_removed_retention_days: int = 90  # declined, withdrawn, hidden or removed
 
     # --- Staff multi-factor sign-in (S11-02, ADR-0029) -----------------------------------------
     # None = on outside local/test, off inside them (existing role fixtures sign in with a phone

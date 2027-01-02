@@ -538,6 +538,11 @@ async def parts_evidence(session: AsyncSession, ticket_id: UUID) -> bool:
     return await repo.has_stage(session, ticket_id, "parts")
 
 
+async def photo_links(session: AsyncSession, ticket_id: UUID) -> list[TicketMedia]:
+    """Live evidence rows. The caller must already have checked who may see them."""
+    return await repo.media(session, ticket_id)
+
+
 async def evidence_total(session: AsyncSession, ticket_id: UUID) -> int:
     total, _ = await repo.media_counts(session, ticket_id)
     return total

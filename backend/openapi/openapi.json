@@ -1070,17 +1070,23 @@
         "title": "AgentWaitingShopOut",
         "type": "object"
       },
-      "AnswerIn": {
+      "AnswerOut": {
         "properties": {
-          "accept": {
-            "title": "Accept",
-            "type": "boolean"
+          "answered_at": {
+            "format": "date-time",
+            "title": "Answered At",
+            "type": "string"
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
           }
         },
         "required": [
-          "accept"
+          "body",
+          "answered_at"
         ],
-        "title": "AnswerIn",
+        "title": "AnswerOut",
         "type": "object"
       },
       "AnswerRateOut": {
@@ -2231,6 +2237,47 @@
         "title": "BillingOut",
         "type": "object"
       },
+      "BlockList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BlockOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "BlockList",
+        "type": "object"
+      },
+      "BlockOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "note",
+          "created_at"
+        ],
+        "title": "BlockOut",
+        "type": "object"
+      },
       "BookCheckOut": {
         "properties": {
           "actual": {
@@ -3117,6 +3164,82 @@
           "cancel"
         ],
         "title": "CancelIn",
+        "type": "object"
+      },
+      "CandidateList": {
+        "properties": {
+          "can_publish": {
+            "title": "Can Publish",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "can_publish"
+        ],
+        "title": "CandidateList",
+        "type": "object"
+      },
+      "CandidateOut": {
+        "properties": {
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/CandidatePhotoOut"
+            },
+            "title": "Photos",
+            "type": "array"
+          },
+          "ticket_id": {
+            "format": "uuid",
+            "title": "Ticket Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "code",
+          "category_name",
+          "photos"
+        ],
+        "title": "CandidateOut",
+        "type": "object"
+      },
+      "CandidatePhotoOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "photo": {
+            "$ref": "#/components/schemas/app__modules__community__schemas__PhotoOut"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "stage",
+          "photo"
+        ],
+        "title": "CandidatePhotoOut",
         "type": "object"
       },
       "CategoryOut": {
@@ -4306,6 +4429,42 @@
           "version"
         ],
         "title": "ConsentGrantIn",
+        "type": "object"
+      },
+      "ConsentIn": {
+        "properties": {
+          "approve": {
+            "title": "Approve",
+            "type": "boolean"
+          },
+          "content_hash": {
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Content Hash",
+            "type": "string"
+          },
+          "lang": {
+            "enum": [
+              "rw",
+              "en",
+              "fr"
+            ],
+            "title": "Lang",
+            "type": "string"
+          },
+          "version": {
+            "maxLength": 20,
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "approve",
+          "version",
+          "content_hash",
+          "lang"
+        ],
+        "title": "ConsentIn",
         "type": "object"
       },
       "ConsentPurposeOut": {
@@ -13738,30 +13897,73 @@
         "title": "ModerationArrivalOut",
         "type": "object"
       },
-      "ModerationIn": {
+      "ModerationItemOut": {
         "properties": {
-          "reason": {
-            "maxLength": 40,
-            "minLength": 3,
-            "pattern": "^[a-z0-9_]+$",
-            "title": "Reason",
+          "first_reported_at": {
+            "format": "date-time",
+            "title": "First Reported At",
             "type": "string"
           },
-          "status": {
+          "hidden": {
+            "title": "Hidden",
+            "type": "boolean"
+          },
+          "overdue": {
+            "title": "Overdue",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "target_id": {
+            "format": "uuid",
+            "title": "Target Id",
+            "type": "string"
+          },
+          "target_kind": {
             "enum": [
-              "active",
-              "suspended",
-              "closed"
+              "question",
+              "answer",
+              "story"
             ],
-            "title": "Status",
+            "title": "Target Kind",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
             "type": "string"
           }
         },
         "required": [
-          "status",
-          "reason"
+          "target_kind",
+          "target_id",
+          "text",
+          "reasons",
+          "first_reported_at",
+          "overdue",
+          "hidden"
         ],
-        "title": "ModerationIn",
+        "title": "ModerationItemOut",
+        "type": "object"
+      },
+      "ModerationList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ModerationItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ModerationList",
         "type": "object"
       },
       "ModerationMessageOut": {
@@ -14949,6 +15151,148 @@
           "code"
         ],
         "title": "OtpVerifyIn",
+        "type": "object"
+      },
+      "OwnStoryList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OwnStoryOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "OwnStoryList",
+        "type": "object"
+      },
+      "OwnStoryOut": {
+        "description": "What the shop or the customer sees. Photos of a story nobody has consented to are\nprivate, so these links expire.",
+        "properties": {
+          "after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/app__modules__community__schemas__PhotoOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "before": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/app__modules__community__schemas__PhotoOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "consent_text": {
+            "title": "Consent Text",
+            "type": "string"
+          },
+          "consent_version": {
+            "title": "Consent Version",
+            "type": "string"
+          },
+          "content_hash": {
+            "title": "Content Hash",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "helpful": {
+            "title": "Helpful",
+            "type": "integer"
+          },
+          "hidden_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hidden Reason"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lang": {
+            "title": "Lang",
+            "type": "string"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "shop_name": {
+            "title": "Shop Name",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "awaiting_consent",
+              "published",
+              "declined",
+              "withdrawn",
+              "hidden",
+              "removed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "views": {
+            "title": "Views",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "shop_name",
+          "title",
+          "body",
+          "lang",
+          "status",
+          "before",
+          "after",
+          "created_at",
+          "published_at",
+          "hidden_reason",
+          "views",
+          "helpful",
+          "content_hash",
+          "consent_version",
+          "consent_text"
+        ],
+        "title": "OwnStoryOut",
         "type": "object"
       },
       "PartAskOut": {
@@ -16211,29 +16555,6 @@
           "version"
         ],
         "title": "PendingConsentOut",
-        "type": "object"
-      },
-      "PhotoOut": {
-        "properties": {
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "variants": {
-            "additionalProperties": {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            "title": "Variants",
-            "type": "object"
-          }
-        },
-        "required": [
-          "id",
-          "variants"
-        ],
-        "title": "PhotoOut",
         "type": "object"
       },
       "PhotosIn": {
@@ -17998,25 +18319,19 @@
         "title": "QrResolveOut",
         "type": "object"
       },
-      "QuestionOut": {
+      "QuestionIn": {
         "properties": {
-          "answers": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Answers",
-            "type": "array"
-          },
-          "id": {
-            "title": "Id",
+          "body": {
+            "maxLength": 400,
+            "minLength": 3,
+            "title": "Body",
             "type": "string"
           }
         },
         "required": [
-          "id",
-          "answers"
+          "body"
         ],
-        "title": "QuestionOut",
+        "title": "QuestionIn",
         "type": "object"
       },
       "QueueOut": {
@@ -19489,162 +19804,11 @@
         "title": "ReplyIn",
         "type": "object"
       },
-      "ReportIn": {
-        "properties": {
-          "note": {
-            "anyOf": [
-              {
-                "maxLength": 300,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Note"
-          },
-          "reason": {
-            "enum": [
-              "abuse",
-              "false_information",
-              "not_a_customer",
-              "personal_data",
-              "spam",
-              "scam",
-              "other"
-            ],
-            "title": "Reason",
-            "type": "string"
-          },
-          "subject_id": {
-            "format": "uuid",
-            "title": "Subject Id",
-            "type": "string"
-          },
-          "subject_type": {
-            "enum": [
-              "review",
-              "business"
-            ],
-            "title": "Subject Type",
-            "type": "string"
-          }
-        },
-        "required": [
-          "subject_type",
-          "subject_id",
-          "reason"
-        ],
-        "title": "ReportIn",
-        "type": "object"
-      },
-      "ReportOut": {
-        "properties": {
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "handled_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Handled At"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "note": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Note"
-          },
-          "outcome": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Outcome"
-          },
-          "reason": {
-            "enum": [
-              "abuse",
-              "false_information",
-              "not_a_customer",
-              "personal_data",
-              "spam",
-              "scam",
-              "other"
-            ],
-            "title": "Reason",
-            "type": "string"
-          },
-          "status": {
-            "enum": [
-              "open",
-              "actioned",
-              "dismissed"
-            ],
-            "title": "Status",
-            "type": "string"
-          },
-          "subject_business_id": {
-            "format": "uuid",
-            "title": "Subject Business Id",
-            "type": "string"
-          },
-          "subject_id": {
-            "format": "uuid",
-            "title": "Subject Id",
-            "type": "string"
-          },
-          "subject_type": {
-            "enum": [
-              "review",
-              "business"
-            ],
-            "title": "Subject Type",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "subject_type",
-          "subject_id",
-          "subject_business_id",
-          "reason",
-          "note",
-          "status",
-          "outcome",
-          "created_at",
-          "handled_at"
-        ],
-        "title": "ReportOut",
-        "type": "object"
-      },
       "ReportPage": {
         "properties": {
           "items": {
             "items": {
-              "$ref": "#/components/schemas/ReportOut"
+              "$ref": "#/components/schemas/app__modules__reviews__schemas__ReportOut"
             },
             "title": "Items",
             "type": "array"
@@ -19877,7 +20041,7 @@
           },
           "photos": {
             "items": {
-              "$ref": "#/components/schemas/PhotoOut"
+              "$ref": "#/components/schemas/app__modules__requests__schemas__PhotoOut"
             },
             "title": "Photos",
             "type": "array"
@@ -20639,6 +20803,61 @@
           "role"
         ],
         "title": "RoleRevokeIn",
+        "type": "object"
+      },
+      "SavedList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SavedOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "SavedList",
+        "type": "object"
+      },
+      "SavedOut": {
+        "properties": {
+          "shop_name": {
+            "title": "Shop Name",
+            "type": "string"
+          },
+          "shop_slug": {
+            "title": "Shop Slug",
+            "type": "string"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "subject_kind": {
+            "enum": [
+              "post",
+              "arrival",
+              "story"
+            ],
+            "title": "Subject Kind",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject_kind",
+          "subject_id",
+          "title",
+          "shop_name",
+          "shop_slug"
+        ],
+        "title": "SavedOut",
         "type": "object"
       },
       "SavedReplyIn": {
@@ -22627,6 +22846,35 @@
         "title": "ShopRef",
         "type": "object"
       },
+      "ShopRefOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "verification_tier": {
+            "title": "Verification Tier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "verification_tier"
+        ],
+        "title": "ShopRefOut",
+        "type": "object"
+      },
       "ShopRequestOut": {
         "properties": {
           "category_name": {
@@ -22705,7 +22953,7 @@
           },
           "photos": {
             "items": {
-              "$ref": "#/components/schemas/PhotoOut"
+              "$ref": "#/components/schemas/app__modules__requests__schemas__PhotoOut"
             },
             "title": "Photos",
             "type": "array"
@@ -23760,6 +24008,170 @@
         "title": "StopIn",
         "type": "object"
       },
+      "StoryIn": {
+        "properties": {
+          "after_photo_id": {
+            "format": "uuid",
+            "title": "After Photo Id",
+            "type": "string"
+          },
+          "before_photo_id": {
+            "format": "uuid",
+            "title": "Before Photo Id",
+            "type": "string"
+          },
+          "body": {
+            "default": "",
+            "maxLength": 600,
+            "title": "Body",
+            "type": "string"
+          },
+          "lang": {
+            "enum": [
+              "rw",
+              "en",
+              "fr"
+            ],
+            "title": "Lang",
+            "type": "string"
+          },
+          "ticket_id": {
+            "format": "uuid",
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 100,
+            "minLength": 3,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "before_photo_id",
+          "after_photo_id",
+          "title",
+          "lang"
+        ],
+        "title": "StoryIn",
+        "type": "object"
+      },
+      "StoryOut": {
+        "properties": {
+          "after": {
+            "$ref": "#/components/schemas/app__modules__community__schemas__PhotoOut"
+          },
+          "before": {
+            "$ref": "#/components/schemas/app__modules__community__schemas__PhotoOut"
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "helpful": {
+            "title": "Helpful",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lang": {
+            "title": "Lang",
+            "type": "string"
+          },
+          "published_at": {
+            "format": "date-time",
+            "title": "Published At",
+            "type": "string"
+          },
+          "shop": {
+            "$ref": "#/components/schemas/ShopRefOut"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "shop",
+          "title",
+          "body",
+          "lang",
+          "category_name",
+          "before",
+          "after",
+          "published_at",
+          "helpful"
+        ],
+        "title": "StoryOut",
+        "type": "object"
+      },
+      "StoryPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StoryOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "StoryPage",
+        "type": "object"
+      },
+      "SubjectCommunityOut": {
+        "properties": {
+          "helpful": {
+            "title": "Helpful",
+            "type": "integer"
+          },
+          "helpful_by_me": {
+            "title": "Helpful By Me",
+            "type": "boolean"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/app__modules__community__schemas__QuestionOut"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "saved_by_me": {
+            "title": "Saved By Me",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "helpful",
+          "helpful_by_me",
+          "saved_by_me",
+          "questions"
+        ],
+        "title": "SubjectCommunityOut",
+        "type": "object"
+      },
       "SubscriptionOut": {
         "properties": {
           "cancel_at_period_end": {
@@ -24060,6 +24472,95 @@
           "fields"
         ],
         "title": "TemplateOut",
+        "type": "object"
+      },
+      "ThreadList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ThreadOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ThreadList",
+        "type": "object"
+      },
+      "ThreadOut": {
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnswerOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "subject_kind": {
+            "enum": [
+              "post",
+              "arrival",
+              "story"
+            ],
+            "title": "Subject Kind",
+            "type": "string"
+          },
+          "subject_title": {
+            "title": "Subject Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "subject_kind",
+          "subject_id",
+          "subject_title",
+          "body",
+          "created_at",
+          "status",
+          "answer"
+        ],
+        "title": "ThreadOut",
         "type": "object"
       },
       "TicketCommissionOut": {
@@ -26661,6 +27162,32 @@
         "title": "OfferIn",
         "type": "object"
       },
+      "app__modules__admin__schemas__ModerationIn": {
+        "properties": {
+          "reason": {
+            "maxLength": 40,
+            "minLength": 3,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "suspended",
+              "closed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "reason"
+        ],
+        "title": "ModerationIn",
+        "type": "object"
+      },
       "app__modules__businesses__schemas__verification__EvidenceIn": {
         "properties": {
           "media_ids": {
@@ -26753,6 +27280,173 @@
         "title": "QueueItemOut",
         "type": "object"
       },
+      "app__modules__community__schemas__AnswerIn": {
+        "properties": {
+          "body": {
+            "maxLength": 600,
+            "minLength": 2,
+            "title": "Body",
+            "type": "string"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "title": "AnswerIn",
+        "type": "object"
+      },
+      "app__modules__community__schemas__ModerationIn": {
+        "properties": {
+          "action": {
+            "enum": [
+              "hide",
+              "restore",
+              "dismiss"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reason": {
+            "default": "",
+            "maxLength": 200,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "ModerationIn",
+        "type": "object"
+      },
+      "app__modules__community__schemas__PhotoOut": {
+        "properties": {
+          "height": {
+            "title": "Height",
+            "type": "integer"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "width": {
+            "title": "Width",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "url",
+          "width",
+          "height"
+        ],
+        "title": "PhotoOut",
+        "type": "object"
+      },
+      "app__modules__community__schemas__QuestionOut": {
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnswerOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "mine": {
+            "title": "Mine",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "created_at",
+          "mine",
+          "answer"
+        ],
+        "title": "QuestionOut",
+        "type": "object"
+      },
+      "app__modules__community__schemas__ReportIn": {
+        "properties": {
+          "reason": {
+            "enum": [
+              "spam",
+              "scam",
+              "offensive",
+              "not_true",
+              "personal_data",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "target_id": {
+            "format": "uuid",
+            "title": "Target Id",
+            "type": "string"
+          },
+          "target_kind": {
+            "enum": [
+              "question",
+              "answer",
+              "story"
+            ],
+            "title": "Target Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_kind",
+          "target_id",
+          "reason"
+        ],
+        "title": "ReportIn",
+        "type": "object"
+      },
+      "app__modules__community__schemas__ReportOut": {
+        "properties": {
+          "acknowledged_at": {
+            "format": "date-time",
+            "title": "Acknowledged At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "acknowledged_at"
+        ],
+        "title": "ReportOut",
+        "type": "object"
+      },
+      "app__modules__disputes__schemas__AnswerIn": {
+        "properties": {
+          "accept": {
+            "title": "Accept",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accept"
+        ],
+        "title": "AnswerIn",
+        "type": "object"
+      },
       "app__modules__disputes__schemas__EventOut": {
         "properties": {
           "actor_kind": {
@@ -26819,6 +27513,201 @@
           "created_at"
         ],
         "title": "EventOut",
+        "type": "object"
+      },
+      "app__modules__intelligence__schemas__QuestionOut": {
+        "properties": {
+          "answers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Answers",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "answers"
+        ],
+        "title": "QuestionOut",
+        "type": "object"
+      },
+      "app__modules__requests__schemas__PhotoOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "variants": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Variants",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "variants"
+        ],
+        "title": "PhotoOut",
+        "type": "object"
+      },
+      "app__modules__reviews__schemas__ReportIn": {
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "reason": {
+            "enum": [
+              "abuse",
+              "false_information",
+              "not_a_customer",
+              "personal_data",
+              "spam",
+              "scam",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "subject_type": {
+            "enum": [
+              "review",
+              "business"
+            ],
+            "title": "Subject Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject_type",
+          "subject_id",
+          "reason"
+        ],
+        "title": "ReportIn",
+        "type": "object"
+      },
+      "app__modules__reviews__schemas__ReportOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "handled_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Handled At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "reason": {
+            "enum": [
+              "abuse",
+              "false_information",
+              "not_a_customer",
+              "personal_data",
+              "spam",
+              "scam",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "actioned",
+              "dismissed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "subject_business_id": {
+            "format": "uuid",
+            "title": "Subject Business Id",
+            "type": "string"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "subject_type": {
+            "enum": [
+              "review",
+              "business"
+            ],
+            "title": "Subject Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "subject_type",
+          "subject_id",
+          "subject_business_id",
+          "reason",
+          "note",
+          "status",
+          "outcome",
+          "created_at",
+          "handled_at"
+        ],
+        "title": "ReportOut",
         "type": "object"
       },
       "app__modules__reviews__schemas__ResolveIn": {
@@ -28685,7 +29574,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ModerationIn"
+                "$ref": "#/components/schemas/app__modules__admin__schemas__ModerationIn"
               }
             }
           },
@@ -29482,6 +30371,87 @@
         "summary": "City Trend",
         "tags": [
           "city-ops"
+        ]
+      }
+    },
+    "/v1/admin/community": {
+      "get": {
+        "operationId": "moderation_queue_v1_admin_community_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModerationList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Moderation Queue",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/community/{target_kind}/{target_id}": {
+      "post": {
+        "operationId": "moderate_v1_admin_community__target_kind___target_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "target_kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "question",
+                "answer",
+                "story"
+              ],
+              "title": "Target Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "target_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Target Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/app__modules__community__schemas__ModerationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Moderate",
+        "tags": [
+          "admin"
         ]
       }
     },
@@ -31258,7 +32228,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ReportOut"
+                  "$ref": "#/components/schemas/app__modules__reviews__schemas__ReportOut"
                 }
               }
             },
@@ -33492,6 +34462,141 @@
         ]
       }
     },
+    "/v1/businesses/{business_id}/blocks": {
+      "get": {
+        "operationId": "shop_blocks_v1_businesses__business_id__blocks_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlockList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Blocks",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/blocks/{block_id}": {
+      "delete": {
+        "operationId": "shop_unblock_v1_businesses__business_id__blocks__block_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "block_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Block Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Unblock",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/blocks/{question_id}": {
+      "post": {
+        "operationId": "shop_block_v1_businesses__business_id__blocks__question_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "question_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Question Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Block",
+        "tags": [
+          "community"
+        ]
+      }
+    },
     "/v1/businesses/{business_id}/commission": {
       "get": {
         "operationId": "commission_terms_v1_businesses__business_id__commission_get",
@@ -35138,7 +36243,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AnswerIn"
+                "$ref": "#/components/schemas/app__modules__disputes__schemas__AnswerIn"
               }
             }
           },
@@ -39823,6 +40928,121 @@
         ]
       }
     },
+    "/v1/businesses/{business_id}/questions": {
+      "get": {
+        "operationId": "shop_questions_v1_businesses__business_id__questions_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThreadList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Questions",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/questions/{question_id}/answer": {
+      "put": {
+        "operationId": "answer_question_v1_businesses__business_id__questions__question_id__answer_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "question_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Question Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/app__modules__community__schemas__AnswerIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Answer Question",
+        "tags": [
+          "community"
+        ]
+      }
+    },
     "/v1/businesses/{business_id}/quotes": {
       "get": {
         "operationId": "list_quotes_v1_businesses__business_id__quotes_get",
@@ -41016,6 +42236,232 @@
         "summary": "Change the shop address once (owner, while nothing is printed)",
         "tags": [
           "businesses"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/stories": {
+      "get": {
+        "operationId": "shop_stories_v1_businesses__business_id__stories_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnStoryList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Stories",
+        "tags": [
+          "community"
+        ]
+      },
+      "post": {
+        "operationId": "create_story_v1_businesses__business_id__stories_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoryIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnStoryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ask a customer's consent to publish a before-and-after story",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/stories/{story_id}": {
+      "delete": {
+        "description": "Taking something down works even when the feature is off.",
+        "operationId": "delete_story_v1_businesses__business_id__stories__story_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "story_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Story Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Story",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/story-candidates": {
+      "get": {
+        "operationId": "story_candidates_v1_businesses__business_id__story_candidates_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidateList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Finished repairs a story could be told about",
+        "tags": [
+          "community"
         ]
       }
     },
@@ -43702,6 +45148,123 @@
         ]
       }
     },
+    "/v1/community/reports": {
+      "post": {
+        "operationId": "report_v1_community_reports_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/app__modules__community__schemas__ReportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/app__modules__community__schemas__ReportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Report",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/v1/community/{subject_kind}/{subject_id}/questions": {
+      "post": {
+        "operationId": "ask_v1_community__subject_kind___subject_id__questions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "subject_kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "post",
+                "arrival",
+                "story"
+              ],
+              "title": "Subject Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "subject_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Subject Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuestionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/app__modules__community__schemas__QuestionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ask a public question",
+        "tags": [
+          "community"
+        ]
+      }
+    },
     "/v1/conversations": {
       "get": {
         "operationId": "my_threads_v1_conversations_get",
@@ -45026,7 +46589,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/QuestionOut"
+                    "$ref": "#/components/schemas/app__modules__intelligence__schemas__QuestionOut"
                   },
                   "title": "Response Health Questions V1 Health Questions Get",
                   "type": "array"
@@ -45623,6 +47186,99 @@
         "summary": "Save",
         "tags": [
           "arrivals"
+        ]
+      }
+    },
+    "/v1/me/blocks": {
+      "get": {
+        "operationId": "my_blocks_v1_me_blocks_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlockList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "My Blocks",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/v1/me/blocks/{block_id}": {
+      "delete": {
+        "operationId": "unblock_person_v1_me_blocks__block_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "block_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Block Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Unblock Person",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/v1/me/blocks/{question_id}": {
+      "post": {
+        "operationId": "block_person_v1_me_blocks__question_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "question_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Question Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Block Person",
+        "tags": [
+          "community"
         ]
       }
     },
@@ -47707,7 +49363,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AnswerIn"
+                "$ref": "#/components/schemas/app__modules__disputes__schemas__AnswerIn"
               }
             }
           },
@@ -48324,6 +49980,130 @@
         "summary": "Put Marketing Consent",
         "tags": [
           "social"
+        ]
+      }
+    },
+    "/v1/me/marks/{kind}/{subject_kind}/{subject_id}": {
+      "delete": {
+        "operationId": "unmark_v1_me_marks__kind___subject_kind___subject_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "saved",
+                "helpful"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "subject_kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "post",
+                "arrival",
+                "story"
+              ],
+              "title": "Subject Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "subject_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Subject Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Unmark",
+        "tags": [
+          "community"
+        ]
+      },
+      "put": {
+        "operationId": "mark_v1_me_marks__kind___subject_kind___subject_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "saved",
+                "helpful"
+              ],
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "subject_kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "post",
+                "arrival",
+                "story"
+              ],
+              "title": "Subject Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "subject_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Subject Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mark",
+        "tags": [
+          "community"
         ]
       }
     },
@@ -48966,6 +50746,91 @@
         "summary": "Stop notifying a phone",
         "tags": [
           "push"
+        ]
+      }
+    },
+    "/v1/me/questions": {
+      "get": {
+        "operationId": "my_questions_v1_me_questions_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThreadList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Questions",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/v1/me/questions/{question_id}": {
+      "delete": {
+        "operationId": "delete_question_v1_me_questions__question_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "question_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Question Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Question",
+        "tags": [
+          "community"
         ]
       }
     },
@@ -49613,6 +51478,50 @@
         ]
       }
     },
+    "/v1/me/saved": {
+      "get": {
+        "operationId": "my_saved_v1_me_saved_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Saved",
+        "tags": [
+          "community"
+        ]
+      }
+    },
     "/v1/me/sessions": {
       "delete": {
         "operationId": "revoke_other_sessions_v1_me_sessions_delete",
@@ -49712,6 +51621,138 @@
         "summary": "My shops with what needs doing (one call for the phone)",
         "tags": [
           "mobile"
+        ]
+      }
+    },
+    "/v1/me/stories": {
+      "get": {
+        "operationId": "my_stories_v1_me_stories_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnStoryList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Stories",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/v1/me/stories/{story_id}/consent": {
+      "delete": {
+        "description": "Always possible, and the public photos go at once.",
+        "operationId": "withdraw_v1_me_stories__story_id__consent_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "story_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Story Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Withdraw",
+        "tags": [
+          "community"
+        ]
+      },
+      "post": {
+        "operationId": "consent_v1_me_stories__story_id__consent_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "story_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Story Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsentIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnStoryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Agree to, or refuse, publishing your repair",
+        "tags": [
+          "community"
         ]
       }
     },
@@ -53566,6 +55607,71 @@
         ]
       }
     },
+    "/v1/public/businesses/{slug}/stories": {
+      "get": {
+        "operationId": "shop_public_stories_v1_public_businesses__slug__stories_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 6,
+              "maximum": 20,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoryPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Public Stories",
+        "tags": [
+          "community"
+        ]
+      }
+    },
     "/v1/public/cheki/info": {
       "get": {
         "operationId": "cheki_info_v1_public_cheki_info_get",
@@ -53690,6 +55796,63 @@
         "summary": "Public Report",
         "tags": [
           "cheki"
+        ]
+      }
+    },
+    "/v1/public/community/{subject_kind}/{subject_id}": {
+      "get": {
+        "operationId": "subject_community_v1_public_community__subject_kind___subject_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "subject_kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "post",
+                "arrival",
+                "story"
+              ],
+              "title": "Subject Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "subject_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Subject Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectCommunityOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Questions and marks on a post, an arrival or a story",
+        "tags": [
+          "community"
         ]
       }
     },
@@ -54796,6 +56959,67 @@
         ]
       }
     },
+    "/v1/public/share-cards/{subject_kind}/{subject_id}": {
+      "get": {
+        "operationId": "share_card_v1_public_share_cards__subject_kind___subject_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "subject_kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "post",
+                "arrival",
+                "story"
+              ],
+              "title": "Subject Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "subject_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Subject Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "A picture to share on a WhatsApp status",
+        "tags": [
+          "community"
+        ]
+      }
+    },
     "/v1/public/shared/{token}": {
       "get": {
         "operationId": "shared_passport_v1_public_shared__token__get",
@@ -54954,6 +57178,132 @@
         ]
       }
     },
+    "/v1/public/stories": {
+      "get": {
+        "operationId": "stories_v1_public_stories_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 12,
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoryPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Stories",
+        "tags": [
+          "community"
+        ]
+      }
+    },
+    "/v1/public/stories/{story_id}": {
+      "get": {
+        "operationId": "public_story_v1_public_stories__story_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "story_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Story Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Public Story",
+        "tags": [
+          "community"
+        ]
+      }
+    },
     "/v1/public/t/{code}": {
       "get": {
         "operationId": "public_passport_v1_public_t__code__get",
@@ -55004,6 +57354,72 @@
         "summary": "Public Passport",
         "tags": [
           "technicians"
+        ]
+      }
+    },
+    "/v1/public/views/{subject_kind}/{subject_id}": {
+      "get": {
+        "operationId": "view_pixel_v1_public_views__subject_kind___subject_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "subject_kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "post",
+                "arrival",
+                "story"
+              ],
+              "title": "Subject Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "subject_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Subject Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "User-Agent",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "User-Agent"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Count one view (a 1x1 image, so pages without JavaScript can use it)",
+        "tags": [
+          "community"
         ]
       }
     },
@@ -55259,7 +57675,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ReportIn"
+                "$ref": "#/components/schemas/app__modules__reviews__schemas__ReportIn"
               }
             }
           },
@@ -55270,7 +57686,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ReportOut"
+                  "$ref": "#/components/schemas/app__modules__reviews__schemas__ReportOut"
                 }
               }
             },

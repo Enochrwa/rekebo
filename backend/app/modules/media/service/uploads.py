@@ -342,6 +342,63 @@ async def private_assets(
     return out
 
 
+async def publish_copy(
+    session: AsyncSession, ctx: MediaContext, *, asset_id: UUID, now: datetime
+) -> MediaAsset:
+    """A public, metadata-free copy of a private photo. The caller must already hold the
+    consent that allows it. The original stays private and untouched (ADR-0048).
+
+    `story_photo` is not in PURPOSE_POLICY: nobody can upload straight into it."""
+    source = await repo.get(session, asset_id)
+    if source is None or source.status != "ready" or source.owner_user_id is None:
+        raise NotFound("media.not_found")
+    best = max(source.variants.values(), key=lambda v: int(str(v["width"])))
+    data = await ctx.storage.read(
+        bucket=source.bucket, key=str(best["key"]), max_bytes=ctx.settings.media_max_upload_bytes
+    )
+    processed = await asyncio.to_thread(
+        process_image, data, "story_photo", max_pixels=ctx.settings.media_max_pixels
+    )
+    asset_id = uuid7()
+    variants: dict[str, dict[str, object]] = {}
+    for v in processed.variants:
+        key = _variant_key(asset_id, v.name, v.ext)
+        await ctx.storage.write(
+            bucket=PUBLIC,
+            key=key,
+            data=v.data,
+            content_type=v.content_type,
+            cache_control=IMMUTABLE,
+        )
+        variants[v.name] = {
+            "key": key,
+            "width": v.width,
+            "height": v.height,
+            "bytes": len(v.data),
+            "content_type": v.content_type,
+        }
+    return await repo.add(
+        session,
+        MediaAsset(
+            id=asset_id,
+            owner_user_id=source.owner_user_id,
+            purpose="story_photo",
+            classification="C0",
+            bucket=PUBLIC,
+            status="ready",
+            declared_content_type="image/webp",
+            declared_size_bytes=len(data),
+            size_bytes=len(data),
+            width=processed.width,
+            height=processed.height,
+            sha256=processed.sha256,
+            variants=variants,
+            expires_at=now,
+            created_at=now,
+        ),
+    )
+
+
 async def purge_expired(session: AsyncSession, ctx: MediaContext, *, now: datetime) -> int:
     """Pending uploads that were never completed + rejected rows, 24 h after expiry."""
     stale = await repo.expired(session, cutoff=now - timedelta(hours=24))
