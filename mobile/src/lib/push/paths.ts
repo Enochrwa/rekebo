@@ -5,6 +5,9 @@
 const ID = '[A-Za-z0-9_-]{1,64}';
 const ALLOWED: readonly RegExp[] = [
   /^\/notices$/,
+  /^\/community$/,
+  /^\/stories$/,
+  new RegExp(`^/stories/${ID}$`),
   /^\/repairs$/,
   /^\/requests$/,
   /^\/requests\/[A-Za-z0-9_-]{1,64}$/,
@@ -30,7 +33,7 @@ const ALLOWED: readonly RegExp[] = [
   /^\/trade-ins$/,
   /^\/trade-ins\/[A-Za-z0-9_-]{1,64}$/,
   /^\/market\/[A-Za-z0-9_-]{1,64}$/,
-  new RegExp(`^/biz/${ID}/(requests|repairs|repair|quotes|messages|disputes|dispute|summary|devices|team|reviews|billing|parts|supplier|part-orders|part-asks|payouts|sell|trade-ins)$`),
+  new RegExp(`^/biz/${ID}/(requests|repairs|repair|quotes|messages|disputes|dispute|summary|devices|team|reviews|billing|parts|supplier|part-orders|part-asks|payouts|sell|trade-ins|community)$`),
   new RegExp(`^/biz/${ID}/requests/${ID}$`),
   new RegExp(`^/biz/${ID}/messages/${ID}$`),
 ];

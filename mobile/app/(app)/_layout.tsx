@@ -12,6 +12,10 @@ export default function AppLayout() {
       <Stack.Screen name="outbox" options={{ title: t('outbox.title') }} />
       <Stack.Screen name="requests/index" options={{ title: t('requests.mine') }} />
       <Stack.Screen name="requests/[id]" options={{ title: t('requests.mine') }} />
+      <Stack.Screen name="community" options={{ title: t('community.mineTitle') }} />
+      <Stack.Screen name="stories/index" options={{ title: t('community.stories') }} />
+      <Stack.Screen name="stories/[id]" options={{ title: t('community.stories') }} />
+      <Stack.Screen name="biz/[id]/community" options={{ title: t('community.shopTitle') }} />
       <Stack.Screen name="notices" options={{ title: t('notices.title') }} />
       <Stack.Screen name="biz/[id]/requests/index" options={{ title: t('requests.inbox') }} />
       <Stack.Screen name="biz/[id]/requests/[rid]" options={{ title: t('requests.inbox') }} />
