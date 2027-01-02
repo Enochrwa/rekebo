@@ -12,6 +12,10 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 pytestmark = pytest.mark.db
 
 TENANCY_EXEMPT: dict[str, str] = {
+    "community_reports": "who reported is never the shop's: FORCED RLS, system role only",
+    "content_marks": "person-owned: FORCED RLS on user_id (tests/community)",
+    "content_view_counts": "a number per public item, no person: FORCED RLS, system role only",
+    "content_view_seen": "daily visitor hash kept two days: FORCED RLS, system role only",
     "arrival_alerts": "what a person was told: FORCED RLS, system role only (tests/arrivals)",
     "arrival_preferences": "person-owned: FORCED RLS on user_id (tests/arrivals)",
     "arrival_reports": "who reported an arrival is never the shop's: FORCED RLS, system role only",
