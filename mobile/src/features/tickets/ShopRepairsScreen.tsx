@@ -6,7 +6,7 @@ import { useAuthManager } from '@/auth/auth-provider';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { push } from '@/lib/nav';
-import { Button, Card, Chip, EmptyState, Heading, Loading, Muted, RetryBlock, useTheme } from '@/ui';
+import { Button, Card, Chip, EmptyState, Heading, Loading, RetryBlock, useTheme } from '@/ui';
 import { money } from '@/features/quotes/model';
 import { ProgressBar } from './ProgressBar';
 
@@ -37,9 +37,14 @@ export function ShopRepairsScreen({ businessId }: { businessId: string }) {
       {!list.isLoading && !list.isError && items.length === 0 ? <EmptyState title={t('repairs.emptyShop')} /> : null}
       {items.map((x) => (
         <Card key={x.id} testID={`repair-${x.id}`}>
-          <View style={{ gap: 6 }}>
-            <Text style={{ color: th.text, fontWeight: '700' }}>{x.item}</Text>
-            <Muted>{`${t(`repairs.status.${x.status}`)} · ${money(x.total_amount, x.currency)}`}</Muted>
+          <View style={{ gap: 10 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
+              <Text style={{ color: th.text, fontWeight: '700', fontSize: 18, flexShrink: 1 }}>{x.item}</Text>
+              <Text style={{ color: th.text, fontWeight: '700' }}>{money(x.total_amount, x.currency)}</Text>
+            </View>
+            <View style={{ alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 4, borderRadius: 999, backgroundColor: x.status === 'ready' ? th.fill : th.muted }}>
+              <Text style={{ color: x.status === 'ready' ? th.onPrimary : th.text, fontWeight: '600' }}>{t(`repairs.status.${x.status}`)}</Text>
+            </View>
             {x.overdue ? <Text style={{ color: th.danger, fontWeight: '600' }}>{t('repairs.overdue')}</Text> : null}
             <ProgressBar status={x.status} />
             <Button title={t('repairs.open')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/repair?ticketId=${x.id}`)} />

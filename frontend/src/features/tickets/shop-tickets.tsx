@@ -56,19 +56,19 @@ export function ShopRepairs({ businessId }: { businessId: string }) {
         ))}
       </div>
       {list.isSuccess && items.length === 0 ? <p className="text-gray-600">{tt('emptyShop')}</p> : null}
-      <ul className="space-y-2">
+      <ul className="rk-tickets">
         {items.map((r) => (
           <li key={r.id}>
-            <Link href={`/shop/${businessId}/repairs/${r.id}`} className="rk-card block space-y-2 rk-card-link">
+            <Link href={`/shop/${businessId}/repairs/${r.id}`} className="rk-card rk-card-link flex h-full flex-col gap-3">
               <span className="flex items-start justify-between gap-2">
-                <span className="font-semibold">{r.item}</span>
+                <span className="text-lg font-semibold">{r.item}</span>
                 <span className="text-sm text-gray-600">#{r.public_code}</span>
               </span>
               <ProgressBar status={r.status} />
               <span className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span className={r.status === 'ready' ? 'font-semibold text-teal-800' : ''}>{tt(`status.${r.status}`)}</span>
-                {r.overdue ? <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-800">{tt('overdue')}</span> : <span className="text-gray-600">{tt('promised', { date: dateLabel(r.promised_ready_at) })}</span>}
-                <span>{money(r.total_amount, r.currency)}</span>
+                <span className="rk-pill" data-tone={r.status === 'ready' ? 'ready' : 'open'}>{tt(`status.${r.status}`)}</span>
+                {r.overdue ? <span className="rk-pill" data-tone="late">{tt('overdue')}</span> : <span className="text-gray-600">{tt('promised', { date: dateLabel(r.promised_ready_at) })}</span>}
+                <span className="ml-auto text-base font-semibold">{money(r.total_amount, r.currency)}</span>
               </span>
             </Link>
           </li>
@@ -170,6 +170,14 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
         <p className="text-sm text-gray-600">#{x.public_code} · {money(x.total_amount, x.currency)}{x.walk_in ? ` · ${tr('quotes.walkIn.title')}` : ''}</p>
       </header>
       <ProgressBar status={x.status} />
+      {x.status === 'cancelled' ? null : (
+        <ol className="rk-steps">
+          {PROGRESS.map((s, i) => {
+            const at = Math.round(progress(x.status) * (PROGRESS.length - 1));
+            return <li key={s} data-done={i < at} aria-current={i === at ? 'step' : undefined}>{tt(`status.${s}`)}</li>;
+          })}
+        </ol>
+      )}
       <p className="rk-section-title" aria-live="polite">{tt(`status.${x.status}`)}{x.overdue ? ` · ${tt('overdue')}` : ''}</p>
       {x.status === 'cancelled' && x.cancel_reason ? <p className="text-sm text-gray-700">{tt('cancelledBecause', { reason: tt(`cancelReasons.${x.cancel_reason}`) })}</p> : null}
 
