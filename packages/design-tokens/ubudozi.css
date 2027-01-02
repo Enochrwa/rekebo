@@ -11,7 +11,7 @@ h1, h2 { font-family: 'Bricolage', system-ui, sans-serif; }
 .rounded-lg.bg-teal-600, .rounded-lg.bg-leaf-700 { border-radius: 18px 18px 4px 18px; }
 
 @layer components {
-  .rk-card { background: var(--surface-muted); border-radius: 22px 22px 4px 22px; padding: 18px; }
+  .rk-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px 22px 4px 22px; padding: 18px; }
   .rk-seam { height: 4px; border: 0; background: repeating-linear-gradient(90deg, var(--color-thread-500) 0 18px, transparent 18px 28px); }
   /* Line = evidence. Never use these lines as decoration. */
   .rk-truth { display: inline-block; font-size: 0.8125rem; font-weight: 600; padding-bottom: 3px; }
@@ -26,9 +26,25 @@ h1, h2 { font-family: 'Bricolage', system-ui, sans-serif; }
     background: repeating-linear-gradient(var(--color-thread-500) 0 5px, transparent 5px 12px); transform: skewY(-18deg); }
 }
 
+@layer components {
+  /* The horizon (see src/hills.ts). */
+  .rk-hills { display: block; width: 100%; background: var(--muted); }
+  .rk-hills .sun { fill: var(--color-gold-500); }
+  .rk-hills .h1 { fill: var(--hill-1); }
+  .rk-hills .h2 { fill: var(--hill-2); }
+  .rk-hills .h3 { fill: var(--hill-3); }
+  /* The verified corner: gold is earned by verification and is never bought or decorative. */
+  .rk-verified { position: relative; overflow: hidden; }
+  .rk-verified::after { content: ''; position: absolute; right: 0; bottom: 0; border-left: 22px solid transparent; border-bottom: 22px solid var(--color-gold-500); }
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--color-thread-500); outline-offset: 2px;
+}
+
 @media (prefers-color-scheme: dark) {
-  .bg-white { background-color: var(--surface); }
-  .text-teal-600, .text-teal-700, .text-teal-800, .text-teal-900 { color: #B9C8F5; }
-  .text-leaf-700, .text-leaf-900 { color: #7FD0A6; }
-  .bg-gold-500, .bg-gold-100 { color: #14213D; }
+  .bg-white { background-color: var(--card); }
+  .text-teal-600, .text-teal-700, .text-teal-800 { color: var(--accent); }
+  .text-leaf-700 { color: #7FD0A6; }
+  .bg-gold-500 { color: #14213D; }
 }

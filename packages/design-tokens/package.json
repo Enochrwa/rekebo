@@ -8,7 +8,7 @@
   "exports": { ".": "./src/index.ts", "./theme.css": "./theme.css", "./ubudozi.css": "./ubudozi.css" },
   "scripts": {
     "build:css": "node --experimental-strip-types scripts/build-css.ts",
-    "test": "node --experimental-strip-types --test scripts/tokens.test.ts",
+    "test": "node --experimental-strip-types --test scripts/tokens.test.ts scripts/rules.test.ts",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint ."
   },

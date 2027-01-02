@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { radius, space } from '@rekebo/design-tokens';
-import { useTheme } from './theme';
+import { mended, useTheme } from './theme';
 
 type Variant = 'primary' | 'secondary' | 'danger' | 'ghost';
 
@@ -10,7 +10,7 @@ export function Button({
 }: { title: string; onPress: () => void; variant?: Variant; loading?: boolean; disabled?: boolean; testID?: string }) {
   const th = useTheme();
   const off = disabled || loading;
-  const bg = off ? th.disabled : variant === 'primary' ? th.primary : variant === 'danger' ? th.danger : 'transparent';
+  const bg = off ? th.disabled : variant === 'primary' ? th.fill : variant === 'danger' ? th.danger : 'transparent';
   const fg = variant === 'primary' || variant === 'danger' ? th.onPrimary : th.primary;
   return (
     <Pressable
@@ -60,7 +60,7 @@ export function SwitchRow({
         <Text style={{ color: th.text, fontSize: 16 }}>{label}</Text>
         {description ? <Text style={{ color: th.textMuted, fontSize: 14 }}>{description}</Text> : null}
       </View>
-      <Switch accessibilityLabel={label} value={value} onValueChange={onValueChange} disabled={disabled} trackColor={{ true: th.primary }} />
+      <Switch accessibilityLabel={label} value={value} onValueChange={onValueChange} disabled={disabled} trackColor={{ true: th.fill }} />
     </View>
   );
 }
@@ -76,7 +76,7 @@ export function Banner({ kind = 'info', children }: { kind?: 'error' | 'success'
 }
 
 const styles = StyleSheet.create({
-  button: { borderRadius: radius.md, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space[4] },
+  button: { ...mended, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space[4] },
   buttonText: { fontSize: 16, fontWeight: '600' },
   label: { fontSize: 14, fontWeight: '500' },
   input: { borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space[3], fontSize: 16 },

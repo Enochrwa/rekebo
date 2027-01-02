@@ -1,24 +1,108 @@
-# Ubudozi: the Rekebo style framework
+# Ubudozi: the Rekebo design rules
 
-Idea: a good repair is visible and honest.
+**Idea: a good repair is visible and honest.** *Ubudozi* is stitching. Where other products hide the
+join, Rekebo shows it: a stitched line, one tight corner, and a line style that says how we know
+something. The hills behind it are drawn from a seed, so each shop gets its own landscape.
 
-## Where it lives
-- `packages/design-tokens/src/index.ts`: colours, space, radius, type, motion (web and mobile).
-- `packages/design-tokens/theme.css`: generated (`pnpm --filter @rekebo/design-tokens build:css`).
-- `packages/design-tokens/ubudozi.css`: shapes, line language, fonts, dark mode (web).
-- `frontend/public/fonts`: Bricolage Grotesque 700 and Figtree 400/600 (SIL OFL 1.1).
+These rules apply to every web and mobile screen. To break a rule, change the rule first, in the same
+pull request, and say why.
 
-## Five rules
-1. The line is evidence: double measured, solid inspected, dashed reported, dotted manufacturer, wavy estimated.
-2. One thread per screen: raspberry marks a single path.
-3. The mended corner: three soft corners and one tight one, on cards and main actions.
-4. Motion answers an action and settles quickly; honour reduced motion.
-5. Light on data: no blur, no hero video, no script needed.
+## 1. Where it lives
 
-## Classes
-`rk-card`, `rk-seam`, `rk-mark`, `rk-truth rk-truth-{kind}`.
+| What | File |
+|---|---|
+| Colours, theme colours by meaning, space, radius, type, motion | `packages/design-tokens/src/index.ts` |
+| Hill geometry shared by web and mobile | `packages/design-tokens/src/hills.ts` |
+| Generated CSS (never edit by hand) | `packages/design-tokens/theme.css` |
+| Web shapes, line language, fonts, dark overrides | `packages/design-tokens/ubudozi.css` |
+| Web components | `frontend/src/components/ui` (`Hills`, `Button`, `TruthLabel`) |
+| Mobile theme and brand parts | `mobile/src/ui` (`useTheme`, `mended`, `Hills`, `Seam`, `Card`) |
 
-## Not yet done
-Mobile has the colours only (no fonts, lines or mended corner). Many screens still style
-elements by hand; move them to shared components as they are touched. Fonts need a budget check
-on public shop pages.
+After editing tokens: `pnpm --filter @rekebo/design-tokens build:css && pnpm --filter @rekebo/design-tokens test`.
+
+## 2. The signature elements
+
+1. **The seam** (stitched raspberry line). Marks one path or one progress: the Home divider, the
+   stages of a repair. At most one per screen.
+2. **The mended corner.** Three soft corners (18px) and one tight (4px, bottom right). Cards and main
+   actions only. Not on inputs, chips or images.
+3. **The line is evidence.** These styles are reserved. Never use them as decoration.
+
+   | How we know | Line |
+   |---|---|
+   | Measured | double |
+   | Inspected | solid |
+   | Reported | dashed |
+   | Manufacturer | dotted |
+   | Estimated | wavy |
+
+   The words are always shown. A line or colour never carries meaning alone.
+4. **The horizon.** Layered hills and a sun, seeded from a slug or code. Use it as a shop cover or
+   avatar when there is no photo, and once on Home. A real photo always wins.
+5. **The verified corner.** A gold triangle, only for shops with tier `verified` or `trusted`.
+   Never bought, never promotional, never decorative.
+
+## 3. Colour
+
+Use meaning, not hex. Web: `var(--surface)`, `--card`, `--muted`, `--text`, `--text-muted`,
+`--accent` (text), `--fill` and `--on-fill` (buttons), `--border`. Mobile: `useTheme()`.
+
+| Colour | Role |
+|---|---|
+| Indigo night (the `teal` scale; the name is kept for compatibility) | Text, main actions, night theme |
+| Warm paper | Light page background |
+| Raspberry (`thread`) | The seam and focus rings. Never a button fill or body text |
+| Gold | Verification and the sun. Existing badges and estimates keep their amber tints |
+| Leaf green | Renewal, success, WhatsApp |
+
+- Text contrast is at least 4.5:1 in both themes. Token tests check the theme colours.
+- On mobile, `primary` is a text colour. Buttons use `fill`.
+- Check every screen in light and dark before merge.
+- Do not bring in a new raw palette such as `pink-200`. Add any new tint to the tokens, with its dark
+  value in `scripts/build-css.ts`.
+
+## 4. Type
+
+- Headings: Bricolage Grotesque 700. Body on web: Figtree 400 and 600. Body on mobile: system font.
+- Body text is 16px; nothing below 12px. Screens must survive 200% text size.
+- One page heading per screen. Sentence case. No all-capitals.
+- Kinyarwanda and French often run longer than English: let text wrap.
+
+## 5. Layout and touch
+
+- 4-point spacing grid. Touch targets at least 48px.
+- One filled main action per view. Contact rows (Call, WhatsApp) are the exception.
+- Design for a 360px-wide phone first.
+
+## 6. Motion
+
+Motion answers an action and settles within 200ms. Honour reduced motion. No looping animation,
+parallax or autoplay.
+
+## 7. Data and performance
+
+- No blur, gradient, hero video or decorative raster image. A test checks blur and gradients.
+- Public shop pages stay free of client JavaScript and within 150KB on first load.
+- Brand parts are CSS, SVG or plain views. A new font or image states its size in the pull request.
+
+## 8. Writing
+
+Plain, short and honest. Say how a number is known. All copy goes through `@rekebo/i18n` in
+Kinyarwanda, English and French.
+
+## 9. Pull request checklist
+
+- [ ] Uses tokens and shared components; no new hex values in screens.
+- [ ] Looked at in light and dark, at 360px wide.
+- [ ] At most one seam.
+- [ ] Gold corner only where verification is real.
+- [ ] Token tests, web budget and mobile bundle budget pass.
+
+## 10. Not yet done
+
+- Many older screens still style elements by hand; move them to shared components when touched.
+- The mobile app uses the system font for body text.
+- A few mobile badge colours are still hard-coded in `mobile/src/ui/extra.tsx`.
+- The signed-in web navigation still scrolls sideways on phones.
+- There is no final logo. The sewn-crack mark (`.rk-mark`) is a working mark.
+- Search for existing trademarks before claiming the name or mark publicly.
