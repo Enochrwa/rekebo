@@ -4705,6 +4705,7 @@
     "open": "[rw-todo] Open the request",
     "moreRepairs": "[rw-todo] All my repairs ({count})",
     "moreRequests": "[rw-todo] All my requests ({count})",
-    "shortcuts": "[rw-todo] Your things"
+    "shortcuts": "[rw-todo] Your things",
+    "compareCount": "[rw-todo] Compare quotes ({count})"
   }
 }

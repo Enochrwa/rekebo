@@ -4705,6 +4705,7 @@
     "open": "Open the request",
     "moreRepairs": "All my repairs ({count})",
     "moreRequests": "All my requests ({count})",
-    "shortcuts": "Your things"
+    "shortcuts": "Your things",
+    "compareCount": "Compare quotes ({count})"
   }
 }

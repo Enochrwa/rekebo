@@ -4705,6 +4705,7 @@
     "open": "Ouvrir la demande",
     "moreRepairs": "Toutes mes réparations ({count})",
     "moreRequests": "Toutes mes demandes ({count})",
-    "shortcuts": "Vos affaires"
+    "shortcuts": "Vos affaires",
+    "compareCount": "Comparer les devis ({count})"
   }
 }
