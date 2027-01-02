@@ -1,4 +1,4 @@
-import { BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque/700Bold';
+import { Unbounded_600SemiBold } from '@expo-google-fonts/unbounded/600SemiBold';
 import { useFonts } from 'expo-font';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
@@ -34,7 +34,7 @@ function Gate() {
 
 export default function RootLayout() {
   // Headings fall back to the system font until this loads; nothing waits for it.
-  useFonts({ BricolageGrotesque_700Bold });
+  useFonts({ Unbounded_600SemiBold });
   const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: 1 } } }));
   return (
     <I18nProvider>

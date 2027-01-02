@@ -3548,6 +3548,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/post-views": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Post Views */
+        get: operations["shop_post_views_v1_businesses__business_id__post_views_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/posts": {
         parameters: {
             query?: never;
@@ -7567,6 +7584,23 @@ export interface paths {
         };
         /** A shop's live catalogue (public) */
         get: operations["public_items_v1_public_businesses__slug__items_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/businesses/{slug}/post-views": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Post Views */
+        get: operations["public_post_views_v1_public_businesses__slug__post_views_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -17837,6 +17871,16 @@ export interface components {
             /** Verified */
             verified: boolean;
         };
+        /**
+         * ViewCounts
+         * @description Post id to readers.
+         */
+        ViewCounts: {
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
+        };
         /** VoiceDraftOut */
         VoiceDraftOut: {
             /** Category Id */
@@ -25856,6 +25900,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CsvOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_post_views_v1_businesses__business_id__post_views_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViewCounts"];
                 };
             };
             /** @description Validation Error */
@@ -34628,6 +34703,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublicItemPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    public_post_views_v1_public_businesses__slug__post_views_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViewCounts"];
                 };
             };
             /** @description Validation Error */

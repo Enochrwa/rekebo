@@ -471,7 +471,8 @@
     "fleet": "Organisations",
     "cheki": "Cheki",
     "feed": "Following",
-    "arrivals": "New arrivals"
+    "arrivals": "New arrivals",
+    "stories": "Stories"
   },
   "wizard": {
     "title": "Open your shop on Rekebo",
@@ -773,7 +774,8 @@
       "tradeIns": "Trade-ins",
       "fleet": "Group quotes",
       "posts": "Posts",
-      "arrivals": "New arrivals"
+      "arrivals": "New arrivals",
+      "community": "Community"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -915,7 +917,8 @@
       "cities": "Cities",
       "payouts": "Agent payouts",
       "sauti": "Voice and readiness",
-      "posts": "Posts"
+      "posts": "Posts",
+      "community": "Community"
     },
     "stats": {
       "shops": "Shops",
@@ -1698,6 +1701,26 @@
       "sizes_not_used": "Sizes are only for shoes and clothes.",
       "unknown_model": "That model does not match the category.",
       "verification_required": "Only verified shops can post arrivals."
+    },
+    "community": {
+      "disabled": "This is not switched on yet.",
+      "story_not_found": "That story is no longer here.",
+      "story_exists": "This repair already has a story.",
+      "story_not_waiting": "This was already answered.",
+      "consent_outdated": "The story changed. Reload and read it again.",
+      "personal_data": "Remove phone numbers, ID numbers and e-mails.",
+      "verification_required": "Only verified shops can do this.",
+      "repair_not_finished": "The repair is not finished.",
+      "customer_has_no_account": "This customer has no account to agree with.",
+      "pick_two_photos": "Pick two different photos.",
+      "subject_not_found": "That is no longer here.",
+      "question_not_found": "That question is no longer here.",
+      "cannot_ask": "You cannot ask this shop a question.",
+      "daily_limit": "That is enough for today. Try tomorrow.",
+      "answer_hidden": "This answer was hidden by Rekebo.",
+      "cannot_block_self": "That is your own question.",
+      "save_the_arrival": "Use Save on the item.",
+      "reason_required": "Say why."
     }
   },
   "requests": {
@@ -1918,7 +1941,13 @@
       "arrival_drop": "Now on sale at {shop}: {title}",
       "arrival_restock": "Back in stock at {shop}: {title}",
       "arrival_price_drop": "Lower price at {shop}: {title}",
-      "arrival_upgrade": "A newer model than yours at {shop}: {title}"
+      "arrival_upgrade": "A newer model than yours at {shop}: {title}",
+      "community_story_request": "{shop} asks to share your repair: {title}",
+      "community_story_published_for_shop": "Your customer agreed. Published: {title}",
+      "community_question_for_shop": "A customer asked a question",
+      "community_answer": "A shop answered your question",
+      "community_report_received": "We received your report",
+      "community_report_closed": "Your report was reviewed"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -4674,6 +4703,84 @@
     "moderation": {
       "title": "Reported arrivals",
       "empty": "No reported arrivals."
+    }
+  },
+  "community": {
+    "stories": "Repair stories",
+    "storiesIntro": "Before and after, shared with the customer's permission.",
+    "storiesEmpty": "No stories yet.",
+    "before": "Before",
+    "after": "After",
+    "more": "Show more",
+    "all": "All stories",
+    "helpful": "Helpful ({count})",
+    "save": "Save",
+    "saved": "Saved",
+    "shareWhatsapp": "Share on WhatsApp",
+    "shareCard": "Get the status picture",
+    "questions": "Questions",
+    "questionsHint": "Everyone can read these. Do not write phone numbers.",
+    "noQuestions": "No questions yet.",
+    "ask": "Ask a question",
+    "send": "Send",
+    "signIn": "Sign in to ask, save or report",
+    "shopAnswer": "The shop answered",
+    "waiting": "Not answered yet",
+    "report": "Report",
+    "reportAnswer": "Report answer",
+    "reportSent": "Received. A person reads every report.",
+    "block": "Hide this person",
+    "delete": "Delete",
+    "mineTitle": "My community",
+    "consentTitle": "Stories of my repairs",
+    "consentEmpty": "No shop has asked to share one of your repairs.",
+    "agree": "Agree and publish",
+    "decline": "No, keep it private",
+    "withdraw": "Take it down",
+    "views": "Seen by {count}",
+    "savedTitle": "Saved posts and stories",
+    "savedEmpty": "Nothing saved yet.",
+    "myQuestions": "My questions",
+    "blocked": "Hidden people",
+    "unblock": "Undo",
+    "shopTitle": "Community",
+    "toAnswer": "Questions from customers",
+    "answer": "Your answer",
+    "publishAnswer": "Publish answer",
+    "blockAsker": "Stop this person asking",
+    "newStory": "Share a repair",
+    "newStoryHint": "Pick a finished repair and two of its photos. The customer must agree before anyone sees it.",
+    "noCandidates": "No finished repair has two photos and a customer with an account.",
+    "needVerified": "Only verified shops can share repairs.",
+    "repair": "Repair",
+    "titleField": "Title",
+    "bodyField": "What you did",
+    "askCustomer": "Ask the customer",
+    "shopStories": "Our stories",
+    "moderation": "Community reports",
+    "queueEmpty": "Nothing to review.",
+    "overdue": "Waiting more than 24 hours",
+    "reason": "Reason",
+    "hide": "Hide",
+    "restore": "Restore",
+    "dismiss": "Keep it",
+    "tabShop": "Shop",
+    "tabPosts": "Posts",
+    "status": {
+      "awaiting_consent": "Waiting for the customer",
+      "published": "Published",
+      "declined": "The customer said no",
+      "withdrawn": "Withdrawn by the customer",
+      "hidden": "Hidden by Rekebo",
+      "removed": "Removed"
+    },
+    "reasons": {
+      "spam": "Advertising or spam",
+      "scam": "A scam",
+      "offensive": "Offensive",
+      "not_true": "Not true",
+      "personal_data": "Shows private details",
+      "other": "Something else"
     }
   }
 }

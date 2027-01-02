@@ -1,4 +1,4 @@
-import { Hills } from '../../components/ui/hills';
+import { Pattern } from '../../components/ui/pattern';
 import { directionsUrl, telHref, whatsappChat } from '../shop/share';
 import { openStatus, weekdayName } from '../shop/hours';
 import { PublicReviewsSection, type PublicReviews } from '../reviews/public-reviews';
@@ -47,7 +47,7 @@ export function DukaView({ biz, t, locale, now, items = [], nextCursor = null, r
           className="aspect-[16/9] w-full bg-gray-100 object-cover"
         />
       ) : (
-        <Hills seed={biz.slug} className="aspect-[16/9]" />
+        <Pattern seed={biz.slug} className="aspect-[16/9]" />
       )}
 
       <header className={`flex items-start gap-3 px-4 pb-4 pt-4 ${biz.verification_tier === 'verified' || biz.verification_tier === 'trusted' ? 'rk-verified' : ''}`}>

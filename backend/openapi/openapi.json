@@ -26323,6 +26323,26 @@
         "title": "VerifyOrganisationIn",
         "type": "object"
       },
+      "ViewCounts": {
+        "description": "Post id to readers.",
+        "properties": {
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "format": "uuid"
+            },
+            "title": "Counts",
+            "type": "object"
+          }
+        },
+        "required": [
+          "counts"
+        ],
+        "title": "ViewCounts",
+        "type": "object"
+      },
       "VoiceDraftOut": {
         "properties": {
           "category_id": {
@@ -40537,6 +40557,49 @@
         "summary": "Export Payouts",
         "tags": [
           "commission"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/post-views": {
+      "get": {
+        "operationId": "shop_post_views_v1_businesses__business_id__post_views_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViewCounts"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Post Views",
+        "tags": [
+          "community"
         ]
       }
     },
@@ -55469,6 +55532,48 @@
         "summary": "A shop's live catalogue (public)",
         "tags": [
           "public"
+        ]
+      }
+    },
+    "/v1/public/businesses/{slug}/post-views": {
+      "get": {
+        "operationId": "public_post_views_v1_public_businesses__slug__post_views_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ViewCounts"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Public Post Views",
+        "tags": [
+          "community"
         ]
       }
     },

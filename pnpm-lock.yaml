@@ -122,9 +122,9 @@ importers:
       '@babel/runtime':
         specifier: ^7.29.16
         version: 7.29.16
-      '@expo-google-fonts/bricolage-grotesque':
-        specifier: ^0.4.2
-        version: 0.4.2
+      '@expo-google-fonts/unbounded':
+        specifier: ^0.4.1
+        version: 0.4.1
       '@expo/vector-icons':
         specifier: ^15.1.1
         version: 15.1.1(expo-font@58.0.12(expo@58.1.4)(react-native@0.88.1(@babel/core@7.29.16)(@react-native/metro-config@0.88.1(@babel/core@7.29.16))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.16)(@react-native/metro-config@0.88.1(@babel/core@7.29.16))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
@@ -926,8 +926,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@expo-google-fonts/bricolage-grotesque@0.4.2':
-    resolution: {integrity: sha512-3GubQsba64icub09CnJJgpgMGjHKRfUuGNzeGZfX9TNLDJMiMXxt6FpeqkbRq5PuizFUHDBwKgsnRp4zxff4iA==}
+  '@expo-google-fonts/unbounded@0.4.1':
+    resolution: {integrity: sha512-L5wlbPo/TWCmkNwtxeurXxo8D8koCPzajYWIMBqVRmcW1riG48fiK2bOBwopVzL/ifWvuAUXYvcunIMcem/2Dg==}
 
   '@expo/cli@58.1.26':
     resolution: {integrity: sha512-RjJS4DdZyaZUYOuukWvIYM4eJxZoRwjpBk+L7yGex70VBuOeaCMKz4aGaUF5VcNKi9X8ePksRMcMbt7HmolkQg==}
@@ -6603,7 +6603,7 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@expo-google-fonts/bricolage-grotesque@0.4.2': {}
+  '@expo-google-fonts/unbounded@0.4.1': {}
 
   '@expo/cli@58.1.26(@expo/dom-webview@58.0.2)(@expo/metro-runtime@58.0.17)(expo-constants@58.0.16)(expo-font@58.0.12(expo@58.1.4)(react-native@0.88.1(@babel/core@7.29.16)(@react-native/metro-config@0.88.1(@babel/core@7.29.16))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0))(expo-router@58.0.35)(expo@58.1.4)(react-dom@19.3.0(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.16)(@react-native/metro-config@0.88.1(@babel/core@7.29.16))(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)(typescript@5.9.3)':
     dependencies:

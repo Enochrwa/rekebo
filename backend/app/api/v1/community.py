@@ -859,6 +859,33 @@ async def view_pixel(
     return Response(PIXEL, media_type="image/gif", headers={"Cache-Control": "no-store"})
 
 
+async def _post_views(session: AsyncSession, business_id: UUID) -> dict[UUID, int]:
+    posts = await social.shop_posts(session, business_id, limit=30, published_only=True)
+    return await community.view_counts(session, "post", [p.id for p in posts])
+
+
+@router.get(
+    "/public/businesses/{slug}/post-views",
+    response_model=s.ViewCounts,
+    tags=["community"],
+    dependencies=Enabled,
+)
+async def public_post_views(slug: str, session: DbSession) -> s.ViewCounts:
+    shop = await businesses.resolve_public(session, slug)
+    found = await _post_views(session, shop.id)
+    return s.ViewCounts(counts={i: n for i, n in found.items() if n >= SHOWN_FROM})
+
+
+@router.get(
+    "/businesses/{business_id}/post-views",
+    response_model=s.ViewCounts,
+    tags=["community"],
+    dependencies=Enabled,
+)
+async def shop_post_views(business_id: UUID, who: Members, session: DbSession) -> s.ViewCounts:
+    return s.ViewCounts(counts=await _post_views(session, business_id))
+
+
 CARD_WORDS = {
     "rw": {
         "story": "Byasanwe",

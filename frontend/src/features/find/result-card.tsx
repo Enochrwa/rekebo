@@ -1,6 +1,6 @@
 import type { components } from '@rekebo/api-client';
 import Link from 'next/link';
-import { Hills } from '@/components/ui/hills';
+import { Pattern } from '@/components/ui/pattern';
 import { directionsUrl, telHref, whatsappChat } from '../shop/share';
 import { distanceLabel, pickVariant, priceRange } from '@/lib/format';
 import { freshnessClass, freshnessInfo } from '@/lib/freshness';
@@ -26,7 +26,7 @@ export function ResultCard({ shop, t, locale, now }: { shop: SearchShop; t: T; l
   return (
     <li className={`rk-card space-y-3 ${shop.verification_tier === 'verified' || shop.verification_tier === 'trusted' ? 'rk-verified' : ''}`}>
       <div className="flex items-start gap-3">
-        {logo ? <img src={logo.url} width={48} height={48} alt="" loading="lazy" className="size-12 shrink-0 rounded-lg border border-gray-200 object-cover" /> : <Hills seed={shop.slug} className="size-12 shrink-0 rounded-lg" />}
+        {logo ? <img src={logo.url} width={48} height={48} alt="" loading="lazy" className="size-12 shrink-0 rounded-lg border border-gray-200 object-cover" /> : <Pattern seed={shop.slug} className="size-12 shrink-0 rounded-lg" />}
         <div className="min-w-0 flex-1 space-y-1">
           <h3 className="text-lg font-semibold leading-tight">
             <Link href={`/${shop.slug}`} className="hover:underline">{shop.name}</Link>

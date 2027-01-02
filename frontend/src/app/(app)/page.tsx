@@ -1,4 +1,4 @@
-import { Hills } from '@/components/ui/hills';
+import { Pattern } from '@/components/ui/pattern';
 import { locales, messages } from '@rekebo/i18n';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
@@ -30,7 +30,7 @@ export default async function Home() {
           ))}
         </ul>
       </section>
-      <Hills seed="rekebo" className="-mx-6 aspect-[5/2] w-[calc(100%+3rem)] !bg-transparent" />
+      <Pattern seed="rekebo" className="-mx-6 aspect-[5/2] w-[calc(100%+3rem)]" />
     </main>
   );
 }

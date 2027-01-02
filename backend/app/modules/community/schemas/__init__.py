@@ -29,6 +29,12 @@ class PhotoOut(BaseModel):
     height: int
 
 
+class ViewCounts(BaseModel):
+    """Post id to readers."""
+
+    counts: dict[UUID, int]
+
+
 class StoryOut(BaseModel):
     id: UUID
     shop: ShopRefOut

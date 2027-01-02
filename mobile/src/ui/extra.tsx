@@ -5,7 +5,7 @@ import { friendlyErrors, isConflict } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import type { Freshness } from '@/lib/search';
 import { Banner, Button } from './controls';
-import { headingFont, mended, useTheme } from './theme';
+import { headingFont, relief, useTheme } from './theme';
 
 /** Selectable pill (filters, type/status switches). 48dp tall for gloves-and-sunlight use. */
 export function Chip({ label, selected, onPress, testID }: { label: string; selected?: boolean; onPress: () => void; testID?: string }) {
@@ -27,7 +27,7 @@ export function Chip({ label, selected, onPress, testID }: { label: string; sele
 /** `verified` draws the gold corner. Pass it only for shops Rekebo has verified. */
 export function Card({ children, onPress, label, testID, verified }: { children: ReactNode; onPress?: () => void; label?: string; testID?: string; verified?: boolean }) {
   const th = useTheme();
-  const style = [styles.card, { backgroundColor: th.card, borderColor: th.border }, mended, verified ? { overflow: 'hidden' as const } : null];
+  const style = [styles.card, { backgroundColor: th.card, borderColor: th.edge }, relief, verified ? { overflow: 'hidden' as const } : null];
   const corner = verified ? <View style={[styles.corner, { borderBottomColor: th.gold }]} /> : null;
   if (!onPress) return <View style={style} testID={testID}>{children}{corner}</View>;
   return (

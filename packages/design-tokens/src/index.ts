@@ -1,57 +1,57 @@
 /**
  * Rekebo design tokens — the single source of truth for web (Tailwind v4 theme) and mobile
- * (React Native theme). Palette values are the Ubudozi identity (docs/architecture/design-system.md); the STRUCTURE is frozen: renaming a token is a breaking change.
+ * (React Native theme). Palette values are the Imigongo identity (docs/architecture/design-system.md); the STRUCTURE is frozen: renaming a token is a breaking change.
  */
 export const color = {
-  // "teal" is the brand scale. The name is kept because renaming a token is a breaking change.
+  // "teal" is the brand scale (now ridge black). The name is kept: renaming is a breaking change.
   teal: {
-    50: '#EEF3FA',
-    100: '#DCE5F6',
-    200: '#B9C8EC',
-    300: '#9DB1EA',
-    400: '#6C85CC',
-    500: '#3A5BB0',
-    600: '#14213D',
-    700: '#0E1830',
-    800: '#0B1326',
-    900: '#080E1D',
+    50: '#F3F0EA',
+    100: '#E7E2D8',
+    200: '#CFC7B8',
+    300: '#B0A693',
+    400: '#7D7263',
+    500: '#4B4238',
+    600: '#17130F',
+    700: '#241D17',
+    800: '#120E0B',
+    900: '#0B0907',
   },
   leaf: {
-    50: '#EAF7F0',
-    100: '#CFEBDC',
-    300: '#7FD0A6',
-    500: '#249C65',
-    600: '#17794C',
-    700: '#115C39',
-    900: '#08301E',
+    50: '#EBF6EF',
+    100: '#D0EADB',
+    300: '#7FCBA0',
+    500: '#238755',
+    600: '#1B6E45',
+    700: '#135335',
+    900: '#092C1C',
   },
   gold: {
-    50: '#FFF8E6',
-    100: '#FFEDB8',
-    300: '#FFD04D',
-    500: '#F2A900',
-    600: '#B87700',
-    700: '#8A5A00',
+    50: '#FDF6E3',
+    100: '#FAEAC0',
+    300: '#F2C458',
+    500: '#E0A11B',
+    600: '#A8750F',
+    700: '#7C560A',
   },
-  /** The stitch. One path per screen, never a second button colour. */
-  thread: { 50: '#FFF0F3', 300: '#FF8FA8', 500: '#E8456B', 600: '#C52A51' },
+  /** Red ochre: ridges and focus rings. The name is kept from the earlier identity. */
+  thread: { 50: '#FBEDE9', 300: '#FF9A82', 500: '#B4361F', 600: '#8F2916' },
   gray: {
     0: '#FFFFFF',
-    50: '#F7F9FC',
-    100: '#EEF1F7',
-    200: '#DCE2ED',
-    300: '#BFC7D8',
-    400: '#8E98AE',
-    500: '#68728A',
-    600: '#55617A',
-    700: '#3A4560',
-    800: '#222C47',
-    900: '#14213D',
+    50: '#F6F5F1',
+    100: '#ECE9E2',
+    200: '#D9D4C9',
+    300: '#BDB6A8',
+    400: '#8F877A',
+    500: '#6C655A',
+    600: '#575048',
+    700: '#3D372F',
+    800: '#26211C',
+    900: '#17130F',
   },
-  success: '#2F8F46',
-  warning: '#C98700',
-  danger: '#C23B31',
-  info: '#1F6FB2',
+  success: '#1F7A4A',
+  warning: '#A8750F',
+  danger: '#B3261E',
+  info: '#1F5F8B',
 } as const;
 
 /** Truth Labels (business doc §6.2): every health/price/rating shows how we know it. */
@@ -77,7 +77,7 @@ export const space = {
   12: 48,
   16: 64,
 } as const;
-export const radius = { sm: 6, md: 10, lg: 16, xl: 24, full: 9999 } as const;
+export const radius = { sm: 2, md: 3, lg: 4, xl: 8, full: 9999 } as const;
 export const fontSize = {
   xs: 12,
   sm: 14,
@@ -105,37 +105,37 @@ export const tokens = {
 };
 export type Tokens = typeof tokens;
 
-export * from './hills.ts';
+export * from './imigongo.ts';
 
 /** Meaning-based colours for both themes. Web CSS variables and the mobile theme read these, and
  *  scripts/tokens.test.ts checks their contrast. `fill` is a button background, `accent` is text. */
 export const semantic = {
   light: {
-    surface: '#FBF8F2',
+    surface: '#F6F5F1',
     card: '#FFFFFF',
-    muted: '#F2EEE4',
-    text: '#14213D',
-    textMuted: '#55617A',
-    fill: '#14213D',
+    muted: '#ECE9E2',
+    text: '#17130F',
+    textMuted: '#575048',
+    fill: '#17130F',
     onFill: '#FFFFFF',
-    accent: '#14213D',
-    border: '#E4DED0',
-    hill1: '#6C85CC',
-    hill2: '#3A5BB0',
-    hill3: '#14213D',
+    accent: '#9C2D18',
+    border: '#D9D4C9',
+    pattern1: '#E0A11B',
+    pattern2: '#B4361F',
+    pattern3: '#17130F',
   },
   dark: {
-    surface: '#0E1630',
-    card: '#17234A',
-    muted: '#1A2547',
-    text: '#F4F6FB',
-    textMuted: '#B4BFDA',
-    fill: '#3A5BB0',
+    surface: '#120F0C',
+    card: '#1D1915',
+    muted: '#26211C',
+    text: '#F6F3EC',
+    textMuted: '#C2B9AB',
+    fill: '#B4361F',
     onFill: '#FFFFFF',
-    accent: '#B9C8F5',
-    border: '#2A375F',
-    hill1: '#3A5BB0',
-    hill2: '#2A417F',
-    hill3: '#1C2C5A',
+    accent: '#FF9A82',
+    border: '#3D362D',
+    pattern1: '#E0A11B',
+    pattern2: '#B4361F',
+    pattern3: '#F6F3EC',
   },
 } as const;
