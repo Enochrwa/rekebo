@@ -139,6 +139,32 @@ _BY_PREFIX: Mapping[str, Words] = {
         "en": ("On sale now", "Something you were waiting for is on sale."),
         "fr": ("En vente", "Un article que vous attendiez est en vente."),
     },
+    "community.story_request": {
+        "rw": ("Wemera?", "[rw-todo] Iduka rirasaba uruhushya."),
+        "en": (
+            "Your permission is needed",
+            "A shop asks to share your repair. Nothing is public unless you agree.",
+        ),
+        "fr": (
+            "Votre accord",
+            "Une boutique souhaite partager votre réparation. Rien n'est public sans votre accord.",
+        ),
+    },
+    "community.question": {
+        "rw": ("Ikibazo gishya", "[rw-todo] Umukiriya yabajije."),
+        "en": ("New question", "Someone asked your shop a question."),
+        "fr": ("Nouvelle question", "Quelqu'un a posé une question à votre boutique."),
+    },
+    "community.answer": {
+        "rw": ("Igisubizo", "[rw-todo] Iduka ryasubije."),
+        "en": ("You have an answer", "A shop answered your question."),
+        "fr": ("Vous avez une réponse", "Une boutique a répondu à votre question."),
+    },
+    "community.": {
+        "rw": ("Rekebo", "[rw-todo] Hari amakuru mashya."),
+        "en": ("Community update", "There is news about your story or report."),
+        "fr": ("Communauté", "Du nouveau sur votre histoire ou votre signalement."),
+    },
     "arrival.": {
         "rw": ("Ibishya byageze", "[rw-todo] Hari ibishya bihuye n'ibyo ukurikira."),
         "en": ("New arrival", "Something new matches what you follow."),
@@ -172,6 +198,7 @@ _TOPIC: tuple[tuple[str, str | None], ...] = (
     ("agent.", None),
     ("partorder.", None),
     ("arrival.", None),  # switched in the arrivals preferences
+    ("community.", None),
 )
 
 

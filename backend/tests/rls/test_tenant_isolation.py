@@ -292,6 +292,16 @@ async def world(make_env, admin_engine: AsyncEngine) -> World:  # type: ignore[n
                 "price, lowest_price, quantity, photo_ids, released_at) VALUES (:b, :b, (SELECT "
                 "id FROM categories WHERE slug = 'smartphones'), 'A phone', 'en', 'new', 100, "
                 "100, 1, ARRAY[CAST(:b AS uuid)], now())",
+                # Sprint 31: a shop's block, a question on its post and a story of its repair
+                "INSERT INTO community_blocks (id, business_id, blocked_user_id) VALUES "
+                "(:b, :b, (SELECT id FROM users LIMIT 1))",
+                "INSERT INTO qa_questions (id, subject_kind, subject_id, business_id, "
+                "author_user_id, body) VALUES (:b, 'post', :b, :b, "
+                "(SELECT id FROM users LIMIT 1), 'How long?')",
+                "INSERT INTO repair_stories (id, business_id, ticket_id, customer_ref, "
+                "category_id, title, lang, before_media_id, after_media_id) SELECT :b, :b, t.id, "
+                "'u:x', t.category_id, 'Fixed', 'en', gen_random_uuid(), gen_random_uuid() "
+                "FROM tickets t WHERE t.business_id = :b LIMIT 1",
             ):
                 await conn.execute(text(sql), p)
     async with admin_engine.connect() as conn:

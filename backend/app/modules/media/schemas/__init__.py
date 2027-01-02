@@ -23,7 +23,11 @@ ReportedPurpose = Literal[
     "evidence",
     "listing_photo",
 ]
-_REPORTED_AS = {"post_photo": "shop_photo", "arrival_photo": "shop_photo"}
+_REPORTED_AS = {
+    "post_photo": "shop_photo",
+    "arrival_photo": "shop_photo",
+    "story_photo": "shop_photo",
+}
 ContentType = Literal["image/jpeg", "image/png", "image/webp"]
 
 

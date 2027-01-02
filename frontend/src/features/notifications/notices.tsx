@@ -60,6 +60,8 @@ export const noticeHref = (n: Pick<Notice, 'kind' | 'params'>): string =>
   fleetHref(n.kind, n.params) ??
   chekiHref(n.kind, n.params) ??
   messageHref(n.kind, n.params) ??
+  (n.kind === 'community.question_for_shop' || n.kind === 'community.story_published_for_shop' ? `/shop/${String(n.params['business_id'])}/community` : null) ??
+  (n.kind === 'community.story_request' || n.kind === 'community.answer' ? '/me/community' : null) ??
   (n.kind.startsWith('arrival.') ? `/arrivals/${String(n.params['arrival_id'])}` : null) ??
   quoteNoticeHref(n.kind, n.params) ??
   (n.kind === 'review.created'

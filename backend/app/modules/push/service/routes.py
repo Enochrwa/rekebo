@@ -55,6 +55,12 @@ def path_for(kind: str, ids: Mapping[str, object]) -> str:
     if kind.startswith("arrival."):
         arrival = _id(ids, "arrival_id")
         return f"/arrivals/{arrival}" if arrival else "/arrivals"
+    if kind.startswith("community."):
+        if kind in ("community.question_for_shop", "community.story_published_for_shop"):
+            return f"/biz/{business}/community" if business else NOTICES
+        if kind in ("community.story_request", "community.answer"):
+            return "/community"
+        return NOTICES
     if kind == "privacy.export_ready":
         return "/privacy"
     if kind.startswith("message."):

@@ -18,7 +18,7 @@ export interface NavEntry { href: string; label: string; badge?: number }
 export function navEntries(roles: readonly string[] | null, authed: boolean, claimCount: number, unread = 0, unreadMessages = 0, social = false): { key: string; href: string; badge?: number }[] {
   const entries: { key: string; href: string; badge?: number }[] = [{ key: 'find', href: '/find' }, { key: 'market', href: '/marketplace' }, { key: 'request', href: '/request' }];
   if (!authed) return [...entries, { key: 'signIn', href: '/login' }];
-  if (social) entries.push({ key: 'feed', href: '/me/feed' }, { key: 'arrivals', href: '/arrivals' });
+  if (social) entries.push({ key: 'feed', href: '/me/feed' }, { key: 'arrivals', href: '/arrivals' }, { key: 'stories', href: '/stories' }, { key: 'community', href: '/me/community' });
   entries.push({ key: 'requests', href: '/me/requests' });
   entries.push({ key: 'repairs', href: '/me/repairs' });
   entries.push({ key: 'devices', href: '/me/devices' });
@@ -35,7 +35,7 @@ export function navEntries(roles: readonly string[] | null, authed: boolean, cla
 }
 
 const ICONS: Record<string, IconName> = {
-  home: 'home', find: 'find', market: 'market', request: 'request', signIn: 'person', feed: 'feed', requests: 'feed', repairs: 'repairs',
+  home: 'home', find: 'find', market: 'market', request: 'request', signIn: 'person', stories: 'repairs', community: 'messages', feed: 'feed', requests: 'feed', repairs: 'repairs',
   devices: 'devices', messages: 'messages', fleet: 'shop', cheki: 'find', shops: 'shop', claims: 'shop', agent: 'pin', admin: 'person', notices: 'bell', account: 'person',
 };
 /** What sits within thumb reach; everything else is one tap away under "More". */

@@ -118,6 +118,12 @@ EXPORT_SPEC: tuple[tuple[str, str], ...] = (
     ("arrival_reports", "arrival_reports t WHERE t.reporter_user_id = :u"),
     ("arrivals_written", "arrivals t WHERE t.author_user_id = :u"),
     ("uploaded_files", "media_assets t WHERE t.owner_user_id = :u"),
+    ("repair_stories", "repair_stories t WHERE t.customer_ref = :r"),
+    ("stories_written", "repair_stories t WHERE t.author_user_id = :u"),
+    ("questions", "qa_questions t WHERE t.author_user_id = :u"),
+    ("marks", "content_marks t WHERE t.user_id = :u"),
+    ("community_blocks", "community_blocks t WHERE t.user_id = :u"),
+    ("community_reports", "community_reports t WHERE t.reporter_user_id = :u"),
 )
 
 
@@ -364,6 +370,31 @@ async def erase_rows(
             await session.execute(text("SELECT id FROM media_assets WHERE owner_user_id = :u"), p)
         ).scalars()
     )
+    # A person's repair stories go with them, including the public copies of the photos.
+    story_photos = await session.execute(
+        text(
+            "SELECT unnest(ARRAY[before_photo_id, after_photo_id]) FROM repair_stories "
+            "WHERE customer_ref = :r"
+        ),
+        p,
+    )
+    files = list(dict.fromkeys([*files, *(i for i in story_photos.scalars() if i)]))
+    await run("repair_stories", "DELETE FROM repair_stories WHERE customer_ref = :r")
+    await run(
+        "stories_author",
+        "UPDATE repair_stories SET author_user_id = NULL WHERE author_user_id = :u",
+    )
+    await run("questions", "DELETE FROM qa_questions WHERE author_user_id = :u")
+    await run(
+        "answers_author",
+        "UPDATE qa_questions SET answered_by_user_id = NULL WHERE answered_by_user_id = :u",
+    )
+    await run("marks", "DELETE FROM content_marks WHERE user_id = :u")
+    await run(
+        "community_blocks",
+        "DELETE FROM community_blocks WHERE user_id = :u OR blocked_user_id = :u",
+    )
+    await run("community_reports", "DELETE FROM community_reports WHERE reporter_user_id = :u")
     if phone:
         digest = hasher.digest("notify-phone", phone)
         # the opt-in ledger is evidence of consent: it is revoked, not deleted

@@ -12,6 +12,7 @@ from app.api.v1 import (
     cheki,
     cityops,
     commission,
+    community,
     conversations,
     deposits,
     devices,
@@ -227,6 +228,7 @@ def create_app(
     v1.include_router(voice.router)
     v1.include_router(social.router)
     v1.include_router(arrivals.router)
+    v1.include_router(community.router)
     if isinstance(storage, LocalStorage):  # dev/test only: Settings forbids it elsewhere
         v1.include_router(build_local_storage_router(storage))
     app.include_router(v1)

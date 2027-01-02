@@ -2,6 +2,7 @@ import { ApiError, messageFor, type MessageRef } from '@rekebo/api-client';
 
 /** Problem codes that have friendly copy under `problems.<code>` (dots are nesting). */
 export const KNOWN_PROBLEMS: ReadonlySet<string> = new Set([
+  'community.disabled', 'community.story_not_found', 'community.story_exists', 'community.story_not_waiting', 'community.consent_outdated', 'community.personal_data', 'community.verification_required', 'community.repair_not_finished', 'community.customer_has_no_account', 'community.pick_two_photos', 'community.subject_not_found', 'community.question_not_found', 'community.cannot_ask', 'community.daily_limit', 'community.answer_hidden', 'community.cannot_block_self', 'community.save_the_arrival', 'community.reason_required',
   'arrivals.disabled', 'arrivals.not_found', 'arrivals.time_needs_zone', 'arrivals.drop_too_far', 'arrivals.duplicate_photo', 'arrivals.daily_limit', 'arrivals.already_released', 'arrivals.watch_limit', 'arrivals.reason_required', 'arrivals.wrong_category', 'arrivals.sizes_not_used', 'arrivals.unknown_model', 'arrivals.verification_required',
   'voice.disabled', 'voice.consent_needed', 'voice.daily_limit', 'voice.busy', 'voice.too_large', 'voice.empty', 'voice.unsupported_type',
   'payout.not_found', 'payout.own', 'payout.wrong_state', 'payout.reference_used', 'cityops.not_found',

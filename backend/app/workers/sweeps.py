@@ -14,6 +14,7 @@ from app.db.rls import system_context
 from app.integrations.payments import build_payment_provider
 from app.integrations.registry import build_channel_registry
 from app.integrations.storage import build_storage
+from app.modules.community import service as community
 from app.modules.conversations import service as conversations
 from app.modules.devices import service as devices
 from app.modules.disputes import service as disputes
@@ -142,6 +143,17 @@ async def sweep(
     async with sessions() as session, session.begin():
         old_arrivals = await arrival_sweeps.sweep(session, media_ctx, settings, now=now)
     log.info("arrivals_sweep", deleted=old_arrivals)
+    async with sessions() as session, session.begin():
+        old_community, story_photos, overdue = await community.sweep(
+            session,
+            story_days=settings.story_retention_days,
+            removed_days=settings.community_removed_retention_days,
+            now=now,
+        )
+        await media.delete_assets(session, media_ctx, story_photos)
+    log.info("community_sweep", deleted=old_community)
+    if overdue:  # staff promised to look within a day
+        log.warning("community_reports_overdue", count=overdue)
     log.info("marketplace_sweep", shops_reminded=quiet)
     log.info(
         "sweep_done",

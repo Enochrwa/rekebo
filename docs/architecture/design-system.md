@@ -42,6 +42,21 @@ After editing tokens: `pnpm --filter @rekebo/design-tokens build:css && pnpm --f
 5. **The verified corner.** A gold triangle, only for shops with tier `verified` or `trusted`.
    Never bought, never promotional, never decorative.
 
+### Added in Sprint 31
+
+These build on the five elements above.
+
+6. **The mending path.** A stitched way from the foot of a shop's hills to its sun, drawn from the
+   same seed (`hillScene().trail`). It is on the web, mobile and the WhatsApp status picture.
+7. **Unpick to compare.** On a story's own screen, before and after share one frame and the seam
+   between them can be dragged. Lists and the no-JavaScript shop page use two photos sewn side by
+   side. The slider works with touch, arrow keys and a screen reader.
+8. **Patches.** Counts sewn onto cards (`.rk-patch`). Only a patch that waits for the person takes
+   the fill colour.
+
+Stitches are short raspberry thread on a surface. Never put them under words: under words, a dashed
+line means "Reported".
+
 ## 3. Colour
 
 Use meaning, not hex. Web: `var(--surface)`, `--card`, `--muted`, `--text`, `--text-muted`,

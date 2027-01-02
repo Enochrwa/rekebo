@@ -914,6 +914,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/community": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Moderation Queue */
+        get: operations["moderation_queue_v1_admin_community_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/community/{target_kind}/{target_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Moderate */
+        post: operations["moderate_v1_admin_community__target_kind___target_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/dead-letters": {
         parameters: {
             query?: never;
@@ -2128,6 +2162,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/blocks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Blocks */
+        get: operations["shop_blocks_v1_businesses__business_id__blocks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/blocks/{block_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Shop Unblock */
+        delete: operations["shop_unblock_v1_businesses__business_id__blocks__block_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/blocks/{question_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Shop Block */
+        post: operations["shop_block_v1_businesses__business_id__blocks__question_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/commission": {
         parameters: {
             query?: never;
@@ -2159,6 +2244,23 @@ export interface paths {
          * @description The owner accepts exactly the wording and rate on the screen.
          */
         post: operations["accept_terms_v1_businesses__business_id__commission_accept_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/community-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What waits for the shop, and how its stories are doing */
+        get: operations["community_summary_v1_businesses__business_id__community_summary_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3463,6 +3565,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/post-views": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Post Views */
+        get: operations["shop_post_views_v1_businesses__business_id__post_views_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/posts": {
         parameters: {
             query?: never;
@@ -3529,6 +3648,40 @@ export interface paths {
          */
         get: operations["price_guide_v1_businesses__business_id__price_guide_get"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Questions */
+        get: operations["shop_questions_v1_businesses__business_id__questions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/questions/{question_id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Answer Question */
+        put: operations["answer_question_v1_businesses__business_id__questions__question_id__answer_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3773,6 +3926,61 @@ export interface paths {
          * @description Allowed once, until the QR kit is requested or 7 days after creation. The old address keeps redirecting forever. Afterwards: 403 `business.slug_locked` (contact support).
          */
         post: operations["post_slug_v1_businesses__business_id__slug_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/stories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Stories */
+        get: operations["shop_stories_v1_businesses__business_id__stories_get"];
+        put?: never;
+        /** Ask a customer's consent to publish a before-and-after story */
+        post: operations["create_story_v1_businesses__business_id__stories_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/stories/{story_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Story
+         * @description Taking something down works even when the feature is off.
+         */
+        delete: operations["delete_story_v1_businesses__business_id__stories__story_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/story-candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finished repairs a story could be told about */
+        get: operations["story_candidates_v1_businesses__business_id__story_candidates_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4495,6 +4703,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/community/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Report */
+        post: operations["report_v1_community_reports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/community/{subject_kind}/{subject_id}/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask a public question */
+        post: operations["ask_v1_community__subject_kind___subject_id__questions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/conversations": {
         parameters: {
             query?: never;
@@ -5008,6 +5250,57 @@ export interface paths {
         post?: never;
         /** Unsave */
         delete: operations["unsave_v1_me_arrivals__arrival_id__saved_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/blocks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Blocks */
+        get: operations["my_blocks_v1_me_blocks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/blocks/{block_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Unblock Person */
+        delete: operations["unblock_person_v1_me_blocks__block_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/blocks/{question_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Block Person */
+        post: operations["block_person_v1_me_blocks__question_id__post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -5776,6 +6069,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/marks/{kind}/{subject_kind}/{subject_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Mark */
+        put: operations["mark_v1_me_marks__kind___subject_kind___subject_id__put"];
+        post?: never;
+        /** Unmark */
+        delete: operations["unmark_v1_me_marks__kind___subject_kind___subject_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/mfa": {
         parameters: {
             query?: never;
@@ -6057,6 +6368,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Questions */
+        get: operations["my_questions_v1_me_questions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/questions/{question_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Question */
+        delete: operations["delete_question_v1_me_questions__question_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/reminder-preferences": {
         parameters: {
             query?: never;
@@ -6229,6 +6574,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/saved": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Saved */
+        get: operations["my_saved_v1_me_saved_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/sessions": {
         parameters: {
             query?: never;
@@ -6279,6 +6641,44 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/stories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Stories */
+        get: operations["my_stories_v1_me_stories_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/stories/{story_id}/consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Agree to, or refuse, publishing your repair */
+        post: operations["consent_v1_me_stories__story_id__consent_post"];
+        /**
+         * Withdraw
+         * @description Always possible, and the public photos go at once.
+         */
+        delete: operations["withdraw_v1_me_stories__story_id__consent_delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -7226,6 +7626,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/businesses/{slug}/post-views": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Post Views */
+        get: operations["public_post_views_v1_public_businesses__slug__post_views_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/businesses/{slug}/posts": {
         parameters: {
             query?: never;
@@ -7252,6 +7669,23 @@ export interface paths {
         };
         /** Public Reviews */
         get: operations["public_reviews_v1_public_businesses__slug__reviews_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/businesses/{slug}/stories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Public Stories */
+        get: operations["shop_public_stories_v1_public_businesses__slug__stories_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -7303,6 +7737,23 @@ export interface paths {
         };
         /** Public Report */
         get: operations["public_report_v1_public_cheki_reports__code__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/community/{subject_kind}/{subject_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Questions and marks on a post, an arrival or a story */
+        get: operations["subject_community_v1_public_community__subject_kind___subject_id__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -7589,6 +8040,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/share-cards/{subject_kind}/{subject_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A picture to share on a WhatsApp status */
+        get: operations["share_card_v1_public_share_cards__subject_kind___subject_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/shared/{token}": {
         parameters: {
             query?: never;
@@ -7643,6 +8111,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/stories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stories */
+        get: operations["stories_v1_public_stories_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/stories/{story_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Story */
+        get: operations["public_story_v1_public_stories__story_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/story-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kinds of repair that have stories */
+        get: operations["story_categories_v1_public_story_categories_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/t/{code}": {
         parameters: {
             query?: never;
@@ -7652,6 +8171,23 @@ export interface paths {
         };
         /** Public Passport */
         get: operations["public_passport_v1_public_t__code__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/views/{subject_kind}/{subject_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Count one view (a 1x1 image, so pages without JavaScript can use it) */
+        get: operations["view_pixel_v1_public_views__subject_kind___subject_id__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -8315,6 +8851,16 @@ export interface components {
             /** Accept */
             accept: boolean;
         };
+        /** AnswerOut */
+        AnswerOut: {
+            /**
+             * Answered At
+             * Format: date-time
+             */
+            answered_at: string;
+            /** Body */
+            body: string;
+        };
         /**
          * AnswerRateOut
          * @description How often this supplier answers requests (last 90 days).
@@ -8731,6 +9277,26 @@ export interface components {
             proof: components["schemas"]["ProofOut"];
             subscription: components["schemas"]["SubscriptionOut"] | null;
         };
+        /** BlockList */
+        BlockList: {
+            /** Items */
+            items: components["schemas"]["BlockOut"][];
+        };
+        /** BlockOut */
+        BlockOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Note */
+            note: string;
+        };
         /** BookCheckOut */
         BookCheckOut: {
             /** Actual */
@@ -8962,6 +9528,38 @@ export interface components {
         CancelIn: {
             /** Cancel */
             cancel: boolean;
+        };
+        /** CandidateList */
+        CandidateList: {
+            /** Can Publish */
+            can_publish: boolean;
+            /** Items */
+            items: components["schemas"]["CandidateOut"][];
+        };
+        /** CandidateOut */
+        CandidateOut: {
+            /** Category Name */
+            category_name: string;
+            /** Code */
+            code: string;
+            /** Photos */
+            photos: components["schemas"]["CandidatePhotoOut"][];
+            /**
+             * Ticket Id
+             * Format: uuid
+             */
+            ticket_id: string;
+        };
+        /** CandidatePhotoOut */
+        CandidatePhotoOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            photo: components["schemas"]["StoryPhotoOut"];
+            /** Stage */
+            stage: string;
         };
         /** CategoryOut */
         CategoryOut: {
@@ -9372,6 +9970,45 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** CommunityModerationIn */
+        CommunityModerationIn: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "hide" | "restore" | "dismiss";
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+        };
+        /** CommunityReportIn */
+        CommunityReportIn: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "spam" | "scam" | "offensive" | "not_true" | "personal_data" | "other";
+            /**
+             * Target Id
+             * Format: uuid
+             */
+            target_id: string;
+            /**
+             * Target Kind
+             * @enum {string}
+             */
+            target_kind: "question" | "answer" | "story";
+        };
+        /** CommunityReportOut */
+        CommunityReportOut: {
+            /**
+             * Acknowledged At
+             * Format: date-time
+             */
+            acknowledged_at: string;
+        };
         /** CompareOut */
         CompareOut: {
             /** Approved Quote Id */
@@ -9439,6 +10076,20 @@ export interface components {
             purpose: string;
             /** Version */
             version: number;
+        };
+        /** ConsentIn */
+        ConsentIn: {
+            /** Approve */
+            approve: boolean;
+            /** Content Hash */
+            content_hash: string;
+            /**
+             * Lang
+             * @enum {string}
+             */
+            lang: "rw" | "en" | "fr";
+            /** Version */
+            version: string;
         };
         /** ConsentPurposeOut */
         ConsentPurposeOut: {
@@ -12872,6 +13523,37 @@ export interface components {
              */
             status: "active" | "suspended" | "closed";
         };
+        /** ModerationItemOut */
+        ModerationItemOut: {
+            /**
+             * First Reported At
+             * Format: date-time
+             */
+            first_reported_at: string;
+            /** Hidden */
+            hidden: boolean;
+            /** Overdue */
+            overdue: boolean;
+            /** Reasons */
+            reasons: string[];
+            /**
+             * Target Id
+             * Format: uuid
+             */
+            target_id: string;
+            /**
+             * Target Kind
+             * @enum {string}
+             */
+            target_kind: "question" | "answer" | "story";
+            /** Text */
+            text: string;
+        };
+        /** ModerationList */
+        ModerationList: {
+            /** Items */
+            items: components["schemas"]["ModerationItemOut"][];
+        };
         /** ModerationMessageOut */
         ModerationMessageOut: {
             /** Body */
@@ -13331,6 +14013,57 @@ export interface components {
             device_label?: string | null;
             /** Phone */
             phone: string;
+        };
+        /** OwnStoryList */
+        OwnStoryList: {
+            /** Items */
+            items: components["schemas"]["OwnStoryOut"][];
+        };
+        /**
+         * OwnStoryOut
+         * @description What the shop or the customer sees. Photos of a story nobody has consented to are
+         *     private, so these links expire.
+         */
+        OwnStoryOut: {
+            after: components["schemas"]["StoryPhotoOut"] | null;
+            before: components["schemas"]["StoryPhotoOut"] | null;
+            /** Body */
+            body: string;
+            /** Consent Text */
+            consent_text: string;
+            /** Consent Version */
+            consent_version: string;
+            /** Content Hash */
+            content_hash: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Helpful */
+            helpful: number;
+            /** Hidden Reason */
+            hidden_reason: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lang */
+            lang: string;
+            /** Published At */
+            published_at: string | null;
+            /** Shop Name */
+            shop_name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "awaiting_consent" | "published" | "declined" | "withdrawn" | "hidden" | "removed";
+            /** Title */
+            title: string;
+            /** Views */
+            views: number;
         };
         /** PartAskOut */
         PartAskOut: {
@@ -14323,6 +15056,24 @@ export interface components {
              */
             shop_id: string;
         };
+        /** PublicQuestionOut */
+        PublicQuestionOut: {
+            answer: components["schemas"]["AnswerOut"] | null;
+            /** Body */
+            body: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Mine */
+            mine: boolean;
+        };
         /** PublicTechnicianOut */
         PublicTechnicianOut: {
             /** Bio */
@@ -14430,6 +15181,11 @@ export interface components {
         QrResolveOut: {
             /** Slug */
             slug: string;
+        };
+        /** QuestionIn */
+        QuestionIn: {
+            /** Body */
+            body: string;
         };
         /** QuestionOut */
         QuestionOut: {
@@ -15434,6 +16190,30 @@ export interface components {
              */
             user_id: string;
         };
+        /** SavedList */
+        SavedList: {
+            /** Items */
+            items: components["schemas"]["SavedOut"][];
+        };
+        /** SavedOut */
+        SavedOut: {
+            /** Shop Name */
+            shop_name: string;
+            /** Shop Slug */
+            shop_slug: string;
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /**
+             * Subject Kind
+             * @enum {string}
+             */
+            subject_kind: "post" | "arrival" | "story";
+            /** Title */
+            title: string;
+        };
         /** SavedReplyIn */
         SavedReplyIn: {
             /** Body */
@@ -15688,6 +16468,11 @@ export interface components {
              */
             value_included: boolean;
         };
+        /** ShopAnswerIn */
+        ShopAnswerIn: {
+            /** Body */
+            body: string;
+        };
         /** ShopArrivalOut */
         ShopArrivalOut: {
             arrival: components["schemas"]["ArrivalOut"];
@@ -15744,6 +16529,19 @@ export interface components {
             gross: number;
             /** Rebated */
             rebated: number;
+        };
+        /** ShopCommunitySummaryOut */
+        ShopCommunitySummaryOut: {
+            /** Awaiting Consent */
+            awaiting_consent: number;
+            /** Helpful */
+            helpful: number;
+            /** Published Stories */
+            published_stories: number;
+            /** Story Views */
+            story_views: number;
+            /** Unanswered */
+            unanswered: number;
         };
         /** ShopConversationStartIn */
         ShopConversationStartIn: {
@@ -16097,6 +16895,20 @@ export interface components {
             name: string;
             /** Slug */
             slug: string;
+        };
+        /** ShopRefOut */
+        ShopRefOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Verification Tier */
+            verification_tier: string;
         };
         /** ShopRequestOut */
         ShopRequestOut: {
@@ -16494,6 +17306,104 @@ export interface components {
             /** Token */
             token: string;
         };
+        /** StoryCategoryList */
+        StoryCategoryList: {
+            /** Items */
+            items: components["schemas"]["StoryCategoryOut"][];
+        };
+        /** StoryCategoryOut */
+        StoryCategoryOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** StoryIn */
+        StoryIn: {
+            /**
+             * After Photo Id
+             * Format: uuid
+             */
+            after_photo_id: string;
+            /**
+             * Before Photo Id
+             * Format: uuid
+             */
+            before_photo_id: string;
+            /**
+             * Body
+             * @default
+             */
+            body: string;
+            /**
+             * Lang
+             * @enum {string}
+             */
+            lang: "rw" | "en" | "fr";
+            /**
+             * Ticket Id
+             * Format: uuid
+             */
+            ticket_id: string;
+            /** Title */
+            title: string;
+        };
+        /** StoryOut */
+        StoryOut: {
+            after: components["schemas"]["StoryPhotoOut"];
+            before: components["schemas"]["StoryPhotoOut"];
+            /** Body */
+            body: string;
+            /** Category Name */
+            category_name: string;
+            /** Helpful */
+            helpful: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lang */
+            lang: string;
+            /**
+             * Published At
+             * Format: date-time
+             */
+            published_at: string;
+            shop: components["schemas"]["ShopRefOut"];
+            /** Title */
+            title: string;
+        };
+        /** StoryPage */
+        StoryPage: {
+            /** Items */
+            items: components["schemas"]["StoryOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** StoryPhotoOut */
+        StoryPhotoOut: {
+            /** Height */
+            height: number;
+            /** Url */
+            url: string;
+            /** Width */
+            width: number;
+        };
+        /** SubjectCommunityOut */
+        SubjectCommunityOut: {
+            /** Helpful */
+            helpful: number;
+            /** Helpful By Me */
+            helpful_by_me: boolean;
+            /** Questions */
+            questions: components["schemas"]["PublicQuestionOut"][];
+            /** Saved By Me */
+            saved_by_me: boolean;
+        };
         /** SubscriptionOut */
         SubscriptionOut: {
             /** Cancel At Period End */
@@ -16630,6 +17540,43 @@ export interface components {
              * @enum {string}
              */
             type: "service" | "product" | "part" | "device";
+        };
+        /** ThreadList */
+        ThreadList: {
+            /** Items */
+            items: components["schemas"]["ThreadOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** ThreadOut */
+        ThreadOut: {
+            answer: components["schemas"]["AnswerOut"] | null;
+            /** Body */
+            body: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Status */
+            status: string;
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /**
+             * Subject Kind
+             * @enum {string}
+             */
+            subject_kind: "post" | "arrival" | "story";
+            /** Subject Title */
+            subject_title: string;
         };
         /** TicketCommissionOut */
         TicketCommissionOut: {
@@ -17240,6 +18187,16 @@ export interface components {
         VerifyOrganisationIn: {
             /** Verified */
             verified: boolean;
+        };
+        /**
+         * ViewCounts
+         * @description Post id to readers.
+         */
+        ViewCounts: {
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
         };
         /** VoiceDraftOut */
         VoiceDraftOut: {
@@ -19301,6 +20258,60 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CityWeekOut"][];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    moderation_queue_v1_admin_community_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModerationList"];
+                };
+            };
+        };
+    };
+    moderate_v1_admin_community__target_kind___target_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                target_kind: "question" | "answer" | "story";
+                target_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommunityModerationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -21806,6 +22817,97 @@ export interface operations {
             };
         };
     };
+    shop_blocks_v1_businesses__business_id__blocks_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlockList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_unblock_v1_businesses__business_id__blocks__block_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                block_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_block_v1_businesses__business_id__blocks__question_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     commission_terms_v1_businesses__business_id__commission_get: {
         parameters: {
             query?: never;
@@ -21859,6 +22961,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CommissionTermsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    community_summary_v1_businesses__business_id__community_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopCommunitySummaryOut"];
                 };
             };
             /** @description Validation Error */
@@ -24957,6 +26090,37 @@ export interface operations {
             };
         };
     };
+    shop_post_views_v1_businesses__business_id__post_views_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViewCounts"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     shop_posts_v1_businesses__business_id__posts_get: {
         parameters: {
             query?: {
@@ -25149,6 +26313,73 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["DeviceValueOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_questions_v1_businesses__business_id__questions_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ThreadList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    answer_question_v1_businesses__business_id__questions__question_id__answer_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShopAnswerIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -25724,6 +26955,141 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BusinessOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_stories_v1_businesses__business_id__stories_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnStoryList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_story_v1_businesses__business_id__stories_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoryIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnStoryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_story_v1_businesses__business_id__stories__story_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                story_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    story_candidates_v1_businesses__business_id__story_candidates_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CandidateList"];
                 };
             };
             /** @description Validation Error */
@@ -27269,6 +28635,77 @@ export interface operations {
             };
         };
     };
+    report_v1_community_reports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommunityReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunityReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ask_v1_community__subject_kind___subject_id__questions_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                subject_kind: "post" | "arrival" | "story";
+                subject_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicQuestionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     my_threads_v1_conversations_get: {
         parameters: {
             query?: {
@@ -28383,6 +29820,84 @@ export interface operations {
             header?: never;
             path: {
                 arrival_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_blocks_v1_me_blocks_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlockList"];
+                };
+            };
+        };
+    };
+    unblock_person_v1_me_blocks__block_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                block_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    block_person_v1_me_blocks__question_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
             };
             cookie?: never;
         };
@@ -30110,6 +31625,68 @@ export interface operations {
             };
         };
     };
+    mark_v1_me_marks__kind___subject_kind___subject_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: "saved" | "helpful";
+                subject_kind: "post" | "arrival" | "story";
+                subject_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unmark_v1_me_marks__kind___subject_kind___subject_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: "saved" | "helpful";
+                subject_kind: "post" | "arrival" | "story";
+                subject_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_status_v1_me_mfa_get: {
         parameters: {
             query?: never;
@@ -30623,6 +32200,66 @@ export interface operations {
             };
         };
     };
+    my_questions_v1_me_questions_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ThreadList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_question_v1_me_questions__question_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     reminder_prefs_v1_me_reminder_preferences_get: {
         parameters: {
             query?: never;
@@ -31000,6 +32637,37 @@ export interface operations {
             };
         };
     };
+    my_saved_v1_me_saved_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_my_sessions_v1_me_sessions_get: {
         parameters: {
             query?: never;
@@ -31085,6 +32753,101 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ShopModeOut"];
+                };
+            };
+        };
+    };
+    my_stories_v1_me_stories_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnStoryList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    consent_v1_me_stories__story_id__consent_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                story_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnStoryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    withdraw_v1_me_stories__story_id__consent_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                story_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -33161,6 +34924,37 @@ export interface operations {
             };
         };
     };
+    public_post_views_v1_public_businesses__slug__post_views_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViewCounts"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     public_posts_v1_public_businesses__slug__posts_get: {
         parameters: {
             query?: {
@@ -33216,6 +35010,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReviewPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_public_stories_v1_public_businesses__slug__stories_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoryPage"];
                 };
             };
             /** @description Validation Error */
@@ -33302,6 +35130,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InspectionReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    subject_community_v1_public_community__subject_kind___subject_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subject_kind: "post" | "arrival" | "story";
+                subject_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubjectCommunityOut"];
                 };
             };
             /** @description Validation Error */
@@ -33838,6 +35698,38 @@ export interface operations {
             };
         };
     };
+    share_card_v1_public_share_cards__subject_kind___subject_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                subject_kind: "post" | "arrival" | "story";
+                subject_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     shared_passport_v1_public_shared__token__get: {
         parameters: {
             query?: {
@@ -33934,6 +35826,104 @@ export interface operations {
             };
         };
     };
+    stories_v1_public_stories_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+                cursor?: string | null;
+                limit?: number;
+                category_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoryPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    public_story_v1_public_stories__story_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                story_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    story_categories_v1_public_story_categories_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoryCategoryList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     public_passport_v1_public_t__code__get: {
         parameters: {
             query?: {
@@ -33955,6 +35945,38 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["PublicTechnicianOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    view_pixel_v1_public_views__subject_kind___subject_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "User-Agent"?: string | null;
+            };
+            path: {
+                subject_kind: "post" | "arrival" | "story";
+                subject_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

@@ -8,6 +8,7 @@ import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { push } from '@/lib/nav';
 import { Banner, Button, Chip, ErrorBanner, Loading, Muted, RetryBlock, useTheme } from '@/ui';
+import { Discussion } from '@/features/community/Discussion';
 import { ArrivalCard } from './ArrivalCard';
 import { useWatches } from './model';
 
@@ -41,7 +42,7 @@ export function DetailScreen({ id }: { id: string }) {
   const a = item.data;
   const watch = a ? find(a.id) : undefined;
   return (
-    <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 48 }}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 48 }}>
       {item.isPending ? <Loading /> : null}
       {item.isError ? <RetryBlock error={item.error} onRetry={() => void item.refetch()} /> : null}
       {a ? (
@@ -57,6 +58,7 @@ export function DetailScreen({ id }: { id: string }) {
           <Muted>{t('arrivals.saveHint')}</Muted>
           <Button title={`${t('arrivals.visitShop')}: ${a.shop.name}`} variant="secondary" onPress={() => push(router, `/s/${a.shop.slug}`)} testID="arrival-shop" />
           <Report id={a.id} />
+          <Discussion kind="arrival" id={a.id} title={a.title} />
         </>
       ) : null}
     </ScrollView>

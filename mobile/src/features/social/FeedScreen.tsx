@@ -3,6 +3,7 @@ import { useInfiniteQuery, useMutation } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Image, ScrollView, Text, View } from 'react-native';
+import { Discussion } from '@/features/community/Discussion';
 import { useAuthManager } from '@/auth/auth-provider';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
@@ -43,6 +44,13 @@ function Report({ postId }: { postId: string }) {
   );
 }
 
+/** Opened on request, so a long feed does not ask the server once per post. */
+function Talk({ id, title }: { id: string; title: string }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  return open ? <Discussion kind="post" id={id} title={title} /> : <Button title={t('community.questions')} variant="ghost" onPress={() => setOpen(true)} testID={`talk-${id}`} />;
+}
+
 function FeedCard({ item }: { item: Item }) {
   const { t } = useI18n();
   const th = useTheme();
@@ -56,6 +64,7 @@ function FeedCard({ item }: { item: Item }) {
       <Text style={{ color: th.text, fontSize: 16 }}>{post ? post.body : item.title}</Text>
       <Photos photos={item.photos} />
       {post ? <Report postId={item.id} /> : <Button title={t('market.title')} variant="secondary" onPress={() => push(router, `/market/${item.id}`)} testID={`feed-listing-${item.id}`} />}
+      {post ? <Talk id={item.id} title={post.body.slice(0, 80)} /> : null}
     </Card>
   );
 }

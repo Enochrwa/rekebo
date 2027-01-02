@@ -7,6 +7,7 @@ import { openStatus, weekdayName } from '../shop/hours';
 import { PublicReviewsSection, type PublicReviews } from '../reviews/public-reviews';
 import { PublicArrivalsSection, type PublicArrivals } from '../arrivals/public-arrivals';
 import { PublicNewsSection, type PublicNews } from '../social/public-news';
+import { PublicStoriesSection, type PublicStories } from '../community/public-stories';
 import { Catalogue, type PublicItem } from './catalogue';
 import type { PublicBusiness } from './meta';
 
@@ -24,7 +25,7 @@ function srcSet(v: Variants, names: string[]): string | undefined {
  * The public Duka page. Deliberately a plain server component with no client JS: it must load fast
  * on a 3G phone (budget ≤ 150 KB first load) and be fully usable if scripts never arrive.
  */
-export function DukaView({ biz, t, locale, now, items = [], nextCursor = null, reviews = null, news = null, arrivals = null, drops = null }: { biz: PublicBusiness; t: T; locale: string; now: Date; items?: PublicItem[]; nextCursor?: string | null; reviews?: PublicReviews | null; news?: PublicNews | null; arrivals?: PublicArrivals | null; drops?: PublicArrivals | null }) {
+export function DukaView({ biz, t, locale, now, items = [], nextCursor = null, reviews = null, news = null, arrivals = null, drops = null, tab = 'shop', stories = null, views = {}, pixelBase }: { biz: PublicBusiness; t: T; locale: string; now: Date; items?: PublicItem[]; nextCursor?: string | null; reviews?: PublicReviews | null; news?: PublicNews | null; arrivals?: PublicArrivals | null; drops?: PublicArrivals | null; tab?: 'shop' | 'posts'; stories?: PublicStories | null; views?: Record<string, number>; pixelBase?: string | undefined }) {
   const cover = variants(biz.cover);
   const logo = variants(biz.logo);
   const status = openStatus(biz.hours, biz.timezone, now);
@@ -81,6 +82,20 @@ export function DukaView({ biz, t, locale, now, items = [], nextCursor = null, r
         </p>
       </header>
 
+      {news ? (
+        <nav aria-label={biz.name} className="rk-tabs mx-3">
+          <a href={`/${biz.slug}`} aria-current={tab === 'shop' ? 'page' : undefined}>{t('community.tabShop')}</a>
+          <a href={`/${biz.slug}?tab=posts`} aria-current={tab === 'posts' ? 'page' : undefined}>{t('community.tabPosts')}</a>
+        </nav>
+      ) : null}
+
+      {tab === 'posts' && news ? (
+        <>
+          {stories ? <PublicStoriesSection data={stories} t={t} pixelBase={pixelBase} /> : null}
+          <PublicNewsSection data={news} slug={biz.slug} t={t} views={views} pixelBase={pixelBase} />
+        </>
+      ) : (
+        <>
       {biz.categories.length > 0 ? (
         <section aria-labelledby="duka-services" className="px-4 pt-4">
           <h2 id="duka-services" className="rk-section-title mb-3">{t('duka.services')}</h2>
@@ -93,9 +108,10 @@ export function DukaView({ biz, t, locale, now, items = [], nextCursor = null, r
       ) : null}
 
       <PublicArrivalsSection onSale={arrivals} coming={drops} t={t} />
-      {news ? <PublicNewsSection data={news} slug={biz.slug} t={t} /> : null}
       <Catalogue items={items} nextCursor={nextCursor} slug={biz.slug} t={t} locale={locale} now={now} />
       {reviews ? <PublicReviewsSection data={reviews} t={t} /> : null}
+        </>
+      )}
 
       {biz.description ? (
         <section aria-labelledby="duka-about" className="px-4 pt-4">

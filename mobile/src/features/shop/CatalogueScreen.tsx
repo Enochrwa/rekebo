@@ -63,6 +63,7 @@ export function CatalogueScreen({ businessId }: { businessId: string }) {
       </View>
       <Button title={t('mobile.catalogue.confirmAll')} variant="secondary" loading={confirmAll.isPending} onPress={() => confirmAll.mutate()} testID="confirm-all" />
       {feed ? <Button title={t('arrivals.shop.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/arrivals`)} testID="open-shop-arrivals" /> : null}
+      {feed ? <Button title={t('community.shopTitle')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/community`)} testID="open-shop-community" /> : null}
       {feed ? <Button title={t('social.posts.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/posts`)} testID="open-posts" /> : null}
       <Button title={t('mobile.verification.open')} variant="ghost" onPress={() => push(router, `/biz/${businessId}/verification`)} testID="open-verification" />
       {notice ? <Muted>{notice}</Muted> : null}

@@ -89,6 +89,7 @@ ROUTES = frozenset(
         "sitemap",
         "staging",
         "static",
+        "stories",
         "status",
         "store",
         "support",

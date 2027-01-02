@@ -11,6 +11,7 @@ import app.modules.billing.models
 import app.modules.businesses.models
 import app.modules.catalog.models
 import app.modules.cityops.models
+import app.modules.community.models
 import app.modules.conversations.models
 import app.modules.devices.models
 import app.modules.disputes.models

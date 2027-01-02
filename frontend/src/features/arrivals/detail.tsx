@@ -11,6 +11,7 @@ import { useAuthManager } from '@/features/auth/auth-provider';
 import { input, Problem } from '@/features/parts/common';
 import type { T } from '@/features/social/api';
 import { pickVariant } from '@/lib/format';
+import { Discussion } from '@/features/community/discuss';
 import { useWatches } from './api';
 import { Price, Stock } from './card';
 
@@ -86,6 +87,7 @@ export function ArrivalDetail({ id }: { id: string }) {
       ) : (
         <Link href={`/login?next=${encodeURIComponent(`/arrivals/${a.id}`)}`} className="rk-btn rk-btn-primary">{t('arrivals.signInToSave')}</Link>
       )}
+      <Discussion kind="arrival" id={a.id} title={a.title} />
     </article>
   );
 }
