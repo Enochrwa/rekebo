@@ -130,3 +130,5 @@ Passkeys (second factor on the device itself) were left out of Sprint 11 on purp
 | H-113 | Approve the WhatsApp templates `rekebo_shop_offer` (marketing) and `rekebo_offers_stopped` (with H-106); confirm replies to the SMS sender reach `sms-inbound` free of charge | Founder | Offers by WhatsApp or SMS | Templates approved; a test STOP arrives | open |
 | H-114 | Translate the Sprint 29 strings, the consent wording and the two templates into Kinyarwanda; check the French | Founder + copywriter | rw users | No `[rw-todo]` under `social`; `rw` wording added | open |
 | H-115 | Walk follow, post, feed, consent and stop on a real Android phone, then decide when to set `SOCIAL_ENABLED` | Founder | Release confidence | Steps pass; flag decided | open |
+| H-116 | Check the Ubudozi name and sewn-crack mark for existing trademarks, and commission a final logo | Founder | Public brand claims | Search recorded; logo delivered | open |
+| H-117 | Test the design on real low-end Android phones with shop owners and customers in Kigali | Founder | S36 exit | Findings written down and fixed or scheduled | open |

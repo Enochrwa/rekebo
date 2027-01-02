@@ -292,6 +292,9 @@ Order matters more than dates. S25 comes before launch. Social work (S29 to S33)
 | S31 | Feb 14 – Feb 25 | Community |
 | S32 | Feb 28 – Mar 10 | Sponsored promotion |
 | S33 | Mar 13 – Mar 24 | Deals, events and more categories |
+| S34 | Mar 27 – Apr 7 | Design integration: shared components and the customer journey |
+| S35 | Apr 10 – Apr 21 | Design integration: shop owner screens |
+| S36 | Apr 24 – May 5 | Design integration: remaining screens, icons and visual checks |
 
 ### Sprint 25 — Correctness and security fixes ~21 pts
 - S25-01 — Web voice recording is blocked by `Permissions-Policy: microphone=()` in `next.config.ts`; allow `self` and test in a browser (1)
@@ -373,6 +376,35 @@ Status: built on `feat/S29-follow-consent-feed` (see `sprint-29-report.md`). Sen
 - S33-03 — Repairability notes per model from verified repairs, above the Stage 8 data bar (5)
 - S33-04 — Cobbler and tailor repair requests through the existing quote flow (5)
 
+### Sprint 34 — Design integration I: shared components and customer journey ~22 pts
+Rules for S34 to S36: [`design-system.md`](../architecture/design-system.md). A screen is done when it uses tokens and shared components, has been checked in light and dark at 360 px wide, and its strings fit in Kinyarwanda, English and French.
+
+- S34-01 — Screen inventory for web and mobile: which screens still style elements by hand (1)
+- S34-02 — Shared web components: button, field, select, checkbox, card, badge, page header, empty, loading and error states (5)
+- S34-03 — The same shared components on mobile (4)
+- S34-04 — Find, shop page, request wizard and quote comparison (5)
+- S34-05 — Repairs, devices, passport, messages, sign-in and account (5)
+- S34-06 — Signed-in web navigation that fits a phone without sideways scrolling (2)
+
+Exit: a customer can go from finding a shop to collecting a repair without meeting an old-style screen.
+
+### Sprint 35 — Design integration II: shop owner screens ~21 pts
+- S35-01 — Dashboard and weekly summary (4)
+- S35-02 — Requests, quote builder and counter flow (6)
+- S35-03 — Repair tickets and technician view, with stitched progress on web and mobile (5)
+- S35-04 — Catalogue, verification, team, billing and payouts (6)
+
+Exit: a pilot shop runs a normal day on the new design, on web and on a low-end Android phone.
+
+### Sprint 36 — Design integration III: remaining screens and quality ~22 pts
+- S36-01 — Admin, agent, fleet, marketplace, trade-in, inspection and community screens (9)
+- S36-02 — Replace the 1.3 MB icon font with a small set of Rekebo icons (3)
+- S36-03 — Mobile body font decision and removal of hard-coded colours (2)
+- S36-04 — Screenshot tests for key screens in light and dark, and contrast checks in CI (5)
+- S36-05 — Accessibility pass: WCAG 2.2 AA, 200% text, screen readers, reduced motion (3)
+
+Exit: no screen has hand-picked colours; web and mobile size budgets and Lighthouse checks pass.
+
 Later, only with evidence of demand: short video, live selling, creator referrals.
 
 ### New human tasks
@@ -382,3 +414,5 @@ Later, only with evidence of demand: short video, live selling, creator referral
 | H-104 | Counsel: how the RURA unsolicited-communications rules (article 6 is broadly worded) and Law 058/2021 apply to opted-in promotions and in-app posts | S29 sends |
 | H-105 | Counsel: whether shops need an e-waste licence under RURA regulation 002 of 2018, or its successor | Refurbishing and drop-off events |
 | H-106 | Approve WhatsApp marketing templates and check current Meta pricing and limits | WhatsApp promotions |
+| H-116 | Check the Ubudozi name and sewn-crack mark for existing trademarks, and commission a final logo | Public brand claims |
+| H-117 | Test the design on real low-end Android phones with shop owners and customers in Kigali | S36 exit |
