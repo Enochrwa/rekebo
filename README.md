@@ -4,7 +4,7 @@
 
 Rekebo gives every repair shop, technician, parts seller and second-hand dealer a professional digital identity (**Duka**), and every device owner a permanent, honest record of what they own (**Passport**), with a trust layer (verification, evidence, Truth Labels, disputes) underneath.
 
-> Status: **through Sprint 28**, with repository separation (S27-01 to S27-03) left to the owner; see [`docs/delivery/sprint-27-28-report.md`](docs/delivery/sprint-27-28-report.md) and [`docs/delivery/human-tasks.md`](docs/delivery/human-tasks.md). Business source of truth: *Rekebo Business Description and Demonstration v1.0 (Dec 2026)*. Engineering source of truth: this repo's `docs/`.
+> Status: **through Sprint 31** (Sprint 35 in progress), with repository separation (S27-01 to S27-03) left to the owner; see [`docs/delivery/sprint-27-28-report.md`](docs/delivery/sprint-27-28-report.md) and [`docs/delivery/human-tasks.md`](docs/delivery/human-tasks.md). Business source of truth: *Rekebo Business Description and Demonstration v1.0 (Dec 2026)*. Engineering source of truth: this repo's `docs/`.
 
 ## Repository layout
 

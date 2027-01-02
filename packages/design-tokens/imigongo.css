@@ -202,10 +202,10 @@ nav.rk-topbar { background: var(--card); }
   .rk-pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 3px; background: var(--muted); color: var(--text); font-size: 0.875rem; font-weight: 600; }
   .rk-pill[data-tone='ready'] { background: var(--fill); color: var(--on-fill); }
   .rk-pill[data-tone='late'] { background: var(--color-red-100, #fee2e2); color: var(--color-red-800, #991b1b); }
-  .rk-steps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
-  .rk-steps > li { padding: 4px 10px; border-radius: 3px; border: 1px solid var(--border); color: var(--text-muted); font-size: 0.8125rem; }
-  .rk-steps > li[data-done='true'] { background: var(--muted); color: var(--text); }
-  .rk-steps > li[aria-current='step'] { background: var(--fill); border-color: var(--fill); color: var(--on-fill); font-weight: 600; }
+  .rk-repair-steps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+  .rk-repair-steps > li { padding: 4px 10px; border-radius: 3px; border: 1px solid var(--border); color: var(--text-muted); font-size: 0.8125rem; }
+  .rk-repair-steps > li[data-done='true'] { background: var(--muted); color: var(--text); }
+  .rk-repair-steps > li[aria-current='step'] { background: var(--fill); border-color: var(--fill); color: var(--on-fill); font-weight: 600; }
 }
 
 /* Requests and quote builder (S35-02) */

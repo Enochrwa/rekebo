@@ -361,6 +361,7 @@ Status: built on `feat/S29-follow-consent-feed` (see `sprint-29-report.md`). Sen
 Status: built on `feat/S30-new-arrivals` (see `sprint-30-report.md`). Behind `SOCIAL_ENABLED`.
 
 ### Sprint 31 — Community ~22 pts
+Delivered; see [sprint-31-report.md](sprint-31-report.md).
 - S31-01 — Before-and-after repair stories, published only with the customer's consent, metadata stripped (6)
 - S31-02 — Public questions and answers on posts, with report, block and a moderation queue; 24 h complaint acknowledgement (7)
 - S31-03 — Saves, helpful marks and share cards for WhatsApp status (5)

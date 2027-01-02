@@ -171,7 +171,7 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
       </header>
       <ProgressBar status={x.status} />
       {x.status === 'cancelled' ? null : (
-        <ol className="rk-steps">
+        <ol className="rk-repair-steps">
           {PROGRESS.map((s, i) => {
             const at = Math.round(progress(x.status) * (PROGRESS.length - 1));
             return <li key={s} data-done={i < at} aria-current={i === at ? 'step' : undefined}>{tt(`status.${s}`)}</li>;
