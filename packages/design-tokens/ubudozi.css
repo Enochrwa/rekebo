@@ -197,3 +197,11 @@ nav.rk-topbar { background: var(--card); }
   .rk-actionbar { position: sticky; bottom: env(safe-area-inset-bottom, 0px); z-index: 5; display: grid; gap: 8px; padding: 12px 0; background: var(--surface); border-top: 1px solid var(--border); }
   @media (max-width: 767px) { body:has(.rk-tabbar) .rk-actionbar { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); } }
 }
+
+/* Team and payouts (S35-04) */
+@layer components {
+  .rk-list { list-style: none; padding: 0; background: var(--card); border: 1px solid var(--border); border-radius: 22px 22px 4px 22px; }
+  .rk-list > li + li { border-top: 1px solid var(--border); }
+  .rk-stat dt { color: var(--text-muted); font-size: 0.875rem; }
+  .rk-stat dd { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+}

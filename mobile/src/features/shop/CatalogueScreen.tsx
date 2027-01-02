@@ -132,7 +132,7 @@ function ItemRow({ item, businessId, onChanged }: { item: Item; businessId: stri
     <Card testID={`row-${item.id}`}>
       <Text style={{ color: th.text, fontWeight: '700', fontSize: 16 }}>{item.title}</Text>
       <Muted>{t(`mobile.itemType.${item.type}`)} · {t(`mobile.status.${item.status}`, {})}</Muted>
-      <Text style={{ color: th.text }}>{price ?? t('mobile.common.askPrice')}</Text>
+      <Text style={{ color: th.text, fontSize: 22, fontWeight: '700' }}>{price ?? t('mobile.common.askPrice')}</Text>
       <FreshnessChip level={fresh.level} ago={fresh.ago} />
       {item.type !== 'service' ? (
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-end' }}>

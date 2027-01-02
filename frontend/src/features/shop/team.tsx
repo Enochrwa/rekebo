@@ -74,7 +74,7 @@ export function Team({ businessId, myRole, onLeft }: { businessId: string; myRol
       {seats?.max ? <p className="text-sm text-gray-600">{t('shop.team.seats', { used: seats.used, max: seats.max })}</p> : null}
       {mutationError ? <Alert kind="error">{mutationError instanceof ApiError && mutationError.code === 'business.last_owner' ? t('shop.team.lastOwner') : t(messageFor(mutationError).key)}</Alert> : null}
 
-      <ul className="divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white">
+      <ul className="rk-list">
         {(members.data ?? []).map((m) => (
           <li key={m.user_id} className="flex flex-wrap items-center justify-between gap-2 p-3">
             <div>
@@ -87,7 +87,7 @@ export function Team({ businessId, myRole, onLeft }: { businessId: string; myRol
                   {(['owner', 'manager', 'technician', 'cashier'] as const).map((r) => <option key={r} value={r}>{t(`shop.roles.${r}`)}</option>)}
                 </select>
               ) : (
-                <span className="rounded-full bg-teal-50 px-2 py-0.5 text-xs text-teal-800">{t(`shop.roles.${m.role}`)}</span>
+                <span className="rk-pill">{t(`shop.roles.${m.role}`)}</span>
               )}
               {m.is_me || myRole === 'owner' || (myRole === 'manager' && (m.role === 'technician' || m.role === 'cashier')) ? (
                 <button type="button" className="min-h-10 px-2 text-sm text-danger underline" onClick={() => remove.mutate(m.user_id)}>

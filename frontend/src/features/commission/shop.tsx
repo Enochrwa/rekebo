@@ -140,9 +140,9 @@ export function Payouts({ businessId }: { businessId: string }) {
       <Problem error={report.error ?? csv.error} />
       {v ? (
         <>
-          <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-5">
+          <dl className="rk-stats">
             {totals.map(([label, amount]) => (
-              <div key={label}><dt className="text-gray-600">{tt(label)}</dt><dd className="font-semibold">{money(amount, v.currency)}</dd></div>
+              <div key={label} className="rk-stat"><dt>{tt(label)}</dt><dd>{money(amount, v.currency)}</dd></div>
             ))}
           </dl>
           {v.lines.length === 0 ? <p className="text-sm text-gray-600">{tt('noLines')}</p> : null}
