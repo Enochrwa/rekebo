@@ -471,7 +471,9 @@
     "fleet": "Organisations",
     "cheki": "Cheki",
     "feed": "Abonnements",
-    "arrivals": "Nouveautés"
+    "arrivals": "Nouveautés",
+    "home": "Accueil",
+    "more": "Plus"
   },
   "wizard": {
     "title": "Ouvrez votre boutique sur Rekebo",
@@ -4675,5 +4677,34 @@
       "title": "Nouveautés signalées",
       "empty": "Aucune nouveauté signalée."
     }
+  },
+  "homePage": {
+    "intro": "Des devis honnêtes d’ateliers proches, et la preuve de chaque réparation.",
+    "ask": "Demander une réparation",
+    "find": "Trouver un atelier",
+    "howTitle": "Comment se passe une réparation",
+    "how": {
+      "askTitle": "Dites ce qui est cassé",
+      "askBody": "Les ateliers proches qui font ce travail reçoivent votre demande.",
+      "compareTitle": "Comparez les devis",
+      "compareBody": "Voyez prix, pièces, délai et garantie côte à côte.",
+      "repairTitle": "Suivez la réparation",
+      "repairBody": "Chaque étape est notée, avec des photos.",
+      "collectTitle": "Récupérez et gardez la preuve",
+      "collectBody": "La garantie et l’historique restent avec l’appareil."
+    },
+    "languages": "Langues",
+    "attention": "Pour vous maintenant",
+    "step": "Étape {step} sur {total}",
+    "readyBy": "Promis pour le {date}",
+    "late": "En retard sur la promesse",
+    "collect": "C’est prêt. Récupérez-le chez {shop}.",
+    "follow": "Suivre cette réparation",
+    "compare": "Comparer {count, plural, one {# devis} other {# devis}}",
+    "waiting": "En attente de réponses des ateliers",
+    "open": "Ouvrir la demande",
+    "moreRepairs": "Toutes mes réparations ({count})",
+    "moreRequests": "Toutes mes demandes ({count})",
+    "shortcuts": "Vos affaires"
   }
 }

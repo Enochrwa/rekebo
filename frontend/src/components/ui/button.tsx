@@ -1,29 +1,27 @@
-import type { ButtonHTMLAttributes } from 'react';
+import Link from 'next/link';
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react';
 
-type Variant = 'primary' | 'secondary' | 'danger' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'whatsapp' | 'sun';
 
-const styles: Record<Variant, string> = {
-  primary: 'bg-teal-600 text-white hover:bg-teal-700 disabled:bg-gray-300',
-  secondary: 'border border-gray-300 bg-white text-gray-900 hover:bg-gray-50 disabled:text-gray-400',
-  danger: 'bg-danger text-white hover:opacity-90 disabled:bg-gray-300',
-  ghost: 'text-teal-700 hover:bg-teal-50 disabled:text-gray-400',
-};
+/** The shared button shape, for links that must look like buttons. */
+export function buttonClass(variant: ButtonVariant = 'primary', className = ''): string {
+  return `rk-btn rk-btn-${variant} ${className}`.trim();
+}
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: Variant;
+  variant?: ButtonVariant;
   loading?: boolean;
 }
 
 /** 48 px minimum touch target (design tokens). */
 export function Button({ variant = 'primary', loading, disabled, className = '', children, ...rest }: ButtonProps) {
   return (
-    <button
-      {...rest}
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
-      className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg px-4 text-base font-semibold transition-colors ${styles[variant]} ${className}`}
-    >
+    <button {...rest} disabled={disabled || loading} aria-busy={loading || undefined} className={buttonClass(variant, `w-full ${className}`)}>
       {children}
     </button>
   );
+}
+
+export function ButtonLink({ href, variant = 'primary', className = '', ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; variant?: ButtonVariant }) {
+  return <Link {...rest} href={href} className={buttonClass(variant, className)} />;
 }

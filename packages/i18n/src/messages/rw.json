@@ -471,7 +471,9 @@
     "fleet": "[rw-todo] Organisations",
     "cheki": "Cheki",
     "feed": "[rw-todo] Following",
-    "arrivals": "Ibishya byageze"
+    "arrivals": "Ibishya byageze",
+    "home": "[rw-todo] Home",
+    "more": "[rw-todo] More"
   },
   "wizard": {
     "title": "[rw-todo] Open your shop on Rekebo",
@@ -4675,5 +4677,34 @@
       "title": "[rw-todo] Reported arrivals",
       "empty": "[rw-todo] No reported arrivals."
     }
+  },
+  "homePage": {
+    "intro": "[rw-todo] Honest quotes from repair shops near you, and proof of every repair.",
+    "ask": "[rw-todo] Ask for a repair",
+    "find": "[rw-todo] Find a shop",
+    "howTitle": "[rw-todo] How a repair goes",
+    "how": {
+      "askTitle": "[rw-todo] Say what is broken",
+      "askBody": "[rw-todo] Nearby shops that do this work get your request.",
+      "compareTitle": "[rw-todo] Compare quotes",
+      "compareBody": "[rw-todo] See price, parts, time and warranty side by side.",
+      "repairTitle": "[rw-todo] Follow the repair",
+      "repairBody": "[rw-todo] Each step is recorded, with photos.",
+      "collectTitle": "[rw-todo] Collect and keep the proof",
+      "collectBody": "[rw-todo] Your warranty and the history stay with the device."
+    },
+    "languages": "[rw-todo] Languages",
+    "attention": "[rw-todo] For you now",
+    "step": "[rw-todo] Step {step} of {total}",
+    "readyBy": "[rw-todo] Promised for {date}",
+    "late": "[rw-todo] Later than promised",
+    "collect": "[rw-todo] Ready. Collect it from {shop}.",
+    "follow": "[rw-todo] Follow this repair",
+    "compare": "[rw-todo] Compare {count, plural, one {# quote} other {# quotes}}",
+    "waiting": "[rw-todo] Waiting for shops to answer",
+    "open": "[rw-todo] Open the request",
+    "moreRepairs": "[rw-todo] All my repairs ({count})",
+    "moreRequests": "[rw-todo] All my requests ({count})",
+    "shortcuts": "[rw-todo] Your things"
   }
 }
