@@ -62,3 +62,4 @@ android
 ios
 rwanda
 kigali
+arrivals

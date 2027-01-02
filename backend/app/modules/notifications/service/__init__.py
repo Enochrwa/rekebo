@@ -592,18 +592,21 @@ async def notify_in_app(
     kind: str,
     params: dict[str, object],
     dedupe_key: str,
+    push: bool = True,
+    push_after: datetime | None = None,
 ) -> None:
     """Requires the RLS system context. A new in-app notification also nudges the person's
     phones (topic `push.send`): only ids travel in the event, never names or amounts."""
     created = await repo.add_in_app(
         session, user_id=user_id, kind=kind, params=params, dedupe=dedupe_key
     )
-    if created:
+    if created and push:
         ids = {k: v for k, v in params.items() if k.endswith("_id") and isinstance(v, str)}
         await enqueue(
             session,
             PUSH_TOPIC,
             {"user_id": str(user_id), "kind": kind, "ids": ids, "dedupe": dedupe_key},
+            available_at=push_after,
         )
 
 

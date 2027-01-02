@@ -112,6 +112,11 @@ EXPORT_SPEC: tuple[tuple[str, str], ...] = (
     ("offer_consents", "marketing_consents t WHERE t.user_id = :u"),
     ("post_reports", "post_reports t WHERE t.reporter_user_id = :u"),
     ("shop_posts_written", "shop_posts t WHERE t.author_user_id = :u"),
+    ("arrival_watches", "arrival_watches t WHERE t.user_id = :u"),
+    ("arrival_preferences", "arrival_preferences t WHERE t.user_id = :u"),
+    ("arrival_alerts", "arrival_alerts t WHERE t.user_id = :u"),
+    ("arrival_reports", "arrival_reports t WHERE t.reporter_user_id = :u"),
+    ("arrivals_written", "arrivals t WHERE t.author_user_id = :u"),
     ("uploaded_files", "media_assets t WHERE t.owner_user_id = :u"),
 )
 
@@ -392,6 +397,13 @@ async def erase_rows(
     await run(
         "promotions_author",
         "UPDATE post_promotions SET requested_by_user_id = NULL WHERE requested_by_user_id = :u",
+    )
+    await run("arrival_watches", "DELETE FROM arrival_watches WHERE user_id = :u")
+    await run("arrival_preferences", "DELETE FROM arrival_preferences WHERE user_id = :u")
+    await run("arrival_alerts", "DELETE FROM arrival_alerts WHERE user_id = :u")
+    await run("arrival_reports", "DELETE FROM arrival_reports WHERE reporter_user_id = :u")
+    await run(
+        "arrivals_author", "UPDATE arrivals SET author_user_id = NULL WHERE author_user_id = :u"
     )
     await run("push_tokens", "DELETE FROM push_tokens WHERE user_id = :u")
     await run("notifications", "DELETE FROM notifications WHERE user_id = :u")

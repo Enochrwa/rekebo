@@ -20,6 +20,7 @@ from app.db.rls import set_rls_context, system_context
 from app.integrations.push import build_push_gateway
 from app.integrations.registry import build_channel_registry
 from app.integrations.storage import build_storage
+from app.modules.arrivals import service as arrivals
 from app.modules.businesses import service as businesses
 from app.modules.catalog import service as catalog
 from app.modules.conversations import service as conversations
@@ -40,6 +41,7 @@ from app.modules.social import service as social
 from app.modules.summaries import service as summaries
 from app.modules.tickets import service as tickets
 from app.modules.tickets.service import pure as ticket_rules
+from app.workers import arrivals as arrival_alerts
 from app.workers import chat_alerts, passport_bridge
 from app.workers import holds as deposits
 from app.workers import payments as collection
@@ -724,4 +726,28 @@ def build_registry(deps: WorkerDeps) -> HandlerRegistry:
     registry.register(privacy.EXPORT_REQUESTED, export_requested)
     registry.register(notifications.SEND_TOPIC, send_message, on_dead=send_failed)
     registry.register(social.PROMOTE, promote)
+
+    async def arrival_announce(session: AsyncSession, payload: dict[str, object]) -> None:
+        after = payload.get("after")
+        phase = payload.get("phase")
+        await arrival_alerts.announce(
+            session,
+            arrival_id=UUID(str(payload["arrival_id"])),
+            phase=str(phase) if phase else None,
+            after=UUID(str(after)) if after else None,
+            now=utcnow(),
+        )
+
+    async def arrival_changed(session: AsyncSession, payload: dict[str, object]) -> None:
+        after = payload.get("after")
+        await arrival_alerts.changed(
+            session,
+            arrival_id=UUID(str(payload["arrival_id"])),
+            reason=str(payload["reason"]),
+            after=UUID(str(after)) if after else None,
+            now=utcnow(),
+        )
+
+    registry.register(arrivals.ANNOUNCE, arrival_announce)
+    registry.register(arrivals.CHANGED, arrival_changed)
     return registry

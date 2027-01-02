@@ -466,7 +466,7 @@ async def test_lookups_are_public(make_env) -> None:  # type: ignore[no-untyped-
     kids = (await env.client.get("/v1/admin-areas", params={"parent_id": kigali["id"]})).json()
     assert sorted(a["name"] for a in kids) == ["Gasabo", "Kicukiro", "Nyarugenge"]
     tree = (await env.client.get("/v1/categories", params={"lang": "fr"})).json()
-    assert len(tree) == 6 and all(n["children"] for n in tree)
+    assert len(tree) == 8 and all(n["children"] for n in tree)
     assert (
         tree[0]["name"] == "T\u00e9l\u00e9phones et tablettes"
         and tree[0]["children"][0]["name"] == "Smartphones"

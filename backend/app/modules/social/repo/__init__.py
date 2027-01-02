@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import Select, column, func, or_, select, table, tuple_
+from sqlalchemy import Select, and_, column, func, or_, select, table, tuple_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.social.models import Follow, PostPromotion, PostReport, ShopPost
@@ -65,6 +65,32 @@ async def follower_page(
         query = query.where(Follow.user_id > after)
     rows = await session.execute(query.order_by(Follow.user_id).limit(limit))
     return list(rows.scalars())
+
+
+async def alert_audience(
+    session: AsyncSession,
+    *,
+    shop_id: UUID,
+    category_ids: list[UUID],
+    model_id: UUID | None,
+    after: UUID | None,
+    limit: int,
+) -> list[tuple[UUID, bool]]:
+    matches = [
+        and_(Follow.target_kind == "shop", Follow.target_id == shop_id),
+        and_(Follow.target_kind == "category", Follow.target_id.in_(category_ids)),
+    ]
+    if model_id:
+        matches.append(and_(Follow.target_kind == "device_model", Follow.target_id == model_id))
+    # Muting a shop silences it even when a category or model also matches.
+    muted = select(Follow.user_id).where(
+        Follow.target_kind == "shop", Follow.target_id == shop_id, Follow.promos_muted
+    )
+    query = select(Follow.user_id, Follow.user_id.in_(muted)).where(or_(*matches)).distinct()
+    if after:
+        query = query.where(Follow.user_id > after)
+    rows = await session.execute(query.order_by(Follow.user_id).limit(limit))
+    return [(r[0], bool(r[1])) for r in rows]
 
 
 async def post(session: AsyncSession, post_id: UUID, *, lock: bool = False) -> ShopPost | None:
@@ -155,6 +181,16 @@ async def open_reports(session: AsyncSession, *, limit: int) -> list[tuple[UUID,
         .limit(limit)
     )
     return [(r.post_id, r.reason) for r in rows]
+
+
+async def hidden_posts(session: AsyncSession, *, limit: int) -> list[ShopPost]:
+    rows = await session.execute(
+        select(ShopPost)
+        .where(ShopPost.status == "hidden")
+        .order_by(ShopPost.ended_at.desc(), ShopPost.id)
+        .limit(limit)
+    )
+    return list(rows.scalars())
 
 
 async def reports_of(session: AsyncSession, post_id: UUID) -> list[PostReport]:

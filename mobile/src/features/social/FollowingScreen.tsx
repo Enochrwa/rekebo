@@ -11,7 +11,7 @@ import type { Lang } from './FeedScreen';
 type Follow = components['schemas']['FollowOut'];
 type Category = components['schemas']['CategoryOut'];
 type Kind = Follow['kind'];
-const flatten = (nodes: Category[]): Category[] => nodes.flatMap((n) => [n, ...flatten(n.children ?? [])]);
+export const flatten = (nodes: Category[]): Category[] => nodes.flatMap((n) => [n, ...flatten(n.children ?? [])]);
 
 /** Follow, unfollow and mute. Used by the list here and by the button on a shop's page. */
 export function useFollows() {

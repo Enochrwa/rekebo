@@ -203,6 +203,10 @@ class Settings(BaseSettings):
     follow_limit: int = 200  # per person
     post_retention_days: int = 365  # published posts
     post_removed_retention_days: int = 90  # removed or hidden posts
+    # New arrivals (S30, ADR-0047); behind the same switch as the feed.
+    arrivals_daily_limit: int = 20  # per shop
+    arrival_retention_days: int = 180  # since last change
+    arrival_removed_retention_days: int = 90  # removed or hidden
 
     # --- Staff multi-factor sign-in (S11-02, ADR-0029) -----------------------------------------
     # None = on outside local/test, off inside them (existing role fixtures sign in with a phone

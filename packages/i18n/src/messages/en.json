@@ -470,7 +470,8 @@
     "market": "Used",
     "fleet": "Organisations",
     "cheki": "Cheki",
-    "feed": "Following"
+    "feed": "Following",
+    "arrivals": "New arrivals"
   },
   "wizard": {
     "title": "Open your shop on Rekebo",
@@ -771,7 +772,8 @@
       "sell": "Sell devices",
       "tradeIns": "Trade-ins",
       "fleet": "Group quotes",
-      "posts": "Posts"
+      "posts": "Posts",
+      "arrivals": "New arrivals"
     },
     "quick": "Shortcuts",
     "ownersOnly": "Only owners and managers can use this section."
@@ -1681,6 +1683,21 @@
     },
     "notifications": {
       "no_phone": "Add a verified phone number first."
+    },
+    "arrivals": {
+      "disabled": "New arrivals are not switched on yet.",
+      "not_found": "That item is no longer available.",
+      "time_needs_zone": "Check the sale date and time.",
+      "drop_too_far": "Choose a date within 60 days.",
+      "duplicate_photo": "The same photo is there twice.",
+      "daily_limit": "You have reached today's limit of arrivals.",
+      "already_released": "It is already on sale.",
+      "watch_limit": "Your list is full. Remove something first.",
+      "reason_required": "Say why you are hiding it.",
+      "wrong_category": "Choose a product category.",
+      "sizes_not_used": "Sizes are only for shoes and clothes.",
+      "unknown_model": "That model does not match the category.",
+      "verification_required": "Only verified shops can post arrivals."
     }
   },
   "requests": {
@@ -1896,7 +1913,12 @@
       "cheki_inspector_lapsed": "A job went back to the list because it was not done in time.",
       "cheki_inspector_decided": "Your inspector profile has a decision.",
       "cheki_inspector_expiring": "Your inspector certification ends soon.",
-      "agent_payout_paid": "A payout for your shops has been sent."
+      "agent_payout_paid": "A payout for your shops has been sent.",
+      "arrival_new": "New at {shop}: {title}",
+      "arrival_drop": "Now on sale at {shop}: {title}",
+      "arrival_restock": "Back in stock at {shop}: {title}",
+      "arrival_price_drop": "Lower price at {shop}: {title}",
+      "arrival_upgrade": "A newer model than yours at {shop}: {title}"
     },
     "prefsTitle": "WhatsApp and SMS alerts",
     "prefsIntro": "Nothing is sent unless you turn it on. Every message has a stop link.",
@@ -4573,7 +4595,85 @@
       "empty": "No reported posts.",
       "reason": "Why hide it? The shop will read this.",
       "hide": "Hide post",
-      "dismiss": "Keep post"
+      "dismiss": "Keep post",
+      "restore": "Restore post"
+    }
+  },
+  "arrivals": {
+    "title": "New arrivals",
+    "nav": "New arrivals",
+    "onSale": "On sale",
+    "upcoming": "Coming soon",
+    "search": "Search by name",
+    "category": "Category",
+    "allCategories": "All categories",
+    "anyCondition": "Any condition",
+    "condition": {
+      "new": "New",
+      "refurbished": "Refurbished",
+      "used": "Used"
+    },
+    "conditionLabel": "Condition",
+    "empty": "Nothing here yet.",
+    "followingEmpty": "Nothing new from what you follow.",
+    "inStock": "In stock: {count}",
+    "soldOut": "Sold out",
+    "was": "Was {price}",
+    "sizes": "Sizes: {sizes}",
+    "dropsIn": "On sale in {days} d {hours} h {minutes} min",
+    "dropsAt": "On sale from {date}",
+    "notifyMe": "Notify me",
+    "notifying": "We will tell you. Tap to cancel.",
+    "save": "Save",
+    "saved": "Saved. Tap to remove.",
+    "saveHint": "Saved items tell you when they are restocked or cost less.",
+    "visitShop": "Visit the shop",
+    "signInToSave": "Sign in to save this or to be notified.",
+    "report": "Report this item",
+    "loadMore": "Show more",
+    "mineTitle": "My arrivals",
+    "savedTitle": "Saved and waiting",
+    "savedEmpty": "Save an item or tap Notify me and it shows here.",
+    "fromFollowed": "From what you follow",
+    "browseAll": "Browse all arrivals",
+    "settings": "Alerts",
+    "followAlerts": "Tell me in the app about arrivals from what I follow",
+    "pushNew": "Also send them to my phone",
+    "upgradeSuggestions": "Tell me when my device has a newer model",
+    "capsNote": "At most 3 a day, one per shop, and never to your phone at night.",
+    "upgradeTitle": "You own an older model",
+    "upgradeFor": "Newer than your {device}",
+    "tradeIn": "Trade in your {device}",
+    "shop": {
+      "title": "New arrivals",
+      "new": "Add an arrival",
+      "name": "Name of the item",
+      "description": "Description (optional)",
+      "price": "Price (RWF)",
+      "quantity": "How many in stock",
+      "sizes": "Sizes, separated by commas",
+      "model": "Device model (optional)",
+      "none": "None",
+      "chooseCategory": "Choose a category",
+      "photos": "Photos (1 to 4)",
+      "drop": "Goes on sale later",
+      "dropAt": "Date and time on sale",
+      "dropInHours": "On sale in how many hours?",
+      "publish": "Publish",
+      "published": "Published.",
+      "needVerified": "Only verified shops can post arrivals. Ask for verification first.",
+      "empty": "No arrivals yet.",
+      "update": "Update price and stock",
+      "updated": "Updated.",
+      "interest": "Saved: {saved}, waiting: {reminders}",
+      "interestNote": "Small numbers are shown as 5.",
+      "hidden": "Hidden by Rekebo staff: {reason}",
+      "remove": "Remove",
+      "removeConfirm": "Tap again to remove"
+    },
+    "moderation": {
+      "title": "Reported arrivals",
+      "empty": "No reported arrivals."
     }
   }
 }

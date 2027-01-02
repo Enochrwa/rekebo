@@ -246,6 +246,16 @@ async def test_reports_reach_staff_and_a_hidden_post_leaves_every_feed(
     assert own["items"][0]["status"] == "hidden"
     assert own["items"][0]["hidden_reason"] == "Misleading price"
 
+    # A hidden post stays in the staff queue, so the decision can be undone.
+    queue = (await env.client.get("/v1/admin/posts", headers=auth(admin))).json()
+    item = next(i for i in queue if i["post"]["id"] == post_id)
+    assert (item["status"], item["reasons"]) == ("hidden", [])
+    r = await env.client.post(url, json={"action": "restore"}, headers=auth(admin))
+    assert r.status_code == 204
+    assert [i["post"]["id"] for i in (await _feed(env, fan))["items"]] == [post_id]
+    queue = (await env.client.get("/v1/admin/posts", headers=auth(admin))).json()
+    assert all(i["post"]["id"] != post_id for i in queue)
+
 
 # --- consent to offers ---------------------------------------------------------------------------
 

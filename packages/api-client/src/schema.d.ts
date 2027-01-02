@@ -129,6 +129,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/arrivals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Moderation Queue */
+        get: operations["moderation_queue_v1_admin_arrivals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/arrivals/{arrival_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Moderate */
+        post: operations["moderate_v1_admin_arrivals__arrival_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/audit": {
         parameters: {
             query?: never;
@@ -1868,6 +1902,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/arrivals/{arrival_id}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Report */
+        post: operations["report_v1_arrivals__arrival_id__reports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/auth/csrf": {
         parameters: {
             query?: never;
@@ -2022,6 +2073,42 @@ export interface paths {
         head?: never;
         /** Edit shop details (owner, manager) */
         patch: operations["patch_business_v1_businesses__business_id__patch"];
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/arrivals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Arrivals */
+        get: operations["shop_arrivals_v1_businesses__business_id__arrivals_get"];
+        put?: never;
+        /** Post a new arrival or an upcoming drop (verified shops) */
+        post: operations["create_arrival_v1_businesses__business_id__arrivals_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/businesses/{business_id}/arrivals/{arrival_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Arrival */
+        delete: operations["delete_arrival_v1_businesses__business_id__arrivals__arrival_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Arrival */
+        patch: operations["update_arrival_v1_businesses__business_id__arrivals__arrival_id__patch"];
         trace?: never;
     };
     "/v1/businesses/{business_id}/attribution": {
@@ -4812,6 +4899,120 @@ export interface paths {
         patch: operations["patch_me_v1_me_patch"];
         trace?: never;
     };
+    "/v1/me/arrivals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Followed Arrivals
+         * @description Arrivals from the shops, categories and device models the person follows.
+         */
+        get: operations["followed_arrivals_v1_me_arrivals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/arrivals/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Preferences */
+        get: operations["my_preferences_v1_me_arrivals_preferences_get"];
+        /** Save Preferences */
+        put: operations["save_preferences_v1_me_arrivals_preferences_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/arrivals/upgrades": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Upgrades
+         * @description Nothing is looked up unless the person switched suggestions on.
+         */
+        get: operations["my_upgrades_v1_me_arrivals_upgrades_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/arrivals/watches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Watches */
+        get: operations["my_watches_v1_me_arrivals_watches_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/arrivals/{arrival_id}/reminder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Remind
+         * @description "Notify me" when a drop goes on sale.
+         */
+        put: operations["remind_v1_me_arrivals__arrival_id__reminder_put"];
+        post?: never;
+        /** Unremind */
+        delete: operations["unremind_v1_me_arrivals__arrival_id__reminder_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/arrivals/{arrival_id}/saved": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save */
+        put: operations["save_v1_me_arrivals__arrival_id__saved_put"];
+        post?: never;
+        /** Unsave */
+        delete: operations["unsave_v1_me_arrivals__arrival_id__saved_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/businesses": {
         parameters: {
             query?: never;
@@ -6920,6 +7121,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/arrivals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Browse */
+        get: operations["browse_v1_public_arrivals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/arrivals/{arrival_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Arrival */
+        get: operations["public_arrival_v1_public_arrivals__arrival_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/businesses/{slug}": {
         parameters: {
             query?: never;
@@ -6932,6 +7167,23 @@ export interface paths {
          * @description Anonymous. Only active shops; contact numbers are the owner's choice.
          */
         get: operations["public_business_v1_public_businesses__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/businesses/{slug}/arrivals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shop Public Arrivals */
+        get: operations["shop_public_arrivals_v1_public_businesses__slug__arrivals_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -8070,6 +8322,183 @@ export interface components {
             /** Parent Name */
             parent_name?: string | null;
         };
+        /** ArrivalIn */
+        ArrivalIn: {
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /**
+             * Condition
+             * @enum {string}
+             */
+            condition: "new" | "refurbished" | "used";
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Device Model Id */
+            device_model_id?: string | null;
+            /**
+             * Drops At
+             * @description A future time makes this an upcoming drop
+             */
+            drops_at?: string | null;
+            /**
+             * Lang
+             * @enum {string}
+             */
+            lang: "rw" | "en" | "fr";
+            /** Photo Ids */
+            photo_ids: string[];
+            /**
+             * Price
+             * @description Whole Rwandan francs
+             */
+            price: number;
+            /** Quantity */
+            quantity: number;
+            /**
+             * Sizes
+             * @default []
+             */
+            sizes: string[];
+            /** Title */
+            title: string;
+        };
+        /** ArrivalModerationIn */
+        ArrivalModerationIn: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "hide" | "restore" | "dismiss";
+            /** Reason */
+            reason?: string | null;
+        };
+        /** ArrivalOut */
+        ArrivalOut: {
+            /**
+             * Availability
+             * @enum {string}
+             */
+            availability: "upcoming" | "in_stock" | "sold_out";
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Category Name */
+            category_name: string;
+            /**
+             * Condition
+             * @enum {string}
+             */
+            condition: "new" | "refurbished" | "used";
+            /** Currency */
+            currency: string;
+            /** Description */
+            description: string;
+            /** Device Model Id */
+            device_model_id: string | null;
+            /** Device Model Name */
+            device_model_name: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lang */
+            lang: string;
+            /** Photos */
+            photos: components["schemas"]["ArrivalPhotoOut"][];
+            /**
+             * Previous Price
+             * @description Set only after a real price drop
+             */
+            previous_price: number | null;
+            /** Price */
+            price: number;
+            /** Quantity */
+            quantity: number | null;
+            /**
+             * Released At
+             * Format: date-time
+             */
+            released_at: string;
+            shop: components["schemas"]["ArrivalShopOut"];
+            /** Sizes */
+            sizes: string[];
+            /** Title */
+            title: string;
+        };
+        /** ArrivalPage */
+        ArrivalPage: {
+            /** Items */
+            items: components["schemas"]["ArrivalOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /**
+         * ArrivalPatchIn
+         * @description Only the fields sent are changed.
+         */
+        ArrivalPatchIn: {
+            /** Condition */
+            condition?: ("new" | "refurbished" | "used") | null;
+            /** Description */
+            description?: string | null;
+            /** Drops At */
+            drops_at?: string | null;
+            /** Photo Ids */
+            photo_ids?: string[] | null;
+            /** Price */
+            price?: number | null;
+            /** Quantity */
+            quantity?: number | null;
+            /** Sizes */
+            sizes?: string[] | null;
+            /** Title */
+            title?: string | null;
+        };
+        /** ArrivalPhotoOut */
+        ArrivalPhotoOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Variants */
+            variants: {
+                [key: string]: {
+                    [key: string]: unknown;
+                };
+            };
+        };
+        /** ArrivalReportIn */
+        ArrivalReportIn: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "spam" | "scam" | "offensive" | "not_true" | "other";
+        };
+        /** ArrivalShopOut */
+        ArrivalShopOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Verification Tier */
+            verification_tier: string;
+        };
         /** AskingShopOut */
         AskingShopOut: {
             /** Area Name */
@@ -9147,7 +9576,7 @@ export interface components {
              * Purpose
              * @enum {string}
              */
-            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence" | "listing_photo" | "post_photo";
+            purpose: "shop_logo" | "shop_cover" | "shop_photo" | "request_photo" | "evidence" | "listing_photo" | "post_photo" | "arrival_photo";
             /**
              * Size Bytes
              * @description Exact size of the file
@@ -12339,6 +12768,16 @@ export interface components {
              */
             truth_label: "measured" | "inspected" | "reported" | "manufacturer" | "estimated";
         };
+        /** ModerationArrivalOut */
+        ModerationArrivalOut: {
+            arrival: components["schemas"]["ArrivalOut"];
+            /** Hidden Reason */
+            hidden_reason?: string | null;
+            /** Reasons */
+            reasons: string[];
+            /** Status */
+            status: string;
+        };
         /** ModerationIn */
         ModerationIn: {
             /** Reason */
@@ -13430,6 +13869,24 @@ export interface components {
             slug: string;
             /** Verification Tier */
             verification_tier: string;
+        };
+        /** PreferencesIO */
+        PreferencesIO: {
+            /**
+             * Follow Alerts
+             * @description Tell me in the app about arrivals from what I follow
+             */
+            follow_alerts: boolean;
+            /**
+             * Push New
+             * @description Also send those to my phone
+             */
+            push_new: boolean;
+            /**
+             * Upgrade Suggestions
+             * @description Tell me when my device has a newer model
+             */
+            upgrade_suggestions: boolean;
         };
         /** PreferencesIn */
         PreferencesIn: {
@@ -15147,6 +15604,27 @@ export interface components {
              */
             value_included: boolean;
         };
+        /** ShopArrivalOut */
+        ShopArrivalOut: {
+            arrival: components["schemas"]["ArrivalOut"];
+            /** Hidden Reason */
+            hidden_reason?: string | null;
+            /** Reminders */
+            reminders: number;
+            /** Saved */
+            saved: number;
+            /** Status */
+            status: string;
+        };
+        /** ShopArrivalPage */
+        ShopArrivalPage: {
+            /** Can Post */
+            can_post: boolean;
+            /** Items */
+            items: components["schemas"]["ShopArrivalOut"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** ShopCardOut */
         ShopCardOut: {
             /** Area Name */
@@ -16496,6 +16974,24 @@ export interface components {
             /** Serial */
             serial?: string | null;
         };
+        /** UpgradeList */
+        UpgradeList: {
+            /** Enabled */
+            enabled: boolean;
+            /** Items */
+            items: components["schemas"]["UpgradeOut"][];
+        };
+        /** UpgradeOut */
+        UpgradeOut: {
+            arrival: components["schemas"]["ArrivalOut"];
+            /**
+             * Device Id
+             * Format: uuid
+             */
+            device_id: string;
+            /** Device Name */
+            device_name: string;
+        };
         /** UpgradeTargetOut */
         UpgradeTargetOut: {
             /** Available */
@@ -16816,6 +17312,71 @@ export interface components {
              * @enum {string}
              */
             state: "none" | "pending" | "active" | "expired";
+        };
+        /** WatchList */
+        WatchList: {
+            /** Items */
+            items: components["schemas"]["WatchedArrivalOut"][];
+        };
+        /** WatchedArrivalOut */
+        WatchedArrivalOut: {
+            /**
+             * Availability
+             * @enum {string}
+             */
+            availability: "upcoming" | "in_stock" | "sold_out";
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Category Name */
+            category_name: string;
+            /**
+             * Condition
+             * @enum {string}
+             */
+            condition: "new" | "refurbished" | "used";
+            /** Currency */
+            currency: string;
+            /** Description */
+            description: string;
+            /** Device Model Id */
+            device_model_id: string | null;
+            /** Device Model Name */
+            device_model_name: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lang */
+            lang: string;
+            /** Photos */
+            photos: components["schemas"]["ArrivalPhotoOut"][];
+            /**
+             * Previous Price
+             * @description Set only after a real price drop
+             */
+            previous_price: number | null;
+            /** Price */
+            price: number;
+            /** Quantity */
+            quantity: number | null;
+            /**
+             * Released At
+             * Format: date-time
+             */
+            released_at: string;
+            /** Reminder */
+            reminder: boolean;
+            /** Saved */
+            saved: boolean;
+            shop: components["schemas"]["ArrivalShopOut"];
+            /** Sizes */
+            sizes: string[];
+            /** Title */
+            title: string;
         };
         /** WeekOut */
         WeekOut: {
@@ -17262,6 +17823,70 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["AgentPayoutOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    moderation_queue_v1_admin_arrivals_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModerationArrivalOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    moderate_v1_admin_arrivals__arrival_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                arrival_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArrivalModerationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -20588,6 +21213,39 @@ export interface operations {
             };
         };
     };
+    report_v1_arrivals__arrival_id__reports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                arrival_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArrivalReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     csrf_v1_auth_csrf_get: {
         parameters: {
             query?: never;
@@ -20874,6 +21532,148 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BusinessOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_arrivals_v1_businesses__business_id__arrivals_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopArrivalPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_arrival_v1_businesses__business_id__arrivals_post: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArrivalIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopArrivalOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_arrival_v1_businesses__business_id__arrivals__arrival_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+                arrival_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_arrival_v1_businesses__business_id__arrivals__arrival_id__patch: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+                arrival_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArrivalPatchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopArrivalOut"];
                 };
             };
             /** @description Validation Error */
@@ -27257,6 +28057,271 @@ export interface operations {
             };
         };
     };
+    followed_arrivals_v1_me_arrivals_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+                upcoming?: boolean;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArrivalPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_preferences_v1_me_arrivals_preferences_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreferencesIO"];
+                };
+            };
+        };
+    };
+    save_preferences_v1_me_arrivals_preferences_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreferencesIO"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreferencesIO"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_upgrades_v1_me_arrivals_upgrades_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UpgradeList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_watches_v1_me_arrivals_watches_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remind_v1_me_arrivals__arrival_id__reminder_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                arrival_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unremind_v1_me_arrivals__arrival_id__reminder_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                arrival_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_v1_me_arrivals__arrival_id__saved_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                arrival_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unsave_v1_me_arrivals__arrival_id__saved_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                arrival_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     my_businesses_v1_me_businesses_get: {
         parameters: {
             query?: never;
@@ -31805,6 +32870,76 @@ export interface operations {
             };
         };
     };
+    browse_v1_public_arrivals_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+                category_id?: string | null;
+                condition?: ("new" | "refurbished" | "used") | null;
+                q?: string | null;
+                upcoming?: boolean;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArrivalPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    public_arrival_v1_public_arrivals__arrival_id__get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                arrival_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArrivalOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     public_business_v1_public_businesses__slug__get: {
         parameters: {
             query?: {
@@ -31826,6 +32961,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublicBusinessOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shop_public_arrivals_v1_public_businesses__slug__arrivals_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+                upcoming?: boolean;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArrivalPage"];
                 };
             };
             /** @description Validation Error */

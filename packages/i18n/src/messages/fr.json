@@ -470,7 +470,8 @@
     "market": "Occasion",
     "fleet": "Organisations",
     "cheki": "Cheki",
-    "feed": "Abonnements"
+    "feed": "Abonnements",
+    "arrivals": "Nouveautés"
   },
   "wizard": {
     "title": "Ouvrez votre boutique sur Rekebo",
@@ -771,7 +772,8 @@
       "sell": "Vendre des appareils",
       "tradeIns": "Reprises",
       "fleet": "Devis groupés",
-      "posts": "Publications"
+      "posts": "Publications",
+      "arrivals": "Nouveautés"
     },
     "quick": "Raccourcis",
     "ownersOnly": "Seuls les propriétaires et gérants peuvent utiliser cette section."
@@ -1681,6 +1683,21 @@
     },
     "notifications": {
       "no_phone": "Ajoutez d’abord un numéro vérifié."
+    },
+    "arrivals": {
+      "disabled": "Les nouveautés ne sont pas encore activées.",
+      "not_found": "Cet article n'est plus disponible.",
+      "time_needs_zone": "Vérifiez la date et l'heure de vente.",
+      "drop_too_far": "Choisissez une date dans les 60 jours.",
+      "duplicate_photo": "La même photo apparaît deux fois.",
+      "daily_limit": "Vous avez atteint la limite du jour.",
+      "already_released": "Il est déjà en vente.",
+      "watch_limit": "Votre liste est pleine. Retirez d'abord un article.",
+      "reason_required": "Indiquez pourquoi vous le masquez.",
+      "wrong_category": "Choisissez une catégorie de produit.",
+      "sizes_not_used": "Les tailles sont réservées aux chaussures et vêtements.",
+      "unknown_model": "Ce modèle ne correspond pas à la catégorie.",
+      "verification_required": "Seules les boutiques vérifiées peuvent publier."
     }
   },
   "requests": {
@@ -1896,7 +1913,12 @@
       "cheki_inspector_lapsed": "Une mission non réalisée a été remise en liste.",
       "cheki_inspector_decided": "Décision sur votre profil d’inspecteur.",
       "cheki_inspector_expiring": "Votre certification expire bientôt.",
-      "agent_payout_paid": "Un paiement pour vos boutiques a été envoyé."
+      "agent_payout_paid": "Un paiement pour vos boutiques a été envoyé.",
+      "arrival_new": "Nouveau chez {shop} : {title}",
+      "arrival_drop": "En vente chez {shop} : {title}",
+      "arrival_restock": "De retour chez {shop} : {title}",
+      "arrival_price_drop": "Prix en baisse chez {shop} : {title}",
+      "arrival_upgrade": "Un modèle plus récent chez {shop} : {title}"
     },
     "prefsTitle": "Alertes WhatsApp et SMS",
     "prefsIntro": "Rien n’est envoyé sans votre accord. Chaque message contient un lien d’arrêt.",
@@ -4573,7 +4595,85 @@
       "empty": "Aucune publication signalée.",
       "reason": "Pourquoi la masquer ? L’atelier le lira.",
       "hide": "Masquer",
-      "dismiss": "Conserver"
+      "dismiss": "Conserver",
+      "restore": "Rétablir la publication"
+    }
+  },
+  "arrivals": {
+    "title": "Nouveautés",
+    "nav": "Nouveautés",
+    "onSale": "En vente",
+    "upcoming": "Bientôt",
+    "search": "Rechercher par nom",
+    "category": "Catégorie",
+    "allCategories": "Toutes les catégories",
+    "anyCondition": "Tous les états",
+    "condition": {
+      "new": "Neuf",
+      "refurbished": "Reconditionné",
+      "used": "Occasion"
+    },
+    "conditionLabel": "État",
+    "empty": "Rien pour le moment.",
+    "followingEmpty": "Rien de nouveau dans vos abonnements.",
+    "inStock": "En stock : {count}",
+    "soldOut": "Épuisé",
+    "was": "Avant : {price}",
+    "sizes": "Tailles : {sizes}",
+    "dropsIn": "En vente dans {days} j {hours} h {minutes} min",
+    "dropsAt": "En vente à partir du {date}",
+    "notifyMe": "Prévenez-moi",
+    "notifying": "Nous vous préviendrons. Touchez pour annuler.",
+    "save": "Enregistrer",
+    "saved": "Enregistré. Touchez pour retirer.",
+    "saveHint": "Vous serez prévenu du retour en stock ou d'une baisse de prix.",
+    "visitShop": "Voir la boutique",
+    "signInToSave": "Connectez-vous pour enregistrer ou être prévenu.",
+    "report": "Signaler cet article",
+    "loadMore": "Afficher plus",
+    "mineTitle": "Mes nouveautés",
+    "savedTitle": "Enregistrés et attendus",
+    "savedEmpty": "Enregistrez un article ou touchez Prévenez-moi : il apparaîtra ici.",
+    "fromFollowed": "De vos abonnements",
+    "browseAll": "Voir toutes les nouveautés",
+    "settings": "Alertes",
+    "followAlerts": "Me prévenir dans l'application des nouveautés de mes abonnements",
+    "pushNew": "Les envoyer aussi sur mon téléphone",
+    "upgradeSuggestions": "Me prévenir quand un modèle plus récent existe",
+    "capsNote": "Au plus 3 par jour, une par boutique, et jamais sur votre téléphone la nuit.",
+    "upgradeTitle": "Vous avez un modèle plus ancien",
+    "upgradeFor": "Plus récent que votre {device}",
+    "tradeIn": "Faire reprendre votre {device}",
+    "shop": {
+      "title": "Nouveautés",
+      "new": "Ajouter une nouveauté",
+      "name": "Nom de l'article",
+      "description": "Description (facultatif)",
+      "price": "Prix (RWF)",
+      "quantity": "Quantité en stock",
+      "sizes": "Tailles, séparées par des virgules",
+      "model": "Modèle d'appareil (facultatif)",
+      "none": "Aucun",
+      "chooseCategory": "Choisir une catégorie",
+      "photos": "Photos (1 à 4)",
+      "drop": "Mise en vente plus tard",
+      "dropAt": "Date et heure de mise en vente",
+      "dropInHours": "Mise en vente dans combien d'heures ?",
+      "publish": "Publier",
+      "published": "Publié.",
+      "needVerified": "Seules les boutiques vérifiées peuvent publier. Demandez d'abord la vérification.",
+      "empty": "Aucune nouveauté pour le moment.",
+      "update": "Mettre à jour le prix et le stock",
+      "updated": "Mis à jour.",
+      "interest": "Enregistré : {saved}, en attente : {reminders}",
+      "interestNote": "Les petits nombres sont affichés comme 5.",
+      "hidden": "Masqué par l'équipe Rekebo : {reason}",
+      "remove": "Retirer",
+      "removeConfirm": "Touchez encore pour retirer"
+    },
+    "moderation": {
+      "title": "Nouveautés signalées",
+      "empty": "Aucune nouveauté signalée."
     }
   }
 }

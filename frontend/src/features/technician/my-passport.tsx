@@ -75,7 +75,7 @@ function Editor({ mine }: { mine: Mine }) {
         <Field label={tt('since')} inputMode="numeric" value={year} onChange={(e) => setYear(e.target.value.replace(/\D/g, '').slice(0, 4))} />
         <fieldset className="space-y-1"><legend className="text-sm font-medium">{tt('skills')}</legend>
           <div className="flex flex-wrap gap-2">
-            {(cats.data ?? []).map((c) => <button key={c.id} type="button" aria-pressed={skills.includes(c.id)} onClick={() => setSkills(toggle(skills, c.id))} className={`min-h-12 rounded-lg px-3 text-sm ${skills.includes(c.id) ? 'bg-teal-600 text-white' : 'bg-gray-100'}`}>{c.name}</button>)}
+            {(cats.data ?? []).filter((c) => c.kind !== 'product').map((c) => <button key={c.id} type="button" aria-pressed={skills.includes(c.id)} onClick={() => setSkills(toggle(skills, c.id))} className={`min-h-12 rounded-lg px-3 text-sm ${skills.includes(c.id) ? 'bg-teal-600 text-white' : 'bg-gray-100'}`}>{c.name}</button>)}
           </div>
         </fieldset>
         <fieldset className="space-y-1"><legend className="text-sm font-medium">{tt('languages')}</legend>

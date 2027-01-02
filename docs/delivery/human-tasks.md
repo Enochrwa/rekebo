@@ -132,3 +132,7 @@ Passkeys (second factor on the device itself) were left out of Sprint 11 on purp
 | H-115 | Walk follow, post, feed, consent and stop on a real Android phone, then decide when to set `SOCIAL_ENABLED` | Founder | Release confidence | Steps pass; flag decided | open |
 | H-116 | Check the Ubudozi name and sewn-crack mark for existing trademarks, and commission a final logo | Founder | Public brand claims | Search recorded; logo delivered | open |
 | H-117 | Test the design on real low-end Android phones with shop owners and customers in Kigali | Founder | S36 exit | Findings written down and fixed or scheduled | open |
+| H-118 | Revoke the GitHub token pasted in chat for Sprint 30 (and every earlier one still open, see H-103 and H-111) | Founder | Repository safety | Token deleted in GitHub settings | open |
+| H-119 | Translate the Sprint 30 strings and category names into Kinyarwanda; check the French | Founder + copywriter | rw users | No `[rw-todo]` under `arrivals` | open |
+| H-120 | Walk publish, drop, notify, save, price drop and suggestion on a real Android phone, with photos | Founder | Setting `SOCIAL_ENABLED` | Steps pass; push received | open |
+| H-121 | Curate release years on published device model profiles | Founder + curator | Upgrade suggestions | Pilot models have a year | open |

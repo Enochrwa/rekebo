@@ -1137,6 +1137,511 @@
         "title": "AreaRef",
         "type": "object"
       },
+      "ArrivalIn": {
+        "properties": {
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "condition": {
+            "enum": [
+              "new",
+              "refurbished",
+              "used"
+            ],
+            "title": "Condition",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 800,
+            "title": "Description",
+            "type": "string"
+          },
+          "device_model_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Model Id"
+          },
+          "drops_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A future time makes this an upcoming drop",
+            "title": "Drops At"
+          },
+          "lang": {
+            "enum": [
+              "rw",
+              "en",
+              "fr"
+            ],
+            "title": "Lang",
+            "type": "string"
+          },
+          "photo_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Photo Ids",
+            "type": "array"
+          },
+          "price": {
+            "description": "Whole Rwandan francs",
+            "exclusiveMinimum": 0.0,
+            "maximum": 1000000000.0,
+            "title": "Price",
+            "type": "integer"
+          },
+          "quantity": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "sizes": {
+            "default": [],
+            "items": {
+              "maxLength": 12,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Sizes",
+            "type": "array"
+          },
+          "title": {
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category_id",
+          "title",
+          "lang",
+          "condition",
+          "price",
+          "quantity",
+          "photo_ids"
+        ],
+        "title": "ArrivalIn",
+        "type": "object"
+      },
+      "ArrivalModerationIn": {
+        "properties": {
+          "action": {
+            "enum": [
+              "hide",
+              "restore",
+              "dismiss"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "ArrivalModerationIn",
+        "type": "object"
+      },
+      "ArrivalOut": {
+        "properties": {
+          "availability": {
+            "enum": [
+              "upcoming",
+              "in_stock",
+              "sold_out"
+            ],
+            "title": "Availability",
+            "type": "string"
+          },
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "condition": {
+            "enum": [
+              "new",
+              "refurbished",
+              "used"
+            ],
+            "title": "Condition",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "device_model_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Model Id"
+          },
+          "device_model_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Model Name"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lang": {
+            "title": "Lang",
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/ArrivalPhotoOut"
+            },
+            "title": "Photos",
+            "type": "array"
+          },
+          "previous_price": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set only after a real price drop",
+            "title": "Previous Price"
+          },
+          "price": {
+            "title": "Price",
+            "type": "integer"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "released_at": {
+            "format": "date-time",
+            "title": "Released At",
+            "type": "string"
+          },
+          "shop": {
+            "$ref": "#/components/schemas/ArrivalShopOut"
+          },
+          "sizes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sizes",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "shop",
+          "category_id",
+          "category_name",
+          "device_model_id",
+          "device_model_name",
+          "title",
+          "description",
+          "lang",
+          "condition",
+          "price",
+          "previous_price",
+          "currency",
+          "quantity",
+          "sizes",
+          "photos",
+          "availability",
+          "released_at"
+        ],
+        "title": "ArrivalOut",
+        "type": "object"
+      },
+      "ArrivalPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ArrivalOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ArrivalPage",
+        "type": "object"
+      },
+      "ArrivalPatchIn": {
+        "description": "Only the fields sent are changed.",
+        "properties": {
+          "condition": {
+            "anyOf": [
+              {
+                "enum": [
+                  "new",
+                  "refurbished",
+                  "used"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 800,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "drops_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Drops At"
+          },
+          "photo_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo Ids"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "description": "Whole Rwandan francs",
+                "exclusiveMinimum": 0.0,
+                "maximum": 1000000000.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "maximum": 10000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "sizes": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 12,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sizes"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 3,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "title": "ArrivalPatchIn",
+        "type": "object"
+      },
+      "ArrivalPhotoOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "variants": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Variants",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "variants"
+        ],
+        "title": "ArrivalPhotoOut",
+        "type": "object"
+      },
+      "ArrivalReportIn": {
+        "properties": {
+          "reason": {
+            "enum": [
+              "spam",
+              "scam",
+              "offensive",
+              "not_true",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "ArrivalReportIn",
+        "type": "object"
+      },
+      "ArrivalShopOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "verification_tier": {
+            "title": "Verification Tier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "verification_tier"
+        ],
+        "title": "ArrivalShopOut",
+        "type": "object"
+      },
       "AskingShopOut": {
         "properties": {
           "area_name": {
@@ -4228,7 +4733,8 @@
               "request_photo",
               "evidence",
               "listing_photo",
-              "post_photo"
+              "post_photo",
+              "arrival_photo"
             ],
             "title": "Purpose",
             "type": "string"
@@ -13196,6 +13702,42 @@
         "title": "ModelSummaryOut",
         "type": "object"
       },
+      "ModerationArrivalOut": {
+        "properties": {
+          "arrival": {
+            "$ref": "#/components/schemas/ArrivalOut"
+          },
+          "hidden_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hidden Reason"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "arrival",
+          "status",
+          "reasons"
+        ],
+        "title": "ModerationArrivalOut",
+        "type": "object"
+      },
       "ModerationIn": {
         "properties": {
           "reason": {
@@ -16086,6 +16628,32 @@
           "verification_tier"
         ],
         "title": "PostShopOut",
+        "type": "object"
+      },
+      "PreferencesIO": {
+        "properties": {
+          "follow_alerts": {
+            "description": "Tell me in the app about arrivals from what I follow",
+            "title": "Follow Alerts",
+            "type": "boolean"
+          },
+          "push_new": {
+            "description": "Also send those to my phone",
+            "title": "Push New",
+            "type": "boolean"
+          },
+          "upgrade_suggestions": {
+            "description": "Tell me when my device has a newer model",
+            "title": "Upgrade Suggestions",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "follow_alerts",
+          "push_new",
+          "upgrade_suggestions"
+        ],
+        "title": "PreferencesIO",
         "type": "object"
       },
       "PreferencesIn": {
@@ -20827,6 +21395,76 @@
         "title": "SharedPassportOut",
         "type": "object"
       },
+      "ShopArrivalOut": {
+        "properties": {
+          "arrival": {
+            "$ref": "#/components/schemas/ArrivalOut"
+          },
+          "hidden_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hidden Reason"
+          },
+          "reminders": {
+            "title": "Reminders",
+            "type": "integer"
+          },
+          "saved": {
+            "title": "Saved",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "arrival",
+          "status",
+          "saved",
+          "reminders"
+        ],
+        "title": "ShopArrivalOut",
+        "type": "object"
+      },
+      "ShopArrivalPage": {
+        "properties": {
+          "can_post": {
+            "title": "Can Post",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ShopArrivalOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items",
+          "can_post"
+        ],
+        "title": "ShopArrivalPage",
+        "type": "object"
+      },
       "ShopCardOut": {
         "properties": {
           "area_name": {
@@ -24703,6 +25341,50 @@
         "title": "UpdateDeviceIn",
         "type": "object"
       },
+      "UpgradeList": {
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/UpgradeOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "enabled",
+          "items"
+        ],
+        "title": "UpgradeList",
+        "type": "object"
+      },
+      "UpgradeOut": {
+        "properties": {
+          "arrival": {
+            "$ref": "#/components/schemas/ArrivalOut"
+          },
+          "device_id": {
+            "format": "uuid",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "device_name": {
+            "title": "Device Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "device_id",
+          "device_name",
+          "arrival"
+        ],
+        "title": "UpgradeOut",
+        "type": "object"
+      },
       "UpgradeTargetOut": {
         "properties": {
           "available": {
@@ -25584,6 +26266,178 @@
           "ends_at"
         ],
         "title": "WarrantyOut",
+        "type": "object"
+      },
+      "WatchList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WatchedArrivalOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "WatchList",
+        "type": "object"
+      },
+      "WatchedArrivalOut": {
+        "properties": {
+          "availability": {
+            "enum": [
+              "upcoming",
+              "in_stock",
+              "sold_out"
+            ],
+            "title": "Availability",
+            "type": "string"
+          },
+          "category_id": {
+            "format": "uuid",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "condition": {
+            "enum": [
+              "new",
+              "refurbished",
+              "used"
+            ],
+            "title": "Condition",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "device_model_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Model Id"
+          },
+          "device_model_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Model Name"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lang": {
+            "title": "Lang",
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "$ref": "#/components/schemas/ArrivalPhotoOut"
+            },
+            "title": "Photos",
+            "type": "array"
+          },
+          "previous_price": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set only after a real price drop",
+            "title": "Previous Price"
+          },
+          "price": {
+            "title": "Price",
+            "type": "integer"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "released_at": {
+            "format": "date-time",
+            "title": "Released At",
+            "type": "string"
+          },
+          "reminder": {
+            "title": "Reminder",
+            "type": "boolean"
+          },
+          "saved": {
+            "title": "Saved",
+            "type": "boolean"
+          },
+          "shop": {
+            "$ref": "#/components/schemas/ArrivalShopOut"
+          },
+          "sizes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sizes",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "shop",
+          "category_id",
+          "category_name",
+          "device_model_id",
+          "device_model_name",
+          "title",
+          "description",
+          "lang",
+          "condition",
+          "price",
+          "previous_price",
+          "currency",
+          "quantity",
+          "sizes",
+          "photos",
+          "availability",
+          "released_at",
+          "saved",
+          "reminder"
+        ],
+        "title": "WatchedArrivalOut",
         "type": "object"
       },
       "WeekOut": {
@@ -26526,6 +27380,100 @@
         "summary": "Pay Payout",
         "tags": [
           "city-ops"
+        ]
+      }
+    },
+    "/v1/admin/arrivals": {
+      "get": {
+        "operationId": "moderation_queue_v1_admin_arrivals_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "en",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ModerationArrivalOut"
+                  },
+                  "title": "Response Moderation Queue V1 Admin Arrivals Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Moderation Queue",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/arrivals/{arrival_id}": {
+      "post": {
+        "operationId": "moderate_v1_admin_arrivals__arrival_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "arrival_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Arrival Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArrivalModerationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Moderate",
+        "tags": [
+          "admin"
         ]
       }
     },
@@ -31620,6 +32568,52 @@
         ]
       }
     },
+    "/v1/arrivals/{arrival_id}/reports": {
+      "post": {
+        "operationId": "report_v1_arrivals__arrival_id__reports_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "arrival_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Arrival Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArrivalReportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Report",
+        "tags": [
+          "arrivals"
+        ]
+      }
+    },
     "/v1/auth/csrf": {
       "get": {
         "description": "Returns the token matching the httpOnly `rekebo_csrf` cookie so a reloaded SPA can call `/auth/refresh`. Safe: CORS only lets the configured web origin read the response.",
@@ -32136,6 +33130,277 @@
         "summary": "Edit shop details (owner, manager)",
         "tags": [
           "businesses"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/arrivals": {
+      "get": {
+        "operationId": "shop_arrivals_v1_businesses__business_id__arrivals_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 12,
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopArrivalPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Arrivals",
+        "tags": [
+          "arrivals"
+        ]
+      },
+      "post": {
+        "operationId": "create_arrival_v1_businesses__business_id__arrivals_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArrivalIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopArrivalOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post a new arrival or an upcoming drop (verified shops)",
+        "tags": [
+          "arrivals"
+        ]
+      }
+    },
+    "/v1/businesses/{business_id}/arrivals/{arrival_id}": {
+      "delete": {
+        "operationId": "delete_arrival_v1_businesses__business_id__arrivals__arrival_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "arrival_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Arrival Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Arrival",
+        "tags": [
+          "arrivals"
+        ]
+      },
+      "patch": {
+        "operationId": "update_arrival_v1_businesses__business_id__arrivals__arrival_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "arrival_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Arrival Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArrivalPatchIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopArrivalOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Arrival",
+        "tags": [
+          "arrivals"
         ]
       }
     },
@@ -43988,6 +45253,379 @@
         ]
       }
     },
+    "/v1/me/arrivals": {
+      "get": {
+        "description": "Arrivals from the shops, categories and device models the person follows.",
+        "operationId": "followed_arrivals_v1_me_arrivals_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "upcoming",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Upcoming",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 12,
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArrivalPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Followed Arrivals",
+        "tags": [
+          "arrivals"
+        ]
+      }
+    },
+    "/v1/me/arrivals/preferences": {
+      "get": {
+        "operationId": "my_preferences_v1_me_arrivals_preferences_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreferencesIO"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "My Preferences",
+        "tags": [
+          "arrivals"
+        ]
+      },
+      "put": {
+        "operationId": "save_preferences_v1_me_arrivals_preferences_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreferencesIO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreferencesIO"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Preferences",
+        "tags": [
+          "arrivals"
+        ]
+      }
+    },
+    "/v1/me/arrivals/upgrades": {
+      "get": {
+        "description": "Nothing is looked up unless the person switched suggestions on.",
+        "operationId": "my_upgrades_v1_me_arrivals_upgrades_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpgradeList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Upgrades",
+        "tags": [
+          "arrivals"
+        ]
+      }
+    },
+    "/v1/me/arrivals/watches": {
+      "get": {
+        "operationId": "my_watches_v1_me_arrivals_watches_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WatchList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "My Watches",
+        "tags": [
+          "arrivals"
+        ]
+      }
+    },
+    "/v1/me/arrivals/{arrival_id}/reminder": {
+      "delete": {
+        "operationId": "unremind_v1_me_arrivals__arrival_id__reminder_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "arrival_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Arrival Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Unremind",
+        "tags": [
+          "arrivals"
+        ]
+      },
+      "put": {
+        "description": "\"Notify me\" when a drop goes on sale.",
+        "operationId": "remind_v1_me_arrivals__arrival_id__reminder_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "arrival_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Arrival Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Remind",
+        "tags": [
+          "arrivals"
+        ]
+      }
+    },
+    "/v1/me/arrivals/{arrival_id}/saved": {
+      "delete": {
+        "operationId": "unsave_v1_me_arrivals__arrival_id__saved_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "arrival_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Arrival Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Unsave",
+        "tags": [
+          "arrivals"
+        ]
+      },
+      "put": {
+        "operationId": "save_v1_me_arrivals__arrival_id__saved_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "arrival_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Arrival Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save",
+        "tags": [
+          "arrivals"
+        ]
+      }
+    },
     "/v1/me/businesses": {
       "get": {
         "operationId": "my_businesses_v1_me_businesses_get",
@@ -51355,6 +52993,198 @@
         ]
       }
     },
+    "/v1/public/arrivals": {
+      "get": {
+        "operationId": "browse_v1_public_arrivals_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "condition",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "new",
+                    "refurbished",
+                    "used"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Condition"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 60,
+                  "minLength": 2,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "upcoming",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Upcoming",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 12,
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArrivalPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Browse",
+        "tags": [
+          "arrivals"
+        ]
+      }
+    },
+    "/v1/public/arrivals/{arrival_id}": {
+      "get": {
+        "operationId": "public_arrival_v1_public_arrivals__arrival_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "arrival_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Arrival Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArrivalOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Public Arrival",
+        "tags": [
+          "arrivals"
+        ]
+      }
+    },
     "/v1/public/businesses/{slug}": {
       "get": {
         "description": "Anonymous. Only active shops; contact numbers are the owner's choice.",
@@ -51408,6 +53238,81 @@
         "summary": "Public Duka page data",
         "tags": [
           "public"
+        ]
+      }
+    },
+    "/v1/public/businesses/{slug}/arrivals": {
+      "get": {
+        "operationId": "shop_public_arrivals_v1_public_businesses__slug__arrivals_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "upcoming",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Upcoming",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 6,
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArrivalPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Shop Public Arrivals",
+        "tags": [
+          "arrivals"
         ]
       }
     },

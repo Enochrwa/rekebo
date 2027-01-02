@@ -2,6 +2,7 @@ import { Hills } from '../../components/ui/hills';
 import { directionsUrl, telHref, whatsappChat } from '../shop/share';
 import { openStatus, weekdayName } from '../shop/hours';
 import { PublicReviewsSection, type PublicReviews } from '../reviews/public-reviews';
+import { PublicArrivalsSection, type PublicArrivals } from '../arrivals/public-arrivals';
 import { PublicNewsSection, type PublicNews } from '../social/public-news';
 import { Catalogue, type PublicItem } from './catalogue';
 import type { PublicBusiness } from './meta';
@@ -20,7 +21,7 @@ function srcSet(v: Variants, names: string[]): string | undefined {
  * The public Duka page. Deliberately a plain server component with no client JS: it must load fast
  * on a 3G phone (budget ≤ 150 KB first load) and be fully usable if scripts never arrive.
  */
-export function DukaView({ biz, t, locale, now, items = [], nextCursor = null, reviews = null, news = null }: { biz: PublicBusiness; t: T; locale: string; now: Date; items?: PublicItem[]; nextCursor?: string | null; reviews?: PublicReviews | null; news?: PublicNews | null }) {
+export function DukaView({ biz, t, locale, now, items = [], nextCursor = null, reviews = null, news = null, arrivals = null, drops = null }: { biz: PublicBusiness; t: T; locale: string; now: Date; items?: PublicItem[]; nextCursor?: string | null; reviews?: PublicReviews | null; news?: PublicNews | null; arrivals?: PublicArrivals | null; drops?: PublicArrivals | null }) {
   const cover = variants(biz.cover);
   const logo = variants(biz.logo);
   const status = openStatus(biz.hours, biz.timezone, now);
@@ -87,6 +88,7 @@ export function DukaView({ biz, t, locale, now, items = [], nextCursor = null, r
         </section>
       ) : null}
 
+      <PublicArrivalsSection onSale={arrivals} coming={drops} t={t} />
       {news ? <PublicNewsSection data={news} slug={biz.slug} t={t} /> : null}
       <Catalogue items={items} nextCursor={nextCursor} slug={biz.slug} t={t} locale={locale} now={now} />
       {reviews ? <PublicReviewsSection data={reviews} t={t} /> : null}

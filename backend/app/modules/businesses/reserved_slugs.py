@@ -30,6 +30,7 @@ ROUTES = frozenset(
         "agent",
         "api",
         "app",
+        "arrivals",
         "assets",
         "auth",
         "billing",

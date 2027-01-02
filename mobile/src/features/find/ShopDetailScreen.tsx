@@ -6,6 +6,7 @@ import { call } from '@/lib/call';
 import { callShop, whatsappShop } from '@/lib/contact';
 import { useI18n } from '@/lib/i18n';
 import { useFlags } from '@/lib/client-config';
+import { ShopArrivalsStrip } from '@/features/arrivals/ShopArrivalsStrip';
 import { FollowShopButton } from '@/features/social/FollowingScreen';
 import { formatPrice, freshnessInfo, type Freshness } from '@/lib/search';
 import { Button, Card, Chip, EmptyState, Heading, Loading, Muted, RetryBlock, TierBadge, FreshnessChip, useTheme } from '@/ui';
@@ -57,6 +58,7 @@ export function ShopDetailScreen({ slug }: { slug: string }) {
         <View style={{ flex: 1 }}><Button title={t('mobile.contact.whatsapp')} variant="secondary" disabled={!wa} onPress={() => void whatsappShop(wa)} testID="detail-wa" /></View>
       </View>
       {feed ? <FollowShopButton slug={slug} /> : null}
+      {feed ? <ShopArrivalsStrip slug={slug} /> : null}
       <Heading>{t('mobile.detail.catalogue')}</Heading>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         <Chip label={t('mobile.find.any')} selected={!type} onPress={() => setType(null)} />

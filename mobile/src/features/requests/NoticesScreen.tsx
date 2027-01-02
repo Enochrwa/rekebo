@@ -48,7 +48,7 @@ export function NoticesScreen() {
       {items.map((n) => {
         const text = t(`notices.kinds.${n.kind.replace('.', '_')}${n.kind === 'message.new' ? (n.params['business_id'] ? '_shop' : '_customer') : ''}`, {
           code: String(n.params['code'] ?? ''), customers: String(n.params['customers'] ?? ''), item: String(n.params['item'] ?? ''), district: String(n.params['district'] ?? ''),
-          count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''), amount: String(n.params['amount'] ?? ''),
+          count: Number(n.params['count'] ?? 0), shop: String(n.params['shop'] ?? ''), title: String(n.params['title'] ?? ''), amount: String(n.params['amount'] ?? ''),
           date: noticeDate(n.params['date']), target: Number(n.params['target'] ?? 0),
         });
         return (

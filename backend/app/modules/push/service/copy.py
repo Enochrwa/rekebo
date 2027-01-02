@@ -124,6 +124,26 @@ _BY_PREFIX: Mapping[str, Words] = {
         "en": ("Your part request", "A supplier answered or your request changed."),
         "fr": ("Votre demande de pièce", "Un fournisseur a répondu ou la demande a changé."),
     },
+    "arrival.restock": {
+        "rw": ("Byongeye kuboneka", "[rw-todo] Icyo wabitse cyongeye kuboneka."),
+        "en": ("Back in stock", "Something you saved is back in stock."),
+        "fr": ("De retour en stock", "Un article enregistré est de nouveau en stock."),
+    },
+    "arrival.price_drop": {
+        "rw": ("Igiciro cyagabanutse", "[rw-todo] Igiciro cy'icyo wabitse cyagabanutse."),
+        "en": ("Price drop", "Something you saved now costs less."),
+        "fr": ("Baisse de prix", "Un article enregistré coûte moins cher."),
+    },
+    "arrival.drop": {
+        "rw": ("Byageze", "[rw-todo] Icyo wasabye kumenyeshwa ubu kiragurishwa."),
+        "en": ("On sale now", "Something you were waiting for is on sale."),
+        "fr": ("En vente", "Un article que vous attendiez est en vente."),
+    },
+    "arrival.": {
+        "rw": ("Ibishya byageze", "[rw-todo] Hari ibishya bihuye n'ibyo ukurikira."),
+        "en": ("New arrival", "Something new matches what you follow."),
+        "fr": ("Nouveauté", "Une nouveauté correspond à ce que vous suivez."),
+    },
     "privacy.export_ready": {
         "rw": ("Amakuru yawe", "Dosiye y'amakuru yawe irateguwe."),
         "en": ("Your data", "Your data export is ready."),
@@ -151,6 +171,7 @@ _TOPIC: tuple[tuple[str, str | None], ...] = (
     ("cheki.", None),
     ("agent.", None),
     ("partorder.", None),
+    ("arrival.", None),  # switched in the arrivals preferences
 )
 
 
