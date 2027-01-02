@@ -4814,6 +4814,14 @@
       "not_true": "[rw-todo] Not true",
       "personal_data": "[rw-todo] Shows private details",
       "other": "[rw-todo] Something else"
-    }
+    },
+    "compare": "[rw-todo] Drag to compare before and after",
+    "kinds": "[rw-todo] Kind of repair",
+    "allKinds": "[rw-todo] All repairs",
+    "pulseQuestions": "[rw-todo] Questions to answer",
+    "pulseConsent": "[rw-todo] Waiting for customers",
+    "pulseStories": "[rw-todo] Published stories",
+    "pulseViews": "[rw-todo] Story views",
+    "pulseHelpful": "[rw-todo] Marked helpful"
   }
 }

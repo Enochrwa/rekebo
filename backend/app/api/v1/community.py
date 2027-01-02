@@ -204,9 +204,14 @@ async def _story_page(
     limit: int,
     cursor: str | None,
     business_id: UUID | None = None,
+    category_id: UUID | None = None,
 ) -> s.StoryPage:
     rows = await community.published_stories(
-        session, business_id=business_id, cursor=_cursor(cursor), limit=limit + 1
+        session,
+        business_id=business_id,
+        category_id=category_id,
+        cursor=_cursor(cursor),
+        limit=limit + 1,
     )
     page = rows[:limit]
     last = page[-1] if len(rows) > limit else None
@@ -223,8 +228,28 @@ async def stories(
     lang: LangQ = "rw",
     cursor: str | None = None,
     limit: Annotated[int, Query(ge=1, le=30)] = 12,
+    category_id: UUID | None = None,
 ) -> s.StoryPage:
-    return await _story_page(session, ctx, lang, limit, cursor)
+    return await _story_page(session, ctx, lang, limit, cursor, category_id=category_id)
+
+
+@router.get(
+    "/public/story-categories",
+    response_model=s.StoryCategoryList,
+    tags=["community"],
+    dependencies=Enabled,
+    summary="Kinds of repair that have stories",
+)
+async def story_categories(session: DbSession, lang: LangQ = "rw") -> s.StoryCategoryList:
+    ids = await community.story_category_ids(session)
+    found = {c.id: c for c in await catalog.get_categories(session, ids)}
+    return s.StoryCategoryList(
+        items=[
+            s.StoryCategoryOut(id=i, name=catalog.category_name(found[i], lang))
+            for i in ids
+            if i in found
+        ]
+    )
 
 
 @router.get(
@@ -387,6 +412,19 @@ async def shop_stories(
 ) -> s.OwnStoryList:
     rows = await community.stories_of(session, business_id=business_id)
     return s.OwnStoryList(items=await _own_stories(session, ctx, rows, lang))
+
+
+@router.get(
+    "/businesses/{business_id}/community-summary",
+    response_model=s.ShopCommunitySummaryOut,
+    tags=["community"],
+    dependencies=Enabled,
+    summary="What waits for the shop, and how its stories are doing",
+)
+async def community_summary(
+    business_id: UUID, who: Members, session: DbSession
+) -> s.ShopCommunitySummaryOut:
+    return s.ShopCommunitySummaryOut(**await community.shop_summary(session, business_id))
 
 
 @router.post(
@@ -960,6 +998,7 @@ async def share_card(
             eyebrow=words[subject_kind],
             title=title,
             shop=shop.name,
+            seed=shop.slug,
             address=f"{settings.web_public_url.split('://')[-1].rstrip('/')}/{shop.slug}",
         ),
         photos,

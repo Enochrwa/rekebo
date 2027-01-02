@@ -91,6 +91,7 @@ export function ShopCommunityScreen({ businessId }: { businessId: string }) {
   const path = { business_id: businessId };
   const key = ['shop', businessId, 'community'];
   const refresh = () => qc.invalidateQueries({ queryKey: key });
+  const summary = useQuery({ queryKey: [...key, 'summary'], retry: false, queryFn: () => call(auth.client.GET('/v1/businesses/{business_id}/community-summary', { params: { path } })) });
   const questions = useQuery({ queryKey: [...key, 'questions'], queryFn: () => call(auth.client.GET('/v1/businesses/{business_id}/questions', { params: { path } })) });
   const stories = useQuery({ queryKey: [...key, 'stories', lang], queryFn: () => call(auth.client.GET('/v1/businesses/{business_id}/stories', { params: { path, query: { lang } } })) });
   const candidates = useQuery({ queryKey: [...key, 'candidates', lang], retry: false, queryFn: () => call(auth.client.GET('/v1/businesses/{business_id}/story-candidates', { params: { path, query: { lang } } })) });
@@ -106,6 +107,28 @@ export function ShopCommunityScreen({ businessId }: { businessId: string }) {
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
       {error ? <ErrorBanner error={error} /> : null}
+      {summary.data ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+          {([
+            ['pulseQuestions', summary.data.unanswered, true],
+            ['pulseConsent', summary.data.awaiting_consent, false],
+            ['pulseStories', summary.data.published_stories, false],
+            ['pulseViews', summary.data.story_views, false],
+            ['pulseHelpful', summary.data.helpful, false],
+          ] as const).map(([name, n, mine]) => {
+            const waiting = mine && n > 0;
+            const colour = waiting ? th.onPrimary : th.text;
+            return (
+              <View key={name} accessible testID={name} style={{ flexGrow: 1, flexBasis: '45%', padding: 6, borderRadius: 18, borderBottomRightRadius: 4, backgroundColor: waiting ? th.fill : th.card }}>
+                <View style={{ padding: 8, gap: 2, borderWidth: 2, borderStyle: 'dashed', borderColor: waiting ? th.thread : th.border, borderRadius: 13, borderBottomRightRadius: 3 }}>
+                  <Text style={{ color: colour, fontSize: 28, fontWeight: '700' }}>{n}</Text>
+                  <Text style={{ color: colour, fontSize: 13 }}>{t(`community.${name}`)}</Text>
+                </View>
+              </View>
+            );
+          })}
+        </View>
+      ) : null}
       <Heading>{t('community.toAnswer')}</Heading>
       {questions.data?.items.length === 0 ? <Muted>{t('community.noQuestions')}</Muted> : null}
       {questions.data?.items.map((q) => <Question key={q.id} businessId={businessId} thread={q} manage={manage} onDone={refresh} />)}

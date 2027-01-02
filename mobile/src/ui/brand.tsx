@@ -7,7 +7,7 @@ import { useTheme } from './theme';
 export function Hills({ seed, height = 120 }: { seed: string; height?: number }) {
   const th = useTheme();
   const [width, setWidth] = useState(0);
-  const { sun, layers } = hillScene(seed);
+  const { sun, layers, trail } = hillScene(seed);
   const k = Math.max(width / HILL_BOX.width, height / HILL_BOX.height);
   const dx = (width - HILL_BOX.width * k) / 2;
   const dy = height - HILL_BOX.height * k;
@@ -25,8 +25,24 @@ export function Hills({ seed, height = 120 }: { seed: string; height?: number })
             </View>
           ))
         : null}
+      {width > 0 ? stitches(trail.map(([x, y]) => [dx + x * k, dy + y * k]), th.thread) : null}
     </View>
   );
+}
+
+/** Running stitches along a path, each one a short turned bar. */
+function stitches(points: number[][], colour: string) {
+  return points.slice(1).flatMap((to, i) => {
+    const [x1, y1] = points[i] as [number, number];
+    const [x2, y2] = to as [number, number];
+    const length = Math.hypot(x2 - x1, y2 - y1);
+    const angle = `${Math.atan2(y2 - y1, x2 - x1)}rad`;
+    const count = Math.max(1, Math.floor(length / 14));
+    return Array.from({ length: count }, (_, n) => {
+      const t = (n + 0.5) / count;
+      return <View key={`s${i}-${n}`} style={{ position: 'absolute', left: x1 + (x2 - x1) * t - 4, top: y1 + (y2 - y1) * t - 1.5, width: 8, height: 3, borderRadius: 2, backgroundColor: colour, transform: [{ rotate: angle }] }} />;
+    });
+  });
 }
 
 /** The seam: a row of thread stitches. `done` of `total` are sewn. */

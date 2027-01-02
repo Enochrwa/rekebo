@@ -1,4 +1,4 @@
-# ADR-0048: Community features, consent for repair stories, and the Imigongo identity
+# ADR-0048: Community features, consent for repair stories, and how Ubudozi grows
 
 Status: accepted (Sprint 31)
 
@@ -19,8 +19,8 @@ Status: accepted (Sprint 31)
    address and browser counts a reader once and is deleted after two days. Public counts below 5 are
    not shown.
 7. **Same switch as the feed** (`SOCIAL_ENABLED`). Withdrawing, deleting and unblocking work when off.
-8. **Imigongo replaces Ubudozi** through tokens and the shared classes, keeping class and token names
-   that screens already use. See `docs/architecture/design-system.md`.
+8. **Ubudozi stays and grows.** An earlier Imigongo replacement was dropped at the owner's request.
+   New elements extend the stitches and hills; see `docs/architecture/design-system.md`.
 
 ## Consequences
 

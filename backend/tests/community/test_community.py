@@ -198,3 +198,34 @@ async def test_questions_answers_marks_views_reports_and_blocks(make_env, admin_
     async with admin_engine.connect() as conn:
         left = await conn.scalar(text("SELECT count(*) FROM qa_questions WHERE id = :i"), {"i": q})
     assert left == 0
+
+
+async def test_shop_summary_and_story_categories(make_env, admin_engine) -> None:  # type: ignore[no-untyped-def]
+    env, owner, shop, customer = await _finished_repair(make_env, admin_engine)
+    story = (await _ask_to_publish(env, owner, shop)).json()
+    summary = f"/v1/businesses/{shop['id']}/community-summary"
+
+    waiting = (await env.client.get(summary, headers=auth(owner))).json()
+    assert waiting["awaiting_consent"] == 1 and waiting["published_stories"] == 0
+    assert (await env.client.get(summary, headers=auth(customer))).status_code in (403, 404)
+
+    assert (await _consent(env, customer, story)).status_code == 200
+    asked = await env.client.post(
+        f"/v1/community/story/{story['id']}/questions",
+        json={"body": "Do you fix tablets as well?"},
+        headers={**auth(customer), **idem()},
+    )
+    assert asked.status_code == 201, asked.text
+    after = (await env.client.get(summary, headers=auth(owner))).json()
+    assert after["published_stories"] == 1 and after["unanswered"] == 1
+    assert after["awaiting_consent"] == 0
+
+    kinds = (await env.client.get("/v1/public/story-categories?lang=en")).json()["items"]
+    assert kinds and all(k["name"] for k in kinds)
+    found = []
+    for kind in kinds:
+        page = await env.client.get(f"/v1/public/stories?limit=30&category_id={kind['id']}")
+        found += [x["id"] for x in page.json()["items"]]
+    assert story["id"] in found
+    none = await env.client.get(f"/v1/public/stories?category_id={shop['id']}")
+    assert none.json()["items"] == []

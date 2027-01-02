@@ -89,6 +89,7 @@ export function ShopCommunity({ businessId, manage }: { businessId: string; mana
   const path = { business_id: businessId };
   const key = ['shop', businessId, 'community'];
   const refresh = () => qc.invalidateQueries({ queryKey: key });
+  const summary = useQuery({ queryKey: [...key, 'summary'], queryFn: async () => unwrap(await auth.client.GET('/v1/businesses/{business_id}/community-summary', { params: { path } })) });
   const questions = useQuery({ queryKey: [...key, 'questions'], queryFn: async () => unwrap(await auth.client.GET('/v1/businesses/{business_id}/questions', { params: { path } })) });
   const stories = useQuery({ queryKey: [...key, 'stories', lang], queryFn: async () => unwrap(await auth.client.GET('/v1/businesses/{business_id}/stories', { params: { path, query: { lang: lang as 'en' } } })) });
   const candidates = useQuery({ queryKey: [...key, 'candidates', lang], enabled: manage, queryFn: async () => unwrap(await auth.client.GET('/v1/businesses/{business_id}/story-candidates', { params: { path, query: { lang: lang as 'en' } } })) });
@@ -105,7 +106,23 @@ export function ShopCommunity({ businessId, manage }: { businessId: string; mana
   return (
     <div className="space-y-8">
       <h1 className="font-bold">{t('community.shopTitle')}</h1>
-      <Problem error={questions.error ?? stories.error ?? candidates.error ?? remove.error} />
+      <Problem error={summary.error ?? questions.error ?? stories.error ?? candidates.error ?? remove.error} />
+      {summary.data ? (
+        <dl className="rk-patches">
+          {([
+            ['pulseQuestions', summary.data.unanswered, true],
+            ['pulseConsent', summary.data.awaiting_consent, false],
+            ['pulseStories', summary.data.published_stories, false],
+            ['pulseViews', summary.data.story_views, false],
+            ['pulseHelpful', summary.data.helpful, false],
+          ] as const).map(([name, n, mine]) => (
+            <div key={name} className="rk-patch" data-waiting={mine && n > 0}>
+              <dt>{t(`community.${name}`)}</dt>
+              <dd>{n}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">{t('community.toAnswer')}</h2>
         {questions.data?.items.length === 0 ? <p className="text-gray-600">{t('community.noQuestions')}</p> : null}

@@ -4814,6 +4814,14 @@
       "not_true": "Faux",
       "personal_data": "Montre des données privées",
       "other": "Autre chose"
-    }
+    },
+    "compare": "Glissez pour comparer avant et après",
+    "kinds": "Type de réparation",
+    "allKinds": "Toutes les réparations",
+    "pulseQuestions": "Questions à répondre",
+    "pulseConsent": "En attente des clients",
+    "pulseStories": "Histoires publiées",
+    "pulseViews": "Vues des histoires",
+    "pulseHelpful": "Jugées utiles"
   }
 }

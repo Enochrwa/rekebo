@@ -14,6 +14,8 @@ export interface Hill {
 export interface HillScene {
   sun: Hill;
   layers: { base: number; hills: Hill[] }[];
+  /** The mending path: a stitched way from the foot of the hills up towards the sun. */
+  trail: [number, number][];
 }
 
 export function hillScene(seed: string): HillScene {
@@ -32,5 +34,11 @@ export function hillScene(seed: string): HillScene {
     }
     return { base: top + 26, hills };
   });
-  return { sun, layers };
+  // Drawn last, so a seed's hills stay where they were before there was a path.
+  const start = next(40, 170);
+  const trail = [0, 1, 2, 3, 4].map((i): [number, number] => {
+    const sway = i > 0 && i < 4 ? next(-34, 34) : 0;
+    return [Math.round(start + ((sun.cx - start) * i) / 4) + sway, Math.round(156 - 18.5 * i)];
+  });
+  return { sun, layers, trail };
 }

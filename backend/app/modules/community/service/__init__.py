@@ -178,17 +178,63 @@ async def published_stories(
     session: AsyncSession,
     *,
     business_id: UUID | None = None,
+    category_id: UUID | None = None,
     cursor: Cursor | None = None,
     limit: int = 12,
 ) -> list[RepairStory]:
     stmt = select(RepairStory).where(RepairStory.status == "published")
     if business_id:
         stmt = stmt.where(RepairStory.business_id == business_id)
+    if category_id:
+        stmt = stmt.where(RepairStory.category_id == category_id)
     if cursor:
         stmt = stmt.where(tuple_(RepairStory.published_at, RepairStory.id) < cursor)
     stmt = stmt.order_by(RepairStory.published_at.desc(), RepairStory.id.desc()).limit(limit)
     async with system_context(session):
         return list((await session.scalars(stmt)).all())
+
+
+async def story_category_ids(session: AsyncSession, *, limit: int = 12) -> list[UUID]:
+    """Categories that have published stories, the fullest first."""
+    stmt = (
+        select(RepairStory.category_id)
+        .where(RepairStory.status == "published")
+        .group_by(RepairStory.category_id)
+        .order_by(func.count().desc(), RepairStory.category_id)
+        .limit(limit)
+    )
+    async with system_context(session):
+        return list((await session.scalars(stmt)).all())
+
+
+async def shop_summary(session: AsyncSession, business_id: UUID) -> dict[str, int]:
+    """What waits for the shop, and how its published stories are doing. Counts only."""
+    published = select(RepairStory.id).where(
+        RepairStory.business_id == business_id, RepairStory.status == "published"
+    )
+    queries = {
+        "unanswered": select(func.count())
+        .select_from(Question)
+        .where(
+            Question.business_id == business_id,
+            Question.status == "published",
+            Question.answer_body.is_(None),
+        ),
+        "awaiting_consent": select(func.count())
+        .select_from(RepairStory)
+        .where(RepairStory.business_id == business_id, RepairStory.status == "awaiting_consent"),
+        "published_stories": select(func.count()).select_from(published.subquery()),
+        "story_views": select(func.coalesce(func.sum(ViewCount.views), 0)).where(
+            ViewCount.subject_kind == "story", ViewCount.subject_id.in_(published)
+        ),
+        "helpful": select(func.count())
+        .select_from(Mark)
+        .where(
+            Mark.subject_kind == "story", Mark.kind == "helpful", Mark.subject_id.in_(published)
+        ),
+    }
+    async with system_context(session):
+        return {name: int(await session.scalar(q) or 0) for name, q in queries.items()}
 
 
 async def stories_of(

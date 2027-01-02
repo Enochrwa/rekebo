@@ -4814,6 +4814,14 @@
       "not_true": "Not true",
       "personal_data": "Shows private details",
       "other": "Something else"
-    }
+    },
+    "compare": "Drag to compare before and after",
+    "kinds": "Kind of repair",
+    "allKinds": "All repairs",
+    "pulseQuestions": "Questions to answer",
+    "pulseConsent": "Waiting for customers",
+    "pulseStories": "Published stories",
+    "pulseViews": "Story views",
+    "pulseHelpful": "Marked helpful"
   }
 }

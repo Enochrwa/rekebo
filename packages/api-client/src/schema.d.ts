@@ -2250,6 +2250,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/businesses/{business_id}/community-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What waits for the shop, and how its stories are doing */
+        get: operations["community_summary_v1_businesses__business_id__community_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/businesses/{business_id}/conversations": {
         parameters: {
             query?: never;
@@ -8120,6 +8137,23 @@ export interface paths {
         };
         /** Public Story */
         get: operations["public_story_v1_public_stories__story_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/story-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Kinds of repair that have stories */
+        get: operations["story_categories_v1_public_story_categories_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -16496,6 +16530,19 @@ export interface components {
             /** Rebated */
             rebated: number;
         };
+        /** ShopCommunitySummaryOut */
+        ShopCommunitySummaryOut: {
+            /** Awaiting Consent */
+            awaiting_consent: number;
+            /** Helpful */
+            helpful: number;
+            /** Published Stories */
+            published_stories: number;
+            /** Story Views */
+            story_views: number;
+            /** Unanswered */
+            unanswered: number;
+        };
         /** ShopConversationStartIn */
         ShopConversationStartIn: {
             /**
@@ -17258,6 +17305,21 @@ export interface components {
         StopIn: {
             /** Token */
             token: string;
+        };
+        /** StoryCategoryList */
+        StoryCategoryList: {
+            /** Items */
+            items: components["schemas"]["StoryCategoryOut"][];
+        };
+        /** StoryCategoryOut */
+        StoryCategoryOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
         };
         /** StoryIn */
         StoryIn: {
@@ -22899,6 +22961,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CommissionTermsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    community_summary_v1_businesses__business_id__community_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopCommunitySummaryOut"];
                 };
             };
             /** @description Validation Error */
@@ -35739,6 +35832,7 @@ export interface operations {
                 lang?: string;
                 cursor?: string | null;
                 limit?: number;
+                category_id?: string | null;
             };
             header?: never;
             path?: never;
@@ -35786,6 +35880,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StoryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    story_categories_v1_public_story_categories_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoryCategoryList"];
                 };
             };
             /** @description Validation Error */

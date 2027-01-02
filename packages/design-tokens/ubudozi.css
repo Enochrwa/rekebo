@@ -186,10 +186,10 @@ nav.rk-topbar { background: var(--card); }
   .rk-pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: var(--muted); color: var(--text); font-size: 0.875rem; font-weight: 600; }
   .rk-pill[data-tone='ready'] { background: var(--fill); color: var(--on-fill); }
   .rk-pill[data-tone='late'] { background: var(--color-red-100, #fee2e2); color: var(--color-red-800, #991b1b); }
-  .rk-steps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
-  .rk-steps > li { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); font-size: 0.8125rem; }
-  .rk-steps > li[data-done='true'] { background: var(--muted); color: var(--text); }
-  .rk-steps > li[aria-current='step'] { background: var(--fill); border-color: var(--fill); color: var(--on-fill); font-weight: 600; }
+  .rk-repair-steps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+  .rk-repair-steps > li { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); font-size: 0.8125rem; }
+  .rk-repair-steps > li[data-done='true'] { background: var(--muted); color: var(--text); }
+  .rk-repair-steps > li[aria-current='step'] { background: var(--fill); border-color: var(--fill); color: var(--on-fill); font-weight: 600; }
 }
 
 /* Requests and quote builder (S35-02) */
@@ -211,4 +211,44 @@ nav.rk-topbar { background: var(--card); }
   .rk-group { background: var(--card); border: 1px solid var(--border); border-radius: 22px 22px 4px 22px; padding: 18px; min-width: 0; }
   .rk-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding: 16px 18px; background: var(--muted); border-radius: 18px 18px 4px 18px; font-weight: 600; }
   .rk-total strong { font-size: 1.75rem; font-variant-numeric: tabular-nums; }
+}
+
+/* ------------------------------------------------------------------------------------------------
+   Sprint 31, Ubudozi grows: the mending path, the unpicked seam and patches.
+   Stitches are short raspberry thread on a surface. They never underline words, so they cannot be
+   mistaken for the evidence lines.
+   ------------------------------------------------------------------------------------------------ */
+@layer components {
+  .rk-hills .trail { fill: none; stroke: var(--color-thread-500); stroke-width: 3; stroke-dasharray: 9 7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .rk-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+  .rk-tabs a { position: relative; min-height: 48px; display: flex; align-items: center; padding: 0 16px; font-weight: 600; white-space: nowrap; color: var(--text-muted); }
+  .rk-tabs a[aria-current='page'] { color: var(--text); }
+  .rk-tabs a[aria-current='page']::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; border-top: 3px dashed var(--color-thread-500); }
+
+  /* Before and after, sewn together down the middle. */
+  .rk-pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rk-pair::after { content: ''; position: absolute; top: 6px; bottom: 6px; left: calc(50% - 1.5px); border-left: 3px dashed var(--color-thread-500); }
+  .rk-pair figure, .rk-unpick figure { margin: 0; position: relative; }
+  .rk-pair img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }
+  .rk-pair figcaption, .rk-unpick figcaption { position: absolute; bottom: 8px; left: 8px; background: var(--card); color: var(--text); font-weight: 600; font-size: 0.8125rem; padding: 4px 10px; border-radius: 10px 10px 3px 10px; }
+
+  /* Unpick to compare: drag the seam. A native range input does the work, so keys work too. */
+  .rk-unpick { --at: 50%; position: relative; overflow: hidden; border-radius: 18px 18px 4px 18px; aspect-ratio: 3 / 4; max-height: 70vh; width: 100%; background: var(--muted); }
+  .rk-unpick figure { position: absolute; inset: 0; }
+  .rk-unpick img { width: 100%; height: 100%; object-fit: cover; }
+  .rk-unpick .before { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+  .rk-unpick .after figcaption { left: auto; right: 8px; }
+  .rk-unpick .seam { position: absolute; top: 0; bottom: 0; left: var(--at); translate: -50% 0; border-left: 4px dashed var(--color-thread-500); pointer-events: none; }
+  .rk-unpick .seam::after { content: ''; position: absolute; top: 50%; left: -2px; translate: -50% -50%; width: 36px; height: 36px; border-radius: 50%; background: var(--card); border: 4px solid var(--color-thread-500); }
+  .rk-unpick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .rk-unpick:has(input:focus-visible) { outline: 3px solid var(--color-thread-500); outline-offset: 2px; }
+
+  /* Patches: counts sewn onto the cloth. One that waits for you takes the fill colour. */
+  .rk-patches { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; margin: 0; }
+  .rk-patch { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; min-height: 96px; padding: 14px; background: var(--card); color: var(--text); border-radius: 18px 18px 4px 18px; outline: 2px dashed var(--border); outline-offset: -7px; }
+  .rk-patch dt { font-size: 0.8125rem; color: var(--text-muted); }
+  .rk-patch dd { margin: 0; font-size: 2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rk-patch[data-waiting='true'] { background: var(--fill); color: var(--on-fill); outline-color: var(--color-thread-300); }
+  .rk-patch[data-waiting='true'] dt { color: var(--on-fill); }
 }

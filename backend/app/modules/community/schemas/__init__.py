@@ -53,6 +53,23 @@ class StoryPage(BaseModel):
     next_cursor: str | None = None
 
 
+class StoryCategoryOut(BaseModel):
+    id: UUID
+    name: str
+
+
+class StoryCategoryList(BaseModel):
+    items: list[StoryCategoryOut]
+
+
+class ShopCommunitySummaryOut(BaseModel):
+    unanswered: int
+    awaiting_consent: int
+    published_stories: int
+    story_views: int
+    helpful: int
+
+
 class OwnStoryOut(BaseModel):
     """What the shop or the customer sees. Photos of a story nobody has consented to are
     private, so these links expire."""
