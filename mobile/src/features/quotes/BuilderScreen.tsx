@@ -54,7 +54,9 @@ export function QuoteFields({ value, onChange, suggestions }: { value: QuoteDraf
       <TextField label={t('quotes.builder.turnaround')} keyboardType="number-pad" value={value.hours} onChangeText={(v) => onChange({ ...value, hours: digits(v) })} />
       <TextField label={t('quotes.builder.validDays')} keyboardType="number-pad" value={value.validDays} onChangeText={(v) => onChange({ ...value, validDays: digits(v) })} />
       <TextField label={t('quotes.builder.note')} multiline maxLength={400} value={value.note} onChangeText={(v) => onChange({ ...value, note: v })} />
-      <Text style={{ color: th.text, fontSize: 20, fontWeight: '800' }}>{`${t('quotes.total')}: ${money(quoteTotal(value))}`}</Text>
+      <View style={{ padding: 16, borderRadius: 18, borderBottomRightRadius: 4, backgroundColor: th.muted }}>
+        <Text style={{ color: th.text, fontSize: 24, fontWeight: '800' }}>{`${t('quotes.total')}: ${money(quoteTotal(value))}`}</Text>
+      </View>
     </View>
   );
 }

@@ -160,3 +160,55 @@ main:has(.rk-stitches) .home-seam { display: none; }
 
 /* The top bar's fill is also the shop page's contact bar. */
 nav.rk-topbar { background: var(--card); }
+
+/* Shop owner screens (S35) */
+@layer components {
+  .rk-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 720px) { .rk-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .rk-stat { display: flex; min-height: 104px; flex-direction: column; justify-content: space-between; gap: 6px; padding: 14px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 18px 18px 4px 18px; transition: border-color 120ms, transform 120ms; }
+  a.rk-stat:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .rk-stat b { font-family: var(--font-display, inherit); font-size: 2.25rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rk-stat span { color: var(--text-muted); font-size: 0.875rem; }
+  .rk-stat[data-tone='busy'] { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
+  .rk-stat[data-tone='busy'] span { color: var(--on-fill); }
+  .rk-stat[data-tone='late'] { border: 2px solid var(--color-red-600, #dc2626); }
+  .rk-facts { display: grid; grid-template-columns: 1fr auto; background: var(--card); border: 1px solid var(--border); border-radius: 22px 22px 4px 22px; padding: 4px 18px; }
+  .rk-facts > * { padding: 12px 0; border-top: 1px solid var(--border); }
+  .rk-facts > :nth-child(-n + 2) { border-top: 0; }
+  .rk-facts dt { color: var(--text-muted); }
+  .rk-facts dd { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .rk-stat { transition: none; } a.rk-stat:hover { transform: none; } }
+}
+
+/* Repair tickets (S35-03) */
+@layer components {
+  .rk-tickets { display: grid; gap: 12px; list-style: none; padding: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .rk-pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: var(--muted); color: var(--text); font-size: 0.875rem; font-weight: 600; }
+  .rk-pill[data-tone='ready'] { background: var(--fill); color: var(--on-fill); }
+  .rk-pill[data-tone='late'] { background: var(--color-red-100, #fee2e2); color: var(--color-red-800, #991b1b); }
+  .rk-steps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+  .rk-steps > li { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); font-size: 0.8125rem; }
+  .rk-steps > li[data-done='true'] { background: var(--muted); color: var(--text); }
+  .rk-steps > li[aria-current='step'] { background: var(--fill); border-color: var(--fill); color: var(--on-fill); font-weight: 600; }
+}
+
+/* Requests and quote builder (S35-02) */
+@layer components {
+  .rk-actionbar { position: sticky; bottom: env(safe-area-inset-bottom, 0px); z-index: 5; display: grid; gap: 8px; padding: 12px 0; background: var(--surface); border-top: 1px solid var(--border); }
+  @media (max-width: 767px) { body:has(.rk-tabbar) .rk-actionbar { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); } }
+}
+
+/* Team and payouts (S35-04) */
+@layer components {
+  .rk-list { list-style: none; padding: 0; background: var(--card); border: 1px solid var(--border); border-radius: 22px 22px 4px 22px; }
+  .rk-list > li + li { border-top: 1px solid var(--border); }
+  .rk-stat dt { color: var(--text-muted); font-size: 0.875rem; }
+  .rk-stat dd { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+}
+
+/* Forms and ticket sections (S35) */
+@layer components {
+  .rk-group { background: var(--card); border: 1px solid var(--border); border-radius: 22px 22px 4px 22px; padding: 18px; min-width: 0; }
+  .rk-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding: 16px 18px; background: var(--muted); border-radius: 18px 18px 4px 18px; font-weight: 600; }
+  .rk-total strong { font-size: 1.75rem; font-variant-numeric: tabular-nums; }
+}

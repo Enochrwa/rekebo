@@ -15,7 +15,12 @@ type Attribution = components['schemas']['AttributionOut'];
 const day = (iso: string) => new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short' }).format(new Date(iso));
 
 function Figure({ label, value }: { label: string; value: string | number }) {
-  return <div className="rk-panel"><dd className="rk-section-title">{value}</dd><dt className="text-xs text-gray-600">{label}</dt></div>;
+  return (
+    <div className="rk-stat">
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+    </div>
+  );
 }
 
 function WeekCard({ w }: { w: Week }) {
@@ -24,7 +29,7 @@ function WeekCard({ w }: { w: Week }) {
   return (
     <section className="rk-card space-y-3" aria-label={tt('week', { from: day(w.week_start), to: day(w.week_end) })}>
       <h3 className="font-semibold">{tt('week', { from: day(w.week_start), to: day(w.week_end) })}{w.finished ? '' : ` · ${tt('soFar')}`}</h3>
-      <dl className="grid grid-cols-2 gap-2">
+      <dl className="rk-stats">
         <Figure label={tt('customers')} value={m.customers} />
         <Figure label={tt('value')} value={money(m.value_rwf)} />
         <Figure label={tt('requests')} value={m.requests_received} />
@@ -50,17 +55,17 @@ export function ShopSummary({ businessId }: { businessId: string }) {
   return (
     <main className="rk-page">
       <h1 className="rk-title">{tt('title')}</h1>
-      <p className="text-sm text-gray-600">{tt('hint')}</p>
+      <p className="text-sm text-[var(--text-muted)]">{tt('hint')}</p>
       {err ? <Alert kind="error">{tr(problemRef(err).key as never)}</Alert> : null}
       {sums.data ? <WeekCard w={sums.data.current} /> : null}
       {attr.data ? (
         <section className="space-y-2" aria-labelledby="attr-h">
           <h2 id="attr-h" className="rk-section-title">{tt('attribution.title')}</h2>
-          <p className="text-sm text-gray-600">{tt('attribution.hint')}</p>
+          <p className="text-sm text-[var(--text-muted)]">{tt('attribution.hint')}</p>
           <p className="text-sm"><strong>{attr.data.platform_jobs}</strong> {tt('attribution.platform')} · {money(attr.data.platform_value_rwf)}<br /><strong>{attr.data.shop_owned_jobs}</strong> {tt('attribution.shopOwned')} · {money(attr.data.shop_owned_value_rwf)}</p>
-          <ul className="space-y-1">
+          <ul className="rk-list">
             {attr.data.jobs.map((j) => (
-              <li key={j.ticket_id} className="flex justify-between rounded-2xl bg-gray-50 p-2 text-sm">
+              <li key={j.ticket_id} className="flex flex-wrap justify-between gap-2 px-4 py-3 text-sm">
                 <span>#{j.ticket_code} · {j.item} · {day(j.approved_at)}</span>
                 <span className="font-medium">{tt(`attribution.${j.attribution === 'platform' ? 'platformTag' : 'shopOwnedTag'}`)}</span>
               </li>
@@ -69,7 +74,7 @@ export function ShopSummary({ businessId }: { businessId: string }) {
         </section>
       ) : null}
       <h2 className="rk-section-title">{tt('history')}</h2>
-      {sums.isSuccess && sums.data.weeks.length === 0 ? <p className="text-sm text-gray-600">{tt('noHistory')}</p> : null}
+      {sums.isSuccess && sums.data.weeks.length === 0 ? <p className="text-sm text-[var(--text-muted)]">{tt('noHistory')}</p> : null}
       {sums.data?.weeks.map((w) => <WeekCard key={w.id ?? w.week_start} w={w} />)}
     </main>
   );

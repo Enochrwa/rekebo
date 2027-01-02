@@ -132,3 +132,17 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1, padding: 18, gap: space[2] },
   pill: { alignSelf: 'flex-start', borderRadius: radius.full, paddingHorizontal: space[2], paddingVertical: space[1] },
 });
+
+/** A count the shop can act on. Filled when there is work, outlined in red when it is late. */
+export function StatTile({ label, value, late, onPress }: { label: string; value: number; late?: boolean; onPress: () => void }) {
+  const th = useTheme();
+  const busy = value > 0 && !late;
+  const alarm = value > 0 && late;
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={`${value} ${label}`} onPress={onPress}
+      style={{ flexBasis: '47%', flexGrow: 1, minHeight: 104, justifyContent: 'space-between', gap: 6, padding: 14, borderRadius: 18, borderBottomRightRadius: 4, borderWidth: alarm ? 2 : 1, borderColor: alarm ? th.danger : busy ? th.fill : th.border, backgroundColor: busy ? th.fill : th.card }}>
+      <Text style={{ fontSize: 34, fontWeight: '700', color: busy ? th.onPrimary : th.text }}>{value}</Text>
+      <Text style={{ color: busy ? th.onPrimary : th.text }}>{label}</Text>
+    </Pressable>
+  );
+}

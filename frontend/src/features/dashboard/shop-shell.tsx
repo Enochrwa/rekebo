@@ -72,15 +72,15 @@ function ShopFrame({ id, children }: { id: string; children: ReactNode }) {
   return (
     <div className="mx-auto max-w-2xl">
       <header className="space-y-1 px-6 pt-6">
-        <Link href="/shop" className="text-sm text-teal-700 underline">{t('shop.all')}</Link>
+        <Link href="/shop" className="text-sm text-[var(--accent)] underline">{t('shop.all')}</Link>
         <h1 className="rk-title">{b.name}</h1>
-        <p className="text-sm text-gray-600">{b.my_role ? t(`shop.roles.${b.my_role}`) : null} · {t(`duka.tier.${b.verification_tier}`)}</p>
+        <p className="text-sm text-[var(--text-muted)]">{b.my_role ? t(`shop.roles.${b.my_role}`) : null} · {t(`duka.tier.${b.verification_tier}`)}</p>
       </header>
       {tabs.length > 1 ? (
         <nav aria-label={t('dashboard.sections')} className="flex gap-1 overflow-x-auto px-4 pt-3">
           {tabs.map((x) => {
             const active = x.key === 'overview' ? path === x.href : path.startsWith(x.href);
-            return <Link key={x.key} href={x.href} aria-current={active ? 'page' : undefined} className={`flex min-h-12 shrink-0 items-center rounded-2xl px-4 text-sm font-medium ${active ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-800'}`}>{t(`dashboard.tabs.${x.key}`)}{x.key === 'messages' && unread > 0 ? <span className="ml-1 rounded-full bg-gold-500 px-1.5 text-xs font-bold text-gray-900">{unread}</span> : null}</Link>;
+            return <Link key={x.key} href={x.href} aria-current={active ? 'page' : undefined} className={`flex min-h-12 shrink-0 items-center rounded-2xl px-4 text-sm font-medium ${active ? 'bg-teal-600 text-white' : 'bg-[var(--muted)] text-gray-800'}`}>{t(`dashboard.tabs.${x.key}`)}{x.key === 'messages' && unread > 0 ? <span className="ml-1 rounded-full bg-gold-500 px-1.5 text-xs font-bold text-gray-900">{unread}</span> : null}</Link>;
           })}
         </nav>
       ) : null}

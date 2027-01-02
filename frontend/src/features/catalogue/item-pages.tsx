@@ -32,7 +32,7 @@ export function NewItem({ businessId }: { businessId: string }) {
   });
   return (
     <main className="rk-page">
-      <Link href={`/shop/${businessId}/catalogue`} className="text-sm text-teal-700 underline">{t('catalogue.back')}</Link>
+      <Link href={`/shop/${businessId}/catalogue`} className="text-sm text-[var(--accent)] underline">{t('catalogue.back')}</Link>
       <h2 className="rk-section-title">{t('catalogue.add')}</h2>
       <div role="tablist" aria-label={t('catalogue.add')} className="grid grid-cols-2 gap-2">
         {(['template', 'custom'] as const).map((m) => (
@@ -88,7 +88,7 @@ export function EditItem({ businessId, itemId }: { businessId: string; itemId: s
   const pr = photoMut.error ? problemRef(photoMut.error) : null;
   return (
     <main className="rk-page">
-      <Link href={`/shop/${businessId}/catalogue`} className="text-sm text-teal-700 underline">{t('catalogue.back')}</Link>
+      <Link href={`/shop/${businessId}/catalogue`} className="text-sm text-[var(--accent)] underline">{t('catalogue.back')}</Link>
       <h2 className="rk-section-title">{item.data.title}</h2>
       {patch.isSuccess ? <Alert kind="success">{t('catalogue.saved')}</Alert> : null}
       <ItemForm key={item.data.updated_at} initial={toDraft(item.data)} withPhotos={false} submitLabel={t('catalogue.save')} pending={patch.isPending} error={patch.error} onSubmit={(b) => patch.mutate(b)} />

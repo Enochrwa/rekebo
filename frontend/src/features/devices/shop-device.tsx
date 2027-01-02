@@ -45,7 +45,7 @@ export function ShopDeviceView({ businessId, deviceId }: { businessId: string; d
     <section className="space-y-4" data-testid="shop-device">
       <header className="space-y-1">
         <h3 className="rk-section-title">{deviceName({ nickname: null, brand: d.brand, model_name: d.model_name, category: d.category })}</h3>
-        <p className="text-sm text-gray-600">{[d.category, ...identifierLines(d, t)].join(' · ')}</p>
+        <p className="text-sm text-[var(--text-muted)]">{[d.category, ...identifierLines(d, t)].join(' · ')}</p>
       </header>
       <ChainBadge chain={d.chain} t={t} />
       <Timeline events={d.events} t={t} />
@@ -83,7 +83,7 @@ export function ShopDeviceView({ businessId, deviceId }: { businessId: string; d
           ) : null}
           <Button type="submit" loading={add.isPending}>{t('passport.shop.submit')}</Button>
         </form>
-      ) : <p className="text-sm text-gray-600">{t('passport.shop.cantRecord')}</p>}
+      ) : <p className="text-sm text-[var(--text-muted)]">{t('passport.shop.cantRecord')}</p>}
       {err ? <Alert kind="error">{t(problemRef(err).key)}</Alert> : null}
     </section>
   );
@@ -96,9 +96,9 @@ export function ShopTicketDevice({ businessId, ticketId }: { businessId: string;
   const q = useQuery({ queryKey: ['biz', businessId, 'ticket', ticketId, 'device'], queryFn: async () => unwrap(await auth.client.GET('/v1/businesses/{business_id}/tickets/{ticket_id}/device', { params: { path: { business_id: businessId, ticket_id: ticketId } } })) });
   if (!q.data || !('device_id' in q.data)) return null;
   return (
-    <section aria-labelledby="dev-h" className="space-y-3 border-t border-gray-200 pt-4">
+    <section aria-labelledby="dev-h" className="space-y-3 border-t border-[var(--border)] pt-4">
       <h3 id="dev-h" className="rk-section-title">{t('passport.shop.title')}</h3>
-      {q.data.device_id ? <ShopDeviceView businessId={businessId} deviceId={q.data.device_id} /> : <p className="text-sm text-gray-600">{t('passport.shop.none')}</p>}
+      {q.data.device_id ? <ShopDeviceView businessId={businessId} deviceId={q.data.device_id} /> : <p className="text-sm text-[var(--text-muted)]">{t('passport.shop.none')}</p>}
     </section>
   );
 }
@@ -111,13 +111,13 @@ export function ShopSharedDevices({ businessId }: { businessId: string }) {
   return (
     <main className="rk-page">
       <h2 className="rk-section-title">{t('passport.shop.shared')}</h2>
-      {q.isSuccess && q.data.length === 0 ? <p className="text-gray-600">{t('passport.shop.sharedEmpty')}</p> : null}
+      {q.isSuccess && q.data.length === 0 ? <p className="text-[var(--text-muted)]">{t('passport.shop.sharedEmpty')}</p> : null}
       <ul className="space-y-2">
         {(q.data ?? []).map((s) => (
           <li key={s.device.id}>
             <Link href={`/shop/${businessId}/devices/${s.device.id}`} className="rk-card block rk-card-link">
               <span className="block font-semibold">{deviceName(s.device)}</span>
-              <span className="block text-sm text-gray-600">{[s.device.category, ...identifierLines(s.device, t)].join(' · ')} · {t('passport.shop.until', { date: dayLabel(s.expires_at) })}</span>
+              <span className="block text-sm text-[var(--text-muted)]">{[s.device.category, ...identifierLines(s.device, t)].join(' · ')} · {t('passport.shop.until', { date: dayLabel(s.expires_at) })}</span>
             </Link>
           </li>
         ))}

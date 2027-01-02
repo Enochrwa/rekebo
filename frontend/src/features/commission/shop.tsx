@@ -54,9 +54,9 @@ export function CommissionTerms({ businessId }: { businessId: string }) {
       <h2 id="com-h" className="font-semibold">{tt('title')}</h2>
       <p className="text-sm">{tt('terms', { rate: rate(v.rate_bps) })}</p>
       <Problem error={accept.error} />
-      {v.accepted && v.accepted_at ? <p className="text-sm text-teal-800">{tt('accepted', { date: day(v.accepted_at) })}</p> : null}
+      {v.accepted && v.accepted_at ? <p className="text-sm text-[var(--accent)]">{tt('accepted', { date: day(v.accepted_at) })}</p> : null}
       {v.can_accept ? <Button loading={accept.isPending} onClick={() => accept.mutate()}>{tt('accept', { rate: rate(v.rate_bps) })}</Button> : null}
-      {!v.accepted && !v.can_accept ? <p className="text-sm text-gray-600">{tt('ownerOnly')}</p> : null}
+      {!v.accepted && !v.can_accept ? <p className="text-sm text-[var(--text-muted)]">{tt('ownerOnly')}</p> : null}
     </section>
   );
 }
@@ -88,7 +88,7 @@ export function TicketCommission({ businessId, ticketId }: { businessId: string;
       <p className="text-sm">{v.rate_bps ? tt('rateLine', { rate: rate(v.rate_bps) }) : tt('none')}</p>
       {v.charged ? <p className="text-sm">{tt('taken', { amount: money(v.charged, 'RWF') })}</p> : null}
       {v.review ? <p className="text-sm font-medium" aria-live="polite">{tt(`status.${v.review.status}`)}</p> : null}
-      {v.review?.decision_note ? <p className="text-sm text-gray-600">{v.review.decision_note}</p> : null}
+      {v.review?.decision_note ? <p className="text-sm text-[var(--text-muted)]">{v.review.decision_note}</p> : null}
       {v.terms_required ? <CommissionTerms businessId={businessId} /> : null}
       {v.can_challenge && !open ? <Button variant="ghost" onClick={() => setOpen(true)}>{tt('challenge')}</Button> : null}
       {v.can_challenge && open ? (
@@ -140,12 +140,12 @@ export function Payouts({ businessId }: { businessId: string }) {
       <Problem error={report.error ?? csv.error} />
       {v ? (
         <>
-          <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-5">
+          <dl className="rk-stats">
             {totals.map(([label, amount]) => (
-              <div key={label}><dt className="text-gray-600">{tt(label)}</dt><dd className="font-semibold">{money(amount, v.currency)}</dd></div>
+              <div key={label} className="rk-stat"><dt>{tt(label)}</dt><dd>{money(amount, v.currency)}</dd></div>
             ))}
           </dl>
-          {v.lines.length === 0 ? <p className="text-sm text-gray-600">{tt('noLines')}</p> : null}
+          {v.lines.length === 0 ? <p className="text-sm text-[var(--text-muted)]">{tt('noLines')}</p> : null}
           <ul className="space-y-2">
             {v.lines.map((l) => (
               <li key={l.reference} className="rk-card text-sm">
@@ -156,7 +156,7 @@ export function Payouts({ businessId }: { businessId: string }) {
             ))}
           </ul>
           <Button variant="secondary" loading={csv.isPending} onClick={() => csv.mutate()}>{tt('download')}</Button>
-          <p className="text-xs text-gray-500">{tt('notInvoice')}</p>
+          <p className="text-xs text-[var(--text-muted)]">{tt('notInvoice')}</p>
         </>
       ) : null}
     </main>

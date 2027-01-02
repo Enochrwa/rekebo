@@ -69,7 +69,7 @@ export function ItemForm({ initial, withPhotos, submitLabel, onSubmit, pending, 
           <Field label={t('catalogue.stock')} inputMode="numeric" value={d.stock} error={show && errs['stock'] ? t('catalogue.stockInvalid') : null} onChange={(e) => set({ stock: e.target.value })} />
         </>
       ) : null}
-      <fieldset className="space-y-2">
+      <fieldset className="rk-group space-y-2">
         <legend className="text-sm font-medium">{t('catalogue.attributes')}</legend>
         {d.attributes.map((a, i) => (
           <div key={i} className="grid grid-cols-[1fr_1fr_auto] gap-2">
