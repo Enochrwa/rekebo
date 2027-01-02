@@ -1,10 +1,12 @@
 import { Stack } from 'expo-router';
 import { useI18n } from '@/lib/i18n';
+import { headingFont, useTheme } from '@/ui';
 
 export default function AppLayout() {
   const { t } = useI18n();
+  const th = useTheme();
   return (
-    <Stack>
+    <Stack screenOptions={{ headerStyle: { backgroundColor: th.surface }, headerTintColor: th.text, headerTitleStyle: { fontFamily: headingFont, color: th.text }, headerShadowVisible: false, contentStyle: { backgroundColor: th.surface } }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="s/[slug]" options={{ title: t('mobile.detail.title') }} />
       <Stack.Screen name="outbox" options={{ title: t('outbox.title') }} />

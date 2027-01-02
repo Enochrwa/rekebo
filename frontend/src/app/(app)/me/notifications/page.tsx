@@ -7,7 +7,7 @@ import { PhonesPanel } from '@/features/notifications/phones';
 export default function Page() {
   return (
     <RequireAuth next="/me/notifications">
-      <main className="mx-auto max-w-md space-y-8 p-6 pb-16">
+      <main className="rk-page">
         <NoticeList />
         <PreferencesPanel />
         <PhonesPanel />

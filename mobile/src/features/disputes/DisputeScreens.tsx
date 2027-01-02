@@ -7,7 +7,7 @@ import { money } from '@/features/quotes/model';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { push } from '@/lib/nav';
-import { Banner, Button, Card, Chip, EmptyState, ErrorBanner, Heading, Loading, Muted, RetryBlock, TextField, useTheme } from '@/ui';
+import { Banner, Button, Card, Chip, EmptyState, ErrorBanner, Heading, Loading, Muted, RetryBlock, TextField, useTheme, mendedCard } from '@/ui';
 import {
   CUSTOMER_REASONS, CUSTOMER_WANTS, SHOP_REASONS, SHOP_WANTS, dayLabel, loose, timeLabel,
   type CaseAction, type CaseApi, type Dispute, type DisputeSummary,
@@ -76,7 +76,7 @@ export function CaseScreen({ queryKey, api }: { queryKey: unknown[]; api: CaseAp
       {d.resolution_note && d.status === 'resolved' ? <Banner kind="success">{d.resolution_note}</Banner> : null}
       <View accessibilityLabel={t('disputes.timeline')} style={{ gap: 8 }}>
         {d.events.map((e) => (
-          <View key={e.id} style={{ padding: 12, borderRadius: 8, backgroundColor: th.surface, borderWidth: e.mine ? 2 : 1, borderColor: e.mine ? th.primary : th.border }}>
+          <View key={e.id} style={{ padding: 12, ...mendedCard, backgroundColor: th.card, borderWidth: e.mine ? 2 : 1, borderColor: e.mine ? th.primary : th.border }}>
             <Muted>{`${t(`disputes.actor.${e.actor_kind}`)} · ${t(`disputes.events.${e.kind}`)} · ${timeLabel(e.created_at)}`}</Muted>
             {e.body ? <Text style={{ color: th.text }}>{e.body}</Text> : null}
           </View>

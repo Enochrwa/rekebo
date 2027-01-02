@@ -15,7 +15,7 @@ export function HoursEditor({ value, onChange }: { value: Schedule; onChange: (s
         <Button type="button" variant="secondary" onClick={() => onChange(PRESET_WEEK())}>{t('wizard.contact.presetWeek')}</Button>
         <Button type="button" variant="secondary" onClick={() => onChange(PRESET_EVERY())}>{t('wizard.contact.presetEvery')}</Button>
       </div>
-      <ul className="divide-y divide-gray-100 rounded-lg border border-gray-200 bg-white">
+      <ul className="divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white">
         {DAYS.map((d) => {
           const day = value[d]!;
           return (
@@ -26,9 +26,9 @@ export function HoursEditor({ value, onChange }: { value: Schedule; onChange: (s
               </label>
               {day.open ? (
                 <>
-                  <input aria-label={`${weekdayName(d, locale)} ${t('wizard.contact.opens')}`} type="time" value={day.opens} onChange={(e) => set(d, { opens: e.target.value })} className="min-h-10 rounded border border-gray-300 px-2" />
+                  <input aria-label={`${weekdayName(d, locale)} ${t('wizard.contact.opens')}`} type="time" value={day.opens} onChange={(e) => set(d, { opens: e.target.value })} className="rk-input" />
                   <span aria-hidden>–</span>
-                  <input aria-label={`${weekdayName(d, locale)} ${t('wizard.contact.closes')}`} type="time" value={day.closes} onChange={(e) => set(d, { closes: e.target.value })} className="min-h-10 rounded border border-gray-300 px-2" />
+                  <input aria-label={`${weekdayName(d, locale)} ${t('wizard.contact.closes')}`} type="time" value={day.closes} onChange={(e) => set(d, { closes: e.target.value })} className="rk-input" />
                 </>
               ) : (
                 <span className="text-gray-500">{t('wizard.contact.closed')}</span>

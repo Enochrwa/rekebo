@@ -11,7 +11,7 @@ import { money } from '@/features/quotes/lib';
 import { problemRef } from '@/lib/api-errors';
 import { rate, thisMonth } from './lib';
 
-export const INPUT = 'mt-1 min-h-12 w-full rounded-lg border border-gray-300 px-3';
+export const INPUT = 'mt-1 rk-input';
 const day = (iso: string) => new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(iso));
 const REASONS = ['own_customer', 'walk_in', 'repeat_customer', 'other'] as const;
 
@@ -50,7 +50,7 @@ export function CommissionTerms({ businessId }: { businessId: string }) {
   const v = query.data;
   if (!v?.enabled) return null;
   return (
-    <section aria-labelledby="com-h" className="space-y-2 rounded-lg border border-gray-200 p-3">
+    <section aria-labelledby="com-h" className="rk-card space-y-2">
       <h2 id="com-h" className="font-semibold">{tt('title')}</h2>
       <p className="text-sm">{tt('terms', { rate: rate(v.rate_bps) })}</p>
       <Problem error={accept.error} />
@@ -92,7 +92,7 @@ export function TicketCommission({ businessId, ticketId }: { businessId: string;
       {v.terms_required ? <CommissionTerms businessId={businessId} /> : null}
       {v.can_challenge && !open ? <Button variant="ghost" onClick={() => setOpen(true)}>{tt('challenge')}</Button> : null}
       {v.can_challenge && open ? (
-        <div className="space-y-2 rounded-lg bg-gray-50 p-3">
+        <div className="rk-panel space-y-2">
           <p className="text-sm">{tt('challengeHelp')}</p>
           <label className="block text-sm font-medium">{tt('reasonLabel')}
             <select value={reason} onChange={(e) => setReason(e.target.value as (typeof REASONS)[number])} className={INPUT}>
@@ -131,8 +131,8 @@ export function Payouts({ businessId }: { businessId: string }) {
     ? ([['gross', v.totals.gross], ['commission', v.totals.commission], ['returned', v.totals.rebated], ['net', v.totals.net], ['refunded', v.totals.refunded]] as const)
     : [];
   return (
-    <main className="space-y-4 p-6">
-      <h2 className="text-xl font-bold">{tt('payouts')}</h2>
+    <main className="rk-page">
+      <h2 className="rk-section-title">{tt('payouts')}</h2>
       <CommissionTerms businessId={businessId} />
       <label className="block text-sm font-medium">{tt('month')}
         <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} className={INPUT} />
@@ -148,7 +148,7 @@ export function Payouts({ businessId }: { businessId: string }) {
           {v.lines.length === 0 ? <p className="text-sm text-gray-600">{tt('noLines')}</p> : null}
           <ul className="space-y-2">
             {v.lines.map((l) => (
-              <li key={l.reference} className="rounded-lg border border-gray-200 p-3 text-sm">
+              <li key={l.reference} className="rk-card text-sm">
                 <p className="font-semibold">{tt(l.kind)} · {money(l.kind === 'release' ? l.net : l.amount, v.currency)}</p>
                 <p>{day(l.at)} · {l.deposit_reference} · {l.reference}</p>
                 {l.commission ? <p>{money(l.amount, v.currency)} − {money(l.commission, v.currency)} ({rate(l.rate_bps)})</p> : null}

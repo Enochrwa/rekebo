@@ -34,14 +34,14 @@ export function ShopDisputes({ businessId }: { businessId: string }) {
   });
   const items = q.data?.pages.flatMap((p) => p.items) ?? [];
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{tt('shop.title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{tt('shop.title')}</h1>
       <p className="text-sm text-gray-600">{tt('shop.hint')}</p>
       {q.isSuccess && items.length === 0 ? <p>{tt('none')}</p> : null}
       <ul className="space-y-2">
         {items.map((d) => (
           <li key={d.id}>
-            <Link href={`/shop/${businessId}/disputes/${d.id}`} className="block space-y-1 rounded-lg border border-gray-200 p-3">
+            <Link href={`/shop/${businessId}/disputes/${d.id}`} className="rk-card block space-y-1 rk-card-link">
               <span className="flex justify-between font-semibold"><span>#{d.public_code} · {d.item}</span>{d.needs_my_answer ? <span aria-label={tt('needsAnswer')}>●</span> : null}</span>
               <span className="block text-sm text-gray-600">{tt(`reasons.${d.reason}`)} · {tt(`status.${d.status}`)} · {dayLabel(d.created_at)}</span>
             </Link>
@@ -57,7 +57,7 @@ export function ShopDisputeDetail({ businessId, disputeId }: { businessId: strin
   const tt = useTranslations('disputes');
   const api = useShopCaseApi(businessId, disputeId);
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
+    <main className="rk-page">
       <Link href={`/shop/${businessId}/disputes`} className="inline-flex min-h-12 items-center text-teal-700">← {tt('back')}</Link>
       <CaseView queryKey={['biz', businessId, 'dispute', disputeId]} api={api} />
     </main>

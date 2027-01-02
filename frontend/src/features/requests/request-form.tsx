@@ -17,7 +17,7 @@ import { apiLang, publicClient } from '@/lib/public-client';
 import { VoicePanel, type Heard } from './voice-panel';
 import { emptyDraft, isComplete, toBody, uploadRequestPhoto, type RequestDraft } from './submit';
 
-const selectClass = 'min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3 text-base';
+const selectClass = 'rk-input';
 const MAX_PHOTOS = 3;
 
 /** S4-05: describe the problem first; prove the phone only at the moment of sending. */
@@ -133,7 +133,7 @@ export function RequestForm({ client = publicClient() }: { client?: ApiClient })
   return (
     <form onSubmit={submit} noValidate className="mx-auto max-w-md space-y-5 p-6 pb-16">
       <header className="space-y-1">
-        <h1 className="text-2xl font-bold">{t('requests.title')}</h1>
+        <h1 className="rk-title">{t('requests.title')}</h1>
         <p className="text-gray-600">{t('requests.intro')}</p>
       </header>
 
@@ -166,7 +166,7 @@ export function RequestForm({ client = publicClient() }: { client?: ApiClient })
                 type="button"
                 aria-pressed={draft.faultCode === f}
                 onClick={() => set({ faultCode: draft.faultCode === f ? '' : f })}
-                className={`min-h-12 rounded-full border px-4 text-sm ${draft.faultCode === f ? 'border-teal-600 bg-teal-600 text-white' : 'border-gray-300 bg-white'}`}
+                className="rk-choice"
               >
                 {t(`requests.faults.${f}`)}
               </button>
@@ -178,7 +178,7 @@ export function RequestForm({ client = publicClient() }: { client?: ApiClient })
       <label className="block space-y-1 text-sm font-medium">
         {t('requests.description')}
         <textarea
-          className="min-h-24 w-full rounded-lg border border-gray-300 p-3 text-base font-normal"
+          className="rk-input min-h-24"
           maxLength={600}
           value={draft.description}
           onChange={(e) => set({ description: e.target.value })}
@@ -213,14 +213,14 @@ export function RequestForm({ client = publicClient() }: { client?: ApiClient })
         <p className="text-sm font-medium">{t('requests.photos')}</p>
         <ul className="space-y-1">
           {photos.map((file, i) => (
-            <li key={`${file.name}-${i}`} className="flex items-center justify-between gap-2 rounded-lg bg-gray-50 px-3">
+            <li key={`${file.name}-${i}`} className="flex items-center justify-between gap-2 rounded-2xl bg-gray-50 px-3">
               <span className="truncate text-sm">{file.name}</span>
               <button type="button" className="min-h-12 px-2 text-danger underline" aria-label={t('requests.removePhoto', { n: i + 1 })} onClick={() => setPhotos((p) => p.filter((_, x) => x !== i))}>×</button>
             </li>
           ))}
         </ul>
         {photos.length < MAX_PHOTOS ? (
-          <label className="inline-flex min-h-12 cursor-pointer items-center rounded-lg border border-gray-300 px-4 text-sm font-semibold focus-within:outline-2">
+          <label className="rk-btn rk-btn-secondary">
             {t('requests.addPhoto')}
             <input
               type="file"

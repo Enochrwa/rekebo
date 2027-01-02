@@ -305,3 +305,15 @@ async def has_stage(session: AsyncSession, ticket_id: UUID, stage: str) -> bool:
         .limit(1)
     )
     return found.first() is not None
+
+
+async def active_mine(
+    session: AsyncSession, customer_ref: str, *, statuses: tuple[str, ...], limit: int
+) -> tuple[list[Ticket], int]:
+    """The newest unfinished repairs of one customer, and how many there are in all."""
+    where = (Ticket.customer_ref == customer_ref, Ticket.status.in_(statuses))
+    rows = await session.execute(
+        select(Ticket).where(*where).order_by(Ticket.id.desc()).limit(limit)
+    )
+    total = await session.execute(select(func.count()).select_from(Ticket).where(*where))
+    return list(rows.scalars()), int(total.scalar_one())

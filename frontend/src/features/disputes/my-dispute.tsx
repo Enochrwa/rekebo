@@ -16,7 +16,7 @@ export function MyDisputeDetail({ disputeId }: { disputeId: string }) {
     act: async (action, body) => unwrapDispute(await loose(auth.client).POST(`/v1/me/disputes/{dispute_id}/${action}`, { params, ...(body ? { body } : {}) }) as never),
   };
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
+    <main className="rk-page">
       <Link href="/me/repairs" className="inline-flex min-h-12 items-center text-teal-700">← {tt('back')}</Link>
       <CaseView queryKey={['dispute', disputeId]} api={api} />
     </main>

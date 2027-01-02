@@ -31,22 +31,22 @@ export function VerificationQueue({ initialQa = false }: { initialQa?: boolean }
   return (
     <div className="space-y-4">
       <div role="tablist" className="grid grid-cols-2 gap-2">
-        {(['open', 'qa'] as const).map((k) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`min-h-12 rounded-lg text-sm font-semibold ${tab === k ? 'bg-teal-600 text-white' : 'bg-gray-100'}`}>{t(`admin.queue.tabs.${k}`)}</button>)}
+        {(['open', 'qa'] as const).map((k) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className="rk-choice">{t(`admin.queue.tabs.${k}`)}</button>)}
       </div>
       {tab === 'open' ? (
         <label className="block space-y-1 text-sm font-medium">{t('admin.queue.status')}
-          <select value={status} onChange={(e) => setStatus(e.target.value)} className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-2 text-base font-normal">
+          <select value={status} onChange={(e) => setStatus(e.target.value)} className="rk-input">
             <option value="">{t('admin.queue.allOpen')}</option>
             {STATUSES.map((s) => <option key={s} value={s}>{t(`verification.status.${s}`)}</option>)}
           </select>
         </label>
       ) : <p className="text-sm text-gray-700">{t('admin.queue.qaHint')}</p>}
       {q.isError ? <Alert kind="error">{t('errors.generic')}</Alert> : null}
-      {q.isSuccess && rows.length === 0 ? <p className="rounded-lg border border-dashed border-gray-300 p-6 text-center text-gray-700">{t('admin.queue.empty')}</p> : null}
+      {q.isSuccess && rows.length === 0 ? <p className="rounded-2xl border border-dashed border-gray-300 p-6 text-center text-gray-700">{t('admin.queue.empty')}</p> : null}
       <ul className="space-y-2">
         {rows.map((r) => (
           <li key={r.id}>
-            <Link href={`/admin/queue/${r.id}`} className="block space-y-1 rounded-lg border border-gray-200 bg-white p-3 hover:bg-gray-50">
+            <Link href={`/admin/queue/${r.id}`} className="rk-card block space-y-1 hover:bg-gray-50 rk-card-link">
               <span className="flex items-center justify-between gap-2"><span className="font-semibold">{r.business_name}</span><span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs">{t(`verification.status.${r.status}`)}</span></span>
               <span className="block text-sm text-gray-600">{t(`duka.tier.${r.current_tier}`)} → {t(`duka.tier.${r.requested_tier}`)} · {t(`admin.queue.source.${r.source}`)} · {t('verification.evidenceCount', { count: r.evidence_count })}</span>
               <span className="block text-xs text-gray-500">{fmt(r.created_at)}{r.qa_state ? ` · QA: ${r.qa_state}` : ''}</span>

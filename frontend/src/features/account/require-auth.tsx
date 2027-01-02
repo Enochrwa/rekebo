@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadingState } from '@/components/ui/states';
 import { useRouter } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
 import { useAuthState } from '@/features/auth/auth-provider';
@@ -12,7 +13,7 @@ export function RequireAuth({ children, next }: { children: ReactNode; next: str
     if (status === 'anonymous') router.replace(`/login?next=${encodeURIComponent(next)}`);
   }, [status, next, router]);
   if (status !== 'authenticated') {
-    return <div role="status" aria-busy="true" className="p-6 text-gray-600">…</div>;
+    return <div className="rk-page"><LoadingState label="…" /></div>;
   }
   return <>{children}</>;
 }

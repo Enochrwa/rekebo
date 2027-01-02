@@ -70,14 +70,14 @@ export function Following() {
   const has = (kind: FollowKind, id: string) => items.some((f) => f.kind === kind && f.target_id === id);
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('social.followingTitle')}</h1>
+      <h1 className="rk-title">{t('social.followingTitle')}</h1>
       <p className="flex gap-4 text-sm">
         <Link href="/me/feed" className="text-teal-700 underline">{t('social.feedTitle')}</Link>
         <Link href="/me/offers" className="text-teal-700 underline">{t('social.offersLink')}</Link>
       </p>
       <Problem error={follows.error ?? wanted.error ?? add.error ?? remove.error ?? mute.error} />
       {wanted.data ? (
-        <div className="space-y-2 rounded-lg border border-teal-600 p-3">
+        <div className="rk-card rk-card-strong space-y-2">
           <p className="font-semibold">{wanted.data.name}</p>
           {has('shop', wanted.data.id)
             ? <p role="status">{t('social.following')}</p>

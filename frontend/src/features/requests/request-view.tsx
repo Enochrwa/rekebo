@@ -21,7 +21,7 @@ export function Photos({ photos }: { photos: RequestData['photos'] }) {
       {photos.map((p) => {
         const variant = (p.variants['w480'] ?? Object.values(p.variants)[0]) as { url?: string } | undefined;
         return variant?.url ? (
-          <li key={p.id}><img src={variant.url} alt="" className="size-24 rounded-lg object-cover" /></li>
+          <li key={p.id}><img src={variant.url} alt="" className="size-24 rounded-2xl object-cover" /></li>
         ) : null;
       })}
     </ul>
@@ -36,9 +36,9 @@ export function RequestView({ data, onCancel, cancelling, extra }: { data: Reque
   const closed = isClosed(data.status);
   const openChat = useOpenChat();
   return (
-    <main className="mx-auto max-w-md space-y-5 p-6 pb-16">
+    <main className="rk-page">
       <header className="space-y-1">
-        <h1 className="text-2xl font-bold">{data.category_name}</h1>
+        <h1 className="rk-title">{data.category_name}</h1>
         <p className="text-sm text-gray-600">
           {data.district_name} · {t(`requests.urgencyOptions.${data.urgency}`)}
           {data.fault_code ? ` · ${t(`requests.faults.${data.fault_code}`)}` : ''}
@@ -57,10 +57,10 @@ export function RequestView({ data, onCancel, cancelling, extra }: { data: Reque
 
       {data.shops.length > 0 ? (
         <section aria-labelledby="shops-h" className="space-y-2">
-          <h2 id="shops-h" className="text-lg font-semibold">{t('requests.shops')}</h2>
+          <h2 id="shops-h" className="rk-section-title">{t('requests.shops')}</h2>
           <ul className="space-y-2">
             {data.shops.map((s) => (
-              <li key={s.business_id} className={`space-y-2 rounded-lg border p-3 ${s.status === 'interested' ? 'border-teal-600 bg-teal-50' : 'border-gray-200'}`}>
+              <li key={s.business_id} className={`space-y-2 rk-card ${s.status === 'interested' ? 'rk-card-strong' : ''}`}>
                 <p className="font-semibold">{s.name}</p>
                 <p className="text-sm text-gray-600">
                   {t(`duka.tier.${s.verification_tier}`)} · {t(`requests.shopStatus.${s.status}`)}

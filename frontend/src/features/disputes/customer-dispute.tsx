@@ -34,7 +34,7 @@ export function CustomerDispute({ ticketId, getClient, headers, ensureGuest }: {
   }
   if (openCase) {
     return (
-      <div className="space-y-2 rounded-lg border border-gray-200 p-3">
+      <div className="rk-card space-y-2">
         <Button variant="ghost" onClick={() => setOpenCase(null)}>← {tt('back')}</Button>
         <CaseView queryKey={['dispute', openCase]} api={api(openCase)} />
       </div>
@@ -43,12 +43,12 @@ export function CustomerDispute({ ticketId, getClient, headers, ensureGuest }: {
   const items = list.data ?? [];
   const hasOpen = items.some((d) => d.status === 'open' || d.status === 'in_mediation' || d.status === 'proposed');
   return (
-    <section aria-labelledby="disp-h" className="space-y-3 rounded-lg border border-gray-200 p-3">
+    <section aria-labelledby="disp-h" className="rk-card space-y-3">
       <h3 id="disp-h" className="font-semibold">{tt('title')}</h3>
       <ul className="space-y-2">
         {items.map((d) => (
           <li key={d.id}>
-            <button type="button" className="flex min-h-12 w-full items-center justify-between rounded-lg bg-gray-50 px-3 text-left" onClick={() => setOpenCase(d.id)}>
+            <button type="button" className="flex min-h-12 w-full items-center justify-between rounded-2xl bg-gray-50 px-3 text-left" onClick={() => setOpenCase(d.id)}>
               <span>#{d.public_code} · {tt(`status.${d.status}`)}</span>{d.needs_my_answer ? <span aria-label={tt('needsAnswer')}>●</span> : null}
             </button>
           </li>

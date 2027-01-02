@@ -32,7 +32,7 @@ export function SavedReplies({ businessId, saved }: { businessId: string; saved:
     <div className="space-y-2 text-sm">
       <button type="button" className="min-h-12 font-semibold underline" aria-expanded={open} onClick={() => setOpen(!open)}>{t('manage')}</button>
       {open ? (
-        <div className="space-y-2 rounded-lg border border-gray-200 p-3">
+        <div className="rk-card space-y-2">
           <ul className="space-y-1">
             {saved.map((r) => (
               <li key={r.id} className="flex items-center justify-between gap-2">
@@ -43,7 +43,7 @@ export function SavedReplies({ businessId, saved }: { businessId: string; saved:
           </ul>
           <label className="block space-y-1">
             {t('new')}
-            <input className="min-h-12 w-full rounded-lg border border-gray-300 px-3" maxLength={200} value={body} onChange={(e) => setBody(e.target.value)} />
+            <input className="rk-input" maxLength={200} value={body} onChange={(e) => setBody(e.target.value)} />
           </label>
           {failed ? <Alert kind="error">{tr(failed.key, failed.values)}</Alert> : null}
           <Button variant="secondary" disabled={body.trim().length < 2} loading={add.isPending} onClick={() => add.mutate()}>{t('add')}</Button>

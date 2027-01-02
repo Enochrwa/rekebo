@@ -59,17 +59,17 @@ export function AgentVisit({ businessId }: { businessId: string }) {
     <div className="space-y-8">
       <header className="space-y-1">
         <Link href="/agent" className="text-sm text-teal-700 underline">{t('agent.back')}</Link>
-        <h1 className="text-2xl font-bold">{b.name}</h1>
+        <h1 className="rk-title">{b.name}</h1>
         <p className="text-sm text-gray-700">{t(`duka.tier.${b.verification_tier}`)}{b.address_hint ? ` · ${b.address_hint}` : ''}</p>
       </header>
 
       <form noValidate className="space-y-5" onSubmit={(e) => { e.preventDefault(); setShow(true); if (failures.length === 0) verify.mutate(); }}>
-        <h2 className="text-xl font-semibold">{t('agent.premises.title')}</h2>
+        <h2 className="rk-section-title">{t('agent.premises.title')}</h2>
         <fieldset className="space-y-1">
           <legend className="mb-1 text-sm font-medium">{t('agent.premises.checklist')}</legend>
           {CHECKLIST_KEYS.map((k) => <Checkbox key={k} label={t(`agent.checklist.${k}`)} checked={checklist[k]} onChange={(e) => setChecklist({ ...checklist, [k]: e.target.checked })} />)}
         </fieldset>
-        <div className="rounded-lg bg-gray-50 p-3"><Checkbox label={t('agent.premises.consent')} description={t('agent.premises.consentHint')} checked={consent} onChange={(e) => setConsent(e.target.checked)} /></div>
+        <div className="rk-panel"><Checkbox label={t('agent.premises.consent')} description={t('agent.premises.consentHint')} checked={consent} onChange={(e) => setConsent(e.target.checked)} /></div>
         <MultiPhoto auth={auth} purpose="evidence" capture value={photos} onChange={setPhotos} max={8} label={t('agent.premises.photos')} hint={t('agent.premises.photosHint', { min: MIN_PHOTOS })} />
         <div className="space-y-2">
           <Button type="button" variant="secondary" loading={geo === 'busy'} onClick={() => void capture()}>{pin ? t('agent.gps.recapture') : t('agent.gps.capture')}</Button>
@@ -78,10 +78,10 @@ export function AgentVisit({ businessId }: { businessId: string }) {
         </div>
         <fieldset className="grid grid-cols-3 gap-2">
           <legend className="mb-1 text-sm font-medium">{t('agent.premises.result')}</legend>
-          {(['pass', 'fail', 'follow_up'] as const).map((r) => <label key={r} className={`flex min-h-12 cursor-pointer items-center justify-center rounded-lg border text-center text-sm font-semibold ${result === r ? 'border-teal-600 bg-teal-50' : 'border-gray-300'}`}><input type="radio" name="result" className="sr-only" checked={result === r} onChange={() => setResult(r)} />{t(`agent.result.${r}`)}</label>)}
+          {(['pass', 'fail', 'follow_up'] as const).map((r) => <label key={r} className="rk-choice"><input type="radio" name="result" className="sr-only" checked={result === r} onChange={() => setResult(r)} />{t(`agent.result.${r}`)}</label>)}
         </fieldset>
         <label className="block space-y-1 text-sm font-medium">{t('agent.premises.notes')}
-          <textarea value={notes} maxLength={500} rows={2} onChange={(e) => setNotes(e.target.value)} className="w-full rounded-lg border border-gray-300 p-3 text-base font-normal" />
+          <textarea value={notes} maxLength={500} rows={2} onChange={(e) => setNotes(e.target.value)} className="rk-input" />
         </label>
         {show && failures.length > 0 ? <Alert kind="error"><ul className="list-disc pl-4">{failures.map((c) => <li key={c}>{t(`problems.${c}`)}</li>)}</ul></Alert> : null}
         {serverRefs.length > 0 ? <Alert kind="error"><ul className="list-disc pl-4">{serverRefs.map((r) => <li key={r.key}>{t(r.key)}</li>)}</ul></Alert> : null}
@@ -91,7 +91,7 @@ export function AgentVisit({ businessId }: { businessId: string }) {
       </form>
 
       <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (validKitCode(normaliseKitCode(kit))) assign.mutate(); }}>
-        <h2 className="text-xl font-semibold">{t('agent.kit.title')}</h2>
+        <h2 className="rk-section-title">{t('agent.kit.title')}</h2>
         <Field label={t('agent.kit.code')} hint={t('agent.kit.hint')} value={kit} maxLength={12} autoCapitalize="characters" autoComplete="off" onChange={(e) => setKit(e.target.value)} className="font-mono uppercase tracking-widest" />
         {assign.isError ? <Alert kind="error">{t(problemRef(assign.error).key)}</Alert> : null}
         {assign.isSuccess ? <Alert kind="success">{t('agent.kit.done', { code: assign.data.code })}</Alert> : null}
@@ -99,7 +99,7 @@ export function AgentVisit({ businessId }: { businessId: string }) {
       </form>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold">{t('agent.listing.title')}</h2>
+        <h2 className="rk-section-title">{t('agent.listing.title')}</h2>
         {listing ? (
           <TemplateFlow
             submit={async (body) => unwrap(await auth.client.POST('/v1/agent/businesses/{business_id}/items/from-template', { params: { path }, body }))}

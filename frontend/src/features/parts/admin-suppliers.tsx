@@ -51,7 +51,7 @@ function Supplier({ row }: { row: Row }) {
   });
   const can = { approve: row.status === 'pending' || row.status === 'suspended', reject: row.status === 'pending', suspend: row.status === 'approved' };
   return (
-    <li className="space-y-2 rounded-lg border border-gray-200 p-3">
+    <li className="rk-card space-y-2">
       <p className="font-semibold"><a className="underline" href={`/${row.slug}`}>{row.business_name}</a> · {tr(`duka.tier.${row.verification_tier}` as never)}</p>
       <p className="text-sm">{row.about}</p>
       <p className="text-sm text-gray-600">{row.contact_phone ? <a className="underline" href={`tel:${row.contact_phone}`}>{row.contact_phone}</a> : null}{row.delivery_note ? ` · ${row.delivery_note}` : ''}</p>

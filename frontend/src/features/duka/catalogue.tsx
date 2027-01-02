@@ -11,15 +11,15 @@ export function Catalogue({ items, nextCursor, slug, t, locale, now }: {
 }) {
   if (items.length === 0) return null;
   return (
-    <section id="catalogue" aria-labelledby="duka-catalogue" className="px-4 pt-6">
-      <h2 id="duka-catalogue" className="mb-2 text-lg font-semibold">{t('duka.catalogue.title')}</h2>
+    <section id="catalogue" aria-labelledby="duka-catalogue" className="px-4 pt-4">
+      <h2 id="duka-catalogue" className="rk-section-title mb-3">{t('duka.catalogue.title')}</h2>
       <ul className="space-y-3">
         {items.map((it) => {
           const img = pickVariant(it.photos[0]?.variants, ['w480', 'w960']);
           const price = priceRange(it.price_min, it.price_max, locale);
           const f = freshnessInfo(it.freshness, it.last_confirmed_at, now, locale);
           return (
-            <li key={it.id} className="flex gap-3 rounded-lg border border-gray-200 p-3">
+            <li key={it.id} className="rk-card flex gap-3 !p-3">
               {img ? <img src={img.url} width={96} height={72} loading="lazy" alt="" className="h-[72px] w-24 shrink-0 rounded-lg bg-gray-100 object-cover" /> : null}
               <div className="min-w-0 space-y-1">
                 <h3 className="font-semibold leading-tight">{it.title}</h3>
@@ -35,7 +35,7 @@ export function Catalogue({ items, nextCursor, slug, t, locale, now }: {
           );
         })}
       </ul>
-      {nextCursor ? <p className="pt-3"><a href={`/${slug}?cursor=${encodeURIComponent(nextCursor)}#catalogue`} className="flex min-h-12 items-center justify-center rounded-lg border border-gray-300 font-semibold">{t('duka.catalogue.more')}</a></p> : null}
+      {nextCursor ? <p className="pt-3"><a href={`/${slug}?cursor=${encodeURIComponent(nextCursor)}#catalogue`} className="rk-btn rk-btn-secondary w-full">{t('duka.catalogue.more')}</a></p> : null}
     </section>
   );
 }

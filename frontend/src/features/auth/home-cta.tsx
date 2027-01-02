@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
+import { ButtonLink } from '@/components/ui/button';
 import { useAuthState } from './auth-provider';
 import { GetApp } from './get-app';
 
@@ -9,21 +9,10 @@ export function HomeCta() {
   const t = useTranslations();
   const { status } = useAuthState();
   if (status === 'loading') return <div aria-hidden className="min-h-12" />;
-  const authed = status === 'authenticated';
+  // Signed-in people get their shortcuts from HomeNow; here is only what remains.
   return (
     <div className="flex flex-col gap-3">
-      <Link
-        href={authed ? '/shop' : '/login'}
-        className="inline-flex min-h-12 items-center justify-center rounded-lg border border-gray-300 px-4 font-semibold hover:bg-gray-50"
-      >
-        {authed ? t('shop.listTitle') : t('nav.signIn')}
-      </Link>
-      {authed ? <GetApp /> : null}
-      {authed ? (
-        <Link href="/account" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-gray-300 px-4 font-semibold">
-          {t('nav.account')}
-        </Link>
-      ) : null}
+      {status === 'authenticated' ? <GetApp /> : <ButtonLink href="/login" variant="secondary">{t('nav.signIn')}</ButtonLink>}
     </div>
   );
 }

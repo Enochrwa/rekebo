@@ -12,7 +12,7 @@ import { apiLang } from '@/lib/public-client';
 
 function Tile({ label, value, href, warn }: { label: string; value: number; href: string; warn?: boolean }) {
   return (
-    <Link href={href} className={`flex min-h-20 flex-col justify-between rounded-lg border p-3 ${warn && value > 0 ? 'border-red-300 bg-red-50' : value > 0 ? 'border-teal-600 bg-teal-50' : 'border-gray-200'}`}>
+    <Link href={href} className={`flex min-h-20 flex-col justify-between rounded-2xl border p-3 ${warn && value > 0 ? 'border-red-300 bg-red-50' : value > 0 ? 'border-teal-600 bg-teal-50' : 'border-gray-200'}`}>
       <span className="text-3xl font-bold">{value}</span>
       <span className="text-sm text-gray-700">{label}</span>
     </Link>
@@ -33,7 +33,7 @@ export function ShopHome({ businessId, manager }: { businessId: string; manager:
   const base = `/shop/${businessId}`;
   return (
     <section aria-labelledby="today-h" className="space-y-3">
-      <h2 id="today-h" className="text-lg font-semibold">{tt('title')}</h2>
+      <h2 id="today-h" className="rk-section-title">{tt('title')}</h2>
       <div className="grid grid-cols-2 gap-2">
         <Tile label={tt('unreadMessages')} value={h.unread_messages} href={`${base}/messages`} />
         <Tile label={tt('newRequests')} value={h.new_requests} href={`${base}/requests`} />
@@ -62,10 +62,10 @@ function Insights({ businessId }: { businessId: string }) {
   const pct = (v: number | null | undefined) => (v == null ? '–' : `${Math.round(v * 100)}%`);
   return (
     <div className="space-y-3 pt-4">
-      <h3 className="text-lg font-semibold">{tt('title', { days })}</h3>
+      <h3 className="rk-section-title">{tt('title', { days })}</h3>
       <div role="group" aria-label={tt('title', { days })} className="flex gap-1">
         {[7, 30, 90].map((d) => (
-          <button key={d} type="button" aria-pressed={days === d} onClick={() => setDays(d)} className={`min-h-12 flex-1 rounded-lg text-sm font-medium ${days === d ? 'bg-teal-600 text-white' : 'bg-gray-100'}`}>{tt('days', { days: d })}</button>
+          <button key={d} type="button" aria-pressed={days === d} onClick={() => setDays(d)} className={`min-h-12 flex-1 rounded-2xl text-sm font-medium ${days === d ? 'bg-teal-600 text-white' : 'bg-gray-100'}`}>{tt('days', { days: d })}</button>
         ))}
       </div>
       {s ? (

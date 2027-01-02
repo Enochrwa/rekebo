@@ -8,7 +8,7 @@ const tone = {
 
 export function Alert({ kind = 'info', children }: { kind?: keyof typeof tone; children: ReactNode }) {
   return (
-    <div role={kind === 'error' ? 'alert' : 'status'} className={`rounded-lg border px-4 py-3 text-sm ${tone[kind]}`}>
+    <div role={kind === 'error' ? 'alert' : 'status'} className={`rounded-2xl border px-4 py-3 text-sm ${tone[kind]}`}>
       {children}
     </div>
   );

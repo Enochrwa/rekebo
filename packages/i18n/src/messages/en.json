@@ -471,7 +471,9 @@
     "fleet": "Organisations",
     "cheki": "Cheki",
     "feed": "Following",
-    "arrivals": "New arrivals"
+    "arrivals": "New arrivals",
+    "home": "Home",
+    "more": "More"
   },
   "wizard": {
     "title": "Open your shop on Rekebo",
@@ -4675,5 +4677,35 @@
       "title": "Reported arrivals",
       "empty": "No reported arrivals."
     }
+  },
+  "homePage": {
+    "intro": "Honest quotes from repair shops near you, and proof of every repair.",
+    "ask": "Ask for a repair",
+    "find": "Find a shop",
+    "howTitle": "How a repair goes",
+    "how": {
+      "askTitle": "Say what is broken",
+      "askBody": "Nearby shops that do this work get your request.",
+      "compareTitle": "Compare quotes",
+      "compareBody": "See price, parts, time and warranty side by side.",
+      "repairTitle": "Follow the repair",
+      "repairBody": "Each step is recorded, with photos.",
+      "collectTitle": "Collect and keep the proof",
+      "collectBody": "Your warranty and the history stay with the device."
+    },
+    "languages": "Languages",
+    "attention": "For you now",
+    "step": "Step {step} of {total}",
+    "readyBy": "Promised for {date}",
+    "late": "Later than promised",
+    "collect": "Ready. Collect it from {shop}.",
+    "follow": "Follow this repair",
+    "compare": "Compare {count, plural, one {# quote} other {# quotes}}",
+    "waiting": "Waiting for shops to answer",
+    "open": "Open the request",
+    "moreRepairs": "All my repairs ({count})",
+    "moreRequests": "All my requests ({count})",
+    "shortcuts": "Your things",
+    "compareCount": "Compare quotes ({count})"
   }
 }

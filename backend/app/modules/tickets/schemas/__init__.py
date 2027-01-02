@@ -177,3 +177,31 @@ class CategoryCount(BaseModel):
 
 
 InsightsOut.model_rebuild()
+
+
+class HomeRepairOut(BaseModel):
+    ticket_id: UUID
+    request_id: UUID
+    item: str
+    shop: ShopRef
+    status: TicketStatus
+    step: int = Field(description="1-based position of `status` on the normal repair path")
+    steps: int = Field(description="Number of steps on the path; the last one is ready to collect")
+    promised_ready_at: datetime
+    overdue: bool
+
+
+class HomeRequestOut(BaseModel):
+    request_id: UUID
+    item: str
+    quote_count: int
+    created_at: datetime
+
+
+class HomeOut(BaseModel):
+    """What needs the signed-in customer's attention: one repair and one request, plus totals."""
+
+    repair: HomeRepairOut | None
+    repairs_active: int
+    request: HomeRequestOut | None
+    requests_waiting: int

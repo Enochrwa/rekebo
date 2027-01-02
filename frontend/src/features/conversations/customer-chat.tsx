@@ -28,7 +28,7 @@ function ChatPanel({ side, requestId, businessId, onClose }: { side: Side; reque
   }, [open]);
   const failed = open.isError ? problemRef(open.error) : null;
   return (
-    <section className="space-y-3 rounded-lg border border-teal-600 p-3" data-testid="chat-panel">
+    <section className="rk-card rk-card-strong space-y-3" data-testid="chat-panel">
       {failed ? <Alert kind="error">{tr(failed.key, failed.values)}</Alert> : null}
       {open.data ? <Thread side={side} conversationId={open.data.id} /> : failed ? null : <div role="status" aria-busy="true" className="text-gray-600">…</div>}
       <Button variant="secondary" onClick={onClose}>{t('close')}</Button>

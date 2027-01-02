@@ -26,7 +26,7 @@ function ReplyBox({ businessId, review }: { businessId: string; review: Review }
     <div className="space-y-2">
       <label className="block text-sm font-medium" htmlFor={`r-${review.id}`}>{tt('reply')}</label>
       <p className="text-xs text-gray-600">{tt('replyHelp')}</p>
-      <textarea id={`r-${review.id}`} rows={2} maxLength={400} value={text} onChange={(e) => setText(e.target.value)} className="w-full rounded-lg border border-gray-300 p-3" />
+      <textarea id={`r-${review.id}`} rows={2} maxLength={400} value={text} onChange={(e) => setText(e.target.value)} className="rk-input" />
       <Button disabled={text.trim().length < 2} loading={send.isPending} onClick={() => send.mutate()}>{tt('reply')}</Button>
       {send.error ? <Alert kind="error">{tr(problemRef(send.error).key as never)}</Alert> : null}
     </div>
@@ -45,13 +45,13 @@ export function ShopReviews({ businessId }: { businessId: string }) {
   const first = list.data?.pages[0];
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
-    <main className="space-y-4 p-6 pb-16">
-      <h2 className="text-lg font-semibold">{tt('title')}</h2>
+    <main className="rk-page">
+      <h2 className="rk-section-title">{tt('title')}</h2>
       {first && first.summary.count > 0 ? <p className="font-medium">{tt('summary', { avg: first.summary.average?.toFixed(1) ?? '–', count: first.summary.count })}</p> : null}
       {list.isSuccess && items.length === 0 ? <p className="text-gray-600">{tt('none')}</p> : null}
       <ul className="space-y-3">
         {items.map((r) => (
-          <li key={r.id} className="space-y-2 rounded-lg border border-gray-200 p-3">
+          <li key={r.id} className="rk-card space-y-2">
             <Stars value={r.rating} label={tt('stars', { n: r.rating })} />
             {r.status === 'hidden' ? <p className="text-sm font-medium text-red-800">{tt('hidden')}</p> : null}
             {r.body ? <p className="whitespace-pre-wrap text-sm">{r.body}</p> : null}

@@ -6,6 +6,10 @@ import { useLocale, useTranslations } from 'next-intl';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
+import { Select } from '@/components/ui/field';
+import { Icon } from '@/components/ui/icon';
+import { Page, PageHeader } from '@/components/ui/page';
+import { EmptyState, ErrorState, LoadingState } from '@/components/ui/states';
 import { getPosition } from '@/lib/geo';
 import { apiLang, publicClient } from '@/lib/public-client';
 import { emptySearch, hasCriteria, serializeSearch, TIERS, toApiQuery, type Coords, type SearchState } from './search-state';
@@ -89,9 +93,11 @@ export function FindPage({
   };
   const nowDate = now();
 
+  const filtersOn = applied.district !== '' || applied.categories.length > 0 || applied.minTier !== 'none';
+
   return (
-    <main className="mx-auto max-w-2xl space-y-4 p-4 pb-16">
-      <h1 className="text-2xl font-bold">{t('find.title')}</h1>
+    <Page className="!gap-4">
+      <PageHeader title={t('find.title')} />
 
       <form
         role="search"
@@ -108,88 +114,65 @@ export function FindPage({
           <input
             id="find-q" name="q" type="search" value={draftQ} maxLength={80} autoComplete="off"
             onChange={(e) => setDraftQ(e.target.value)} placeholder={t('find.searchPlaceholder')}
-            className="min-h-12 min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-3 text-base"
+            className="rk-input min-w-0 flex-1"
           />
-          <button type="submit" className="min-h-12 rounded-lg bg-teal-600 px-5 font-semibold text-white">{t('find.search')}</button>
+          <button type="submit" className="rk-btn rk-btn-primary !px-4">
+            <Icon name="find" />
+            <span className="sr-only sm:not-sr-only">{t('find.search')}</span>
+          </button>
         </div>
 
-        <details className="rounded-lg border border-gray-200 bg-white p-3" open={applied.district !== '' || applied.categories.length > 0 || applied.minTier !== 'none'}>
-          <summary className="min-h-8 cursor-pointer font-medium">{t('find.filters')}</summary>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <label className="block space-y-1 text-sm font-medium">
-              {t('find.district')}
-              <select name="district" value={applied.district} onChange={(e) => apply({ district: e.target.value })} className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-2 text-base font-normal">
-                <option value="">{t('find.anyDistrict')}</option>
-                {(districts.data ?? []).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
-              </select>
-            </label>
-            <label className="block space-y-1 text-sm font-medium">
-              {t('find.category')}
-              <select name="category" value={applied.categories[0] ?? ''} onChange={(e) => apply({ categories: e.target.value ? [e.target.value] : [] })} className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-2 text-base font-normal">
-                <option value="">{t('find.anyCategory')}</option>
-                {catOptions.map((c) => <option key={c.id} value={c.id}>{`${'– '.repeat(c.depth)}${c.name}`}</option>)}
-              </select>
-            </label>
-            <label className="block space-y-1 text-sm font-medium">
-              {t('find.minTier')}
-              <select name="tier" value={applied.minTier} onChange={(e) => apply({ minTier: e.target.value as SearchState['minTier'] })} className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-2 text-base font-normal">
-                {TIERS.map((x) => <option key={x} value={x}>{t(`find.tiers.${x}`)}</option>)}
-              </select>
-            </label>
-            <label className="block space-y-1 text-sm font-medium">
-              {t('find.sort')}
-              <select name="sort" value={applied.sort} onChange={(e) => apply({ sort: e.target.value as SearchState['sort'] })} className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-2 text-base font-normal">
-                <option value="relevance">{t('find.sorts.relevance')}</option>
-                <option value="distance" disabled={!coords}>{t('find.sorts.distance')}</option>
-              </select>
-            </label>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="rk-choice flex-1 gap-2" aria-pressed={applied.near && coords !== null} disabled={geo === 'asking'} onClick={() => { if (applied.near && coords) { setCoords(null); setGeo('idle'); apply({ near: false, sort: 'relevance' }); } else void locateMe(); }}>
+            <Icon name="pin" size={18} />
+            {geo === 'asking' ? t('find.near.asking') : applied.near && coords ? t('find.near.on') : t('find.near.button')}
+          </button>
+          <button type="button" className="rk-choice" aria-pressed={mapOpen} onClick={() => setMapOpen((v) => !v)}>
+            {mapOpen ? t('find.map.hide') : t('find.map.show')}
+          </button>
+        </div>
+        <p className="rk-help !mt-0">{t('find.near.explain')}</p>
+        {geo === 'denied' ? <Alert kind="info">{t('find.near.denied')}</Alert> : null}
+        {geo === 'unavailable' ? <Alert kind="info">{t('find.near.unavailable')}</Alert> : null}
+
+        <details className="rk-card !py-2" open={filtersOn}>
+          <summary className="min-h-10 cursor-pointer content-center font-semibold">{t('find.filters')}</summary>
+          <div className="mt-3 grid gap-3 pb-2 sm:grid-cols-2">
+            <Select label={t('find.district')} name="district" value={applied.district} onChange={(e) => apply({ district: e.target.value })}>
+              <option value="">{t('find.anyDistrict')}</option>
+              {(districts.data ?? []).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+            </Select>
+            <Select label={t('find.category')} name="category" value={applied.categories[0] ?? ''} onChange={(e) => apply({ categories: e.target.value ? [e.target.value] : [] })}>
+              <option value="">{t('find.anyCategory')}</option>
+              {catOptions.map((c) => <option key={c.id} value={c.id}>{`${'– '.repeat(c.depth)}${c.name}`}</option>)}
+            </Select>
+            <Select label={t('find.minTier')} name="tier" value={applied.minTier} onChange={(e) => apply({ minTier: e.target.value as SearchState['minTier'] })}>
+              {TIERS.map((x) => <option key={x} value={x}>{t(`find.tiers.${x}`)}</option>)}
+            </Select>
+            <Select label={t('find.sort')} name="sort" value={applied.sort} onChange={(e) => apply({ sort: e.target.value as SearchState['sort'] })}>
+              <option value="relevance">{t('find.sorts.relevance')}</option>
+              <option value="distance" disabled={!coords}>{t('find.sorts.distance')}</option>
+            </Select>
           </div>
         </details>
       </form>
 
-      <section aria-labelledby="near-h" className="space-y-2 rounded-lg bg-teal-50 p-3">
-        <h2 id="near-h" className="font-semibold">{t('find.near.title')}</h2>
-        <p className="text-sm text-gray-800">{t('find.near.explain')}</p>
-        {applied.near && coords ? (
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-medium text-leaf-900">{t('find.near.on')}</p>
-            <button type="button" className="min-h-12 px-2 text-sm underline" onClick={() => { setCoords(null); setGeo('idle'); apply({ near: false, sort: 'relevance' }); }}>{t('find.near.off')}</button>
-          </div>
-        ) : (
-          <Button variant="secondary" type="button" loading={geo === 'asking'} onClick={() => void locateMe()}>{geo === 'asking' ? t('find.near.asking') : t('find.near.button')}</Button>
-        )}
-        {geo === 'denied' ? <Alert kind="info">{t('find.near.denied')}</Alert> : null}
-        {geo === 'unavailable' ? <Alert kind="info">{t('find.near.unavailable')}</Alert> : null}
-      </section>
-
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-gray-600" role="status">{results.isSuccess ? t('find.count', { count: shops.length }) : ''}</p>
-        <button type="button" aria-pressed={mapOpen} onClick={() => setMapOpen((v) => !v)} className="min-h-12 rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold">
-          {mapOpen ? t('find.map.hide') : t('find.map.show')}
-        </button>
-      </div>
+      <p className="text-sm text-gray-600" role="status">{results.isSuccess ? t('find.count', { count: shops.length }) : ''}</p>
 
       {mapOpen ? (
-        <Suspense fallback={<div role="status" className="grid h-72 place-items-center rounded-lg bg-gray-50 text-gray-600">{t('find.map.loading')}</div>}>
+        <Suspense fallback={<div role="status" className="rk-skeleton grid !h-72 place-items-center text-gray-600">{t('find.map.loading')}</div>}>
           <MapView shops={mappable} me={applied.near ? coords : null} label={t('find.map.label')} />
         </Suspense>
       ) : null}
 
-      {results.isPending && results.fetchStatus !== 'idle' ? <div role="status" aria-busy="true" className="space-y-2">{[0, 1, 2].map((i) => <div key={i} className="h-28 animate-pulse rounded-lg bg-gray-100" />)}<span className="sr-only">{t('find.loading')}</span></div> : null}
+      {results.isPending && results.fetchStatus !== 'idle' ? <LoadingState label={t('find.loading')} /> : null}
 
-      {results.isError ? (
-        <div className="space-y-2">
-          <Alert kind="error">{t('find.error')}</Alert>
-          <Button variant="secondary" onClick={() => void results.refetch()}>{t('common.retry')}</Button>
-        </div>
-      ) : null}
+      {results.isError ? <ErrorState message={t('find.error')} retryLabel={t('common.retry')} onRetry={() => void results.refetch()} /> : null}
 
       {results.isSuccess && shops.length === 0 ? (
-        <div className="space-y-3 rounded-lg border border-dashed border-gray-300 p-6 text-center">
-          <p className="font-semibold">{t('find.empty.title')}</p>
-          <p className="text-gray-700">{t('find.empty.body')}</p>
+        <EmptyState title={t('find.empty.title')} body={t('find.empty.body')}>
           <Button variant="secondary" onClick={clearAll}>{t('find.empty.clear')}</Button>
-        </div>
+        </EmptyState>
       ) : null}
 
       <ul className="space-y-3">
@@ -199,6 +182,6 @@ export function FindPage({
       {results.hasNextPage ? (
         <Button variant="secondary" loading={results.isFetchingNextPage} onClick={() => void results.fetchNextPage()}>{t('find.loadMore')}</Button>
       ) : null}
-    </main>
+    </Page>
   );
 }

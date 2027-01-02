@@ -8,7 +8,7 @@ export default function Page() {
   const id = useParams<{ id: string }>()?.id ?? '';
   const shop = useShop(id);
   return (
-    <main className="p-6 pb-16">
+    <main className="rk-page">
       <ShopArrivals businessId={id} manage={canManageCatalogue(shop.data?.my_role)} />
     </main>
   );

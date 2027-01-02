@@ -1,6 +1,9 @@
 import type { components } from '@rekebo/api-client';
 import Link from 'next/link';
-import { Hills } from '@/components/ui/hills';
+import { TierBadge } from '@/components/ui/badge';
+import { buttonClass } from '@/components/ui/button';
+import { Card, isVerifiedTier } from '@/components/ui/card';
+import { ShopAvatar } from '@/components/ui/shop-avatar';
 import { directionsUrl, telHref, whatsappChat } from '../shop/share';
 import { distanceLabel, pickVariant, priceRange } from '@/lib/format';
 import { freshnessClass, freshnessInfo } from '@/lib/freshness';
@@ -8,27 +11,18 @@ import { freshnessClass, freshnessInfo } from '@/lib/freshness';
 export type SearchShop = components['schemas']['SearchShopOut'];
 type T = (key: string, values?: Record<string, string | number>) => string;
 
-const tierClass: Record<string, string> = {
-  none: 'border border-gray-300 text-gray-700',
-  basic: 'bg-teal-50 text-teal-900',
-  verified: 'bg-leaf-50 text-leaf-900',
-  trusted: 'bg-gold-50 text-gray-900 border border-gold-500',
-};
-
-export function TierBadge({ tier, t }: { tier: string; t: T }) {
-  return <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${tierClass[tier] ?? tierClass['none']}`}>{t(`duka.tier.${tier}`)}</span>;
-}
+export { TierBadge };
 
 export function ResultCard({ shop, t, locale, now }: { shop: SearchShop; t: T; locale: string; now: Date }) {
   const logo = pickVariant(shop.logo?.variants, ['sq128', 'sq256']);
   const wa = shop.whatsapp_phone ?? shop.contact_phone;
   const dist = shop.distance_m != null ? distanceLabel(shop.distance_m) : null;
   return (
-    <li className={`rk-card space-y-3 ${shop.verification_tier === 'verified' || shop.verification_tier === 'trusted' ? 'rk-verified' : ''}`}>
+    <Card as="li" link verified={isVerifiedTier(shop.verification_tier)} className="space-y-3">
       <div className="flex items-start gap-3">
-        {logo ? <img src={logo.url} width={48} height={48} alt="" loading="lazy" className="size-12 shrink-0 rounded-lg border border-gray-200 object-cover" /> : <Hills seed={shop.slug} className="size-12 shrink-0 rounded-lg" />}
+        <ShopAvatar slug={shop.slug} src={logo?.url} size={56} />
         <div className="min-w-0 flex-1 space-y-1">
-          <h3 className="text-lg font-semibold leading-tight">
+          <h3 className="rk-section-title">
             <Link href={`/${shop.slug}`} className="hover:underline">{shop.name}</Link>
           </h3>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-600">
@@ -41,7 +35,7 @@ export function ResultCard({ shop, t, locale, now }: { shop: SearchShop; t: T; l
               </span>
             ) : null}
           </p>
-          {shop.categories.length ? <p className="text-sm text-gray-700">{shop.categories.join(' · ')}</p> : null}
+          {shop.categories.length ? <p className="text-sm text-gray-600">{shop.categories.join(', ')}</p> : null}
         </div>
       </div>
 
@@ -63,11 +57,11 @@ export function ResultCard({ shop, t, locale, now }: { shop: SearchShop; t: T; l
         </ul>
       ) : null}
 
-      <div className="flex gap-2">
-        {shop.contact_phone ? <a href={telHref(shop.contact_phone)} className="flex min-h-12 flex-1 items-center justify-center rounded-lg bg-teal-600 font-semibold text-white">{t('duka.call')}</a> : null}
-        {wa ? <a href={whatsappChat(wa, t('duka.greeting', { name: shop.name }))} rel="noopener" className="flex min-h-12 flex-1 items-center justify-center rounded-lg bg-leaf-700 font-semibold text-white">{t('duka.whatsapp')}</a> : null}
-        {shop.location ? <a href={directionsUrl(shop.location.lat, shop.location.lng)} rel="noopener" className="flex min-h-12 flex-1 items-center justify-center rounded-lg border border-gray-300 font-semibold">{t('duka.directions')}</a> : null}
+      <div className="flex flex-wrap gap-2">
+        {shop.contact_phone ? <a href={telHref(shop.contact_phone)} className={buttonClass('primary', 'flex-1')}>{t('duka.call')}</a> : null}
+        {wa ? <a href={whatsappChat(wa, t('duka.greeting', { name: shop.name }))} rel="noopener" className={buttonClass('whatsapp', 'flex-1')}>{t('duka.whatsapp')}</a> : null}
+        {shop.location ? <a href={directionsUrl(shop.location.lat, shop.location.lng)} rel="noopener" className={buttonClass('secondary', 'flex-1')}>{t('duka.directions')}</a> : null}
       </div>
-    </li>
+    </Card>
   );
 }

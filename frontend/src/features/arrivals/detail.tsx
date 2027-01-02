@@ -58,11 +58,11 @@ export function ArrivalDetail({ id }: { id: string }) {
       <ul className="flex gap-2 overflow-x-auto">
         {a.photos.map((p) => (
           <li key={p.id} className="w-full shrink-0">
-            <img src={pickVariant(p.variants, ['w1600', 'w480'])?.url} alt="" className="max-h-96 w-full rounded-lg bg-gray-100 object-contain" />
+            <img src={pickVariant(p.variants, ['w1600', 'w480'])?.url} alt="" className="max-h-96 w-full rounded-2xl bg-gray-100 object-contain" />
           </li>
         ))}
       </ul>
-      <h1 className="text-2xl font-bold">{a.title}</h1>
+      <h1 className="rk-title">{a.title}</h1>
       <p className="text-sm text-gray-600">{[a.category_name, a.device_model_name, t(`arrivals.condition.${a.condition}`)].filter(Boolean).join(' · ')}</p>
       <Price item={a} />
       <Stock item={a} />
@@ -84,7 +84,7 @@ export function ArrivalDetail({ id }: { id: string }) {
           <Report id={a.id} />
         </div>
       ) : (
-        <Link href={`/login?next=${encodeURIComponent(`/arrivals/${a.id}`)}`} className="flex min-h-12 items-center justify-center rounded-lg bg-teal-600 px-4 font-semibold text-white">{t('arrivals.signInToSave')}</Link>
+        <Link href={`/login?next=${encodeURIComponent(`/arrivals/${a.id}`)}`} className="rk-btn rk-btn-primary">{t('arrivals.signInToSave')}</Link>
       )}
     </article>
   );

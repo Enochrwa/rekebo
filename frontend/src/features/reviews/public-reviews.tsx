@@ -8,13 +8,13 @@ export function PublicReviewsSection({ data, t }: { data: PublicReviews; t: T })
   const { summary, items } = data;
   return (
     <section aria-labelledby="reviews-h" className="space-y-3 px-4 pt-6">
-      <h2 id="reviews-h" className="text-lg font-semibold">{t('reviews.title')}</h2>
+      <h2 id="reviews-h" className="rk-section-title">{t('reviews.title')}</h2>
       {summary.count === 0 ? <p className="text-gray-600">{t('reviews.none')}</p> : (
         <>
           <p className="font-medium">★ {t('reviews.summary', { avg: (summary.average ?? 0).toFixed(1), count: summary.count })}</p>
           <ul className="space-y-3">
             {items.slice(0, 5).map((r) => (
-              <li key={r.id} className="space-y-1 rounded-lg border border-gray-200 p-3">
+              <li key={r.id} className="rk-card space-y-1">
                 <p aria-label={t('reviews.stars', { n: r.rating })}><span aria-hidden className="text-amber-500">{'★'.repeat(r.rating)}</span><span aria-hidden className="text-gray-300">{'★'.repeat(5 - r.rating)}</span></p>
                 {r.body ? <p className="whitespace-pre-wrap text-sm">{r.body}</p> : null}
                 <p className="text-xs text-gray-600">{new Date(r.created_at).toISOString().slice(0, 10)} · {t('reviews.verified')}</p>

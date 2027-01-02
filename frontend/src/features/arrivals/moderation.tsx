@@ -26,7 +26,7 @@ export function ArrivalModeration() {
   });
   return (
     <section className="space-y-4">
-      <h2 className="text-xl font-bold">{t('arrivals.moderation.title')}</h2>
+      <h2 className="rk-section-title">{t('arrivals.moderation.title')}</h2>
       <Problem error={queue.error ?? decide.error} />
       {queue.data?.length === 0 ? <p className="text-gray-600">{t('arrivals.moderation.empty')}</p> : null}
       {queue.data?.map(({ arrival, reasons: why, status, hidden_reason }) => (

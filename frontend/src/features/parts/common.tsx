@@ -12,8 +12,8 @@ import { problemRef } from '@/lib/api-errors';
 export type Model = components['schemas']['ModelRefOut'];
 type Node = components['schemas']['CategoryOut'];
 
-export const input = 'mt-1 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3';
-export const label = 'block text-sm font-medium';
+export const input = 'rk-input mt-1';
+export const label = 'block text-sm font-semibold';
 
 export function Problem({ error }: { error: unknown }) {
   const tr = useTranslations();
@@ -99,7 +99,7 @@ export function ModelPicker({ chosen, onChange, max = 20 }: { chosen: Model[]; o
       )}
       {term.length >= 2 && found.isSuccess && options.length === 0 ? <p className="text-sm text-gray-600">{tt('noModels')}</p> : null}
       {term.length >= 2 && options.length ? (
-        <ul className="divide-y rounded-lg border border-gray-200">
+        <ul className="divide-y rounded-2xl border border-gray-200">
           {options.map((m) => (
             <li key={m.id}>
               <button type="button" className="min-h-12 w-full px-3 text-left text-sm" onClick={() => { onChange(max === 1 ? [{ id: m.id, name: `${m.brand} ${m.name}` }] : [...chosen, { id: m.id, name: `${m.brand} ${m.name}` }]); setQ(''); }}>{m.brand} {m.name}</button>

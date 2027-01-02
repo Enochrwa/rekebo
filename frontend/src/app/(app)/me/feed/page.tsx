@@ -6,7 +6,7 @@ import { Feed } from '@/features/social/feed';
 export default function Page() {
   return (
     <RequireAuth next="/me/feed">
-      <main className="mx-auto max-w-md p-6 pb-16">
+      <main className="rk-page">
         <Feed />
       </main>
     </RequireAuth>

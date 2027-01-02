@@ -15,8 +15,8 @@ function New() {
   const next = `/me/trade-ins/new${params?.toString() ? `?${params.toString()}` : ''}`;
   return (
     <RequireAuth next={next}>
-      <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-        <h1 className="text-2xl font-bold">{t('send')}</h1>
+      <main className="rk-page">
+        <h1 className="rk-title">{t('send')}</h1>
         <StartTradeIn {...(device ? { deviceId: device } : {})} {...(listing ? { listingId: listing } : {})} onSent={(id) => router.push(`/me/trade-ins/${id}`)} />
       </main>
     </RequireAuth>

@@ -15,12 +15,12 @@ export function LegalPage({ doc }: { doc: 'privacy' | 'terms' }) {
   const date = process.env['NEXT_PUBLIC_LEGAL_UPDATED'] ?? '';
   return (
     <main className="mx-auto max-w-2xl space-y-5 p-4 pb-16">
-      <h1 className="text-2xl font-bold">{t(`${doc}.title`)}</h1>
+      <h1 className="rk-title">{t(`${doc}.title`)}</h1>
       {reviewed ? null : <Alert kind="info">{t('draftNotice')}</Alert>}
       {date ? <p className="text-sm text-gray-600">{t(`${doc}.updated`, { date })}</p> : null}
       {sections.map((s) => (
         <section key={s.h} className="space-y-1">
-          <h2 className="text-lg font-semibold">{s.h}</h2>
+          <h2 className="rk-section-title">{s.h}</h2>
           <p className="leading-relaxed text-gray-800">{s.p.replace('{email}', email)}</p>
         </section>
       ))}

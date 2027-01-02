@@ -16,7 +16,7 @@ export function GetApp({ url = process.env.NEXT_PUBLIC_PLAY_STORE_URL, userAgent
   );
   if (!url || !android) return null;
   return (
-    <a href={url} rel="noopener" className="block rounded-lg border border-teal-600 bg-teal-50 p-3">
+    <a href={url} rel="noopener" className="rk-panel block">
       <span className="block font-semibold">{t(variant === 'shop' ? 'home.getAppShop' : 'home.getApp')}</span>
       <span className="block text-sm text-gray-700">{t(variant === 'shop' ? 'home.getAppShopHint' : 'home.getAppHint')}</span>
     </a>

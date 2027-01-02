@@ -3,6 +3,8 @@
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useState } from 'react';
+import { Icon, type IconName } from '@/components/ui/icon';
 import { useClaims } from '@/features/claims/claims';
 import { useUnreadMessages } from '@/features/conversations/inbox';
 import { useUnreadCount } from '@/features/notifications/notices';
@@ -32,6 +34,17 @@ export function navEntries(roles: readonly string[] | null, authed: boolean, cla
   return entries;
 }
 
+const ICONS: Record<string, IconName> = {
+  home: 'home', find: 'find', market: 'market', request: 'request', signIn: 'person', feed: 'feed', requests: 'feed', repairs: 'repairs',
+  devices: 'devices', messages: 'messages', fleet: 'shop', cheki: 'find', shops: 'shop', claims: 'shop', agent: 'pin', admin: 'person', notices: 'bell', account: 'person',
+};
+/** What sits within thumb reach; everything else is one tap away under "More". */
+const TABS_SIGNED_IN = ['find', 'repairs', 'messages'];
+const TABS_ANONYMOUS = ['find', 'request', 'market', 'signIn'];
+const TOP_SIGNED_IN = ['find', 'request', 'requests', 'repairs', 'messages'];
+
+type Entry = { key: string; href: string; badge?: number };
+
 export function AppNav() {
   const t = useTranslations();
   const { status, user } = useAuthState();
@@ -40,23 +53,84 @@ export function AppNav() {
   const unread = useUnreadCount();
   const messages = useUnreadMessages({ kind: 'customer' });
   const social = useSocialEnabled();
-  const entries = navEntries(user?.roles ?? null, status === 'authenticated', claims.data?.length ?? 0, unread, messages, social);
+  const authed = status === 'authenticated';
+  const entries: Entry[] = navEntries(user?.roles ?? null, authed, claims.data?.length ?? 0, unread, messages, social);
+  // The menu closes by itself when the page changes: it remembers where it was opened.
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const open = openAt === path;
+
+  const pick = (keys: string[]) => keys.flatMap((k) => entries.filter((e) => e.key === k));
+  const tabKeys = authed ? TABS_SIGNED_IN : TABS_ANONYMOUS;
+  const tabs: Entry[] = [{ key: 'home', href: '/' }, ...pick(tabKeys)];
+  // Alerts already sit behind the bell in the top bar.
+  const inMore = authed ? entries.filter((e) => !tabKeys.includes(e.key) && e.key !== 'notices') : [];
+  const top = authed ? pick(TOP_SIGNED_IN) : entries;
+  const topMore = authed ? entries.filter((e) => !TOP_SIGNED_IN.includes(e.key)) : [];
+  const moreBadge = (list: Entry[]) => list.reduce((n, e) => n + (e.badge ?? 0), 0);
+
+  const active = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+  const count = (n: number) => (n > 0 ? <span className="rk-count">{n}</span> : null);
+  const menuLinks = (list: Entry[]) => (
+    <ul className="grid gap-1 sm:grid-cols-2">
+      {list.map((e) => (
+        <li key={e.key}>
+          <Link href={e.href} aria-current={active(e.href) ? 'page' : undefined} onClick={() => setOpenAt(null)} className="rk-menu-link">
+            <Icon name={ICONS[e.key] ?? 'next'} />
+            <span className="flex-1">{t(`nav.${e.key}`)}</span>
+            {count(e.badge ?? 0)}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+  const moreButton = (list: Entry[], className: string, icon: boolean) => (
+    <button type="button" aria-expanded={open} onClick={() => setOpenAt(open ? null : path)} className={className}>
+      {icon ? <Icon name="more" /> : null}
+      <span>{t('nav.more')}</span>
+      {count(moreBadge(list))}
+    </button>
+  );
+
   return (
-    <header className="border-b border-gray-200 bg-white">
-      <nav aria-label={t('nav.main')} className={`mx-auto flex max-w-4xl items-center gap-1 px-2 ${entries.length > 4 ? 'overflow-x-auto' : 'flex-wrap'}`}>
-        <Link href="/" className="order-1 shrink-0 px-2 py-3 font-bold text-teal-600 sm:order-none">{t('app.name')}</Link>
-        {entries.length <= 4 ? <span aria-hidden className="order-3 basis-full sm:hidden" /> : null}
-        {entries.map((e) => {
-          const active = path === e.href || path.startsWith(`${e.href}/`);
-          const place = entries.length > 4 ? '' : e.key === 'signIn' ? 'order-2 ml-auto sm:order-none sm:ml-0' : 'order-4 sm:order-none';
-          return (
-            <Link key={e.key} href={e.href} aria-current={active ? 'page' : undefined} className={`${place} flex min-h-12 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-medium sm:px-3 ${active ? 'bg-teal-50 text-teal-900' : 'text-gray-700 hover:bg-gray-50'}`}>
+    <div onKeyDown={(e) => { if (e.key === 'Escape') setOpenAt(null); }}>
+      <header className="rk-topbar">
+        <nav aria-label={t('nav.main')} className="mx-auto hidden max-w-5xl items-center gap-1 px-4 md:flex">
+          <Link href="/" className="rk-title mr-3 py-3 !text-xl">{t('app.name')}</Link>
+          {top.map((e) => (
+            <Link key={e.key} href={e.href} aria-current={active(e.href) ? 'page' : undefined} className="rk-menu-link text-sm">
               {t(`nav.${e.key}`)}
-              {e.badge ? <span className="rounded-full bg-gold-500 px-1.5 text-xs font-bold text-gray-900">{e.badge}</span> : null}
+              {count(e.badge ?? 0)}
             </Link>
-          );
-        })}
+          ))}
+          {topMore.length ? <span className="ml-auto">{moreButton(topMore, 'rk-menu-link text-sm', false)}</span> : null}
+        </nav>
+        {open && topMore.length ? <div className="mx-auto hidden max-w-5xl px-4 pb-3 md:block">{menuLinks(topMore)}</div> : null}
+        <div className="flex items-center justify-between px-4 md:hidden">
+          <Link href="/" className="rk-title py-3 !text-xl">{t('app.name')}</Link>
+          {authed ? (
+            <Link href="/me/notifications" aria-label={t('nav.notices')} className="relative grid size-12 place-items-center">
+              <Icon name="bell" />
+              {unread > 0 ? <span className="rk-count absolute right-0 top-1">{unread}</span> : null}
+            </Link>
+          ) : null}
+        </div>
+      </header>
+
+      <nav aria-label={t('nav.main')} className="rk-tabbar md:hidden">
+        {open && inMore.length ? <div className="max-h-[60dvh] overflow-y-auto border-b border-gray-200 p-3">{menuLinks(inMore)}</div> : null}
+        <ul className="grid grid-flow-col auto-cols-fr">
+          {tabs.map((e) => (
+            <li key={e.key}>
+              <Link href={e.href} aria-current={active(e.href) ? 'page' : undefined} className="rk-tab">
+                <Icon name={ICONS[e.key] ?? 'next'} />
+                <span>{t(`nav.${e.key}`)}</span>
+                {e.badge ? <span className="rk-count absolute right-2 top-1">{e.badge}</span> : null}
+              </Link>
+            </li>
+          ))}
+          {inMore.length ? <li>{moreButton(inMore, 'rk-tab w-full', true)}</li> : null}
+        </ul>
       </nav>
-    </header>
+    </div>
   );
 }

@@ -26,12 +26,12 @@ export function PostModeration() {
   });
   return (
     <section className="space-y-4">
-      <h2 className="text-xl font-bold">{t('social.moderation.title')}</h2>
+      <h2 className="rk-section-title">{t('social.moderation.title')}</h2>
       <Problem error={queue.error ?? decide.error} />
       {queue.data?.length === 0 ? <p className="text-gray-600">{t('social.moderation.empty')}</p> : null}
       <ul className="space-y-4">
         {queue.data?.map(({ post, reasons: why, status, hidden_reason }) => (
-          <li key={post.id} className="space-y-2 rounded-lg border border-gray-200 p-3">
+          <li key={post.id} className="rk-card space-y-2">
             <p className="font-semibold">{post.shop.name}</p>
             <p className="whitespace-pre-wrap">{post.body}</p>
             <Photos photos={post.photos} />

@@ -34,13 +34,13 @@ export function ConsentsPanel() {
 
   return (
     <section aria-labelledby="privacy-h" className="space-y-3">
-      <h2 id="privacy-h" className="text-lg font-semibold">
+      <h2 id="privacy-h" className="rk-section-title">
         {t('account.privacy.title')}
       </h2>
       <p className="text-sm text-gray-600">{t('account.privacy.intro')}</p>
 
       {pending.length > 0 ? (
-        <div className="space-y-2 rounded-lg border border-gold-500 bg-gold-50 p-4">
+        <div className="space-y-2 rounded-2xl border border-gold-500 bg-gold-50 p-4">
           <p className="font-semibold">{t('consent.reprompt.title')}</p>
           <p className="text-sm">{t('consent.reprompt.body')}</p>
           <Button loading={save.isPending} onClick={() => save.mutate(pending.map((p) => ({ ...p, granted: true })))}>
@@ -50,7 +50,7 @@ export function ConsentsPanel() {
       ) : null}
 
       {save.isError ? <Alert kind="error">{t(messageFor(save.error).key)}</Alert> : null}
-      <div className="space-y-1 rounded-lg border border-gray-200 bg-white p-3">
+      <div className="rk-card space-y-1">
         {(consents.data ?? []).map((c) => (
           <Checkbox
             key={c.purpose}

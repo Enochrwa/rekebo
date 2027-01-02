@@ -117,7 +117,7 @@ export function LoginFlow({ onSignedIn }: { onSignedIn: () => void }) {
     return (
       <form onSubmit={sendCode} className="space-y-5" noValidate>
         <header className="space-y-1">
-          <h1 className="text-2xl font-bold">{t('auth.signIn.title')}</h1>
+          <h1 className="rk-title">{t('auth.signIn.title')}</h1>
           <p className="text-gray-600">{t('auth.signIn.subtitle')}</p>
         </header>
         <Field
@@ -136,8 +136,8 @@ export function LoginFlow({ onSignedIn }: { onSignedIn: () => void }) {
           <legend className="text-sm font-medium text-gray-800">{t('auth.signIn.channelLabel')}</legend>
           <div className="flex gap-3">
             {(['whatsapp', 'sms'] as const).map((c) => (
-              <label key={c} className="flex min-h-12 flex-1 items-center gap-2 rounded-lg border border-gray-300 px-3 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50">
-                <input type="radio" name="channel" value={c} checked={channel === c} onChange={() => setChannel(c)} className="accent-teal-600" />
+              <label key={c} className="rk-choice flex-1">
+                <input type="radio" name="channel" value={c} checked={channel === c} onChange={() => setChannel(c)} className="sr-only" />
                 {t(`auth.signIn.${c}`)}
               </label>
             ))}
@@ -155,7 +155,7 @@ export function LoginFlow({ onSignedIn }: { onSignedIn: () => void }) {
     return (
       <form onSubmit={(e) => { e.preventDefault(); const d = normaliseOtpCode(code); if (d) void verify(d); }} className="space-y-5" noValidate>
         <header className="space-y-1">
-          <h1 className="text-2xl font-bold">{t('auth.verify.title')}</h1>
+          <h1 className="rk-title">{t('auth.verify.title')}</h1>
           <p className="text-gray-600">{t('auth.verify.subtitle', { phone: e164 ?? phoneInput })}</p>
         </header>
         <Field
@@ -189,7 +189,7 @@ export function LoginFlow({ onSignedIn }: { onSignedIn: () => void }) {
   return (
     <form onSubmit={submitConsent} className="space-y-5" noValidate>
       <header className="space-y-1">
-        <h1 className="text-2xl font-bold">{t('auth.consent.title')}</h1>
+        <h1 className="rk-title">{t('auth.consent.title')}</h1>
         <p className="text-gray-600">{t('auth.consent.intro')}</p>
       </header>
       <div className="space-y-1">

@@ -10,7 +10,7 @@ export type Listing = components['schemas']['ListingOut'];
 export type ShopListing = components['schemas']['ShopListingOut'];
 export type T = (key: string, values?: Record<string, string | number>) => string;
 
-export const field = 'mt-1 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3';
+export const field = 'rk-input mt-1';
 export const fieldLabel = 'block text-sm font-medium';
 export const CHECK_NAMES = Object.keys(CHECK_VALUES) as CheckName[];
 
@@ -33,7 +33,7 @@ export function GradePair({ listing }: { listing: Pick<Listing, 'declared' | 'in
     </div>
   );
   return (
-    <div className="flex divide-x divide-gray-200 rounded-lg border border-gray-200">
+    <div className="flex divide-x divide-gray-200 rounded-2xl border border-gray-200">
       {cell(t('market.sellerSays'), listing.declared.grade, 'reported')}
       {cell(t('market.inspection'), listing.inspected?.grade ?? null, 'inspected')}
     </div>

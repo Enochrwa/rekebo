@@ -9266,6 +9266,145 @@
         "title": "HoldIn",
         "type": "object"
       },
+      "HomeOut": {
+        "description": "What needs the signed-in customer's attention: one repair and one request, plus totals.",
+        "properties": {
+          "repair": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HomeRepairOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "repairs_active": {
+            "title": "Repairs Active",
+            "type": "integer"
+          },
+          "request": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HomeRequestOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requests_waiting": {
+            "title": "Requests Waiting",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repair",
+          "repairs_active",
+          "request",
+          "requests_waiting"
+        ],
+        "title": "HomeOut",
+        "type": "object"
+      },
+      "HomeRepairOut": {
+        "properties": {
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "overdue": {
+            "title": "Overdue",
+            "type": "boolean"
+          },
+          "promised_ready_at": {
+            "format": "date-time",
+            "title": "Promised Ready At",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "shop": {
+            "$ref": "#/components/schemas/ShopRef"
+          },
+          "status": {
+            "enum": [
+              "quote_approved",
+              "received",
+              "diagnosed",
+              "parts_ordered",
+              "repaired",
+              "tested",
+              "ready",
+              "collected",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "step": {
+            "description": "1-based position of `status` on the normal repair path",
+            "title": "Step",
+            "type": "integer"
+          },
+          "steps": {
+            "description": "Number of steps on the path; the last one is ready to collect",
+            "title": "Steps",
+            "type": "integer"
+          },
+          "ticket_id": {
+            "format": "uuid",
+            "title": "Ticket Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "request_id",
+          "item",
+          "shop",
+          "status",
+          "step",
+          "steps",
+          "promised_ready_at",
+          "overdue"
+        ],
+        "title": "HomeRepairOut",
+        "type": "object"
+      },
+      "HomeRequestOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "quote_count": {
+            "title": "Quote Count",
+            "type": "integer"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "item",
+          "quote_count",
+          "created_at"
+        ],
+        "title": "HomeRequestOut",
+        "type": "object"
+      },
       "HourIn": {
         "properties": {
           "closes": {
@@ -48176,6 +48315,50 @@
         "summary": "Follow a shop, a device model or a category (safe to repeat)",
         "tags": [
           "social"
+        ]
+      }
+    },
+    "/v1/me/home": {
+      "get": {
+        "operationId": "my_home_v1_me_home_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "What needs my attention",
+        "tags": [
+          "home"
         ]
       }
     },

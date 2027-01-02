@@ -68,8 +68,8 @@ export function PartsRadar({ businessId }: { businessId: string }) {
   const toggle = (part: Found) =>
     setPicked((now) => (now.some((x) => x.id === part.id) ? now.filter((x) => x.id !== part.id) : [...now.filter((x) => x.supplier.business_id !== part.supplier.business_id), part].slice(0, 5)));
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{tt('findTitle')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{tt('findTitle')}</h1>
       <p className="text-sm text-gray-600">{tt('findIntro')}</p>
       <form onSubmit={submit} className="space-y-3">
         <ModelPicker chosen={model} onChange={setModel} max={1} />
@@ -123,7 +123,7 @@ function Result({ part, businessId, picked, full, onPick }: { part: Found; busin
   const s = part.supplier;
   const whatsapp = s.whatsapp_phone ?? s.contact_phone;
   return (
-    <li className="space-y-2 rounded-lg border border-gray-200 p-3">
+    <li className="rk-card space-y-2">
       <div className="flex items-start justify-between gap-2">
         <h2 className="font-semibold">{part.title}</h2>
         <p className="shrink-0 font-semibold">{money(part.price, part.currency)}</p>

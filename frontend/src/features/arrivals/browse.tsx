@@ -1,5 +1,6 @@
 'use client';
 
+import { EmptyState } from '@/components/ui/states';
 import { unwrap } from '@rekebo/api-client';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'next-intl';
@@ -38,7 +39,7 @@ export function ArrivalBrowse() {
   return (
     <section className="space-y-4">
       <header className="space-y-1">
-        <h1 className="text-2xl font-bold">{t('arrivals.title')}</h1>
+        <h1 className="rk-title">{t('arrivals.title')}</h1>
         <Link href="/me/arrivals" className="text-teal-700 underline">{t('arrivals.mineTitle')}</Link>
       </header>
       <div role="group" className="flex gap-2">
@@ -60,7 +61,7 @@ export function ArrivalBrowse() {
         </select>
       </label>
       <Problem error={list.error} />
-      {list.isSuccess && items.length === 0 ? <p className="text-gray-600">{t('arrivals.empty')}</p> : null}
+      {list.isSuccess && items.length === 0 ? <EmptyState title={t('arrivals.empty')} /> : null}
       <ul className="space-y-4">{items.map((a) => <li key={a.id}><ArrivalCard item={a} /></li>)}</ul>
       {list.hasNextPage ? <Button variant="secondary" onClick={() => void list.fetchNextPage()}>{t('arrivals.loadMore')}</Button> : null}
     </section>

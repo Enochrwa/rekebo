@@ -46,7 +46,7 @@ export function ShopCard({ shop, onOpen, now = new Date() }: { shop: SearchShop;
           <Button title={t('mobile.contact.call')} variant="secondary" disabled={!hasCall} onPress={() => void callShop(shop.contact_phone)} testID={`call-${shop.slug}`} />
         </View>
         <View style={{ flex: 1 }}>
-          <Button title={t('mobile.contact.whatsapp')} variant="secondary" disabled={!hasWa} onPress={() => void whatsappShop(shop.whatsapp_phone ?? shop.contact_phone)} testID={`wa-${shop.slug}`} />
+          <Button title={t('mobile.contact.whatsapp')} variant="whatsapp" disabled={!hasWa} onPress={() => void whatsappShop(shop.whatsapp_phone ?? shop.contact_phone)} testID={`wa-${shop.slug}`} />
         </View>
       </View>
     </Card>
