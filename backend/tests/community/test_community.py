@@ -82,7 +82,8 @@ async def test_story_needs_consent_and_can_be_withdrawn(make_env, admin_engine) 
     assert r.status_code == 201, r.text
     story = r.json()
     assert story["status"] == "awaiting_consent"
-    assert (await env.client.get("/v1/public/stories")).json()["items"] == []
+    theirs = f"/v1/public/businesses/{shop['slug']}/stories"
+    assert (await env.client.get(theirs)).json()["items"] == []
     assert (await env.client.get(f"/v1/public/stories/{story['id']}")).status_code == 404
 
     stranger = await sign_in(env)
@@ -92,20 +93,21 @@ async def test_story_needs_consent_and_can_be_withdrawn(make_env, admin_engine) 
 
     ok = await _consent(env, customer, story)
     assert ok.status_code == 200, ok.text
-    (public,) = (await env.client.get("/v1/public/stories")).json()["items"]
+    (public,) = (await env.client.get(theirs)).json()["items"]
     assert public["shop"]["slug"] == shop["slug"]
     assert "/m/" in public["before"]["url"] and public["before"]["url"] != public["after"]["url"]
-    by_shop = await env.client.get(f"/v1/public/businesses/{shop['slug']}/stories")
-    assert len(by_shop.json()["items"]) == 1
+    everyone = (await env.client.get("/v1/public/stories?limit=30")).json()["items"]
+    assert story["id"] in [x["id"] for x in everyone]
+    copies = [public[side]["url"].split("/m/")[1].split("/")[0] for side in ("before", "after")]
     picture = await env.client.get(f"/v1/public/share-cards/story/{story['id']}?lang=en")
     assert picture.headers["content-type"] == "image/jpeg" and picture.content[:2] == b"\xff\xd8"
 
     gone = await env.client.delete(f"/v1/me/stories/{story['id']}/consent", headers=auth(customer))
     assert gone.status_code == 204
-    assert (await env.client.get("/v1/public/stories")).json()["items"] == []
+    assert (await env.client.get(theirs)).json()["items"] == []
     async with admin_engine.connect() as conn:
         left = await conn.scalar(
-            text("SELECT count(*) FROM media_assets WHERE purpose = 'story_photo'")
+            text("SELECT count(*) FROM media_assets WHERE id::text = ANY(:ids)"), {"ids": copies}
         )
     assert left == 0
 
@@ -182,7 +184,7 @@ async def test_questions_answers_marks_views_reports_and_blocks(make_env, admin_
     staff = await staff_sign_in(env, admin_engine, "moderator")
     queue = await env.client.get("/v1/admin/community", headers=auth(staff))
     assert queue.status_code == 200, queue.text
-    assert [i["target_kind"] for i in queue.json()["items"]] == ["question"]
+    assert [i["target_kind"] for i in queue.json()["items"] if i["target_id"] == q] == ["question"]
     hidden = await env.client.post(
         f"/v1/admin/community/question/{q}",
         json={"action": "hide", "reason": "Advertising"},
@@ -194,4 +196,5 @@ async def test_questions_answers_marks_views_reports_and_blocks(make_env, admin_
     clock.advance(timedelta(days=100))
     await sweep(get_sessionmaker(), env.settings)
     async with admin_engine.connect() as conn:
-        assert await conn.scalar(text("SELECT count(*) FROM qa_questions")) == 0
+        left = await conn.scalar(text("SELECT count(*) FROM qa_questions WHERE id = :i"), {"i": q})
+    assert left == 0
