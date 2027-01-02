@@ -55,19 +55,19 @@ export function ShopRepairs({ businessId }: { businessId: string }) {
           <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)} className="rk-choice shrink-0">{tt(`filters.${f}`)}</button>
         ))}
       </div>
-      {list.isSuccess && items.length === 0 ? <p className="text-gray-600">{tt('emptyShop')}</p> : null}
+      {list.isSuccess && items.length === 0 ? <p className="text-[var(--text-muted)]">{tt('emptyShop')}</p> : null}
       <ul className="rk-tickets">
         {items.map((r) => (
           <li key={r.id}>
             <Link href={`/shop/${businessId}/repairs/${r.id}`} className="rk-card rk-card-link flex h-full flex-col gap-3">
               <span className="flex items-start justify-between gap-2">
                 <span className="text-lg font-semibold">{r.item}</span>
-                <span className="text-sm text-gray-600">#{r.public_code}</span>
+                <span className="text-sm text-[var(--text-muted)]">#{r.public_code}</span>
               </span>
               <ProgressBar status={r.status} />
               <span className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span className="rk-pill" data-tone={r.status === 'ready' ? 'ready' : 'open'}>{tt(`status.${r.status}`)}</span>
-                {r.overdue ? <span className="rk-pill" data-tone="late">{tt('overdue')}</span> : <span className="text-gray-600">{tt('promised', { date: dateLabel(r.promised_ready_at) })}</span>}
+                {r.overdue ? <span className="rk-pill" data-tone="late">{tt('overdue')}</span> : <span className="text-[var(--text-muted)]">{tt('promised', { date: dateLabel(r.promised_ready_at) })}</span>}
                 <span className="ml-auto text-base font-semibold">{money(r.total_amount, r.currency)}</span>
               </span>
             </Link>
@@ -82,12 +82,12 @@ export function ShopRepairs({ businessId }: { businessId: string }) {
 export function EventList({ events, viewer }: { events: Ticket['events']; viewer: 'shop' | 'customer' }) {
   const tt = useTranslations('repairs');
   return (
-    <ol className="space-y-2 border-l-2 border-gray-200 pl-3">
+    <ol className="space-y-2 border-l-2 border-[var(--border)] pl-3">
       {[...events].reverse().map((e) => (
         <li key={e.id} className="text-sm">
           <span className="font-medium">{e.kind === 'handover' ? tt('handoverEvent') : e.kind === 'assign' ? tt('assignEvent') : tt(`status.${e.to_status}`)}</span>
-          <span className="text-gray-600"> · {e.actor_kind === 'customer' && viewer === 'customer' ? tt('actor.you') : tt(`actor.${e.actor_kind}`)} · {new Date(e.created_at).toLocaleString()}</span>
-          {e.note ? <span className="block text-gray-700">{e.note}</span> : null}
+          <span className="text-[var(--text-muted)]"> · {e.actor_kind === 'customer' && viewer === 'customer' ? tt('actor.you') : tt(`actor.${e.actor_kind}`)} · {new Date(e.created_at).toLocaleString()}</span>
+          {e.note ? <span className="block text-[var(--text-muted)]">{e.note}</span> : null}
         </li>
       ))}
     </ol>
@@ -96,15 +96,15 @@ export function EventList({ events, viewer }: { events: Ticket['events']; viewer
 
 export function EvidenceGrid({ evidence, onRemove }: { evidence: Ticket['evidence']; onRemove?: (id: string) => void }) {
   const tt = useTranslations('repairs');
-  if (evidence.length === 0) return <p className="text-sm text-gray-600">{tt('evidence.none')}</p>;
+  if (evidence.length === 0) return <p className="text-sm text-[var(--text-muted)]">{tt('evidence.none')}</p>;
   return (
     <ul className="grid grid-cols-3 gap-2">
       {evidence.map((e) => {
         const v = pickVariant(e.variants, ['w480', 'w1600']);
         return (
           <li key={e.id} className="relative space-y-1">
-            {v ? <a href={(e.variants['w1600'] ?? v).url} target="_blank" rel="noopener noreferrer"><img src={v.url} alt={e.caption ?? tt(`stages.${e.stage}`)} className="aspect-square w-full rounded-2xl border border-gray-200 object-cover" /></a> : <div className="aspect-square rounded-2xl bg-gray-100" />}
-            <span className="block text-xs text-gray-600">{tt(`stages.${e.stage}`)}</span>
+            {v ? <a href={(e.variants['w1600'] ?? v).url} target="_blank" rel="noopener noreferrer"><img src={v.url} alt={e.caption ?? tt(`stages.${e.stage}`)} className="aspect-square w-full rounded-2xl border border-[var(--border)] object-cover" /></a> : <div className="aspect-square rounded-2xl bg-[var(--muted)]" />}
+            <span className="block text-xs text-[var(--text-muted)]">{tt(`stages.${e.stage}`)}</span>
             {onRemove ? <button type="button" aria-label={tt('evidence.remove')} onClick={() => onRemove(e.id)} className="absolute -right-1 -top-1 grid size-8 place-items-center rounded-full bg-danger text-white">×</button> : null}
           </li>
         );
@@ -165,9 +165,9 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
   return (
     <main className="rk-page">
       <header className="space-y-1">
-        <Link href={`/shop/${businessId}/repairs`} className="text-sm text-teal-700 underline">{tt('title')}</Link>
+        <Link href={`/shop/${businessId}/repairs`} className="text-sm text-[var(--accent)] underline">{tt('title')}</Link>
         <h2 className="rk-section-title">{x.item}</h2>
-        <p className="text-sm text-gray-600">#{x.public_code} · {money(x.total_amount, x.currency)}{x.walk_in ? ` · ${tr('quotes.walkIn.title')}` : ''}</p>
+        <p className="text-sm text-[var(--text-muted)]">#{x.public_code} · {money(x.total_amount, x.currency)}{x.walk_in ? ` · ${tr('quotes.walkIn.title')}` : ''}</p>
       </header>
       <ProgressBar status={x.status} />
       {x.status === 'cancelled' ? null : (
@@ -179,7 +179,7 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
         </ol>
       )}
       <p className="rk-section-title" aria-live="polite">{tt(`status.${x.status}`)}{x.overdue ? ` · ${tt('overdue')}` : ''}</p>
-      {x.status === 'cancelled' && x.cancel_reason ? <p className="text-sm text-gray-700">{tt('cancelledBecause', { reason: tt(`cancelReasons.${x.cancel_reason}`) })}</p> : null}
+      {x.status === 'cancelled' && x.cancel_reason ? <p className="text-sm text-[var(--text-muted)]">{tt('cancelledBecause', { reason: tt(`cancelReasons.${x.cancel_reason}`) })}</p> : null}
 
       {!final ? (
         <section className="space-y-2" aria-label={tt('next')}>
@@ -188,7 +188,7 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
           {x.status === 'ready' ? (
             x.handed_over_at ? <Alert kind="info">{tt('handover.waiting')}</Alert> : (
               <>
-                <p className="text-sm text-gray-700">{tt('handover.help')}</p>
+                <p className="text-sm text-[var(--text-muted)]">{tt('handover.help')}</p>
                 <Button loading={handover.isPending} onClick={() => handover.mutate()}>{tt('handover.action')}</Button>
               </>
             )
@@ -201,7 +201,7 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
           ))}
           {steps.includes('cancelled') ? (
             cancelling ? (
-              <div className="space-y-2 rounded-2xl border border-gray-300 p-3">
+              <div className="space-y-2 rounded-2xl border border-[var(--border)] p-3">
                 <p className="font-medium">{tt('cancelReasonTitle')}</p>
                 <div role="radiogroup" className="space-y-1">
                   {CANCEL_REASONS.map((r) => (
@@ -275,7 +275,7 @@ export function CardLinks({ path, getHeaders }: { path: string; getHeaders: () =
   return (
     <section aria-labelledby="card-h" className="space-y-2">
       <h3 id="card-h" className="rk-section-title">{tt('card.title')}</h3>
-      <p className="text-sm text-gray-600">{tt('card.note')}</p>
+      <p className="text-sm text-[var(--text-muted)]">{tt('card.note')}</p>
       <div className="grid grid-cols-2 gap-2">
         <Button variant="secondary" onClick={() => void open('png')}>{tt('card.png')}</Button>
         <Button variant="secondary" onClick={() => void open('pdf')}>{tt('card.pdf')}</Button>

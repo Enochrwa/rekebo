@@ -85,8 +85,8 @@ function Insights({ businessId }: { businessId: string }) {
           <p className="text-sm font-medium">{tt('top')}</p>
           <ul className="text-sm">{s.top_categories.map((c) => <li key={c.category_id}>{c.name} · {c.count}</li>)}</ul>
         </div>
-      ) : s ? <p className="text-sm text-gray-600">{tt('none')}</p> : null}
-      <p className="text-xs text-gray-500">{tt('note')}</p>
+      ) : s ? <p className="text-sm text-[var(--text-muted)]">{tt('none')}</p> : null}
+      <p className="text-xs text-[var(--text-muted)]">{tt('note')}</p>
     </div>
   );
 }

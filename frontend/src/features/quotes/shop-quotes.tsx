@@ -28,14 +28,14 @@ export function ShopQuotes({ businessId }: { businessId: string }) {
   return (
     <main className="rk-page">
       <h2 className="rk-section-title">{tq('mine')}</h2>
-      {list.isSuccess && items.length === 0 ? <p className="text-gray-600">{tq('empty')}</p> : null}
+      {list.isSuccess && items.length === 0 ? <p className="text-[var(--text-muted)]">{tq('empty')}</p> : null}
       <ul className="space-y-2">
         {items.map((q) => (
           <li key={q.id}>
             <Link href={`/shop/${businessId}/quotes/${q.id}`} className="rk-card block space-y-1 rk-card-link">
               <span className="block font-semibold">{q.item} · {q.district_name}</span>
               <span className="block text-sm">{money(q.total_amount, q.currency)}{q.walk_in ? ` · ${tq('walkIn.title')}` : ''}</span>
-              <span className={`block text-sm ${q.status === 'approved' ? 'font-semibold text-teal-800' : 'text-gray-600'}`}>{tq(`status.${q.status}`)}</span>
+              <span className={`block text-sm ${q.status === 'approved' ? 'font-semibold text-[var(--accent)]' : 'text-[var(--text-muted)]'}`}>{tq(`status.${q.status}`)}</span>
             </Link>
           </li>
         ))}
@@ -79,7 +79,7 @@ export function ShopQuoteDetail({ businessId, quoteId }: { businessId: string; q
     <main className="rk-page">
       <h2 className="rk-section-title">{q.item} · {q.district_name}</h2>
       <p className="rk-title">{money(q.total_amount, q.currency)}</p>
-      <p className={`font-medium ${q.status === 'approved' ? 'text-teal-800' : ''}`}>{tq(`status.${q.status}`)}</p>
+      <p className={`font-medium ${q.status === 'approved' ? 'text-[var(--accent)]' : ''}`}>{tq(`status.${q.status}`)}</p>
       <ul className="space-y-1 text-sm">
         {q.lines.map((l) => (
           <li key={l.id} className="flex justify-between gap-2">
@@ -88,7 +88,7 @@ export function ShopQuoteDetail({ businessId, quoteId }: { businessId: string; q
           </li>
         ))}
       </ul>
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-[var(--text-muted)]">
         {q.warranty_days === 0 ? tq('noWarranty') : `${tq('warranty')}: ${tq('warrantyDays', { days: q.warranty_days })}`} · {tq('ready')} {d.unit === 'hours' ? tq('hours', { hours: d.n }) : tq('days', { days: d.n })}
         {q.valid_until ? ` · ${tq('validUntil', { date: new Date(q.valid_until).toLocaleDateString() })}` : ''}
       </p>

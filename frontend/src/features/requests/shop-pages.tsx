@@ -45,7 +45,7 @@ export function ShopInbox({ businessId }: { businessId: string }) {
   return (
     <main className="rk-page">
       <h2 className="rk-section-title">{t('requests.inbox')}</h2>
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-[var(--text-muted)]">
         {t('requests.alertsHint')} <Link href="/me/notifications" className="underline">{t('requests.alertsLink')}</Link>
       </p>
       {inbox.isSuccess ? (
@@ -59,7 +59,7 @@ export function ShopInbox({ businessId }: { businessId: string }) {
         </div>
       ) : null}
       {inbox.isError ? <Alert kind="error">{t('errors.generic')}</Alert> : null}
-      {inbox.isSuccess && items.length === 0 ? <p className="text-gray-600">{t('requests.inboxEmpty')}</p> : null}
+      {inbox.isSuccess && items.length === 0 ? <p className="text-[var(--text-muted)]">{t('requests.inboxEmpty')}</p> : null}
       <ul className="rk-tickets">
         {items.map((r) => (
           <li key={r.id}>
@@ -112,7 +112,7 @@ export function ShopRequest({ businessId, requestId }: { businessId: string; req
   return (
     <main className="rk-page">
       <h2 className="rk-section-title">{r.category_name} · {r.district_name}</h2>
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-[var(--text-muted)]">
         {t(`requests.urgencyOptions.${r.urgency}`)}
         {r.fault_code ? ` · ${t(`requests.faults.${r.fault_code}`)}` : ''}
         {r.distance_m != null ? ` · ${t('requests.distance', { km: km(r.distance_m) })}` : ''}
@@ -133,7 +133,7 @@ export function ShopRequest({ businessId, requestId }: { businessId: string; req
                 <a href={waLink(r.customer_phone)} rel="noopener" className="min-h-12 content-center underline">{t('requests.whatsapp')}</a>
               </div>
             </div>
-          ) : <p className="text-sm text-gray-600">{t('requests.phoneHidden')}</p>}
+          ) : <p className="text-sm text-[var(--text-muted)]">{t('requests.phoneHidden')}</p>}
           {r.my_status !== 'interested' ? <Button loading={respond.isPending} onClick={() => respond.mutate('interested')}>{t('requests.interested')}</Button> : null}
           {r.my_status !== 'declined' ? (
             <div className="space-y-2">

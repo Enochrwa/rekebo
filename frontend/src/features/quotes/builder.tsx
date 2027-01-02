@@ -27,7 +27,7 @@ export function QuoteFields({ value, onChange, suggestions }: { value: QuoteDraf
           <ul className="flex flex-wrap gap-2">
             {suggestions.map((s) => (
               <li key={s.catalog_item_id}>
-                <button type="button" disabled={value.lines.length >= MAX_LINES} className="min-h-12 rounded-2xl border border-gray-300 px-3 text-sm" onClick={() => onChange({ ...value, lines: [...value.lines.filter((l) => l.description || l.unit), { ...newLine(s.kind), description: s.description, unit: s.unit_amount != null ? String(s.unit_amount) : '', catalogItemId: s.catalog_item_id }] })}>
+                <button type="button" disabled={value.lines.length >= MAX_LINES} className="min-h-12 rounded-2xl border border-[var(--border)] px-3 text-sm" onClick={() => onChange({ ...value, lines: [...value.lines.filter((l) => l.description || l.unit), { ...newLine(s.kind), description: s.description, unit: s.unit_amount != null ? String(s.unit_amount) : '', catalogItemId: s.catalog_item_id }] })}>
                   + {s.description}
                 </button>
               </li>
@@ -52,7 +52,7 @@ export function QuoteFields({ value, onChange, suggestions }: { value: QuoteDraf
                   <option value="">—</option>
                   {GRADES.map((g) => <option key={g} value={g}>{tq(`grades.${g}`)}</option>)}
                 </select>
-                <span className="block text-xs text-gray-600">{tq('gradeHint')}</span>
+                <span className="block text-xs text-[var(--text-muted)]">{tq('gradeHint')}</span>
               </label>
             ) : null}
             <div className="grid grid-cols-2 gap-3">
@@ -161,10 +161,10 @@ export function QuoteBuilder({ businessId, requestId }: { businessId: string; re
   return (
     <main className="rk-page">
       <h2 className="rk-section-title">{tq('builder.title', { item: r?.category_name ?? '…' })}</h2>
-      {r ? <p className="text-sm text-gray-600">{r.district_name}{r.fault_code ? ` · ${t(`requests.faults.${r.fault_code}`)}` : ''}</p> : null}
+      {r ? <p className="text-sm text-[var(--text-muted)]">{r.district_name}{r.fault_code ? ` · ${t(`requests.faults.${r.fault_code}`)}` : ''}</p> : null}
       {r ? <p className="rk-panel whitespace-pre-wrap text-sm">{r.description}</p> : null}
       <QuoteFields value={draft} onChange={(v) => { setDraft(v); setSaved(false); }} suggestions={suggestions.data} />
-      {problem ? <p className="text-sm text-gray-600">{tq(`builder.${problem}`)}</p> : null}
+      {problem ? <p className="text-sm text-[var(--text-muted)]">{tq(`builder.${problem}`)}</p> : null}
       {saved ? <Alert kind="success">{tq('builder.saved')}</Alert> : null}
       {stale ? <Alert kind="error">{tq('builder.stale')} <button type="button" className="underline" onClick={() => window.location.reload()}>{tq('builder.reload')}</button></Alert> : null}
       {message && !stale ? <Alert kind="error">{t(message.key, message.values)}</Alert> : null}

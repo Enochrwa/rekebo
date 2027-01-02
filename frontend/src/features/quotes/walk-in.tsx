@@ -66,7 +66,7 @@ export function WalkIn({ businessId }: { businessId: string }) {
         <h2 className="rk-section-title">{tq('walkIn.showQr')}</h2>
         <p className="rk-title">{money(out.quote.total_amount, out.quote.currency)}</p>
         {out.track_url ? <Qr url={out.track_url} label={tq('walkIn.showQr')} /> : null}
-        <p className="text-sm text-gray-600">{tq('walkIn.qrHelp')}</p>
+        <p className="text-sm text-[var(--text-muted)]">{tq('walkIn.qrHelp')}</p>
         {out.track_url ? <Button variant="secondary" onClick={() => void navigator.clipboard?.writeText(out.track_url as string).then(() => setCopied(true))}>{copied ? t('requests.copied') : tq('walkIn.copyLink')}</Button> : null}
         <Link href={`/shop/${businessId}/quotes/${out.quote.id}`} className="block min-h-12 content-center underline">{tq('title')}</Link>
         <Button onClick={reset}>{tq('walkIn.done')}</Button>
@@ -77,7 +77,7 @@ export function WalkIn({ businessId }: { businessId: string }) {
   return (
     <main className="rk-page">
       <h2 className="rk-section-title">{tq('walkIn.title')}</h2>
-      <p className="text-sm text-gray-600">{tq('walkIn.intro')}</p>
+      <p className="text-sm text-[var(--text-muted)]">{tq('walkIn.intro')}</p>
       <Field label={tq('walkIn.phone')} type="tel" inputMode="tel" autoComplete="off" value={phone} onChange={(e) => setPhone(e.target.value)} />
       <label className="block space-y-1 text-sm font-medium">
         {tq('walkIn.device')}
