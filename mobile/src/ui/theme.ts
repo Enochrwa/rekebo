@@ -1,14 +1,14 @@
 import { useColorScheme } from 'react-native';
 import { color, semantic, touchTarget } from '@rekebo/design-tokens';
 
-/** Unbounded, loaded in app/_layout.tsx. Used for headings only. */
-export const headingFont = 'Unbounded_600SemiBold';
+/** Bricolage Grotesque, loaded in app/_layout.tsx. Used for headings only. */
+export const headingFont = 'BricolageGrotesque_700Bold';
 
-/** The relief: sharp corners and a hard lower edge, as if the shape stood out from the wall. */
-export const relief = { borderRadius: 4, borderWidth: 1.5, borderRightWidth: 4, borderBottomWidth: 5 } as const;
+/** The mended corner: three soft corners and one tight one. */
+export const mended = { borderTopLeftRadius: 18, borderTopRightRadius: 18, borderBottomLeftRadius: 18, borderBottomRightRadius: 4 } as const;
 
 /** Cards take the same corner, a size up. */
-
+export const mendedCard = { borderTopLeftRadius: 22, borderTopRightRadius: 22, borderBottomLeftRadius: 22, borderBottomRightRadius: 4 } as const;
 
 export function useTheme() {
   const dark = useColorScheme() === 'dark';
@@ -26,9 +26,7 @@ export function useTheme() {
     border: c.border,
     card: c.card,
     muted: c.muted,
-    pattern: [c.pattern1, c.pattern2, c.pattern3] as const,
-    /** The hard edge under cards and main actions. */
-    edge: dark ? color.thread[500] : c.text,
+    hills: [c.hill1, c.hill2, c.hill3] as const,
     thread: color.thread[500],
     gold: color.gold[500],
     danger: color.danger,

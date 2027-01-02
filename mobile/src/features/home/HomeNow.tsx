@@ -7,7 +7,7 @@ import { useAuthManager } from '@/auth/auth-provider';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { push } from '@/lib/nav';
-import { Button, Card, Heading, headingFont, relief, Muted, Seam, useTheme } from '@/ui';
+import { Button, Card, Heading, headingFont, mendedCard, Muted, Seam, useTheme } from '@/ui';
 
 type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
 const SHORTCUTS: { href: string; key: string; icon: IconName }[] = [
@@ -72,7 +72,7 @@ export function HomeNow() {
             accessibilityRole="button"
             accessibilityLabel={t(s.key)}
             onPress={() => push(router, s.href)}
-            style={[relief, { flexGrow: 1, flexBasis: '45%', minHeight: 96, padding: 16, gap: 10, justifyContent: 'space-between', borderWidth: 1, borderColor: th.border, backgroundColor: th.card }]}
+            style={[mendedCard, { flexGrow: 1, flexBasis: '45%', minHeight: 96, padding: 16, gap: 10, justifyContent: 'space-between', borderWidth: 1, borderColor: th.border, backgroundColor: th.card }]}
           >
             <MaterialCommunityIcons name={s.icon} size={28} color={th.primary} />
             <Text style={{ color: th.text, fontSize: 16, fontWeight: '600' }}>{t(s.key)}</Text>

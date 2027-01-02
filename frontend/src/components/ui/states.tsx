@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import { Alert } from './alert';
 import { Button } from './button';
-import { Pattern } from './pattern';
+import { Hills } from './hills';
 
 /** An empty screen invites the next step. The horizon is drawn from the title, so each differs. */
 export function EmptyState({ title, body, children, seed }: { title: string; body?: ReactNode; children?: ReactNode; seed?: string }) {
   return (
     <div className="rk-empty">
-      <Pattern seed={seed ?? title} className="max-w-xs" />
+      <Hills seed={seed ?? title} className="max-w-xs" />
       <p className="rk-section-title">{title}</p>
       {body ? <p className="max-w-sm text-gray-600">{body}</p> : null}
       {children}

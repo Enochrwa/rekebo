@@ -5,7 +5,7 @@ import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Pattern } from '@/components/ui/pattern';
+import { Hills } from '@/components/ui/hills';
 import { useAuthManager } from '@/features/auth/auth-provider';
 import { Problem } from '@/features/parts/common';
 import type { T } from '@/features/social/api';
@@ -44,7 +44,7 @@ export function StoryList() {
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
     <div className="space-y-5">
-      <Pattern seed="stories" className="aspect-[5/1]" />
+      <Hills seed="stories" className="aspect-[5/1]" />
       <h1 className="font-bold">{t('community.stories')}</h1>
       <p className="text-gray-600">{t('community.storiesIntro')}</p>
       <Problem error={list.error} />

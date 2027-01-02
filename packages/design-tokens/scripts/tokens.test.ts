@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { color, patternScene, semantic, touchTarget, truthLabel } from '../src/index.ts';
+import { color, hillScene, semantic, touchTarget, truthLabel } from '../src/index.ts';
 
 test('touch target meets 48px rule', () => assert.equal(touchTarget, 48));
 test('all five truth labels exist', () =>
@@ -41,11 +41,7 @@ for (const mode of ['light', 'dark'] as const) {
   });
 }
 
-test('the pattern is repeatable, mirrored and differs between seeds', () => {
-  assert.deepEqual(patternScene('kimironko'), patternScene('kimironko'));
-  assert.notDeepEqual(patternScene('kimironko'), patternScene('remera'));
-  const shapes = patternScene('kimironko');
-  const key = (x: number, s: (typeof shapes)[number]) => `${x},${s.cy},${s.r},${s.tone}`;
-  const drawn = new Set(shapes.slice(6).map((s) => key(s.cx, s)));
-  assert.ok(shapes.slice(6).every((s) => drawn.has(key(400 - s.cx, s))));
+test('the horizon is repeatable and differs between seeds', () => {
+  assert.deepEqual(hillScene('kimironko'), hillScene('kimironko'));
+  assert.notDeepEqual(hillScene('kimironko'), hillScene('remera'));
 });

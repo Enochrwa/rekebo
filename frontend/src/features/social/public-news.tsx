@@ -21,7 +21,7 @@ export function PublicNewsSection({ data, slug, t, views = {}, pixelBase }: { da
             <li key={p.id} id={`post-${p.id}`} className="rk-card space-y-2">
               <p className="text-xs text-gray-600">{t(`social.${p.kind}`)} · {p.published_at.slice(0, 10)}</p>
               <p className="whitespace-pre-wrap text-sm" lang={p.lang}>{p.body}</p>
-              {main ? <img src={main.url} width={main.width} height={main.height} loading="lazy" alt="" className="h-auto w-full rounded-sm bg-gray-100" /> : null}
+              {main ? <img src={main.url} width={main.width} height={main.height} loading="lazy" alt="" className="h-auto w-full rounded-2xl bg-gray-100" /> : null}
               {views[p.id] ? <p className="text-xs text-gray-600">{t('community.views', { count: views[p.id]! })}</p> : null}
               {pixelBase ? <img src={`${pixelBase}/v1/public/views/post/${p.id}`} width={1} height={1} alt="" loading="lazy" /> : null}
             </li>

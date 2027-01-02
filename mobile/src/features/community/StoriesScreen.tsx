@@ -6,7 +6,7 @@ import type { Lang } from '@/features/social/FeedScreen';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { push } from '@/lib/nav';
-import { Button, Card, Heading, Loading, Muted, Pattern, RetryBlock, useTheme } from '@/ui';
+import { Button, Card, Heading, Loading, Muted, RetryBlock, useTheme, Hills } from '@/ui';
 import { Discussion } from './Discussion';
 import { Pair } from './Pair';
 
@@ -25,7 +25,7 @@ export function StoriesScreen() {
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
     <ScrollView style={{ backgroundColor: th.surface }} contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 48 }}>
-      <Pattern seed="stories" height={72} />
+      <Hills seed="stories" height={72} />
       <Heading>{t('community.stories')}</Heading>
       <Muted>{t('community.storiesIntro')}</Muted>
       {list.isPending ? <Loading /> : null}

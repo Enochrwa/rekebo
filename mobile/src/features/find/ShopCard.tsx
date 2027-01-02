@@ -3,7 +3,7 @@ import type { components } from '@rekebo/api-client';
 import { callShop, whatsappShop } from '@/lib/contact';
 import { useI18n } from '@/lib/i18n';
 import { formatDistance, formatPrice, freshnessInfo, telUrl, whatsappUrl, type Freshness } from '@/lib/search';
-import { Button, Card, FreshnessChip, Pattern, TierBadge, useTheme } from '@/ui';
+import { Button, Card, FreshnessChip, Hills, TierBadge, useTheme } from '@/ui';
 
 export type SearchShop = components['schemas']['SearchShopOut'];
 
@@ -15,7 +15,7 @@ export function ShopCard({ shop, onOpen, now = new Date() }: { shop: SearchShop;
   const hasWa = !!whatsappUrl(shop.whatsapp_phone ?? shop.contact_phone);
   return (
     <Card onPress={onOpen} label={shop.name} testID={`shop-${shop.slug}`} verified={shop.verification_tier === 'verified' || shop.verification_tier === 'trusted'}>
-      <Pattern seed={shop.slug} height={88} />
+      <Hills seed={shop.slug} height={88} />
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
         <Text style={{ flex: 1, color: th.text, fontSize: 17, fontWeight: '700' }}>{shop.name}</Text>
         <TierBadge tier={shop.verification_tier} />

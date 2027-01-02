@@ -7,7 +7,7 @@ import { useUnreadMessages } from '@/features/conversations/api';
 import { HomeNow } from '@/features/home/HomeNow';
 import { useI18n } from '@/lib/i18n';
 import { useOutbox } from '@/lib/outbox-provider';
-import { headingFont, Pattern, relief, useTheme } from '@/ui';
+import { headingFont, Hills, mended, useTheme } from '@/ui';
 
 export default function Home() {
   const { t } = useI18n();
@@ -28,18 +28,18 @@ export default function Home() {
           <Text style={{ fontFamily: headingFont, fontSize: 20, color: th.textMuted }}>{t('app.name')}</Text>
           <Text accessibilityRole="header" style={{ fontFamily: headingFont, fontSize: 40, lineHeight: 44, color: th.text }}>{t('home.title')}</Text>
           <Text style={{ fontSize: 16, color: th.textMuted }}>{t('home.subtitle')}</Text>
-          <Link href={'/request' as never} style={[relief, { backgroundColor: th.fill, color: th.onPrimary, fontSize: 17, fontWeight: '600', textAlign: 'center', paddingVertical: 18, overflow: 'hidden' }]}>
+          <Link href={'/request' as never} style={[mended, { backgroundColor: th.fill, color: th.onPrimary, fontSize: 17, fontWeight: '600', textAlign: 'center', paddingVertical: 18, overflow: 'hidden' }]}>
             {t('requests.title')}
           </Link>
           <HomeNow />
           {rows.map((r) => (
-            <Link key={r.href} href={r.href as never} testID={r.testID} style={[relief, { borderWidth: 1, borderColor: th.border, backgroundColor: th.card, color: th.text, fontSize: 16, fontWeight: '600', padding: 16, overflow: 'hidden' }]}>
+            <Link key={r.href} href={r.href as never} testID={r.testID} style={[mended, { borderWidth: 1, borderColor: th.border, backgroundColor: th.card, color: th.text, fontSize: 16, fontWeight: '600', padding: 16, overflow: 'hidden' }]}>
               {r.title}
             </Link>
           ))}
         </View>
         <View style={{ flex: 1, justifyContent: 'flex-end' }}>
-          <Pattern seed="rekebo" height={160} />
+          <Hills seed="rekebo" height={160} />
         </View>
       </ScrollView>
     </SafeAreaView>

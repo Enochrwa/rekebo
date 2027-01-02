@@ -128,7 +128,7 @@ export default function DukaPage({ locale, siteUrl: origin, nowIso, biz, items, 
         <title>{meta.title}</title>
         {thin ? <meta name="robots" content="noindex, follow" /> : null}
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#17130F" />
+        <meta name="theme-color" content="#0F5C63" />
         {headTags(meta).map(({ tag, attrs }) => {
           const key = `${tag}:${attrs['name'] ?? attrs['property'] ?? attrs['rel']}`;
           return tag === 'meta' ? <meta key={key} {...attrs} /> : <link key={key} {...(attrs as { rel: string; href: string })} />;

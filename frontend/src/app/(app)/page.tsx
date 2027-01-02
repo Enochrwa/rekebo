@@ -1,7 +1,7 @@
 import { locales, messages } from '@rekebo/i18n';
 import { getTranslations } from 'next-intl/server';
 import { ButtonLink } from '@/components/ui/button';
-import { Pattern } from '@/components/ui/pattern';
+import { Hills } from '@/components/ui/hills';
 import { HomeCta } from '@/features/auth/home-cta';
 import { HomeNow } from '@/features/home/home-now';
 import { localisedMetadata } from '@/lib/page-metadata';
@@ -23,7 +23,7 @@ export default async function Home() {
             <ButtonLink href="/find" variant="secondary" className="min-h-14 flex-1 sm:flex-none sm:px-8">{t('homePage.find')}</ButtonLink>
           </div>
         </div>
-        <Pattern seed="rekebo" className="rk-pattern-night -mt-2 block h-40 sm:h-56" />
+        <Hills seed="rekebo" className="rk-hills-night -mt-2 block h-40 sm:h-56" />
       </div>
       <div className="rk-page">
         <HomeNow />

@@ -5,8 +5,8 @@ import { friendlyErrors, isConflict } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import type { Freshness } from '@/lib/search';
 import { Banner, Button } from './controls';
-import { Pattern } from './brand';
-import { headingFont, relief, useTheme } from './theme';
+import { Hills } from './brand';
+import { headingFont, mendedCard, useTheme } from './theme';
 
 /** Selectable pill (filters, type/status switches). 48dp tall for gloves-and-sunlight use. */
 export function Chip({ label, selected, onPress, testID }: { label: string; selected?: boolean; onPress: () => void; testID?: string }) {
@@ -28,7 +28,7 @@ export function Chip({ label, selected, onPress, testID }: { label: string; sele
 /** `verified` draws the gold corner. Pass it only for shops Rekebo has verified. */
 export function Card({ children, onPress, label, testID, verified }: { children: ReactNode; onPress?: () => void; label?: string; testID?: string; verified?: boolean }) {
   const th = useTheme();
-  const style = [styles.card, { backgroundColor: th.card, borderColor: th.edge }, relief, verified ? { overflow: 'hidden' as const } : null];
+  const style = [styles.card, { backgroundColor: th.card, borderColor: th.border }, mendedCard, verified ? { overflow: 'hidden' as const } : null];
   const corner = verified ? <View style={[styles.corner, { borderBottomColor: th.gold }]} /> : null;
   if (!onPress) return <View style={style} testID={testID}>{children}{corner}</View>;
   return (
@@ -105,8 +105,8 @@ export function Loading() {
 export function EmptyState({ title, body, action }: { title: string; body?: string; action?: { title: string; onPress: () => void } }) {
   const th = useTheme();
   return (
-    <View style={[styles.card, relief, { alignItems: 'center', gap: space[3], backgroundColor: th.card, borderColor: th.border }]}>
-      <View style={{ alignSelf: 'stretch', borderRadius: 14, overflow: 'hidden', backgroundColor: th.muted }}><Pattern seed={title} height={88} /></View>
+    <View style={[styles.card, mendedCard, { alignItems: 'center', gap: space[3], backgroundColor: th.card, borderColor: th.border }]}>
+      <View style={{ alignSelf: 'stretch', borderRadius: 14, overflow: 'hidden', backgroundColor: th.muted }}><Hills seed={title} height={88} /></View>
       <Text style={{ color: th.text, fontSize: 20, fontFamily: headingFont, textAlign: 'center' }}>{title}</Text>
       {body ? <Text style={{ color: th.textMuted, textAlign: 'center' }}>{body}</Text> : null}
       {action ? <Button title={action.title} variant="secondary" onPress={action.onPress} /> : null}

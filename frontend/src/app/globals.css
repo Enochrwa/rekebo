@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 @import '@rekebo/design-tokens/theme.css';
-@import '@rekebo/design-tokens/imigongo.css';
+@import '@rekebo/design-tokens/ubudozi.css';
 
 body {
   background: var(--surface);

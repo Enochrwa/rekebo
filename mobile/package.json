@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@babel/runtime": "^7.29.16",
-    "@expo-google-fonts/unbounded": "^0.4.1",
+    "@expo-google-fonts/bricolage-grotesque": "^0.4.2",
     "@expo/vector-icons": "^15.1.1",
     "@rekebo/api-client": "workspace:*",
     "@rekebo/design-tokens": "workspace:*",

@@ -1,7 +1,7 @@
 import { Badge, TierBadge } from '../../components/ui/badge';
 import { buttonClass } from '../../components/ui/button';
 import { isVerifiedTier } from '../../components/ui/card';
-import { Pattern } from '../../components/ui/pattern';
+import { Hills } from '../../components/ui/hills';
 import { directionsUrl, telHref, whatsappChat } from '../shop/share';
 import { openStatus, weekdayName } from '../shop/hours';
 import { PublicReviewsSection, type PublicReviews } from '../reviews/public-reviews';
@@ -50,7 +50,7 @@ export function DukaView({ biz, t, locale, now, items = [], nextCursor = null, r
           className="aspect-[16/9] w-full bg-gray-100 object-cover sm:rounded-b-3xl"
         />
       ) : (
-        <Pattern seed={biz.slug} className="aspect-[16/9] sm:rounded-b-3xl" />
+        <Hills seed={biz.slug} className="aspect-[16/9] sm:rounded-b-3xl" />
       )}
 
       <header className={`rk-card relative z-10 mx-3 -mt-14 space-y-3 ${isVerifiedTier(biz.verification_tier) ? 'rk-verified' : ''}`}>

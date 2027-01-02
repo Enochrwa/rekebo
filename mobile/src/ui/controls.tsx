@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { space } from '@rekebo/design-tokens';
-import { relief, useTheme } from './theme';
+import { mended, useTheme } from './theme';
 
 type Variant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'whatsapp';
 
@@ -23,7 +23,7 @@ export function Button({
       testID={testID}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor: bg, borderColor: off ? th.border : variant === 'secondary' ? th.text : 'transparent', borderBottomColor: off ? th.border : variant === 'secondary' ? th.text : th.thread, transform: [{ translateY: pressed ? 1 : 0 }], opacity: pressed ? 0.9 : 1, minHeight: th.touchTarget },
+        { backgroundColor: bg, borderColor: variant === 'secondary' || off ? th.border : 'transparent', transform: [{ translateY: pressed ? 1 : 0 }], opacity: pressed ? 0.9 : 1, minHeight: th.touchTarget },
       ]}
     >
       {loading ? <ActivityIndicator color={fg} /> : <Text style={[styles.buttonText, { color: fg }]}>{title}</Text>}
@@ -77,7 +77,7 @@ export function Banner({ kind = 'info', children }: { kind?: 'error' | 'success'
 }
 
 const styles = StyleSheet.create({
-  button: { ...relief, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space[4], paddingVertical: space[2] },
+  button: { ...mended, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space[4], paddingVertical: space[2] },
   buttonText: { fontSize: 16, fontWeight: '600', textAlign: 'center' },
   label: { fontSize: 14, fontWeight: '600' },
   input: { borderWidth: 1.5, borderRadius: 14, paddingHorizontal: space[3], fontSize: 16 },
