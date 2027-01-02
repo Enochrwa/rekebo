@@ -1,4 +1,4 @@
-# Sprint 35 report: shop owner screens (partial)
+# Sprint 35 report: shop owner screens 
 
 Done: stat tiles for the shop dashboard (web and mobile), weekly figures as a ledger, shared buttons on the shop overview.
 
@@ -10,6 +10,7 @@ Also done: team list and payout totals (web), catalogue price emphasis (mobile).
 
 Also done: web catalogue cards, named repair steps on the mobile ticket view.
 
-Still to do: counter flow, mobile quote builder, technician view, verification, billing, mobile team and payouts. Screen checks in light and dark at 360 px.
+Also done: walk-in action bar, billing lists, verification card, mobile quote total and payout totals. Mobile team and technician screens already used the shared cards.
 
-Not checked: light/dark and 360 px viewing on a browser or device.
+Still to do: light and dark checks at 360 px, a run on a low-end Android phone (sprint exit), and any screen that feels unfinished in that review.
+

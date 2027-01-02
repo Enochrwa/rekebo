@@ -65,7 +65,7 @@ export function VerificationPanel({ businessId, isOwner, now = () => new Date() 
       {pr ? <Alert kind="error">{t(pr.key, pr.values)}</Alert> : null}
 
       {open ? (
-        <section aria-labelledby="open-h" className="space-y-3 rounded-2xl border border-gold-500 bg-gold-50 p-4">
+        <section aria-labelledby="open-h" className="rk-card space-y-3 !border-gold-500">
           <h2 id="open-h" className="rk-section-title">{t('verification.openRequest')}</h2>
           <p>{t(`verification.status.${open.status}`)} · {t('verification.evidenceCount', { count: open.evidence_count })}</p>
           {open.status === 'needs_info' ? (

@@ -99,7 +99,9 @@ export function WalkIn({ businessId }: { businessId: string }) {
       </label>
       <QuoteFields value={quote} onChange={setQuote} />
       {failed ? <Alert kind="error">{t(failed.key, failed.values)}</Alert> : null}
-      <Button disabled={!ready} loading={create.isPending} onClick={() => create.mutate()}>{tq('walkIn.create')} · {money(quoteTotal(quote))}</Button>
+      <div className="rk-actionbar">
+        <Button disabled={!ready} loading={create.isPending} onClick={() => create.mutate()}>{tq('walkIn.create')} · {money(quoteTotal(quote))}</Button>
+      </div>
     </main>
   );
 }

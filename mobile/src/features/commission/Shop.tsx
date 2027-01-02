@@ -135,7 +135,12 @@ export function PayoutsScreen({ businessId }: { businessId: string }) {
         <>
           <Card testID="payout-totals">
             <View style={{ gap: 4 }}>
-              {totals.map(([label, amount]) => <Text key={label} style={{ color: th.text, fontWeight: label === 'net' ? '700' : '400' }}>{`${tt(`commission.${label}`)}: ${money(amount)}`}</Text>)}
+              {totals.map(([label, amount]) => (
+                <View key={label} accessible style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12, paddingVertical: 8, borderTopWidth: label === 'net' ? 2 : 0, borderTopColor: th.border }}>
+                  <Text style={{ color: th.textMuted, flexShrink: 1 }}>{tt(`commission.${label}`)}</Text>
+                  <Text style={{ color: th.text, fontWeight: '700', fontSize: label === 'net' ? 22 : 16 }}>{money(amount)}</Text>
+                </View>
+              ))}
             </View>
           </Card>
           {v.lines.length === 0 ? <Muted>{tt('commission.noLines')}</Muted> : null}
