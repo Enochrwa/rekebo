@@ -1,0 +1,50 @@
+/* Ubudozi: Rekebo's style framework. Tokens come from theme.css; this file holds shapes,
+   line language and dark mode. CSS only, so pages without JavaScript get all of it. */
+@font-face { font-family: 'Bricolage'; font-weight: 700; font-display: swap; src: url('/fonts/bricolage-700.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree'; font-weight: 400; font-display: swap; src: url('/fonts/figtree-400.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree'; font-weight: 600 700; font-display: swap; src: url('/fonts/figtree-600.woff2') format('woff2'); }
+
+body { font-family: 'Figtree', system-ui, sans-serif; }
+h1, h2 { font-family: 'Bricolage', system-ui, sans-serif; }
+
+/* The mended corner: three soft corners and one tight one. */
+.rounded-lg.bg-teal-600, .rounded-lg.bg-leaf-700 { border-radius: 18px 18px 4px 18px; }
+
+@layer components {
+  .rk-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px 22px 4px 22px; padding: 18px; }
+  .rk-seam { height: 4px; border: 0; background: repeating-linear-gradient(90deg, var(--color-thread-500) 0 18px, transparent 18px 28px); }
+  /* Line = evidence. Never use these lines as decoration. */
+  .rk-truth { display: inline-block; font-size: 0.8125rem; font-weight: 600; padding-bottom: 3px; }
+  .rk-truth-measured { border-bottom: 6px double var(--color-leaf-500); }
+  .rk-truth-inspected { border-bottom: 3px solid var(--color-leaf-500); }
+  .rk-truth-reported { border-bottom: 3px dashed var(--color-thread-500); }
+  .rk-truth-manufacturer { border-bottom: 3px dotted currentColor; }
+  .rk-truth-estimated { text-decoration: underline wavy var(--color-gold-600); text-underline-offset: 5px; }
+  /* The mark: a crack sewn shut. */
+  .rk-mark { position: relative; width: 56px; height: 56px; border-radius: 18px 18px 4px 18px; background: var(--primary); }
+  .rk-mark::after { content: ''; position: absolute; top: 8px; bottom: 8px; left: 18px; width: 20px;
+    background: repeating-linear-gradient(var(--color-thread-500) 0 5px, transparent 5px 12px); transform: skewY(-18deg); }
+}
+
+@layer components {
+  /* The horizon (see src/hills.ts). */
+  .rk-hills { display: block; width: 100%; background: var(--muted); }
+  .rk-hills .sun { fill: var(--color-gold-500); }
+  .rk-hills .h1 { fill: var(--hill-1); }
+  .rk-hills .h2 { fill: var(--hill-2); }
+  .rk-hills .h3 { fill: var(--hill-3); }
+  /* The verified corner: gold is earned by verification and is never bought or decorative. */
+  .rk-verified { position: relative; overflow: hidden; }
+  .rk-verified::after { content: ''; position: absolute; right: 0; bottom: 0; border-left: 22px solid transparent; border-bottom: 22px solid var(--color-gold-500); }
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--color-thread-500); outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .bg-white { background-color: var(--card); }
+  .text-teal-600, .text-teal-700, .text-teal-800 { color: var(--accent); }
+  .text-leaf-700 { color: #7FD0A6; }
+  .bg-gold-500 { color: #14213D; }
+}

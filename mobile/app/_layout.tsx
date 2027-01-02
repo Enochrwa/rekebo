@@ -1,3 +1,5 @@
+import { BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque/700Bold';
+import { useFonts } from 'expo-font';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -31,6 +33,8 @@ function Gate() {
 }
 
 export default function RootLayout() {
+  // Headings fall back to the system font until this loads; nothing waits for it.
+  useFonts({ BricolageGrotesque_700Bold });
   const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: 1 } } }));
   return (
     <I18nProvider>

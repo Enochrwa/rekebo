@@ -1,47 +1,45 @@
 import { Link } from 'expo-router';
-import { ScrollView, Text } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { UpdateAvailableBanner } from '@/lib/client-config';
 import { ClaimsCard } from '@/features/claims/ClaimsCard';
 import { useUnreadMessages } from '@/features/conversations/api';
 import { useI18n } from '@/lib/i18n';
 import { useOutbox } from '@/lib/outbox-provider';
-import { TruthLabel, useTheme } from '@/ui';
+import { headingFont, Hills, mended, Seam, useTheme } from '@/ui';
 
 export default function Home() {
   const { t } = useI18n();
   const th = useTheme();
   const unread = useUnreadMessages();
   const box = useOutbox();
+  const rows: { href: string; title: string; testID?: string }[] = [
+    { href: '/messages', title: unread > 0 ? `${t('chat.title')} (${unread})` : t('chat.title') },
+    ...(box.items.length > 0 ? [{ href: '/outbox', title: t('outbox.link', { n: box.waiting }), testID: 'home-open-outbox' }] : []),
+    { href: '/notices', title: t('notices.title') },
+  ];
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: th.surface }}>
-      <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, gap: 12 }}>
-        <ClaimsCard />
-        <UpdateAvailableBanner />
-        <Text style={{ fontSize: 36, fontWeight: '700', color: th.primary }}>{t('app.name')}</Text>
-        <Text style={{ fontSize: 18, color: th.text }}>{t('home.title')}</Text>
-        <Text style={{ color: th.textMuted }}>{t('home.subtitle')}</Text>
-        <TruthLabel kind="estimated" label={t('truth.estimated')} />
-        <Link href={'/request' as never} style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }}>
-          {t('requests.title')}
-        </Link>
-        <Link href={'/messages' as never} style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }}>
-          {unread > 0 ? `${t('chat.title')} (${unread})` : t('chat.title')}
-        </Link>
-        {box.items.length > 0 ? (
-          <Link href={'/outbox' as never} style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }} testID="home-open-outbox">
-            {t('outbox.link', { n: box.waiting })}
+      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+        <View style={{ padding: 24, gap: 14 }}>
+          <ClaimsCard />
+          <UpdateAvailableBanner />
+          <Text style={{ fontFamily: headingFont, fontSize: 20, color: th.textMuted }}>{t('app.name')}</Text>
+          <Text accessibilityRole="header" style={{ fontFamily: headingFont, fontSize: 40, lineHeight: 44, color: th.text }}>{t('home.title')}</Text>
+          <Text style={{ fontSize: 16, color: th.textMuted }}>{t('home.subtitle')}</Text>
+          <Seam />
+          <Link href={'/request' as never} style={[mended, { backgroundColor: th.fill, color: th.onPrimary, fontSize: 17, fontWeight: '600', textAlign: 'center', paddingVertical: 18, overflow: 'hidden' }]}>
+            {t('requests.title')}
           </Link>
-        ) : null}
-        <Link href={'/notices' as never} style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }}>
-          {t('notices.title')}
-        </Link>
-        <Link href="/find" style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }}>
-          {t('mobile.tabs.find')}
-        </Link>
-        <Link href="/account" style={{ color: th.primary, fontSize: 16, fontWeight: '600', paddingVertical: 12 }}>
-          {t('nav.account')}
-        </Link>
+          {rows.map((r) => (
+            <Link key={r.href} href={r.href as never} testID={r.testID} style={[mended, { borderWidth: 1, borderColor: th.border, backgroundColor: th.card, color: th.text, fontSize: 16, fontWeight: '600', padding: 16, overflow: 'hidden' }]}>
+              {r.title}
+            </Link>
+          ))}
+        </View>
+        <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+          <Hills seed="rekebo" height={160} />
+        </View>
       </ScrollView>
     </SafeAreaView>
   );

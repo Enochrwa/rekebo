@@ -43,12 +43,14 @@ export function AppNav() {
   const entries = navEntries(user?.roles ?? null, status === 'authenticated', claims.data?.length ?? 0, unread, messages, social);
   return (
     <header className="border-b border-gray-200 bg-white">
-      <nav aria-label={t('nav.main')} className="mx-auto flex max-w-4xl items-center gap-1 overflow-x-auto px-2">
-        <Link href="/" className="shrink-0 px-2 py-3 font-bold text-teal-600">{t('app.name')}</Link>
+      <nav aria-label={t('nav.main')} className={`mx-auto flex max-w-4xl items-center gap-1 px-2 ${entries.length > 4 ? 'overflow-x-auto' : 'flex-wrap'}`}>
+        <Link href="/" className="order-1 shrink-0 px-2 py-3 font-bold text-teal-600 sm:order-none">{t('app.name')}</Link>
+        {entries.length <= 4 ? <span aria-hidden className="order-3 basis-full sm:hidden" /> : null}
         {entries.map((e) => {
           const active = path === e.href || path.startsWith(`${e.href}/`);
+          const place = entries.length > 4 ? '' : e.key === 'signIn' ? 'order-2 ml-auto sm:order-none sm:ml-0' : 'order-4 sm:order-none';
           return (
-            <Link key={e.key} href={e.href} aria-current={active ? 'page' : undefined} className={`flex min-h-12 shrink-0 items-center gap-1 rounded-lg px-3 text-sm font-medium ${active ? 'bg-teal-50 text-teal-900' : 'text-gray-700 hover:bg-gray-50'}`}>
+            <Link key={e.key} href={e.href} aria-current={active ? 'page' : undefined} className={`${place} flex min-h-12 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-medium sm:px-3 ${active ? 'bg-teal-50 text-teal-900' : 'text-gray-700 hover:bg-gray-50'}`}>
               {t(`nav.${e.key}`)}
               {e.badge ? <span className="rounded-full bg-gold-500 px-1.5 text-xs font-bold text-gray-900">{e.badge}</span> : null}
             </Link>

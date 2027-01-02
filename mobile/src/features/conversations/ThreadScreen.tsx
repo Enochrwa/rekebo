@@ -20,7 +20,7 @@ function Bubble({ m, onReport }: { m: Message; onReport: () => void }) {
   const fg = m.mine ? th.onPrimary : th.text;
   return (
     <View testID={`message-${m.id}`} style={{ alignItems: m.mine ? 'flex-end' : 'flex-start', gap: 2 }}>
-      <View style={{ maxWidth: '85%', borderRadius: 16, padding: 10, gap: 6, backgroundColor: m.mine ? th.primary : th.card }}>
+      <View style={{ maxWidth: '85%', borderRadius: 16, padding: 10, gap: 6, backgroundColor: m.mine ? th.fill : th.card }}>
         {m.hidden ? <Text style={{ color: fg, fontStyle: 'italic' }}>{t('chat.hidden')}</Text> : null}
         {m.removed ? <Text style={{ color: fg, fontStyle: 'italic' }}>{t('chat.removed')}</Text> : null}
         {m.body ? <Text selectable style={{ color: fg, fontSize: 16 }}>{m.body}</Text> : null}

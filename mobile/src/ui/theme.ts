@@ -1,17 +1,31 @@
 import { useColorScheme } from 'react-native';
-import { color, touchTarget } from '@rekebo/design-tokens';
+import { color, semantic, touchTarget } from '@rekebo/design-tokens';
+
+/** Bricolage Grotesque, loaded in app/_layout.tsx. Used for headings only. */
+export const headingFont = 'BricolageGrotesque_700Bold';
+
+/** The mended corner: three soft corners and one tight one. */
+export const mended = { borderTopLeftRadius: 18, borderTopRightRadius: 18, borderBottomLeftRadius: 18, borderBottomRightRadius: 4 } as const;
 
 export function useTheme() {
   const dark = useColorScheme() === 'dark';
+  const c = semantic[dark ? 'dark' : 'light'];
   return {
     dark,
-    surface: dark ? color.gray[900] : color.gray[0],
-    text: dark ? color.gray[50] : color.gray[900],
-    textMuted: dark ? color.gray[300] : color.gray[600],
-    primary: dark ? color.teal[300] : color.teal[600],
-    border: dark ? color.gray[700] : color.gray[200],
-    card: dark ? color.gray[800] : color.gray[50],
-    onPrimary: color.gray[0],
+    surface: c.surface,
+    text: c.text,
+    textMuted: c.textMuted,
+    /** Accent for text, outlines and marks. */
+    primary: c.accent,
+    /** Background for primary buttons; put onPrimary on it. */
+    fill: c.fill,
+    onPrimary: c.onFill,
+    border: c.border,
+    card: c.card,
+    muted: c.muted,
+    hills: [c.hill1, c.hill2, c.hill3] as const,
+    thread: color.thread[500],
+    gold: color.gold[500],
     danger: color.danger,
     success: color.success,
     disabled: color.gray[300],
