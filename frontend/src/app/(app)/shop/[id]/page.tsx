@@ -28,8 +28,8 @@ export default function ShopPage() {
       {canManageCatalogue(b.my_role) ? (
         <section aria-labelledby="quick-h" className="grid grid-cols-2 gap-2">
           <h2 id="quick-h" className="sr-only">{t('dashboard.quick')}</h2>
-          <Link href={`/shop/${id}/catalogue`} className="flex min-h-14 items-center justify-center rounded-2xl bg-teal-600 px-2 text-center font-semibold text-white">{t('dashboard.tabs.catalogue')}</Link>
-          <Link href={`/shop/${id}/verification`} className="flex min-h-14 items-center justify-center rounded-2xl border border-gray-300 px-2 text-center font-semibold">{t('dashboard.tabs.verification')}</Link>
+          <Link href={`/shop/${id}/catalogue`} className="rk-btn rk-btn-primary">{t('dashboard.tabs.catalogue')}</Link>
+          <Link href={`/shop/${id}/verification`} className="rk-btn rk-btn-secondary">{t('dashboard.tabs.verification')}</Link>
         </section>
       ) : null}
       <section aria-labelledby="share-h" className="space-y-3">

@@ -160,3 +160,22 @@ main:has(.rk-stitches) .home-seam { display: none; }
 
 /* The top bar's fill is also the shop page's contact bar. */
 nav.rk-topbar { background: var(--card); }
+
+/* Shop owner screens (S35) */
+@layer components {
+  .rk-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 720px) { .rk-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .rk-stat { display: flex; min-height: 104px; flex-direction: column; justify-content: space-between; gap: 6px; padding: 14px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 18px 18px 4px 18px; transition: border-color 120ms, transform 120ms; }
+  a.rk-stat:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .rk-stat b { font-family: var(--font-display, inherit); font-size: 2.25rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rk-stat span { color: var(--text-muted); font-size: 0.875rem; }
+  .rk-stat[data-tone='busy'] { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
+  .rk-stat[data-tone='busy'] span { color: var(--on-fill); }
+  .rk-stat[data-tone='late'] { border: 2px solid var(--color-red-600, #dc2626); }
+  .rk-facts { display: grid; grid-template-columns: 1fr auto; background: var(--card); border: 1px solid var(--border); border-radius: 22px 22px 4px 22px; padding: 4px 18px; }
+  .rk-facts > * { padding: 12px 0; border-top: 1px solid var(--border); }
+  .rk-facts > :nth-child(-n + 2) { border-top: 0; }
+  .rk-facts dt { color: var(--text-muted); }
+  .rk-facts dd { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .rk-stat { transition: none; } a.rk-stat:hover { transform: none; } }
+}
