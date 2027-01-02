@@ -15,8 +15,8 @@ export default function Page() {
   const t = useTranslations('advisor');
   return (
     <RequireAuth next="/me/advisor">
-      <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
+      <main className="rk-page">
+        <h1 className="rk-title">{t('title')}</h1>
         <Suspense>
           <ForDevice />
         </Suspense>

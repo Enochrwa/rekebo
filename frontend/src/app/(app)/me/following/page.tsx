@@ -10,7 +10,7 @@ function Gate() {
   const shop = useSearchParams()?.get('shop');
   return (
     <RequireAuth next={shop ? `/me/following?shop=${encodeURIComponent(shop)}` : '/me/following'}>
-      <main className="mx-auto max-w-md p-6 pb-16">
+      <main className="rk-page">
         <Following />
       </main>
     </RequireAuth>

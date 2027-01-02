@@ -72,7 +72,7 @@ export function GuidedCheck({ deviceId }: { deviceId: string }) {
       <Problem error={run.error ?? questions.error} />
       <Button loading={run.isPending} disabled={Object.keys(answers).length === 0} onClick={() => run.mutate()}>{t('care.check.submit')}</Button>
       {latest ? (
-        <div role="status" data-testid="check-result" className={`space-y-2 rounded-lg border p-3 ${latest.overall === 'act' ? 'border-danger' : 'border-gray-200'}`}>
+        <div role="status" data-testid="check-result" className={`space-y-2 rounded-2xl border p-3 ${latest.overall === 'act' ? 'border-danger' : 'border-gray-200'}`}>
           <p className="flex flex-wrap items-center gap-2 font-semibold">
             {t(`care.check.result.${latest.overall}`)}
             <TruthLabel kind={latest.truth_label} label={t(`truth.${latest.truth_label}`)} />
@@ -97,7 +97,7 @@ export function KnowMyDevice({ deviceId }: { deviceId: string }) {
   if (!q.data?.slug) return null;
   return (
     <section className="space-y-2">
-      <h2 className="text-lg font-semibold">{t('care.know.title')}</h2>
+      <h2 className="rk-section-title">{t('care.know.title')}</h2>
       <ProfileView profile={q.data} t={t} />
     </section>
   );
@@ -128,11 +128,11 @@ export function Reminders() {
   const set = (p: Partial<Prefs>) => setDraft((d) => ({ ...d, ...p }));
   return (
     <section aria-labelledby="rem-h" className="space-y-3">
-      <h2 id="rem-h" className="text-lg font-semibold">{t('care.reminders.title')}</h2>
+      <h2 id="rem-h" className="rk-section-title">{t('care.reminders.title')}</h2>
       <p className="text-sm text-gray-600">{t('care.reminders.intro')}</p>
       <ul className="space-y-2">
         {(Array.isArray(list.data) ? list.data : []).map((r) => (
-          <li key={r.id} className="flex items-center justify-between gap-2 rounded-lg border border-gray-200 p-3 text-sm">
+          <li key={r.id} className="rk-card flex items-center justify-between gap-2 text-sm">
             <Link href={`/me/devices/${r.device_id}`} className="underline">
               {r.kind === 'warranty_expiry'
                 ? t('care.reminders.warrantyDue', { device: r.device, date: r.expires_on ?? '' })

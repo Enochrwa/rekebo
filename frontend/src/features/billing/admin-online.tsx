@@ -23,7 +23,7 @@ function Item({ row }: { row: Row }) {
   const resolve = (action: 'apply' | 'refunded') =>
     act.mutate(async () => unwrap(await auth.client.POST('/v1/admin/billing/payments/{payment_id}/resolve', { params: { path }, body: { action, refund_ref: action === 'refunded' ? ref.trim() : null } })));
   return (
-    <li className="space-y-2 rounded-lg border border-gray-200 p-3">
+    <li className="rk-card space-y-2">
       <p className="font-semibold">{row.business_name} · {row.reference} · {money(row.amount, row.currency)}</p>
       {row.provider_ref ? <p className="break-all text-xs text-gray-600">{tt('providerRef', { ref: row.provider_ref })}</p> : null}
       {act.error ? <Alert kind="error">{tr(problemRef(act.error).key as never)}</Alert> : null}
@@ -34,7 +34,7 @@ function Item({ row }: { row: Row }) {
           {row.resolution ? null : (
             <>
               <Button variant="secondary" loading={act.isPending} onClick={() => resolve('apply')}>{tt('apply')}</Button>
-              <label className="block text-sm font-medium">{tt('refundRef')}<input value={ref} onChange={(e) => setRef(e.target.value)} maxLength={40} className="mt-1 min-h-12 w-full rounded-lg border border-gray-300 px-3" /></label>
+              <label className="block text-sm font-medium">{tt('refundRef')}<input value={ref} onChange={(e) => setRef(e.target.value)} maxLength={40} className="rk-input mt-1" /></label>
               <Button variant="secondary" loading={act.isPending} onClick={() => act.mutate(async () => unwrap(await auth.client.POST('/v1/admin/billing/payments/{payment_id}/refund', { params: { path } })))}>{tr('deposits.admin.refundViaProvider')}</Button>
               <Button variant="danger" disabled={ref.trim().length < 4} loading={act.isPending} onClick={() => resolve('refunded')}>{tt('refunded')}</Button>
             </>

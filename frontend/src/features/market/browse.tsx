@@ -57,8 +57,8 @@ export function Browse() {
   });
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
-    <main className="mx-auto max-w-2xl space-y-4 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{t('market.title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{t('market.title')}</h1>
       <p className="text-sm text-gray-600">{t('market.intro')}</p>
       <form className="grid gap-2 sm:grid-cols-2" onSubmit={(e: FormEvent) => { e.preventDefault(); setFilters(draft); }}>
         <label className={fieldLabel}>{t('market.search')}<input className={field} type="search" maxLength={60} value={draft.q} onChange={(e) => set({ q: e.target.value })} /></label>
@@ -86,10 +86,10 @@ export function Browse() {
           return (
             <li key={l.id}>
               <Link href={`/marketplace/${l.id}`} className="flex gap-3 py-3">
-                {photo ? <img src={photo.url} alt="" loading="lazy" className="size-24 shrink-0 rounded-lg object-cover" /> : <div className="size-24 shrink-0 rounded-lg bg-gray-100" />}
+                {photo ? <img src={photo.url} alt="" loading="lazy" className="size-24 shrink-0 rounded-2xl object-cover" /> : <div className="size-24 shrink-0 rounded-2xl bg-gray-100" />}
                 <div className="min-w-0 space-y-1">
                   <p className="font-semibold">{l.title}</p>
-                  <p className="text-lg font-bold">{money(l.price, l.currency)}</p>
+                  <p className="rk-section-title">{money(l.price, l.currency)}</p>
                   <p className="text-sm">
                     {t('market.sellerSays')} {l.declared.grade.toUpperCase()}
                     {', '}

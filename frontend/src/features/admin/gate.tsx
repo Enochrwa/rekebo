@@ -25,7 +25,7 @@ export const secondsToHours = (s: number | null | undefined): number | null => (
 function Tile({ label, value, note, tone }: { label: string; value: string; note?: string; tone?: 'ok' | 'no' }) {
   const colour = tone === 'ok' ? 'text-leaf-700' : tone === 'no' ? 'text-danger' : 'text-gray-700';
   return (
-    <li className="flex min-h-24 flex-col justify-between rounded-lg border border-gray-200 bg-white p-3">
+    <li className="rk-card flex min-h-24 flex-col justify-between">
       <span className="text-3xl font-bold">{value}</span>
       <span className="text-sm text-gray-800">{label}</span>
       {note ? <span className={`text-xs font-medium ${colour}`}>{note}</span> : null}
@@ -57,7 +57,7 @@ export function AdminGate() {
   return (
     <main className="space-y-6 p-4 pb-16">
       <header className="space-y-1">
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
+        <h1 className="rk-title">{t('title')}</h1>
         <p className="text-gray-700">{t('intro')}</p>
         <p className="text-sm text-gray-600">{t('measured')}</p>
       </header>
@@ -75,7 +75,7 @@ export function AdminGate() {
 
       {p ? (
         <section aria-labelledby="pilot-h" className="space-y-2">
-          <h2 id="pilot-h" className="text-lg font-semibold">{t('pilot', { days: DAYS })}</h2>
+          <h2 id="pilot-h" className="rk-section-title">{t('pilot', { days: DAYS })}</h2>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Tile label={t('created')} value={String(p.tickets?.created ?? 0)} />
             <Tile label={t('active')} value={String(p.tickets?.active ?? 0)} />
@@ -91,7 +91,7 @@ export function AdminGate() {
 
       {q ? (
         <section aria-labelledby="quotes-h" className="space-y-2">
-          <h2 id="quotes-h" className="text-lg font-semibold">{t('quotes', { days: DAYS })}</h2>
+          <h2 id="quotes-h" className="rk-section-title">{t('quotes', { days: DAYS })}</h2>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Tile label={t('matched')} value={String(q.matched_requests)} />
             <Tile label={t('withQuote')} value={String(q.requests_with_quote)} />
@@ -105,7 +105,7 @@ export function AdminGate() {
       ) : null}
 
       <div className="flex flex-wrap gap-2">
-        <Link href="/admin/disputes" className="inline-flex min-h-12 items-center rounded-lg border border-gray-300 px-4 font-semibold">{t('disputes')}</Link>
+        <Link href="/admin/disputes" className="rk-btn rk-btn-secondary">{t('disputes')}</Link>
         <Button variant="secondary" onClick={() => { void gate.refetch(); void pilot.refetch(); void quotes.refetch(); }}>{t('refresh')}</Button>
       </div>
     </main>

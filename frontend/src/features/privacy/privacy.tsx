@@ -42,12 +42,12 @@ export function PrivacyPage() {
   const err = [ask.error, erase.error, undo.error, download.error, q.error].find(Boolean);
   const needsStepUp = !!err && problemRef(err).key === 'problems.mfa.step_up_required';
   return (
-    <main className="mx-auto max-w-md space-y-6 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{tt('title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{tt('title')}</h1>
       <p className="text-sm text-gray-600">{tt('intro')}</p>
 
       <section className="space-y-2" aria-labelledby="exp-h">
-        <h2 id="exp-h" className="text-lg font-semibold">{tt('export.title')}</h2>
+        <h2 id="exp-h" className="rk-section-title">{tt('export.title')}</h2>
         <p className="text-sm">{tt('export.hint')}</p>
         {d?.export?.status === 'queued' ? <p role="status">{tt('export.preparing')}</p> : null}
         {d?.export?.status === 'ready' ? (
@@ -60,7 +60,7 @@ export function PrivacyPage() {
       </section>
 
       <section className="space-y-2" aria-labelledby="del-h">
-        <h2 id="del-h" className="text-lg font-semibold">{tt('delete.title')}</h2>
+        <h2 id="del-h" className="rk-section-title">{tt('delete.title')}</h2>
         <p className="text-sm">{tt('delete.hint')}</p>
         {d?.deletion.status === 'pending' ? (
           <div className="space-y-2">
@@ -75,7 +75,7 @@ export function PrivacyPage() {
         ) : confirm ? (
           <div className="space-y-2">
             <label className="block text-sm font-medium" htmlFor="del-word">{tt('delete.typeWord')}</label>
-            <input id="del-word" className="min-h-12 w-full rounded-lg border border-gray-300 px-3" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
+            <input id="del-word" className="rk-input" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
             <Button variant="danger" disabled={typed !== 'DELETE'} loading={erase.isPending} onClick={() => erase.mutate()}>{tt('delete.confirm')}</Button>
             <Button variant="ghost" onClick={() => setConfirm(false)}>{tr('common.cancel')}</Button>
           </div>

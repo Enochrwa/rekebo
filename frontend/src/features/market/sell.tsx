@@ -39,8 +39,8 @@ export function SellDesk({ businessId, device }: { businessId: string; device?: 
   const done = () => { setEditing(null); void qc.invalidateQueries({ queryKey: key }); };
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{t('market.sellTitle')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{t('market.sellTitle')}</h1>
       {editing ? (
         <ListingForm key={editing === 'new' ? 'new' : editing.id} businessId={businessId} listing={editing === 'new' ? null : editing} initialDevice={editing === 'new' ? (device ?? '') : ''} onDone={done} onCancel={() => setEditing(null)} />
       ) : manage ? <Button onClick={() => setEditing('new')}>{t('market.add')}</Button> : null}
@@ -69,7 +69,7 @@ function Row({ businessId, listing: l, manage, inspector, onEdit, onChanged }: {
     unwrap(await auth.client.POST(`/v1/businesses/{business_id}/listings/{listing_id}/${verb}`, { params: { path } })));
   const open = l.status === 'draft' || l.status === 'published';
   return (
-    <li className="space-y-2 rounded-lg border border-gray-200 p-3">
+    <li className="rk-card space-y-2">
       <p className="font-semibold">{l.title}</p>
       <p className="text-sm">{money(l.price, l.currency)}, {t(`market.status.${l.status}`)}</p>
       <GradePair listing={l} />
@@ -127,7 +127,7 @@ function ListingForm({ businessId, listing, initialDevice, onDone, onCancel }: {
   const [photos, setPhotos] = useState<Photo[]>(listing?.photos.map((p) => ({ id: p.id, previewUrl: pickVariant(p.variants, ['w480'])?.url ?? '' })) ?? []);
   const intent = useRef({ for: '', key: '' });
   const [model, setModel] = useState(listing?.device_model_id ?? '');
-  const mine = useQuery({ queryKey: ['me', 'devices'], queryFn: async () => unwrap(await auth.client.GET('/v1/me/devices', { params: { query: {} } })) });
+  const mine = useQuery({ queryKey: ['me', 'devices', 'all'], queryFn: async () => unwrap(await auth.client.GET('/v1/me/devices', { params: { query: {} } })) });
   const best = supportedGrade(checks);
   // Never claim more than the answers support; a seller may still choose to claim less.
   const grade = chosen && chosen >= best ? chosen : best;

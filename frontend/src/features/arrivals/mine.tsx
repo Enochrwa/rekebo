@@ -1,5 +1,6 @@
 'use client';
 
+import { EmptyState } from '@/components/ui/states';
 import { unwrap, type components } from '@rekebo/api-client';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'next-intl';
@@ -29,7 +30,7 @@ function Alerts() {
   const value = prefs.data;
   return (
     <fieldset className="space-y-2">
-      <legend className="text-lg font-semibold">{t('arrivals.settings')}</legend>
+      <legend className="rk-section-title">{t('arrivals.settings')}</legend>
       <Problem error={prefs.error ?? save.error} />
       {value ? SWITCHES.map(([key, text]) => (
         <label key={key} className="flex min-h-12 items-center gap-3">
@@ -50,7 +51,7 @@ function Upgrades() {
   if (!upgrades.data?.items.length) return null;
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-semibold">{t('arrivals.upgradeTitle')}</h2>
+      <h2 className="rk-section-title">{t('arrivals.upgradeTitle')}</h2>
       {upgrades.data.items.map((u) => (
         <ArrivalCard key={`${u.device_id}-${u.arrival.id}`} item={u.arrival}>
           <p className="text-sm">{t('arrivals.upgradeFor', { device: u.device_name })}</p>
@@ -76,14 +77,14 @@ export function MyArrivals() {
   return (
     <div className="space-y-6">
       <header className="space-y-1">
-        <h1 className="text-2xl font-bold">{t('arrivals.mineTitle')}</h1>
+        <h1 className="rk-title">{t('arrivals.mineTitle')}</h1>
         <Link href="/arrivals" className="text-teal-700 underline">{t('arrivals.browseAll')}</Link>
       </header>
       <Upgrades />
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{t('arrivals.savedTitle')}</h2>
+        <h2 className="rk-section-title">{t('arrivals.savedTitle')}</h2>
         <Problem error={list.error ?? toggle.error} />
-        {list.data && list.data.items.length === 0 ? <p className="text-gray-600">{t('arrivals.savedEmpty')}</p> : null}
+        {list.data && list.data.items.length === 0 ? <EmptyState title={t('arrivals.savedEmpty')} /> : null}
         {list.data?.items.map((a) => (
           <ArrivalCard key={a.id} item={a}>
             {a.reminder && a.availability === 'upcoming' ? <Button variant="ghost" onClick={() => toggle.mutate({ id: a.id, kind: 'reminder', on: false })}>{t('arrivals.notifying')}</Button> : null}
@@ -92,9 +93,9 @@ export function MyArrivals() {
         ))}
       </section>
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{t('arrivals.fromFollowed')}</h2>
+        <h2 className="rk-section-title">{t('arrivals.fromFollowed')}</h2>
         <Problem error={followed.error} />
-        {followed.isSuccess && items.length === 0 ? <p className="text-gray-600">{t('arrivals.followingEmpty')}</p> : null}
+        {followed.isSuccess && items.length === 0 ? <EmptyState title={t('arrivals.followingEmpty')} /> : null}
         {items.map((a) => <ArrivalCard key={a.id} item={a} />)}
         {followed.hasNextPage ? <Button variant="secondary" onClick={() => void followed.fetchNextPage()}>{t('arrivals.loadMore')}</Button> : null}
       </section>

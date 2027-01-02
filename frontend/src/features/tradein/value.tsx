@@ -18,7 +18,7 @@ function RangeBlock({ title, range, t }: { title: string; range: Range; t: T }) 
   return (
     <div className="space-y-1">
       <h3 className="text-sm font-medium text-gray-600">{title}</h3>
-      <p className="text-xl font-bold">{t('value.range', { low: money(range.low, 'RWF'), high: money(range.high, 'RWF') })}</p>
+      <p className="rk-section-title">{t('value.range', { low: money(range.low, 'RWF'), high: money(range.high, 'RWF') })}</p>
       <p className="text-sm">{t('value.middle', { mid: money(range.mid, 'RWF') })}</p>
       <p className="text-sm font-medium">{t(`value.confidence.${range.confidence}`)}</p>
       <p className="text-xs text-gray-600">{t('value.basis', { observations: range.observations, shops: range.shops, sales: range.sales })}</p>

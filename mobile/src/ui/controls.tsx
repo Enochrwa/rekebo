@@ -1,17 +1,18 @@
 import { useId, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, TextInput, View, type TextInputProps } from 'react-native';
-import { radius, space } from '@rekebo/design-tokens';
+import { space } from '@rekebo/design-tokens';
 import { relief, useTheme } from './theme';
 
-type Variant = 'primary' | 'secondary' | 'danger' | 'ghost';
+type Variant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'whatsapp';
 
 export function Button({
   title, onPress, variant = 'primary', loading, disabled, testID,
 }: { title: string; onPress: () => void; variant?: Variant; loading?: boolean; disabled?: boolean; testID?: string }) {
   const th = useTheme();
   const off = disabled || loading;
-  const bg = off ? th.disabled : variant === 'primary' ? th.fill : variant === 'danger' ? th.danger : 'transparent';
-  const fg = variant === 'primary' || variant === 'danger' ? th.onPrimary : th.primary;
+  const solid = variant === 'primary' ? th.fill : variant === 'danger' ? th.danger : variant === 'whatsapp' ? th.whatsapp : null;
+  const bg = off ? th.muted : solid ?? (variant === 'secondary' ? th.card : 'transparent');
+  const fg = off ? th.textMuted : variant === 'primary' ? th.onPrimary : solid ? th.onSolid : variant === 'secondary' ? th.text : th.primary;
   return (
     <Pressable
       accessibilityRole="button"
@@ -22,7 +23,7 @@ export function Button({
       testID={testID}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor: bg, borderColor: variant === 'secondary' ? th.text : 'transparent', borderBottomColor: variant === 'secondary' ? th.text : th.thread, opacity: pressed ? 0.85 : 1, minHeight: th.touchTarget },
+        { backgroundColor: bg, borderColor: off ? th.border : variant === 'secondary' ? th.text : 'transparent', borderBottomColor: off ? th.border : variant === 'secondary' ? th.text : th.thread, transform: [{ translateY: pressed ? 1 : 0 }], opacity: pressed ? 0.9 : 1, minHeight: th.touchTarget },
       ]}
     >
       {loading ? <ActivityIndicator color={fg} /> : <Text style={[styles.buttonText, { color: fg }]}>{title}</Text>}
@@ -43,7 +44,7 @@ export function TextField({
         accessibilityLabelledBy={id}
         accessibilityLabel={label}
         placeholderTextColor={th.textMuted}
-        style={[styles.input, { color: th.text, borderColor: error ? th.danger : th.border, minHeight: th.touchTarget }, input.style]}
+        style={[styles.input, { color: th.text, backgroundColor: th.card, borderColor: error ? th.danger : th.border, minHeight: 52 }, input.style]}
       />
       {error ? <Text accessibilityRole="alert" style={{ color: th.danger, fontSize: 14 }}>{error}</Text> : hint ? <Text style={{ color: th.textMuted, fontSize: 14 }}>{hint}</Text> : null}
     </View>
@@ -76,10 +77,10 @@ export function Banner({ kind = 'info', children }: { kind?: 'error' | 'success'
 }
 
 const styles = StyleSheet.create({
-  button: { ...relief, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space[4] },
-  buttonText: { fontSize: 16, fontWeight: '600' },
-  label: { fontSize: 14, fontWeight: '500' },
-  input: { borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space[3], fontSize: 16 },
+  button: { ...relief, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space[4], paddingVertical: space[2] },
+  buttonText: { fontSize: 16, fontWeight: '600', textAlign: 'center' },
+  label: { fontSize: 14, fontWeight: '600' },
+  input: { borderWidth: 1.5, borderRadius: 14, paddingHorizontal: space[3], fontSize: 16 },
   row: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
-  banner: { borderWidth: 1, borderRadius: radius.md, padding: space[3] },
+  banner: { borderWidth: 1, borderRadius: 14, padding: space[3] },
 });

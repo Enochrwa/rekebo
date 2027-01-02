@@ -10,14 +10,14 @@ export function PublicArrivalsSection({ onSale, coming, t }: { onSale: PublicArr
   const money = (n: number, currency: string) => `${new Intl.NumberFormat('en', { maximumFractionDigits: 0 }).format(n)} ${currency}`;
   return (
     <section id="arrivals" aria-labelledby="arrivals-h" className="space-y-3 px-4 pt-6">
-      <h2 id="arrivals-h" className="text-lg font-semibold">{t('arrivals.title')}</h2>
+      <h2 id="arrivals-h" className="rk-section-title">{t('arrivals.title')}</h2>
       <ul className="space-y-3">
         {items.map((a) => {
           const photo = a.photos[0]?.variants as Record<string, { url: string; width: number; height: number }> | undefined;
           const main = photo?.['w480'];
           return (
             <li key={a.id} className="rk-card space-y-1">
-              {main ? <img src={main.url} width={main.width} height={main.height} loading="lazy" alt="" className="h-auto w-full rounded-lg bg-gray-100" /> : null}
+              {main ? <img src={main.url} width={main.width} height={main.height} loading="lazy" alt="" className="h-auto w-full rounded-2xl bg-gray-100" /> : null}
               <a href={`/arrivals/${a.id}`} className="font-semibold text-teal-700 underline">{a.title}</a>
               <p className="text-sm">
                 {money(a.price, a.currency)}

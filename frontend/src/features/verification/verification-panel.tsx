@@ -44,7 +44,7 @@ export function VerificationPanel({ businessId, isOwner, now = () => new Date() 
   });
 
   if (status.isError) return <Alert kind="error">{t('errors.generic')}</Alert>;
-  if (!status.data) return <p role="status" className="text-gray-600">…</p>;
+  if (!status.data) return <p role="status" className="text-[var(--text-muted)]">…</p>;
   const v = status.data;
   const open = v.open_request;
   const fmt = (iso: string) => new Intl.DateTimeFormat(locale === 'rw' ? 'en' : locale, { dateStyle: 'medium' }).format(new Date(iso));
@@ -55,18 +55,18 @@ export function VerificationPanel({ businessId, isOwner, now = () => new Date() 
 
   return (
     <div className="space-y-6">
-      <section aria-labelledby="tier-h" className="space-y-2 rounded-lg border border-gray-200 bg-white p-4">
-        <h2 id="tier-h" className="text-lg font-semibold">{t('verification.currentTier')}</h2>
-        <p className="text-2xl font-bold text-teal-700">{t(`duka.tier.${v.tier}`)}</p>
-        {v.tier_since ? <p className="text-sm text-gray-600">{t('verification.since', { date: fmt(v.tier_since) })}</p> : null}
+      <section aria-labelledby="tier-h" className="rk-card space-y-2">
+        <h2 id="tier-h" className="rk-section-title">{t('verification.currentTier')}</h2>
+        <p className="rk-title text-[var(--accent)]">{t(`duka.tier.${v.tier}`)}</p>
+        {v.tier_since ? <p className="text-sm text-[var(--text-muted)]">{t('verification.since', { date: fmt(v.tier_since) })}</p> : null}
       </section>
 
       <Alert kind="info">{t('verification.honest')}</Alert>
       {pr ? <Alert kind="error">{t(pr.key, pr.values)}</Alert> : null}
 
       {open ? (
-        <section aria-labelledby="open-h" className="space-y-3 rounded-lg border border-gold-500 bg-gold-50 p-4">
-          <h2 id="open-h" className="text-lg font-semibold">{t('verification.openRequest')}</h2>
+        <section aria-labelledby="open-h" className="rk-card space-y-3 !border-gold-500">
+          <h2 id="open-h" className="rk-section-title">{t('verification.openRequest')}</h2>
           <p>{t(`verification.status.${open.status}`)} · {t('verification.evidenceCount', { count: open.evidence_count })}</p>
           {open.status === 'needs_info' ? (
             <div className="space-y-3">
@@ -78,17 +78,17 @@ export function VerificationPanel({ businessId, isOwner, now = () => new Date() 
                 </>
               ) : null}
             </div>
-          ) : <p className="text-sm text-gray-700">{t('verification.waiting')}</p>}
+          ) : <p className="text-sm text-[var(--text-muted)]">{t('verification.waiting')}</p>}
           {isOwner ? <Button variant="secondary" loading={withdraw.isPending} onClick={() => withdraw.mutate(open.id)}>{t('verification.withdraw')}</Button> : null}
         </section>
       ) : isOwner && v.tier !== 'trusted' ? (
-        <form noValidate className="space-y-4 rounded-lg border border-gray-200 bg-white p-4" onSubmit={(e) => { e.preventDefault(); setShow(true); if (!validateRequest(files.length, note)) submit.mutate(); }}>
-          <h2 className="text-lg font-semibold">{t('verification.requestTitle')}</h2>
-          <p className="text-sm text-gray-700">{t('verification.requestBody', { min: MIN_EVIDENCE })}</p>
+        <form noValidate className="rk-card space-y-4" onSubmit={(e) => { e.preventDefault(); setShow(true); if (!validateRequest(files.length, note)) submit.mutate(); }}>
+          <h2 className="rk-section-title">{t('verification.requestTitle')}</h2>
+          <p className="text-sm text-[var(--text-muted)]">{t('verification.requestBody', { min: MIN_EVIDENCE })}</p>
           <MultiPhoto auth={auth} purpose="evidence" value={files} onChange={setFiles} max={MAX_EVIDENCE} label={t('verification.evidence')} hint={t('verification.evidenceHint')} />
           <label className="block space-y-1 text-sm font-medium">
             {t('verification.note')}
-            <textarea value={note} maxLength={MAX_NOTE} rows={3} onChange={(e) => setNote(e.target.value)} className="w-full rounded-lg border border-gray-300 p-3 text-base font-normal" />
+            <textarea value={note} maxLength={MAX_NOTE} rows={3} onChange={(e) => setNote(e.target.value)} className="rk-input" />
           </label>
           {formError ? <Alert kind="error">{t(`problems.${formError}`, { min: MIN_EVIDENCE })}</Alert> : null}
           <Button type="submit" loading={submit.isPending}>{t('verification.submit')}</Button>
@@ -97,12 +97,12 @@ export function VerificationPanel({ businessId, isOwner, now = () => new Date() 
 
       {v.events.length > 0 ? (
         <section aria-labelledby="hist-h" className="space-y-2">
-          <h2 id="hist-h" className="text-lg font-semibold">{t('verification.history')}</h2>
+          <h2 id="hist-h" className="rk-section-title">{t('verification.history')}</h2>
           <ul className="space-y-2">
             {v.events.map((e) => (
-              <li key={e.id} className="rounded-lg border border-gray-200 bg-white p-3 text-sm">
+              <li key={e.id} className="rk-card text-sm">
                 <p className="font-medium">{t(`duka.tier.${e.from_tier}`)} → {t(`duka.tier.${e.to_tier}`)}</p>
-                <p className="text-gray-600">{fmt(e.at)} · {t(`verification.by.${e.by_role}`)}{e.reason_code ? ` · ${e.reason_code}` : ''}</p>
+                <p className="text-[var(--text-muted)]">{fmt(e.at)} · {t(`verification.by.${e.by_role}`)}{e.reason_code ? ` · ${e.reason_code}` : ''}</p>
               </li>
             ))}
           </ul>
@@ -111,12 +111,12 @@ export function VerificationPanel({ businessId, isOwner, now = () => new Date() 
 
       {v.requests.filter((r) => !isOpen(r.status)).length > 0 ? (
         <section aria-labelledby="past-h" className="space-y-2">
-          <h2 id="past-h" className="text-lg font-semibold">{t('verification.pastRequests')}</h2>
+          <h2 id="past-h" className="rk-section-title">{t('verification.pastRequests')}</h2>
           <ul className="space-y-2">
             {v.requests.filter((r) => !isOpen(r.status)).map((r) => (
-              <li key={r.id} className="rounded-lg border border-gray-200 bg-white p-3 text-sm">
+              <li key={r.id} className="rk-card text-sm">
                 <p className="font-medium">{t(`verification.status.${r.status}`)} · {fmt(r.created_at)}</p>
-                {r.decision_note ? <p className="text-gray-700">{r.decision_note}</p> : null}
+                {r.decision_note ? <p className="text-[var(--text-muted)]">{r.decision_note}</p> : null}
               </li>
             ))}
           </ul>

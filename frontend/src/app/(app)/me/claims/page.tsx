@@ -8,8 +8,8 @@ export default function ClaimsPage() {
   const t = useTranslations();
   return (
     <RequireAuth next="/me/claims">
-      <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-        <h1 className="text-2xl font-bold">{t('claims.title')}</h1>
+      <main className="rk-page">
+        <h1 className="rk-title">{t('claims.title')}</h1>
         <p className="text-gray-700">{t('claims.intro')}</p>
         <ClaimsList />
       </main>

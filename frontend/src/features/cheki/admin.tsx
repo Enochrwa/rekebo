@@ -68,7 +68,7 @@ export function AdminCheki() {
       {n ? (
         <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {([['certified', n.certified_inspectors], ['waiting', n.waiting_applications], ['reports', n.reports], ['auditsPassed', n.audits_passed], ['auditsFailed', n.audits_failed], ['openComplaints', n.open_complaints], ['openJobs', n.open_jobs]] as const).map(([k, v]) => (
-            <div key={k} className={card}><dt className="text-xs text-gray-600">{t(`cheki.admin.${k}`)}</dt><dd className="text-xl font-bold">{v}</dd></div>
+            <div key={k} className={card}><dt className="text-xs text-gray-600">{t(`cheki.admin.${k}`)}</dt><dd className="rk-section-title">{v}</dd></div>
           ))}
         </dl>
       ) : null}

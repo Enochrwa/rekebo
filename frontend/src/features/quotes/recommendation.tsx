@@ -27,12 +27,12 @@ export function Recommendation({ requestId, token, shops }: { requestId: string;
   const names = (fs: Factor[]) => fs.map((f) => t(`factor.${f}`)).join(', ');
   const top = data?.picks?.[0];
   return (
-    <section className="space-y-2 rounded-lg border border-gray-200 p-3" aria-labelledby="rec-h">
+    <section className="rk-card space-y-2" aria-labelledby="rec-h">
       <h3 id="rec-h" className="font-semibold">{t('title')}</h3>
       <p className="text-sm text-gray-600">{t('intro')}</p>
       <div className="flex flex-wrap gap-2" role="group" aria-label={t('title')}>
         {PRIORITIES.map((p) => (
-          <button key={p} type="button" aria-pressed={p === priority} onClick={() => setPriority(p)} className={`min-h-12 rounded-full px-4 text-sm font-medium ${p === priority ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-800'}`}>{t(`priority.${p}`)}</button>
+          <button key={p} type="button" aria-pressed={p === priority} onClick={() => setPriority(p)} className="rk-choice">{t(`priority.${p}`)}</button>
         ))}
       </div>
       {data?.available && top ? (

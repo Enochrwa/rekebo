@@ -7,6 +7,9 @@ export const headingFont = 'Unbounded_600SemiBold';
 /** The relief: sharp corners and a hard lower edge, as if the shape stood out from the wall. */
 export const relief = { borderRadius: 4, borderWidth: 1.5, borderRightWidth: 4, borderBottomWidth: 5 } as const;
 
+/** Cards take the same corner, a size up. */
+
+
 export function useTheme() {
   const dark = useColorScheme() === 'dark';
   const c = semantic[dark ? 'dark' : 'light'];
@@ -30,6 +33,9 @@ export function useTheme() {
     gold: color.gold[500],
     danger: color.danger,
     success: color.success,
+    /** WhatsApp actions. White text sits on it in both themes. */
+    whatsapp: color.leaf[700],
+    onSolid: '#FFFFFF',
     disabled: color.gray[300],
     touchTarget,
   };

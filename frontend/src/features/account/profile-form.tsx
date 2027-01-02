@@ -45,7 +45,7 @@ export function ProfileForm() {
 
   return (
     <form onSubmit={save} className="space-y-4" aria-labelledby="profile-h">
-      <h2 id="profile-h" className="text-lg font-semibold">
+      <h2 id="profile-h" className="rk-section-title">
         {t('account.profileTitle')}
       </h2>
       <p className="text-sm text-gray-600">
@@ -56,7 +56,7 @@ export function ProfileForm() {
         <label htmlFor="lang" className="block text-sm font-medium text-gray-800">
           {t('account.language')}
         </label>
-        <select id="lang" value={lang} onChange={(e) => setLang(e.target.value)} className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3">
+        <select id="lang" value={lang} onChange={(e) => setLang(e.target.value)} className="rk-input">
           {LANGS.map((l) => (
             <option key={l} value={l}>
               {t(`account.languages.${l}`)}

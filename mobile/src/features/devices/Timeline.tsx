@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
 import { useI18n } from '@/lib/i18n';
-import { Banner, Muted, TruthLabel, useTheme } from '@/ui';
+import { Banner, Muted, TruthLabel, useTheme, relief } from '@/ui';
 import { dayLabel, detailLines, type PassportEvent, type T } from './model';
 
 /** The history, newest first, each entry with its honesty label. */
@@ -15,7 +15,7 @@ export function Timeline({ events }: { events: readonly PassportEvent[] }) {
         const lines = detailLines(e, tt);
         const who = e.shop ? `${t('passport.by_shop', { shop: e.shop.name })}${e.shop.verified ? ` · ${t('passport.verifiedShop')}` : ''}` : t(`passport.by.${e.recorded_by}`);
         return (
-          <View key={e.id} style={{ borderWidth: 1, borderColor: th.border, borderRadius: 8, padding: 10, gap: 2, opacity: e.corrected ? 0.6 : 1 }}>
+          <View key={e.id} style={{ borderColor: th.border, ...relief, padding: 10, gap: 2, opacity: e.corrected ? 0.6 : 1 }}>
             <Text style={{ color: th.text, fontWeight: '700' }}>{t(`passport.event.${e.type}`)}</Text>
             <TruthLabel kind={e.truth_label} label={t(`passport.truth.${e.truth_label}`)} />
             {e.corrected ? <Muted>{t('passport.corrected')}</Muted> : null}

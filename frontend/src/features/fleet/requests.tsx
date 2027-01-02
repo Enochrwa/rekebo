@@ -32,7 +32,7 @@ export function Requests({ org }: { org: Organisation }) {
       <ul className="space-y-2">
         {items.map((r) => (
           <li key={r.id}>
-            <Link href={`/fleet/${org.id}/requests/${r.id}`} className="block rounded-lg border border-gray-200 p-3">
+            <Link href={`/fleet/${org.id}/requests/${r.id}`} className="rk-card block rk-card-link">
               <span className="font-semibold">{r.title}</span>
               <span className="block text-sm text-gray-600">{t(`fleet.requests.status.${r.status}`)} · {t('fleet.requests.devices', { count: r.lines.length })} · {t('fleet.requests.quoteCount', { count: r.quotes.length })}</span>
             </Link>
@@ -143,7 +143,7 @@ export function RequestBody({ request: r, write, pending, onAward, onConfirm, on
   const stoppable = r.status === 'open' || (r.status === 'awarded' && r.lines.some((l) => l.status === 'pending'));
   return (
     <>
-      <h2 className="text-xl font-bold">{r.title}</h2>
+      <h2 className="rk-section-title">{r.title}</h2>
       <p className="text-sm">{t(`fleet.requests.status.${r.status}`)}{r.status === 'open' ? ` · ${t('fleet.requests.until', { date: day(r.expires_at) })}` : ''}</p>
       {r.note ? <p className="text-sm">{r.note}</p> : null}
       {chosen?.shop?.contact_phone ? <Alert kind="info">{t('fleet.requests.contact', { name: chosen.shop.name, phone: chosen.shop.contact_phone })}</Alert> : null}

@@ -19,8 +19,8 @@ export function StopMessages({ token, client = publicClient() }: { token: string
     },
   });
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6">
-      <h1 className="text-2xl font-bold">{t(offers ? 'social.stopTitle' : 'notices.stopTitle')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{t(offers ? 'social.stopTitle' : 'notices.stopTitle')}</h1>
       <p>{t(offers ? 'social.stopBody' : 'notices.stopBody')}</p>
       {stop.isSuccess ? <Alert kind="success">{t(offers ? 'social.stopped' : 'notices.stopped')}</Alert> : <Button loading={stop.isPending} onClick={() => stop.mutate()}>{t(offers ? 'social.stopAll' : 'notices.stopButton')}</Button>}
       {stop.isError ? <Alert kind="error">{t('notices.stopFailed')}</Alert> : null}

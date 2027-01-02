@@ -5,6 +5,7 @@ import { friendlyErrors, isConflict } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import type { Freshness } from '@/lib/search';
 import { Banner, Button } from './controls';
+import { Pattern } from './brand';
 import { headingFont, relief, useTheme } from './theme';
 
 /** Selectable pill (filters, type/status switches). 48dp tall for gloves-and-sunlight use. */
@@ -17,9 +18,9 @@ export function Chip({ label, selected, onPress, testID }: { label: string; sele
       accessibilityLabel={label}
       onPress={onPress}
       testID={testID}
-      style={[styles.chip, { minHeight: th.touchTarget, borderColor: selected ? th.primary : th.border, backgroundColor: selected ? th.card : 'transparent' }]}
+      style={[styles.chip, { minHeight: th.touchTarget, borderColor: selected ? th.fill : th.border, backgroundColor: selected ? th.fill : th.card }]}
     >
-      <Text style={{ color: selected ? th.primary : th.text, fontWeight: selected ? '700' : '400' }}>{label}</Text>
+      <Text style={{ color: selected ? th.onPrimary : th.text, fontWeight: selected ? '700' : '600' }}>{label}</Text>
     </Pressable>
   );
 }
@@ -38,22 +39,16 @@ export function Card({ children, onPress, label, testID, verified }: { children:
   );
 }
 
-const TIER_STYLE = {
-  none: { fg: '#535B5B', bg: '#EEF0F0' },
-  basic: truthLabel.reported,
-  verified: truthLabel.inspected,
-  trusted: truthLabel.measured,
-} as const;
-
 /** Verification badge. Awarded by a person after checks — never purchasable, and the label never implies otherwise. */
 export function TierBadge({ tier }: { tier: string }) {
   const { t } = useI18n();
-  const key = tier in TIER_STYLE ? (tier as keyof typeof TIER_STYLE) : 'none';
-  const c = TIER_STYLE[key];
+  const th = useTheme();
+  const key = tier === 'basic' || tier === 'verified' || tier === 'trusted' ? tier : 'none';
+  const c = { none: { fg: th.textMuted, bg: th.muted }, basic: truthLabel.reported, verified: truthLabel.inspected, trusted: truthLabel.measured }[key];
   const label = t(`mobile.tier.${key}`);
   return (
     <View accessibilityLabel={label} style={[styles.pill, { backgroundColor: c.bg }]}>
-      <Text style={{ color: c.fg, fontSize: 12, fontWeight: '700' }}>{label}</Text>
+      <Text style={{ color: c.fg, fontSize: 13, fontWeight: '700' }}>{label}</Text>
     </View>
   );
 }
@@ -77,7 +72,7 @@ export function FreshnessChip({ level, ago }: { level: Freshness; ago?: string |
 
 export function Heading({ children }: { children: ReactNode }) {
   const th = useTheme();
-  return <Text accessibilityRole="header" style={{ fontSize: 20, fontFamily: headingFont, color: th.text }}>{children}</Text>;
+  return <Text accessibilityRole="header" style={{ fontSize: 22, lineHeight: 28, fontFamily: headingFont, color: th.text }}>{children}</Text>;
 }
 
 export function Muted({ children }: { children: ReactNode }) {
@@ -110,8 +105,9 @@ export function Loading() {
 export function EmptyState({ title, body, action }: { title: string; body?: string; action?: { title: string; onPress: () => void } }) {
   const th = useTheme();
   return (
-    <View style={{ padding: space[6], gap: space[3], alignItems: 'center' }}>
-      <Text style={{ color: th.text, fontSize: 18, fontWeight: '600', textAlign: 'center' }}>{title}</Text>
+    <View style={[styles.card, relief, { alignItems: 'center', gap: space[3], backgroundColor: th.card, borderColor: th.border }]}>
+      <View style={{ alignSelf: 'stretch', borderRadius: 14, overflow: 'hidden', backgroundColor: th.muted }}><Pattern seed={title} height={88} /></View>
+      <Text style={{ color: th.text, fontSize: 20, fontFamily: headingFont, textAlign: 'center' }}>{title}</Text>
       {body ? <Text style={{ color: th.textMuted, textAlign: 'center' }}>{body}</Text> : null}
       {action ? <Button title={action.title} variant="secondary" onPress={action.onPress} /> : null}
     </View>
@@ -133,6 +129,20 @@ export function RetryBlock({ error, onRetry, hasCache }: { error: unknown; onRet
 const styles = StyleSheet.create({
   corner: { position: 'absolute', right: 0, bottom: 0, width: 0, height: 0, borderLeftWidth: 20, borderBottomWidth: 20, borderLeftColor: 'transparent' },
   chip: { borderWidth: 1, borderRadius: radius.full, paddingHorizontal: space[4], alignItems: 'center', justifyContent: 'center' },
-  card: { borderWidth: 1, borderRadius: radius.lg, padding: space[4], gap: space[2] },
+  card: { borderWidth: 1, padding: 18, gap: space[2] },
   pill: { alignSelf: 'flex-start', borderRadius: radius.full, paddingHorizontal: space[2], paddingVertical: space[1] },
 });
+
+/** A count the shop can act on. Filled when there is work, outlined in red when it is late. */
+export function StatTile({ label, value, late, onPress }: { label: string; value: number; late?: boolean; onPress: () => void }) {
+  const th = useTheme();
+  const busy = value > 0 && !late;
+  const alarm = value > 0 && late;
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={`${value} ${label}`} onPress={onPress}
+      style={{ flexBasis: '47%', flexGrow: 1, minHeight: 104, justifyContent: 'space-between', gap: 6, padding: 14, borderRadius: 18, borderBottomRightRadius: 4, borderWidth: alarm ? 2 : 1, borderColor: alarm ? th.danger : busy ? th.fill : th.border, backgroundColor: busy ? th.fill : th.card }}>
+      <Text style={{ fontSize: 34, fontWeight: '700', color: busy ? th.onPrimary : th.text }}>{value}</Text>
+      <Text style={{ color: busy ? th.onPrimary : th.text }}>{label}</Text>
+    </Pressable>
+  );
+}

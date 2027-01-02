@@ -23,7 +23,7 @@ class ShopRefOut(BaseModel):
     verification_tier: str
 
 
-class PhotoOut(BaseModel):
+class StoryPhotoOut(BaseModel):
     url: str
     width: int
     height: int
@@ -42,8 +42,8 @@ class StoryOut(BaseModel):
     body: str
     lang: str
     category_name: str
-    before: PhotoOut
-    after: PhotoOut
+    before: StoryPhotoOut
+    after: StoryPhotoOut
     published_at: datetime
     helpful: int
 
@@ -63,8 +63,8 @@ class OwnStoryOut(BaseModel):
     body: str
     lang: str
     status: StoryStatus
-    before: PhotoOut | None
-    after: PhotoOut | None
+    before: StoryPhotoOut | None
+    after: StoryPhotoOut | None
     created_at: datetime
     published_at: datetime | None
     hidden_reason: str | None
@@ -82,7 +82,7 @@ class OwnStoryList(BaseModel):
 class CandidatePhotoOut(BaseModel):
     id: UUID
     stage: str
-    photo: PhotoOut
+    photo: StoryPhotoOut
 
 
 class CandidateOut(BaseModel):
@@ -120,7 +120,7 @@ class AnswerOut(BaseModel):
     answered_at: datetime
 
 
-class QuestionOut(BaseModel):
+class PublicQuestionOut(BaseModel):
     id: UUID
     body: str
     created_at: datetime
@@ -132,7 +132,7 @@ class SubjectCommunityOut(BaseModel):
     helpful: int
     helpful_by_me: bool
     saved_by_me: bool
-    questions: list[QuestionOut]
+    questions: list[PublicQuestionOut]
 
 
 class QuestionIn(BaseModel):
@@ -141,7 +141,7 @@ class QuestionIn(BaseModel):
     _body = field_validator("body")(_strip)
 
 
-class AnswerIn(BaseModel):
+class ShopAnswerIn(BaseModel):
     body: str = Field(min_length=2, max_length=600)
 
     _body = field_validator("body")(_strip)
@@ -185,13 +185,13 @@ class BlockList(BaseModel):
     items: list[BlockOut]
 
 
-class ReportIn(BaseModel):
+class CommunityReportIn(BaseModel):
     target_kind: TargetKind
     target_id: UUID
     reason: ReportReason
 
 
-class ReportOut(BaseModel):
+class CommunityReportOut(BaseModel):
     acknowledged_at: datetime
 
 
@@ -209,6 +209,6 @@ class ModerationList(BaseModel):
     items: list[ModerationItemOut]
 
 
-class ModerationIn(BaseModel):
+class CommunityModerationIn(BaseModel):
     action: Literal["hide", "restore", "dismiss"]
     reason: str = Field(default="", max_length=200)

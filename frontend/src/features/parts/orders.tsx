@@ -20,7 +20,7 @@ export function StateTabs({ value, onChange }: { value: 'active' | 'closed'; onC
   return (
     <div className="flex gap-2" role="group">
       {(['active', 'closed'] as const).map((s) => (
-        <button key={s} type="button" aria-pressed={value === s} onClick={() => onChange(s)} className={`min-h-12 rounded-full px-4 text-sm font-medium ${value === s ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-800'}`}>{t(s)}</button>
+        <button key={s} type="button" aria-pressed={value === s} onClick={() => onChange(s)} className="rk-choice">{t(s)}</button>
       ))}
     </div>
   );
@@ -43,10 +43,10 @@ export function PartOrders({ businessId }: { businessId: string }) {
   });
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{t('title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{t('title')}</h1>
       <p className="text-sm text-gray-600">{t('intro')}</p>
-      <Link href={`/shop/${businessId}/parts`} className="flex min-h-12 items-center justify-center rounded-lg bg-teal-600 px-4 font-semibold text-white">{t('new')}</Link>
+      <Link href={`/shop/${businessId}/parts`} className="rk-btn rk-btn-primary">{t('new')}</Link>
       <StateTabs value={state} onChange={setState} />
       <Problem error={list.error} />
       {list.isSuccess && items.length === 0 ? <Alert>{t('empty')}</Alert> : null}
@@ -72,7 +72,7 @@ function OrderCard({ order, businessId }: { order: Order; businessId: string }) 
   });
   const live = order.status === 'open' || order.status === 'reserved';
   return (
-    <li className="space-y-2 rounded-lg border border-gray-200 p-3">
+    <li className="rk-card space-y-2">
       <h2 className="font-semibold">{order.title}</h2>
       <p className="text-sm">{t('summary', { quantity: order.quantity, category: order.category_name })}{order.model_name ? ` · ${order.model_name}` : ''}{order.max_price ? ` · ${t('budget', { price: money(order.max_price) })}` : ''}</p>
       <p className="text-sm font-medium">{t(`status.${order.status}`)}</p>
@@ -94,7 +94,7 @@ function Offer({ line, maxPrice, canAccept, busy, onAccept }: { line: Line; maxP
   const s = line.supplier;
   const whatsapp = s?.whatsapp_phone ?? s?.contact_phone;
   return (
-    <li className={`space-y-1 rounded-lg border p-3 text-sm ${line.status === 'chosen' ? 'border-teal-600 bg-teal-50' : 'border-gray-200'}`}>
+    <li className={`space-y-1 rounded-2xl border p-3 text-sm ${line.status === 'chosen' ? 'border-teal-600 bg-teal-50' : 'border-gray-200'}`}>
       <div className="flex justify-between gap-2">
         <p className="font-semibold">{s?.name ?? line.listing_title}</p>
         {line.price ? <p className="shrink-0 font-semibold">{money(line.price)}</p> : line.listing_price ? <p className="shrink-0 text-gray-600">{t('listed', { price: money(line.listing_price) })}</p> : null}

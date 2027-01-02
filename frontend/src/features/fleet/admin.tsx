@@ -32,7 +32,7 @@ export function AdminFleet() {
       {numbers.data ? (
         <dl className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           {([['organisations', numbers.data.organisations], ['verified', numbers.data.verified], ['withDevices', numbers.data.with_devices], ['devices', numbers.data.devices], ['withWork', numbers.data.with_completed_work]] as const).map(([k, v]) => (
-            <div key={k} className={card}><dt className="text-xs text-gray-600">{t(`fleet.admin.${k}`)}</dt><dd className="text-xl font-bold">{v}</dd></div>
+            <div key={k} className={card}><dt className="text-xs text-gray-600">{t(`fleet.admin.${k}`)}</dt><dd className="rk-section-title">{v}</dd></div>
           ))}
         </dl>
       ) : null}

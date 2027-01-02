@@ -5980,6 +5980,23 @@ export interface paths {
         patch: operations["mute_v1_me_follows__kind___target_id__patch"];
         trace?: never;
     };
+    "/v1/me/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What needs my attention */
+        get: operations["my_home_v1_me_home_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/impact": {
         parameters: {
             query?: never;
@@ -8795,6 +8812,11 @@ export interface components {
             /** Shop */
             shop: string;
         };
+        /** AnswerIn */
+        AnswerIn: {
+            /** Accept */
+            accept: boolean;
+        };
         /** AnswerOut */
         AnswerOut: {
             /**
@@ -9501,7 +9523,7 @@ export interface components {
              * Format: uuid
              */
             id: string;
-            photo: components["schemas"]["app__modules__community__schemas__PhotoOut"];
+            photo: components["schemas"]["StoryPhotoOut"];
             /** Stage */
             stage: string;
         };
@@ -9913,6 +9935,45 @@ export interface components {
             rate_bps: number;
             /** Version */
             version: string;
+        };
+        /** CommunityModerationIn */
+        CommunityModerationIn: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "hide" | "restore" | "dismiss";
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+        };
+        /** CommunityReportIn */
+        CommunityReportIn: {
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "spam" | "scam" | "offensive" | "not_true" | "personal_data" | "other";
+            /**
+             * Target Id
+             * Format: uuid
+             */
+            target_id: string;
+            /**
+             * Target Kind
+             * @enum {string}
+             */
+            target_kind: "question" | "answer" | "story";
+        };
+        /** CommunityReportOut */
+        CommunityReportOut: {
+            /**
+             * Acknowledged At
+             * Format: date-time
+             */
+            acknowledged_at: string;
         };
         /** CompareOut */
         CompareOut: {
@@ -11688,6 +11749,73 @@ export interface components {
              */
             warranty_days: number;
         };
+        /**
+         * HomeOut
+         * @description What needs the signed-in customer's attention: one repair and one request, plus totals.
+         */
+        HomeOut: {
+            repair: components["schemas"]["HomeRepairOut"] | null;
+            /** Repairs Active */
+            repairs_active: number;
+            request: components["schemas"]["HomeRequestOut"] | null;
+            /** Requests Waiting */
+            requests_waiting: number;
+        };
+        /** HomeRepairOut */
+        HomeRepairOut: {
+            /** Item */
+            item: string;
+            /** Overdue */
+            overdue: boolean;
+            /**
+             * Promised Ready At
+             * Format: date-time
+             */
+            promised_ready_at: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            shop: components["schemas"]["ShopRef"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "quote_approved" | "received" | "diagnosed" | "parts_ordered" | "repaired" | "tested" | "ready" | "collected" | "cancelled";
+            /**
+             * Step
+             * @description 1-based position of `status` on the normal repair path
+             */
+            step: number;
+            /**
+             * Steps
+             * @description Number of steps on the path; the last one is ready to collect
+             */
+            steps: number;
+            /**
+             * Ticket Id
+             * Format: uuid
+             */
+            ticket_id: string;
+        };
+        /** HomeRequestOut */
+        HomeRequestOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Item */
+            item: string;
+            /** Quote Count */
+            quote_count: number;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+        };
         /** HourIn */
         HourIn: {
             /**
@@ -13351,6 +13479,16 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** ModerationIn */
+        ModerationIn: {
+            /** Reason */
+            reason: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "suspended" | "closed";
+        };
         /** ModerationItemOut */
         ModerationItemOut: {
             /**
@@ -13853,8 +13991,8 @@ export interface components {
          *     private, so these links expire.
          */
         OwnStoryOut: {
-            after: components["schemas"]["app__modules__community__schemas__PhotoOut"] | null;
-            before: components["schemas"]["app__modules__community__schemas__PhotoOut"] | null;
+            after: components["schemas"]["StoryPhotoOut"] | null;
+            before: components["schemas"]["StoryPhotoOut"] | null;
             /** Body */
             body: string;
             /** Consent Text */
@@ -14360,6 +14498,20 @@ export interface components {
             purpose: string;
             /** Version */
             version: number;
+        };
+        /** PhotoOut */
+        PhotoOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Variants */
+            variants: {
+                [key: string]: {
+                    [key: string]: unknown;
+                };
+            };
         };
         /** PhotosIn */
         PhotosIn: {
@@ -14870,6 +15022,24 @@ export interface components {
              */
             shop_id: string;
         };
+        /** PublicQuestionOut */
+        PublicQuestionOut: {
+            answer: components["schemas"]["AnswerOut"] | null;
+            /** Body */
+            body: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Mine */
+            mine: boolean;
+        };
         /** PublicTechnicianOut */
         PublicTechnicianOut: {
             /** Bio */
@@ -14982,6 +15152,13 @@ export interface components {
         QuestionIn: {
             /** Body */
             body: string;
+        };
+        /** QuestionOut */
+        QuestionOut: {
+            /** Answers */
+            answers: string[];
+            /** Id */
+            id: string;
         };
         /** QueueOut */
         QueueOut: {
@@ -15538,10 +15715,74 @@ export interface components {
             /** Text */
             text: string;
         };
+        /** ReportIn */
+        ReportIn: {
+            /** Note */
+            note?: string | null;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "abuse" | "false_information" | "not_a_customer" | "personal_data" | "spam" | "scam" | "other";
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /**
+             * Subject Type
+             * @enum {string}
+             */
+            subject_type: "review" | "business";
+        };
+        /** ReportOut */
+        ReportOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Handled At */
+            handled_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Note */
+            note: string | null;
+            /** Outcome */
+            outcome: string | null;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "abuse" | "false_information" | "not_a_customer" | "personal_data" | "spam" | "scam" | "other";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "actioned" | "dismissed";
+            /**
+             * Subject Business Id
+             * Format: uuid
+             */
+            subject_business_id: string;
+            /**
+             * Subject Id
+             * Format: uuid
+             */
+            subject_id: string;
+            /**
+             * Subject Type
+             * @enum {string}
+             */
+            subject_type: "review" | "business";
+        };
         /** ReportPage */
         ReportPage: {
             /** Items */
-            items: components["schemas"]["app__modules__reviews__schemas__ReportOut"][];
+            items: components["schemas"]["ReportOut"][];
             /** Next Cursor */
             next_cursor: string | null;
             /** Open Count */
@@ -15627,7 +15868,7 @@ export interface components {
              */
             id: string;
             /** Photos */
-            photos: components["schemas"]["app__modules__requests__schemas__PhotoOut"][];
+            photos: components["schemas"]["PhotoOut"][];
             /**
              * Quote Count
              * @default 0
@@ -16193,6 +16434,11 @@ export interface components {
              */
             value_included: boolean;
         };
+        /** ShopAnswerIn */
+        ShopAnswerIn: {
+            /** Body */
+            body: string;
+        };
         /** ShopArrivalOut */
         ShopArrivalOut: {
             arrival: components["schemas"]["ArrivalOut"];
@@ -16648,7 +16894,7 @@ export interface components {
             /** Photo Count */
             photo_count: number;
             /** Photos */
-            photos: components["schemas"]["app__modules__requests__schemas__PhotoOut"][];
+            photos: components["schemas"]["PhotoOut"][];
             /** Request Status */
             request_status: string;
             /** Share Phone */
@@ -17045,8 +17291,8 @@ export interface components {
         };
         /** StoryOut */
         StoryOut: {
-            after: components["schemas"]["app__modules__community__schemas__PhotoOut"];
-            before: components["schemas"]["app__modules__community__schemas__PhotoOut"];
+            after: components["schemas"]["StoryPhotoOut"];
+            before: components["schemas"]["StoryPhotoOut"];
             /** Body */
             body: string;
             /** Category Name */
@@ -17076,6 +17322,15 @@ export interface components {
             /** Next Cursor */
             next_cursor?: string | null;
         };
+        /** StoryPhotoOut */
+        StoryPhotoOut: {
+            /** Height */
+            height: number;
+            /** Url */
+            url: string;
+            /** Width */
+            width: number;
+        };
         /** SubjectCommunityOut */
         SubjectCommunityOut: {
             /** Helpful */
@@ -17083,7 +17338,7 @@ export interface components {
             /** Helpful By Me */
             helpful_by_me: boolean;
             /** Questions */
-            questions: components["schemas"]["app__modules__community__schemas__QuestionOut"][];
+            questions: components["schemas"]["PublicQuestionOut"][];
             /** Saved By Me */
             saved_by_me: boolean;
         };
@@ -18193,16 +18448,6 @@ export interface components {
              */
             note: string;
         };
-        /** ModerationIn */
-        app__modules__admin__schemas__ModerationIn: {
-            /** Reason */
-            reason: string;
-            /**
-             * Status
-             * @enum {string}
-             */
-            status: "active" | "suspended" | "closed";
-        };
         /** EvidenceIn */
         app__modules__businesses__schemas__verification__EvidenceIn: {
             /** Media Ids */
@@ -18242,82 +18487,6 @@ export interface components {
             /** Status */
             status: string;
         };
-        /** AnswerIn */
-        app__modules__community__schemas__AnswerIn: {
-            /** Body */
-            body: string;
-        };
-        /** ModerationIn */
-        app__modules__community__schemas__ModerationIn: {
-            /**
-             * Action
-             * @enum {string}
-             */
-            action: "hide" | "restore" | "dismiss";
-            /**
-             * Reason
-             * @default
-             */
-            reason: string;
-        };
-        /** PhotoOut */
-        app__modules__community__schemas__PhotoOut: {
-            /** Height */
-            height: number;
-            /** Url */
-            url: string;
-            /** Width */
-            width: number;
-        };
-        /** QuestionOut */
-        app__modules__community__schemas__QuestionOut: {
-            answer: components["schemas"]["AnswerOut"] | null;
-            /** Body */
-            body: string;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Mine */
-            mine: boolean;
-        };
-        /** ReportIn */
-        app__modules__community__schemas__ReportIn: {
-            /**
-             * Reason
-             * @enum {string}
-             */
-            reason: "spam" | "scam" | "offensive" | "not_true" | "personal_data" | "other";
-            /**
-             * Target Id
-             * Format: uuid
-             */
-            target_id: string;
-            /**
-             * Target Kind
-             * @enum {string}
-             */
-            target_kind: "question" | "answer" | "story";
-        };
-        /** ReportOut */
-        app__modules__community__schemas__ReportOut: {
-            /**
-             * Acknowledged At
-             * Format: date-time
-             */
-            acknowledged_at: string;
-        };
-        /** AnswerIn */
-        app__modules__disputes__schemas__AnswerIn: {
-            /** Accept */
-            accept: boolean;
-        };
         /** EventOut */
         app__modules__disputes__schemas__EventOut: {
             /**
@@ -18350,91 +18519,6 @@ export interface components {
              * @enum {string}
              */
             visibility: "parties" | "staff";
-        };
-        /** QuestionOut */
-        app__modules__intelligence__schemas__QuestionOut: {
-            /** Answers */
-            answers: string[];
-            /** Id */
-            id: string;
-        };
-        /** PhotoOut */
-        app__modules__requests__schemas__PhotoOut: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Variants */
-            variants: {
-                [key: string]: {
-                    [key: string]: unknown;
-                };
-            };
-        };
-        /** ReportIn */
-        app__modules__reviews__schemas__ReportIn: {
-            /** Note */
-            note?: string | null;
-            /**
-             * Reason
-             * @enum {string}
-             */
-            reason: "abuse" | "false_information" | "not_a_customer" | "personal_data" | "spam" | "scam" | "other";
-            /**
-             * Subject Id
-             * Format: uuid
-             */
-            subject_id: string;
-            /**
-             * Subject Type
-             * @enum {string}
-             */
-            subject_type: "review" | "business";
-        };
-        /** ReportOut */
-        app__modules__reviews__schemas__ReportOut: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /** Handled At */
-            handled_at: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Note */
-            note: string | null;
-            /** Outcome */
-            outcome: string | null;
-            /**
-             * Reason
-             * @enum {string}
-             */
-            reason: "abuse" | "false_information" | "not_a_customer" | "personal_data" | "spam" | "scam" | "other";
-            /**
-             * Status
-             * @enum {string}
-             */
-            status: "open" | "actioned" | "dismissed";
-            /**
-             * Subject Business Id
-             * Format: uuid
-             */
-            subject_business_id: string;
-            /**
-             * Subject Id
-             * Format: uuid
-             */
-            subject_id: string;
-            /**
-             * Subject Type
-             * @enum {string}
-             */
-            subject_type: "review" | "business";
         };
         /** ResolveIn */
         app__modules__reviews__schemas__ResolveIn: {
@@ -19608,7 +19692,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["app__modules__admin__schemas__ModerationIn"];
+                "application/json": components["schemas"]["ModerationIn"];
             };
         };
         responses: {
@@ -20156,7 +20240,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["app__modules__community__schemas__ModerationIn"];
+                "application/json": components["schemas"]["CommunityModerationIn"];
             };
         };
         responses: {
@@ -21316,7 +21400,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__reviews__schemas__ReportOut"];
+                    "application/json": components["schemas"]["ReportOut"];
                 };
             };
             /** @description Validation Error */
@@ -23663,7 +23747,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["app__modules__disputes__schemas__AnswerIn"];
+                "application/json": components["schemas"]["AnswerIn"];
             };
         };
         responses: {
@@ -26193,7 +26277,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["app__modules__community__schemas__AnswerIn"];
+                "application/json": components["schemas"]["ShopAnswerIn"];
             };
         };
         responses: {
@@ -28467,7 +28551,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["app__modules__community__schemas__ReportIn"];
+                "application/json": components["schemas"]["CommunityReportIn"];
             };
         };
         responses: {
@@ -28477,7 +28561,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__community__schemas__ReportOut"];
+                    "application/json": components["schemas"]["CommunityReportOut"];
                 };
             };
             /** @description Validation Error */
@@ -28515,7 +28599,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__community__schemas__QuestionOut"];
+                    "application/json": components["schemas"]["PublicQuestionOut"];
                 };
             };
             /** @description Validation Error */
@@ -29228,7 +29312,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__intelligence__schemas__QuestionOut"][];
+                    "application/json": components["schemas"]["QuestionOut"][];
                 };
             };
         };
@@ -31051,7 +31135,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["app__modules__disputes__schemas__AnswerIn"];
+                "application/json": components["schemas"]["AnswerIn"];
             };
         };
         responses: {
@@ -31298,6 +31382,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FollowOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_home_v1_me_home_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeOut"];
                 };
             };
             /** @description Validation Error */
@@ -35865,7 +35980,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["app__modules__reviews__schemas__ReportIn"];
+                "application/json": components["schemas"]["ReportIn"];
             };
         };
         responses: {
@@ -35875,7 +35990,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__modules__reviews__schemas__ReportOut"];
+                    "application/json": components["schemas"]["ReportOut"];
                 };
             };
             /** @description Validation Error */

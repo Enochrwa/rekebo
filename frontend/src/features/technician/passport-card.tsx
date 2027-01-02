@@ -11,17 +11,17 @@ export function PassportCard({ data, locale = 'rw' }: { data: Data; locale?: Loc
   const t = (key: string, values?: Record<string, string | number>) => translate(m, `technician.public.${key}`, values);
   const j = data.jobs;
   return (
-    <article className="space-y-4 rounded-lg border border-gray-200 p-4">
+    <article className="rk-card space-y-4">
       <header className="space-y-1">
-        <h2 className="text-xl font-bold">{data.display_name}</h2>
+        <h2 className="rk-section-title">{data.display_name}</h2>
         {data.headline ? <p>{data.headline}</p> : null}
-        <p className="text-sm text-gray-600">#{data.public_code}{data.started_year ? ` · ${t('since', { year: data.started_year })}` : ''}{data.languages.length ? ` · ${data.languages.join(', ').toUpperCase()}` : ''}</p>
+        <p className="text-sm text-[var(--text-muted)]">#{data.public_code}{data.started_year ? ` · ${t('since', { year: data.started_year })}` : ''}{data.languages.length ? ` · ${data.languages.join(', ').toUpperCase()}` : ''}</p>
       </header>
       {data.bio ? <p className="whitespace-pre-wrap text-sm">{data.bio}</p> : null}
       {data.skills.length ? <p className="text-sm"><strong>{t('skills')}:</strong> {data.skills.join(', ')}</p> : null}
       <section>
-        <h3 className="font-semibold">{t('jobs')} <span className="text-xs font-normal text-gray-600">({t('measured')})</span></h3>
-        {j.total === 0 ? <p className="text-sm text-gray-600">{t('noJobs')}</p> : (
+        <h3 className="font-semibold">{t('jobs')} <span className="text-xs font-normal text-[var(--text-muted)]">({t('measured')})</span></h3>
+        {j.total === 0 ? <p className="text-sm text-[var(--text-muted)]">{t('noJobs')}</p> : (
           <>
             <p className="text-sm">{t('jobsLine', { total: j.total, confirmed: j.confirmed, shops: j.shops })}{j.since_month ? ` · ${t('sinceMonth', { month: j.since_month })}` : ''}</p>
             <ul className="mt-1 text-sm">{j.by_category.map((c) => <li key={c.category}>{c.category}: {c.count}</li>)}</ul>
@@ -39,10 +39,10 @@ export function PassportCard({ data, locale = 'rw' }: { data: Data; locale?: Loc
       {data.endorsements.length ? (
         <section>
           <h3 className="font-semibold">{t('endorsed')}</h3>
-          <ul className="text-sm">{data.endorsements.map((e) => <li key={e.shop.slug}><a className="text-teal-700 underline" href={`/${e.shop.slug}`}>{e.shop.name}</a></li>)}</ul>
+          <ul className="text-sm">{data.endorsements.map((e) => <li key={e.shop.slug}><a className="text-[var(--accent)] underline" href={`/${e.shop.slug}`}>{e.shop.name}</a></li>)}</ul>
         </section>
       ) : null}
-      <p className="text-xs text-gray-600">{t('privacy')}</p>
+      <p className="text-xs text-[var(--text-muted)]">{t('privacy')}</p>
     </article>
   );
 }

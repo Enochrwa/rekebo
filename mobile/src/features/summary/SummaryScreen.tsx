@@ -22,7 +22,11 @@ function WeekCard({ w }: { w: Week }) {
   return (
     <Card testID={`week-${w.week_start}`}>
       <Text style={{ fontWeight: '700', color: th.text }}>{`${t('summary.week', { from: day(w.week_start), to: day(w.week_end) })}${w.finished ? '' : ` · ${t('summary.soFar')}`}`}</Text>
-      {rows.map(([label, value]) => <Muted key={label}>{`${label}: ${value}`}</Muted>)}
+      {rows.map(([label, value]) => (
+        <Text key={label} style={{ color: th.textMuted, paddingVertical: 6, borderTopWidth: 1, borderTopColor: th.border }}>
+          {label}: <Text style={{ color: th.text, fontWeight: '700', fontSize: 18 }}>{value}</Text>
+        </Text>
+      ))}
       {m.median_first_quote_minutes !== null ? <Muted>{`${t('summary.speed')}: ${t('summary.minutes', { n: m.median_first_quote_minutes })}`}</Muted> : null}
       {m.rating_average !== null ? <Muted>{`${t('summary.rating')}: ${m.rating_average} ★ (${m.reviews})`}</Muted> : null}
       {m.open_disputes > 0 ? <Text style={{ color: th.danger, fontWeight: '600' }}>{t('summary.openCases', { n: m.open_disputes })}</Text> : null}

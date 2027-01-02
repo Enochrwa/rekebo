@@ -16,7 +16,7 @@ type Invoice = components['schemas']['AdminInvoiceOut'];
 type Settings = components['schemas']['SettingsBody'];
 type Plan = components['schemas']['PlanOut'];
 
-const input = 'mt-1 min-h-12 w-full rounded-lg border border-gray-300 px-3';
+const input = 'rk-input mt-1';
 const NUMBERS = ['unlock_enquiries', 'monthly_guarantee', 'invoice_due_days', 'grace_days'] as const;
 const TEXTS = ['momo_pay_code', 'momo_account_name'] as const;
 
@@ -38,7 +38,7 @@ function Payment({ row }: { row: Invoice }) {
   const [amount, setAmount] = useState('');
   const path = { invoice_id: row.id };
   return (
-    <li className="space-y-2 rounded-lg border border-gray-200 p-3">
+    <li className="rk-card space-y-2">
       <p className="font-semibold">{row.business_name} · {row.reference} · {money(row.amount, row.currency)}</p>
       <p className="text-sm">{tt('admin.check', { txn: row.momo_txn_id ?? '' })}</p>
       <label className="block text-sm font-medium">{tt('admin.received')}<input inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ''))} className={input} /></label>
@@ -77,7 +77,7 @@ function Offer({ plan }: { plan: Plan }) {
   const [price, setPrice] = useState(plan.price);
   const [on, setOn] = useState(plan.on_sale);
   return (
-    <section className="space-y-2 rounded-lg border border-gray-200 p-3">
+    <section className="rk-card space-y-2">
       <h2 className="font-semibold">{tt(`plan.${plan.code}` as never)}</h2>
       <label className="block text-sm font-medium">{tt('admin.price')}<input type="number" min={0} value={price} onChange={(e) => setPrice(Number(e.target.value))} className={input} /></label>
       <label className="flex min-h-12 items-center gap-2 text-sm"><input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} />{tt('admin.onSale')}</label>

@@ -7,6 +7,8 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { Alert } from '@/components/ui/alert';
+import { PageHeader } from '@/components/ui/page';
+import { EmptyState, LoadingState } from '@/components/ui/states';
 import { Button } from '@/components/ui/button';
 import { useAuthManager, useAuthState } from '@/features/auth/auth-provider';
 import { ReviewForm } from '@/features/reviews/review-form';
@@ -81,14 +83,14 @@ export function TicketPanel({ requestId, who, enabled }: { requestId: string; wh
   if (!enabled || !x) return null;
   const failed = problem ?? (act.error ? problemRef(act.error) : null);
   return (
-    <section aria-labelledby="repair-h" className="space-y-4 rounded-lg border border-teal-600 p-3" data-testid="ticket-panel">
-      <h2 id="repair-h" className="text-lg font-semibold">{tt('title')}</h2>
+    <section aria-labelledby="repair-h" className="rk-card rk-card-strong space-y-4" data-testid="ticket-panel">
+      <h2 id="repair-h" className="rk-section-title">{tt('title')}</h2>
       <div className="space-y-1">
-        <p className="font-semibold">{x.shop.name} · {x.item}</p>
+        <p className="text-lg font-semibold">{x.shop.name} · {x.item}</p>
         <p className="text-sm text-gray-600">#{x.public_code} · {money(x.total_amount, x.currency)}</p>
       </div>
       <ProgressBar status={x.status} />
-      <p className="text-lg font-semibold" aria-live="polite">{tt(`status.${x.status}`)}{x.overdue ? ` · ${tt('overdue')}` : ''}</p>
+      <p className="rk-section-title" aria-live="polite">{tt(`status.${x.status}`)}{x.overdue ? ` · ${tt('overdue')}` : ''}</p>
       {x.status !== 'collected' && x.status !== 'cancelled' ? <p className="text-sm text-gray-600">{tt('promised', { date: dateLabel(x.promised_ready_at) })}</p> : null}
       {x.status === 'cancelled' && x.cancel_reason ? <p className="text-sm">{tt('cancelledBecause', { reason: tt(`cancelReasons.${x.cancel_reason}`) })}</p> : null}
       <p className="text-sm"><strong>{tt('warranty.title')}:</strong> <WarrantyLine w={x.warranty} /></p>
@@ -159,13 +161,14 @@ export function MyRepairs() {
   });
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{tt('mine')}</h1>
-      {list.isSuccess && items.length === 0 ? <p className="text-gray-600">{tt('empty')}</p> : null}
+    <main className="rk-page">
+      <PageHeader title={tt('mine')} />
+      {list.isPending ? <LoadingState label={tt('mine')} /> : null}
+      {list.isSuccess && items.length === 0 ? <EmptyState title={tt('empty')} seed="repairs" /> : null}
       <ul className="space-y-2">
         {items.map((r) => (
           <li key={r.id}>
-            <Link href={`/me/requests/${r.request_id}`} className="block space-y-2 rounded-lg border border-gray-200 p-3">
+            <Link href={`/me/requests/${r.request_id}`} className="rk-card block space-y-2 rk-card-link">
               <span className="block font-semibold">{r.shop.name} · {r.item}</span>
               <ProgressBar status={r.status} />
               <span className={`block text-sm ${r.status === 'ready' ? 'font-semibold text-teal-800' : 'text-gray-700'}`}>{tt(`status.${r.status}`)}</span>

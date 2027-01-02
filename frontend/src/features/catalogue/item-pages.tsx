@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { LoadingState } from '@/components/ui/states';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useAuthManager } from '@/features/auth/auth-provider';
@@ -30,12 +31,12 @@ export function NewItem({ businessId }: { businessId: string }) {
     onSuccess: done,
   });
   return (
-    <main className="space-y-4 p-6 pb-16">
-      <Link href={`/shop/${businessId}/catalogue`} className="text-sm text-teal-700 underline">{t('catalogue.back')}</Link>
-      <h2 className="text-xl font-bold">{t('catalogue.add')}</h2>
+    <main className="rk-page">
+      <Link href={`/shop/${businessId}/catalogue`} className="text-sm text-[var(--accent)] underline">{t('catalogue.back')}</Link>
+      <h2 className="rk-section-title">{t('catalogue.add')}</h2>
       <div role="tablist" aria-label={t('catalogue.add')} className="grid grid-cols-2 gap-2">
         {(['template', 'custom'] as const).map((m) => (
-          <button key={m} role="tab" aria-selected={mode === m} type="button" onClick={() => setMode(m)} className={`min-h-12 rounded-lg px-2 text-sm font-semibold ${mode === m ? 'bg-teal-600 text-white' : 'bg-gray-100'}`}>{t(`catalogue.modes.${m}`)}</button>
+          <button key={m} role="tab" aria-selected={mode === m} type="button" onClick={() => setMode(m)} className="rk-choice">{t(`catalogue.modes.${m}`)}</button>
         ))}
       </div>
       {mode === 'template' ? (
@@ -81,18 +82,18 @@ export function EditItem({ businessId, itemId }: { businessId: string; itemId: s
     onSuccess: saved,
   });
   const [photos, setPhotos] = useState<Photo[] | null>(null);
-  if (item.isError) return <main className="p-6"><Alert kind="error">{t('errors.generic')}</Alert></main>;
-  if (!item.data) return <div role="status" aria-busy="true" className="p-6 text-gray-600">…</div>;
+  if (item.isError) return <main className="rk-page"><Alert kind="error">{t('errors.generic')}</Alert></main>;
+  if (!item.data) return <div className="rk-page"><LoadingState label="…" /></div>;
   const current = photos ?? item.data.photos.map((p) => ({ id: p.id, previewUrl: pickVariant(p.variants, ['w480'])?.url ?? '' }));
   const pr = photoMut.error ? problemRef(photoMut.error) : null;
   return (
-    <main className="space-y-8 p-6 pb-16">
-      <Link href={`/shop/${businessId}/catalogue`} className="text-sm text-teal-700 underline">{t('catalogue.back')}</Link>
-      <h2 className="text-xl font-bold">{item.data.title}</h2>
+    <main className="rk-page">
+      <Link href={`/shop/${businessId}/catalogue`} className="text-sm text-[var(--accent)] underline">{t('catalogue.back')}</Link>
+      <h2 className="rk-section-title">{item.data.title}</h2>
       {patch.isSuccess ? <Alert kind="success">{t('catalogue.saved')}</Alert> : null}
       <ItemForm key={item.data.updated_at} initial={toDraft(item.data)} withPhotos={false} submitLabel={t('catalogue.save')} pending={patch.isPending} error={patch.error} onSubmit={(b) => patch.mutate(b)} />
       <section aria-labelledby="ph-h" className="space-y-3">
-        <h3 id="ph-h" className="text-lg font-semibold">{t('catalogue.managePhotos')}</h3>
+        <h3 id="ph-h" className="rk-section-title">{t('catalogue.managePhotos')}</h3>
         <MultiPhoto auth={auth} purpose="shop_photo" value={current} onChange={setPhotos} max={MAX_ITEM_PHOTOS} label={t('catalogue.photos')} />
         {pr ? <Alert kind="error">{t(pr.key, pr.values)}</Alert> : null}
         {photoMut.isSuccess ? <Alert kind="success">{t('catalogue.saved')}</Alert> : null}

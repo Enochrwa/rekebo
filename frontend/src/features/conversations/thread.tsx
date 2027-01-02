@@ -39,7 +39,7 @@ function Bubble({ m, onReport }: { m: Message; onReport: () => void }) {
               const large = (p.variants['w1600'] ?? small) as { url?: string } | undefined;
               return small?.url ? (
                 <li key={p.id}>
-                  <a href={large?.url} target="_blank" rel="noopener noreferrer"><img src={small.url} alt={t('photo', { n: i + 1 })} className="size-32 rounded-lg object-cover" /></a>
+                  <a href={large?.url} target="_blank" rel="noopener noreferrer"><img src={small.url} alt={t('photo', { n: i + 1 })} className="size-32 rounded-2xl object-cover" /></a>
                 </li>
               ) : null;
             })}
@@ -66,17 +66,17 @@ function ReportBox({ api, conversationId, messageId, onClose }: { api: Conversat
   if (send.isSuccess) return <div className="space-y-2"><Alert kind="success">{t('reported')}</Alert><Button variant="ghost" onClick={onClose}>{t('close')}</Button></div>;
   const failed = send.isError ? problemRef(send.error) : null;
   return (
-    <div role="dialog" aria-label={t('reportTitle')} className="space-y-2 rounded-lg border border-gray-300 p-3">
+    <div role="dialog" aria-label={t('reportTitle')} className="space-y-2 rounded-2xl border border-gray-300 p-3">
       <p className="font-semibold">{t('reportTitle')}</p>
       <label className="block space-y-1 text-sm">
         {t('reason')}
-        <select className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3" value={reason} onChange={(e) => setReason(e.target.value as ReportReason)}>
+        <select className="rk-input" value={reason} onChange={(e) => setReason(e.target.value as ReportReason)}>
           {REPORT_REASONS.map((r) => <option key={r} value={r}>{t(`reasons.${r}`)}</option>)}
         </select>
       </label>
       <label className="block space-y-1 text-sm">
         {t('note')}
-        <textarea className="w-full rounded-lg border border-gray-300 p-2" rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
+        <textarea className="rk-input" rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
       </label>
       {failed ? <Alert kind="error">{tr(failed.key, failed.values)}</Alert> : null}
       <Button variant="danger" loading={send.isPending} onClick={() => send.mutate()}>{t('sendReport')}</Button>
@@ -131,7 +131,7 @@ function Composer({ side, api, conversationId, onSent }: { side: Side; api: Conv
       {side.kind === 'shop' ? <SavedReplies businessId={side.businessId} saved={replies.data?.saved ?? []} /> : null}
       <label className="block space-y-1 text-sm">
         <span className="sr-only">{t('message')}</span>
-        <textarea className="w-full rounded-lg border border-gray-300 p-3 text-base" rows={2} maxLength={MAX_BODY} placeholder={t('placeholder')} value={text} onChange={(e) => setText(e.target.value)} />
+        <textarea className="rk-input" rows={2} maxLength={MAX_BODY} placeholder={t('placeholder')} value={text} onChange={(e) => setText(e.target.value)} />
       </label>
       {looksLikePhone(text) ? <Alert kind="info">{t('phoneWarning')}</Alert> : null}
       {attach ? (
@@ -202,7 +202,7 @@ export function Thread({ side, conversationId }: { side: Side; conversationId: s
   return (
     <section aria-label={t('threadWith', { name: c.title })} className="space-y-3">
       <header className="space-y-1">
-        <h2 className="text-xl font-semibold">{c.title}</h2>
+        <h2 className="rk-section-title">{c.title}</h2>
         <p className="text-sm text-gray-600">{c.item} · {c.district_name}</p>
         <p className="text-xs text-gray-600">{t('private')}</p>
       </header>

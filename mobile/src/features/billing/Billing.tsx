@@ -83,7 +83,7 @@ export function BillingScreen({ businessId }: { businessId: string }) {
           {open ? (
             <Card testID="open-invoice">
               <View style={{ gap: 8 }}>
-                <Text style={{ color: th.text, fontWeight: '700' }}>{`${tt('billing.invoice', { ref: open.reference })} · ${money(open.amount)}`}</Text>
+                <Text style={{ color: th.text, fontWeight: '700', fontSize: 20 }}>{`${tt('billing.invoice', { ref: open.reference })} · ${money(open.amount)}`}</Text>
                 {open.reject_reason ? <Banner kind="error">{tt(`billing.reason.${open.reject_reason}`)}</Banner> : null}
                 {open.status === 'submitted' ? <Muted>{t('billing.waiting')}</Muted> : null}
                 {held ? <Banner>{t('billing.online.review')}</Banner> : null}

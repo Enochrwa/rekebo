@@ -5,6 +5,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useState } from 'react';
+import { LoadingState } from '@/components/ui/states';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useAuthManager } from '@/features/auth/auth-provider';
@@ -42,13 +43,13 @@ export function ShopInbox({ businessId }: { businessId: string }) {
   });
   const items = inbox.data?.pages.flatMap((p) => p.items) ?? [];
   return (
-    <main className="space-y-4 p-6 pb-16">
-      <h2 className="text-lg font-semibold">{t('requests.inbox')}</h2>
-      <p className="text-sm text-gray-600">
+    <main className="rk-page">
+      <h2 className="rk-section-title">{t('requests.inbox')}</h2>
+      <p className="text-sm text-[var(--text-muted)]">
         {t('requests.alertsHint')} <Link href="/me/notifications" className="underline">{t('requests.alertsLink')}</Link>
       </p>
       {inbox.isSuccess ? (
-        <div className="flex items-center justify-between gap-3 rounded-lg bg-gray-50 p-3">
+        <div className="rk-panel flex items-center justify-between gap-3">
           <span>{accepting ? t('requests.accepting') : t('requests.paused')}</span>
           {canManageCatalogue(shop.data?.my_role) ? (
             <Button variant="secondary" className="!w-auto" loading={toggle.isPending} onClick={() => toggle.mutate()}>
@@ -58,16 +59,17 @@ export function ShopInbox({ businessId }: { businessId: string }) {
         </div>
       ) : null}
       {inbox.isError ? <Alert kind="error">{t('errors.generic')}</Alert> : null}
-      {inbox.isSuccess && items.length === 0 ? <p className="text-gray-600">{t('requests.inboxEmpty')}</p> : null}
-      <ul className="space-y-2">
+      {inbox.isSuccess && items.length === 0 ? <p className="text-[var(--text-muted)]">{t('requests.inboxEmpty')}</p> : null}
+      <ul className="rk-tickets">
         {items.map((r) => (
           <li key={r.id}>
-            <Link href={`/shop/${businessId}/requests/${r.id}`} className={`block space-y-1 rounded-lg border p-3 ${r.my_status === 'notified' ? 'border-teal-600 bg-teal-50' : 'border-gray-200'}`}>
-              <span className="block font-semibold">{r.category_name} · {r.district_name}</span>
-              <span className="block truncate text-sm">{r.description}</span>
-              <span className="block text-sm text-gray-600">
-                {t(`requests.urgencyOptions.${r.urgency}`)} · {isClosed(r.request_status) ? t(`requests.status.${r.request_status}`) : t(`requests.shopStatus.${r.my_status}`)}
-                {r.photo_count ? ` · ${t('requests.photoCount', { count: r.photo_count })}` : ''}
+            <Link href={`/shop/${businessId}/requests/${r.id}`} className={`rk-card rk-card-link flex h-full flex-col gap-2 ${r.my_status === 'notified' ? 'rk-card-strong' : ''}`}>
+              <span className="block text-lg font-semibold">{r.category_name} · {r.district_name}</span>
+              <span className="line-clamp-2 text-sm">{r.description}</span>
+              <span className="mt-auto flex flex-wrap gap-2">
+                <span className="rk-pill" data-tone={!isClosed(r.request_status) && r.my_status === 'notified' ? 'ready' : 'open'}>{isClosed(r.request_status) ? t(`requests.status.${r.request_status}`) : t(`requests.shopStatus.${r.my_status}`)}</span>
+                <span className="rk-pill">{t(`requests.urgencyOptions.${r.urgency}`)}</span>
+                {r.photo_count ? <span className="rk-pill">{t('requests.photoCount', { count: r.photo_count })}</span> : null}
               </span>
             </Link>
           </li>
@@ -104,40 +106,40 @@ export function ShopRequest({ businessId, requestId }: { businessId: string; req
     },
   });
   const r = request.data;
-  if (request.isError) return <main className="p-6"><Alert kind="error">{t('requests.notFound')}</Alert></main>;
-  if (!r) return <div role="status" aria-busy="true" className="p-6 text-gray-600">…</div>;
+  if (request.isError) return <main className="rk-page"><Alert kind="error">{t('requests.notFound')}</Alert></main>;
+  if (!r) return <div className="rk-page"><LoadingState label="…" /></div>;
   const failed = respond.isError ? problemRef(respond.error) : null;
   return (
-    <main className="space-y-4 p-6 pb-16">
-      <h2 className="text-xl font-semibold">{r.category_name} · {r.district_name}</h2>
-      <p className="text-sm text-gray-600">
+    <main className="rk-page">
+      <h2 className="rk-section-title">{r.category_name} · {r.district_name}</h2>
+      <p className="text-sm text-[var(--text-muted)]">
         {t(`requests.urgencyOptions.${r.urgency}`)}
         {r.fault_code ? ` · ${t(`requests.faults.${r.fault_code}`)}` : ''}
         {r.distance_m != null ? ` · ${t('requests.distance', { km: km(r.distance_m) })}` : ''}
       </p>
-      <p className="whitespace-pre-wrap">{r.description}</p>
+      <p className="rk-panel whitespace-pre-wrap text-lg">{r.description}</p>
       <Photos photos={r.photos} />
       {r.my_status === 'declined' ? null : <MessageCustomer businessId={businessId} requestId={requestId} />}
       {isClosed(r.request_status) ? <Alert>{t(`requests.status.${r.request_status}`)}</Alert> : (
         <>
-          <Link href={`/shop/${businessId}/requests/${requestId}/quote`} className="flex min-h-12 items-center justify-center rounded-lg bg-teal-600 font-semibold text-white">{t('quotes.sendQuote')}</Link>
+          <Link href={`/shop/${businessId}/requests/${requestId}/quote`} className="rk-btn rk-btn-primary">{t('quotes.sendQuote')}</Link>
           <p className="font-medium">{t(`requests.shopStatus.${r.my_status}`)}</p>
           {r.customer_phone ? (
-            <div className="space-y-1 rounded-lg border border-teal-600 bg-teal-50 p-3">
+            <div className="rk-card rk-card-strong space-y-1">
               <p className="text-sm">{t('requests.customerPhone')}</p>
-              <p className="font-mono text-lg">{r.customer_phone}</p>
+              <p className="text-2xl font-bold tabular-nums">{r.customer_phone}</p>
               <div className="flex gap-4 font-semibold">
                 <a href={`tel:${r.customer_phone}`} className="min-h-12 content-center underline">{t('requests.call')}</a>
                 <a href={waLink(r.customer_phone)} rel="noopener" className="min-h-12 content-center underline">{t('requests.whatsapp')}</a>
               </div>
             </div>
-          ) : <p className="text-sm text-gray-600">{t('requests.phoneHidden')}</p>}
+          ) : <p className="text-sm text-[var(--text-muted)]">{t('requests.phoneHidden')}</p>}
           {r.my_status !== 'interested' ? <Button loading={respond.isPending} onClick={() => respond.mutate('interested')}>{t('requests.interested')}</Button> : null}
           {r.my_status !== 'declined' ? (
             <div className="space-y-2">
               <label className="block space-y-1 text-sm">
                 {t('requests.declineReason')}
-                <select className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3" value={reason} onChange={(e) => setReason(e.target.value as Reason | '')}>
+                <select className="rk-input" value={reason} onChange={(e) => setReason(e.target.value as Reason | '')}>
                   <option value="">{t('requests.choose')}</option>
                   {REASONS.map((x) => <option key={x} value={x}>{t(`requests.reasons.${x}`)}</option>)}
                 </select>

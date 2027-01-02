@@ -328,6 +328,12 @@ async def my_requests(
     return await repo.mine(session, customer_ref, before=before, limit=limit)
 
 
+async def waiting_requests(
+    session: AsyncSession, *, customer_ref: str, now: datetime, limit: int
+) -> tuple[list[ServiceRequest], int]:
+    return await repo.waiting_mine(session, customer_ref, now=now, limit=limit)
+
+
 async def my_request(
     session: AsyncSession, *, customer_ref: str, request_id: UUID
 ) -> ServiceRequest:

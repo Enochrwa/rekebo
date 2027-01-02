@@ -27,10 +27,10 @@ export function AssignTechnician({ businessId, ticketId, etag, current }: { busi
   if (!me || (me.role !== 'owner' && me.role !== 'manager')) return null;
   const staff = roster.filter((m) => m.role === 'technician' || m.role === 'manager' || m.role === 'owner');
   return (
-    <section aria-labelledby="assign-h" className="space-y-2 rounded-lg border border-gray-200 p-3">
+    <section aria-labelledby="assign-h" className="rk-card space-y-2">
       <h3 id="assign-h" className="font-semibold">{t('repairs.assign.title')}</h3>
-      <p className="text-sm text-gray-600">{t('repairs.assign.help')}</p>
-      <select aria-label={t('repairs.assign.title')} className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3" value={pick} onChange={(e) => setPick(e.target.value)}>
+      <p className="text-sm text-[var(--text-muted)]">{t('repairs.assign.help')}</p>
+      <select aria-label={t('repairs.assign.title')} className="rk-input" value={pick} onChange={(e) => setPick(e.target.value)}>
         <option value="">{t('repairs.assign.none')}</option>
         {staff.map((m) => <option key={m.user_id} value={m.user_id}>{(m.display_name ?? m.phone_masked ?? m.user_id.slice(0, 6)) + (m.is_me ? ` (${t('repairs.assign.you')})` : '')}</option>)}
       </select>

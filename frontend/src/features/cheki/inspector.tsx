@@ -78,7 +78,7 @@ export function InspectorDesk() {
   const p = me.data;
   return (
     <main className={page}>
-      <h1 className="text-2xl font-bold">{t('cheki.apply.title')}</h1>
+      <h1 className="rk-title">{t('cheki.apply.title')}</h1>
       <Problem error={me.error ?? jobs.error ?? take.error} />
       {p ? (
         <div className={card}>
@@ -105,7 +105,7 @@ export function InspectorDesk() {
         <section className="space-y-2">
           <h2 className="font-semibold">{t('cheki.jobs')}</h2>
           {jobs.data.mine.map((j) => (
-            <Link key={j.id} href={`/cheki/${j.id}`} className="block rounded-lg border border-gray-200 p-3">
+            <Link key={j.id} href={`/cheki/${j.id}`} className="rk-card block rk-card-link">
               <span className="font-semibold">{j.title}</span>
               <span className="block text-sm text-gray-600">{t(`cheki.status.${j.status}`)}</span>
             </Link>

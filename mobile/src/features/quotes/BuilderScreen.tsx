@@ -6,7 +6,7 @@ import { useAuthManager } from '@/auth/auth-provider';
 import { call } from '@/lib/call';
 import { useI18n } from '@/lib/i18n';
 import { push } from '@/lib/nav';
-import { Banner, Button, Chip, ErrorBanner, Heading, Loading, Muted, TextField, useTheme } from '@/ui';
+import { Banner, Button, Chip, ErrorBanner, Heading, Loading, Muted, TextField, useTheme, relief } from '@/ui';
 import { callTagged, draftProblem, emptyQuote, fromShopQuote, GRADES, KINDS, lineTotal, MAX_LINES, money, newKey, newLine, quoteTotal, toBody, type LineDraft, type PartGrade, type QuoteDraft } from './model';
 
 const digits = (v: string) => v.replace(/\D/g, '');
@@ -29,7 +29,7 @@ export function QuoteFields({ value, onChange, suggestions }: { value: QuoteDraf
         </View>
       ) : null}
       {value.lines.map((l, i) => (
-        <View key={l.key} style={{ gap: 8, borderWidth: 1, borderColor: th.border, borderRadius: 12, padding: 12 }} testID={`line-${i}`}>
+        <View key={l.key} style={{ gap: 8, borderColor: th.border, ...relief, padding: 12 }} testID={`line-${i}`}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             {KINDS.map((k) => <Chip key={k} label={t(`quotes.kinds.${k}`)} selected={l.kind === k} onPress={() => setLine(l.key, { kind: k, grade: k === 'part' ? l.grade : '' })} />)}
           </View>
@@ -54,7 +54,9 @@ export function QuoteFields({ value, onChange, suggestions }: { value: QuoteDraf
       <TextField label={t('quotes.builder.turnaround')} keyboardType="number-pad" value={value.hours} onChangeText={(v) => onChange({ ...value, hours: digits(v) })} />
       <TextField label={t('quotes.builder.validDays')} keyboardType="number-pad" value={value.validDays} onChangeText={(v) => onChange({ ...value, validDays: digits(v) })} />
       <TextField label={t('quotes.builder.note')} multiline maxLength={400} value={value.note} onChangeText={(v) => onChange({ ...value, note: v })} />
-      <Text style={{ color: th.text, fontSize: 20, fontWeight: '800' }}>{`${t('quotes.total')}: ${money(quoteTotal(value))}`}</Text>
+      <View style={{ padding: 16, borderRadius: 18, borderBottomRightRadius: 4, backgroundColor: th.muted }}>
+        <Text style={{ color: th.text, fontSize: 24, fontWeight: '800' }}>{`${t('quotes.total')}: ${money(quoteTotal(value))}`}</Text>
+      </View>
     </View>
   );
 }

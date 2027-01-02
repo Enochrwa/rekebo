@@ -22,21 +22,21 @@ export default function ShopPage() {
   if (!b) return null;
   const url = shopUrl(siteUrl(), b.slug);
   return (
-    <main className="space-y-8 p-6 pb-16">
+    <main className="rk-page">
       <ClaimsBanner />
       {b.my_role ? <ShopHome businessId={id} manager={canManageCatalogue(b.my_role)} /> : null}
       {canManageCatalogue(b.my_role) ? (
         <section aria-labelledby="quick-h" className="grid grid-cols-2 gap-2">
           <h2 id="quick-h" className="sr-only">{t('dashboard.quick')}</h2>
-          <Link href={`/shop/${id}/catalogue`} className="flex min-h-14 items-center justify-center rounded-lg bg-teal-600 px-2 text-center font-semibold text-white">{t('dashboard.tabs.catalogue')}</Link>
-          <Link href={`/shop/${id}/verification`} className="flex min-h-14 items-center justify-center rounded-lg border border-gray-300 px-2 text-center font-semibold">{t('dashboard.tabs.verification')}</Link>
+          <Link href={`/shop/${id}/catalogue`} className="rk-btn rk-btn-primary">{t('dashboard.tabs.catalogue')}</Link>
+          <Link href={`/shop/${id}/verification`} className="rk-btn rk-btn-secondary">{t('dashboard.tabs.verification')}</Link>
         </section>
       ) : null}
       <section aria-labelledby="share-h" className="space-y-3">
-        <h2 id="share-h" className="text-lg font-semibold">{t('shop.share.title')}</h2>
-        <p className="break-all rounded-lg bg-gray-50 p-3 font-mono">{url}</p>
-        <a href={whatsappShare(t('wizard.done.shareText', { name: b.name, url }))} rel="noopener" className="flex min-h-12 items-center justify-center rounded-lg bg-leaf-700 font-semibold text-white">{t('wizard.done.whatsapp')}</a>
-        <Link href={`/${b.slug}`} className="flex min-h-12 items-center justify-center rounded-lg border border-gray-300 font-semibold">{t('shop.view')}</Link>
+        <h2 id="share-h" className="rk-section-title">{t('shop.share.title')}</h2>
+        <p className="rk-panel break-all font-mono">{url}</p>
+        <a href={whatsappShare(t('wizard.done.shareText', { name: b.name, url }))} rel="noopener" className="flex min-h-12 items-center justify-center rounded-2xl bg-leaf-700 font-semibold text-white">{t('wizard.done.whatsapp')}</a>
+        <Link href={`/${b.slug}`} className="rk-btn rk-btn-secondary">{t('shop.view')}</Link>
         <Button variant="secondary" onClick={() => void navigator.clipboard?.writeText(url)}>{t('wizard.done.copy')}</Button>
       </section>
       {b.slug_change_allowed ? <SlugChange businessId={id} current={b.slug} /> : null}

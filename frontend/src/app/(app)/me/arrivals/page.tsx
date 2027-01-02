@@ -6,7 +6,7 @@ import { MyArrivals } from '@/features/arrivals/mine';
 export default function Page() {
   return (
     <RequireAuth next="/me/arrivals">
-      <main className="mx-auto max-w-md p-6 pb-16">
+      <main className="rk-page">
         <MyArrivals />
       </main>
     </RequireAuth>

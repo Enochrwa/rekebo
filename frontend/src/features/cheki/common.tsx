@@ -17,8 +17,8 @@ export const rwf = (amount: number) => money(amount, 'RWF');
 export function ReportCard({ report: r }: { report: Report }) {
   const t = useTranslations() as unknown as T;
   return (
-    <section className="space-y-2 rounded-lg border border-gray-200 p-3">
-      <p className="text-xl font-bold">{t(`cheki.result.${r.result}`)} · {t('cheki.grade', { grade: r.grade.toUpperCase() })}</p>
+    <section className="rk-card space-y-2">
+      <p className="rk-section-title">{t(`cheki.result.${r.result}`)} · {t('cheki.grade', { grade: r.grade.toUpperCase() })}</p>
       <TruthLabel kind="inspected" label={t('truth.inspected')} />
       {r.voided ? <Alert kind="error">{t('cheki.voided')}</Alert> : !r.current ? <Alert kind="info">{t('cheki.outdated')}</Alert> : null}
       <p className="text-sm">{r.title}</p>
@@ -36,7 +36,7 @@ export function ReportCard({ report: r }: { report: Report }) {
           {r.photos.map((p, i) => (
             <li key={p.id}>
               <a href={p.url} target="_blank" rel="noreferrer">
-                <img src={p.url} alt={t('cheki.photo', { n: i + 1 })} className="size-24 rounded-lg border border-gray-200 object-cover" />
+                <img src={p.url} alt={t('cheki.photo', { n: i + 1 })} className="size-24 rounded-2xl border border-gray-200 object-cover" />
               </a>
             </li>
           ))}

@@ -34,6 +34,7 @@ from app.db.uuid7 import uuid7
 from app.modules.media import service as media
 from app.modules.tickets import repo
 from app.modules.tickets.models import (
+    ACTIVE_STATUSES,
     CANCEL_REASONS,
     EVIDENCE_STAGES,
     Ticket,
@@ -723,6 +724,16 @@ async def mine(
     session: AsyncSession, customer_ref: str, *, before: UUID | None, limit: int
 ) -> list[Ticket]:
     return await repo.mine(session, customer_ref, before=before, limit=limit)
+
+
+# The steps of an unfinished repair, in their normal order; the last one is ready to collect.
+REPAIR_PATH: tuple[str, ...] = ACTIVE_STATUSES
+
+
+async def active_mine(
+    session: AsyncSession, customer_ref: str, *, limit: int
+) -> tuple[list[Ticket], int]:
+    return await repo.active_mine(session, customer_ref, statuses=ACTIVE_STATUSES, limit=limit)
 
 
 async def events_of(session: AsyncSession, ticket_id: UUID) -> list[TicketEvent]:

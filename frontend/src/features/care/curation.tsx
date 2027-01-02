@@ -14,8 +14,8 @@ import { emptyForm, toBody, toForm, type ProfileForm } from '@rekebo/validators'
 
 type Model = components['schemas']['CuratedModelOut'];
 
-const area = 'min-h-24 w-full rounded-lg border border-gray-300 px-3 py-2 text-base';
-const select = 'min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3 text-base';
+const area = 'rk-input';
+const select = 'rk-input';
 
 type CategoryNode = { id: string; name: string; kind: string; children?: CategoryNode[] };
 
@@ -41,13 +41,13 @@ export function ModelCuration() {
   const problem = useProblem(list.error);
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('care.admin.title')}</h1>
+      <h1 className="rk-title">{t('care.admin.title')}</h1>
       <p className="text-sm text-gray-600">{t('care.admin.intro')}</p>
       <Field label={t('care.admin.search')} value={q} maxLength={40} onChange={(e) => setQ(e.target.value)} />
       {problem}
       <ul className="space-y-2">
         {list.data?.map((m) => (
-          <li key={m.model_id} className="rounded-lg border border-gray-200 p-3">
+          <li key={m.model_id} className="rk-card">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span>
                 <span className="font-semibold">{m.brand} {m.name}</span>
@@ -119,7 +119,7 @@ function AddModel() {
   });
   const problem = useProblem(add.error);
   return (
-    <form className="space-y-3 rounded-lg border border-gray-200 p-3" onSubmit={(e) => { e.preventDefault(); add.mutate(); }}>
+    <form className="rk-card space-y-3" onSubmit={(e) => { e.preventDefault(); add.mutate(); }}>
       <h2 className="font-semibold">{t('care.admin.add')}</h2>
       <label className="block text-sm font-medium">
         {t('care.admin.category')}

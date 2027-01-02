@@ -19,6 +19,7 @@ from app.api.v1 import (
     discovery,
     disputes,
     fleet,
+    home,
     intelligence,
     marketplace,
     meta,
@@ -201,6 +202,7 @@ def create_app(
     v1.include_router(requests.router)
     v1.include_router(quotes.router)
     v1.include_router(tickets.router)
+    v1.include_router(home.router)
     v1.include_router(conversations.router)
     v1.include_router(notifications.router)
     v1.include_router(push.router)

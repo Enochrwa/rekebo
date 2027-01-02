@@ -10,13 +10,13 @@ import { problemRef } from '@/lib/api-errors';
 import { money } from '@/features/quotes/lib';
 import { dayLabel, timeLabel, type CaseAction, type CaseApi, type Dispute } from './lib';
 
-const area = 'min-h-24 w-full rounded-lg border border-gray-300 bg-white p-3 text-base';
+const area = 'rk-input';
 
 function Evidence({ d }: { d: Dispute }) {
   const tt = useTranslations('disputes.evidence');
   const b = d.bundle;
   return (
-    <details className="rounded-lg border border-gray-200 p-3">
+    <details className="rk-card">
       <summary className="min-h-12 cursor-pointer font-semibold leading-[3rem]">{tt('title')}</summary>
       <dl className="space-y-1 pt-2 text-sm">
         <div><dt className="inline font-medium">{tt('repair')}: </dt><dd className="inline">{b.shop_name} · {b.item} · #{b.ticket_code}</dd></div>
@@ -37,7 +37,7 @@ export function CaseTimeline({ d }: { d: Dispute }) {
   return (
     <ol className="space-y-2" aria-label={tt('timeline')}>
       {d.events.map((e) => (
-        <li key={e.id} className={`rounded-lg p-3 text-sm ${e.visibility === 'staff' ? 'border border-dashed border-amber-500 bg-amber-50' : e.mine ? 'bg-teal-50' : 'bg-gray-50'}`}>
+        <li key={e.id} className={`rounded-2xl p-3 text-sm ${e.visibility === 'staff' ? 'border border-dashed border-amber-500 bg-amber-50' : e.mine ? 'bg-teal-50' : 'bg-gray-50'}`}>
           <p className="text-xs text-gray-600">
             {tt(`actor.${e.actor_kind}`)} · {tt(`events.${e.kind}`)} · {timeLabel(e.created_at)}{e.visibility === 'staff' ? ` · ${tt('staff.private')}` : ''}
           </p>
@@ -66,17 +66,17 @@ export function CaseView({ queryKey, api, extra }: { queryKey: unknown[]; api: C
   return (
     <section className="space-y-4" aria-labelledby="case-h">
       <div className="space-y-1">
-        <h2 id="case-h" className="text-xl font-bold">{tt('case', { code: d.public_code })}</h2>
+        <h2 id="case-h" className="rk-section-title">{tt('case', { code: d.public_code })}</h2>
         <p className="text-sm text-gray-600">{tt(`openedBy.${d.opened_by}`)} · {tt(`reasons.${d.reason}`)} · {tt(`wants.${d.wanted}`)}</p>
         <p className="font-semibold" aria-live="polite">{tt(`status.${d.status}`)}{d.outcome ? ` · ${tt(`outcome.${d.outcome}`)}` : ''}</p>
         {!closed ? <p className={`text-sm ${d.overdue ? 'font-semibold text-danger' : 'text-gray-600'}`}>{d.overdue ? tt('overdue') : tt('due', { date: dayLabel(d.due_at) })}</p> : null}
         {d.needs_my_answer ? <p className="rounded bg-amber-50 p-2 text-sm font-semibold">{tt('needsAnswer')}</p> : null}
       </div>
-      <p className="whitespace-pre-wrap rounded-lg border border-gray-200 p-3 text-sm">{d.description}</p>
+      <p className="rk-card whitespace-pre-wrap text-sm">{d.description}</p>
       <Evidence d={d} />
 
       {d.proposal_outcome ? (
-        <div className="space-y-2 rounded-lg border border-teal-600 p-3">
+        <div className="rk-card rk-card-strong space-y-2">
           <h3 className="font-semibold">{tt('proposal.title')}: {tt(`outcome.${d.proposal_outcome}`)}</h3>
           <p className="whitespace-pre-wrap text-sm">{d.proposal_note}</p>
           {d.can_answer_proposal ? (

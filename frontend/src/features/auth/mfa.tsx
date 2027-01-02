@@ -33,11 +33,11 @@ export function MfaGate({ children }: { children: ReactNode }) {
   const t = useTranslations();
   if (!staff) return <>{children}</>;
   if (status.isPending) return <p role="status" className="p-6 text-gray-600">{t('repairs.loading')}</p>;
-  if (status.isError || !status.data) return <main className="mx-auto max-w-md p-6"><Alert kind="error">{t('errors.generic')}</Alert></main>;
+  if (status.isError || !status.data) return <main className="rk-page"><Alert kind="error">{t('errors.generic')}</Alert></main>;
   if (!status.data.required || status.data.verified) return <>{children}</>;
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6">
-      <h1 className="text-2xl font-bold">{t('mfa.title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{t('mfa.title')}</h1>
       <Alert kind="info">{t(status.data.enrolled ? 'mfa.stepUpStaff' : 'mfa.requiredStaff')}</Alert>
       {status.data.enrolled ? <StepUpForm /> : <Enrol />}
     </main>
@@ -106,14 +106,14 @@ export function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () =
   const text = codes.join('\n');
   return (
     <section className="space-y-3" aria-labelledby="rc-h">
-      <h2 id="rc-h" className="text-lg font-semibold">{t('mfa.recoveryTitle')}</h2>
+      <h2 id="rc-h" className="rk-section-title">{t('mfa.recoveryTitle')}</h2>
       <Alert kind="info">{t('mfa.recoveryWarn')}</Alert>
-      <ul className="grid grid-cols-2 gap-2 rounded-lg bg-gray-100 p-3 font-mono text-base" aria-label={t('mfa.recoveryTitle')}>
+      <ul className="rk-panel grid grid-cols-2 gap-2 font-mono text-base" aria-label={t('mfa.recoveryTitle')}>
         {codes.map((c) => <li key={c}>{c}</li>)}
       </ul>
       <div className="flex gap-2">
         <Button variant="secondary" onClick={async () => { await navigator.clipboard?.writeText(text); setCopied(true); }}>{copied ? t('mfa.copied') : t('mfa.recoveryCopy')}</Button>
-        <a className="flex min-h-12 items-center rounded-lg border border-gray-300 px-4 font-semibold" download="rekebo-recovery-codes.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(text)}`}>{t('mfa.recoveryDownload')}</a>
+        <a className="rk-btn rk-btn-secondary" download="rekebo-recovery-codes.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(text)}`}>{t('mfa.recoveryDownload')}</a>
       </div>
       <label className="flex min-h-12 items-center gap-2"><input type="checkbox" checked={saved} onChange={(e) => setSaved(e.target.checked)} className="size-5" />{t('mfa.recoverySaved')}</label>
       <Button disabled={!saved} onClick={onDone}>{t('mfa.done')}</Button>
@@ -181,7 +181,7 @@ export function SecurityPanel() {
   const staff = isStaff(user?.roles);
   return (
     <section aria-labelledby="sec-h" className="space-y-3">
-      <h2 id="sec-h" className="text-lg font-semibold">{t('mfa.title')}</h2>
+      <h2 id="sec-h" className="rk-section-title">{t('mfa.title')}</h2>
       {status.isError ? <Alert kind="error">{t('errors.generic')}</Alert> : null}
       {s ? <p>{t('mfa.status', { state: t(s.enrolled ? 'mfa.on' : 'mfa.off') })}{s.enrolled ? ` · ${t('mfa.codesLeft', { count: s.recovery_codes_left })}` : ''}</p> : null}
       {s?.locked_until ? <Alert kind="error">{t('mfa.locked', { time: new Date(s.locked_until).toLocaleTimeString() })}</Alert> : null}

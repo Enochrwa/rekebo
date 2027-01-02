@@ -34,16 +34,16 @@ export function MyShops() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-bold">{t('shop.listTitle')}</h1>
+      <h1 className="rk-title">{t('shop.listTitle')}</h1>
       <ClaimsBanner />
       {accept.isError ? <Alert kind="error">{t(messageFor(accept.error).key)}</Alert> : null}
 
       {(invites.data ?? []).length > 0 ? (
         <section aria-labelledby="inv-h" className="space-y-3">
-          <h2 id="inv-h" className="text-lg font-semibold">{t('shop.invitations.title')}</h2>
+          <h2 id="inv-h" className="rk-section-title">{t('shop.invitations.title')}</h2>
           <ul className="space-y-2">
             {invites.data!.map((i) => (
-              <li key={i.id} className="space-y-2 rounded-lg border border-gold-500 bg-gold-50 p-3">
+              <li key={i.id} className="space-y-2 rounded-2xl border border-gold-500 bg-gold-50 p-3">
                 <p>{t('shop.invitations.from', { name: i.business_name ?? '', role: t(`shop.roles.${i.role}`) })}</p>
                 <div className="flex gap-2">
                   <Button loading={accept.isPending && accept.variables === i.id} onClick={() => accept.mutate(i.id)}>{t('shop.invitations.accept')}</Button>
@@ -61,14 +61,14 @@ export function MyShops() {
         <ul className="space-y-2">
           {(shops.data ?? []).map((s) => (
             <li key={s.id}>
-              <Link href={`/shop/${s.id}`} className="flex min-h-14 items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white p-3 hover:bg-gray-50">
+              <Link href={`/shop/${s.id}`} className="rk-card flex min-h-14 items-center justify-between gap-3 hover:bg-gray-50">
                 <span className="font-semibold">{s.name}</span>
                 <span className="rounded-full bg-teal-50 px-2 py-0.5 text-xs text-teal-800">{t(`shop.roles.${s.role}`)}</span>
               </Link>
             </li>
           ))}
         </ul>
-        <Link href="/shop/new" className="flex min-h-12 items-center justify-center rounded-lg bg-teal-600 font-semibold text-white">{t('shop.create')}</Link>
+        <Link href="/shop/new" className="rk-btn rk-btn-primary">{t('shop.create')}</Link>
       </section>
     </div>
   );

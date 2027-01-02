@@ -1,37 +1,57 @@
-import { useId, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 
-export interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> {
+interface Common {
   label: string;
-  hint?: string;
-  error?: string | null;
-  trailing?: ReactNode;
+  hint?: string | undefined;
+  error?: string | null | undefined;
 }
 
-export function Field({ label, hint, error, className = '', ...input }: FieldProps) {
+/** Label, control, then a hint or an error, wired up for screen readers. */
+function useDescribed(hint: string | undefined, error: string | null | undefined) {
   const id = useId();
   const describedBy = [hint ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(' ');
+  return { id, aria: { 'aria-invalid': error ? true : undefined, 'aria-describedby': describedBy || undefined } };
+}
+
+function Messages({ id, hint, error }: { id: string; hint?: string | undefined; error?: string | null | undefined }) {
+  if (error) return <p id={`${id}-error`} role="alert" className="rk-error">{error}</p>;
+  return hint ? <p id={`${id}-hint`} className="rk-help">{hint}</p> : null;
+}
+
+export type FieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> & Common & { trailing?: ReactNode };
+
+export function Field({ label, hint, error, trailing, className = '', ...input }: FieldProps) {
+  const { id, aria } = useDescribed(hint, error);
   return (
-    <div className="space-y-1">
-      <label htmlFor={id} className="block text-sm font-medium text-gray-800">
-        {label}
-      </label>
-      <input
-        {...input}
-        id={id}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy || undefined}
-        className={`min-h-12 w-full rounded-lg border bg-white px-3 text-base text-gray-900 placeholder:text-gray-400 focus-visible:outline-2 focus-visible:outline-teal-600 ${error ? 'border-danger' : 'border-gray-300'} ${className}`}
-      />
-      {hint && !error ? (
-        <p id={`${id}-hint`} className="text-sm text-gray-600">
-          {hint}
-        </p>
-      ) : null}
-      {error ? (
-        <p id={`${id}-error`} role="alert" className="text-sm text-danger">
-          {error}
-        </p>
-      ) : null}
+    <div>
+      <label htmlFor={id} className="rk-label">{label}</label>
+      <div className={trailing ? 'flex gap-2' : undefined}>
+        <input {...input} {...aria} id={id} className={`rk-input ${className}`} />
+        {trailing}
+      </div>
+      <Messages id={id} hint={hint} error={error} />
+    </div>
+  );
+}
+
+export function Select({ label, hint, error, className = '', children, ...select }: Omit<SelectHTMLAttributes<HTMLSelectElement>, 'id'> & Common) {
+  const { id, aria } = useDescribed(hint, error);
+  return (
+    <div>
+      <label htmlFor={id} className="rk-label">{label}</label>
+      <select {...select} {...aria} id={id} className={`rk-input ${className}`}>{children}</select>
+      <Messages id={id} hint={hint} error={error} />
+    </div>
+  );
+}
+
+export function TextArea({ label, hint, error, className = '', ...area }: Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'id'> & Common) {
+  const { id, aria } = useDescribed(hint, error);
+  return (
+    <div>
+      <label htmlFor={id} className="rk-label">{label}</label>
+      <textarea {...area} {...aria} id={id} className={`rk-input ${className}`} />
+      <Messages id={id} hint={hint} error={error} />
     </div>
   );
 }

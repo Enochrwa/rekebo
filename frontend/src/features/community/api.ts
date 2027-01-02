@@ -5,8 +5,8 @@ export type OwnStory = components['schemas']['OwnStoryOut'];
 export type Community = components['schemas']['SubjectCommunityOut'];
 export type Thread = components['schemas']['ThreadOut'];
 export type SubjectKind = components['schemas']['ThreadOut']['subject_kind'];
-export type ReportReason = components['schemas']['ReportIn']['reason'];
-export type TargetKind = components['schemas']['ReportIn']['target_kind'];
+export type ReportReason = components['schemas']['CommunityReportIn']['reason'];
+export type TargetKind = components['schemas']['CommunityReportIn']['target_kind'];
 
 export const REPORT_REASONS: ReportReason[] = ['spam', 'scam', 'offensive', 'not_true', 'personal_data', 'other'];
 

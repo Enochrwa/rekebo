@@ -35,8 +35,8 @@ export function PartAsks({ businessId }: { businessId: string }) {
   });
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{t('asksTitle')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{t('asksTitle')}</h1>
       <p className="text-sm text-gray-600">{t('asksIntro')}</p>
       <StateTabs value={state} onChange={setState} />
       <Problem error={list.error} />
@@ -76,7 +76,7 @@ function AskCard({ ask, businessId }: { ask: Ask; businessId: string }) {
   };
   const s = ask.shop;
   return (
-    <li className="space-y-2 rounded-lg border border-gray-200 p-3 text-sm">
+    <li className="rk-card space-y-2 text-sm">
       <h2 className="text-base font-semibold">{ask.title}</h2>
       <p>{t('summary', { quantity: ask.quantity, category: ask.category_name })}{ask.model_name ? ` · ${ask.model_name}` : ''}{ask.max_price ? ` · ${t('budget', { price: money(ask.max_price) })}` : ''}</p>
       <p className="font-medium">{t(`askStatus.${ask.status}`)}</p>

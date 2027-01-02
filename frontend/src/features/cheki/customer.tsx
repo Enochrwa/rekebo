@@ -23,7 +23,7 @@ export function MyInspections() {
   const mine = useQuery({ queryKey: ['cheki', 'mine', lang], queryFn: async () => unwrap(await auth.client.GET('/v1/me/cheki/inspections', { params: { query: { lang } } })) });
   return (
     <main className={page}>
-      <h1 className="text-2xl font-bold">{t('cheki.title')}</h1>
+      <h1 className="rk-title">{t('cheki.title')}</h1>
       <p className="text-sm text-gray-600">{t('cheki.intro')}</p>
       <Problem error={mine.error} />
       <h2 className="font-semibold">{t('cheki.mine')}</h2>
@@ -31,7 +31,7 @@ export function MyInspections() {
       <ul className="space-y-2">
         {mine.data?.map((i) => (
           <li key={i.id}>
-            <Link href={`/cheki/${i.id}`} className="block rounded-lg border border-gray-200 p-3">
+            <Link href={`/cheki/${i.id}`} className="rk-card block rk-card-link">
               <span className="font-semibold">{i.title}</span>
               <span className="block text-sm text-gray-600">{t(`cheki.status.${i.status}`)}</span>
             </Link>
@@ -65,7 +65,7 @@ export function BookInspection({ listingId, deviceId }: { listingId: string | nu
   if (!listingId && !deviceId) return <MyInspections />;
   return (
     <main className={page}>
-      <h1 className="text-2xl font-bold">{t('cheki.book')}</h1>
+      <h1 className="rk-title">{t('cheki.book')}</h1>
       <p className="text-sm text-gray-600">{t('cheki.intro')}</p>
       {info.data ? info.data.enabled ? <p className="font-semibold">{t('cheki.fee', { amount: rwf(info.data.fee) })}</p> : <Alert kind="info">{t('cheki.disabled')}</Alert> : null}
       <form className="space-y-3" onSubmit={(e: FormEvent) => { e.preventDefault(); book.mutate(); }}>
@@ -133,7 +133,7 @@ export function ListingCheki({ listingId }: { listingId: string }) {
   return (
     <>
       {report.data ? <ReportCard report={report.data} /> : null}
-      <Link href={`/cheki/new?listing=${listingId}`} className="flex min-h-12 items-center justify-center rounded-lg border border-gray-300 font-semibold">{t('cheki.book')}</Link>
+      <Link href={`/cheki/new?listing=${listingId}`} className="rk-btn rk-btn-secondary">{t('cheki.book')}</Link>
     </>
   );
 }

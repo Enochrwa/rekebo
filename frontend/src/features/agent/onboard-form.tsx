@@ -62,7 +62,7 @@ export function OnboardForm() {
       <Field label={t('agent.onboard.name')} value={d.name} error={show && errs['name'] ? t('agent.onboard.errors.name') : null} onChange={(e) => setD({ ...d, name: e.target.value, slug: slugTouched ? d.slug : slugify(e.target.value) })} />
       <Field label={t('agent.onboard.slug')} hint={t('agent.onboard.slugHint')} value={d.slug} autoCapitalize="none" error={show && errs['slug'] ? t('agent.onboard.errors.slug') : null} onChange={(e) => { setSlugTouched(true); setD({ ...d, slug: e.target.value.toLowerCase().replace(/\s+/g, '-') }); }} />
       <label className="block space-y-1 text-sm font-medium">{t('find.district')}
-        <select value={d.districtId} onChange={(e) => setD({ ...d, districtId: e.target.value })} className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-2 text-base font-normal">
+        <select value={d.districtId} onChange={(e) => setD({ ...d, districtId: e.target.value })} className="rk-input">
           <option value="">{t('catalogue.template.choose')}</option>
           {(districts.data ?? []).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
         </select>

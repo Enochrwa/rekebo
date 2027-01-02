@@ -144,10 +144,10 @@ def _answer(q: community.Question) -> s.AnswerOut | None:
 # --- stories, public --------------------------------------------------------------------------
 
 
-def _largest(variants: dict[str, dict[str, object]]) -> s.PhotoOut | None:
+def _largest(variants: dict[str, dict[str, object]]) -> s.StoryPhotoOut | None:
     for name in ("w960", "w480", "w1600"):
         if name in variants:
-            return s.PhotoOut.model_validate(variants[name])
+            return s.StoryPhotoOut.model_validate(variants[name])
     return None
 
 
@@ -611,7 +611,7 @@ async def subject_community(
         helpful_by_me="helpful" in marks,
         saved_by_me="saved" in marks,
         questions=[
-            s.QuestionOut(
+            s.PublicQuestionOut(
                 id=q.id,
                 body=q.body,
                 created_at=q.created_at,
@@ -625,7 +625,7 @@ async def subject_community(
 
 @router.post(
     "/community/{subject_kind}/{subject_id}/questions",
-    response_model=s.QuestionOut,
+    response_model=s.PublicQuestionOut,
     status_code=201,
     tags=["community"],
     dependencies=Enabled,
@@ -668,7 +668,9 @@ async def ask(
         {"business_id": str(business_id)},
         str(row.id),
     )
-    out = s.QuestionOut(id=row.id, body=row.body, created_at=row.created_at, mine=True, answer=None)
+    out = s.PublicQuestionOut(
+        id=row.id, body=row.body, created_at=row.created_at, mine=True, answer=None
+    )
     await handle.complete(201, out.model_dump(mode="json"))
     return out
 
@@ -736,7 +738,7 @@ async def shop_questions(
 async def answer_question(
     business_id: UUID,
     question_id: UUID,
-    body: s.AnswerIn,
+    body: s.ShopAnswerIn,
     who: Managers,
     session: DbSession,
 ) -> Response:
@@ -1016,12 +1018,14 @@ async def shop_unblock(
 
 @router.post(
     "/community/reports",
-    response_model=s.ReportOut,
+    response_model=s.CommunityReportOut,
     status_code=201,
     tags=["community"],
     dependencies=Enabled,
 )
-async def report(body: s.ReportIn, session: DbSession, me: CurrentPrincipal) -> s.ReportOut:
+async def report(
+    body: s.CommunityReportIn, session: DbSession, me: CurrentPrincipal
+) -> s.CommunityReportOut:
     filed = await community.report(
         session,
         target_kind=body.target_kind,
@@ -1031,7 +1035,7 @@ async def report(body: s.ReportIn, session: DbSession, me: CurrentPrincipal) -> 
         now=utcnow(),
     )
     await _notify(session, [me.user_id], "community.report_received", {}, str(filed.id))
-    return s.ReportOut(acknowledged_at=filed.acknowledged_at)
+    return s.CommunityReportOut(acknowledged_at=filed.acknowledged_at)
 
 
 # --- staff ------------------------------------------------------------------------------------
@@ -1087,7 +1091,7 @@ async def moderation_queue(who: Staff, session: DbSession) -> s.ModerationList:
 async def moderate(
     target_kind: s.TargetKind,
     target_id: UUID,
-    body: s.ModerationIn,
+    body: s.CommunityModerationIn,
     who: Staff,
     session: DbSession,
 ) -> Response:

@@ -9,7 +9,7 @@ import { call } from '@/lib/call';
 import { callShop, whatsappShop } from '@/lib/contact';
 import { useI18n } from '@/lib/i18n';
 import { push } from '@/lib/nav';
-import { Banner, Button, Card, Chip, EmptyState, ErrorBanner, Heading, Loading, Muted, RetryBlock, useTheme } from '@/ui';
+import { Banner, Button, Card, Chip, EmptyState, ErrorBanner, Heading, Loading, Muted, RetryBlock, useTheme, StatTile } from '@/ui';
 import { Photos } from './CustomerScreens';
 import { DECLINE_REASONS, isClosed } from './model';
 
@@ -56,23 +56,23 @@ export function ShopInboxScreen({ businessId }: { businessId: string }) {
       contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 48 }}
       refreshControl={<RefreshControl refreshing={inbox.isRefetching} onRefresh={() => void inbox.refetch()} />}
     >
+      {h ? (
+        <View testID="shop-home" style={{ gap: 8 }}>
+          <Heading>{t('shopHome.title')}</Heading>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+          <StatTile label={t('shopHome.newRequests')} value={h.new_requests} onPress={() => {}} />
+          <StatTile label={t('shopHome.quotesWaiting')} value={h.quotes_waiting} onPress={() => push(router, `/biz/${businessId}/quotes`)} />
+          <StatTile label={t('shopHome.activeRepairs')} value={h.active_repairs} onPress={() => push(router, `/biz/${businessId}/repairs`)} />
+          <StatTile label={t('shopHome.ready')} value={h.ready_for_collection} onPress={() => push(router, `/biz/${businessId}/repairs`)} />
+          <StatTile label={t('shopHome.awaiting')} value={h.awaiting_confirmation} onPress={() => push(router, `/biz/${businessId}/repairs`)} />
+          <StatTile label={t('shopHome.overdue')} value={h.overdue} late onPress={() => push(router, `/biz/${businessId}/repairs`)} />
+          </View>
+        </View>
+      ) : null}
       <Muted>{t('requests.alertsHint')}</Muted>
       <Button title={t('requests.alertsLink')} variant="ghost" onPress={() => push(router, '/notices')} />
       <Button title={unread > 0 ? `${t('chat.title')} (${unread})` : t('chat.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/messages`)} testID="open-messages" />
       <Button title={t('quotes.mine')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/quotes`)} testID="open-quotes" />
-      {h ? (
-        <Card testID="shop-home">
-          <View style={{ gap: 4 }}>
-            <Text style={{ color: th.text, fontWeight: '700' }}>{t('shopHome.title')}</Text>
-            <Muted>{`${t('shopHome.newRequests')}: ${h.new_requests}`}</Muted>
-            <Muted>{`${t('shopHome.quotesWaiting')}: ${h.quotes_waiting}`}</Muted>
-            <Muted>{`${t('shopHome.activeRepairs')}: ${h.active_repairs}`}</Muted>
-            <Muted>{`${t('shopHome.ready')}: ${h.ready_for_collection}`}</Muted>
-            <Muted>{`${t('shopHome.awaiting')}: ${h.awaiting_confirmation}`}</Muted>
-            {h.overdue ? <Text style={{ color: th.danger, fontWeight: '600' }}>{`${t('shopHome.overdue')}: ${h.overdue}`}</Text> : null}
-          </View>
-        </Card>
-      ) : null}
       <Button title={t('repairs.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/repairs`)} testID="open-repairs" />
       <Button title={t('disputes.shop.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/disputes`)} testID="open-disputes" />
       <Button title={t('summary.title')} variant="secondary" onPress={() => push(router, `/biz/${businessId}/summary`)} testID="open-summary" />
@@ -109,7 +109,9 @@ export function ShopInboxScreen({ businessId }: { businessId: string }) {
         <Card key={r.id} label={`${r.category_name} · ${r.district_name}`} onPress={() => push(router, `/biz/${businessId}/requests/${r.id}`)} testID={`inbox-${r.id}`}>
           <Text style={{ color: th.text, fontWeight: '700' }}>{`${r.category_name} · ${r.district_name}`}</Text>
           <Text numberOfLines={2} style={{ color: th.text }}>{r.description}</Text>
-          <Muted>{isClosed(r.request_status) ? t(`requests.status.${r.request_status}`) : t(`requests.shopStatus.${r.my_status}`)}</Muted>
+          <View style={{ alignSelf: 'flex-start', marginTop: 8, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 999, backgroundColor: !isClosed(r.request_status) && r.my_status === 'notified' ? th.fill : th.muted }}>
+            <Text style={{ fontWeight: '600', color: !isClosed(r.request_status) && r.my_status === 'notified' ? th.onPrimary : th.text }}>{isClosed(r.request_status) ? t(`requests.status.${r.request_status}`) : t(`requests.shopStatus.${r.my_status}`)}</Text>
+          </View>
         </Card>
       ))}
       {inbox.hasNextPage ? <Button title={t('requests.loadMore')} variant="secondary" onPress={() => void inbox.fetchNextPage()} /> : null}

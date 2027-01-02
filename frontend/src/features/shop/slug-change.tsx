@@ -45,12 +45,12 @@ export function SlugChange({ businessId, current }: { businessId: string; curren
 
   return (
     <section aria-labelledby="slug-h" className="space-y-3">
-      <h2 id="slug-h" className="text-lg font-semibold">{t('shop.slug.title')}</h2>
+      <h2 id="slug-h" className="rk-section-title">{t('shop.slug.title')}</h2>
       {done ? <Alert kind="success">{t('shop.slug.changed')}</Alert> : null}
       {!open ? (
         <Button variant="secondary" onClick={() => { setOpen(true); setDone(false); change.reset(); }}>{t('shop.slug.change')}</Button>
       ) : (
-        <form onSubmit={submit} className="space-y-3 rounded-lg border border-gray-200 p-3" noValidate>
+        <form onSubmit={submit} className="rk-card space-y-3" noValidate>
           <p className="text-sm text-gray-600">{t('shop.slug.changeHint')}</p>
           <p className="break-all font-mono text-sm text-gray-600">{siteUrl()}/{current}</p>
           <Field label={t('shop.slug.new')} autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={32} value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/\s+/g, '-'))} error={localInvalid ? t(slugErrorKey(slug.length < 3 || slug.length > 32 ? 'slug.length' : 'slug.format')) : message} />

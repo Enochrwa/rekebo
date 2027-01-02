@@ -1,5 +1,6 @@
 'use client';
 
+import { EmptyState } from '@/components/ui/states';
 import { unwrap } from '@rekebo/api-client';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import QRCode from 'qrcode';
@@ -23,7 +24,7 @@ import {
 import { ChainBadge, Timeline } from './timeline';
 import { GuidedCheck, ImpactCard, KnowMyDevice, Reminders } from '@/features/care/care';
 
-const select = 'min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3 text-base';
+const select = 'rk-input';
 
 function useT(): T { return useTranslations() as unknown as T; }
 function useProblem(...errors: unknown[]) {
@@ -54,17 +55,17 @@ export function MyDevices() {
   });
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{t('passport.title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{t('passport.title')}</h1>
       <div className="flex flex-col gap-2 sm:flex-row">
-        <Link href="/me/devices/new" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-teal-600 px-4 font-semibold text-white">{t('passport.register')}</Link>
-        <Link href="/me/devices/accept" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-gray-300 px-4 font-semibold">{t('passport.receive')}</Link>
+        <Link href="/me/devices/new" className="rk-btn rk-btn-primary">{t('passport.register')}</Link>
+        <Link href="/me/devices/accept" className="rk-btn rk-btn-secondary">{t('passport.receive')}</Link>
       </div>
-      {list.isSuccess && items.length === 0 ? <p className="text-gray-600">{t('passport.empty')}</p> : null}
+      {list.isSuccess && items.length === 0 ? <EmptyState title={t('passport.empty')} /> : null}
       <ul className="space-y-2">
         {items.map((d) => (
           <li key={d.id}>
-            <Link href={`/me/devices/${d.id}`} className="block space-y-1 rounded-lg border border-gray-200 p-3">
+            <Link href={`/me/devices/${d.id}`} className="rk-card block space-y-1 rk-card-link">
               <span className="block font-semibold">{deviceName(d)}</span>
               <span className="block text-sm text-gray-600">{[d.category, ...identifierLines(d, t)].join(' · ')}</span>
               <span className="block text-xs text-gray-600">{t(`passport.status.${d.status}`)}{d.provisional ? ` · ${t('passport.provisional')}` : ''}</span>
@@ -96,7 +97,7 @@ function ReceiptPicker({ value, onChange }: { value: string | null; onChange: (i
       <p className="text-sm font-medium text-gray-800">{t('passport.form.receipt')}</p>
       <p className="text-sm text-gray-600">{t('passport.form.receiptHint')}</p>
       <div className="flex items-center gap-3">
-        <label htmlFor={id} className={`inline-flex min-h-12 cursor-pointer items-center rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold ${busy ? 'pointer-events-none opacity-50' : ''}`}>
+        <label htmlFor={id} className={`inline-flex min-h-12 cursor-pointer items-center rk-btn rk-btn-secondary ${busy ? 'pointer-events-none opacity-50' : ''}`}>
           {busy ? t('passport.form.receiptUploading') : value ? '✓' : t('photos.add')}
         </label>
         <input id={id} type="file" accept="image/*" capture="environment" className="sr-only" disabled={busy} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ''; }} />
@@ -152,8 +153,8 @@ export function RegisterDevice() {
   });
   const problem = useProblem(create.error);
   return (
-    <main className="mx-auto max-w-md space-y-5 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{t('passport.form.title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{t('passport.form.title')}</h1>
       <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); create.mutate(); }}>
         <label className="block space-y-1 text-sm font-medium text-gray-800">{t('passport.form.kind')}
           <select className={select} required value={f.category_id} onChange={(e) => set({ category_id: e.target.value })}>
@@ -175,7 +176,7 @@ export function RegisterDevice() {
         </label>
         <Field label={t('passport.form.price')} inputMode="numeric" value={f.price} onChange={(e) => set({ price: e.target.value })} />
         <ReceiptPicker value={f.receipt} onChange={(receipt) => set({ receipt })} />
-        <h2 className="pt-2 text-lg font-semibold">{t('passport.form.healthTitle')}</h2>
+        <h2 className="rk-section-title pt-2">{t('passport.form.healthTitle')}</h2>
         <p className="text-sm text-gray-600">{t('passport.form.healthHint')}</p>
         <HealthFields f={f} set={set} t={t} />
         {problem}
@@ -197,8 +198,8 @@ export function AcceptTransfer() {
   });
   const problem = useProblem(accept.error);
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6">
-      <h1 className="text-2xl font-bold">{t('passport.accept.title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{t('passport.accept.title')}</h1>
       <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); accept.mutate(); }}>
         <Field label={t('passport.accept.code')} hint={t('passport.accept.hint')} value={code} autoCapitalize="characters" autoComplete="off" maxLength={24} onChange={(e) => setCode(e.target.value)} />
         {problem}
@@ -209,7 +210,7 @@ export function AcceptTransfer() {
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return <section className="space-y-3 border-t border-gray-200 pt-4"><h2 className="text-lg font-semibold">{title}</h2>{children}</section>;
+  return <section className="space-y-3 border-t border-gray-200 pt-4"><h2 className="rk-section-title">{title}</h2>{children}</section>;
 }
 
 function HealthSection({ id }: { id: string }) {
@@ -253,13 +254,13 @@ function NotesSection({ d }: { d: Device }) {
       <p className="text-sm text-gray-600">{t('passport.notes.help')}</p>
       <ul className="space-y-2">
         {d.notes.map((n) => (
-          <li key={n.id} className="flex items-start justify-between gap-2 rounded-lg bg-gray-50 p-3">
+          <li key={n.id} className="rk-panel flex items-start justify-between gap-2">
             <span className="text-sm">{n.body}</span>
             <button type="button" className="min-h-12 shrink-0 px-2 text-sm text-danger underline" onClick={() => del.mutate(n.id)}>{t('passport.notes.delete')}</button>
           </li>
         ))}
       </ul>
-      <textarea aria-label={t('passport.notes.title')} className="min-h-24 w-full rounded-lg border border-gray-300 p-3" maxLength={500} placeholder={t('passport.notes.placeholder')} value={body} onChange={(e) => setBody(e.target.value)} />
+      <textarea aria-label={t('passport.notes.title')} className="rk-input min-h-24" maxLength={500} placeholder={t('passport.notes.placeholder')} value={body} onChange={(e) => setBody(e.target.value)} />
       {problem}
       <Button variant="secondary" loading={add.isPending} disabled={!body.trim()} onClick={() => add.mutate()}>{t('passport.notes.add')}</Button>
     </Section>
@@ -300,19 +301,19 @@ function ShareSection({ d }: { d: Device }) {
       {problem}
       <Button loading={create.isPending} disabled={scope.length === 0} onClick={() => create.mutate()}>{shop.trim() ? t('passport.share.shop') : t('passport.share.link')}</Button>
       {fresh ? (
-        <div role="status" className="space-y-2 rounded-lg bg-teal-50 p-3">
+        <div role="status" className="rk-panel space-y-2">
           <p className="text-sm font-medium">{t('passport.share.linkReady')}</p>
           <p className="break-all text-sm">{fresh}</p>
           <div className="flex gap-2">
             <Button variant="secondary" onClick={() => void navigator.clipboard?.writeText(fresh)}>{t('passport.detail.copy')}</Button>
-            <a className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-gray-300 px-4 font-semibold" href={whatsappShare(passportShareText(deviceName(d), fresh))} target="_blank" rel="noreferrer">WhatsApp</a>
+            <a className="rk-btn rk-btn-secondary w-full" href={whatsappShare(passportShareText(deviceName(d), fresh))} target="_blank" rel="noreferrer">WhatsApp</a>
           </div>
         </div>
       ) : null}
-      {list.isSuccess && list.data.length === 0 ? <p className="text-sm text-gray-600">{t('passport.share.none')}</p> : null}
+      {list.isSuccess && list.data.length === 0 ? <EmptyState title={t('passport.share.none')} /> : null}
       <ul className="space-y-2">
         {(list.data ?? []).map((g) => (
-          <li key={g.id} className="space-y-1 rounded-lg border border-gray-200 p-3 text-sm">
+          <li key={g.id} className="rk-card space-y-1 text-sm">
             <p className="font-semibold">{g.shop ? t('passport.share.toShop', { shop: g.shop.name }) : t('passport.share.anyone')}</p>
             <p>{[...g.scope, ...(g.value_included ? (['value'] as const) : [])].map((s) => t(`passport.share.scopes.${s}`)).join(' · ')}</p>
             <p className="text-gray-600">{g.active ? t('passport.share.active', { date: dayLabel(g.expires_at) }) : t('passport.share.ended')}{g.last_viewed_at ? ` · ${t('passport.share.viewed', { date: dayLabel(g.last_viewed_at) })}` : ''}</p>
@@ -342,9 +343,9 @@ function TransferSection({ d }: { d: Device }) {
     <Section title={t('passport.transfer.title')}>
       <p className="text-sm text-gray-600">{t('passport.transfer.help')}</p>
       {code ? (
-        <div role="status" className="space-y-1 rounded-lg bg-teal-50 p-3">
+        <div role="status" className="rk-panel space-y-1">
           <p className="text-sm">{t('passport.transfer.code')}</p>
-          <p className="text-2xl font-bold tracking-widest" data-testid="transfer-code">{code.code}</p>
+          <p className="rk-title tracking-widest" data-testid="transfer-code">{code.code}</p>
           <p className="text-sm text-gray-600">{t('passport.transfer.valid', { date: dayLabel(code.expires_at) })}</p>
         </div>
       ) : d.transfer_expires_at ? <p className="text-sm">{t('passport.detail.transferPending', { date: dayLabel(d.transfer_expires_at) })}</p> : null}
@@ -395,18 +396,18 @@ export function DevicePage({ id }: { id: string }) {
   });
   const d = q.data;
   const problem = useProblem(q.error, toggle.error);
-  if (!d) return <main className="mx-auto max-w-md p-6">{problem ?? <p role="status" aria-busy="true">…</p>}</main>;
+  if (!d) return <main className="rk-page">{problem ?? <p role="status" aria-busy="true">…</p>}</main>;
   const active = d.status === 'active';
   return (
-    <main className="mx-auto max-w-md space-y-5 p-6 pb-16">
+    <main className="rk-page">
       <Link href="/me/devices" className="text-sm text-teal-800 underline">{t('passport.detail.back')}</Link>
       <header className="space-y-1">
-        <h1 className="text-2xl font-bold">{deviceName(d)}</h1>
+        <h1 className="rk-title">{deviceName(d)}</h1>
         <p className="text-sm text-gray-600">{[d.category, ...identifierLines(d, t)].join(' · ')}</p>
         <p className="text-xs text-gray-600">{t(`passport.status.${d.status}`)}{d.provisional ? ` · ${t('passport.provisional')}` : ''}</p>
       </header>
-      {active ? <Link href={`/me/advisor?device=${d.id}`} className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-gray-300 px-4 font-semibold">{t('advisor.open')}</Link> : null}
-      {active ? <Link href={`/me/trade-ins/new?device=${d.id}`} className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-gray-300 px-4 font-semibold">{t('tradeIn.start')}</Link> : null}
+      {active ? <Link href={`/me/advisor?device=${d.id}`} className="rk-btn rk-btn-secondary w-full">{t('advisor.open')}</Link> : null}
+      {active ? <Link href={`/me/trade-ins/new?device=${d.id}`} className="rk-btn rk-btn-secondary w-full">{t('tradeIn.start')}</Link> : null}
       <Link href="/me/trade-ins" className="block text-sm text-teal-800 underline">{t('tradeIn.title')}</Link>
       <ChainBadge chain={d.chain} t={t} />
       {active ? <Section title={t('value.title')}><ValueTracker deviceId={d.id} /></Section> : null}
@@ -416,7 +417,7 @@ export function DevicePage({ id }: { id: string }) {
         <QrImage url={d.public_url} label={t('passport.detail.qr')} />
         <div className="flex gap-2">
           <Button variant="secondary" onClick={() => void navigator.clipboard?.writeText(d.public_url)}>{t('passport.detail.copy')}</Button>
-          <a className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-gray-300 px-4 font-semibold" href={d.public_url} target="_blank" rel="noreferrer">{t('passport.detail.print')}</a>
+          <a className="rk-btn rk-btn-secondary w-full" href={d.public_url} target="_blank" rel="noreferrer">{t('passport.detail.print')}</a>
         </div>
         <label className="flex min-h-12 items-center gap-3"><input type="checkbox" className="size-5" checked={d.public_history} disabled={toggle.isPending} onChange={(e) => toggle.mutate(e.target.checked)} />{t('passport.detail.showHistory')}</label>
       </Section>
@@ -426,7 +427,7 @@ export function DevicePage({ id }: { id: string }) {
           <HealthSection id={d.id} />
           <KnowMyDevice deviceId={d.id} />
           <ShareSection d={d} />
-          <Link href={`/cheki/new?device=${d.id}`} className="flex min-h-12 items-center justify-center rounded-lg border border-gray-300 font-semibold">{t('cheki.book')}</Link>
+          <Link href={`/cheki/new?device=${d.id}`} className="rk-btn rk-btn-secondary">{t('cheki.book')}</Link>
           <TransferSection d={d} />
           <NotesSection d={d} />
           <DisposeSection d={d} />

@@ -55,7 +55,7 @@ export function ShopDetailScreen({ slug }: { slug: string }) {
       </View>
       <View style={{ flexDirection: 'row', gap: 8 }}>
         <View style={{ flex: 1 }}><Button title={t('mobile.contact.call')} disabled={!s.contact_phone} onPress={() => void callShop(s.contact_phone)} testID="detail-call" /></View>
-        <View style={{ flex: 1 }}><Button title={t('mobile.contact.whatsapp')} variant="secondary" disabled={!wa} onPress={() => void whatsappShop(wa)} testID="detail-wa" /></View>
+        <View style={{ flex: 1 }}><Button title={t('mobile.contact.whatsapp')} variant="whatsapp" disabled={!wa} onPress={() => void whatsappShop(wa)} testID="detail-wa" /></View>
       </View>
       {feed ? <FollowShopButton slug={slug} /> : null}
       {feed ? <ShopArrivalsStrip slug={slug} /> : null}

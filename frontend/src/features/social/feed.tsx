@@ -7,9 +7,17 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useAuthManager } from '@/features/auth/auth-provider';
+import { Discussion } from '@/features/community/discuss';
 import { input, label, Problem } from '@/features/parts/common';
 import type { T } from './api';
 import { FeedCard } from './post-card';
+
+/** Opened on request, so a feed of twenty posts does not ask the server twenty times. */
+function Talk({ id, title, slug }: { id: string; title: string; slug: string }) {
+  const t = useTranslations() as unknown as T;
+  const [open, setOpen] = useState(false);
+  return open ? <Discussion kind="post" id={id} title={title} slug={slug} /> : <Button variant="ghost" onClick={() => setOpen(true)}>{t('community.questions')}</Button>;
+}
 
 const REASONS = ['spam', 'scam', 'offensive', 'not_true', 'other'] as const;
 
@@ -56,7 +64,7 @@ export function Feed() {
   const following = feed.data?.pages[0]?.following ?? 0;
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('social.feedTitle')}</h1>
+      <h1 className="rk-title">{t('social.feedTitle')}</h1>
       <p className="flex gap-4 text-sm">
         <Link href="/me/following" className="text-teal-700 underline">{t('social.manage')}</Link>
         <Link href="/me/offers" className="text-teal-700 underline">{t('social.offersLink')}</Link>
@@ -72,7 +80,7 @@ export function Feed() {
       <ul className="space-y-4">
         {items.map((item) => (
           <li key={`${item.type}-${item.id}`}>
-            <FeedCard item={item}>{item.post ? <Report postId={item.id} /> : null}</FeedCard>
+            <FeedCard item={item}>{item.post ? <><Talk id={item.id} title={item.post.body.slice(0, 80)} slug={item.shop.slug} /><Report postId={item.id} /></> : null}</FeedCard>
           </li>
         ))}
       </ul>

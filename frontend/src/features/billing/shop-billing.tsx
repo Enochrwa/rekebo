@@ -63,8 +63,8 @@ export function ShopBilling({ businessId }: { businessId: string }) {
   // Money we hold but have not applied: say so, and do not invite a second payment.
   const held = attempt?.status === 'review' && !attempt.resolution;
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{tt('title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{tt('title')}</h1>
       {error ? <Alert kind="error">{tr(problemRef(error).key as never)}</Alert> : null}
       {b ? (
         <>
@@ -74,15 +74,15 @@ export function ShopBilling({ businessId }: { businessId: string }) {
           {sub?.status === 'past_due' ? <Alert kind="error">{tt('pastDue')}</Alert> : null}
           {sub?.status === 'ended' ? <Alert>{tt('ended')}</Alert> : null}
 
-          <section className="space-y-1 rounded-lg bg-gray-50 p-3" aria-labelledby="proof-h">
+          <section className="rk-panel space-y-1" aria-labelledby="proof-h">
             <h2 id="proof-h" className="font-semibold">{tt('proofTitle')}</h2>
             <p className="text-sm">{b.proof.unlocked ? tt('proofDone', { count: b.proof.enquiries }) : tt('proofWaiting', { count: b.proof.enquiries, needed: b.proof.needed })}</p>
             {b.proof.unlocked ? null : <progress className="w-full" max={b.proof.needed} value={b.proof.enquiries} aria-label={tt('proofTitle')} />}
-            <p className="text-sm text-gray-600">{tt('proofPromise', { target: b.proof.monthly_target })}</p>
+            <p className="text-sm text-[var(--text-muted)]">{tt('proofPromise', { target: b.proof.monthly_target })}</p>
           </section>
 
           {open ? (
-            <section className="space-y-3 rounded-lg border border-teal-600 p-4" aria-labelledby="open-h">
+            <section className="rk-card rk-card-strong space-y-3" aria-labelledby="open-h">
               <h2 id="open-h" className="font-semibold">{tt('invoice', { ref: open.reference })} · {money(open.amount, open.currency)}</h2>
               {open.reject_reason ? <Alert kind="error">{tt(`reason.${open.reject_reason}` as never)}</Alert> : null}
               {held ? <Alert>{tt('online.review')}</Alert> : null}
@@ -94,7 +94,7 @@ export function ShopBilling({ businessId }: { businessId: string }) {
                   {owner ? (
                     <>
                       <label className="block text-sm font-medium">{tt('txnLabel')}
-                        <input value={txn} onChange={(e) => setTxn(e.target.value)} maxLength={60} autoComplete="off" className="mt-1 min-h-12 w-full rounded-lg border border-gray-300 px-3" />
+                        <input value={txn} onChange={(e) => setTxn(e.target.value)} maxLength={60} autoComplete="off" className="rk-input mt-1" />
                       </label>
                       <Button disabled={txn.trim().length < 6} loading={act.isPending} onClick={() => pay(open.id)}>{tt('sendTxn')}</Button>
                       <Button variant="ghost" onClick={() => cancelInvoice(open.id)}>{tt('cancelInvoice')}</Button>
@@ -119,14 +119,14 @@ export function ShopBilling({ businessId }: { businessId: string }) {
           {b.guarantee_months.length ? (
             <section className="space-y-1">
               <h2 className="font-semibold">{tt('months')}</h2>
-              <ul className="text-sm">{b.guarantee_months.map((w) => <li key={w.starts_at}>{day(w.starts_at)} – {day(w.ends_at)}: {tt(`window.${w.status}`)}</li>)}</ul>
+              <ul className="rk-list text-sm">{b.guarantee_months.map((w) => <li className="px-4 py-3" key={w.starts_at}>{day(w.starts_at)} – {day(w.ends_at)}: {tt(`window.${w.status}`)}</li>)}</ul>
             </section>
           ) : null}
 
           <section className="space-y-1">
             <h2 className="font-semibold">{tt('history')}</h2>
-            {b.invoices.length === 0 ? <p className="text-sm text-gray-600">{tt('none')}</p> : (
-              <ul className="divide-y text-sm">{b.invoices.map((i) => <li key={i.id} className="flex justify-between gap-2 py-2"><span>{i.reference} · {day(i.created_at)}</span><span>{money(i.amount, i.currency)} · {tt(`status.${i.status}`)}{i.status === 'paid' ? <> · <Link className="underline" href={`/shop/${businessId}/billing/receipt/${i.id}`}>{tt('online.receipt')}</Link></> : null}</span></li>)}</ul>
+            {b.invoices.length === 0 ? <p className="text-sm text-[var(--text-muted)]">{tt('none')}</p> : (
+              <ul className="rk-list text-sm">{b.invoices.map((i) => <li key={i.id} className="flex flex-wrap justify-between gap-2 px-4 py-3 tabular-nums"><span>{i.reference} · {day(i.created_at)}</span><span>{money(i.amount, i.currency)} · {tt(`status.${i.status}`)}{i.status === 'paid' ? <> · <Link className="underline" href={`/shop/${businessId}/billing/receipt/${i.id}`}>{tt('online.receipt')}</Link></> : null}</span></li>)}</ul>
             )}
           </section>
         </>

@@ -11,7 +11,7 @@ import { isAgent } from '@/lib/permissions';
 function Gate({ children }: { children: ReactNode }) {
   const t = useTranslations();
   const { user } = useAuthState();
-  if (!isAgent(user?.roles)) return <main className="mx-auto max-w-md p-6"><Alert kind="error">{t('agent.forbidden')}</Alert></main>;
+  if (!isAgent(user?.roles)) return <main className="rk-page"><Alert kind="error">{t('agent.forbidden')}</Alert></main>;
   return <div className="mx-auto max-w-md p-4 pb-16"><MfaGate>{children}</MfaGate></div>;
 }
 

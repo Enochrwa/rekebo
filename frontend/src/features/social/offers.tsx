@@ -64,14 +64,14 @@ export function OffersConsent() {
   const data = consent.data;
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('social.offersTitle')}</h1>
+      <h1 className="rk-title">{t('social.offersTitle')}</h1>
       <p className="text-gray-700">{t('social.offersIntro')}</p>
       <Problem error={consent.error} />
       {data && !data.offers_enabled ? <Alert>{t('social.notYet')}</Alert> : null}
       {data ? <Choices data={data} /> : null}
       {data?.history.length ? (
         <section className="space-y-1">
-          <h2 className="text-lg font-semibold">{t('social.record')}</h2>
+          <h2 className="rk-section-title">{t('social.record')}</h2>
           <ul className="space-y-1 text-sm text-gray-700">
             {data.history.map((h, i) => (
               <li key={i}>

@@ -6,6 +6,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import { Alert } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { ShopAvatar } from '@/components/ui/shop-avatar';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { useAuthManager, useAuthState } from '@/features/auth/auth-provider';
@@ -28,25 +30,26 @@ function QuoteCard({ q, onApprove, onDecline, busy, disabled }: { q: CustomerQuo
   const d = duration(q.turnaround_hours);
   const approved = q.status === 'approved';
   return (
-    <li className={`space-y-3 rounded-lg border p-3 ${approved ? 'border-teal-600 bg-teal-50' : 'border-gray-200'}`} data-testid="quote-card">
-      <div className="flex items-start justify-between gap-3">
-        <div>
+    <li className={`space-y-3 rk-card ${approved ? 'rk-card-strong' : ''}`} data-testid="quote-card">
+      <div className="flex items-start gap-3">
+        <ShopAvatar slug={q.shop.business_id} />
+        <div className="min-w-0 flex-1">
           <p className="font-semibold">{q.shop.name}</p>
           <p className="text-sm text-gray-600">
             {q.shop.distance_m != null ? `${tq('away', { km: km(q.shop.distance_m) })} · ` : ''}
             {tq('approvedQuotes', { count: q.shop.approved_quotes_12m })}
           </p>
         </div>
-        <p className="text-right text-xl font-bold" aria-label={tq('total')}>{money(q.total_amount, q.currency)}</p>
       </div>
+      <p className="rk-title" aria-label={tq('total')}>{money(q.total_amount, q.currency)}</p>
       {q.badges.length > 0 ? (
         <ul className="flex flex-wrap gap-2" aria-label={tq('factorsHint')}>
           {FACTORS.filter((f) => q.badges.includes(f)).map((f) => (
-            <li key={f} className="rounded-full bg-teal-100 px-3 py-1 text-xs font-semibold text-teal-900">{tq(`badges.${f}`)}</li>
+            <li key={f}><Badge tone="good">{tq(`badges.${f}`)}</Badge></li>
           ))}
         </ul>
       ) : null}
-      <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
+      <dl className="grid grid-cols-2 gap-x-3 gap-y-2 border-y border-gray-200 py-3 text-sm">
         <dt className="text-gray-600">{tq('parts')}</dt>
         <dd>{q.part_quality ? tq(`grades.${q.part_quality.grade}`) : tq('noParts')}</dd>
         <dt className="text-gray-600">{tq('ready')}</dt>
@@ -181,7 +184,7 @@ export function QuoteCompare({ requestId, who, enabled }: { requestId: string; w
   const busy = decide.isPending;
   return (
     <section aria-labelledby="quotes-h" className="space-y-3">
-      <h2 id="quotes-h" className="text-lg font-semibold">{tq('compareTitle')}</h2>
+      <h2 id="quotes-h" className="rk-section-title">{tq('compareTitle')}</h2>
       <p className="text-sm text-gray-600">{tq('factorsHint')}</p>
       {list.isError ? <Alert kind="error">{tr('errors.generic')}</Alert> : null}
       {quotes.filter(isOpenQuote).length > 1 && !quotes.some((q) => q.status === 'approved') ? (
@@ -193,13 +196,13 @@ export function QuoteCompare({ requestId, who, enabled }: { requestId: string; w
         ))}
       </ul>
       {quotes.some(isOpenQuote) ? (
-        <details className="rounded-lg border border-gray-200 px-3" onToggle={(e) => setAdvising(e.currentTarget.open)}>
+        <details className="rk-panel py-1" onToggle={(e) => setAdvising(e.currentTarget.open)}>
           <summary className="min-h-12 cursor-pointer content-center font-semibold">{ta('open')}</summary>
           {advising ? <div className="pb-3"><Advisor repairCost={Math.min(...quotes.filter(isOpenQuote).map((q) => q.total_amount))} /></div> : null}
         </details>
       ) : null}
       {pending ? (
-        <div role="dialog" aria-modal="false" aria-label={tq('approve')} className="space-y-3 rounded-lg border border-teal-600 p-3">
+        <div role="dialog" aria-modal="false" aria-label={tq('approve')} className="rk-card rk-card-strong space-y-3">
           {needsPhone ? (
             <>
               <p className="font-semibold">{tq('verifyTitle')}</p>

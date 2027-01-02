@@ -1070,6 +1070,19 @@
         "title": "AgentWaitingShopOut",
         "type": "object"
       },
+      "AnswerIn": {
+        "properties": {
+          "accept": {
+            "title": "Accept",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accept"
+        ],
+        "title": "AnswerIn",
+        "type": "object"
+      },
       "AnswerOut": {
         "properties": {
           "answered_at": {
@@ -3227,7 +3240,7 @@
             "type": "string"
           },
           "photo": {
-            "$ref": "#/components/schemas/app__modules__community__schemas__PhotoOut"
+            "$ref": "#/components/schemas/StoryPhotoOut"
           },
           "stage": {
             "title": "Stage",
@@ -4252,6 +4265,81 @@
           "can_accept"
         ],
         "title": "CommissionTermsOut",
+        "type": "object"
+      },
+      "CommunityModerationIn": {
+        "properties": {
+          "action": {
+            "enum": [
+              "hide",
+              "restore",
+              "dismiss"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "reason": {
+            "default": "",
+            "maxLength": 200,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "CommunityModerationIn",
+        "type": "object"
+      },
+      "CommunityReportIn": {
+        "properties": {
+          "reason": {
+            "enum": [
+              "spam",
+              "scam",
+              "offensive",
+              "not_true",
+              "personal_data",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "target_id": {
+            "format": "uuid",
+            "title": "Target Id",
+            "type": "string"
+          },
+          "target_kind": {
+            "enum": [
+              "question",
+              "answer",
+              "story"
+            ],
+            "title": "Target Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_kind",
+          "target_id",
+          "reason"
+        ],
+        "title": "CommunityReportIn",
+        "type": "object"
+      },
+      "CommunityReportOut": {
+        "properties": {
+          "acknowledged_at": {
+            "format": "date-time",
+            "title": "Acknowledged At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "acknowledged_at"
+        ],
+        "title": "CommunityReportOut",
         "type": "object"
       },
       "CompareOut": {
@@ -9425,6 +9513,145 @@
         "title": "HoldIn",
         "type": "object"
       },
+      "HomeOut": {
+        "description": "What needs the signed-in customer's attention: one repair and one request, plus totals.",
+        "properties": {
+          "repair": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HomeRepairOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "repairs_active": {
+            "title": "Repairs Active",
+            "type": "integer"
+          },
+          "request": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HomeRequestOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requests_waiting": {
+            "title": "Requests Waiting",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "repair",
+          "repairs_active",
+          "request",
+          "requests_waiting"
+        ],
+        "title": "HomeOut",
+        "type": "object"
+      },
+      "HomeRepairOut": {
+        "properties": {
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "overdue": {
+            "title": "Overdue",
+            "type": "boolean"
+          },
+          "promised_ready_at": {
+            "format": "date-time",
+            "title": "Promised Ready At",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "shop": {
+            "$ref": "#/components/schemas/ShopRef"
+          },
+          "status": {
+            "enum": [
+              "quote_approved",
+              "received",
+              "diagnosed",
+              "parts_ordered",
+              "repaired",
+              "tested",
+              "ready",
+              "collected",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "step": {
+            "description": "1-based position of `status` on the normal repair path",
+            "title": "Step",
+            "type": "integer"
+          },
+          "steps": {
+            "description": "Number of steps on the path; the last one is ready to collect",
+            "title": "Steps",
+            "type": "integer"
+          },
+          "ticket_id": {
+            "format": "uuid",
+            "title": "Ticket Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "request_id",
+          "item",
+          "shop",
+          "status",
+          "step",
+          "steps",
+          "promised_ready_at",
+          "overdue"
+        ],
+        "title": "HomeRepairOut",
+        "type": "object"
+      },
+      "HomeRequestOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "quote_count": {
+            "title": "Quote Count",
+            "type": "integer"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "item",
+          "quote_count",
+          "created_at"
+        ],
+        "title": "HomeRequestOut",
+        "type": "object"
+      },
       "HourIn": {
         "properties": {
           "closes": {
@@ -13897,6 +14124,32 @@
         "title": "ModerationArrivalOut",
         "type": "object"
       },
+      "ModerationIn": {
+        "properties": {
+          "reason": {
+            "maxLength": 40,
+            "minLength": 3,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "suspended",
+              "closed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "reason"
+        ],
+        "title": "ModerationIn",
+        "type": "object"
+      },
       "ModerationItemOut": {
         "properties": {
           "first_reported_at": {
@@ -15175,7 +15428,7 @@
           "after": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/app__modules__community__schemas__PhotoOut"
+                "$ref": "#/components/schemas/StoryPhotoOut"
               },
               {
                 "type": "null"
@@ -15185,7 +15438,7 @@
           "before": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/app__modules__community__schemas__PhotoOut"
+                "$ref": "#/components/schemas/StoryPhotoOut"
               },
               {
                 "type": "null"
@@ -16555,6 +16808,29 @@
           "version"
         ],
         "title": "PendingConsentOut",
+        "type": "object"
+      },
+      "PhotoOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "variants": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Variants",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "variants"
+        ],
+        "title": "PhotoOut",
         "type": "object"
       },
       "PhotosIn": {
@@ -18014,6 +18290,47 @@
         "title": "PublicPosts",
         "type": "object"
       },
+      "PublicQuestionOut": {
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnswerOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "mine": {
+            "title": "Mine",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "body",
+          "created_at",
+          "mine",
+          "answer"
+        ],
+        "title": "PublicQuestionOut",
+        "type": "object"
+      },
       "PublicTechnicianOut": {
         "properties": {
           "bio": {
@@ -18332,6 +18649,27 @@
           "body"
         ],
         "title": "QuestionIn",
+        "type": "object"
+      },
+      "QuestionOut": {
+        "properties": {
+          "answers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Answers",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "answers"
+        ],
+        "title": "QuestionOut",
         "type": "object"
       },
       "QueueOut": {
@@ -19804,11 +20142,162 @@
         "title": "ReplyIn",
         "type": "object"
       },
+      "ReportIn": {
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "reason": {
+            "enum": [
+              "abuse",
+              "false_information",
+              "not_a_customer",
+              "personal_data",
+              "spam",
+              "scam",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "subject_type": {
+            "enum": [
+              "review",
+              "business"
+            ],
+            "title": "Subject Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject_type",
+          "subject_id",
+          "reason"
+        ],
+        "title": "ReportIn",
+        "type": "object"
+      },
+      "ReportOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "handled_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Handled At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "reason": {
+            "enum": [
+              "abuse",
+              "false_information",
+              "not_a_customer",
+              "personal_data",
+              "spam",
+              "scam",
+              "other"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "actioned",
+              "dismissed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "subject_business_id": {
+            "format": "uuid",
+            "title": "Subject Business Id",
+            "type": "string"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "subject_type": {
+            "enum": [
+              "review",
+              "business"
+            ],
+            "title": "Subject Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "subject_type",
+          "subject_id",
+          "subject_business_id",
+          "reason",
+          "note",
+          "status",
+          "outcome",
+          "created_at",
+          "handled_at"
+        ],
+        "title": "ReportOut",
+        "type": "object"
+      },
       "ReportPage": {
         "properties": {
           "items": {
             "items": {
-              "$ref": "#/components/schemas/app__modules__reviews__schemas__ReportOut"
+              "$ref": "#/components/schemas/ReportOut"
             },
             "title": "Items",
             "type": "array"
@@ -20041,7 +20530,7 @@
           },
           "photos": {
             "items": {
-              "$ref": "#/components/schemas/app__modules__requests__schemas__PhotoOut"
+              "$ref": "#/components/schemas/PhotoOut"
             },
             "title": "Photos",
             "type": "array"
@@ -21614,6 +22103,21 @@
         "title": "SharedPassportOut",
         "type": "object"
       },
+      "ShopAnswerIn": {
+        "properties": {
+          "body": {
+            "maxLength": 600,
+            "minLength": 2,
+            "title": "Body",
+            "type": "string"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "title": "ShopAnswerIn",
+        "type": "object"
+      },
       "ShopArrivalOut": {
         "properties": {
           "arrival": {
@@ -22953,7 +23457,7 @@
           },
           "photos": {
             "items": {
-              "$ref": "#/components/schemas/app__modules__requests__schemas__PhotoOut"
+              "$ref": "#/components/schemas/PhotoOut"
             },
             "title": "Photos",
             "type": "array"
@@ -24060,10 +24564,10 @@
       "StoryOut": {
         "properties": {
           "after": {
-            "$ref": "#/components/schemas/app__modules__community__schemas__PhotoOut"
+            "$ref": "#/components/schemas/StoryPhotoOut"
           },
           "before": {
-            "$ref": "#/components/schemas/app__modules__community__schemas__PhotoOut"
+            "$ref": "#/components/schemas/StoryPhotoOut"
           },
           "body": {
             "title": "Body",
@@ -24141,6 +24645,29 @@
         "title": "StoryPage",
         "type": "object"
       },
+      "StoryPhotoOut": {
+        "properties": {
+          "height": {
+            "title": "Height",
+            "type": "integer"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "width": {
+            "title": "Width",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "url",
+          "width",
+          "height"
+        ],
+        "title": "StoryPhotoOut",
+        "type": "object"
+      },
       "SubjectCommunityOut": {
         "properties": {
           "helpful": {
@@ -24153,7 +24680,7 @@
           },
           "questions": {
             "items": {
-              "$ref": "#/components/schemas/app__modules__community__schemas__QuestionOut"
+              "$ref": "#/components/schemas/PublicQuestionOut"
             },
             "title": "Questions",
             "type": "array"
@@ -27182,32 +27709,6 @@
         "title": "OfferIn",
         "type": "object"
       },
-      "app__modules__admin__schemas__ModerationIn": {
-        "properties": {
-          "reason": {
-            "maxLength": 40,
-            "minLength": 3,
-            "pattern": "^[a-z0-9_]+$",
-            "title": "Reason",
-            "type": "string"
-          },
-          "status": {
-            "enum": [
-              "active",
-              "suspended",
-              "closed"
-            ],
-            "title": "Status",
-            "type": "string"
-          }
-        },
-        "required": [
-          "status",
-          "reason"
-        ],
-        "title": "ModerationIn",
-        "type": "object"
-      },
       "app__modules__businesses__schemas__verification__EvidenceIn": {
         "properties": {
           "media_ids": {
@@ -27300,173 +27801,6 @@
         "title": "QueueItemOut",
         "type": "object"
       },
-      "app__modules__community__schemas__AnswerIn": {
-        "properties": {
-          "body": {
-            "maxLength": 600,
-            "minLength": 2,
-            "title": "Body",
-            "type": "string"
-          }
-        },
-        "required": [
-          "body"
-        ],
-        "title": "AnswerIn",
-        "type": "object"
-      },
-      "app__modules__community__schemas__ModerationIn": {
-        "properties": {
-          "action": {
-            "enum": [
-              "hide",
-              "restore",
-              "dismiss"
-            ],
-            "title": "Action",
-            "type": "string"
-          },
-          "reason": {
-            "default": "",
-            "maxLength": 200,
-            "title": "Reason",
-            "type": "string"
-          }
-        },
-        "required": [
-          "action"
-        ],
-        "title": "ModerationIn",
-        "type": "object"
-      },
-      "app__modules__community__schemas__PhotoOut": {
-        "properties": {
-          "height": {
-            "title": "Height",
-            "type": "integer"
-          },
-          "url": {
-            "title": "Url",
-            "type": "string"
-          },
-          "width": {
-            "title": "Width",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "url",
-          "width",
-          "height"
-        ],
-        "title": "PhotoOut",
-        "type": "object"
-      },
-      "app__modules__community__schemas__QuestionOut": {
-        "properties": {
-          "answer": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AnswerOut"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "body": {
-            "title": "Body",
-            "type": "string"
-          },
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "mine": {
-            "title": "Mine",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "id",
-          "body",
-          "created_at",
-          "mine",
-          "answer"
-        ],
-        "title": "QuestionOut",
-        "type": "object"
-      },
-      "app__modules__community__schemas__ReportIn": {
-        "properties": {
-          "reason": {
-            "enum": [
-              "spam",
-              "scam",
-              "offensive",
-              "not_true",
-              "personal_data",
-              "other"
-            ],
-            "title": "Reason",
-            "type": "string"
-          },
-          "target_id": {
-            "format": "uuid",
-            "title": "Target Id",
-            "type": "string"
-          },
-          "target_kind": {
-            "enum": [
-              "question",
-              "answer",
-              "story"
-            ],
-            "title": "Target Kind",
-            "type": "string"
-          }
-        },
-        "required": [
-          "target_kind",
-          "target_id",
-          "reason"
-        ],
-        "title": "ReportIn",
-        "type": "object"
-      },
-      "app__modules__community__schemas__ReportOut": {
-        "properties": {
-          "acknowledged_at": {
-            "format": "date-time",
-            "title": "Acknowledged At",
-            "type": "string"
-          }
-        },
-        "required": [
-          "acknowledged_at"
-        ],
-        "title": "ReportOut",
-        "type": "object"
-      },
-      "app__modules__disputes__schemas__AnswerIn": {
-        "properties": {
-          "accept": {
-            "title": "Accept",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "accept"
-        ],
-        "title": "AnswerIn",
-        "type": "object"
-      },
       "app__modules__disputes__schemas__EventOut": {
         "properties": {
           "actor_kind": {
@@ -27533,201 +27867,6 @@
           "created_at"
         ],
         "title": "EventOut",
-        "type": "object"
-      },
-      "app__modules__intelligence__schemas__QuestionOut": {
-        "properties": {
-          "answers": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Answers",
-            "type": "array"
-          },
-          "id": {
-            "title": "Id",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "answers"
-        ],
-        "title": "QuestionOut",
-        "type": "object"
-      },
-      "app__modules__requests__schemas__PhotoOut": {
-        "properties": {
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "variants": {
-            "additionalProperties": {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            "title": "Variants",
-            "type": "object"
-          }
-        },
-        "required": [
-          "id",
-          "variants"
-        ],
-        "title": "PhotoOut",
-        "type": "object"
-      },
-      "app__modules__reviews__schemas__ReportIn": {
-        "properties": {
-          "note": {
-            "anyOf": [
-              {
-                "maxLength": 300,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Note"
-          },
-          "reason": {
-            "enum": [
-              "abuse",
-              "false_information",
-              "not_a_customer",
-              "personal_data",
-              "spam",
-              "scam",
-              "other"
-            ],
-            "title": "Reason",
-            "type": "string"
-          },
-          "subject_id": {
-            "format": "uuid",
-            "title": "Subject Id",
-            "type": "string"
-          },
-          "subject_type": {
-            "enum": [
-              "review",
-              "business"
-            ],
-            "title": "Subject Type",
-            "type": "string"
-          }
-        },
-        "required": [
-          "subject_type",
-          "subject_id",
-          "reason"
-        ],
-        "title": "ReportIn",
-        "type": "object"
-      },
-      "app__modules__reviews__schemas__ReportOut": {
-        "properties": {
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "handled_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Handled At"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "note": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Note"
-          },
-          "outcome": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Outcome"
-          },
-          "reason": {
-            "enum": [
-              "abuse",
-              "false_information",
-              "not_a_customer",
-              "personal_data",
-              "spam",
-              "scam",
-              "other"
-            ],
-            "title": "Reason",
-            "type": "string"
-          },
-          "status": {
-            "enum": [
-              "open",
-              "actioned",
-              "dismissed"
-            ],
-            "title": "Status",
-            "type": "string"
-          },
-          "subject_business_id": {
-            "format": "uuid",
-            "title": "Subject Business Id",
-            "type": "string"
-          },
-          "subject_id": {
-            "format": "uuid",
-            "title": "Subject Id",
-            "type": "string"
-          },
-          "subject_type": {
-            "enum": [
-              "review",
-              "business"
-            ],
-            "title": "Subject Type",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "subject_type",
-          "subject_id",
-          "subject_business_id",
-          "reason",
-          "note",
-          "status",
-          "outcome",
-          "created_at",
-          "handled_at"
-        ],
-        "title": "ReportOut",
         "type": "object"
       },
       "app__modules__reviews__schemas__ResolveIn": {
@@ -29594,7 +29733,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/app__modules__admin__schemas__ModerationIn"
+                "$ref": "#/components/schemas/ModerationIn"
               }
             }
           },
@@ -30448,7 +30587,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/app__modules__community__schemas__ModerationIn"
+                "$ref": "#/components/schemas/CommunityModerationIn"
               }
             }
           },
@@ -32248,7 +32387,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__reviews__schemas__ReportOut"
+                  "$ref": "#/components/schemas/ReportOut"
                 }
               }
             },
@@ -36263,7 +36402,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/app__modules__disputes__schemas__AnswerIn"
+                "$ref": "#/components/schemas/AnswerIn"
               }
             }
           },
@@ -41079,7 +41218,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/app__modules__community__schemas__AnswerIn"
+                "$ref": "#/components/schemas/ShopAnswerIn"
               }
             }
           },
@@ -45218,7 +45357,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/app__modules__community__schemas__ReportIn"
+                "$ref": "#/components/schemas/CommunityReportIn"
               }
             }
           },
@@ -45229,7 +45368,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__community__schemas__ReportOut"
+                  "$ref": "#/components/schemas/CommunityReportOut"
                 }
               }
             },
@@ -45305,7 +45444,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__community__schemas__QuestionOut"
+                  "$ref": "#/components/schemas/PublicQuestionOut"
                 }
               }
             },
@@ -46652,7 +46791,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/app__modules__intelligence__schemas__QuestionOut"
+                    "$ref": "#/components/schemas/QuestionOut"
                   },
                   "title": "Response Health Questions V1 Health Questions Get",
                   "type": "array"
@@ -49426,7 +49565,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/app__modules__disputes__schemas__AnswerIn"
+                "$ref": "#/components/schemas/AnswerIn"
               }
             }
           },
@@ -49895,6 +50034,50 @@
         "summary": "Follow a shop, a device model or a category (safe to repeat)",
         "tags": [
           "social"
+        ]
+      }
+    },
+    "/v1/me/home": {
+      "get": {
+        "operationId": "my_home_v1_me_home_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "rw",
+              "pattern": "^(rw|en|fr)$",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "What needs my attention",
+        "tags": [
+          "home"
         ]
       }
     },
@@ -57780,7 +57963,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/app__modules__reviews__schemas__ReportIn"
+                "$ref": "#/components/schemas/ReportIn"
               }
             }
           },
@@ -57791,7 +57974,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__reviews__schemas__ReportOut"
+                  "$ref": "#/components/schemas/ReportOut"
                 }
               }
             },

@@ -60,7 +60,7 @@ export function FleetHome() {
   });
   return (
     <main className={page}>
-      <h1 className="text-2xl font-bold">{t('fleet.title')}</h1>
+      <h1 className="rk-title">{t('fleet.title')}</h1>
       <p className="text-sm text-gray-600">{t('fleet.intro')}</p>
       <Problem error={mine.error ?? invites.error ?? answer.error} />
       {invites.data?.length ? (
@@ -79,7 +79,7 @@ export function FleetHome() {
       <ul className="space-y-2">
         {mine.data?.map((o) => (
           <li key={o.id}>
-            <Link href={`/fleet/${o.id}`} className="block rounded-lg border border-gray-200 p-3">
+            <Link href={`/fleet/${o.id}`} className="rk-card block rk-card-link">
               <span className="font-semibold">{o.name}</span>
               <span className="block text-sm text-gray-600">{t(`fleet.kinds.${o.kind}`)} · {t(`fleet.roles.${o.my_role}`)}</span>
             </Link>

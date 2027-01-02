@@ -9,8 +9,9 @@ import type { PublicReviews } from '@/features/reviews/public-reviews';
 import type { PublicNews } from '@/features/social/public-news';
 import { DukaView } from '@/features/duka/duka-view';
 import { buildJsonLd, buildMetadata, headTags, jsonLdString, type PublicBusiness } from '@/features/duka/meta';
-import { apiBaseUrl, siteUrl } from '@/lib/env';
+import { apiBaseUrl, publicApiUrl, siteUrl } from '@/lib/env';
 import { serverFetch } from '@/lib/server-fetch';
+import type { PublicStories } from '@/features/community/public-stories';
 
 /**
  * The public shop page ("Duka"). It is the only Pages Router route and ships NO JavaScript at all
@@ -33,6 +34,10 @@ interface Props {
   news: PublicNews | null;
   arrivals: PublicArrivals | null;
   drops: PublicArrivals | null;
+  tab?: 'shop' | 'posts';
+  stories?: PublicStories | null;
+  views?: Record<string, number>;
+  pixelBase?: string;
 }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params, query, req, res }) => {
@@ -43,6 +48,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
     clientId: 'web-ssr/0.1.0',
     fetch: serverFetch,
   });
+  const tab = query['tab'] === 'posts' ? 'posts' : 'shop';
   const cursor = typeof query['cursor'] === 'string' ? query['cursor'] : undefined;
   const [result, itemsResult, reviewsResult, newsResult, arrivalsResult, dropsResult] = await Promise.all([
     client.GET('/v1/public/businesses/{slug}', { params: { path: { slug }, query: { lang: locale as 'rw' } } }),
@@ -50,10 +56,16 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
     client.GET('/v1/public/businesses/{slug}/items', { params: { path: { slug }, query: { lang: locale as 'rw', limit: 12, ...(cursor ? { cursor } : {}) } } }).catch(() => null),
     client.GET('/v1/public/businesses/{slug}/reviews', { params: { path: { slug }, query: { limit: 5 } } }).catch(() => null),
     // 404 while the feature is off: the page then has no news section and no follow link.
-    client.GET('/v1/public/businesses/{slug}/posts', { params: { path: { slug }, query: { lang: locale as 'rw', limit: 3 } } }).catch(() => null),
+    client.GET('/v1/public/businesses/{slug}/posts', { params: { path: { slug }, query: { lang: locale as 'rw', limit: tab === 'posts' ? 12 : 3 } } }).catch(() => null),
     client.GET('/v1/public/businesses/{slug}/arrivals', { params: { path: { slug }, query: { lang: locale as 'rw', limit: 4 } } }).catch(() => null),
     client.GET('/v1/public/businesses/{slug}/arrivals', { params: { path: { slug }, query: { lang: locale as 'rw', limit: 3, upcoming: true } } }).catch(() => null),
   ]);
+  const [storiesResult, viewsResult] = tab === 'posts'
+    ? await Promise.all([
+        client.GET('/v1/public/businesses/{slug}/stories', { params: { path: { slug }, query: { lang: locale as 'rw' } } }).catch(() => null),
+        client.GET('/v1/public/businesses/{slug}/post-views', { params: { path: { slug } } }).catch(() => null),
+      ])
+    : [null, null];
   const items = itemsResult?.data?.items ?? [];
   const nextCursor = itemsResult?.data?.next_cursor ?? null;
   const reviews = reviewsResult?.data ?? null;
@@ -83,10 +95,10 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
   }
   res.setHeader('Vary', 'Host, Cookie, Accept-Language');
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
-  return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: result.data, items, nextCursor, reviews, news, arrivals, drops } };
+  return { props: { locale, siteUrl: siteUrl(), nowIso: new Date().toISOString(), biz: result.data, items, nextCursor, reviews, news, arrivals, drops, tab, stories: storiesResult?.data ?? null, views: viewsResult?.data?.counts ?? {}, pixelBase: publicApiUrl() } };
 };
 
-export default function DukaPage({ locale, siteUrl: origin, nowIso, biz, items, nextCursor, reviews, news, arrivals, drops }: Props) {
+export default function DukaPage({ locale, siteUrl: origin, nowIso, biz, items, nextCursor, reviews, news, arrivals, drops, tab = 'shop', stories = null, views = {}, pixelBase }: Props) {
   const m = messages[locale as keyof typeof messages] ?? messages.rw;
   const t = (key: string, values?: Record<string, string | number>) => translate(m, key, values);
 
@@ -116,14 +128,14 @@ export default function DukaPage({ locale, siteUrl: origin, nowIso, biz, items, 
         <title>{meta.title}</title>
         {thin ? <meta name="robots" content="noindex, follow" /> : null}
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#0F5C63" />
+        <meta name="theme-color" content="#17130F" />
         {headTags(meta).map(({ tag, attrs }) => {
           const key = `${tag}:${attrs['name'] ?? attrs['property'] ?? attrs['rel']}`;
           return tag === 'meta' ? <meta key={key} {...attrs} /> : <link key={key} {...(attrs as { rel: string; href: string })} />;
         })}
       </Head>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(buildJsonLd(biz, origin)) }} />
-      <DukaView biz={biz} t={t} locale={locale} now={new Date(nowIso)} items={items} nextCursor={nextCursor} reviews={reviews} news={news} arrivals={arrivals} drops={drops} />
+      <DukaView biz={biz} t={t} locale={locale} now={new Date(nowIso)} items={items} nextCursor={nextCursor} reviews={reviews} news={news} arrivals={arrivals} drops={drops} tab={tab} stories={stories} views={views} pixelBase={pixelBase} />
     </>
   );
 }

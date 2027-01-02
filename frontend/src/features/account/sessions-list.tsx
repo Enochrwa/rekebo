@@ -36,12 +36,12 @@ export function SessionsList() {
 
   return (
     <section aria-labelledby="sessions-h" className="space-y-3">
-      <h2 id="sessions-h" className="text-lg font-semibold">
+      <h2 id="sessions-h" className="rk-section-title">
         {t('account.sessions.title')}
       </h2>
       <p className="text-sm text-gray-600">{t('account.sessions.intro')}</p>
       {sessions.isError ? <Alert kind="error">{t('errors.generic')}</Alert> : null}
-      <ul className="divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white">
+      <ul className="divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white">
         {rows.map((s) => (
           <li key={s.id} className="flex items-center justify-between gap-3 p-3">
             <div>

@@ -203,3 +203,19 @@ async def new_for_shop(session: AsyncSession, business_id: UUID) -> int:
         )
     )
     return int(rows.scalar_one())
+
+
+async def waiting_mine(
+    session: AsyncSession, customer_ref: str, *, now: datetime, limit: int
+) -> tuple[list[ServiceRequest], int]:
+    """Requests still waiting for a decision (not approved, cancelled or expired), newest first."""
+    where = (
+        ServiceRequest.customer_ref == customer_ref,
+        ServiceRequest.status.in_(("open", "matched", "unmatched")),
+        ServiceRequest.expires_at > now,
+    )
+    rows = await session.execute(
+        select(ServiceRequest).where(*where).order_by(ServiceRequest.id.desc()).limit(limit)
+    )
+    total = await session.execute(select(func.count()).select_from(ServiceRequest).where(*where))
+    return list(rows.scalars()), int(total.scalar_one())

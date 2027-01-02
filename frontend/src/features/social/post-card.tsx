@@ -12,7 +12,7 @@ export function Photos({ photos }: { photos: Post['photos'] }) {
     <ul className="flex gap-2 overflow-x-auto">
       {photos.map((p) => (
         <li key={p.id} className="shrink-0">
-          <img src={pickVariant(p.variants, ['w480'])?.url} alt="" loading="lazy" className="h-40 w-52 rounded-lg bg-gray-100 object-cover" />
+          <img src={pickVariant(p.variants, ['w480'])?.url} alt="" loading="lazy" className="h-40 w-52 rounded-2xl bg-gray-100 object-cover" />
         </li>
       ))}
     </ul>

@@ -19,7 +19,7 @@ function LoginInner() {
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center p-6">
+    <main className="rk-page flex min-h-dvh flex-col justify-center">
       <Suspense>
         <LoginInner />
       </Suspense>
