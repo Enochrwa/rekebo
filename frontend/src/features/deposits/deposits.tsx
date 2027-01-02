@@ -15,7 +15,7 @@ type Deposit = components['schemas']['DepositOut'];
 type Milestone = Deposit['milestone'];
 
 const BUSY: Deposit['state'][] = ['paying', 'releasing', 'refunding'];
-const INPUT = 'mt-1 min-h-12 w-full rounded-lg border border-gray-300 px-3';
+const INPUT = 'mt-1 rk-input';
 const when = (iso: string) => new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
 
 /** One key per distinct action, kept until it succeeds, so a retry never moves money twice. */
@@ -83,7 +83,7 @@ function CustomerDeposit({ d, refresh }: { d: Deposit; refresh: () => Promise<un
   });
 
   return (
-    <li className="space-y-2 rounded-lg border border-gray-200 p-3">
+    <li className="rk-card space-y-2">
       <DepositSummary d={d} />
       <Problem error={act.error ?? check.error} />
       {d.failure_code ? <Alert kind="error">{tt(`failed.${d.failure_code}` as never)}</Alert> : null}
@@ -150,7 +150,7 @@ function ShopDeposit({ businessId, d, refresh }: { businessId: string; d: Deposi
     onSuccess: async () => { setAmount(''); await refresh(); },
   });
   return (
-    <li className="space-y-2 rounded-lg border border-gray-200 p-3">
+    <li className="rk-card space-y-2">
       <DepositSummary d={d} />
       <Problem error={act.error} />
       {d.can_cancel ? <Button variant="ghost" loading={act.isPending} onClick={() => act.mutate('cancel')}>{tt('cancel')}</Button> : null}
@@ -185,7 +185,7 @@ function AskForm({ businessId, ticketId, limits, bps, blocked, refresh }: { busi
     onSuccess: async () => { setAmount(''); setNote(''); await refresh(); },
   });
   return (
-    <fieldset className="space-y-2 rounded-lg bg-gray-50 p-3">
+    <fieldset className="rk-panel space-y-2">
       <legend className="font-semibold">{tt('request')}</legend>
       {open.map((m) => (
         <label key={m} className="flex min-h-12 items-center gap-2 text-sm">
@@ -250,7 +250,7 @@ export function DepositStatement({ businessId }: { businessId: string }) {
         ))}
       </dl>
       {v.items.length === 0 ? <p className="text-sm text-gray-600">{tt('none')}</p> : null}
-      <ul className="space-y-2">{v.items.map((d) => <li key={d.id} className="rounded-lg border border-gray-200 p-3"><DepositSummary d={d} /></li>)}</ul>
+      <ul className="space-y-2">{v.items.map((d) => <li key={d.id} className="rk-card"><DepositSummary d={d} /></li>)}</ul>
     </section>
   );
 }

@@ -26,14 +26,14 @@ export function PhonesPanel() {
   if (phones.isLoading) return null;
   return (
     <section aria-labelledby="phones-h" className="space-y-3">
-      <h2 id="phones-h" className="text-xl font-semibold">{t('title')}</h2>
+      <h2 id="phones-h" className="rk-section-title">{t('title')}</h2>
       <p className="text-gray-700">{t('intro')}</p>
       {phones.isError || remove.isError ? <Alert kind="error">{t('error')}</Alert> : null}
       {remove.isSuccess ? <Alert kind="success">{t('removed')}</Alert> : null}
       {phones.data && phones.data.length === 0 ? <p className="text-gray-600">{t('empty')}</p> : null}
       <ul className="space-y-2">
         {(phones.data ?? []).map((phone) => (
-          <li key={phone.id} className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 p-3">
+          <li key={phone.id} className="rk-card flex items-center justify-between gap-3">
             <span>
               <span className="block font-medium">{t(phone.platform)}</span>
               <span className="block text-sm text-gray-600">{t('lastSeen', { date: format.dateTime(new Date(phone.last_seen_at), { dateStyle: 'medium' }) })}</span>

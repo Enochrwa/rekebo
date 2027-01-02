@@ -44,7 +44,7 @@ export function GuestGate({ onVerified, prompt }: { onVerified: (guestToken: str
     }
   }
   return (
-    <div role="dialog" aria-modal="false" aria-label={prompt} className="space-y-3 rounded-lg border border-teal-600 p-3">
+    <div role="dialog" aria-modal="false" aria-label={prompt} className="rk-card rk-card-strong space-y-3">
       <p className="font-semibold">{prompt}</p>
       <p className="text-sm">{tq('verifyHelp')}</p>
       <Field label={tq('phone')} type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setSent(false); }} />

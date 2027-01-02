@@ -1,5 +1,6 @@
 'use client';
 
+import { EmptyState } from '@/components/ui/states';
 import { unwrap, type components } from '@rekebo/api-client';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
@@ -116,14 +117,14 @@ export function NoticeList() {
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
     <section aria-labelledby="notices-h" className="space-y-3">
-      <h1 id="notices-h" className="text-2xl font-bold">{t('notices.title')}</h1>
+      <h1 id="notices-h" className="rk-title">{t('notices.title')}</h1>
       {list.isError ? <Alert kind="error">{t('errors.generic')}</Alert> : null}
-      {list.isSuccess && items.length === 0 ? <p className="text-gray-600">{t('notices.empty')}</p> : null}
+      {list.isSuccess && items.length === 0 ? <EmptyState title={t('notices.empty')} /> : null}
       {items.some((n) => !n.read) ? <Button variant="ghost" onClick={() => readAll.mutate()}>{t('notices.markAll')}</Button> : null}
       <ul className="space-y-2">
         {items.map((n) => (
           <li key={n.id}>
-            <Link href={noticeHref(n)} onClick={() => { if (!n.read) readOne.mutate(n.id); }} className={`block rounded-lg border p-3 ${n.read ? 'border-gray-200' : 'border-teal-600 bg-teal-50 font-semibold'}`}>
+            <Link href={noticeHref(n)} onClick={() => { if (!n.read) readOne.mutate(n.id); }} className={`rk-card rk-card-link block ${n.read ? '' : 'rk-card-strong font-semibold'}`}>
               {n.read ? null : <span className="sr-only">{t('notices.unread')}: </span>}
               {t(`notices.kinds.${n.kind.replace('.', '_')}${n.kind === 'message.new' ? (n.params['business_id'] ? '_shop' : '_customer') : ''}`, {
                 code: String(n.params['code'] ?? ''), customers: String(n.params['customers'] ?? ''), item: String(n.params['item'] ?? ''), district: String(n.params['district'] ?? ''),
@@ -161,17 +162,17 @@ function PreferencesForm({ initial }: { initial: Prefs }) {
   });
   const set = (patch: Partial<Prefs>) => { save.reset(); setValue((v) => ({ ...v, ...patch })); };
   const toggle = <T,>(list: T[], item: T, on: boolean): T[] => (on ? [...list.filter((x) => x !== item), item] : list.filter((x) => x !== item));
-  const timeClass = 'min-h-12 rounded-lg border border-gray-300 px-3';
+  const timeClass = 'rk-input';
   return (
     <section aria-labelledby="prefs-h" className="space-y-3">
-      <h2 id="prefs-h" className="text-lg font-semibold">{t('notices.prefsTitle')}</h2>
+      <h2 id="prefs-h" className="rk-section-title">{t('notices.prefsTitle')}</h2>
       <p className="text-sm text-gray-600">{t('notices.prefsIntro')}</p>
       {(['whatsapp', 'sms'] as const).map((c) => (
         <Checkbox key={c} label={t(`notices.${c}`)} checked={value.opted_in?.includes(c) ?? false} onChange={(e) => set({ opted_in: toggle(value.opted_in ?? [], c, e.target.checked) })} />
       ))}
       <label className="block space-y-1 text-sm">
         {t('notices.first')}
-        <select className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3" value={value.channel_order?.[0] ?? 'whatsapp'} onChange={(e) => { const first = e.target.value as Channel; set({ channel_order: [first, first === 'whatsapp' ? 'sms' : 'whatsapp'] }); }}>
+        <select className="rk-input" value={value.channel_order?.[0] ?? 'whatsapp'} onChange={(e) => { const first = e.target.value as Channel; set({ channel_order: [first, first === 'whatsapp' ? 'sms' : 'whatsapp'] }); }}>
           <option value="whatsapp">{t('notices.whatsapp')}</option>
           <option value="sms">{t('notices.sms')}</option>
         </select>

@@ -48,14 +48,14 @@ function AdminFrame({ children }: { children: ReactNode }) {
   const t = useTranslations();
   const { user } = useAuthState();
   const path = usePathname() ?? '';
-  if (!isStaff(user?.roles)) return <main className="mx-auto max-w-md p-6"><Alert kind="error">{t('admin.forbidden')}</Alert></main>;
+  if (!isStaff(user?.roles)) return <main className="rk-page"><Alert kind="error">{t('admin.forbidden')}</Alert></main>;
   const items = SECTIONS.filter((s) => can(user?.roles, s.perm));
   return (
     <div className="mx-auto max-w-4xl">
       <nav aria-label={t('admin.title')} className="flex gap-1 overflow-x-auto px-4 pt-3">
         {items.map((s) => {
           const active = s.href === '/admin' ? path === s.href : path.startsWith(s.href);
-          return <Link key={s.key} href={s.href} aria-current={active ? 'page' : undefined} className={`flex min-h-12 shrink-0 items-center rounded-lg px-4 text-sm font-medium ${active ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-800'}`}>{t(`admin.nav.${s.key}`)}</Link>;
+          return <Link key={s.key} href={s.href} aria-current={active ? 'page' : undefined} className={`flex min-h-12 shrink-0 items-center rounded-2xl px-4 text-sm font-medium ${active ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-800'}`}>{t(`admin.nav.${s.key}`)}</Link>;
         })}
       </nav>
       <MfaGate>{children}</MfaGate>

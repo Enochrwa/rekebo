@@ -56,7 +56,7 @@ export function Feed() {
   const following = feed.data?.pages[0]?.following ?? 0;
   return (
     <section className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('social.feedTitle')}</h1>
+      <h1 className="rk-title">{t('social.feedTitle')}</h1>
       <p className="flex gap-4 text-sm">
         <Link href="/me/following" className="text-teal-700 underline">{t('social.manage')}</Link>
         <Link href="/me/offers" className="text-teal-700 underline">{t('social.offersLink')}</Link>

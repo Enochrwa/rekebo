@@ -9,7 +9,7 @@ export function Timeline({ events, t }: { events: readonly PassportEvent[]; t: T
       {events.map((e) => {
         const lines = detailLines(e, t);
         return (
-          <li key={e.id} className={`rounded-lg border p-3 ${e.corrected ? 'border-gray-200 bg-gray-50 text-gray-500' : 'border-gray-200'}`}>
+          <li key={e.id} className={`rounded-2xl border p-3 ${e.corrected ? 'border-gray-200 bg-gray-50 text-gray-500' : 'border-gray-200'}`}>
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold">{t(`passport.event.${e.type}`)}</span>
               <TruthLabel kind={e.truth_label} label={t(`passport.truth.${e.truth_label}`)} />
@@ -30,7 +30,7 @@ export function Timeline({ events, t }: { events: readonly PassportEvent[]; t: T
 
 export function ChainBadge({ chain, t }: { chain: { verified: boolean; events: number }; t: T }) {
   return (
-    <p role="status" className={`rounded-lg p-3 text-sm font-medium ${chain.verified ? 'bg-teal-50 text-teal-900' : 'bg-red-50 text-danger'}`}>
+    <p role="status" className={`rounded-2xl p-3 text-sm font-medium ${chain.verified ? 'bg-teal-50 text-teal-900' : 'bg-red-50 text-danger'}`}>
       {chain.verified ? t('passport.detail.chainOk') : t('passport.detail.chainBad')} <span className="font-normal">({t('passport.detail.chainCount', { n: chain.events })})</span>
     </p>
   );

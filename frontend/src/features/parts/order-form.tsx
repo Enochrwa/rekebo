@@ -52,7 +52,7 @@ export function OrderForm({ businessId, categoryId, modelId, partIds, defaultTit
     if (ready) send.mutate();
   };
   return (
-    <form onSubmit={submit} className="space-y-3 rounded-lg border border-teal-600 p-3" aria-label={t('new')}>
+    <form onSubmit={submit} className="rk-card rk-card-strong space-y-3" aria-label={t('new')}>
       <h2 className="font-semibold">{t('new')}</h2>
       <p className="text-sm text-gray-600">{hint}</p>
       {categoryId ? null : <p className="text-sm text-gray-600">{t('needCategory')}</p>}

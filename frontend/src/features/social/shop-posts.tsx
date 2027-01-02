@@ -41,8 +41,8 @@ function Composer({ businessId, onDone }: { businessId: string; onDone: () => vo
     },
   });
   return (
-    <form className="space-y-3 rounded-lg border border-gray-200 p-3" onSubmit={(e) => { e.preventDefault(); publish.mutate(); }}>
-      <h2 className="text-lg font-semibold">{t('social.posts.new')}</h2>
+    <form className="rk-card space-y-3" onSubmit={(e) => { e.preventDefault(); publish.mutate(); }}>
+      <h2 className="rk-section-title">{t('social.posts.new')}</h2>
       <label className={label}>{t('social.posts.type')}
         <select className={input} value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}>
           <option value="update">{t('social.update')}</option>
@@ -92,7 +92,7 @@ function SendOffer({ businessId, postId, onDone }: { businessId: string; postId:
   if (!open) return <Button variant="secondary" onClick={() => setOpen(true)}>{t('social.posts.send')}</Button>;
   const p = preview.data;
   return (
-    <div className="space-y-2 rounded-lg bg-gray-50 p-3 text-sm">
+    <div className="rk-panel space-y-2 text-sm">
       <Problem error={preview.error ?? send.error} />
       {p ? (
         <>
@@ -156,7 +156,7 @@ export function ShopPosts({ businessId, manage }: { businessId: string; manage: 
   const items = posts.data?.pages.flatMap((p) => p.items) ?? [];
   return (
     <section className="space-y-4">
-      <h2 className="text-xl font-bold">{t('social.posts.title')}</h2>
+      <h2 className="rk-section-title">{t('social.posts.title')}</h2>
       {first ? <p className="text-sm text-gray-600">{t('social.followers', { count: first.followers })}</p> : null}
       <Problem error={posts.error} />
       {first && manage ? (first.can_post ? <Composer businessId={businessId} onDone={refresh} /> : <Alert>{t('social.posts.needVerified')}</Alert>) : null}

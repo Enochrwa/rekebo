@@ -52,8 +52,8 @@ export function ClaimsList() {
       {claims.isSuccess && claims.data.length === 0 ? <p className="text-gray-600">{t('claims.empty')}</p> : null}
       <ul className="space-y-3">
         {(claims.data ?? []).map((c) => (
-          <li key={c.id} className="space-y-3 rounded-lg border border-gold-500 bg-gold-50 p-4">
-            <h2 className="text-lg font-semibold">{c.business_name}</h2>
+          <li key={c.id} className="space-y-3 rounded-2xl border border-gold-500 bg-gold-50 p-4">
+            <h2 className="rk-section-title">{c.business_name}</h2>
             <p className="text-sm text-gray-800">{t('claims.explain', { name: c.business_name })}</p>
             <p className="text-sm text-gray-600">{t('claims.expires', { date: fmt(c.expires_at) })}</p>
             <Link href={`/${c.business_slug}`} className="text-sm text-teal-700 underline">{t('shop.view')}</Link>
@@ -75,9 +75,9 @@ export function ClaimsBanner() {
   const n = claims.data?.length ?? 0;
   if (n === 0) return null;
   return (
-    <section aria-label={t('claims.title')} className="space-y-2 rounded-lg border-2 border-gold-500 bg-gold-50 p-4">
+    <section aria-label={t('claims.title')} className="space-y-2 rounded-2xl border-2 border-gold-500 bg-gold-50 p-4">
       <p className="font-semibold">{t('claims.banner', { count: n })}</p>
-      <Link href="/me/claims" className="flex min-h-12 items-center justify-center rounded-lg bg-teal-600 font-semibold text-white">{t('claims.review')}</Link>
+      <Link href="/me/claims" className="rk-btn rk-btn-primary">{t('claims.review')}</Link>
     </section>
   );
 }

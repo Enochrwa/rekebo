@@ -31,13 +31,13 @@ export function ShopTools({ businessId, initialTier = 'none', initialStatus = 'a
   const e1 = tierMut.error ? problemRef(tierMut.error) : null;
   const e2 = statusMut.error ? problemRef(statusMut.error) : null;
   return (
-    <section aria-labelledby="tools-h" className="space-y-6 rounded-lg border border-gray-200 bg-white p-4">
-      <h2 id="tools-h" className="text-lg font-semibold">{t('admin.tools.title')}</h2>
+    <section aria-labelledby="tools-h" className="rk-card space-y-6">
+      <h2 id="tools-h" className="rk-section-title">{t('admin.tools.title')}</h2>
       {can(user?.roles, 'verification.grant') ? (
         <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (validReason(toReasonCode(tierReason))) tierMut.mutate(); }}>
           <h3 className="font-medium">{t('admin.tools.tier')}</h3>
           <label className="block space-y-1 text-sm font-medium">{t('admin.tools.newTier')}
-            <select value={tier} onChange={(e) => setTier(e.target.value)} className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-2 text-base font-normal">{tiers.map((x) => <option key={x} value={x}>{t(`duka.tier.${x}`)}</option>)}</select>
+            <select value={tier} onChange={(e) => setTier(e.target.value)} className="rk-input">{tiers.map((x) => <option key={x} value={x}>{t(`duka.tier.${x}`)}</option>)}</select>
           </label>
           <Field label={t('admin.tools.reason')} hint={t('admin.tools.reasonHint')} value={tierReason} onChange={(e) => setTierReason(e.target.value)} />
           {e1 ? <Alert kind="error">{t(e1.key, e1.values)}</Alert> : null}
@@ -49,7 +49,7 @@ export function ShopTools({ businessId, initialTier = 'none', initialStatus = 'a
         <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (validReason(toReasonCode(statusReason))) statusMut.mutate(); }}>
           <h3 className="font-medium">{t('admin.tools.moderation')}</h3>
           <label className="block space-y-1 text-sm font-medium">{t('admin.tools.status')}
-            <select value={status} onChange={(e) => setStatus(e.target.value)} className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-2 text-base font-normal">{STATUSES.map((x) => <option key={x} value={x}>{t(`admin.tools.statuses.${x}`)}</option>)}</select>
+            <select value={status} onChange={(e) => setStatus(e.target.value)} className="rk-input">{STATUSES.map((x) => <option key={x} value={x}>{t(`admin.tools.statuses.${x}`)}</option>)}</select>
           </label>
           <Field label={t('admin.tools.reason')} hint={t('admin.tools.reasonHint')} value={statusReason} onChange={(e) => setStatusReason(e.target.value)} />
           {e2 ? <Alert kind="error">{t(e2.key, e2.values)}</Alert> : null}

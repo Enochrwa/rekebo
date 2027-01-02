@@ -1,5 +1,6 @@
 'use client';
 
+import { Journey } from '@/components/ui/journey';
 import { TicketCommission } from '@/features/commission/shop';
 import { ShopTicketDeposits } from '@/features/deposits/deposits';
 import { unwrap } from '@rekebo/api-client';
@@ -7,6 +8,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useState } from 'react';
+import { LoadingState } from '@/components/ui/states';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useAuthManager } from '@/features/auth/auth-provider';
@@ -19,7 +21,7 @@ import { apiLang } from '@/lib/public-client';
 import { AssignTechnician } from './assign';
 import { ShopTicketDevice } from '@/features/devices/shop-device';
 import { ShopOpenDispute } from '@/features/disputes/shop-disputes';
-import { CANCEL_REASONS, dateLabel, isFinal, primaryStep, progress, STAGES, stageFor, type CancelReason, type Stage, type Ticket } from './lib';
+import { CANCEL_REASONS, dateLabel, isFinal, primaryStep, PROGRESS, progress, STAGES, stageFor, type CancelReason, type Stage, type Ticket } from './lib';
 
 type Filter = 'active' | 'ready' | 'done' | 'all';
 const FILTERS: Filter[] = ['active', 'ready', 'done', 'all'];
@@ -27,8 +29,8 @@ const FILTERS: Filter[] = ['active', 'ready', 'done', 'all'];
 export function ProgressBar({ status }: { status: Ticket['status'] }) {
   const pct = Math.round(progress(status) * 100);
   return (
-    <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} className="h-2 w-full overflow-hidden rounded-full bg-gray-200">
-      <div className={`h-full ${status === 'cancelled' ? 'bg-gray-400' : 'bg-teal-600'}`} style={{ width: `${pct}%` }} />
+    <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+      <Journey done={status === 'cancelled' ? 0 : Math.round(progress(status) * (PROGRESS.length - 1)) + 1} total={PROGRESS.length} />
     </div>
   );
 }
@@ -46,18 +48,18 @@ export function ShopRepairs({ businessId }: { businessId: string }) {
   });
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
-    <main className="space-y-4 p-6 pb-16">
-      <h2 className="text-lg font-semibold">{tt('title')}</h2>
+    <main className="rk-page">
+      <h2 className="rk-section-title">{tt('title')}</h2>
       <div role="tablist" aria-label={tt('title')} className="flex gap-1 overflow-x-auto">
         {FILTERS.map((f) => (
-          <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)} className={`min-h-12 shrink-0 rounded-lg px-4 text-sm font-medium ${filter === f ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-800'}`}>{tt(`filters.${f}`)}</button>
+          <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)} className="rk-choice shrink-0">{tt(`filters.${f}`)}</button>
         ))}
       </div>
       {list.isSuccess && items.length === 0 ? <p className="text-gray-600">{tt('emptyShop')}</p> : null}
       <ul className="space-y-2">
         {items.map((r) => (
           <li key={r.id}>
-            <Link href={`/shop/${businessId}/repairs/${r.id}`} className="block space-y-2 rounded-lg border border-gray-200 p-3">
+            <Link href={`/shop/${businessId}/repairs/${r.id}`} className="rk-card block space-y-2 rk-card-link">
               <span className="flex items-start justify-between gap-2">
                 <span className="font-semibold">{r.item}</span>
                 <span className="text-sm text-gray-600">#{r.public_code}</span>
@@ -101,7 +103,7 @@ export function EvidenceGrid({ evidence, onRemove }: { evidence: Ticket['evidenc
         const v = pickVariant(e.variants, ['w480', 'w1600']);
         return (
           <li key={e.id} className="relative space-y-1">
-            {v ? <a href={(e.variants['w1600'] ?? v).url} target="_blank" rel="noopener noreferrer"><img src={v.url} alt={e.caption ?? tt(`stages.${e.stage}`)} className="aspect-square w-full rounded-lg border border-gray-200 object-cover" /></a> : <div className="aspect-square rounded-lg bg-gray-100" />}
+            {v ? <a href={(e.variants['w1600'] ?? v).url} target="_blank" rel="noopener noreferrer"><img src={v.url} alt={e.caption ?? tt(`stages.${e.stage}`)} className="aspect-square w-full rounded-2xl border border-gray-200 object-cover" /></a> : <div className="aspect-square rounded-2xl bg-gray-100" />}
             <span className="block text-xs text-gray-600">{tt(`stages.${e.stage}`)}</span>
             {onRemove ? <button type="button" aria-label={tt('evidence.remove')} onClick={() => onRemove(e.id)} className="absolute -right-1 -top-1 grid size-8 place-items-center rounded-full bg-danger text-white">×</button> : null}
           </li>
@@ -153,28 +155,28 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
     onSuccess: refresh,
   });
 
-  if (ticket.isError) return <main className="p-6"><Alert kind="error">{tr('problems.ticket.not_found')}</Alert></main>;
+  if (ticket.isError) return <main className="rk-page"><Alert kind="error">{tr('problems.ticket.not_found')}</Alert></main>;
   const x = ticket.data?.t;
-  if (!x) return <div role="status" aria-busy="true" className="p-6 text-gray-600">…</div>;
+  if (!x) return <div className="rk-page"><LoadingState label="…" /></div>;
   const final = isFinal(x.status);
   const steps = x.next_steps ?? [];
   const primary = primaryStep(steps);
   const failed = move.error ?? handover.error ?? attach.error ?? remove.error;
   return (
-    <main className="space-y-5 p-6 pb-16">
+    <main className="rk-page">
       <header className="space-y-1">
         <Link href={`/shop/${businessId}/repairs`} className="text-sm text-teal-700 underline">{tt('title')}</Link>
-        <h2 className="text-xl font-semibold">{x.item}</h2>
+        <h2 className="rk-section-title">{x.item}</h2>
         <p className="text-sm text-gray-600">#{x.public_code} · {money(x.total_amount, x.currency)}{x.walk_in ? ` · ${tr('quotes.walkIn.title')}` : ''}</p>
       </header>
       <ProgressBar status={x.status} />
-      <p className="text-lg font-semibold" aria-live="polite">{tt(`status.${x.status}`)}{x.overdue ? ` · ${tt('overdue')}` : ''}</p>
+      <p className="rk-section-title" aria-live="polite">{tt(`status.${x.status}`)}{x.overdue ? ` · ${tt('overdue')}` : ''}</p>
       {x.status === 'cancelled' && x.cancel_reason ? <p className="text-sm text-gray-700">{tt('cancelledBecause', { reason: tt(`cancelReasons.${x.cancel_reason}`) })}</p> : null}
 
       {!final ? (
         <section className="space-y-2" aria-label={tt('next')}>
           <label className="block text-sm font-medium" htmlFor="note">{tt('note')}</label>
-          <input id="note" value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} className="min-h-12 w-full rounded-lg border border-gray-300 px-3" />
+          <input id="note" value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} className="rk-input" />
           {x.status === 'ready' ? (
             x.handed_over_at ? <Alert kind="info">{tt('handover.waiting')}</Alert> : (
               <>
@@ -191,7 +193,7 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
           ))}
           {steps.includes('cancelled') ? (
             cancelling ? (
-              <div className="space-y-2 rounded-lg border border-gray-300 p-3">
+              <div className="space-y-2 rounded-2xl border border-gray-300 p-3">
                 <p className="font-medium">{tt('cancelReasonTitle')}</p>
                 <div role="radiogroup" className="space-y-1">
                   {CANCEL_REASONS.map((r) => (
@@ -214,12 +216,12 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
       <TicketCommission businessId={businessId} ticketId={ticketId} />
 
       <section aria-labelledby="ev-h" className="space-y-3">
-        <h3 id="ev-h" className="text-lg font-semibold">{tt('evidence.title')}</h3>
+        <h3 id="ev-h" className="rk-section-title">{tt('evidence.title')}</h3>
         <EvidenceGrid evidence={x.evidence} {...(final ? {} : { onRemove: (id: string) => remove.mutate(id) })} />
         {!final ? (
-          <div className="space-y-2 rounded-lg border border-gray-200 p-3">
+          <div className="rk-card space-y-2">
             <label className="block text-sm font-medium" htmlFor="stage">{tt('evidence.stage')}</label>
-            <select id="stage" value={stage ?? stageFor(x.status)} onChange={(e) => setStage(e.target.value as Stage)} className="min-h-12 w-full rounded-lg border border-gray-300 px-3">
+            <select id="stage" value={stage ?? stageFor(x.status)} onChange={(e) => setStage(e.target.value as Stage)} className="rk-input">
               {STAGES.map((s) => <option key={s} value={s}>{tt(`stages.${s}`)}</option>)}
             </select>
             <MultiPhoto auth={auth} purpose="evidence" value={photos} onChange={setPhotos} max={8} capture label={tt('evidence.add')} hint={tt('evidence.hint')} />
@@ -230,7 +232,7 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
 
       {x.status === 'ready' || x.status === 'collected' ? <CardLinks path={`/v1/businesses/${businessId}/tickets/${ticketId}/warranty-card`} getHeaders={async (): Promise<Record<string, string>> => { const tok = await auth.getAccessToken(); return tok ? { Authorization: `Bearer ${tok}` } : {}; }} /> : null}
       {x.review ? (
-        <section aria-labelledby="rv-h" className="space-y-1 rounded-lg bg-gray-50 p-3">
+        <section aria-labelledby="rv-h" className="rk-panel space-y-1">
           <h3 id="rv-h" className="font-semibold">{tr('reviews.title')}</h3>
           <p>{tr('reviews.stars', { n: x.review.rating })}</p>
           {x.review.body ? <p className="whitespace-pre-wrap text-sm">{x.review.body}</p> : null}
@@ -238,7 +240,7 @@ export function ShopRepairDetail({ businessId, ticketId }: { businessId: string;
         </section>
       ) : null}
       <section aria-labelledby="hist-h" className="space-y-2">
-        <h3 id="hist-h" className="text-lg font-semibold">{tt('history')}</h3>
+        <h3 id="hist-h" className="rk-section-title">{tt('history')}</h3>
         <EventList events={x.events} viewer="shop" />
       </section>
       {failed ? <Alert kind="error">{tr(problemRef(failed).key as never)}</Alert> : null}
@@ -264,7 +266,7 @@ export function CardLinks({ path, getHeaders }: { path: string; getHeaders: () =
   }
   return (
     <section aria-labelledby="card-h" className="space-y-2">
-      <h3 id="card-h" className="text-lg font-semibold">{tt('card.title')}</h3>
+      <h3 id="card-h" className="rk-section-title">{tt('card.title')}</h3>
       <p className="text-sm text-gray-600">{tt('card.note')}</p>
       <div className="grid grid-cols-2 gap-2">
         <Button variant="secondary" onClick={() => void open('png')}>{tt('card.png')}</Button>

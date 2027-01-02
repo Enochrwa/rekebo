@@ -19,7 +19,7 @@ export function LinkDevice({ requestId }: { requestId: string }) {
   const qc = useQueryClient();
   const key = ['request-device', requestId];
   const linked = useQuery({ enabled: signedIn, queryKey: key, retry: false, queryFn: async () => unwrap(await auth.client.GET('/v1/me/requests/{request_id}/device', { params: { path: { request_id: requestId } } })) });
-  const mine = useQuery({ enabled: signedIn, queryKey: ['me', 'devices'], queryFn: async () => unwrap(await auth.client.GET('/v1/me/devices', { params: { query: {} } })) });
+  const mine = useQuery({ enabled: signedIn, queryKey: ['me', 'devices', 'all'], queryFn: async () => unwrap(await auth.client.GET('/v1/me/devices', { params: { query: {} } })) });
   const [choice, setChoice] = useState('');
   const save = useMutation({
     mutationFn: async () => unwrap(await auth.client.PUT('/v1/me/requests/{request_id}/device', { params: { path: { request_id: requestId } }, body: { device_id: choice } })),
@@ -29,7 +29,7 @@ export function LinkDevice({ requestId }: { requestId: string }) {
   const items = mine.data?.items ?? [];
   const current = linked.data.device;
   return (
-    <section aria-labelledby="link-h" className="space-y-2 rounded-lg border border-gray-200 p-3" data-testid="link-device">
+    <section aria-labelledby="link-h" className="rk-card space-y-2" data-testid="link-device">
       <h3 id="link-h" className="font-semibold">{t('passport.link.title')}</h3>
       <p className="text-sm text-gray-600">{t('passport.link.help')}</p>
       {current ? (
@@ -37,7 +37,7 @@ export function LinkDevice({ requestId }: { requestId: string }) {
       ) : <p className="text-sm">{t('passport.link.none')}</p>}
       {items.length > 0 ? (
         <div className="flex gap-2">
-          <select aria-label={t('passport.link.choose')} className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3" value={choice} onChange={(e) => setChoice(e.target.value)}>
+          <select aria-label={t('passport.link.choose')} className="rk-input" value={choice} onChange={(e) => setChoice(e.target.value)}>
             <option value="">{t('passport.link.choose')}</option>
             {items.filter((d) => d.status === 'active' && d.id !== current?.id).map((d) => <option key={d.id} value={d.id}>{deviceName(d)}</option>)}
           </select>

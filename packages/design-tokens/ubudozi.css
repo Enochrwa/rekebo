@@ -93,7 +93,7 @@ p { text-wrap: pretty; }
 
   /* Selectable tiles (radio or checkbox inside a label). */
   .rk-choice { position: relative; display: flex; min-height: 48px; align-items: center; justify-content: center; text-align: center; padding: 8px 14px; border: 1.5px solid var(--border); border-radius: 999px; background: var(--card); font-weight: 600; font-size: 0.9375rem; cursor: pointer; }
-  .rk-choice[aria-pressed='true'], .rk-choice:has(:checked) { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
+  .rk-choice[aria-pressed='true'], .rk-choice[aria-selected='true'], .rk-choice[aria-checked='true'], .rk-choice:has(:checked) { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
   .rk-choice:has(:focus-visible) { outline: 3px solid var(--color-thread-500); outline-offset: 2px; }
 
   /* Cards stack; a card that leads somewhere warms its border on hover. */

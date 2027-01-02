@@ -8,7 +8,7 @@ export type Impact = components['schemas']['ImpactOut'];
 
 export function ImpactFigure({ impact, t }: { impact: Impact; t: T }) {
   return (
-    <section className="space-y-1 rounded-lg border border-gray-200 p-3" data-testid="impact">
+    <section className="rk-card space-y-1" data-testid="impact">
       <h2 className="flex flex-wrap items-center gap-2 font-semibold">
         {t('care.impact.title')}
         <TruthLabel kind={impact.truth_label} label={t(`truth.${impact.truth_label}`)} />

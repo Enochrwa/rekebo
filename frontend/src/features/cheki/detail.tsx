@@ -25,7 +25,7 @@ export function InspectionDetail({ id }: { id: string }) {
       <Problem error={q.error} />
       {job ? (
         <>
-          <h1 className="text-2xl font-bold">{job.title}</h1>
+          <h1 className="rk-title">{job.title}</h1>
           <p className="text-sm text-gray-600">{t(`cheki.status.${job.status}`)} · {job.district_name}</p>
           {job.role === 'inspector' ? <InspectorView job={job} /> : <CustomerView job={job} />}
         </>
@@ -40,7 +40,7 @@ export function PublicReport({ code }: { code: string }) {
   const q = useQuery({ queryKey: ['cheki', 'report', code, lang], retry: false, queryFn: async () => unwrap(await publicClient().GET('/v1/public/cheki/reports/{code}', { params: { path: { code }, query: { lang } } })) });
   return (
     <main className={page}>
-      <h1 className="text-2xl font-bold">{t('cheki.title')}</h1>
+      <h1 className="rk-title">{t('cheki.title')}</h1>
       <Problem error={q.error} />
       {q.data ? <ReportCard report={q.data} /> : null}
     </main>

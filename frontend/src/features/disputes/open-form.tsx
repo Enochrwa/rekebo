@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { problemRef } from '@/lib/api-errors';
 import { CUSTOMER_REASONS, CUSTOMER_WANTS, SHOP_REASONS, SHOP_WANTS, type Dispute } from './lib';
 
-const select = 'min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3 text-base';
+const select = 'rk-input';
 
 /** "Open a case": the reasons offered depend on which side is asking. */
 export function OpenForm({ side, open, onOpened }: { side: 'customer' | 'shop'; open: (body: { reason: string; wanted: string; description: string }) => Promise<Dispute>; onOpened: (d: Dispute) => void }) {
@@ -30,7 +30,7 @@ export function OpenForm({ side, open, onOpened }: { side: 'customer' | 'shop'; 
         <select className={select} value={wanted} onChange={(e) => setWanted(e.target.value)}>{wants.map((w) => <option key={w} value={w}>{tt(`wants.${w}`)}</option>)}</select>
       </label>
       <label className="block space-y-1 text-sm font-medium">{tt('form.description')}
-        <textarea className="min-h-28 w-full rounded-lg border border-gray-300 p-3 text-base" maxLength={800} value={description} onChange={(e) => setDescription(e.target.value)} />
+        <textarea className="rk-input min-h-28" maxLength={800} value={description} onChange={(e) => setDescription(e.target.value)} />
         <span className="block text-xs font-normal text-gray-600">{tt('form.hint')}</span>
       </label>
       <Button disabled={description.trim().length < 10} loading={send.isPending} onClick={() => send.mutate()}>{tt('form.submit')}</Button>

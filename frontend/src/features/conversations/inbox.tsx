@@ -29,7 +29,7 @@ function Row({ c, href }: { c: Conversation; href: string }) {
   const t = useTranslations('chat');
   return (
     <li>
-      <Link href={href} className={`block space-y-1 rounded-lg border p-3 ${c.unread > 0 ? 'border-teal-600 bg-teal-50' : 'border-gray-200'}`}>
+      <Link href={href} className={`block space-y-1 rk-card ${c.unread > 0 ? 'rk-card-strong' : ''}`}>
         <span className="flex items-center justify-between gap-2">
           <span className="font-semibold">{c.title} · {c.item}</span>
           {c.unread > 0 ? <span className="shrink-0 rounded-full bg-gold-500 px-2 text-xs font-bold text-gray-900" aria-label={t('unreadN', { count: c.unread })}>{c.unread}</span> : null}
@@ -72,11 +72,11 @@ export function ShopMessages({ businessId }: { businessId: string }) {
   const t = useTranslations('chat');
   const [needsReply, setNeedsReply] = useState(false);
   return (
-    <main className="space-y-4 p-6 pb-16">
-      <h2 className="text-lg font-semibold">{t('title')}</h2>
+    <main className="rk-page">
+      <h2 className="rk-section-title">{t('title')}</h2>
       <div className="flex gap-2" role="group" aria-label={t('filter')}>
         {[false, true].map((v) => (
-          <button key={String(v)} type="button" aria-pressed={needsReply === v} onClick={() => setNeedsReply(v)} className={`min-h-12 rounded-lg px-4 text-sm font-medium ${needsReply === v ? 'bg-teal-600 text-white' : 'bg-gray-100'}`}>{v ? t('needsReply') : t('all')}</button>
+          <button key={String(v)} type="button" aria-pressed={needsReply === v} onClick={() => setNeedsReply(v)} className="rk-choice">{v ? t('needsReply') : t('all')}</button>
         ))}
       </div>
       <ConversationList side={{ kind: 'shop', businessId }} base={`/shop/${businessId}/messages`} needsReply={needsReply} />
@@ -87,8 +87,8 @@ export function ShopMessages({ businessId }: { businessId: string }) {
 export function MyMessages() {
   const t = useTranslations('chat');
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{t('title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{t('title')}</h1>
       <ConversationList side={{ kind: 'customer' }} base="/me/messages" needsReply={false} />
     </main>
   );

@@ -26,12 +26,12 @@ export function ReportsQueue() {
   });
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
-    <main className="space-y-4 p-6 pb-16">
-      <h2 className="text-lg font-semibold">{tt('title')}{list.data ? ` · ${tt('open', { count: list.data.pages[0]?.open_count ?? 0 })}` : ''}</h2>
+    <main className="rk-page">
+      <h2 className="rk-section-title">{tt('title')}{list.data ? ` · ${tt('open', { count: list.data.pages[0]?.open_count ?? 0 })}` : ''}</h2>
       {list.isSuccess && items.length === 0 ? <p className="text-gray-600">{tt('empty')}</p> : null}
       <ul className="space-y-3">
         {items.map((r) => (
-          <li key={r.id} className="space-y-2 rounded-lg border border-gray-200 p-3">
+          <li key={r.id} className="rk-card space-y-2">
             <p className="font-semibold">{tt(`subject.${r.subject_type}`)} · {tr(`reviews.reportReasons.${r.reason}`)}</p>
             {r.note ? <p className="whitespace-pre-wrap text-sm">{r.note}</p> : null}
             <p className="text-xs text-gray-600">{new Date(r.created_at).toLocaleString()}</p>
@@ -70,7 +70,7 @@ function HiddenReviews() {
       <h3 id="hidden-reviews-h" className="font-semibold">{tt('hiddenTitle')}</h3>
       <ul className="space-y-3">
         {items.map((r) => (
-          <li key={r.id} className="space-y-2 rounded-lg border border-gray-200 p-3">
+          <li key={r.id} className="rk-card space-y-2">
             <p className="font-semibold">{tr(`reviews.reportReasons.${r.reason}`)}</p>
             {r.note ? <p className="whitespace-pre-wrap text-sm">{r.note}</p> : null}
             <p className="text-xs text-gray-600">{r.handled_at ? new Date(r.handled_at).toLocaleString() : ''}</p>
@@ -106,7 +106,7 @@ function MessageReports() {
       <h3 id="message-reports-h" className="font-semibold">{tt('subject.message')} · {tt('open', { count: list.data?.pages[0]?.open_count ?? 0 })}</h3>
       <ul className="space-y-3">
         {items.map((r) => (
-          <li key={r.id} className="space-y-2 rounded-lg border border-gray-200 p-3">
+          <li key={r.id} className="rk-card space-y-2">
             <p className="font-semibold">{tr(`chat.reasons.${r.reason as 'abuse'}`)}</p>
             {r.note ? <p className="whitespace-pre-wrap text-sm">{r.note}</p> : null}
             <p className="text-xs text-gray-600">{new Date(r.created_at).toLocaleString()}</p>
@@ -138,7 +138,7 @@ function ReportedThread({ reportId }: { reportId: string }) {
   });
   if (!open) return <Button variant="secondary" onClick={() => setOpen(true)}>{tt('viewThread')}</Button>;
   return (
-    <div className="space-y-2 rounded-lg bg-gray-50 p-2 text-sm">
+    <div className="space-y-2 rounded-2xl bg-gray-50 p-2 text-sm">
       <p className="text-xs text-gray-600">{tt('audited')}</p>
       {thread.isError ? <Alert kind="error">{tr('errors.generic')}</Alert> : null}
       {thread.data ? <p className="font-semibold">{thread.data.shop_name}</p> : null}

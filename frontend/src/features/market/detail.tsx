@@ -35,21 +35,21 @@ export function ListingDetail({ id }: { id: string }) {
   const phone = l?.shop?.contact_phone;
   const chat = l?.shop?.whatsapp_phone;
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
+    <main className="rk-page">
       <Link href="/marketplace" className="text-sm text-teal-700 underline">{t('market.browse')}</Link>
       <Problem error={listing.error} />
       {l ? (
         <>
           <ul className="flex snap-x gap-2 overflow-x-auto">
-            {l.photos.map((p) => <li key={p.id} className="w-full shrink-0 snap-start"><img src={pickVariant(p.variants, ['w960', 'w480'])?.url} alt={l.title} className="w-full rounded-lg object-cover" /></li>)}
+            {l.photos.map((p) => <li key={p.id} className="w-full shrink-0 snap-start"><img src={pickVariant(p.variants, ['w960', 'w480'])?.url} alt={l.title} className="w-full rounded-2xl object-cover" /></li>)}
           </ul>
           <div>
-            <h1 className="text-2xl font-bold">{l.title}</h1>
+            <h1 className="rk-title">{l.title}</h1>
             <p className="text-sm text-gray-600">{[l.category_name, l.model_name].filter(Boolean).join(', ')}</p>
-            <p className="text-2xl font-bold">{money(l.price, l.currency)}</p>
+            <p className="rk-title">{money(l.price, l.currency)}</p>
             <p className="text-sm">{l.warranty_days ? t('market.warranty', { days: l.warranty_days }) : t('market.noWarranty')}</p>
           </div>
-          <Link href={`/me/trade-ins/new?listing=${l.id}`} className="flex min-h-12 items-center justify-center rounded-lg border border-gray-300 font-semibold">{t('tradeIn.upgrade')}</Link>
+          <Link href={`/me/trade-ins/new?listing=${l.id}`} className="rk-btn rk-btn-secondary">{t('tradeIn.upgrade')}</Link>
           <GradePair listing={l} />
           <ListingCheki listingId={l.id} />
           <ChecksTable listing={l} />
@@ -58,11 +58,11 @@ export function ListingDetail({ id }: { id: string }) {
           {l.description ? <section><h2 className="font-semibold">{t('market.about')}</h2><p className="whitespace-pre-line text-sm">{l.description}</p></section> : null}
           {l.passport_code ? <Link href={`/p/${l.passport_code}`} prefetch={false} className="block text-teal-700 underline">{t('market.passport')}</Link> : null}
           {l.shop ? (
-            <section className="space-y-2 rounded-lg border border-gray-200 p-3">
+            <section className="rk-card space-y-2">
               <p><Link href={`/${l.shop.slug}`} prefetch={false} className="font-semibold underline">{l.shop.name}</Link></p>
               <p className="text-sm text-gray-600">{t(`duka.tier.${l.shop.verification_tier}`)}{l.shop.area_name ? `, ${l.shop.area_name}` : ''}</p>
-              {phone ? <a href={`tel:${phone}`} className="flex min-h-12 items-center justify-center rounded-lg bg-teal-600 font-semibold text-white">{t('market.call')}</a> : null}
-              {chat ? <a href={`https://wa.me/${chat.replace('+', '')}`} rel="noreferrer" target="_blank" className="flex min-h-12 items-center justify-center rounded-lg border border-gray-300 font-semibold">{t('market.whatsapp')}</a> : null}
+              {phone ? <a href={`tel:${phone}`} className="rk-btn rk-btn-primary">{t('market.call')}</a> : null}
+              {chat ? <a href={`https://wa.me/${chat.replace('+', '')}`} rel="noreferrer" target="_blank" className="rk-btn rk-btn-secondary">{t('market.whatsapp')}</a> : null}
               <p className="text-sm">{t('market.safety')}</p>
             </section>
           ) : null}

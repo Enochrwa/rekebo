@@ -140,7 +140,7 @@ export function ShopWizard() {
   return (
     <form onSubmit={(e) => { e.preventDefault(); if (step === 'review') void publish(); else if (!blocked) dispatch({ type: 'goto', step: s.step + 1 }); }} className="space-y-6" noValidate>
       <header className="space-y-2">
-        <h1 className="text-2xl font-bold">{t('wizard.title')}</h1>
+        <h1 className="rk-title">{t('wizard.title')}</h1>
         <p className="text-sm text-gray-600" aria-live="polite">
           {t('wizard.stepOf', { current: s.step + 1, total: STEPS.length })} · {t(`wizard.steps.${step}`)}
         </p>
@@ -164,11 +164,11 @@ export function ShopWizard() {
           ) : null}
           <div className="space-y-1">
             <label htmlFor="story" className="block text-sm font-medium text-gray-800">{t('wizard.basics.storyLabel')}</label>
-            <textarea id="story" rows={3} maxLength={600} placeholder={t('wizard.basics.storyPlaceholder')} value={s.story} onChange={(e) => set({ story: e.target.value })} className="w-full rounded-lg border border-gray-300 p-3" />
+            <textarea id="story" rows={3} maxLength={600} placeholder={t('wizard.basics.storyPlaceholder')} value={s.story} onChange={(e) => set({ story: e.target.value })} className="rk-input" />
           </div>
           <div className="space-y-1">
             <label htmlFor="lang" className="block text-sm font-medium text-gray-800">{t('wizard.basics.langLabel')}</label>
-            <select id="lang" value={s.lang} onChange={(e) => set({ lang: e.target.value as Lang })} className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3">
+            <select id="lang" value={s.lang} onChange={(e) => set({ lang: e.target.value as Lang })} className="rk-input">
               {(['rw', 'en', 'fr'] as const).map((l) => <option key={l} value={l}>{t(`account.languages.${l}`)}</option>)}
             </select>
           </div>
@@ -185,7 +185,7 @@ export function ShopWizard() {
           <Field label={t('wizard.where.hintLabel')} placeholder={t('wizard.where.hintPlaceholder')} maxLength={160} value={s.hint} onChange={(e) => set({ hint: e.target.value })} />
           <div className="space-y-2">
             {s.location ? (
-              <div className="flex items-center justify-between rounded-lg border border-leaf-500 bg-leaf-50 p-3 text-sm">
+              <div className="flex items-center justify-between rounded-2xl border border-leaf-500 bg-leaf-50 p-3 text-sm">
                 <span>{t('wizard.where.located')} · {s.location.lat}, {s.location.lng}</span>
                 <button type="button" className="underline" onClick={() => set({ location: null })}>{t('wizard.where.clearLocation')}</button>
               </div>
@@ -251,7 +251,7 @@ export function ShopWizard() {
       {step === 'review' ? (
         <section className="space-y-4">
           <p className="text-gray-700">{t('wizard.review.intro')}</p>
-          <dl className="divide-y divide-gray-100 rounded-lg border border-gray-200 bg-white">
+          <dl className="divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white">
             <Row label={t('wizard.steps.basics')} step={0} onEdit={(n) => dispatch({ type: 'goto', step: n })} edit={t('wizard.review.edit')}>{s.name} · {shopUrl(siteUrl(), s.slug)}</Row>
             <Row label={t('wizard.steps.where')} step={1} onEdit={(n) => dispatch({ type: 'goto', step: n })} edit={t('wizard.review.edit')}>
               {(sectors.data?.find((x) => x.id === s.sectorId) ?? districts.data?.find((d) => d.id === s.districtId))?.name}{s.hint ? ` · ${s.hint}` : ''}{s.location ? ' · 📍' : ''}
@@ -279,7 +279,7 @@ function Select({ label, value, onChange, options, placeholder, disabled }: { la
   return (
     <div className="space-y-1">
       <label htmlFor={id} className="block text-sm font-medium text-gray-800">{label}</label>
-      <select id={id} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} className="min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3 disabled:bg-gray-100">
+      <select id={id} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} className="rk-input">
         <option value="">{placeholder}</option>
         {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
       </select>
@@ -304,11 +304,11 @@ function Done({ shop }: { shop: { id: string; slug: string; name: string } }) {
     <section className="space-y-5 text-center">
       <h1 className="text-3xl font-bold text-teal-700">{t('wizard.done.title')}</h1>
       <p className="text-gray-700">{t('wizard.done.subtitle')}</p>
-      <p className="break-all rounded-lg bg-gray-50 p-3 font-mono">{url}</p>
+      <p className="rk-panel break-all font-mono">{url}</p>
       <div className="space-y-3">
-        <a href={whatsappShare(t('wizard.done.shareText', { name: shop.name, url }))} rel="noopener" className="flex min-h-12 items-center justify-center rounded-lg bg-leaf-700 font-semibold text-white">{t('wizard.done.whatsapp')}</a>
+        <a href={whatsappShare(t('wizard.done.shareText', { name: shop.name, url }))} rel="noopener" className="flex min-h-12 items-center justify-center rounded-2xl bg-leaf-700 font-semibold text-white">{t('wizard.done.whatsapp')}</a>
         <Button variant="secondary" onClick={async () => { await navigator.clipboard?.writeText(url); setCopied(true); }}>{copied ? t('wizard.done.copied') : t('wizard.done.copy')}</Button>
-        <Link href={`/${shop.slug}`} className="flex min-h-12 items-center justify-center rounded-lg border border-gray-300 font-semibold">{t('wizard.done.view')}</Link>
+        <Link href={`/${shop.slug}`} className="rk-btn rk-btn-secondary">{t('wizard.done.view')}</Link>
         <Link href={`/shop/${shop.id}`} className="block text-teal-700 underline">{t('wizard.done.dashboard')}</Link>
       </div>
     </section>

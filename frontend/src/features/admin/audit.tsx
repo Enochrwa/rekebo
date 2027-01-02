@@ -52,7 +52,7 @@ export function AuditLog() {
       {q.isSuccess && rows.length === 0 ? <p className="text-gray-700">{t('admin.audit.empty')}</p> : null}
       <ul className="space-y-2">
         {rows.map((r) => (
-          <li key={r.id} className="space-y-1 rounded-lg border border-gray-200 bg-white p-3 text-sm">
+          <li key={r.id} className="rk-card space-y-1 text-sm">
             <p className="flex flex-wrap justify-between gap-2"><span className="font-mono font-semibold">{r.action}</span><span className="text-gray-600">{fmt(r.at)}</span></p>
             <p className="break-all text-gray-700">{r.entity_type}{r.entity_id ? ` ${r.entity_id}` : ''} · {r.actor_type}{r.actor_user_id ? ` ${r.actor_user_id}` : ''}</p>
             {Object.keys(r.meta).length ? <pre className="overflow-x-auto rounded bg-gray-50 p-2 text-xs">{JSON.stringify(r.meta)}</pre> : null}

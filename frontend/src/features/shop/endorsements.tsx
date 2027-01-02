@@ -43,10 +43,10 @@ export function Endorsements({ businessId }: { businessId: string }) {
 
   return (
     <section aria-labelledby="endorse-h" className="space-y-3">
-      <h2 id="endorse-h" className="text-lg font-semibold">{t('shop.endorse.title')}</h2>
+      <h2 id="endorse-h" className="rk-section-title">{t('shop.endorse.title')}</h2>
       <p className="text-sm text-gray-700">{t('shop.endorse.intro')}</p>
       {list.data && list.data.length === 0 ? <p className="text-gray-600">{t('shop.endorse.empty')}</p> : null}
-      <ul className="divide-y divide-gray-100 rounded-lg border border-gray-200 bg-white empty:hidden">
+      <ul className="divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white empty:hidden">
         {(list.data ?? []).map((e) => (
           <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
             <span className="font-medium">{e.technician_name}</span>
@@ -57,7 +57,7 @@ export function Endorsements({ businessId }: { businessId: string }) {
           </li>
         ))}
       </ul>
-      <form onSubmit={submit} className="space-y-3 rounded-lg border border-gray-200 p-3" noValidate>
+      <form onSubmit={submit} className="rk-card space-y-3" noValidate>
         <Field label={t('shop.endorse.code')} value={code} autoCapitalize="characters" autoComplete="off" onChange={(e) => setCode(e.target.value)} />
         {failure ? <Alert kind="error">{t(messageFor(failure).key)}</Alert> : null}
         {done ? <Alert kind="success">{t('shop.endorse.done')}</Alert> : null}

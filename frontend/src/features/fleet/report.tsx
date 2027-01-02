@@ -67,7 +67,7 @@ export function Reports({ org }: { org: Organisation }) {
         <>
           <dl className="grid grid-cols-3 gap-2 text-center">
             {([['devices', String(data.total.devices)], ['repairs', String(data.total.repairs)], ['spend', money(data.total.spend, data.currency)]] as const).map(([k, v]) => (
-              <div key={k} className={card}><dt className="text-xs text-gray-600">{t(`fleet.report.${k}`)}</dt><dd className="text-lg font-bold">{v}</dd></div>
+              <div key={k} className={card}><dt className="text-xs text-gray-600">{t(`fleet.report.${k}`)}</dt><dd className="rk-section-title">{v}</dd></div>
             ))}
           </dl>
           <p className="text-xs text-gray-600">{t('fleet.report.spendHint')}</p>

@@ -33,7 +33,7 @@ export function ShopFleetList({ businessId }: { businessId: string }) {
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
     <main className={main}>
-      <h1 className="text-2xl font-bold">{t('fleet.shop.title')}</h1>
+      <h1 className="rk-title">{t('fleet.shop.title')}</h1>
       <div className="flex gap-2">
         {VIEWS.map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`${chip} flex-1 ${view === v ? 'bg-teal-600 text-white' : 'bg-gray-100'}`}>{t(`fleet.shop.${v}`)}</button>)}
       </div>
@@ -43,7 +43,7 @@ export function ShopFleetList({ businessId }: { businessId: string }) {
       <ul className="space-y-2">
         {items.map((r) => (
           <li key={r.id}>
-            <Link href={`/shop/${businessId}/fleet/${r.id}`} className="block rounded-lg border border-gray-200 p-3">
+            <Link href={`/shop/${businessId}/fleet/${r.id}`} className="rk-card block rk-card-link">
               <span className="font-semibold">{r.title}</span>
               <span className="block text-sm text-gray-600">{t('fleet.shop.from', { kind: t(`fleet.kinds.${r.organisation_kind}`), district: r.district_name ?? '' })} · {t('fleet.requests.devices', { count: r.lines.length })}</span>
               {r.my_quote ? <span className="block text-sm">{t('fleet.shop.yours', { amount: money(r.my_quote.total, r.my_quote.currency) })}</span> : null}
@@ -94,7 +94,7 @@ export function ShopRequestBody({ businessId, request: r, manage }: { businessId
   };
   return (
     <>
-      <h1 className="text-2xl font-bold">{r.title}</h1>
+      <h1 className="rk-title">{r.title}</h1>
       <p className="text-sm text-gray-600">{t('fleet.shop.from', { kind: t(`fleet.kinds.${r.organisation_kind}`), district: r.district_name ?? '' })} · {t(`fleet.requests.status.${r.status}`)}{r.status === 'open' ? ` · ${t('fleet.requests.until', { date: day(r.expires_at) })}` : ''}</p>
       {r.note ? <p className="text-sm">{r.note}</p> : null}
       {r.organisation_name && r.organisation_phone ? <Alert kind="success">{t('fleet.requests.contact', { name: r.organisation_name, phone: r.organisation_phone })}</Alert> : null}

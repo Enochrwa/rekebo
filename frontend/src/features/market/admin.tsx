@@ -32,7 +32,7 @@ export function ListingModeration() {
   const n = numbers.data;
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-bold">{t('market.adminTitle')}</h2>
+      <h2 className="rk-section-title">{t('market.adminTitle')}</h2>
       {n ? <p className="text-sm">{t('market.numbers', { verified: n.verified_sales, target: n.target, published: n.published, sold: n.sold, trades: n.trade_ins_completed })}</p> : null}
       <div className="flex gap-2">
         {(['reported', 'hidden'] as const).map((s) => <Button key={s} variant={s === state ? 'primary' : 'secondary'} aria-pressed={s === state} onClick={() => setState(s)}>{t(`market.tab.${s}`)}</Button>)}
@@ -41,10 +41,10 @@ export function ListingModeration() {
       {queue.isSuccess && items.length === 0 ? <p className="text-sm text-gray-600">{t('market.queueEmpty')}</p> : null}
       <ul className="space-y-3">
         {items.map((l) => (
-          <li key={l.id} className="space-y-2 rounded-lg border border-gray-200 p-3">
+          <li key={l.id} className="rk-card space-y-2">
             <p className="font-semibold">{l.title}, {money(l.price, l.currency)}</p>
             <p className="text-sm text-gray-600">{l.shop?.name}</p>
-            <ul className="flex gap-2 overflow-x-auto">{l.photos.map((p) => <li key={p.id}><img src={pickVariant(p.variants, ['w480'])?.url} alt={l.title} className="size-24 rounded-lg object-cover" /></li>)}</ul>
+            <ul className="flex gap-2 overflow-x-auto">{l.photos.map((p) => <li key={p.id}><img src={pickVariant(p.variants, ['w480'])?.url} alt={l.title} className="size-24 rounded-2xl object-cover" /></li>)}</ul>
             <GradePair listing={l} />
             {l.description ? <p className="text-sm">{l.description}</p> : null}
             {l.reports.length ? <p className="text-sm text-danger">{l.reports.map((r) => t(`market.reason.${r}`)).join(', ')}</p> : null}

@@ -45,12 +45,12 @@ export function ImageSlot({
       <p className="text-sm font-medium text-gray-800">{label}</p>
       <div className={`flex items-center gap-3 ${square ? '' : 'flex-wrap'}`}>
         {value?.previewUrl ? (
-          <img src={value.previewUrl} alt="" className={`${square ? 'size-20' : 'h-20 w-32'} rounded-lg border border-gray-200 object-cover`} />
+          <img src={value.previewUrl} alt="" className={`${square ? 'size-20' : 'h-20 w-32'} rounded-2xl border border-gray-200 object-cover`} />
         ) : (
-          <div aria-hidden className={`${square ? 'size-20' : 'h-20 w-32'} rounded-lg border border-dashed border-gray-300 bg-gray-50`} />
+          <div aria-hidden className={`${square ? 'size-20' : 'h-20 w-32'} rounded-2xl border border-dashed border-gray-300 bg-gray-50`} />
         )}
         <div className="flex gap-2">
-          <label htmlFor={id} className={`inline-flex min-h-12 cursor-pointer items-center rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold ${busy ? 'pointer-events-none opacity-50' : ''}`}>
+          <label htmlFor={id} className={`inline-flex min-h-12 cursor-pointer items-center rk-btn rk-btn-secondary ${busy ? 'pointer-events-none opacity-50' : ''}`}>
             {busy ? t('wizard.look.uploading') : value ? t('wizard.look.replace') : t('wizard.look.add')}
           </label>
           <input id={id} type="file" accept="image/jpeg,image/png,image/webp,image/*" className="sr-only" disabled={busy} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ''; }} />

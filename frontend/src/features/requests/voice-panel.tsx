@@ -128,7 +128,7 @@ export function VoicePanel({ onHeard }: { onHeard: (heard: Heard) => void }) {
   }
 
   return (
-    <section aria-labelledby="voice-h" className="space-y-2 rounded-lg border border-gray-200 bg-white p-3">
+    <section aria-labelledby="voice-h" className="rk-card space-y-2">
       <h2 id="voice-h" className="font-semibold">{t('voice.title')}</h2>
       <p className="text-sm text-gray-600">{t('voice.hint')}</p>
       {!s.consent_granted ? (

@@ -17,9 +17,9 @@ export type GroupRequest = components['schemas']['GroupRequestOut'];
 export type Department = components['schemas']['DepartmentOut'];
 type Node = components['schemas']['CategoryOut'];
 
-export const card = 'space-y-2 rounded-lg border border-gray-200 p-3';
+export const card = 'space-y-2 rounded-2xl border border-gray-200 p-3';
 export const page = 'mx-auto max-w-2xl space-y-4 p-4 pb-16';
-export const chip = 'min-h-12 shrink-0 rounded-lg px-3 py-3 text-sm font-medium';
+export const chip = 'min-h-12 shrink-0 rounded-2xl px-3 py-3 text-sm font-medium';
 export const day = (iso: string) => iso.slice(0, 10);
 export const canWrite = (org: Organisation | undefined) => !!org && org.status === 'active' && org.my_role !== 'viewer';
 export const deviceName = (d: { brand: string | null; model_name: string | null; category_name: string }) =>
@@ -97,7 +97,7 @@ export function OrgShell({ id, tab, children }: { id: string; tab: (typeof TABS)
       <Problem error={org.error} />
       {org.data ? (
         <>
-          <h1 className="text-2xl font-bold">{org.data.name}</h1>
+          <h1 className="rk-title">{org.data.name}</h1>
           <p className="text-sm text-gray-600">{t(`fleet.kinds.${org.data.kind}`)}{org.data.district_name ? `, ${org.data.district_name}` : ''} · {t(org.data.verified ? 'fleet.verified' : 'fleet.unverified')}</p>
           {org.data.status === 'closed' ? <Alert kind="info">{t('fleet.closed')}</Alert> : null}
           <nav className="flex gap-1 overflow-x-auto" aria-label={org.data.name}>

@@ -17,7 +17,7 @@ export function AdminStats() {
   const s = stats.data;
   const tile = (label: string, value: number, href?: string) => {
     const inner = (<><span className="text-3xl font-bold">{value}</span><span className="text-sm text-gray-700">{label}</span></>);
-    return <li key={label}>{href ? <Link href={href} className="flex min-h-24 flex-col justify-between rounded-lg border border-gray-200 bg-white p-3 hover:bg-gray-50">{inner}</Link> : <div className="flex min-h-24 flex-col justify-between rounded-lg border border-gray-200 bg-white p-3">{inner}</div>}</li>;
+    return <li key={label}>{href ? <Link href={href} className="rk-card flex min-h-24 flex-col justify-between hover:bg-gray-50">{inner}</Link> : <div className="rk-card flex min-h-24 flex-col justify-between">{inner}</div>}</li>;
   };
   return (
     <div className="space-y-6">
@@ -30,9 +30,9 @@ export function AdminStats() {
         {tile(t('admin.stats.kitsAssigned'), s.kits_assigned)}
       </ul>
       <section aria-labelledby="tiers-h" className="space-y-2">
-        <h2 id="tiers-h" className="text-lg font-semibold">{t('admin.stats.byTier')}</h2>
+        <h2 id="tiers-h" className="rk-section-title">{t('admin.stats.byTier')}</h2>
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {['none', 'basic', 'verified', 'trusted'].map((k) => <li key={k} className="rounded-lg bg-gray-50 p-3"><span className="block text-2xl font-bold">{s.businesses_by_tier[k] ?? 0}</span><span className="text-sm text-gray-700">{t(`duka.tier.${k}`)}</span></li>)}
+          {['none', 'basic', 'verified', 'trusted'].map((k) => <li key={k} className="rk-panel"><span className="rk-title block">{s.businesses_by_tier[k] ?? 0}</span><span className="text-sm text-gray-700">{t(`duka.tier.${k}`)}</span></li>)}
         </ul>
       </section>
     </div>

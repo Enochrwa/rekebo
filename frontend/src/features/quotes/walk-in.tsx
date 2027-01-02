@@ -16,7 +16,7 @@ import { apiLang, publicClient } from '@/lib/public-client';
 import { QuoteFields } from './builder';
 import { draftProblem, emptyQuote, money, quoteTotal, toBody } from './lib';
 
-const select = 'min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3';
+const select = 'rk-input';
 
 function Qr({ url, label }: { url: string; label: string }) {
   const [src, setSrc] = useState('');
@@ -62,9 +62,9 @@ export function WalkIn({ businessId }: { businessId: string }) {
 
   if (out) {
     return (
-      <main className="space-y-4 p-6 pb-16 text-center">
-        <h2 className="text-xl font-semibold">{tq('walkIn.showQr')}</h2>
-        <p className="text-2xl font-bold">{money(out.quote.total_amount, out.quote.currency)}</p>
+      <main className="rk-page text-center">
+        <h2 className="rk-section-title">{tq('walkIn.showQr')}</h2>
+        <p className="rk-title">{money(out.quote.total_amount, out.quote.currency)}</p>
         {out.track_url ? <Qr url={out.track_url} label={tq('walkIn.showQr')} /> : null}
         <p className="text-sm text-gray-600">{tq('walkIn.qrHelp')}</p>
         {out.track_url ? <Button variant="secondary" onClick={() => void navigator.clipboard?.writeText(out.track_url as string).then(() => setCopied(true))}>{copied ? t('requests.copied') : tq('walkIn.copyLink')}</Button> : null}
@@ -75,8 +75,8 @@ export function WalkIn({ businessId }: { businessId: string }) {
   }
   const failed = create.isError ? problemRef(create.error) : null;
   return (
-    <main className="space-y-4 p-6 pb-16">
-      <h2 className="text-xl font-semibold">{tq('walkIn.title')}</h2>
+    <main className="rk-page">
+      <h2 className="rk-section-title">{tq('walkIn.title')}</h2>
       <p className="text-sm text-gray-600">{tq('walkIn.intro')}</p>
       <Field label={tq('walkIn.phone')} type="tel" inputMode="tel" autoComplete="off" value={phone} onChange={(e) => setPhone(e.target.value)} />
       <label className="block space-y-1 text-sm font-medium">
@@ -88,7 +88,7 @@ export function WalkIn({ businessId }: { businessId: string }) {
       </label>
       <label className="block space-y-1 text-sm font-medium">
         {tq('walkIn.describe')}
-        <textarea className="min-h-24 w-full rounded-lg border border-gray-300 p-3 text-base font-normal" maxLength={600} value={description} onChange={(e) => setDescription(e.target.value)} />
+        <textarea className="rk-input min-h-24" maxLength={600} value={description} onChange={(e) => setDescription(e.target.value)} />
       </label>
       <label className="block space-y-1 text-sm font-medium">
         {tq('walkIn.district')}

@@ -35,11 +35,11 @@ export function ShopTradeIns({ businessId }: { businessId: string }) {
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   const changed = () => void qc.invalidateQueries({ queryKey: key });
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{t('tradeIn.shop.title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{t('tradeIn.shop.title')}</h1>
       <div className="flex gap-2">
         {(['open', 'answered'] as const).map((v) => (
-          <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`min-h-12 flex-1 rounded-lg px-3 text-sm font-medium ${view === v ? 'bg-teal-600 text-white' : 'bg-gray-100'}`}>{t(v === 'open' ? 'tradeIn.shop.toAnswer' : 'tradeIn.shop.answered')}</button>
+          <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`min-h-12 flex-1 rounded-2xl px-3 text-sm font-medium ${view === v ? 'bg-teal-600 text-white' : 'bg-gray-100'}`}>{t(v === 'open' ? 'tradeIn.shop.toAnswer' : 'tradeIn.shop.answered')}</button>
         ))}
       </div>
       {list.data?.pages[0]?.can_offer === false ? <Alert kind="info">{t('tradeIn.shop.verify')}</Alert> : null}
@@ -73,7 +73,7 @@ export function ShopCard({ businessId, trade: x, manage, onChanged }: { business
     </>
   );
   return (
-    <li className="space-y-2 rounded-lg border border-gray-200 p-3">
+    <li className="rk-card space-y-2">
       <p className="font-semibold">{x.device.model_name ?? x.device.category_name}</p>
       <p className="text-sm">{t('market.gradeN', { grade: x.device.grade.toUpperCase() })}{x.district_name ? `, ${x.district_name}` : ''} · {t(`tradeIn.status.${x.status}`)}</p>
       <details>

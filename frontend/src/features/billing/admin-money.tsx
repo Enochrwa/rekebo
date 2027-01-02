@@ -12,7 +12,7 @@ import { DepositSummary } from '@/features/deposits/deposits';
 import { money } from '@/features/quotes/lib';
 import { problemRef } from '@/lib/api-errors';
 
-const INPUT = 'mt-1 min-h-12 w-full rounded-lg border border-gray-300 px-3';
+const INPUT = 'mt-1 rk-input';
 const KEY = ['admin', 'money'];
 
 function Problem({ error }: { error: unknown }) {
@@ -37,7 +37,7 @@ function Exceptions() {
       {rows.data?.length === 0 ? <p className="text-sm text-gray-600">{tt('empty')}</p> : null}
       <ul className="space-y-2">
         {rows.data?.map((r) => (
-          <li key={r.transfer_id ?? r.deposit_reference} className="space-y-2 rounded-lg border border-gray-200 p-3">
+          <li key={r.transfer_id ?? r.deposit_reference} className="rk-card space-y-2">
             <p className="font-semibold">{r.business_name} · {r.deposit_reference} · {money(r.amount, r.currency)}</p>
             <p className="text-sm">{tt(r.kind)}</p>
             {r.transfer_id ? (
@@ -100,7 +100,7 @@ function Reconciliation() {
           <label className="block text-sm font-medium">{tt('note')}<input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} className={INPUT} /></label>
           <ul className="space-y-2">
             {run.data.items.map((i) => (
-              <li key={i.id} className="space-y-1 rounded-lg border border-gray-200 p-3 text-sm">
+              <li key={i.id} className="rk-card space-y-1 text-sm">
                 <p className="break-all font-semibold">{i.reference} · {tt(`issue.${i.issue}` as never)}</p>
                 {i.ours !== null ? <p>{tt('ours', { value: i.ours })}</p> : null}
                 {i.theirs !== null ? <p>{tt('theirs', { value: i.theirs })}</p> : null}
@@ -140,7 +140,7 @@ export function DisputeMoney({ disputeId }: { disputeId: string }) {
   const v = query.data;
   if (!v?.items?.length) return null;
   return (
-    <section className="space-y-2 rounded-lg border border-gray-200 p-3">
+    <section className="rk-card space-y-2">
       <h2 className="font-semibold">{tt('settleTitle')} · {money(v.held, v.currency)}</h2>
       <ul className="space-y-2">{v.items.map((d) => <li key={d.id}><DepositSummary d={d} /></li>)}</ul>
       <Problem error={act.error} />

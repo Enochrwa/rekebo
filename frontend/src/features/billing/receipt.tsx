@@ -33,13 +33,13 @@ export function Receipt({ businessId, invoiceId }: { businessId: string; invoice
       ]
     : [];
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{tt('receipt.title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{tt('receipt.title')}</h1>
       {view.error ? <Alert kind="error">{tr(problemRef(view.error).key as never)}</Alert> : null}
       {view.data && !invoice ? <Alert>{tt('receipt.missing')}</Alert> : null}
       {invoice ? (
         <>
-          <dl className="divide-y rounded-lg border border-gray-200 px-3">
+          <dl className="divide-y rounded-2xl border border-gray-200 px-3">
             {rows.map(([k, v]) => <div key={k} className="flex justify-between gap-4 py-2"><dt className="text-sm text-gray-600">{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}
           </dl>
           <Button className="print:hidden" onClick={() => window.print()}>{tt('receipt.print')}</Button>

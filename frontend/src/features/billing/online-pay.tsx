@@ -72,7 +72,7 @@ export function OnlinePay({ businessId, invoice, attempt }: { businessId: string
       {start.error ? <Alert kind="error">{tr(problemRef(start.error).key as never)}</Alert> : null}
       <p className="text-sm text-gray-600">{tt('intro')}</p>
       <label className="block text-sm font-medium">{tt('phone')}
-        <input type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={32} className="mt-1 min-h-12 w-full rounded-lg border border-gray-300 px-3" />
+        <input type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={32} className="rk-input mt-1" />
       </label>
       <Button loading={start.isPending} onClick={() => start.mutate()}>{tt('send', { amount: money(invoice.amount, invoice.currency) })}</Button>
     </div>

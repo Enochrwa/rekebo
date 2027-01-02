@@ -37,8 +37,8 @@ export function SupplierDesk({ businessId }: { businessId: string }) {
   const status = profile.data?.status;
   const listing = status === 'pending' || status === 'approved' || status === 'suspended';
   return (
-    <main className="mx-auto max-w-md space-y-5 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{tt('supplierTitle')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{tt('supplierTitle')}</h1>
       <p className="text-sm text-gray-600">{tt('supplierIntro')}</p>
       <Problem error={profile.error} />
       {profile.data ? <Application businessId={businessId} current={profile.data} owner={role === 'owner'} /> : null}
@@ -106,7 +106,7 @@ function PartsList({ businessId }: { businessId: string }) {
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
     <section className="space-y-3" aria-labelledby="list-h">
-      <h2 id="list-h" className="text-lg font-semibold">{tt('listTitle')}</h2>
+      <h2 id="list-h" className="rk-section-title">{tt('listTitle')}</h2>
       {editing ? (
         <PartForm key={editing === 'new' ? 'new' : editing.id} businessId={businessId} part={editing === 'new' ? null : editing} onDone={() => { setEditing(null); void refresh(); }} onCancel={() => setEditing(null)} />
       ) : (
@@ -119,7 +119,7 @@ function PartsList({ businessId }: { businessId: string }) {
       {list.isSuccess && items.length === 0 ? <p className="text-sm text-gray-600">{tt('emptyList')}</p> : null}
       <ul className="space-y-3">
         {items.map((p) => (
-          <li key={p.id} className="space-y-2 rounded-lg border border-gray-200 p-3">
+          <li key={p.id} className="rk-card space-y-2">
             <p className="font-semibold">{p.title} · {money(p.price, p.currency)}</p>
             <p className="text-sm">{p.category_name} · {p.stock_qty > 0 ? tt('inStock', { count: p.stock_qty }) : tt('outOfStock')}{p.sku ? ` · ${p.sku}` : ''}</p>
             <p className={`text-sm ${p.freshness === 'stale' ? 'text-danger' : 'text-gray-600'}`}><Confirmed at={p.last_confirmed_at} /> · {tr(`freshness.short.${p.freshness}`)}</p>
@@ -164,7 +164,7 @@ function PartForm({ businessId, part, onDone, onCancel }: { businessId: string; 
   });
   const ready = category && title.trim().length >= 3 && Number(price) > 0;
   return (
-    <form className="space-y-3 rounded-lg border border-teal-600 p-3" aria-label={part ? tt('editPart') : tt('addPart')} onSubmit={(e: FormEvent) => { e.preventDefault(); if (ready) save.mutate(); }}>
+    <form className="rk-card rk-card-strong space-y-3" aria-label={part ? tt('editPart') : tt('addPart')} onSubmit={(e: FormEvent) => { e.preventDefault(); if (ready) save.mutate(); }}>
       <CategorySelect value={category} onChange={setCategory} />
       <label className={label}>{tt('name')}<input className={input} value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} /></label>
       <ModelPicker chosen={models} onChange={setModels} />
@@ -199,7 +199,7 @@ function Import({ businessId, onDone }: { businessId: string; onDone: () => void
   });
   const ready = category && parsed.rows.length > 0 && parsed.errors.length === 0;
   return (
-    <details className="space-y-3 rounded-lg bg-gray-50 p-3">
+    <details className="rk-panel space-y-3">
       <summary className="min-h-12 cursor-pointer content-center font-semibold">{tt('importTitle')}</summary>
       <p className="text-sm text-gray-600">{tt('importHelp')}</p>
       <CategorySelect value={category} onChange={setCategory} />
@@ -225,7 +225,7 @@ function Demand({ businessId }: { businessId: string }) {
   });
   return (
     <section className="space-y-2" aria-labelledby="demand-h">
-      <h2 id="demand-h" className="text-lg font-semibold">{tt('demandTitle')}</h2>
+      <h2 id="demand-h" className="rk-section-title">{tt('demandTitle')}</h2>
       <p className="text-sm text-gray-600">{tt('demandIntro')}</p>
       {demand.data?.length === 0 ? <p className="text-sm">{tt('demandNone')}</p> : null}
       <ul className="space-y-1">

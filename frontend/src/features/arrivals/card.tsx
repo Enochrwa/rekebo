@@ -23,7 +23,7 @@ export function Price({ item }: { item: Arrival }) {
   const t = useTranslations() as unknown as T;
   return (
     <p>
-      <span className="text-lg font-semibold">{money(item.price, item.currency)}</span>
+      <span className="rk-section-title">{money(item.price, item.currency)}</span>
       {item.previous_price ? <span className="ml-2 text-sm text-gray-600">{t('arrivals.was', { price: money(item.previous_price, item.currency) })}</span> : null}
     </p>
   );
@@ -40,7 +40,7 @@ export function ArrivalCard({ item, children }: { item: Arrival; children?: Reac
   const cover = item.photos[0];
   return (
     <article className={`rk-card space-y-2 ${item.shop.verification_tier === 'verified' || item.shop.verification_tier === 'trusted' ? 'rk-verified' : ''}`}>
-      {cover ? <img src={pickVariant(cover.variants, ['w480'])?.url} alt="" loading="lazy" className="h-48 w-full rounded-lg bg-gray-100 object-cover" /> : null}
+      {cover ? <img src={pickVariant(cover.variants, ['w480'])?.url} alt="" loading="lazy" className="h-48 w-full rounded-2xl bg-gray-100 object-cover" /> : null}
       <h3 className="font-semibold">
         <Link href={`/arrivals/${item.id}`} className="text-teal-700 underline">{item.title}</Link>
       </h3>

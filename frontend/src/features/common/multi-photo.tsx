@@ -48,15 +48,15 @@ export function MultiPhoto({ auth, purpose, value, onChange, max, capture, label
       <ul className="flex flex-wrap gap-2">
         {value.map((p, i) => (
           <li key={p.id} className="relative">
-            {p.previewUrl ? <img src={p.previewUrl} alt="" className="size-20 rounded-lg border border-gray-200 object-cover" /> : <div className="size-20 rounded-lg bg-gray-100" />}
+            {p.previewUrl ? <img src={p.previewUrl} alt="" className="size-20 rounded-2xl border border-gray-200 object-cover" /> : <div className="size-20 rounded-2xl bg-gray-100" />}
             <button type="button" aria-label={t('photos.removeN', { n: i + 1 })} onClick={() => onChange(value.filter((x) => x.id !== p.id))} className="absolute -right-2 -top-2 grid size-8 place-items-center rounded-full bg-danger text-white">×</button>
           </li>
         ))}
-        {busy > 0 ? <li aria-hidden className="grid size-20 place-items-center rounded-lg border border-dashed border-gray-300 text-xs text-gray-600">…</li> : null}
+        {busy > 0 ? <li aria-hidden className="grid size-20 place-items-center rounded-2xl border border-dashed border-gray-300 text-xs text-gray-600">…</li> : null}
       </ul>
       {value.length < max ? (
         <>
-          <label htmlFor={id} className={`inline-flex min-h-12 cursor-pointer items-center rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold ${busy ? 'pointer-events-none opacity-50' : ''}`}>
+          <label htmlFor={id} className={`inline-flex min-h-12 cursor-pointer items-center rk-btn rk-btn-secondary ${busy ? 'pointer-events-none opacity-50' : ''}`}>
             {busy ? t('photos.uploading') : capture ? t('photos.take') : t('photos.add')}
           </label>
           <input id={id} type="file" accept="image/*" multiple={!capture} {...(capture ? { capture: 'environment' as const } : {})} className="sr-only" disabled={busy > 0} onChange={(e) => { void add(e.target.files); e.target.value = ''; }} />

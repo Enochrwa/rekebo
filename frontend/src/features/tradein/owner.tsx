@@ -26,7 +26,7 @@ export function StartTradeIn({ deviceId, listingId, onSent }: { deviceId?: strin
   const [note, setNote] = useState('');
   const [checks, setChecks] = useState<DeviceChecks>({ ...FRESH_CHECKS });
   const intent = useRef({ for: '', key: '' });
-  const devices = useQuery({ queryKey: ['me', 'devices'], queryFn: async () => unwrap(await auth.client.GET('/v1/me/devices', { params: { query: {} } })) });
+  const devices = useQuery({ queryKey: ['me', 'devices', 'all'], queryFn: async () => unwrap(await auth.client.GET('/v1/me/devices', { params: { query: {} } })) });
   const districts = useQuery({ queryKey: ['districts', lang], queryFn: async () => unwrap(await publicClient().GET('/v1/admin-areas', { params: { query: { level: 'district', lang } } })) });
   const target = useQuery({
     queryKey: ['market', 'listing', listingId, lang], enabled: !!listingId, retry: false,
@@ -80,16 +80,16 @@ export function MyTradeIns() {
   });
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
-      <h1 className="text-2xl font-bold">{t('tradeIn.title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-title">{t('tradeIn.title')}</h1>
       <p className="text-sm text-gray-600">{t('tradeIn.intro')}</p>
-      <Link href="/me/trade-ins/new" className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-teal-600 px-4 font-semibold text-white">{t('tradeIn.send')}</Link>
+      <Link href="/me/trade-ins/new" className="rk-btn rk-btn-primary w-full">{t('tradeIn.send')}</Link>
       <Problem error={list.error} />
       {list.isSuccess && items.length === 0 ? <p className="text-sm text-gray-600">{t('tradeIn.none')}</p> : null}
       <ul className="space-y-2">
         {items.map((x) => (
           <li key={x.id}>
-            <Link href={`/me/trade-ins/${x.id}`} className="block rounded-lg border border-gray-200 p-3">
+            <Link href={`/me/trade-ins/${x.id}`} className="rk-card block rk-card-link">
               <span className="block font-semibold">{x.device.model_name ?? x.device.category_name}</span>
               <span className="block text-sm">{t(`tradeIn.status.${x.status}`)}, {t('tradeIn.offerCount', { count: x.offers.length })}</span>
               <span className="block text-xs text-gray-600">{day(x.created_at)}</span>
@@ -119,17 +119,17 @@ export function TradeInDetail({ id }: { id: string }) {
   const step = d ? ownerStep(d) : null;
   const accepted = d?.offers.find((o) => o.status === 'accepted');
   return (
-    <main className="mx-auto max-w-md space-y-4 p-6 pb-16">
+    <main className="rk-page">
       <Link href="/me/trade-ins" className="text-sm text-teal-700 underline">{t('tradeIn.title')}</Link>
       <Problem error={q.error} />
       {d ? (
         <>
-          <h1 className="text-2xl font-bold">{d.device.model_name ?? d.device.category_name}</h1>
+          <h1 className="rk-title">{d.device.model_name ?? d.device.category_name}</h1>
           <p className="text-sm">{t(`tradeIn.status.${d.status}`)}{d.status === 'open' || d.status === 'accepted' ? `. ${t('tradeIn.until', { date: day(d.expires_at) })}` : ''}</p>
           <p className="text-sm text-gray-600">{t('market.gradeN', { grade: d.device.grade.toUpperCase() })}, {d.district_name}</p>
           {d.target ? <Alert kind="info">{t('tradeIn.upgradeFor', { title: d.target.title })}{d.target.available ? '' : `. ${t('tradeIn.upgradeGone')}`}</Alert> : null}
           {step === 'revision' && accepted?.revised_amount ? (
-            <div className="space-y-2 rounded-lg border border-gray-200 p-3">
+            <div className="rk-card space-y-2">
               <p className="font-semibold">{t('tradeIn.revised', { amount: money(accepted.revised_amount, accepted.currency) })}</p>
               {accepted.revision_note ? <p className="text-sm">{accepted.revision_note}</p> : null}
               <Button onClick={() => act.mutate(async () => unwrap(await auth.client.POST('/v1/me/trade-ins/{trade_in_id}/revision', { params: { path }, body: { agree: true } })))}>{t('tradeIn.agree')}</Button>
@@ -143,12 +143,12 @@ export function TradeInDetail({ id }: { id: string }) {
             </div>
           ) : null}
           <Problem error={act.error} />
-          <h2 className="text-lg font-semibold">{t('tradeIn.offers')}</h2>
+          <h2 className="rk-section-title">{t('tradeIn.offers')}</h2>
           {d.offers.length === 0 ? <p className="text-sm text-gray-600">{t('tradeIn.status.open')}</p> : <p className="text-sm text-gray-600">{t('tradeIn.offerNote')}</p>}
           <ul className="space-y-3">
             {d.offers.map((o) => (
-              <li key={o.id} className="space-y-1 rounded-lg border border-gray-200 p-3">
-                <p className="text-2xl font-bold">{money(o.amount, o.currency)}</p>
+              <li key={o.id} className="rk-card space-y-1">
+                <p className="rk-title">{money(o.amount, o.currency)}</p>
                 {o.shop ? <p className="text-sm"><Link className="font-semibold underline" href={`/${o.shop.slug}`} prefetch={false}>{o.shop.name}</Link> · {t(`duka.tier.${o.shop.verification_tier}`)}{o.shop.area_name ? `, ${o.shop.area_name}` : ''}</p> : null}
                 {o.you_pay !== null ? <p className="text-sm font-medium">{t('tradeIn.youPay', { amount: money(o.you_pay, o.currency) })}</p> : null}
                 {o.note ? <p className="text-sm">{o.note}</p> : null}

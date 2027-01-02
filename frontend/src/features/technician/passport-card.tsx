@@ -11,9 +11,9 @@ export function PassportCard({ data, locale = 'rw' }: { data: Data; locale?: Loc
   const t = (key: string, values?: Record<string, string | number>) => translate(m, `technician.public.${key}`, values);
   const j = data.jobs;
   return (
-    <article className="space-y-4 rounded-lg border border-gray-200 p-4">
+    <article className="rk-card space-y-4">
       <header className="space-y-1">
-        <h2 className="text-xl font-bold">{data.display_name}</h2>
+        <h2 className="rk-section-title">{data.display_name}</h2>
         {data.headline ? <p>{data.headline}</p> : null}
         <p className="text-sm text-gray-600">#{data.public_code}{data.started_year ? ` · ${t('since', { year: data.started_year })}` : ''}{data.languages.length ? ` · ${data.languages.join(', ').toUpperCase()}` : ''}</p>
       </header>

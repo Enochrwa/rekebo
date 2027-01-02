@@ -25,7 +25,7 @@ function Gate() {
       {v ? <p className="text-sm">{tt(v.passed ? 'passed' : 'notPassed')}</p> : null}
       <ul className="space-y-1">
         {v?.checks.map((c) => (
-          <li key={c.key} className="flex items-start justify-between gap-3 rounded-lg border border-gray-200 p-3 text-sm">
+          <li key={c.key} className="rk-card flex items-start justify-between gap-3 text-sm">
             <span>
               {tt(`check.${c.key}` as never)}
               {c.sample !== null ? <span className="block text-gray-600">{tt('value', { value: c.value === null ? '–' : `${c.value}%`, sample: c.sample })}</span> : null}
@@ -52,7 +52,7 @@ function ReviewItem({ r }: { r: Review }) {
   const decide = (outcome: 'upheld' | 'rejected') =>
     act.mutate(async () => unwrap(await auth.client.POST('/v1/admin/billing/commission/reviews/{review_id}/decide', { params: { path }, body: { outcome, note: note.trim() } })));
   return (
-    <li className="space-y-2 rounded-lg border border-gray-200 p-3 text-sm">
+    <li className="rk-card space-y-2 text-sm">
       <p className="font-semibold">{r.business_name} · {tt(`reason.${r.reason}`)}</p>
       <p>{r.note}</p>
       <p>{tt(`status.${r.status}`)} · {tt('taken', { amount: money(r.charged, 'RWF') })}</p>
@@ -102,8 +102,8 @@ export function AdminCommission() {
   });
   const v = report.data;
   return (
-    <main className="space-y-6 p-6">
-      <h1 className="text-xl font-bold">{tt('admin.title')}</h1>
+    <main className="rk-page">
+      <h1 className="rk-section-title">{tt('admin.title')}</h1>
       <Gate />
       <section className="space-y-2">
         <h2 className="font-semibold">{tt('title')}</h2>
@@ -120,7 +120,7 @@ export function AdminCommission() {
           </dl>
         ) : null}
         <ul className="space-y-1 text-sm">
-          {v?.shops.map((s) => <li key={s.business_id} className="rounded-lg border border-gray-200 p-3">{s.business_name} · {money(s.gross, 'RWF')} · {money(s.commission, 'RWF')}</li>)}
+          {v?.shops.map((s) => <li key={s.business_id} className="rk-card">{s.business_name} · {money(s.gross, 'RWF')} · {money(s.commission, 'RWF')}</li>)}
         </ul>
         <Button variant="secondary" loading={csv.isPending} onClick={() => csv.mutate()}>{tt('download')}</Button>
       </section>
@@ -136,7 +136,7 @@ export function AdminCommission() {
         {audit.data ? <p className="text-sm">{tt('admin.auditSummary', { checked: audit.data.checked, faults: audit.data.faults })}</p> : null}
         <ul className="space-y-1 text-sm">
           {audit.data?.problems.map((f) => (
-            <li key={`${f.kind}:${f.reference}`} className="rounded-lg border border-gray-200 p-3">
+            <li key={`${f.kind}:${f.reference}`} className="rk-card">
               <p className="font-semibold">{tt(`admin.severity.${f.severity}`)} · {tt(`admin.kind.${f.kind}` as never)}</p>
               <p>{f.business_name} · {f.reference} · {tt('admin.expected', { expected: f.expected, actual: f.actual })}</p>
             </li>

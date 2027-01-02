@@ -12,7 +12,7 @@ import { problemRef } from '@/lib/api-errors';
 
 type Advice = components['schemas']['AdviceOut'];
 const CONDITIONS = ['unknown', 'works_well', 'some_faults', 'many_faults'] as const;
-const input = 'mt-1 min-h-12 w-full rounded-lg border border-gray-300 bg-white px-3';
+const input = 'rk-input mt-1';
 const whole = (v: string) => Number(v.replace(/\D/g, ''));
 
 /** Repair or replace: the person's own figures, plus what Rekebo knows about their device. */
@@ -64,9 +64,9 @@ export function Advisor({ deviceId, repairCost }: { deviceId?: string; repairCos
 function Result({ advice }: { advice: Advice }) {
   const t = useTranslations('advisor');
   return (
-    <section className="space-y-2 rounded-lg border border-teal-600 p-3" aria-live="polite">
+    <section className="rk-card rk-card-strong space-y-2" aria-live="polite">
       {advice.safety.includes('battery_swollen') ? <Alert kind="error">{t('battery')}</Alert> : null}
-      <h3 className="text-lg font-bold">{t(`verdict.${advice.verdict}`)}</h3>
+      <h3 className="rk-section-title">{t(`verdict.${advice.verdict}`)}</h3>
       <p className="text-sm">{t('percent', { percent: advice.cost_percent })}</p>
       <p className="text-sm">{advice.saving >= 0 ? t('saving', { amount: money(advice.saving) }) : t('extra', { amount: money(-advice.saving) })}</p>
       <h4 className="text-sm font-semibold">{t('why')}</h4>

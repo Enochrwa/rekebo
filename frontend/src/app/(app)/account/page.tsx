@@ -18,16 +18,16 @@ export default function AccountPage() {
   const router = useRouter();
   return (
     <RequireAuth next="/account">
-      <main className="mx-auto max-w-md space-y-8 p-6 pb-16">
-        <h1 className="text-2xl font-bold">{t('account.title')}</h1>
+      <main className="rk-page">
+        <h1 className="rk-title">{t('account.title')}</h1>
         <ClaimsBanner />
         <ProfileForm />
         <ConsentsPanel />
         <SecurityPanel />
         <SessionsList />
         <nav aria-label={t('account.more')} className="space-y-2">
-          <Link href="/me/technician" className="flex min-h-12 items-center rounded-lg border border-gray-300 px-4 font-semibold">{t('technician.link')}</Link>
-          <Link href="/account/privacy" className="flex min-h-12 items-center rounded-lg border border-gray-300 px-4 font-semibold">{t('privacy.link')}</Link>
+          <Link href="/me/technician" className="rk-btn rk-btn-secondary">{t('technician.link')}</Link>
+          <Link href="/account/privacy" className="rk-btn rk-btn-secondary">{t('privacy.link')}</Link>
         </nav>
         <Button
           variant="secondary"
