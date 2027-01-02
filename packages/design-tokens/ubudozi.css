@@ -191,3 +191,9 @@ nav.rk-topbar { background: var(--card); }
   .rk-steps > li[data-done='true'] { background: var(--muted); color: var(--text); }
   .rk-steps > li[aria-current='step'] { background: var(--fill); border-color: var(--fill); color: var(--on-fill); font-weight: 600; }
 }
+
+/* Requests and quote builder (S35-02) */
+@layer components {
+  .rk-actionbar { position: sticky; bottom: env(safe-area-inset-bottom, 0px); z-index: 5; display: grid; gap: 8px; padding: 12px 0; background: var(--surface); border-top: 1px solid var(--border); }
+  @media (max-width: 767px) { body:has(.rk-tabbar) .rk-actionbar { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); } }
+}

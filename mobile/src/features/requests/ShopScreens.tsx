@@ -109,7 +109,9 @@ export function ShopInboxScreen({ businessId }: { businessId: string }) {
         <Card key={r.id} label={`${r.category_name} · ${r.district_name}`} onPress={() => push(router, `/biz/${businessId}/requests/${r.id}`)} testID={`inbox-${r.id}`}>
           <Text style={{ color: th.text, fontWeight: '700' }}>{`${r.category_name} · ${r.district_name}`}</Text>
           <Text numberOfLines={2} style={{ color: th.text }}>{r.description}</Text>
-          <Muted>{isClosed(r.request_status) ? t(`requests.status.${r.request_status}`) : t(`requests.shopStatus.${r.my_status}`)}</Muted>
+          <View style={{ alignSelf: 'flex-start', marginTop: 8, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 999, backgroundColor: !isClosed(r.request_status) && r.my_status === 'notified' ? th.fill : th.muted }}>
+            <Text style={{ fontWeight: '600', color: !isClosed(r.request_status) && r.my_status === 'notified' ? th.onPrimary : th.text }}>{isClosed(r.request_status) ? t(`requests.status.${r.request_status}`) : t(`requests.shopStatus.${r.my_status}`)}</Text>
+          </View>
         </Card>
       ))}
       {inbox.hasNextPage ? <Button title={t('requests.loadMore')} variant="secondary" onPress={() => void inbox.fetchNextPage()} /> : null}

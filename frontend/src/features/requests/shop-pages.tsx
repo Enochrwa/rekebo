@@ -60,15 +60,16 @@ export function ShopInbox({ businessId }: { businessId: string }) {
       ) : null}
       {inbox.isError ? <Alert kind="error">{t('errors.generic')}</Alert> : null}
       {inbox.isSuccess && items.length === 0 ? <p className="text-gray-600">{t('requests.inboxEmpty')}</p> : null}
-      <ul className="space-y-2">
+      <ul className="rk-tickets">
         {items.map((r) => (
           <li key={r.id}>
-            <Link href={`/shop/${businessId}/requests/${r.id}`} className={`block space-y-1 rk-card ${r.my_status === 'notified' ? 'rk-card-strong' : ''}`}>
-              <span className="block font-semibold">{r.category_name} · {r.district_name}</span>
-              <span className="block truncate text-sm">{r.description}</span>
-              <span className="block text-sm text-gray-600">
-                {t(`requests.urgencyOptions.${r.urgency}`)} · {isClosed(r.request_status) ? t(`requests.status.${r.request_status}`) : t(`requests.shopStatus.${r.my_status}`)}
-                {r.photo_count ? ` · ${t('requests.photoCount', { count: r.photo_count })}` : ''}
+            <Link href={`/shop/${businessId}/requests/${r.id}`} className={`rk-card rk-card-link flex h-full flex-col gap-2 ${r.my_status === 'notified' ? 'rk-card-strong' : ''}`}>
+              <span className="block text-lg font-semibold">{r.category_name} · {r.district_name}</span>
+              <span className="line-clamp-2 text-sm">{r.description}</span>
+              <span className="mt-auto flex flex-wrap gap-2">
+                <span className="rk-pill" data-tone={!isClosed(r.request_status) && r.my_status === 'notified' ? 'ready' : 'open'}>{isClosed(r.request_status) ? t(`requests.status.${r.request_status}`) : t(`requests.shopStatus.${r.my_status}`)}</span>
+                <span className="rk-pill">{t(`requests.urgencyOptions.${r.urgency}`)}</span>
+                {r.photo_count ? <span className="rk-pill">{t('requests.photoCount', { count: r.photo_count })}</span> : null}
               </span>
             </Link>
           </li>

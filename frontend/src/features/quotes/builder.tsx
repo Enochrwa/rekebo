@@ -168,6 +168,7 @@ export function QuoteBuilder({ businessId, requestId }: { businessId: string; re
       {saved ? <Alert kind="success">{tq('builder.saved')}</Alert> : null}
       {stale ? <Alert kind="error">{tq('builder.stale')} <button type="button" className="underline" onClick={() => window.location.reload()}>{tq('builder.reload')}</button></Alert> : null}
       {message && !stale ? <Alert kind="error">{t(message.key, message.values)}</Alert> : null}
+      <div className="rk-actionbar">
       <Button variant="secondary" loading={save.isPending} disabled={problem !== null || send.isPending} onClick={() => save.mutate()}>{tq('builder.saveDraft')}</Button>
       {confirming ? (
         <div className="rk-card rk-card-strong space-y-2">
@@ -178,6 +179,7 @@ export function QuoteBuilder({ businessId, requestId }: { businessId: string; re
       ) : (
         <Button disabled={problem !== null} onClick={() => setConfirming(true)}>{tq('builder.send')}</Button>
       )}
+      </div>
     </main>
   );
 }
